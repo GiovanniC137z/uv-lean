@@ -1349,3 +1349,5 @@ import UV.HeatLinkBackgroundDepth
 import UV.HeatLinkChiralDeterminant
 import UV.HeatLinkSpectralDeficit
 import UV.HeatLinkJointVacuum
+import UV.HeatLinkMaxwellCovariance
+import UV.HeatLinkMaxwellVacuum

@@ -43,6 +43,17 @@ theorem chiral_vacuum_bounds (v : I → H) (hs : Summable (fun i => ‖v i‖^2)
 
 variable [CompleteSpace H]
 
+theorem chiral_basis_independent (b : HilbertBasis I ℂ H) (d : HilbertBasis J ℂ H)
+    (U : H →L[ℂ] H) (hb : Summable (fun i => ‖U (b i)‖^2))
+    (hd : Summable (fun j => ‖U (d j)‖^2)) :
+    chiralVacuum (fun i => U (b i)) = chiralVacuum (fun j => U (d j)) := by
+  have ha := SlabKernel.square_adjoint_columns b U hb
+  have ha' := SlabKernel.square_adjoint_columns d U hd
+  have h := schur_nuclear_basis_independent b d (-U.adjoint) U (by simpa using ha) hb (by simpa using ha') hd
+  simp only [map_neg,ContinuousLinearMap.adjoint_adjoint,ContinuousLinearMap.neg_apply] at h
+  rw [(chiral_vacuum_bounds (fun i => U (b i)) hb).1,(chiral_vacuum_bounds (fun j => U (d j)) hd).1] at h
+  exact Complex.ofReal_injective h
+
 /-- Actual chiral finite-section determinants with the positive mass
 absorbed in the block. Positivity comes from the diagonal Gram minors. -/
 theorem chiral_sections (b : HilbertBasis I ℂ H) (d : HilbertBasis J ℂ H)

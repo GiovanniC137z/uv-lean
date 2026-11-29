@@ -44,7 +44,7 @@ private def squareOfBounded {X : Type*} [MeasurableSpace X] (μ : Measure X) [Is
       rw [Real.norm_of_nonneg (sq_nonneg _)]
       exact pow_le_pow_left₀ (norm_nonneg _) (K.bounded p.1 p.2) 2)
 
-private theorem columns_cost {X I : Type*} [MeasurableSpace X] [Countable I] (μ : Measure X) [IsFiniteMeasure μ]
+theorem columns_cost {X I : Type*} [MeasurableSpace X] [Countable I] (μ : Measure X) [IsFiniteMeasure μ]
     (K : SlabKernel.Bounded X) (d : HilbertBasis I ℂ (Lp ℂ 2 μ)) :
     ENNReal.ofReal (∑' i, ‖SlabKernel.operator μ K (d i)‖^2)=
       ∫⁻ p : X × X, ‖K.val p.1 p.2‖ₑ^2 ∂μ.prod μ := by

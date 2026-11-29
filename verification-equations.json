@@ -1790,13 +1790,15 @@
   },
   "eq:dualrev-uvheat-real-cond": {
     "status": "verified",
-    "scope": "In both stated sufficient regimes the actual straight-Wilson chiral determinant is integrable and has vacuum average at least one for a probability law with a jointly measurable continuous periodic readout and the normalized radial ODE mode. The bound includes equality at B=V/(32π²m²)=2|j|/p, with σ²=r^α and weighted density at most a constant times r^d. Instantiating the full Maxwell source and differentiating the readout require additional arguments.",
+    "scope": "For σ²=r^α and B=V/(32π²m²), the paired straight-Wilson finite-section vacuum is integrable, at least one after averaging, and continuous in real charge in both displayed regimes. Lean instantiates the zero-mean transverse Gaussian readout on the standard period-2π four-torus and admits jointly measurable continuous periodic readouts on arbitrary full cells. Equality at B=2|j|/p has weighted majorant C r^d. This sufficient-regime result concerns the vacuum. Open probes and charge differentiability require further arguments.",
     "lean": [
       "UV.HeatLinkMarks.wilson_lift_hs_upper",
       "UV.HeatLinkDeterminant.cap_matches_width",
       "UV.HeatLinkDeterminant.background_radial_cap",
       "UV.HeatLinkMarks.actual_hopping_budget",
-      "UV.HeatLinkMarks.joint_background_vacuum"
+      "UV.HeatLinkMarks.joint_background_vacuum",
+      "UV.HeatLinkMarks.vacuum_charge_law",
+      "UV.HeatLinkMaxwell.maxwell_vacuum"
     ]
   }
 }

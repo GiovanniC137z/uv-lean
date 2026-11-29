@@ -33,7 +33,7 @@ theorem chord_continuous (e : ℝ) {A : OSFourSpace → OSFourSpace} (hA : Conti
     fun_prop
   unfold chordPhase; fun_prop
 
-private theorem lift_entry_le {σ : ℝ} (hσ : 0<σ) (e : ℝ) (A : OSFourSpace → OSFourSpace)
+theorem lift_entry_le {σ : ℝ} (hσ : 0<σ) (e : ℝ) (A : OSFourSpace → OSFourSpace)
     (x v : OSFourSpace) (i j : Fin 4) : ‖liftedEntry σ e A x v i j‖ ≤ liftSize σ v := by
   rw [liftedEntry,norm_mul,chordPhase_norm,one_mul,←spinHS_norm hσ]
   exact PiLp.norm_apply_le (spinHS σ v) (i,j)

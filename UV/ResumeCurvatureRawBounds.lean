@@ -105,7 +105,7 @@ private theorem eval_integral_abs (n : ℕ) (i : ModeSlot n) :
     (by fun_prop : Measurable (fun x : ℝ => |x|)).aestronglyMeasurable]
   rfl
 
-private theorem ae_rawCommon_summable (n : ℕ) :
+theorem ae_rawCommon_summable (n : ℕ) :
     ∀ᵐ X ∂commonGaussian n,
       Summable fun i : ModeSlot n => rawRegularization i.1 * |X i| := by
   let w (i : ModeSlot n) := rawRegularization i.1

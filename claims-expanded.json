@@ -1309,10 +1309,21 @@
         "UV.HeatLinkMarks.hopping_adjoints",
         "UV.HeatLinkMarks.real_background_sections",
         "UV.HeatLinkMarks.vacuum_parameter",
-        "UV.HeatLinkMarks.joint_background_vacuum"
+        "UV.HeatLinkMarks.joint_background_vacuum",
+        "UV.HeatLinkDeterminant.chiral_vacuum_continuous",
+        "UV.HeatLinkMarks.fixed_vacuum_continuous",
+        "UV.HeatLinkMarks.vacuum_charge_law",
+        "UV.HeatLinkMarks.quartic_charge_vacuum",
+        "UV.HeatLinkMaxwell.transverse_mode",
+        "UV.HeatLinkMaxwell.polarization_mode",
+        "UV.HeatLinkMaxwell.harmonic_pair",
+        "UV.HeatLinkMaxwell.component_mean_zero",
+        "UV.HeatLinkMaxwell.field_smooth",
+        "UV.HeatLinkMaxwell.maxwell_vacuum",
+        "UV.HeatLinkDeterminant.chiral_basis_independent"
       ],
       "lean_projects": {},
-      "scope": "For each positive width on a locked Euclidean four-chart, the actual infinite sum of straight Wilson chords of a continuous real periodic connection defines two mass-normalized chiral L² operators. Lean proves their opposite adjoint relation, zero same-chirality entries, joint parameter measurability, and equality of the two integrated chiral square costs. Independent cutoff subspaces exhaust a positive determinant. Its logarithm is at most V/(32π²m²σ⁶) times (1+C exp(−c/σ²)) for σ≤1, uniformly in real charge and background. For a normalized positive radial mode satisfying the stated ODE and any probability law giving a jointly measurable continuous periodic readout at every positive depth, the actual determinant is jointly integrable with vacuum partition at least one when p>3α or at p=3α with B≤2|j|/p, including coefficient equality. The specific free Maxwell realization, continuity and differentiability assertions, open probes, and the Taylor-to-graph identification still need independent proofs.",
+      "scope": "For every positive width on a locked Euclidean four-chart, the real periodic Wilson heat hop has vanishing same-chirality blocks and opposite adjoints in the two off-diagonal slots. Its paired chiral finite sections converge to a positive basis-independent Gram determinant bounded by exp[V/(32π²m²σ⁶) (1+C exp(−c/σ²))] for σ≤1. For the normalized classical radial ODE mode and a jointly measurable continuous periodic readout, the averaged paired vacuum is finite, at least one and continuous for every real electric charge in both stated regimes, including equality of the coefficients. The standard period-2π torus is instantiated with the common Gaussian Maxwell product, zero constant mode, transverse polarizations, exact cross-depth mode covariance and simultaneous smooth harmonic readout at all positive depths. The quartic case constructs its strictly positive lowest mode. The ordinary trace-class Fredholm identification for the smooth full four-spin operator, the extensions to general torus Maxwell covariances, interacting open and source derivatives and the Taylor-to-graph identification remain open.",
       "statement_change": "new"
     },
     {
@@ -10661,13 +10672,15 @@
       "label": "eq:dualrev-uvheat-real-cond",
       "source_line": 9063,
       "status": "verified",
-      "scope": "In both stated sufficient regimes the actual straight-Wilson chiral determinant is integrable and has vacuum average at least one for a probability law with a jointly measurable continuous periodic readout and the normalized radial ODE mode. The bound includes equality at B=V/(32π²m²)=2|j|/p, with σ²=r^α and weighted density at most a constant times r^d. Instantiating the full Maxwell source and differentiating the readout require additional arguments.",
+      "scope": "For σ²=r^α and B=V/(32π²m²), the paired straight-Wilson finite-section vacuum is integrable, at least one after averaging, and continuous in real charge in both displayed regimes. Lean instantiates the zero-mean transverse Gaussian readout on the standard period-2π four-torus and admits jointly measurable continuous periodic readouts on arbitrary full cells. Equality at B=2|j|/p has weighted majorant C r^d. This sufficient-regime result concerns the vacuum. Open probes and charge differentiability require further arguments.",
       "lean": [
         "UV.HeatLinkMarks.wilson_lift_hs_upper",
         "UV.HeatLinkDeterminant.cap_matches_width",
         "UV.HeatLinkDeterminant.background_radial_cap",
         "UV.HeatLinkMarks.actual_hopping_budget",
-        "UV.HeatLinkMarks.joint_background_vacuum"
+        "UV.HeatLinkMarks.joint_background_vacuum",
+        "UV.HeatLinkMarks.vacuum_charge_law",
+        "UV.HeatLinkMaxwell.maxwell_vacuum"
       ]
     },
     {
