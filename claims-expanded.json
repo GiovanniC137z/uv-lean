@@ -748,10 +748,19 @@
         "UV.wilson_displaced_positive",
         "UV.wilson_first_weight_from_heat",
         "UV.wilson_charged_length",
-        "UV.wilson_mixed_photon_product"
+        "UV.wilson_mixed_photon_product",
+        "UV.wilson_charged_many_visit_bound",
+        "UV.wilson_charged_perpendicular_sum",
+        "UV.wilson_shared_charged_uniform",
+        "UV.wilson_length_marked_integral",
+        "UV.wilson_all_charged_graph_bound",
+        "UV.wilson_photon_budget_exact",
+        "UV.wilson_source_photon_sewing_iff",
+        "UV.WilsonCharacterRouting.joint_budget",
+        "UV.WilsonCharacterRouting.finite_of_source_photon"
       ],
       "lean_projects": {},
-      "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The full four-dimensional proper-time Fourier trace of the displaced charged inverse gives a bounded, strictly positive kernel K(h) on [1,2] and the length weight u(h)K(h). For positive-semidefinite Fourier covariances the absolute sum of n mixed-direction photon lines with arbitrary allowed endpoint lengths is at most (8B(D))ⁿ. Joint charged momentum estimates for general connected graphs after their common length integrations remain open.",
+      "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The full four-dimensional proper-time Fourier trace of the displaced charged inverse gives a bounded, strictly positive kernel K(h) on [1,2] and the length weight u(h)K(h). For positive-semidefinite Fourier covariances the absolute sum of n mixed-direction photon lines with arbitrary allowed endpoint lengths is at most (8B(D))ⁿ. Lean now bounds every charged loop with multiple visits uniformly in its shifts. At one visit the perpendicular sum is at most 106/(1+|m|), and the shared signed axial convolution is uniformly bounded at all offsets. The actual common length integral of any finite list of directed marks expands into the required smooth-window Fourier coefficients, including zero marks. Every constructed routed character term, including open lines, arbitrary restrictions on momenta, and mixed photon pairs, has full joint sum at most C(8B(D))ⁿ. The one-visit contraction with the computed weight uK is finite exactly when this B(D) is finite. Matching every term of the interacting functional’s graph expansion, with its spin and combinatorial factors, to these routings is still open.",
       "statement_change": "new"
     },
     {
@@ -775,10 +784,15 @@
         "UV.wilson_charged_length_mass",
         "UV.wilson_source_one_visit_iff",
         "UV.wilson_boundary_transfer_tip",
-        "UV.wilson_source_boundary_one_visit_iff"
+        "UV.wilson_source_boundary_one_visit_iff",
+        "UV.wilson_visited_matrix_positive",
+        "UV.wilson_visited_matrix_budget",
+        "UV.WilsonCharacterRouting.marked_return_finite",
+        "UV.WilsonCharacterRouting.depth_finite_of_moment",
+        "UV.WilsonCharacterRouting.finite_of_source_contact"
       ],
       "lean_projects": {},
-      "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The bound for arbitrary connected charged graphs still needs a joint construction.",
+      "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The actual matrix on the four unit axes is positive semidefinite and has exactly this budget. Every constructed routed character term is finite under the stated moment condition and for the derived marked-return law. Finiteness of the single-visit witness implies finiteness of all these terms at the same photon order. Identification of the complete diagram expansion of the interacting action remains open.",
       "statement_change": "new"
     },
     {
@@ -10207,27 +10221,21 @@
     {
       "label": "eq:uvpeW-budget",
       "source_line": 4560,
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.wilson_segment_formula",
-        "UV.wilson_segment_opposite",
-        "UV.wilson_length_response_pos",
-        "UV.wilson_length_high_frequency",
+        "UV.wilson_photon_budget_exact",
+        "UV.wilson_source_photon_sewing_iff",
         "UV.wilson_length_two_sided",
-        "UV.wilson_length_sewing_iff",
-        "UV.wilson_heat_four_lattice",
-        "UV.wilson_displaced_positive",
-        "UV.wilson_first_weight_from_heat",
-        "UV.wilson_charged_length",
-        "UV.wilson_mixed_photon_product"
+        "UV.WilsonCharacterRouting.joint_budget",
+        "UV.WilsonCharacterRouting.finite_of_source_photon"
       ],
-      "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The full four-dimensional proper-time Fourier trace of the displaced charged inverse gives a bounded, strictly positive kernel K(h) on [1,2] and the length weight u(h)K(h). For positive-semidefinite Fourier covariances the absolute sum of n mixed-direction photon lines with arbitrary allowed endpoint lengths is at most (8B(D))ⁿ. Joint charged momentum estimates for general connected graphs after their common length integrations remain open."
+      "scope": "The displayed B(D) equals the complete positive four-axis sum over nonzero photon momenta using the diagonal matrix readouts and the exact (1+pⱼ²)⁻¹ weights. Its finiteness is equivalent to finiteness of the reduced single-contact contraction computed with uK. For a positive-semidefinite covariance it gives a joint finite bound at every constructed routed character term. The broader graph-enumeration claim is tracked under the parent proposition."
     },
     {
       "label": "eq:uvpeW-depth",
       "source_line": 4660,
       "status": "verified",
-      "scope": "On a positive shared interval the combined harmonic and Dirichlet kernels give the projected visit covariance on any two unit transverse readouts at nonzero momentum. Uniform double sampling gives the triangular distance law, its exact closed form at positive z, its value 1 at zero momentum argument and its unit limit as the interval shrinks. The upper and lower bounds by constants times (1+Lz)⁻¹ are uniform in L and z. For one boundary and one visit the single harmonic transfer is (1−exp(−Lz))/(Lz) for L,z>0, lies between exp(−Lz) and 1, and tends to 1 as L tends to zero from above.",
+      "scope": "On a positive shared interval the combined harmonic and Dirichlet kernels give the projected visit covariance on any two unit transverse readouts at nonzero momentum. Uniform double sampling gives the triangular distance law, its exact closed form at positive z, its value 1 at zero momentum argument and its unit limit as the interval shrinks. The upper and lower bounds by constants times (1+Lz)⁻¹ are uniform in L and z. For one boundary and one visit the single harmonic transfer is (1−exp(−Lz))/(Lz) for L,z>0, lies between exp(−Lz) and 1, and tends to 1 as L tends to zero from above. Its full complex matrix on the four unit directions is a nonnegative scalar multiple of the transverse Gram matrix and has precisely the sharp depth budget.",
       "lean": [
         "UV.wilson_interval_distance",
         "UV.wilson_visit_green",
@@ -10239,7 +10247,9 @@
         "UV.wilson_visit_tip_limit",
         "UV.wilson_boundary_transfer_formula",
         "UV.wilson_boundary_transfer_range",
-        "UV.wilson_boundary_transfer_tip"
+        "UV.wilson_boundary_transfer_tip",
+        "UV.wilson_visited_matrix_positive",
+        "UV.wilson_visited_matrix_budget"
       ]
     },
     {

@@ -30,7 +30,7 @@ theorem wilson_visit_factor_bounds {L z : ℝ} (hL : 0≤L) (hz : 0≤z) :
     exact ⟨exp_le_one_iff.mpr (by norm_num),by norm_num⟩
   · simpa only [wilsonVisitFactor,if_neg h.ne'] using wilson_visit_reciprocal_bounds h hz
 
-private theorem shell_reciprocal_sum {a : ℝ} (ha : 0<a) :
+theorem wilson_shell_reciprocal_sum {a : ℝ} (ha : 0<a) :
     (∑' n : ℕ, ENNReal.ofReal (1/(1+(a*((n:ℝ)+1))^2))) ≤ ENNReal.ofReal (2/a) := by
   let u := fun n : ℕ => (1+a*n)⁻¹
   have hpos (n : ℕ) : 0 < 1+a*n := by positivity
@@ -95,7 +95,7 @@ theorem wilson_slice_upper {L : ℝ} (hL : 0<L) :
       have hp := hj n
       field_simp
       ring
-    _ ≤ ENNReal.ofReal 39 * ENNReal.ofReal (2/√L) := mul_le_mul_left' (shell_reciprocal_sum (sqrt_pos.mpr hL)) _
+    _ ≤ ENNReal.ofReal 39 * ENNReal.ofReal (2/√L) := mul_le_mul_left' (wilson_shell_reciprocal_sum (sqrt_pos.mpr hL)) _
     _ = _ := by
       rw [←ENNReal.ofReal_mul (by norm_num)]
       congr 1

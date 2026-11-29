@@ -1295,3 +1295,14 @@ import UV.ContinueWilsonVisitInverse
 import UV.ContinueWilsonVisitMixedSewing
 import UV.ContinueWilsonVisitSource
 import UV.ContinueWilsonVisitTraceLimit
+import UV.ContinueWilsonCharacterRouting
+import UV.ContinueWilsonChargedConvolution
+import UV.ContinueWilsonChargedGraph
+import UV.ContinueWilsonChargedLoops
+import UV.ContinueWilsonChargedShared
+import UV.ContinueWilsonChargedSlice
+import UV.ContinueWilsonGraphCriterion
+import UV.ContinueWilsonGraphDepth
+import UV.ContinueWilsonLengthFourier
+import UV.ContinueWilsonMarkCharacters
+import UV.ContinueWilsonVisitedMatrix
