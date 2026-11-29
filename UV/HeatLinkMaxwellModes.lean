@@ -58,7 +58,7 @@ theorem frequency_norm (k : MeanZeroMode) : ‖phaseVector k‖=latticeFrequency
 private theorem frequency_ge_one (k : MeanZeroMode) : 1≤latticeFrequency k :=
   (Nat.one_le_cast.mpr (Nat.pos_of_ne_zero (latticeHeight_ne_zero k.2))).trans (latticeHeight_le_latticeFrequency k)
 
-private theorem component_weight (k : MeanZeroMode) (u : UnitVector OSFourSpace) (a : Fin 4) :
+theorem component_weight (k : MeanZeroMode) (u : UnitVector OSFourSpace) (a : Fin 4) :
     |compressedMaxwellWeight (fun _ => 1) (phaseVector k) u a|≤1 := by
   let L := (ℝ ∙ phaseVector k)ᗮ
   have hc : |(L.starProjection u.val) a|≤1 := (PiLp.norm_apply_le _ a).trans

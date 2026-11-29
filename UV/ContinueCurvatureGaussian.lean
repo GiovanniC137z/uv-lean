@@ -176,10 +176,10 @@ private theorem jointSample_measurable {n : ℕ} (ℓ : ℝ) :
 private def readoutWeight {n : ℕ} (ℓ : ℝ) (φ : ReadoutTests n) (i : ModeSlot n) : ℝ :=
   sqrt (2 * curvatureCovariance ℓ i.1) * modeTestPair i.1 (φ i.2.1 i.2.2)
 
-private def readoutSlots {n : ℕ} (Λ : ℝ) : Finset (ModeSlot n) :=
+def readoutSlots {n : ℕ} (Λ : ℝ) : Finset (ModeSlot n) :=
   (retainedModes Λ).product Finset.univ
 
-private theorem readoutSlots_cofinal {n : ℕ} :
+theorem readoutSlots_cofinal {n : ℕ} :
     Tendsto (readoutSlots (n := n)) atTop atTop := by
   refine tendsto_atTop.mpr fun s => eventually_atTop.mpr ⟨∑ i ∈ s, latticeFrequency i.1, ?_⟩
   intro Λ hΛ i hi
@@ -231,7 +231,7 @@ private theorem rescaleFactor_bound (ℓ : ℝ) (k : MeanZeroMode) :
   apply (sqrt_le_left zero_le_two).2
   linarith [(mode_covariance_le_boundary ℓ k).trans hc]
 
-private theorem modeTestPair_bound (k : MeanZeroMode) (ψ : SchwartzTest) :
+theorem modeTestPair_bound (k : MeanZeroMode) (ψ : SchwartzTest) :
     |modeTestPair k ψ| ≤
       (‖testPeriodicPair (ellipticTestCube ψ)‖ * sqrt 2) * rawRegularization k := by
   let A := (1 + latticeFrequency k ^ 2)^3
