@@ -1288,3 +1288,10 @@ import UV.ContinueWilsonVisitResponse
 import UV.ContinueWilsonVisitSharpSlice
 import UV.ContinueWilsonVisitSlice
 import UV.ContinueWilsonVisitTorus
+import UV.ContinueWilsonVisitBoundaryTransfer
+import UV.ContinueWilsonVisitChargedTrace
+import UV.ContinueWilsonVisitHeat
+import UV.ContinueWilsonVisitInverse
+import UV.ContinueWilsonVisitMixedSewing
+import UV.ContinueWilsonVisitSource
+import UV.ContinueWilsonVisitTraceLimit
