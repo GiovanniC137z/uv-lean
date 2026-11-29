@@ -2980,9 +2980,16 @@
       "UV.wilson_free_vacuum_summable",
       "UV.wilson_zero_photon_product_limit",
       "UV.wilson_free_vacuum_bounds",
-      "UV.wilson_zero_photon_partition"
+      "UV.wilson_zero_photon_partition",
+      "UV.wilson_wiener_reciprocal_window",
+      "UV.wilson_free_hop_wiener_series",
+      "UV.WilsonWiener.physical_hop_extension",
+      "UV.WilsonWiener.Represents.coefficient_bound",
+      "UV.WilsonWiener.high_inverse",
+      "UV.WilsonWiener.physical_high_mode_coefficients",
+      "UV.WilsonWiener.low_modes_finite"
     ],
-    "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The stronger length Fourier algebra norms, the interacting determinant product formula and graph identification at fixed g=1 remain open."
+    "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The length Fourier estimates for the inverse and its remainder hold for all sufficiently large principal symbols, with only a finite set of exceptional charged momenta. The low-mode length Fourier estimate, the zero-photon weight in that algebra, the interacting determinant product formula and graph identification at fixed g=1 remain open."
   },
   "prop:g5N-fibre": {
     "status": "partial",
@@ -2993,6 +3000,24 @@
       "UV.ChargedBridge.charged_mode_short_return",
       "UV.ChargedBridge.duration_wilson_budget",
       "UV.ChargedBridge.charged_mode_normalized_wilson"
+    ]
+  },
+  "thm:g5M-Dirac": {
+    "status": "partial",
+    "scope": "At finite carrier and normal cutoff, the hidden matrix has zero upper-left inverse block and determinant (−1)^dim H |det H|² for every visited background. Its Schur complement is D₀+P†VP with P=CH⁻¹J, and the full determinant factors even when the reduced determinant vanishes. Convergence of the prescribed readout implies convergence of this reduced operator at fixed carrier cutoff. For the diagonal Poisson readout the exact matrix entry has both exponential end factors. On the full charged lattice the sum of the dressed Dirac line norms is bounded by Cₘ(1+L⁻³), and the two-ended shifted majorant gains exp(−L|p|/2) for each photon transfer. Momentum balance at a vector vertex makes a routing injective in its matter momenta, including external ports. For I internal lines, the product majorant integrates against one finite positive-depth law with a finite inverse moment of order 3I near zero. Full Wick graph identification and construction, analyticity and strict real-charge positivity of the random continuum Fredholm determinant remain open.",
+    "lean": [
+      "UV.ChargedDirichlet.hidden_inverse",
+      "UV.ChargedDirichlet.hidden_determinant",
+      "UV.ChargedDirichlet.induced_boundary",
+      "UV.ChargedDirichlet.parent_determinant",
+      "UV.ChargedDirichlet.regulator_limit",
+      "UV.ChargedDirichlet.vector_vertex",
+      "UV.ChargedDirichlet.visited_dirac_norm",
+      "UV.ChargedDirichlet.dirac_line_sum",
+      "UV.ChargedDirichlet.shifted_line_sum",
+      "UV.ChargedDirichlet.matter_injective",
+      "UV.ChargedDirichlet.routing_sum",
+      "UV.ChargedDirichlet.routing_shared_depth"
     ]
   }
 }

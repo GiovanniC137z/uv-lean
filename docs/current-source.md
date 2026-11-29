@@ -34,7 +34,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:g5W-smooth](../paper/current/UV.tex#L5132) | pending |
 | [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | pending |
 | [thm:g5-curv-induced](../paper/current/UV.tex#L5455) | pending |
-| [thm:g5M-Dirac](../paper/current/UV.tex#L5594) | pending |
+| [thm:g5M-Dirac](../paper/current/UV.tex#L5594) | partial |
 | [cor:g5R-induced-Dirac](../paper/current/UV.tex#L5897) | pending |
 | [prop:g5N-fibre](../paper/current/UV.tex#L6187) | partial |
 | [thm:uv-normal-word](../paper/current/UV.tex#L6612) | pending |
@@ -241,6 +241,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:uvpeW-relative-det](../paper/current/UV.tex#L4899) | partial |
 | [eq:g5W-exact-free](../paper/current/UV.tex#L4967) | verified |
 | [eq:g5W-Wiener](../paper/current/UV.tex#L5023) | partial |
+| [eq:g5M-induced](../paper/current/UV.tex#L5580) | partial |
 | [eq:g5N-bridge](../paper/current/UV.tex#L6124) | verified |
 | [eq:g5N-moment](../paper/current/UV.tex#L6137) | verified |
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |

@@ -1324,3 +1324,7 @@ import UV.RadialSingletEigenTrace
 import UV.RealPoleMatrixNorm
 import UV.WilsonPowerDepth
 import UV.ChargedBridgeWilson
+import UV.RadialSingletTrialTrace
+import UV.WilsonWienerModes
+import UV.ChargedDirichletReadout
+import UV.ChargedDirichletRouting

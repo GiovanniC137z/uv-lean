@@ -1447,9 +1447,16 @@
       "UV.wilson_raw_hop_norm",
       "UV.wilson_free_propagator_norm",
       "UV.wilson_physical_free_bound",
-      "UV.wilson_physical_free_remainder"
+      "UV.wilson_physical_free_remainder",
+      "UV.wilson_wiener_reciprocal_window",
+      "UV.wilson_free_hop_wiener_series",
+      "UV.WilsonWiener.physical_hop_extension",
+      "UV.WilsonWiener.Represents.coefficient_bound",
+      "UV.WilsonWiener.high_inverse",
+      "UV.WilsonWiener.physical_high_mode_coefficients",
+      "UV.WilsonWiener.low_modes_finite"
     ],
-    "scope": "For allowed lengths, the operator norm of the inverse at each real h is bounded by (m+4w)/(m pₖ), and subtracting pₖ⁻¹I gives a uniform C/pₖ² bound. The full claim controls the sum of the norms of the Fourier coefficients in h. Its Wiener algebra estimate requires further verification."
+    "scope": "At each allowed length, the inverse and its difference from the reference inverse obey the pointwise estimates at every charged momentum. For the four common lengths Lean constructs a periodic reciprocal window, sums the original eight signed spin hops, and identifies their absolutely convergent series with the physical hop on [1,2]⁴. For a common coefficient budget B and positive pₖ≥2B the actual Haar Fourier coefficient norms sum to at most 2/pₖ for the inverse and 2B/pₖ² for the remainder. Lean proves the exceptional set is finite for m>0 and w≥0. The uniform Wiener estimate for the inverse on that finite set remains open."
   },
   "eq:uvpeW-relative-det": {
     "status": "partial",
@@ -1489,7 +1496,7 @@
   },
   "eq:seven-radial-cycle-uv": {
     "status": "partial",
-    "scope": "For d > 2, a two-sided singlet normal heat trace of order t⁻² at short times and a bounded upper tail give uniform two-sided bounds proportional to (1+z)^(2−d) for the full positive one-mark proper-time integral at every squared base momentum z ≥ 0. Lean sums the powers of these integrals on the complete four-dimensional lattice. At fixed integer j ≥ 1 their sum is finite exactly when j(d−2) > 2. At d = 4 this is equivalent to j ≥ 2. At equality the cube-cutoff lattice sum has explicit two-sided logarithmic bounds. Lean constructs smooth unit annular tests in 248 r^247 dr, checks their inverse-square multiplication and exact rescaled kinetic energy, proves resolvent Jensen for a positive spectral law, and bounds positive diagonal slot trace powers above and below using a complete orthonormal eigenbasis. Identifying the radial Neumann resolvent and its form with these quantities and deriving the absolute bounds for sewn photon graphs remain open.",
+    "scope": "For d > 2, a two-sided singlet normal heat trace of order t⁻² at short times and a bounded upper tail give uniform two-sided bounds proportional to (1+z)^(2−d) for the full positive one-mark proper-time integral at every squared base momentum z ≥ 0. Lean sums the powers of these integrals on the complete four-dimensional lattice. At fixed integer j ≥ 1 their sum is finite exactly when j(d−2) > 2. At d = 4 this is equivalent to j ≥ 2. At equality the cube-cutoff lattice sum has explicit two-sided logarithmic bounds. Lean constructs smooth unit annular tests in 248 r^247 dr, checks their inverse-square multiplication and exact rescaled kinetic energy, proves resolvent Jensen for a positive spectral law, and bounds positive diagonal slot trace powers above and below using a complete orthonormal eigenbasis. The annuli at radius 1/(2√rate) give a single positive lower constant for every rate ≥ 1 when the spectral first moment agrees with the actual rescaled kinetic form. The resulting diagonal slot trace lower bound has exponent j(2−d). Identifying the radial Neumann resolvent and its form with these quantities and deriving the absolute bounds for sewn photon graphs remain open.",
     "lean": [
       "UV.RadialSinglet.gamma_mode_mass",
       "UV.RadialSinglet.latticePower_mass",
@@ -1505,7 +1512,9 @@
       "UV.RadialSinglet.annular_resolvent_lower",
       "UV.RadialSinglet.cycle_spectral_power_lower",
       "UV.RadialSinglet.summable_eigen_powers",
-      "UV.RadialSinglet.unit_rayleigh_le_trace_power"
+      "UV.RadialSinglet.unit_rayleigh_le_trace_power",
+      "UV.RadialSinglet.uniform_annular_rayleigh",
+      "UV.RadialSinglet.slot_trace_power_lower"
     ]
   },
   "eq:g5N-moment": {
@@ -1529,6 +1538,18 @@
       "UV.ChargedBridge.duration_positive",
       "UV.ChargedBridge.duration_finite",
       "UV.ChargedBridge.short_clock_return_bounds"
+    ]
+  },
+  "eq:g5M-induced": {
+    "status": "partial",
+    "scope": "At finite carrier and normal cutoff, the hidden matrix has zero upper-left inverse block and determinant (−1)^dim H |det H|² for every visited background. Its Schur complement is D₀+P†VP with P=CH⁻¹J, and the full determinant factors even when the reduced determinant vanishes. Convergence of the prescribed readout implies convergence of this reduced operator at fixed carrier cutoff. For the diagonal Poisson readout the exact matrix entry has both exponential end factors. The regulated normal elliptic problem and removal of the carrier cutoff in the interacting source are separate steps.",
+    "lean": [
+      "UV.ChargedDirichlet.hidden_inverse",
+      "UV.ChargedDirichlet.hidden_determinant",
+      "UV.ChargedDirichlet.induced_boundary",
+      "UV.ChargedDirichlet.parent_determinant",
+      "UV.ChargedDirichlet.regulator_limit",
+      "UV.ChargedDirichlet.vector_vertex"
     ]
   }
 }
