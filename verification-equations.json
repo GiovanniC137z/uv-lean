@@ -1790,11 +1790,13 @@
   },
   "eq:dualrev-uvheat-real-cond": {
     "status": "verified",
-    "scope": "For the stated sufficient regimes the deterministic majorant derived from the Gaussian squared-kernel estimate is integrable under the positive angular ODE profile. At equality of both the exponents and the coefficients its density is bounded by a constant times r^d. The coefficient is V/(32π²m²) when σ²=r^α. Necessity and the additional assertions of the finite-coupling theorem are separate.",
+    "scope": "In both stated sufficient regimes the actual straight-Wilson chiral determinant is integrable and has vacuum average at least one for a probability law with a jointly measurable continuous periodic readout and the normalized radial ODE mode. The bound includes equality at B=V/(32π²m²)=2|j|/p, with σ²=r^α and weighted density at most a constant times r^d. Instantiating the full Maxwell source and differentiating the readout require additional arguments.",
     "lean": [
       "UV.HeatLinkMarks.wilson_lift_hs_upper",
       "UV.HeatLinkDeterminant.cap_matches_width",
-      "UV.HeatLinkDeterminant.background_radial_cap"
+      "UV.HeatLinkDeterminant.background_radial_cap",
+      "UV.HeatLinkMarks.actual_hopping_budget",
+      "UV.HeatLinkMarks.joint_background_vacuum"
     ]
   }
 }

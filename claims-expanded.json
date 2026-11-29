@@ -1302,10 +1302,17 @@
         "UV.HeatLinkMarks.wilson_lift_hs_lower",
         "UV.HeatLinkDeterminant.chiral_sections",
         "UV.HeatLinkDeterminant.cap_matches_width",
-        "UV.HeatLinkDeterminant.background_radial_cap"
+        "UV.HeatLinkDeterminant.background_radial_cap",
+        "UV.HeatLinkMarks.endpoint_skew",
+        "UV.HeatLinkMarks.endpoint_same",
+        "UV.HeatLinkMarks.integrated_half",
+        "UV.HeatLinkMarks.hopping_adjoints",
+        "UV.HeatLinkMarks.real_background_sections",
+        "UV.HeatLinkMarks.vacuum_parameter",
+        "UV.HeatLinkMarks.joint_background_vacuum"
       ],
       "lean_projects": {},
-      "scope": "For the actual normalized four-dimensional spin heat kernel on a locked Euclidean chart, the squared Hilbert–Schmidt norm integrated over one lift is 1/(16π²σ⁶). A full period-cell sum over all Gaussian lifts with arbitrary real straight Wilson phases obeys the upper bound V/(16π²σ⁶) times (1+C exp(−c/σ²)), uniformly in charge and background. The charge-independent diagonal survives with an error of the same relative order. A skew chiral Hilbert–Schmidt hopping block has a positive Fredholm limit bounded by the exponential of its squared block norm. The deterministic determinant majorant with B=V/(32π²m²) is integrable against the positive classical radial mode for p>3α and for p=3α with B≤2|j|/p, including equality. The identification of the full Wilson operator with these blocks, its measurable Maxwell realization, coupling and source regularity and the Taylor-to-graph identification are still open.",
+      "scope": "For each positive width on a locked Euclidean four-chart, the actual infinite sum of straight Wilson chords of a continuous real periodic connection defines two mass-normalized chiral L² operators. Lean proves their opposite adjoint relation, zero same-chirality entries, joint parameter measurability, and equality of the two integrated chiral square costs. Independent cutoff subspaces exhaust a positive determinant. Its logarithm is at most V/(32π²m²σ⁶) times (1+C exp(−c/σ²)) for σ≤1, uniformly in real charge and background. For a normalized positive radial mode satisfying the stated ODE and any probability law giving a jointly measurable continuous periodic readout at every positive depth, the actual determinant is jointly integrable with vacuum partition at least one when p>3α or at p=3α with B≤2|j|/p, including coefficient equality. The specific free Maxwell realization, continuity and differentiability assertions, open probes, and the Taylor-to-graph identification still need independent proofs.",
       "statement_change": "new"
     },
     {
@@ -10654,11 +10661,13 @@
       "label": "eq:dualrev-uvheat-real-cond",
       "source_line": 9063,
       "status": "verified",
-      "scope": "For the stated sufficient regimes the deterministic majorant derived from the Gaussian squared-kernel estimate is integrable under the positive angular ODE profile. At equality of both the exponents and the coefficients its density is bounded by a constant times r^d. The coefficient is V/(32π²m²) when σ²=r^α. Necessity and the additional assertions of the finite-coupling theorem are separate.",
+      "scope": "In both stated sufficient regimes the actual straight-Wilson chiral determinant is integrable and has vacuum average at least one for a probability law with a jointly measurable continuous periodic readout and the normalized radial ODE mode. The bound includes equality at B=V/(32π²m²)=2|j|/p, with σ²=r^α and weighted density at most a constant times r^d. Instantiating the full Maxwell source and differentiating the readout require additional arguments.",
       "lean": [
         "UV.HeatLinkMarks.wilson_lift_hs_upper",
         "UV.HeatLinkDeterminant.cap_matches_width",
-        "UV.HeatLinkDeterminant.background_radial_cap"
+        "UV.HeatLinkDeterminant.background_radial_cap",
+        "UV.HeatLinkMarks.actual_hopping_budget",
+        "UV.HeatLinkMarks.joint_background_vacuum"
       ]
     },
     {

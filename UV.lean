@@ -1348,3 +1348,4 @@ import UV.HeatLinkPhaseLower
 import UV.HeatLinkBackgroundDepth
 import UV.HeatLinkChiralDeterminant
 import UV.HeatLinkSpectralDeficit
+import UV.HeatLinkJointVacuum

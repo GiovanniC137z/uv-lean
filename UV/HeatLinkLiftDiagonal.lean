@@ -8,12 +8,17 @@ open MeasureTheory Real Set Filter
 open scoped ENNReal RealInnerProductSpace Topology
 namespace UV.HeatLinkMarks
 
-theorem lift_sum (b : NormalReciprocalBasis) {σ : ℝ} (hσ : 0<σ) (z : OSFourSpace) :
-    Summable (fun k : NormalReciprocalLattice b => liftSize σ ((k:OSFourSpace)+z)) := by
+theorem uniform_lift_sum (b : NormalReciprocalBasis) {σ : ℝ} (hσ : 0<σ) :
+    ∃ D : ℝ, 0≤D ∧ ∀ z : OSFourSpace,
+    let f := fun k : NormalReciprocalLattice b => liftSize σ ((k:OSFourSpace)+z)
+    Summable f ∧ (∑' k, f k)≤D := by
   let a := (4*σ^2)⁻¹
   let C := ((4*π*σ^2)^2*σ^2)⁻¹
   have ha : 0<a := by dsimp [a]; positivity
-  obtain ⟨_,_,H⟩ := normal_lattice_exponential_shifts b (a := 1) zero_lt_one
+  obtain ⟨B,hB,H⟩ := normal_lattice_exponential_shifts b (a := 1) zero_lt_one
+  have hC : 0≤C := by dsimp [C]; positivity
+  refine ⟨(C*exp a⁻¹)*B,mul_nonneg (mul_nonneg hC (exp_pos _).le) hB,?_⟩
+  intro z f
   let g := fun k : OSFourSpace => exp (-1*‖k+z‖)
   have hm : Measurable g := by dsimp [g]; fun_prop
   have hi : Integrable (fun k : NormalReciprocalLattice b => g k) Measure.count :=
@@ -21,21 +26,33 @@ theorem lift_sum (b : NormalReciprocalBasis) {σ : ℝ} (hσ : 0<σ) (z : OSFour
   have hsum := integrable_count_iff.mp hi
   have hg (k : NormalReciprocalLattice b) : ‖g k‖=g k := Real.norm_of_nonneg (exp_pos _).le
   simp_rw [hg] at hsum
-  apply (hsum.mul_left (C*exp a⁻¹)).of_nonneg_of_le
-  · intro k; exact div_nonneg (mul_nonneg (norm_nonneg _) (density_pos hσ _).le) (sq_nonneg _)
-  intro k
-  let x := ‖(k:OSFourSpace)+z‖
-  have h : 2*x ≤ a*x^2 + a⁻¹ := by
-    apply (le_of_mul_le_mul_left (a := a) _ ha)
-    nlinarith [sq_nonneg (a*x-1),mul_inv_cancel₀ ha.ne']
-  have hx := (le_add_of_nonneg_right zero_le_one : x≤x+1).trans (Real.add_one_le_exp x)
-  have h₁ := mul_le_mul_of_nonneg_right hx (exp_pos (-a*x^2)).le
-  rw [←exp_add] at h₁
-  have h₂ : exp (x+ -a*x^2) ≤ exp a⁻¹*exp (-1*x) := by rw [←exp_add]; exact exp_le_exp.mpr (by linarith)
-  calc
-    liftSize σ ((k:OSFourSpace)+z) = C*(x*exp (-a*x^2)) := by rw [liftSize,density_eq]; dsimp [x,a,C]; ring
-    _ ≤ C*(exp a⁻¹*exp (-1*x)) := mul_le_mul_of_nonneg_left (h₁.trans h₂) (by dsimp [C]; positivity)
-    _ = _ := by dsimp only [x,g]; ring
+  have hpt (k : NormalReciprocalLattice b) : f k ≤ (C*exp a⁻¹)*g k := by
+    let x := ‖(k:OSFourSpace)+z‖
+    have h : 2*x ≤ a*x^2 + a⁻¹ := by
+      apply (le_of_mul_le_mul_left (a := a) _ ha)
+      nlinarith [sq_nonneg (a*x-1),mul_inv_cancel₀ ha.ne']
+    have hx := (le_add_of_nonneg_right zero_le_one : x≤x+1).trans (Real.add_one_le_exp x)
+    have h₁ := mul_le_mul_of_nonneg_right hx (exp_pos (-a*x^2)).le
+    rw [←exp_add] at h₁
+    have h₂ : exp (x+ -a*x^2) ≤ exp a⁻¹*exp (-1*x) := by rw [←exp_add]; exact exp_le_exp.mpr (by linarith)
+    calc
+      liftSize σ ((k:OSFourSpace)+z) = C*(x*exp (-a*x^2)) := by rw [liftSize,density_eq]; dsimp [x,a,C]; ring
+      _ ≤ C*(exp a⁻¹*exp (-1*x)) := mul_le_mul_of_nonneg_left (h₁.trans h₂) (by dsimp [C]; positivity)
+      _ = _ := by dsimp only [x,g]; ring
+
+  have hmajor := hsum.mul_left (C*exp a⁻¹)
+  have hs := hmajor.of_nonneg_of_le (fun k => div_nonneg (mul_nonneg (norm_nonneg _) (density_pos hσ _).le) (sq_nonneg _)) hpt
+  refine ⟨hs,(hs.tsum_le_tsum hpt hmajor).trans ?_⟩
+  rw [tsum_mul_left]
+  have hbase := integral_countable' hi
+  simp only [measureReal_def,Measure.count_singleton,ENNReal.toReal_one,one_smul] at hbase
+  rw [←hbase]
+  apply mul_le_mul_of_nonneg_left _ (mul_nonneg hC (exp_pos _).le)
+  exact (integral_map measurable_subtype_coe.aemeasurable hm.aestronglyMeasurable).symm.trans_le (H z).2
+
+theorem lift_sum (b : NormalReciprocalBasis) {σ : ℝ} (hσ : 0<σ) (z : OSFourSpace) :
+    Summable (fun k : NormalReciprocalLattice b => liftSize σ ((k:OSFourSpace)+z)) :=
+  ((uniform_lift_sum b hσ).choose_spec.2 z).1
 
 private theorem finite_diagonal {I E : Type*} [DecidableEq I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (v : I → E) (S : Finset I) :
