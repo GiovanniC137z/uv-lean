@@ -52,7 +52,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | pending |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | pending |
-| [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | pending |
+| [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | partial |
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | pending |
 | [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | pending |
 | [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | pending |

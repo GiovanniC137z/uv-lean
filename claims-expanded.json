@@ -165,10 +165,14 @@
         "UV.ChargedBridge.charged_bump_spectral_energy",
         "UV.ChargedBridge.charged_weighted_trace",
         "UV.ChargedBridge.charged_weighted_heat",
-        "UV.ChargedBridge.charged_collar_operators"
+        "UV.ChargedBridge.charged_collar_operators",
+        "UV.HeatLinkDeterminant.relative_free_symbol_det",
+        "UV.HeatLinkDeterminant.full_spin_product",
+        "UV.HeatLinkDeterminant.radialVacuumLog_envelopes",
+        "UV.HeatLinkDeterminant.physical_charged_collar"
       ],
       "lean_projects": {},
-      "scope": "For every signed nonzero angular charge the real quartic metric form is conjugated on its full smooth core to the singular radial Schrödinger form. Its Friedrichs closure has the explicit Green inverse. The real eigenmodes lift to a complete complex Hilbert basis with the same radial densities. Lean constructs the spectral heat operator and its determinant-weighted product on the whole complex radial space from the stated radial weight envelopes. It proves the squared Hilbert–Schmidt logarithmic upper bound and operator-norm logarithmic lower bound of order t^(-1/3)(1+|log t|)^4, including the energy identity for the actual supported bump. Every nonzero positive preparation presented by a Hilbert–Schmidt square root has a finite strictly positive weighted trace at each positive time. The model-specific derivation of the determinant envelopes and of all bare-graph bounds from the same electromagnetic source remains open.",
+      "scope": "For each signed nonzero angular charge the explicit Green operator is the weak inverse of the actual quartic radial Friedrichs closure. The complex radial basis and heat operator are constructed. On any full four-dimensional reciprocal lattice Lean takes the determinant of the mass-normalized free spin symbol on the sector plane and proves convergence of the full spin product. Its exact small-depth asymptotic supplies both radial envelopes. For the resulting actual multiplier r^(-N) Z₀(r), each N ≥ 0, Lean constructs the bounded weighted heat map, proves square summability of its columns and the upper Hilbert–Schmidt and lower operator logarithmic bounds of order t^(-1/3)(1+|log t|)^4. Every nonzero positive preparation represented by a Hilbert–Schmidt square root has a finite strictly positive weighted trace at each t > 0. Derivation of the fixed-depth majorants for every bare graph of the interacting electromagnetic source remains open.",
       "statement_change": "new"
     },
     {
@@ -1233,10 +1237,16 @@
       "title_tex": "Free vacuum and simultaneous short durations",
       "source_line": 8950,
       "statement_tex": "The common free normalization in \\eqref{eq:s6-tilted-depth-law}\nis finite exactly when \\(p>2\\alpha\\). In this range every fixed\nbare graph of the specified electromagnetic action at fixed external\nFourier modes is absolutely\nsummable on the full momentum lattice. More quantitatively, restrict\nthe common charged lapse by \\(r^\\alpha<\\eta\\le1\\), the Schwinger\ntimes of any subset \\(E\\) of the sewn photons by\n\\(0<s_i<\\delta_i\\le1\\), and the largest internal momentum norm by\n\\(\\max|k_{\\rm int}|>R\\), \\(R\\ge0\\). The unnormalized absolute\ncontribution on this region satisfies\n\\begin{equation}\n \\mathcal A^{\\rm abs}_G(\\eta,\\boldsymbol\\delta;R)\n \\le C(1+R)^{-M}e^{-c\\eta^{-p/\\alpha}}\n       \\prod_{i\\in E}\\delta_i\n \\label{eq:dualrev-uvheat-tail}\n\\end{equation}\nfor each fixed \\(M>0\\) and \\(0<c<A_j\\). The constant may depend on\nthe graph, volume, probes, \\(c,M\\) and the action data. The same\nestimate with the momentum restriction omitted holds without the\nfactor \\((1+R)^{-M}\\).",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.HeatLinkDeterminant.profile_limit",
+        "UV.HeatLinkDeterminant.profile_integral_value",
+        "UV.HeatLinkDeterminant.lattice_profile_limit",
+        "UV.HeatLinkDeterminant.free_log_physical_volume",
+        "UV.HeatLinkDeterminant.full_spin_product"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For any full reciprocal four-lattice the full mass-normalized zero-field determinant converges at every positive width. In the physical volume convention Lean derives the exact leading coefficient V/(192π²) multiplying σ⁻⁴ L³, including spin multiplicity. The proof samples the explicit rescaled mode logarithm on shrinking fundamental cells, bounds the moving Gaussian tail and evaluates the limiting four-dimensional integral as π²/6. The general radial ground-state asymptotic and the simultaneous graph tail with restricted photon times remain open.",
       "statement_change": "new"
     },
     {

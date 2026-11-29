@@ -1337,3 +1337,4 @@ import UV.NormalWordExamples
 import UV.ChargedHeatPreparation
 import UV.ChargedFriedrichsInverse
 import UV.ChargedCollarOperators
+import UV.HeatLinkPhysicalCollar
