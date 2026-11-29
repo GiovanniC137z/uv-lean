@@ -77,11 +77,10 @@ theorem schur_mixed_gram_bound {ι H : Type*} [Fintype ι] [DecidableEq ι]
   rw [Matrix.det_submatrix_equiv_self] at h
   exact h.trans_eq (e.prod_comp (fun j => ‖v j‖*‖u j‖))
 
-theorem schur_finset_product_summable {I : Type*} (c : I → ℝ) (hn : ∀ i, 0 ≤ c i)
-    (hs : Summable c) : Summable (fun t : Finset I => ∏ i ∈ t, c i) := by
+theorem schur_partial_product_bound {I : Type*} (c : I → ℝ) (hn : ∀ i, 0 ≤ c i)
+    (hs : Summable c) (S : Finset (Finset I)) :
+    (∑ t∈S, ∏ i∈t,c i) ≤ Real.exp (∑' i,c i) := by
   classical
-  apply summable_of_sum_le (fun s => Finset.prod_nonneg fun i _ => hn i) (c := Real.exp (∑' i, c i))
-  intro S
   let U := S.biUnion id
   have hsub : S ⊆ U.powerset := by
     intro s hs
@@ -94,6 +93,10 @@ theorem schur_finset_product_summable {I : Type*} (c : I → ℝ) (hn : ∀ i, 0
       (fun i _ => by linarith [hn i]) (fun i _ => by linarith [Real.add_one_le_exp (c i)])
     _ = Real.exp (∑ i ∈ U, c i) := (Real.exp_sum ..).symm
     _ ≤ _ := Real.exp_le_exp.mpr (hs.sum_le_tsum U fun i _ => hn i)
+
+theorem schur_finset_product_summable {I : Type*} (c : I → ℝ) (hn : ∀ i, 0 ≤ c i)
+    (hs : Summable c) : Summable (fun t : Finset I => ∏ i ∈ t, c i) :=
+  summable_of_sum_le (fun _ => Finset.prod_nonneg fun i _ => hn i) (schur_partial_product_bound c hn hs)
 
 /-- Every finite mixed Gram determinant in the nuclear expansion is
 absolutely summable over finite subsets, at arbitrary real or complex

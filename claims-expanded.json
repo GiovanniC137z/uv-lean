@@ -1291,10 +1291,21 @@
       "title_tex": "The bare interacting source at a fluctuating readout",
       "source_line": 9053,
       "statement_tex": "For the same representation, consider the full free Maxwell\nprobability space and integrate the real-background determinant\nin \\eqref{eq:s6-heatlink-source} against \\(|u(r)|^2\\dd r\\)\nbefore the single normalization. The resulting vacuum partition\nis finite, continuous in real \\(e\\), and at least one if\n\\begin{equation}\n p>3\\alpha,\\qquad\\text{or}\\qquad\n p=3\\alpha\\quad\\text{and}\\quad B_V\\le A_j .\n \\label{eq:dualrev-uvheat-real-cond}\n\\end{equation}\nIt admits finite open charged coefficients tested in \\(L^2\\),\nsmooth real transverse zero-mean background shifts applied before\nthe harmonic readout, and smooth linear Maxwell probes.\nIf \\(p>3\\alpha\\), or \\(p=3\\alpha\\) with \\(B_V<A_j\\), the source\nis also smooth in the real electric coupling under the joint\nintegral. Proposition~\\ref{prop:uvheat-critical-charge} extends\nit to $p=3\\alpha$, $B_V=A_j$ if $\\alpha>6/7$, and proves two\ncontinuous charge derivatives at matching coefficients for any $\\alpha>0$.\nIn these smooth cases the Taylor coefficients at zero for fixed\nFourier probes coincide with the absolutely convergent bare graph\nexpansion at each order.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.HeatLinkMarks.spin_hs_square",
+        "UV.HeatLinkMarks.diagonal_lift",
+        "UV.HeatLinkMarks.distinct_lift_bound",
+        "UV.HeatLinkMarks.total_distinct_lifts",
+        "UV.HeatLinkMarks.period_lift_pairs",
+        "UV.HeatLinkMarks.wilson_lift_hs_upper",
+        "UV.HeatLinkMarks.wilson_lift_hs_lower",
+        "UV.HeatLinkDeterminant.chiral_sections",
+        "UV.HeatLinkDeterminant.cap_matches_width",
+        "UV.HeatLinkDeterminant.background_radial_cap"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For the actual normalized four-dimensional spin heat kernel on a locked Euclidean chart, the squared Hilbert–Schmidt norm integrated over one lift is 1/(16π²σ⁶). A full period-cell sum over all Gaussian lifts with arbitrary real straight Wilson phases obeys the upper bound V/(16π²σ⁶) times (1+C exp(−c/σ²)), uniformly in charge and background. The charge-independent diagonal survives with an error of the same relative order. A skew chiral Hilbert–Schmidt hopping block has a positive Fredholm limit bounded by the exponential of its squared block norm. The deterministic determinant majorant with B=V/(32π²m²) is integrable against the positive classical radial mode for p>3α and for p=3α with B≤2|j|/p, including equality. The identification of the full Wilson operator with these blocks, its measurable Maxwell realization, coupling and source regularity and the Taylor-to-graph identification are still open.",
       "statement_change": "new"
     },
     {
@@ -1303,10 +1314,15 @@
       "title_tex": "Charge derivatives at matching vacuum and boundary coefficients",
       "source_line": 9185,
       "statement_tex": "Assume that $d-1=3\\alpha$ and\n$V/(32\\pi^2m^2)=2|j|/(d-1)$ for the straight Wilson chords and\nzero-mean Gaussian Maxwell field of the preceding theorem. The\nintegrated charged source is twice continuously differentiable in real\n$e$ for every $\\alpha>0$ and is smooth in $e$ for $\\alpha>6/7$.\nBoth conclusions include fixed open charged probes and mixed derivatives\nin finitely many smooth transverse shifts and linear Maxwell probes.\nFor the fixed Fourier probes at $e=0$, the derivatives give the\nbare graph coefficients with their Taylor factorials. The exponent $6/7$ is a sufficient condition for\nthe estimate below.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.HeatLinkMarks.cell_distinct_overlap",
+        "UV.HeatLinkMarks.wilson_lift_hs_lower",
+        "UV.HeatLinkDeterminant.deficit_bounds",
+        "UV.HeatLinkDeterminant.projected_trace_deficit"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The actual straight Wilson kernel has a phase-independent Gaussian diagonal, and its entire distinct-lift square cost is exponentially small relative to that diagonal, on any full period four-lattice. For a summable nonnegative spectrum Lean proves the deficit bound a²/[2(N+a)] after compression by a rank-N orthogonal projection, including noncommuting spectral and test bases. It also proves the scalar inequality x³/(1+x)²≤2(x−log(1+x)). These estimates do not yet yield the Maxwell concentration, determinant variations, or the claimed C² and smooth charge dependence of the complete interacting source.",
       "statement_change": "new"
     },
     {
@@ -10632,6 +10648,17 @@
       "lean": [
         "UV.HeatLinkGround.barrier_laplacian",
         "UV.HeatLinkGround.angular_ground_density"
+      ]
+    },
+    {
+      "label": "eq:dualrev-uvheat-real-cond",
+      "source_line": 9063,
+      "status": "verified",
+      "scope": "For the stated sufficient regimes the deterministic majorant derived from the Gaussian squared-kernel estimate is integrable under the positive angular ODE profile. At equality of both the exponents and the coefficients its density is bounded by a constant times r^d. The coefficient is V/(32π²m²) when σ²=r^α. Necessity and the additional assertions of the finite-coupling theorem are separate.",
+      "lean": [
+        "UV.HeatLinkMarks.wilson_lift_hs_upper",
+        "UV.HeatLinkDeterminant.cap_matches_width",
+        "UV.HeatLinkDeterminant.background_radial_cap"
       ]
     },
     {

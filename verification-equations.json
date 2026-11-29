@@ -1787,5 +1787,14 @@
       "UV.HeatLinkMarks.common_law_integral",
       "UV.HeatLinkMarks.quartic_ground_graphs"
     ]
+  },
+  "eq:dualrev-uvheat-real-cond": {
+    "status": "verified",
+    "scope": "For the stated sufficient regimes the deterministic majorant derived from the Gaussian squared-kernel estimate is integrable under the positive angular ODE profile. At equality of both the exponents and the coefficients its density is bounded by a constant times r^d. The coefficient is V/(32π²m²) when σ²=r^α. Necessity and the additional assertions of the finite-coupling theorem are separate.",
+    "lean": [
+      "UV.HeatLinkMarks.wilson_lift_hs_upper",
+      "UV.HeatLinkDeterminant.cap_matches_width",
+      "UV.HeatLinkDeterminant.background_radial_cap"
+    ]
   }
 }

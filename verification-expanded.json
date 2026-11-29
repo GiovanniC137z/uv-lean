@@ -3128,5 +3128,31 @@
       "UV.HeatLinkMarks.photon_sampling",
       "UV.HeatLinkMarks.routed_graph_absolute"
     ]
+  },
+  "thm:dualrev-uvheat-real": {
+    "status": "partial",
+    "scope": "For the actual normalized four-dimensional spin heat kernel on a locked Euclidean chart, the squared Hilbert–Schmidt norm integrated over one lift is 1/(16π²σ⁶). A full period-cell sum over all Gaussian lifts with arbitrary real straight Wilson phases obeys the upper bound V/(16π²σ⁶) times (1+C exp(−c/σ²)), uniformly in charge and background. The charge-independent diagonal survives with an error of the same relative order. A skew chiral Hilbert–Schmidt hopping block has a positive Fredholm limit bounded by the exponential of its squared block norm. The deterministic determinant majorant with B=V/(32π²m²) is integrable against the positive classical radial mode for p>3α and for p=3α with B≤2|j|/p, including equality. The identification of the full Wilson operator with these blocks, its measurable Maxwell realization, coupling and source regularity and the Taylor-to-graph identification are still open.",
+    "lean": [
+      "UV.HeatLinkMarks.spin_hs_square",
+      "UV.HeatLinkMarks.diagonal_lift",
+      "UV.HeatLinkMarks.distinct_lift_bound",
+      "UV.HeatLinkMarks.total_distinct_lifts",
+      "UV.HeatLinkMarks.period_lift_pairs",
+      "UV.HeatLinkMarks.wilson_lift_hs_upper",
+      "UV.HeatLinkMarks.wilson_lift_hs_lower",
+      "UV.HeatLinkDeterminant.chiral_sections",
+      "UV.HeatLinkDeterminant.cap_matches_width",
+      "UV.HeatLinkDeterminant.background_radial_cap"
+    ]
+  },
+  "prop:uvheat-critical-charge": {
+    "status": "partial",
+    "scope": "The actual straight Wilson kernel has a phase-independent Gaussian diagonal, and its entire distinct-lift square cost is exponentially small relative to that diagonal, on any full period four-lattice. For a summable nonnegative spectrum Lean proves the deficit bound a²/[2(N+a)] after compression by a rank-N orthogonal projection, including noncommuting spectral and test bases. It also proves the scalar inequality x³/(1+x)²≤2(x−log(1+x)). These estimates do not yet yield the Maxwell concentration, determinant variations, or the claimed C² and smooth charge dependence of the complete interacting source.",
+    "lean": [
+      "UV.HeatLinkMarks.cell_distinct_overlap",
+      "UV.HeatLinkMarks.wilson_lift_hs_lower",
+      "UV.HeatLinkDeterminant.deficit_bounds",
+      "UV.HeatLinkDeterminant.projected_trace_deficit"
+    ]
   }
 }
