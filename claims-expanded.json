@@ -813,10 +813,19 @@
         "UV.wilson_first_weight_real",
         "UV.wilson_first_weight_uniform",
         "UV.wilson_reference_insertion_hs",
-        "UV.wilson_shifted_operator_action"
+        "UV.wilson_shifted_operator_action",
+        "UV.wilson_free_hop_trace",
+        "UV.wilson_free_relative_det",
+        "UV.wilson_free_relative_det_pos",
+        "UV.wilson_free_log_remainder_formula",
+        "UV.wilson_free_vacuum_majorant",
+        "UV.wilson_free_vacuum_summable",
+        "UV.wilson_zero_photon_product_limit",
+        "UV.wilson_free_vacuum_bounds",
+        "UV.wilson_zero_photon_partition"
       ],
       "lean_projects": {},
-      "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The relative determinant, positivity of the full weight and its finite-coupling derivatives for this interacting source require further verification. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified.",
+      "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified. At g=1 and zero photon coupling the off-diagonal first trace times the finite products of positive four-component mode det₂ factors converges. The limit has finite positive normalization for every probability law on the allowed common lengths. A nonzero photon field couples the charged modes. Positivity and integrability of that full relative determinant remain open.",
       "statement_change": "new"
     },
     {
@@ -833,10 +842,19 @@
         "UV.wilson_free_exact_inverse",
         "UV.wilson_physical_free_bound",
         "UV.wilson_physical_free_remainder",
-        "UV.wilson_reference_insertion_hs"
+        "UV.wilson_reference_insertion_hs",
+        "UV.wilson_free_hop_trace",
+        "UV.wilson_free_relative_det",
+        "UV.wilson_free_relative_det_pos",
+        "UV.wilson_free_log_remainder_formula",
+        "UV.wilson_free_vacuum_majorant",
+        "UV.wilson_free_vacuum_summable",
+        "UV.wilson_zero_photon_product_limit",
+        "UV.wilson_free_vacuum_bounds",
+        "UV.wilson_zero_photon_partition"
       ],
       "lean_projects": {},
-      "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The length Fourier algebra control of the exact propagator and the zero-photon determinant, the determinant product formula and graph identification at fixed g=1 remain open.",
+      "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The stronger length Fourier algebra norms, the interacting determinant product formula and graph identification at fixed g=1 remain open.",
       "statement_change": "new"
     },
     {
@@ -10308,6 +10326,23 @@
       "scope": "The four-torus is the original 2π-period torus with normalized Haar measure. The charged inverse kernel is constructed in L² with the exact reciprocal Hessian coefficient in every mode, including the constant mode, in a proved complete Fourier basis. The shifted integral operator acts on every L² input as convolution with K_P after the multiplier and translation. Tonelli, translation invariance and Hilbert-basis Parseval give its exact squared Hilbert–Schmidt norm for every scalar L² insertion, including unbounded multipliers."
     },
     {
+      "label": "eq:uvpeW-relative-det",
+      "source_line": 4791,
+      "status": "partial",
+      "lean": [
+        "UV.wilson_free_hop_trace",
+        "UV.wilson_free_relative_det",
+        "UV.wilson_free_relative_det_pos",
+        "UV.wilson_free_log_remainder_formula",
+        "UV.wilson_free_vacuum_majorant",
+        "UV.wilson_free_vacuum_summable",
+        "UV.wilson_zero_photon_product_limit",
+        "UV.wilson_free_vacuum_bounds",
+        "UV.wilson_zero_photon_partition"
+      ],
+      "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. A general nonzero background mixes Fourier modes and its operator det₂ remains open."
+    },
+    {
       "label": "eq:g5W-exact-free",
       "source_line": 4859,
       "status": "verified",
@@ -10444,11 +10479,14 @@
       "label": "eq:locking",
       "source_line": 11143,
       "status": "verified",
-      "scope": "The actual affine embedding on one fixed diamond uses its unit GT carrier and offset. Pullback recovers the centred coordinate and gives zero transverse component. A point on the locked ray is recovered by the same affine inverse.",
+      "scope": "The actual affine embedding on one fixed diamond uses its unit GT carrier and offset. Pullback recovers the centred coordinate and gives zero transverse component. A point on the locked ray is recovered by the same affine inverse. On the periodic Wilson carrier the same affine embedding adds only the locked GT displacement to the centered four-torus point. The offset phase cancels for a balanced finite family, including individual zero GT frequencies.",
       "lean": [
         "UV.SectorPlane.Plane.centered_embed",
         "UV.SectorPlane.Plane.transverse_embed",
-        "UV.SectorPlane.Plane.embed_centered_of_locked"
+        "UV.SectorPlane.Plane.embed_centered_of_locked",
+        "UV.SectorPlane.Plane.wilson_locked_torus",
+        "UV.SectorPlane.Plane.wilson_locked_character",
+        "UV.SectorPlane.Plane.wilson_balanced_characters"
       ]
     },
     {
@@ -10739,10 +10777,13 @@
       "label": "eq:fixed-carrier-line",
       "source_line": 12597,
       "status": "verified",
-      "scope": "On the specified sector ray the running line equals the separately defined fixed virtual-carrier line. The fixed line has the evolution sign in its numerator and keeps the sector–evolution sign in its pole.",
+      "scope": "On the specified sector ray the running line equals the separately defined fixed virtual-carrier line. The fixed line has the evolution sign in its numerator and keeps the sector–evolution sign in its pole. The four-torus calculation uses the same fixed pole unit, its nonzero-frequency running unit, and the two conjugate characters of the finite-height vectorial denominator in Lorentzian signature.",
       "lean": [
         "UV.SectorPlane.Plane.scalar_line_on_sector_ray",
-        "UV.SectorPlane.Plane.fixed_scalar_line_even"
+        "UV.SectorPlane.Plane.fixed_scalar_line_even",
+        "UV.SectorPlane.Plane.wilson_regulator_pairing",
+        "UV.SectorPlane.Plane.wilson_running_regulator",
+        "UV.SectorPlane.Plane.wilson_mode_pole_characters"
       ]
     },
     {

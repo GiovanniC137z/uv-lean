@@ -1312,3 +1312,7 @@ import UV.ContinueWilsonKernelOperator
 import UV.ContinueWilsonReferenceKernel
 import UV.ContinueWilsonTorusBasis
 import UV.ContinueWilsonTorusHS
+import UV.ContinueWilsonFreeDeterminant
+import UV.ContinueWilsonFreeNormalization
+import UV.ContinueWilsonFreeVacuum
+import UV.ContinueWilsonSectorModes

@@ -2943,9 +2943,18 @@
       "UV.wilson_first_weight_real",
       "UV.wilson_first_weight_uniform",
       "UV.wilson_reference_insertion_hs",
-      "UV.wilson_shifted_operator_action"
+      "UV.wilson_shifted_operator_action",
+      "UV.wilson_free_hop_trace",
+      "UV.wilson_free_relative_det",
+      "UV.wilson_free_relative_det_pos",
+      "UV.wilson_free_log_remainder_formula",
+      "UV.wilson_free_vacuum_majorant",
+      "UV.wilson_free_vacuum_summable",
+      "UV.wilson_zero_photon_product_limit",
+      "UV.wilson_free_vacuum_bounds",
+      "UV.wilson_zero_photon_partition"
     ],
-    "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The relative determinant, positivity of the full weight and its finite-coupling derivatives for this interacting source require further verification. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified."
+    "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified. At g=1 and zero photon coupling the off-diagonal first trace times the finite products of positive four-component mode det₂ factors converges. The limit has finite positive normalization for every probability law on the allowed common lengths. A nonzero photon field couples the charged modes. Positivity and integrability of that full relative determinant remain open."
   },
   "thm:g5W-electromagnetic-orders": {
     "status": "partial",
@@ -2956,8 +2965,17 @@
       "UV.wilson_free_exact_inverse",
       "UV.wilson_physical_free_bound",
       "UV.wilson_physical_free_remainder",
-      "UV.wilson_reference_insertion_hs"
+      "UV.wilson_reference_insertion_hs",
+      "UV.wilson_free_hop_trace",
+      "UV.wilson_free_relative_det",
+      "UV.wilson_free_relative_det_pos",
+      "UV.wilson_free_log_remainder_formula",
+      "UV.wilson_free_vacuum_majorant",
+      "UV.wilson_free_vacuum_summable",
+      "UV.wilson_zero_photon_product_limit",
+      "UV.wilson_free_vacuum_bounds",
+      "UV.wilson_zero_photon_partition"
     ],
-    "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The length Fourier algebra control of the exact propagator and the zero-photon determinant, the determinant product formula and graph identification at fixed g=1 remain open."
+    "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The stronger length Fourier algebra norms, the interacting determinant product formula and graph identification at fixed g=1 remain open."
   }
 }

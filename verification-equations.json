@@ -1,11 +1,14 @@
 {
   "eq:locking": {
     "status": "verified",
-    "scope": "The actual affine embedding on one fixed diamond uses its unit GT carrier and offset. Pullback recovers the centred coordinate and gives zero transverse component. A point on the locked ray is recovered by the same affine inverse.",
+    "scope": "The actual affine embedding on one fixed diamond uses its unit GT carrier and offset. Pullback recovers the centred coordinate and gives zero transverse component. A point on the locked ray is recovered by the same affine inverse. On the periodic Wilson carrier the same affine embedding adds only the locked GT displacement to the centered four-torus point. The offset phase cancels for a balanced finite family, including individual zero GT frequencies.",
     "lean": [
       "UV.SectorPlane.Plane.centered_embed",
       "UV.SectorPlane.Plane.transverse_embed",
-      "UV.SectorPlane.Plane.embed_centered_of_locked"
+      "UV.SectorPlane.Plane.embed_centered_of_locked",
+      "UV.SectorPlane.Plane.wilson_locked_torus",
+      "UV.SectorPlane.Plane.wilson_locked_character",
+      "UV.SectorPlane.Plane.wilson_balanced_characters"
     ]
   },
   "eq:pullback-metric": {
@@ -197,10 +200,13 @@
   },
   "eq:fixed-carrier-line": {
     "status": "verified",
-    "scope": "On the specified sector ray the running line equals the separately defined fixed virtual-carrier line. The fixed line has the evolution sign in its numerator and keeps the sector–evolution sign in its pole.",
+    "scope": "On the specified sector ray the running line equals the separately defined fixed virtual-carrier line. The fixed line has the evolution sign in its numerator and keeps the sector–evolution sign in its pole. The four-torus calculation uses the same fixed pole unit, its nonzero-frequency running unit, and the two conjugate characters of the finite-height vectorial denominator in Lorentzian signature.",
     "lean": [
       "UV.SectorPlane.Plane.scalar_line_on_sector_ray",
-      "UV.SectorPlane.Plane.fixed_scalar_line_even"
+      "UV.SectorPlane.Plane.fixed_scalar_line_even",
+      "UV.SectorPlane.Plane.wilson_regulator_pairing",
+      "UV.SectorPlane.Plane.wilson_running_regulator",
+      "UV.SectorPlane.Plane.wilson_mode_pole_characters"
     ]
   },
   "eq:carrier-pv-delta": {
@@ -1443,5 +1449,20 @@
       "UV.wilson_physical_free_remainder"
     ],
     "scope": "For allowed lengths, the operator norm of the inverse at each real h is bounded by (m+4w)/(m pₖ), and subtracting pₖ⁻¹I gives a uniform C/pₖ² bound. The full claim controls the sum of the norms of the Fourier coefficients in h. Its Wiener algebra estimate requires further verification."
+  },
+  "eq:uvpeW-relative-det": {
+    "status": "partial",
+    "lean": [
+      "UV.wilson_free_hop_trace",
+      "UV.wilson_free_relative_det",
+      "UV.wilson_free_relative_det_pos",
+      "UV.wilson_free_log_remainder_formula",
+      "UV.wilson_free_vacuum_majorant",
+      "UV.wilson_free_vacuum_summable",
+      "UV.wilson_zero_photon_product_limit",
+      "UV.wilson_free_vacuum_bounds",
+      "UV.wilson_zero_photon_partition"
+    ],
+    "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. A general nonzero background mixes Fourier modes and its operator det₂ remains open."
   }
 }
