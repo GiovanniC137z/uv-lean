@@ -789,10 +789,14 @@
         "UV.wilson_visited_matrix_budget",
         "UV.WilsonCharacterRouting.marked_return_finite",
         "UV.WilsonCharacterRouting.depth_finite_of_moment",
-        "UV.WilsonCharacterRouting.finite_of_source_contact"
+        "UV.WilsonCharacterRouting.finite_of_source_contact",
+        "UV.wilson_power_depth_moment",
+        "UV.wilson_power_depth_probability",
+        "UV.wilson_power_depth_budget",
+        "UV.wilson_uniform_depth_one_two"
       ],
       "lean_projects": {},
-      "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The actual matrix on the four unit axes is positive semidefinite and has exactly this budget. Every constructed routed character term is finite under the stated moment condition and for the derived marked-return law. Finiteness of the single-visit witness implies finiteness of all these terms at the same photon order. Identification of the complete diagram expansion of the interacting action remains open.",
+      "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The actual matrix on the four unit axes is positive semidefinite and has exactly this budget. Every constructed routed character term is finite under the stated moment condition and for the derived marked-return law. Finiteness of the single-visit witness implies finiteness of all these terms at the same photon order. Identification of the complete diagram expansion of the interacting action remains open. The current manuscript’s power-law example has a normalized common draw, inverse moment β/(β−n/2) when β > n/2 and infinite moment otherwise. The resulting routed budget has the exact same threshold, including the uniform law at n = 1 and 2.",
       "statement_change": "new"
     },
     {
@@ -923,10 +927,16 @@
       "title_tex": "A charged normal preparation at all photon orders",
       "source_line": 6056,
       "statement_tex": "On this minimizing chart use the positive scalar kinetic form of the\nmetric, initially on smooth compactly supported radial data with its\nFriedrichs closure. Let $j\\ne0$ be an integer Fourier charge of the\nangle. Take the radial probability in the lowest state of this\ncharge as $\\mu$ in \\eqref{eq:g5N-bridge}. The resulting probability\non $L$ has inverse moments of every finite order. The same conclusion\nholds with the normalized heat state at any fixed $b>0$, in the\nsector $j$ or the direct sum of all $j\\ne0$ sectors. With either\npreparation all fixed-order Wilson graphs in\nCorollary~\\ref{cor:uvpeW-sharp-depth} are absolutely UV finite.\nThe marked Dirac magnetic test is finite when the zero-visit\ncoefficient vanishes.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ChargedBridge.charged_mode_inverse_integrable",
+        "UV.ChargedBridge.midpoint_probability",
+        "UV.ChargedBridge.charged_mode_short_return",
+        "UV.ChargedBridge.duration_wilson_budget",
+        "UV.ChargedBridge.charged_mode_normalized_wilson"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For any nonzero angular charge and normalized classical Dirichlet solution of the given quartic radial eigenvalue equation at nonnegative energy, all positive inverse radial moments are finite. For each such eigenfunction, the same normalized return probability has every positive real inverse duration moment, no atom at zero and a finite Wilson budget at every integer photon order. Construction of the lowest Friedrichs state, the full heat preparation summed over all nonzero charges, and identification of all physical graphs remain open.",
       "statement_change": "new"
     },
     {
@@ -3146,10 +3156,12 @@
         "UV.FermionWick.matching_permutation",
         "UV.FermionWick.bareGraph_integrable",
         "UV.FermionWick.remove_sections",
-        "UV.FermionWick.verified_source_term"
+        "UV.FermionWick.verified_source_term",
+        "UV.sea_invariant_pair_tail_error",
+        "UV.sea_invariant_contact_log_remainder"
       ],
       "lean_projects": {},
-      "scope": "At positive mass and depth the signed timelike rims, two Dirac projectors, and spin and phase-space factors give the specified invariant pair density. The one-interval contact diverges exactly at nonzero charge. At N≥2 the Fourier time transform is justified jointly at fixed spatial transfer. At every finite order, the finite-mode exterior Fock vacuum gives signed Wick matchings with the required band/time ordering and unit-polarization factors. The corresponding smeared continuum graphs are absolutely integrable and the simultaneous cutoffs converge term by term. Identification of these continuum coefficients with the vacuum law of a smeared current on the infinite-dimensional Fock space remains open.",
+      "scope": "At positive mass and depth the signed timelike rims, two Dirac projectors, and spin and phase-space factors give the specified invariant pair density. The one-interval contact diverges exactly at nonzero charge. At N≥2 the Fourier time transform is justified jointly at fixed spatial transfer. At every finite order, the finite-mode exterior Fock vacuum gives signed Wick matchings with the required band/time ordering and unit-polarization factors. The corresponding smeared continuum graphs are absolutely integrable and the simultaneous cutoffs converge term by term. Identification of these continuum coefficients with the vacuum law of a smeared current on the infinite-dimensional Fock space remains open. For its stated timelike density the scaled tail has an O(1/s) error. At one interval the contact integral minus A₁ log(S/(4m²)) tends to a finite constant, with the stated coefficient at nonzero charge.",
       "statement_change": "new"
     },
     {
@@ -10367,6 +10379,33 @@
       "scope": "For allowed lengths, the operator norm of the inverse at each real h is bounded by (m+4w)/(m pₖ), and subtracting pₖ⁻¹I gives a uniform C/pₖ² bound. The full claim controls the sum of the norms of the Fourier coefficients in h. Its Wiener algebra estimate requires further verification."
     },
     {
+      "label": "eq:g5N-bridge",
+      "source_line": 5994,
+      "status": "verified",
+      "scope": "The two Gaussian transition densities give the literal unnormalized joint factor exp(−L−r²/L)/(2πL) against a single midpoint law. The marginal duration measure integrates this common factor. Tonelli identifies its short-duration moments with the joint integral. Its total mass is positive for a midpoint probability, and its late-time mass is finite for a finite midpoint law.",
+      "lean": [
+        "UV.wilson_marked_return_density",
+        "UV.ChargedBridge.duration_short_moment",
+        "UV.ChargedBridge.duration_late_finite",
+        "UV.ChargedBridge.duration_positive",
+        "UV.ChargedBridge.duration_finite",
+        "UV.ChargedBridge.short_clock_return_bounds"
+      ]
+    },
+    {
+      "label": "eq:g5N-moment",
+      "source_line": 6007,
+      "status": "verified",
+      "scope": "For a positive midpoint r, the substitution t = r²/L on (0,1) gives the exact positive upper incomplete Gamma integral with the Jacobian r^(−2a), including all source orders a = n/2. For a > 0 and 0 < r ≤ 1 the remaining Gamma factor has strictly positive uniform lower and finite upper bounds. Retaining both heat densities and the factor exp(−L) proves equivalence of the short-duration inverse moment and the midpoint inverse moment for every supported midpoint law. At inverse order zero the full free normalization is finite exactly when the finite midpoint law integrates log(1/r).",
+      "lean": [
+        "UV.ChargedBridge.short_clock_gamma",
+        "UV.ChargedBridge.upperGammaMass_bounds",
+        "UV.ChargedBridge.short_return_comparison",
+        "UV.ChargedBridge.shared_midpoint_iff",
+        "UV.ChargedBridge.duration_normalization_iff"
+      ]
+    },
+    {
       "label": "eq:closure-heat-maxwell-sign-uv",
       "source_line": 8603,
       "status": "verified",
@@ -10449,7 +10488,7 @@
       "label": "eq:closing-uv-temporal-mark",
       "source_line": 10321,
       "status": "verified",
-      "scope": "Direct two-frequency elimination of the common charge insertion in both diagonal blocks gives the stated vertex for an unbounded self-adjoint boundary. Its divided-difference Ward identity is exact. At a real pole away from the boundary spectrum, both prescribed characters recover the residue in every entry of the same spectral measure; at any real energy the vertical limit extracts its atom. At a first-order pole the matrix charge identity holds on the full kernel. For a unit vector the scalar inverse-slope formula holds when the kernel is one-dimensional. In a degenerate kernel it is a sharp lower bound, with equality exactly in the corresponding residue eigendirection.",
+      "scope": "Direct two-frequency elimination of the common charge insertion in both diagonal blocks gives the stated vertex for an unbounded self-adjoint boundary. Its divided-difference Ward identity is exact. At a real pole away from the boundary spectrum, both prescribed characters recover the residue in every entry of the same spectral measure; at any real energy the vertical limit extracts its atom. At a first-order pole the matrix charge identity holds on the full kernel. For a unit vector the scalar inverse-slope formula holds when the kernel is one-dimensional. In a degenerate kernel it is a sharp lower bound, with equality exactly in the corresponding residue eigendirection. The matrix error tends to zero in the Euclidean slot operator norm on both characters of the same vectorial pole, including at an accumulation energy.",
       "lean": [
         "UV.SectorPlane.closing_temporal_mixed_elimination",
         "UV.SectorPlane.closing_temporal_ward",
@@ -10472,7 +10511,8 @@
         "UV.SectorPlane.Plane.closing_physical_pole_residue",
         "UV.SectorPlane.Plane.closing_measured_pole_atom",
         "UV.SectorPlane.Plane.closing_unit_slot_pole_atom",
-        "UV.SectorPlane.closing_boundary_matrix_measure_with_atoms"
+        "UV.SectorPlane.closing_boundary_matrix_measure_with_atoms",
+        "UV.SectorPlane.Plane.closing_pole_atom_operator_norm"
       ]
     },
     {
@@ -11433,14 +11473,23 @@
       "label": "eq:seven-radial-cycle-uv",
       "source_line": 41356,
       "status": "partial",
-      "scope": "For d > 2, a two-sided singlet normal heat trace of order t⁻² at short times and a bounded upper tail give uniform two-sided bounds proportional to (1+z)^(2−d) for the full positive one-mark proper-time integral at every squared base momentum z ≥ 0. Lean sums the powers of these integrals on the complete four-dimensional lattice. At fixed integer j ≥ 1 their sum is finite exactly when j(d−2) > 2. At d = 4 this is equivalent to j ≥ 2. For the source operator, the trace of the jth power needs a separate lower bound from a localized radial state. Its spectral identification, the borderline momentum-cutoff logarithm, and the absolute bounds on the sewn photon graphs remain open.",
+      "scope": "For d > 2, a two-sided singlet normal heat trace of order t⁻² at short times and a bounded upper tail give uniform two-sided bounds proportional to (1+z)^(2−d) for the full positive one-mark proper-time integral at every squared base momentum z ≥ 0. Lean sums the powers of these integrals on the complete four-dimensional lattice. At fixed integer j ≥ 1 their sum is finite exactly when j(d−2) > 2. At d = 4 this is equivalent to j ≥ 2. At equality the cube-cutoff lattice sum has explicit two-sided logarithmic bounds. Lean constructs smooth unit annular tests in 248 r^247 dr, checks their inverse-square multiplication and exact rescaled kinetic energy, proves resolvent Jensen for a positive spectral law, and bounds positive diagonal slot trace powers above and below using a complete orthonormal eigenbasis. Identifying the radial Neumann resolvent and its form with these quantities and deriving the absolute bounds for sewn photon graphs remain open.",
       "lean": [
         "UV.RadialSinglet.gamma_mode_mass",
         "UV.RadialSinglet.latticePower_mass",
         "UV.RadialSinglet.cycle_lattice_threshold",
         "UV.RadialSinglet.slotMass_comparison",
         "UV.RadialSinglet.slotMass_power_sum",
-        "UV.RadialSinglet.slotMass_at_four"
+        "UV.RadialSinglet.slotMass_at_four",
+        "UV.RadialSinglet.cycle_shell_card",
+        "UV.RadialSinglet.critical_shell_bounds",
+        "UV.RadialSinglet.critical_cube_log_bounds",
+        "UV.RadialSinglet.smooth_annular_unit_tests",
+        "UV.RadialSinglet.resolvent_spectral_jensen",
+        "UV.RadialSinglet.annular_resolvent_lower",
+        "UV.RadialSinglet.cycle_spectral_power_lower",
+        "UV.RadialSinglet.summable_eigen_powers",
+        "UV.RadialSinglet.unit_rayleigh_le_trace_power"
       ]
     },
     {

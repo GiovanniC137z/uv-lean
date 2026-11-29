@@ -2592,9 +2592,11 @@
       "UV.FermionWick.matching_permutation",
       "UV.FermionWick.bareGraph_integrable",
       "UV.FermionWick.remove_sections",
-      "UV.FermionWick.verified_source_term"
+      "UV.FermionWick.verified_source_term",
+      "UV.sea_invariant_pair_tail_error",
+      "UV.sea_invariant_contact_log_remainder"
     ],
-    "scope": "At positive mass and depth the signed timelike rims, two Dirac projectors, and spin and phase-space factors give the specified invariant pair density. The one-interval contact diverges exactly at nonzero charge. At N≥2 the Fourier time transform is justified jointly at fixed spatial transfer. At every finite order, the finite-mode exterior Fock vacuum gives signed Wick matchings with the required band/time ordering and unit-polarization factors. The corresponding smeared continuum graphs are absolutely integrable and the simultaneous cutoffs converge term by term. Identification of these continuum coefficients with the vacuum law of a smeared current on the infinite-dimensional Fock space remains open."
+    "scope": "At positive mass and depth the signed timelike rims, two Dirac projectors, and spin and phase-space factors give the specified invariant pair density. The one-interval contact diverges exactly at nonzero charge. At N≥2 the Fourier time transform is justified jointly at fixed spatial transfer. At every finite order, the finite-mode exterior Fock vacuum gives signed Wick matchings with the required band/time ordering and unit-polarization factors. The corresponding smeared continuum graphs are absolutely integrable and the simultaneous cutoffs converge term by term. Identification of these continuum coefficients with the vacuum law of a smeared current on the infinite-dimensional Fock space remains open. For its stated timelike density the scaled tail has an O(1/s) error. At one interval the contact integral minus A₁ log(S/(4m²)) tends to a finite constant, with the stated coefficient at nonzero charge."
   },
   "prop:parity-optical-log-uv": {
     "status": "partial",
@@ -2926,9 +2928,13 @@
       "UV.wilson_visited_matrix_budget",
       "UV.WilsonCharacterRouting.marked_return_finite",
       "UV.WilsonCharacterRouting.depth_finite_of_moment",
-      "UV.WilsonCharacterRouting.finite_of_source_contact"
+      "UV.WilsonCharacterRouting.finite_of_source_contact",
+      "UV.wilson_power_depth_moment",
+      "UV.wilson_power_depth_probability",
+      "UV.wilson_power_depth_budget",
+      "UV.wilson_uniform_depth_one_two"
     ],
-    "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The actual matrix on the four unit axes is positive semidefinite and has exactly this budget. Every constructed routed character term is finite under the stated moment condition and for the derived marked-return law. Finiteness of the single-visit witness implies finiteness of all these terms at the same photon order. Identification of the complete diagram expansion of the interacting action remains open."
+    "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The actual matrix on the four unit axes is positive semidefinite and has exactly this budget. Every constructed routed character term is finite under the stated moment condition and for the derived marked-return law. Finiteness of the single-visit witness implies finiteness of all these terms at the same photon order. Identification of the complete diagram expansion of the interacting action remains open. The current manuscript’s power-law example has a normalized common draw, inverse moment β/(β−n/2) when β > n/2 and infinite moment otherwise. The resulting routed budget has the exact same threshold, including the uniform law at n = 1 and 2."
   },
   "prop:uvpeW-finite-coupling": {
     "status": "partial",
@@ -2977,5 +2983,16 @@
       "UV.wilson_zero_photon_partition"
     ],
     "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The stronger length Fourier algebra norms, the interacting determinant product formula and graph identification at fixed g=1 remain open."
+  },
+  "prop:g5N-fibre": {
+    "status": "partial",
+    "scope": "For any nonzero angular charge and normalized classical Dirichlet solution of the given quartic radial eigenvalue equation at nonnegative energy, all positive inverse radial moments are finite. For each such eigenfunction, the same normalized return probability has every positive real inverse duration moment, no atom at zero and a finite Wilson budget at every integer photon order. Construction of the lowest Friedrichs state, the full heat preparation summed over all nonzero charges, and identification of all physical graphs remain open.",
+    "lean": [
+      "UV.ChargedBridge.charged_mode_inverse_integrable",
+      "UV.ChargedBridge.midpoint_probability",
+      "UV.ChargedBridge.charged_mode_short_return",
+      "UV.ChargedBridge.duration_wilson_budget",
+      "UV.ChargedBridge.charged_mode_normalized_wilson"
+    ]
   }
 }

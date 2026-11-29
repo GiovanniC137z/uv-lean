@@ -44,22 +44,44 @@ def seaInvariantPairDensity (e m ℓ : ℝ) (N : ℕ) (s : ℝ) :=
 def seaInvariantPairTail (e m ℓ : ℝ) (N : ℕ) :=
   e^2/(12*Real.pi^2)*(1+ℓ*(2*m))^(2*N)/(ℓ^2)^N
 
-theorem sea_invariant_pair_tail (e m : ℝ) {ℓ : ℝ} (hℓ : 0 < ℓ) (N : ℕ) :
-    Tendsto (fun s : ℝ => s^N*seaInvariantPairDensity e m ℓ N s) atTop
-      (𝓝 (seaInvariantPairTail e m ℓ N)) := by
-  let G (t : ℝ) := e^2/(12*Real.pi^2)*Real.sqrt (1-(2*m)^2*t)*(1+2*m^2*t)*
+private def seaPairInverseChart (e m ℓ : ℝ) (N : ℕ) (t : ℝ) : ℝ :=
+  e^2/(12*Real.pi^2)*Real.sqrt (1-(2*m)^2*t)*(1+2*m^2*t)*
     (1+ℓ*(2*m))^(2*N)/(ℓ^2+(1-ℓ^2*(2*m)^2)*t)^N
-  have hc : ContinuousAt G 0 := by dsimp only [G]; fun_prop (disch := simp [hℓ.ne'])
-  have h := hc.tendsto.comp (tendsto_inv_atTop_zero : Tendsto (fun s : ℝ => s⁻¹) atTop (𝓝 0))
-  have h0 : G 0 = seaInvariantPairTail e m ℓ N := by simp [G,seaInvariantPairTail]
-  rw [← h0]
-  apply h.congr'
-  filter_upwards [eventually_gt_atTop (0:ℝ)] with s hs
+
+private theorem seaPair_chart_scaled (e m ℓ : ℝ) (N : ℕ) {s : ℝ} (hs : 0 < s) :
+    seaPairInverseChart e m ℓ N s⁻¹ = s^N * seaInvariantPairDensity e m ℓ N s := by
   have heq : 1+ℓ^2*(s-(2*m)^2)=s*(ℓ^2+(1-ℓ^2*(2*m)^2)*s⁻¹) := by field_simp; ring
-  dsimp only [Function.comp_apply,G,seaInvariantPairDensity]
+  dsimp only [seaPairInverseChart,seaInvariantPairDensity]
   rw [heq,mul_pow s _ N]
   rw [←mul_div_assoc,mul_div_mul_left _ _ (pow_ne_zero N hs.ne')]
   simp only [div_eq_mul_inv]
+
+private theorem seaPair_chart_at_zero (e m ℓ : ℝ) (N : ℕ) :
+    seaPairInverseChart e m ℓ N 0 = seaInvariantPairTail e m ℓ N := by
+  simp [seaPairInverseChart,seaInvariantPairTail]
+
+private theorem seaPair_chart_smooth (e m : ℝ) {ℓ : ℝ} (hℓ : 0 < ℓ) (N : ℕ) :
+    DifferentiableAt ℝ (seaPairInverseChart e m ℓ N) 0 := by
+  unfold seaPairInverseChart
+  fun_prop (disch := simp [hℓ.ne'])
+
+theorem sea_invariant_pair_tail (e m : ℝ) {ℓ : ℝ} (hℓ : 0 < ℓ) (N : ℕ) :
+    Tendsto (fun s : ℝ => s^N*seaInvariantPairDensity e m ℓ N s) atTop
+      (𝓝 (seaInvariantPairTail e m ℓ N)) := by
+  rw [←seaPair_chart_at_zero]
+  apply ((seaPair_chart_smooth e m hℓ N).continuousAt.tendsto.comp tendsto_inv_atTop_zero).congr'
+  exact (eventually_gt_atTop (0:ℝ)).mono fun _ hs => seaPair_chart_scaled e m ℓ N hs
+
+/-- The remainder of the scaled density is of order 1/s, uniformly along
+the timelike half-line at infinity for fixed mass, readout and charge. -/
+theorem sea_invariant_pair_tail_error (e m : ℝ) {ℓ : ℝ} (hℓ : 0 < ℓ) (N : ℕ) :
+    (fun s : ℝ => s^N * seaInvariantPairDensity e m ℓ N s - seaInvariantPairTail e m ℓ N)
+      =O[atTop] (fun s : ℝ => s⁻¹) := by
+  have h := (seaPair_chart_smooth e m hℓ N).isBigO_sub.comp_tendsto
+    (tendsto_inv_atTop_zero : Tendsto (fun s : ℝ => s⁻¹) atTop (𝓝 0))
+  apply h.congr' _ (by simp [Function.comp_def])
+  filter_upwards [eventually_gt_atTop (0:ℝ)] with s hs
+  simp only [Function.comp_apply,seaPair_chart_scaled e m ℓ N hs,seaPair_chart_at_zero]
 
 private theorem sea_density_continuousOn {e m ℓ : ℝ} (hm : 0 < m) (N : ℕ) :
     ContinuousOn (seaInvariantPairDensity e m ℓ N) (Ici ((2*m)^2)) := by
@@ -69,6 +91,39 @@ private theorem sea_density_continuousOn {e m ℓ : ℝ} (hm : 0 < m) (N : ℕ) 
   apply ContinuousAt.continuousWithinAt
   unfold seaInvariantPairDensity
   fun_prop (disch := first | exact hs'.ne' | exact pow_ne_zero _ hd.ne')
+
+/-- At one interval the contact integral has a finite remainder after
+subtracting the stated leading logarithm with its physical threshold. -/
+theorem sea_invariant_contact_log_remainder {e m ℓ : ℝ} (hm : 0 < m) (hℓ : 0 < ℓ) :
+    let t := (2*m)^2
+    let A := seaInvariantPairTail e m ℓ 1
+    ∃ C : ℝ, Tendsto (fun S : ℝ => (∫ s in t..S, seaInvariantPairDensity e m ℓ 1 s) -
+      A * Real.log (S/t)) atTop (𝓝 C) := by
+  intro t A
+  let f := seaInvariantPairDensity e m ℓ 1
+  let g := fun s : ℝ => f s - A/s
+  have ht : 0 < t := sq_pos_of_pos (by positivity : 0 < 2*m)
+  have hO := (sea_invariant_pair_tail_error e m hℓ 1).mul (isBigO_refl (fun s : ℝ => s⁻¹) atTop)
+  have hg : g =O[atTop] (fun s : ℝ => s^(-2:ℝ)) := by
+    apply hO.congr' _ _
+    · filter_upwards [eventually_gt_atTop (0:ℝ)] with s hs
+      dsimp [g,f,A]
+      field_simp
+    · filter_upwards [eventually_gt_atTop (0:ℝ)] with s hs
+      simp [Real.rpow_neg hs.le,sq]
+  have hc : ContinuousOn f (Ici t) := sea_density_continuousOn hm 1
+  have hd : ContinuousOn (fun s : ℝ => A/s) (Ici t) :=
+    continuousOn_const.div continuousOn_id (fun _ hs => (ht.trans_le hs).ne')
+  have hgi := ((hc.sub hd).locallyIntegrableOn measurableSet_Ici).integrableOn_of_isBigO_atTop hg
+    (integrableAtFilter_rpow_atTop_iff.mpr (by norm_num))
+  refine ⟨∫ s in Ioi t, g s, (intervalIntegral_tendsto_integral_Ioi t
+    (hgi.mono_set Ioi_subset_Ici_self) tendsto_id).congr' ?_⟩
+  filter_upwards [eventually_ge_atTop t] with S hS
+  have subset : uIcc t S ⊆ Ici t := by rw [uIcc_of_le hS]; exact Icc_subset_Ici_self
+  change (∫ s in t..S, f s - A/s) = _
+  rw [intervalIntegral.integral_sub (hc.mono subset).intervalIntegrable (hd.mono subset).intervalIntegrable]
+  simp_rw [div_eq_mul_inv A]
+  rw [intervalIntegral.integral_const_mul,integral_inv_of_pos ht (ht.trans_le hS)]
 
 private theorem sea_pair_orders {e m ℓ : ℝ} (hm : 0 < m) (hℓ : 0 < ℓ) (N : ℕ)
     (he : e ≠ 0) :

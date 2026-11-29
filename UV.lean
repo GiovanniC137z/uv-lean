@@ -1318,3 +1318,9 @@ import UV.ContinueWilsonFreeVacuum
 import UV.ContinueWilsonSectorModes
 import UV.RadialSingletPlane
 import UV.RadialSingletSlots
+import UV.RadialSingletAnnulus
+import UV.RadialSingletCutoff
+import UV.RadialSingletEigenTrace
+import UV.RealPoleMatrixNorm
+import UV.WilsonPowerDepth
+import UV.ChargedBridgeWilson

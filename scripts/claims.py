@@ -11,6 +11,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_SHA = "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340"
 EXPANDED_SHA = "7fbb35caa918db933d18415bcaf706a97574122dcdb4402223f5abad6eeda011"
+CURRENT_SHA = "cc9e923a68c5a8cd497f50ff6942dde43711d7027e760402bb4c3934003c1e18"
 PROJECT_DIRS = {"jordan": ROOT / "jordan"}
 PROJECT_PINS = {
     "jordan": {
@@ -258,6 +259,71 @@ def equations_markdown(data):
     return "\n".join(lines) + "\n"
 
 
+def current_anchors(source):
+    """Capture complete named statements and numbered displays, including nested labels."""
+    environments = {"theorem", "proposition", "lemma", "corollary", "assumption", "definition",
+                    "equation", "align", "alignat", "gather", "multline", "eqnarray"}
+    frames = []
+    anchors = {}
+    line = 1
+    cursor = 0
+    for match in re.finditer(r"\\(begin|end|label)\{([^}]+)\}", source):
+        tag, value = match.groups()
+        line += source.count("\n", cursor, match.start())
+        cursor = match.start()
+        if tag == "begin" and value in environments:
+            frames.append((value, match.start(), []))
+        elif tag == "label" and frames:
+            frames[-1][2].append((value, line))
+        elif tag == "end" and value in environments:
+            kind, start, labels = frames.pop()
+            if value != kind:
+                raise SystemExit(f"Unbalanced source environment at line {line}")
+            for label, location in labels:
+                if label in anchors:
+                    raise SystemExit(f"Duplicate source anchor: {label}")
+                anchors[label] = (location, source[start:match.end()])
+    if frames:
+        raise SystemExit("Unclosed source environment")
+    return anchors
+
+
+def current_index(expanded):
+    filename = "paper/current/UV.tex"
+    raw = (ROOT / filename).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CURRENT_SHA:
+        raise SystemExit(f"Changed current upload: {filename}")
+    text = raw.decode()
+    current = current_anchors(text)
+    previous = current_anchors((ROOT / expanded["source"]).read_text())
+    if {k: v[1] for k, v in previous.items()} != {k: v[1] for k, v in current.items()}:
+        raise SystemExit("A named statement or numbered display changed; review its proof mapping")
+    equations = set(re.findall(r"\\label\{(eq:[^}]+)\}", text))
+    if equations != {key for key in current if key.startswith("eq:")}:
+        raise SystemExit("Equation label outside a captured display")
+    claims = expanded["claims"]
+    checks = expanded["equation_checks"]
+    lines = [
+        "# Current manuscript source index", "",
+        f"The uploaded [UV.tex](../{filename}) has SHA-256 `{CURRENT_SHA}`.", "",
+        f"All {len(claims)} named environments and all {len(equations)} labeled equation displays "
+        "match their complete TeX environments in the pinned expanded edition byte for byte. "
+        "The links below locate the statements in the current upload. The proof inventories "
+        "describe the precise Lean scope and hypotheses. The source comparison checks neither "
+        "the surrounding prose nor changes in the meaning of external definitions.", "",
+    ]
+    for title, records, document in [("Named environments", claims, "claims-expanded.md"),
+                                      ("Mapped equations", checks, "equations-expanded.md")]:
+        lines += [f"## {title}", "", f"[Proofs, assumptions and open work]({document})", "",
+                  "| Current manuscript | Inventory status |", "| --- | --- |"]
+        for entry in records:
+            label = entry["label"]
+            location = current[label][0]
+            lines.append(f"| [{label}](../{filename}#L{location}) | {entry['status']} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
@@ -266,6 +332,7 @@ def main():
     expanded = extract("paper/expanded/UV.tex", EXPANDED_SHA, "verification-expanded.json",
                        baseline={c["label"]: c for c in data["claims"]})
     files = {
+        ROOT / "docs" / "current-source.md": current_index(expanded),
         ROOT / "claims.json": json.dumps(data, indent=2, ensure_ascii=False) + "\n",
         ROOT / "docs" / "claims.md": markdown(data),
         ROOT / "claims-expanded.json": json.dumps(expanded, indent=2, ensure_ascii=False) + "\n",
@@ -277,6 +344,7 @@ def main():
             path.write_text(expected)
         elif not path.exists() or path.read_text() != expected:
             raise SystemExit(f"Stale {path.name}; run python3 scripts/claims.py --write")
+    print("PASS: current upload SHA-256 and named/display correspondence")
     print(f"PASS: {len(data['claims'])} source environments; upload SHA-256 matches")
     print(f"PASS: {len(expanded['claims'])} expanded source environments; upload SHA-256 matches")
 
