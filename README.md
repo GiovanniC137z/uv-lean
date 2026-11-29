@@ -8,6 +8,8 @@ A Lean 4 verification project for Giovanni Joseph Chiappone's *Conditional All-O
 
 **Expanded PE-CGG-HOUQFT edition:** formalization is in progress. The [expanded claim inventory](docs/claims-expanded.md) maps verified, partial, and pending results to the [new source](paper/expanded/UV.tex). The [equation checks](docs/equations-expanded.md) record proof evidence for the locked sector plane, unit vectors, finite-height vectorial pole prescription, and selected boundary limits. The [expanded scope and review index](docs/expanded-scope.md) describe the remaining mathematical work.
 
+The expanded verification now covers the radial curvature contact on the 248-ball. Under the stated Neumann heat bounds, five integer transits suffice for the singlet proper-time trace on the fixed four-torus. Keeping every angular state raises the minimum to 127. The two new equation entries specify the remaining operator and graph identifications. [Trace and cycle estimates](docs/expanded-scope.md#curvature-contact-on-radial-singlets)
+
 ## Checked mathematics
 
 - The literal carrier polynomial quotient, its two-character equivalence, positive-functional/Hilbert-adjoint obstructions, and scalar/matrix character estimates.

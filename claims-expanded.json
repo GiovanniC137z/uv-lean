@@ -11407,6 +11407,43 @@
       ]
     },
     {
+      "label": "eq:seven-radial-critical-uv",
+      "source_line": 41300,
+      "status": "partial",
+      "scope": "For normal dimension 248 the squared-chord substitution gives a two-sided polar Gaussian estimate for all nonnegative angular rates. Under uniform two-sided Gaussian bounds for the Neumann kernel, integration against the radial contact costs two inverse powers of time on singlets and 124 on the full angular space. The complete four-torus lattice contributes another two. At every positive base scale, the Gamma-weighted integral over all times is finite exactly for d > 4 on singlets and d > 126 on all angular states, assuming bounded normal traces at late times. The cutoff integral at each critical value has positive upper and lower logarithmic bounds. The diagonal Fourier calculation retains the fixed affine sector plane. Constructing the Neumann operator on the unit ball, proving its Gaussian bounds and singlet projection, and identifying these integrals with the unbounded contact operator trace remain open.",
+      "lean": [
+        "UV.RadialSinglet.contactDensity_eq",
+        "UV.RadialSinglet.angularGaussian_chord",
+        "UV.RadialSinglet.angularGaussian_bounds",
+        "UV.RadialSinglet.polarAverage_gaussian",
+        "UV.RadialSinglet.polarAverage_diagonal_bounds",
+        "UV.RadialSinglet.radialTrace_rescale",
+        "UV.RadialSinglet.radialTrace_profile_bounds",
+        "UV.RadialSinglet.singlet_heat_order",
+        "UV.RadialSinglet.full_angular_profile_trace",
+        "UV.RadialSinglet.full_angular_heat_order",
+        "UV.RadialSinglet.torus_heat_order",
+        "UV.RadialSinglet.normal_trace_thresholds",
+        "UV.RadialSinglet.gammaTraceMass_critical_log",
+        "UV.RadialSinglet.lockedTorusDiagonal_eq",
+        "UV.RadialSinglet.locked_full_thresholds"
+      ]
+    },
+    {
+      "label": "eq:seven-radial-cycle-uv",
+      "source_line": 41356,
+      "status": "partial",
+      "scope": "For d > 2, a two-sided singlet normal heat trace of order t⁻² at short times and a bounded upper tail give uniform two-sided bounds proportional to (1+z)^(2−d) for the full positive one-mark proper-time integral at every squared base momentum z ≥ 0. Lean sums the powers of these integrals on the complete four-dimensional lattice. At fixed integer j ≥ 1 their sum is finite exactly when j(d−2) > 2. At d = 4 this is equivalent to j ≥ 2. For the source operator, the trace of the jth power needs a separate lower bound from a localized radial state. Its spectral identification, the borderline momentum-cutoff logarithm, and the absolute bounds on the sewn photon graphs remain open.",
+      "lean": [
+        "UV.RadialSinglet.gamma_mode_mass",
+        "UV.RadialSinglet.latticePower_mass",
+        "UV.RadialSinglet.cycle_lattice_threshold",
+        "UV.RadialSinglet.slotMass_comparison",
+        "UV.RadialSinglet.slotMass_power_sum",
+        "UV.RadialSinglet.slotMass_at_four"
+      ]
+    },
+    {
       "label": "eq:nativefull-log-energy-uv",
       "source_line": 41920,
       "status": "verified",

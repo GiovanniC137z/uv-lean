@@ -1316,3 +1316,5 @@ import UV.ContinueWilsonFreeDeterminant
 import UV.ContinueWilsonFreeNormalization
 import UV.ContinueWilsonFreeVacuum
 import UV.ContinueWilsonSectorModes
+import UV.RadialSingletPlane
+import UV.RadialSingletSlots
