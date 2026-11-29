@@ -10,21 +10,20 @@ namespace UV.ChargedBridge
 
 /-- The sublinear determinant estimate, after any positive heat interval,
 also pays for two extra powers of energy. -/
-private theorem heat_envelope {B β : ℝ} (hB : 0 < B) (hβ : 0 < β) :
-    ∃ K : ℝ, 0 < K ∧ ∀ E : ℝ, 1 ≤ E →
-      exp (-β*E)*(B*(1+E)*exp (B*(1+E)^(1/4:ℝ)*(1+log (2+E))^3)) ≤ K*E⁻¹^2 := by
-  let t := min (β/2) 1
-  have ht : 0 < t := lt_min (by positivity) zero_lt_one
-  have hβ' : 2*t ≤ β := by linarith [min_le_left (β/2) (1:ℝ)]
-  obtain ⟨C,_,hC⟩ := collar_exponent_upper hB.le
+theorem heat_envelope_quantitative {B : ℝ} (hB : 0 < B) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t β : ℝ, 0 < t → t ≤ 1 → 2*t ≤ β →
+      ∀ E : ℝ, 1 ≤ E →
+      exp (-β*E)*(B*(1+E)*exp (B*(1+E)^(1/4:ℝ)*(1+log (2+E))^3)) ≤
+        (12*B*exp (C*collarScale t+2*t)/t^3)*E⁻¹^2 := by
+  obtain ⟨C,hC₀,hC⟩ := collar_exponent_upper hB.le
+  refine ⟨C,hC₀,?_⟩
+  intro t β ht ht₁ hβ' E hE
   let L := C*collarScale t+2*t
   let K := 12*B*exp L/t^3
-  refine ⟨K,by dsimp [K]; positivity,?_⟩
-  intro E hE
   have hpE := zero_lt_one.trans_le hE
   let z := B*(1+E)^(1/4:ℝ)*(1+log (2+E))^3
   have hz : z-t*E ≤ L := by
-    have h := hC t (2+E) ht (min_le_right ..) (by linarith)
+    have h := hC t (2+E) ht ht₁ (by linarith)
     have hp : 0 ≤ (1+log (2+E))^3 := pow_nonneg (by linarith [log_nonneg (show 1 ≤ 2+E by linarith)]) _
     have hpow := Real.rpow_le_rpow (show 0 ≤ 1+E by linarith)
       (show 1+E ≤ 2+E by linarith) (show (0:ℝ) ≤ 1/4 by norm_num)
@@ -48,6 +47,14 @@ private theorem heat_envelope {B β : ℝ} (hB : 0 < B) (hβ : 0 < β) :
       rw [exp_sub]
       dsimp [K]
       field_simp
+
+private theorem heat_envelope {B β : ℝ} (hB : 0 < B) (hβ : 0 < β) :
+    ∃ K : ℝ, 0 < K ∧ ∀ E : ℝ, 1 ≤ E →
+      exp (-β*E)*(B*(1+E)*exp (B*(1+E)^(1/4:ℝ)*(1+log (2+E))^3)) ≤ K*E⁻¹^2 := by
+  let t := min (β/2) 1
+  have ht : 0 < t := lt_min (by positivity) zero_lt_one
+  obtain ⟨C,_,h⟩ := heat_envelope_quantitative hB
+  exact ⟨_,by positivity,h t β ht (min_le_right ..) (by linarith [min_le_left (β/2) (1:ℝ)])⟩
 
 private theorem charge_ge_one (J : AngularCharge) : (1:ℝ)^2 ≤ ((J:ℤ):ℝ)^2 := by
   have hj := Int.one_le_abs J.property

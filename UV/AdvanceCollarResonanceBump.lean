@@ -156,6 +156,18 @@ private theorem resonance_bump_zero {h r : ℝ} (hh : 0 < h)
     exact hr ⟨by linarith [(lt_div_iff₀ hh).mp hs.1], by linarith [(div_lt_iff₀ hh).mp hs.2]⟩
   simp [resonanceBump, resonance_reference_zero hs]
 
+/-- The closed support stays strictly inside the Dirichlet test interval,
+including at the largest admissible scale. -/
+theorem resonance_bump_core {h : ℝ} (hh : 0 < h) (h₂ : 2*h ≤ 1) :
+    tsupport (resonanceBump h) ⊆ Ioo 0 1 := by
+  apply Set.Subset.trans (b := Icc (5*h/4) (7*h/4))
+  · apply closure_minimal _ isClosed_Icc
+    intro r hr
+    by_contra hn
+    exact hr (resonance_bump_zero hh (fun h => hn (Ioo_subset_Icc_self h)))
+  · intro r hr
+    exact ⟨by linarith [hr.1],by linarith [hr.2]⟩
+
 theorem resonance_bump_zero_off_support {h r : ℝ} (hh : 0 < h)
     (hr : r ∉ Ioo h (2 * h)) : resonanceBump h r = 0 :=
   resonance_bump_zero hh fun hmem => hr ⟨by linarith [hmem.1], by linarith [hmem.2]⟩

@@ -31,7 +31,7 @@ def collarHSSq {ι : Type*} (b : HilbertBasis ι ℂ RadialL2)
     (A : RadialL2 →L[ℂ] RadialL2) : ℝ≥0∞ :=
   ∑' i, ENNReal.ofReal (‖A (b i)‖ ^ (2 : ℕ))
 
-private theorem radial_l2_norm_sq_integral (v : RadialL2) :
+theorem radial_l2_norm_sq_integral (v : RadialL2) :
     ‖v‖ ^ (2 : ℕ) = ∫ r, ‖v r‖ ^ (2 : ℕ) ∂radialMeasure := by
   have hi := L2.integrable_inner (𝕜 := ℂ) v v
   have he := congrArg RCLike.re (L2.inner_def (𝕜 := ℂ) v v)

@@ -18,7 +18,7 @@ private theorem durationLog_one_le (t : ℝ) : 1 ≤ durationLog t := by
   unfold durationLog
   linarith [abs_nonneg (Real.log t)]
 
-private theorem collarScale_one_le {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) :
+theorem collarScale_one_le {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) :
     1 ≤ collarScale t := by
   have hp : 1 ≤ t ^ (-1 / 3 : ℝ) := by
     rw [← Real.rpow_zero t]
@@ -144,7 +144,7 @@ private theorem inv_one_sub_exp_neg_le {z : ℝ} (hz : 0 < z) :
   rw [inv_div, add_div]
   simp [hz.ne', one_div, add_comm]
 
-private theorem duration_neg_log_le_scale {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) :
+theorem duration_neg_log_le_scale {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) :
     -Real.log t ≤ collarScale t := by
   have hp : 1 ≤ t ^ (-1 / 3 : ℝ) := by
     rw [← Real.rpow_zero t]
