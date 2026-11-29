@@ -1729,5 +1729,20 @@
       "UV.SectorPlane.Plane.oqed_photon_weight",
       "UV.SectorPlane.Plane.oqed_shell_above_threshold"
     ]
+  },
+  "eq:dualrev-uvheat-ground": {
+    "status": "verified",
+    "scope": "The stated two-sided density estimate follows for each positive classical solution of the angular radial equation with zero tip trace, for real d>1 and q=|j|>0. Both coefficients are strictly positive, the power is r^d, and the exponential constant is exactly 2q/(d−1). The local ODE estimate requires no asymptotic as a hypothesis.",
+    "lean": [
+      "UV.HeatLinkGround.barrier_laplacian",
+      "UV.HeatLinkGround.angular_ground_density"
+    ]
+  },
+  "eq:dualrev-uvheat-tail": {
+    "status": "partial",
+    "scope": "The integrated common-lapse factor exp(−c η^(−p/α)) holds for the actual determinant and positive radial solution after every finite inverse radial power. The additional factors for the largest internal momentum and simultaneous Schwinger-time restrictions on sewn photons still require a graph estimate.",
+    "lean": [
+      "UV.HeatLinkDeterminant.charged_lapse_tail"
+    ]
   }
 }

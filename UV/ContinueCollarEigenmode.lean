@@ -47,7 +47,7 @@ theorem barrier_continuous {c h : ℝ} (hc : 0 < c) : ContinuousOn (barrier c) (
       exact mul_le_of_le_one_right (sq_nonneg t) (exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hc.le) (pow_nonneg ht.1 3)))
     · simpa using ((continuous_id.pow 2).continuousAt (x := (0:ℝ))).continuousWithinAt (s := Icc 0 h) |>.tendsto
 
-private theorem scalar_barrier_principle {h : ℝ} (f g : ℝ → ℝ)
+theorem scalar_barrier_principle {h : ℝ} (f g : ℝ → ℝ)
     (hc : ContinuousOn f (Icc 0 h)) (h₀ : 0 ≤ f 0) (h₁ : 0 ≤ f h)
     (hd : ∀ x ∈ Ioo 0 h,HasDerivAt f (g x) x) (hg : ∀ x ∈ Ioo 0 h, f x < 0 → ∃ z, z < 0 ∧ HasDerivAt g z x) :
     ∀ r ∈ Icc 0 h,0 ≤ f r := by

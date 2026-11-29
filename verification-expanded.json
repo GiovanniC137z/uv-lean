@@ -3074,13 +3074,26 @@
   },
   "prop:dualrev-uvheat-depth": {
     "status": "partial",
-    "scope": "For any full reciprocal four-lattice the full mass-normalized zero-field determinant converges at every positive width. In the physical volume convention Lean derives the exact leading coefficient V/(192π²) multiplying σ⁻⁴ L³, including spin multiplicity. The proof samples the explicit rescaled mode logarithm on shrinking fundamental cells, bounds the moving Gaussian tail and evaluates the limiting four-dimensional integral as π²/6. The general radial ground-state asymptotic and the simultaneous graph tail with restricted photon times remain open.",
+    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. Identifying these positive classical data with the Friedrichs ground mode in the whole family, deriving the fixed-depth bounds for every electromagnetic graph and retaining all simultaneous photon-time and momentum gains remain open.",
     "lean": [
       "UV.HeatLinkDeterminant.profile_limit",
       "UV.HeatLinkDeterminant.profile_integral_value",
       "UV.HeatLinkDeterminant.lattice_profile_limit",
       "UV.HeatLinkDeterminant.free_log_physical_volume",
-      "UV.HeatLinkDeterminant.full_spin_product"
+      "UV.HeatLinkDeterminant.full_spin_product",
+      "UV.HeatLinkGround.angular_ground_density",
+      "UV.HeatLinkDeterminant.power_log_critical_or_above",
+      "UV.HeatLinkDeterminant.free_normalization_threshold",
+      "UV.HeatLinkDeterminant.charged_lapse_tail"
+    ]
+  },
+  "cor:s6-depth": {
+    "status": "partial",
+    "scope": "The common zero-field determinant on the full reciprocal lattice and its one radial normalization are checked. Given the documented positive classical angular ground mode with zero tip trace, the general sharp criterion covers both (d,α)=(4,1) and (6,2) and pays every finite inverse radial power. The full fixed-depth interacting graph estimate and its identification with every coefficient of the represented source remain open.",
+    "lean": [
+      "UV.HeatLinkDeterminant.full_spin_product",
+      "UV.HeatLinkDeterminant.free_normalization_threshold",
+      "UV.HeatLinkDeterminant.charged_lapse_tail"
     ]
   }
 }

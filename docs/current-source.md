@@ -51,7 +51,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | pending |
-| [cor:s6-depth](../paper/current/UV.tex#L8964) | pending |
+| [cor:s6-depth](../paper/current/UV.tex#L8964) | partial |
 | [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | partial |
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | pending |
 | [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | pending |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-123 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+125 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -319,8 +319,8 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |
 | [eq:s6-freepole](../paper/current/UV.tex#L8774) | verified |
 | [eq:s6-tilted-depth-law](../paper/current/UV.tex#L9025) | No separate equation mapping |
-| [eq:dualrev-uvheat-tail](../paper/current/UV.tex#L9096) | No separate equation mapping |
-| [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | No separate equation mapping |
+| [eq:dualrev-uvheat-tail](../paper/current/UV.tex#L9096) | partial |
+| [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | verified |
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | No separate equation mapping |
 | [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | No separate equation mapping |
 | [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | No separate equation mapping |
