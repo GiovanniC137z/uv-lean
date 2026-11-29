@@ -128,4 +128,15 @@ theorem lowest_classical_mode {c : ℝ} (hc : 0 < c) :
     Real.norm_eq_abs,abs_of_pos (inv_pos.mpr ((by positivity : 0 < 2+(3*c)^2).trans hU.energy_floor))] at hb
   simpa only [inv_inv] using inv_anti₀ (inv_pos.mpr ((by positivity : 0 < 2+(3*c)^2).trans hU.energy_floor)) hb
 
+/-- A real unit source at the top positive Green eigenvalue. -/
+theorem lowest_green_vector {c : ℝ} (hc : 0<c) :
+    ∃ f : RealRadialL2, ‖f‖=1 ∧ 0<‖greenOperator hc‖ ∧
+      greenOperator hc f = ‖greenOperator hc‖ • f := by
+  obtain ⟨u,g,h⟩ := (lowest_classical_mode hc).1
+  obtain ⟨u,hC,h⟩ := continuous_mode_extension h
+  let f := regularRadial u hC
+  have hn := (radial_norm f u (regularRadial_coe u hC)).symm.trans h.normalized
+  refine ⟨f,by nlinarith [norm_nonneg f],norm_pos_iff.mpr (green_ne_zero hc),?_⟩
+  simpa only [inv_inv] using green_response_of_mode hc h hC
+
 end UV.CollarEigenmode

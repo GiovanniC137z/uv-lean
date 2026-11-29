@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-127 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+128 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -318,7 +318,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:s6-square-response](../paper/current/UV.tex#L8604) | No separate equation mapping |
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |
 | [eq:s6-freepole](../paper/current/UV.tex#L8774) | verified |
-| [eq:s6-tilted-depth-law](../paper/current/UV.tex#L9025) | No separate equation mapping |
+| [eq:s6-tilted-depth-law](../paper/current/UV.tex#L9025) | verified |
 | [eq:dualrev-uvheat-tail](../paper/current/UV.tex#L9096) | partial |
 | [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | verified |
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | No separate equation mapping |

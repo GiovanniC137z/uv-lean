@@ -1570,9 +1570,11 @@
       "UV.HeatLinkDeterminant.relative_free_symbol_det",
       "UV.HeatLinkDeterminant.full_spin_product",
       "UV.HeatLinkDeterminant.radialVacuumLog_envelopes",
-      "UV.HeatLinkDeterminant.physical_charged_collar"
+      "UV.HeatLinkDeterminant.physical_charged_collar",
+      "UV.HeatLinkMarks.routed_graph_absolute",
+      "UV.HeatLinkMarks.quartic_ground_graphs"
     ],
-    "scope": "For each signed nonzero angular charge the explicit Green operator is the weak inverse of the actual quartic radial Friedrichs closure. The complex radial basis and heat operator are constructed. On any full four-dimensional reciprocal lattice Lean takes the determinant of the mass-normalized free spin symbol on the sector plane and proves convergence of the full spin product. Its exact small-depth asymptotic supplies both radial envelopes. For the resulting actual multiplier r^(-N) Z₀(r), each N ≥ 0, Lean constructs the bounded weighted heat map, proves square summability of its columns and the upper Hilbert–Schmidt and lower operator logarithmic bounds of order t^(-1/3)(1+|log t|)^4. Every nonzero positive preparation represented by a Hilbert–Schmidt square root has a finite strictly positive weighted trace at each t > 0. Derivation of the fixed-depth majorants for every bare graph of the interacting electromagnetic source remains open."
+    "scope": "For each signed nonzero angular charge the explicit Green operator is the weak inverse of the actual quartic radial Friedrichs closure. The complex radial basis and heat operator are constructed. On any full four-dimensional reciprocal lattice Lean takes the determinant of the mass-normalized free spin symbol on the sector plane and proves convergence of the full spin product. Its exact small-depth asymptotic supplies both radial envelopes. For the resulting actual multiplier r^(-N) Z₀(r), each N ≥ 0, Lean constructs the bounded weighted heat map, proves square summability of its columns and the upper Hilbert–Schmidt and lower operator logarithmic bounds of order t^(-1/3)(1+|log t|)^4. Every nonzero positive preparation represented by a Hilbert–Schmidt square root has a finite strictly positive weighted trace at each t > 0. Each explicitly routed heat-link graph admits a fixed-depth majorant. The identification of all graphs with the coefficients of the interacting electromagnetic source remains open."
   },
   "prop:uv-network-phase": {
     "status": "verified",
@@ -3005,7 +3007,7 @@
   },
   "prop:g5N-fibre": {
     "status": "partial",
-    "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. For the real radial components the quartic metric form is conjugate on the full smooth test core to the singular Schrödinger form. The actual closure of this test graph is the spectral square-root graph, and its weak solution operator is the explicit Green inverse. The real modes lift to a complete complex Hilbert basis in each signed angular sector with the same pointwise radial densities almost everywhere. Identification of all physical graph and magnetic insertions remains open.",
+    "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. The Green kernel is positivity improving, so a normalized bottom mode is strictly positive at every interior radius. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. For the real radial components the quartic metric form is conjugate on the full smooth test core to the singular Schrödinger form. The actual closure of this test graph is the spectral square-root graph, and its weak solution operator is the explicit Green inverse. The real modes lift to a complete complex Hilbert basis in each signed angular sector with the same pointwise radial densities almost everywhere. Identification of all physical graph and magnetic insertions remains open.",
     "lean": [
       "UV.ChargedBridge.charged_mode_inverse_integrable",
       "UV.ChargedBridge.midpoint_probability",
@@ -3027,7 +3029,8 @@
       "UV.ChargedBridge.quartic_core_onto",
       "UV.ChargedBridge.friedrichs_test_graph",
       "UV.ChargedBridge.friedrichs_green_weak_iff",
-      "UV.ChargedBridge.charged_complex_mode_density"
+      "UV.ChargedBridge.charged_complex_mode_density",
+      "UV.CollarEigenmode.lowest_positive_mode"
     ]
   },
   "thm:g5M-Dirac": {
@@ -3074,7 +3077,7 @@
   },
   "prop:dualrev-uvheat-depth": {
     "status": "partial",
-    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. For each routed spin graph the full reciprocal-lattice momentum sum is absolutely convergent. At 0<σ,r≤1 it costs at most C σ^(−4h) r^(−2I), for h closed lines and I sewn photons. The common-lapse tail holds after integrating the actual graph sum under the specified positive classical radial input. The full-family Friedrichs ground-state identification, the simultaneous internal-momentum and photon-time gains and the action-to-graph identification remain open.",
+    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. For each routed spin graph the full reciprocal-lattice momentum sum is absolutely convergent. At 0<σ,r≤1 it costs at most C σ^(−4h) r^(−2I), for h closed lines and I sewn photons. The common-lapse tail holds after integrating the actual graph sum under the specified positive classical radial input. The quartic chart uses a constructed strictly positive ground state. For a general positive classical ODE solution the integrated estimate also gains a product of independently shortened Schwinger times and an arbitrary inverse power of the largest sewn photon momentum cutoff. The proof uses the actual Maxwell momentum factor and one free determinant. Hard tails for charged internal momenta, ground-state identification for the full family, and the action-to-graph correspondence remain open.",
     "lean": [
       "UV.HeatLinkDeterminant.profile_limit",
       "UV.HeatLinkDeterminant.profile_integral_value",
@@ -3086,18 +3089,28 @@
       "UV.HeatLinkDeterminant.free_normalization_threshold",
       "UV.HeatLinkDeterminant.charged_lapse_tail",
       "UV.HeatLinkMarks.routed_graph_absolute",
-      "UV.HeatLinkMarks.shared_depth_graph"
+      "UV.HeatLinkMarks.shared_depth_graph",
+      "UV.HeatLinkMarks.quartic_ground_graphs",
+      "UV.HeatLinkMarks.full_proper_time",
+      "UV.HeatLinkMarks.short_proper_time",
+      "UV.HeatLinkMarks.sliced_depth",
+      "UV.HeatLinkMarks.hard_photon_tail"
     ]
   },
   "cor:s6-depth": {
     "status": "partial",
-    "scope": "The common zero-field determinant, its normalization criterion and the full momentum sum of the explicitly routed heat-link spin graphs are checked. Given a positive classical angular mode with the prescribed ODE and zero tip trace, the graph integral with the determinant-tilted density is finite for both (d,α)=(4,1) and (6,2). This uses the same radius in the charged and photon factors. Identifying the positive Friedrichs ground data in both geometries and deriving every graph from the normalized interacting source remain open.",
+    "scope": "The massive heat-link determinant and the absolute sum of every explicitly routed graph use a single normalized radial probability law. For d=4, every nonzero signed angular charge supplies an actual strictly positive lowest Friedrichs mode, and the normalized result holds for 0<α<3/2, including α=1. For (d,α)=(6,2) the graph integral is established for a supplied positive classical mode with the prescribed ODE and zero tip trace. Constructing that sextic ground mode and deriving every graph from the normalized interacting source remain open.",
     "lean": [
       "UV.HeatLinkDeterminant.full_spin_product",
       "UV.HeatLinkDeterminant.free_normalization_threshold",
       "UV.HeatLinkDeterminant.charged_lapse_tail",
       "UV.HeatLinkMarks.routed_graph_absolute",
-      "UV.HeatLinkMarks.shared_depth_graph"
+      "UV.HeatLinkMarks.shared_depth_graph",
+      "UV.CollarEigenmode.lowest_positive_mode",
+      "UV.HeatLinkMarks.positive_normalization",
+      "UV.HeatLinkMarks.common_law_integral",
+      "UV.HeatLinkMarks.normalized_graph",
+      "UV.HeatLinkMarks.quartic_ground_graphs"
     ]
   },
   "thm:s6-heatlink-uv": {

@@ -1740,11 +1740,15 @@
   },
   "eq:dualrev-uvheat-tail": {
     "status": "partial",
-    "scope": "On the full reciprocal four-lattice the actual absolute routed graph sum, integrated with one free determinant and the positive classical radial density, obeys the common-lapse bound C exp(−c η^(−p/α)) for p>2α. All charged circulations, open Fourier spin entries and sewn transverse photons are included. The simultaneous gains for the maximum internal momentum and independently shortened photon times are additional requirements.",
+    "scope": "On a full reciprocal four-lattice and with the stated positive classical ODE profile, Lean bounds the absolute routed graph by C exp(−c η^(−p/α)) times the product of all independently specified photon windows. It also gives the factor (1+R)^(−M) for any real M≥0 when some sewn photon momentum exceeds R. The constant is uniform in η, R and the windows. The maximum over internal charged momenta is still open.",
     "lean": [
       "UV.HeatLinkDeterminant.charged_lapse_tail",
       "UV.HeatLinkMarks.routed_graph_absolute",
-      "UV.HeatLinkMarks.shared_depth_graph"
+      "UV.HeatLinkMarks.shared_depth_graph",
+      "UV.HeatLinkMarks.short_proper_time",
+      "UV.HeatLinkMarks.weighted_photon_sum",
+      "UV.HeatLinkMarks.sliced_depth",
+      "UV.HeatLinkMarks.hard_photon_tail"
     ]
   },
   "eq:s6-d": {
@@ -1768,6 +1772,15 @@
       "UV.HeatLinkMarks.spin_transform",
       "UV.HeatLinkMarks.spin_mark_transform",
       "UV.HeatLinkMarks.locked_mark"
+    ]
+  },
+  "eq:s6-tilted-depth-law": {
+    "status": "verified",
+    "scope": "For a positive interior radial mode and integrable free determinant density, Lean constructs the probability measure with density proportional to the squared mode times the full spin product and proves its normalized integral formula for vector-valued observables. Every factor is evaluated at the same radius. The hypotheses are obtained from the quartic Friedrichs ground state for every 0<α<3/2.",
+    "lean": [
+      "UV.HeatLinkMarks.positive_normalization",
+      "UV.HeatLinkMarks.common_law_integral",
+      "UV.HeatLinkMarks.quartic_ground_graphs"
     ]
   }
 }

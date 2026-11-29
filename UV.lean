@@ -1341,3 +1341,5 @@ import UV.HeatLinkPhysicalCollar
 import UV.HeatLinkRadialTail
 import UV.HeatLinkGraphDepth
 import UV.HeatLinkSpinTransform
+import UV.HeatLinkNormalizedGraph
+import UV.HeatLinkPhotonCutoff
