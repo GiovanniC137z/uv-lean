@@ -1378,5 +1378,17 @@
       "UV.wilson_marked_return_moment",
       "UV.wilson_marked_return_mass_pos"
     ]
+  },
+  "eq:uvpeW-budget": {
+    "status": "partial",
+    "lean": [
+      "UV.wilson_segment_formula",
+      "UV.wilson_segment_opposite",
+      "UV.wilson_length_response_pos",
+      "UV.wilson_length_high_frequency",
+      "UV.wilson_length_two_sided",
+      "UV.wilson_length_sewing_iff"
+    ],
+    "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The derivation of the charged trace weight uK from the four-torus Wilson operator and the all-graph charged and mixed-direction estimates remain open."
   }
 }

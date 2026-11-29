@@ -2878,5 +2878,33 @@
       "UV.SectorPlane.rooted_routed_graph_absolute"
     ],
     "scope": "The smooth rooted gauge is realized by a straight segment on the carrier plane. Differentiation gives the curvature integral, and the endpoint phases telescope on a closed loop. The scalar unit direction supplies |p| uniformly in the carrier frequency and a unit transverse input supplies the Euclidean size of the transfer. For an arbitrary Hermitian odd Schwartz hopping symbol, every constructed rooted loop has a uniform charged four-momentum integral. The one-propagator contact uses the exact grading cancellation. Each high-frequency scalar end retains its signed temporal primitive, each low scalar end its soft spatial factor, and the projected transverse line its two soft factors. The joint integral for any finite product of these routed words includes every charged and photon four-momentum and the common finite interpolation measure. Identifying every rooted term with the derivative of the prepared continuum determinant remains open."
+  },
+  "thm:uvpeW-sewing": {
+    "status": "partial",
+    "lean": [
+      "UV.wilson_segment_formula",
+      "UV.wilson_segment_opposite",
+      "UV.wilson_length_response_pos",
+      "UV.wilson_length_high_frequency",
+      "UV.wilson_length_two_sided",
+      "UV.wilson_length_sewing_iff"
+    ],
+    "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The derivation of the charged trace weight uK from the four-torus Wilson operator and the all-graph charged and mixed-direction estimates remain open."
+  },
+  "cor:uvpeW-sharp-depth": {
+    "status": "partial",
+    "lean": [
+      "UV.wilson_visit_axis_projector",
+      "UV.wilson_visit_budget_comparison",
+      "UV.wilson_budget_sharp_bounds",
+      "UV.wilson_budget_at_zero",
+      "UV.wilson_joint_visit_sum",
+      "UV.wilson_budget_depth_iff",
+      "UV.wilson_one_visit_bounds",
+      "UV.wilson_one_visit_depth_iff",
+      "UV.wilson_return_measure_gaussians",
+      "UV.wilson_prepared_budget_finite"
+    ],
+    "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. Obtaining that length trace and every graph bound from the complete charged operator remains open."
   }
 }

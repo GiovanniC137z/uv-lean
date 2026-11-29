@@ -89,6 +89,17 @@ private theorem shell_sum_le (f : OrderedHopWinding → ℝ≥0∞) (hf : f 0 = 
       apply mul_le_mul_right'
       simpa only [ENNReal.ofReal_natCast] using ENNReal.ofReal_le_ofReal (shell_card n)
 
+/-- Sum a radially bounded weight over the nonzero reciprocal cubic lattice.
+The estimate uses the Euclidean momentum on the right of the shell radius condition. -/
+theorem ordered_torus_radial_shell_bound (f : OrderedHopWinding → ℝ≥0∞) (hf : f 0 = 0)
+    (B : ℕ → ℝ≥0∞) (h : ∀ (n : ℕ) k, (n:ℝ)+1 ≤ ‖orderedTorusMomentum (fun _ => 1) k‖ → f k ≤ B n) :
+    ∑' k, f k ≤ ∑' n : ℕ, ENNReal.ofReal (26*((n:ℝ)+1)^2) * B n := by
+  apply shell_sum_le _ hf
+  intro n k hk
+  apply h
+  simpa only [(mem_shell _ _).mp hk,Nat.cast_add_one,one_mul] using
+    ordered_torus_height_gap zero_lt_one (δ := fun _ => 1) (fun _ => le_rfl) k
+
 private theorem geometric_shell_powers {β : ℝ} (hβ : 0 < β) :
     (∑' n : ℕ, ENNReal.ofReal (exp (-β*((n:ℝ)+1)))) ≤ ENNReal.ofReal β⁻¹ ∧
     (∑' n : ℕ, ENNReal.ofReal (((n:ℝ)+1)*exp (-β*((n:ℝ)+1)))) ≤ ENNReal.ofReal (exp β / β^2) := by

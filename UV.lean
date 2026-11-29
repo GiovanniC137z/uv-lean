@@ -1279,3 +1279,12 @@ import UV.ContinueOrderedCurrentLogFourier
 import UV.ContinueWilsonMarkedReturnLaw
 import UV.ContinueWilsonVisitBounds
 import UV.ContinueWilsonVisitInterval
+import UV.ContinueWilsonVisitBudgetLaw
+import UV.ContinueWilsonVisitContact
+import UV.ContinueWilsonVisitDepthLaw
+import UV.ContinueWilsonVisitLengthSpectrum
+import UV.ContinueWilsonVisitLengthTest
+import UV.ContinueWilsonVisitResponse
+import UV.ContinueWilsonVisitSharpSlice
+import UV.ContinueWilsonVisitSlice
+import UV.ContinueWilsonVisitTorus

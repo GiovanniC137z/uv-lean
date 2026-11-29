@@ -736,10 +736,17 @@
       "title_tex": "Exact photon condition for the Wilson comparison",
       "source_line": 4552,
       "statement_tex": "Every individual interacting graph at every fixed order in $g,e$\nhas an absolutely convergent carrier momentum sum after the stated\nnormal integrations, with finitely many external Fourier probes,\nprecisely when\n\\begin{equation}\n B(D)=\\sum_{j=1}^4\\sum_{p\\ne0}\\frac{d_j(p)}{1+p_j^2}<\\infty .\n \\label{eq:uvpeW-budget}\n\\end{equation}\nFailure is already detected by the order-$ge^2$ vacuum graph with\ntwo photon marks contracted on a single charged visit. Vacuum\nnormalization here removes the free source-independent factor only.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.wilson_segment_formula",
+        "UV.wilson_segment_opposite",
+        "UV.wilson_length_response_pos",
+        "UV.wilson_length_high_frequency",
+        "UV.wilson_length_two_sided",
+        "UV.wilson_length_sewing_iff"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The derivation of the charged trace weight uK from the four-torus Wilson operator and the all-graph charged and mixed-direction estimates remain open.",
       "statement_change": "new"
     },
     {
@@ -748,10 +755,21 @@
       "title_tex": "Sharp inverse moment from a connected current response",
       "source_line": 4677,
       "statement_tex": "Replace the depth preparation by a finite positive law $\\mu$ on\n$[0,\\infty)$, keeping the $h_j$ independent and using\n$D_0(p)=\\Pi(p)/(2|p|^2)$ at zero interval. For $n\\ge1$, the absolute UV test holds for every graph with exactly\n$n$ internal photons, over all finite visit orders, precisely when\n\\[\n \\mu(\\{0\\})=0,\\qquad\n \\int_{(0,1]}L^{-n/2}\\,\\mu(\\dd L)<\\infty .\n\\]",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.wilson_visit_axis_projector",
+        "UV.wilson_visit_budget_comparison",
+        "UV.wilson_budget_sharp_bounds",
+        "UV.wilson_budget_at_zero",
+        "UV.wilson_joint_visit_sum",
+        "UV.wilson_budget_depth_iff",
+        "UV.wilson_one_visit_bounds",
+        "UV.wilson_one_visit_depth_iff",
+        "UV.wilson_return_measure_gaussians",
+        "UV.wilson_prepared_budget_finite"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. Obtaining that length trace and every graph bound from the complete charged operator remains open.",
       "statement_change": "new"
     },
     {
@@ -10166,6 +10184,20 @@
         "UV.RootMagnetic.root_landau_heat_difference",
         "UV.RootMagnetic.root_heat_quadratic_coefficient"
       ]
+    },
+    {
+      "label": "eq:uvpeW-budget",
+      "source_line": 4560,
+      "status": "partial",
+      "lean": [
+        "UV.wilson_segment_formula",
+        "UV.wilson_segment_opposite",
+        "UV.wilson_length_response_pos",
+        "UV.wilson_length_high_frequency",
+        "UV.wilson_length_two_sided",
+        "UV.wilson_length_sewing_iff"
+      ],
+      "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The derivation of the charged trace weight uK from the four-torus Wilson operator and the all-graph charged and mixed-direction estimates remain open."
     },
     {
       "label": "eq:uvpeW-depth",
