@@ -3131,7 +3131,7 @@
   },
   "thm:dualrev-uvheat-real": {
     "status": "partial",
-    "scope": "For every positive width on a locked Euclidean four-chart, the real periodic Wilson heat hop has vanishing same-chirality blocks and opposite adjoints in the two off-diagonal slots. Its paired chiral finite sections converge to a positive basis-independent Gram determinant bounded by exp[V/(32π²m²σ⁶) (1+C exp(−c/σ²))] for σ≤1. For the normalized classical radial ODE mode and a jointly measurable continuous periodic readout, the averaged paired vacuum is finite, at least one and continuous for every real electric charge in both stated regimes, including equality of the coefficients. The standard period-2π torus is instantiated with the common Gaussian Maxwell product, zero constant mode, transverse polarizations, exact cross-depth mode covariance and simultaneous smooth harmonic readout at all positive depths. The quartic case constructs its strictly positive lowest mode. For the actual full four-spinor massive Wilson hop, the bounded two-sided inverse has norm at most 1/m. Every finite determinant of L²-tested inverse entries is jointly measurable and integrable against that same depth and sampled field times the paired vacuum and any integrable photon weight on the field probability space. On the period-2π four-torus a vector of real Schwartz tests gives an undamped transverse photon probe on the same Gaussian sample. Its coupling to the open vacuum is entire in the complex probe amplitude. Each derivative is the absolutely convergent insertion of the corresponding power of that probe, including at the matched radial threshold. The ordinary trace-class Fredholm identification for the smooth full four-spin operator, the extensions to general torus Maxwell covariances, smooth background translations, electric-charge derivatives and the Taylor-to-graph identification remain open.",
+    "scope": "For every positive width on a locked Euclidean four-chart, the real periodic Wilson heat hop has vanishing same-chirality blocks and opposite adjoints in the two off-diagonal slots. Its paired chiral finite sections converge to a positive basis-independent Gram determinant bounded by exp[V/(32π²m²σ⁶) (1+C exp(−c/σ²))] for σ≤1. For the normalized classical radial ODE mode and a jointly measurable continuous periodic readout, the averaged paired vacuum is finite, at least one and continuous for every real electric charge in both stated regimes, including equality of the coefficients. The standard period-2π torus is instantiated with the common Gaussian Maxwell product, zero constant mode, transverse polarizations, exact cross-depth mode covariance and simultaneous smooth harmonic readout at all positive depths. The quartic case constructs its strictly positive lowest mode. For the actual full four-spinor massive Wilson hop, the bounded two-sided inverse has norm at most 1/m. Every finite determinant of L²-tested inverse entries is jointly measurable and integrable against that same depth and sampled field times the paired vacuum and any integrable photon weight on the field probability space. On the period-2π four-torus a vector of real Schwartz tests gives an undamped transverse photon probe on the same Gaussian sample. Its coupling to the open vacuum is entire in the complex probe amplitude. Each derivative is the absolutely convergent insertion of the corresponding power of that probe, including at the matched radial threshold. On that Gaussian product the translation density for a square-summable coordinate shift with a measurable almost-sure cutoff limit is proved from finite marginals. A Schwartz test induces a pre-readout transverse shift with its exact covariance normalization and harmonic attenuation. The open vacuum along each such real shift has a holomorphic extension in its amplitude. The ordinary trace-class Fredholm identification for the smooth full four-spin operator, the extensions to general torus Maxwell covariances, the identification of arbitrary physical smooth shifts on a general period lattice, joint mixed and electric-charge derivatives and the Taylor-to-graph identification remain open.",
     "lean": [
       "UV.HeatLinkMarks.spin_hs_square",
       "UV.HeatLinkMarks.diagonal_lift",
@@ -3172,7 +3172,14 @@
       "UV.HeatLinkMaxwell.probe_weight_bound",
       "UV.HeatLinkMaxwell.probe_cutoff",
       "UV.HeatLinkMaxwell.photon_probe_law",
-      "UV.HeatLinkMaxwell.open_photon_source"
+      "UV.HeatLinkMaxwell.open_photon_source",
+      "UV.HeatLinkMaxwell.coordinate_translation",
+      "UV.HeatLinkMaxwell.gaussian_translation",
+      "UV.HeatLinkMaxwell.smooth_shift_law",
+      "UV.HeatLinkMaxwell.shift_mode_covariance",
+      "UV.HeatLinkMaxwell.readout_shift",
+      "UV.HeatLinkMaxwell.joint_shift_integral",
+      "UV.HeatLinkMaxwell.open_shift_source"
     ]
   },
   "prop:uvheat-critical-charge": {

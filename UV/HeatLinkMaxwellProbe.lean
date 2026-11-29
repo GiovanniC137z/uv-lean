@@ -38,7 +38,7 @@ theorem probe_weight_bound (φ : Fin 4 → SchwartzTest) :
   · simp only [abs_zero]
     exact mul_nonneg (Finset.sum_nonneg (fun c _ => by dsimp [B]; positivity)) (rawRegularization_nonneg _)
 
-private theorem weight_squares (φ : Fin 4 → SchwartzTest) : Summable (fun i => (probeWeight φ i)^2) := by
+theorem weight_squares (φ : Fin 4 → SchwartzTest) : Summable (fun i => (probeWeight φ i)^2) := by
   obtain ⟨C,_,h⟩ := probe_weight_bound φ
   have hr : Summable (fun i : ModeSlot 4 => rawRegularization i.1) := by
     apply (summable_prod_of_nonneg (fun i : ModeSlot 4 => rawRegularization_nonneg i.1)).2
@@ -69,14 +69,17 @@ theorem probe_measurable (φ : Fin 4 → SchwartzTest) : Measurable (photonProbe
     (fun s => Finset.measurable_sum s fun i _ => (sample_meas i).const_mul (probeWeight φ i))
   exact tendsto_pi_nhds.mpr (fun X => (probe_sample_summable φ X).hasSum)
 
-theorem photon_probe_law (φ : Fin 4 → SchwartzTest) :
-    (commonGaussian 4).map (photonProbe φ) = gaussianReal 0
-      ⟨(∑' i, (probeWeight φ i)^2)/2, div_nonneg (tsum_nonneg fun _ => sq_nonneg _) zero_le_two⟩ := by
-  apply gaussian_of_aemeasurable_cutoff_limit readoutSlots readoutSlots_cofinal _ _
-    (probe_measurable φ) (weight_squares φ)
+theorem probe_cutoff_limit (φ : Fin 4 → SchwartzTest) : ∀ᵐ X ∂commonGaussian 4,
+    Tendsto (fun R : ℝ => finiteLinear (readoutSlots R) (probeWeight φ) X) atTop (𝓝 (photonProbe φ X)) := by
   filter_upwards [regular_ae] with X hX
   have hs := (probe_sample_summable φ X).hasSum.comp readoutSlots_cofinal
   simpa only [finiteLinear,photonProbe,sample,if_pos hX] using hs
+
+theorem photon_probe_law (φ : Fin 4 → SchwartzTest) :
+    (commonGaussian 4).map (photonProbe φ) = gaussianReal 0
+      ⟨(∑' i, (probeWeight φ i)^2)/2, div_nonneg (tsum_nonneg fun _ => sq_nonneg _) zero_le_two⟩ := by
+  exact gaussian_of_aemeasurable_cutoff_limit readoutSlots readoutSlots_cofinal _ _
+    (probe_measurable φ) (weight_squares φ) (probe_cutoff_limit φ)
 
 theorem probe_cutoff (φ : Fin 4 → SchwartzTest) (s : Finset MeanZeroMode) (X : Sample) :
     finiteLinear (s.product Finset.univ) (probeWeight φ) X =
