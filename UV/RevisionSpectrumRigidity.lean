@@ -51,27 +51,21 @@ theorem normalizedMoment_lintegral {ρ : Measure ℝ} {x : ℕ → ℝ}
     filter_upwards [hs, hf₀] with s hsp hfp
     exact mul_nonneg (div_nonneg (hx _).le (add_nonneg (hx _).le hsp)) hfp)
 
-/-- A positive spectral measure on nonnegative squared energies is forced to
-be a unit atom by agreement with the free Stieltjes covariance through the
-third inverse power. The hypothesis is imposed only along the sampled
-frequencies. No finite-mass or moment assumption is required. -/
-theorem sampled_photon_spectral_rigidity (ρ : Measure ℝ) (a : ℝ)
+/-- A second-order small remainder along nonzero frequencies gives unit
+total mass and the exact first squared-energy moment of the positive law. -/
+theorem sampled_photon_first_moment (ρ : Measure ℝ) (a : ℝ)
     (ha : 0 ≤ a) (hs : ∀ᵐ s ∂ρ, 0 ≤ s) (x : ℕ → ℝ)
     (hx : ∀ n, 0 < x n) (hmono : Monotone x) (hxTop : Tendsto x atTop atTop)
     (hInt : ∀ n, Integrable (fun s => (x n+s)⁻¹) ρ)
-    (herror : Tendsto (fun n => (x n)^3 *
+    (herror : Tendsto (fun n => (x n)^2 *
       ((∫ s, (x n+s)⁻¹ ∂ρ) - (x n+a)⁻¹)) atTop (𝓝 0)) :
-    ρ = Measure.dirac a := by
+    ρ univ = 1 ∧ Integrable (fun s : ℝ => s) ρ ∧ (∫ s, s ∂ρ) = a := by
   let G := fun n => ∫ s : ℝ, (x n+s)⁻¹ ∂ρ
   let G₀ := fun n => (x n+a)⁻¹
-  let err := fun n => x n ^ 3 * (G n - G₀ n)
   have hinv := tendsto_inv_atTop_zero.comp hxTop
-  have herror₂ : Tendsto (fun n => x n ^ 2 * (G n-G₀ n)) atTop (𝓝 0) := by
-    have h : Tendsto (fun n => (x n)⁻¹ * err n) atTop (𝓝 0) := by
-      simpa using hinv.mul herror
-    exact h.congr (fun n => by dsimp [err]; field_simp [ne_of_gt (hx n)])
   have herror₁ : Tendsto (fun n => x n * (G n-G₀ n)) atTop (𝓝 0) := by
-    have h := hinv.mul herror₂
+    change Tendsto (fun n => x n ^ 2 * (G n - G₀ n)) atTop (𝓝 0) at herror
+    have h := hinv.mul herror
     simp only [mul_zero] at h
     exact h.congr (fun n => by dsimp only [Function.comp_apply]; field_simp [ne_of_gt (hx n)])
   have hfree₁ : Tendsto (fun n => x n * G₀ n) atTop (𝓝 1) := by
@@ -96,7 +90,7 @@ theorem sampled_photon_spectral_rigidity (ρ : Measure ℝ) (a : ℝ)
     field_simp [hpos.ne']
     ring
   have hG₂ : Tendsto (fun n => x n*(1-x n*G n)) atTop (𝓝 a) := by
-    have h := hfree₂.sub herror₂
+    have h := hfree₂.sub herror
     simp only [sub_zero] at h
     exact h.congr (fun _ => by ring)
   have hmoment₁_int (n : ℕ) : Integrable (fun s => x n/(x n+s)*s) ρ := by
@@ -128,6 +122,30 @@ theorem sampled_photon_spectral_rigidity (ρ : Measure ℝ) (a : ℝ)
   have hm₁_real : (∫ s, s ∂ρ) = a := by
     rw [integral_eq_lintegral_of_nonneg_ae hs measurable_id.aestronglyMeasurable, hm₁,
       ENNReal.toReal_ofReal ha]
+  exact ⟨hρ, hm₁_int, hm₁_real⟩
+
+/-- A positive spectral measure on nonnegative squared energies is forced to
+be a unit atom by agreement with the free Stieltjes covariance through the
+third inverse power. The hypothesis is imposed only along the sampled
+frequencies. No finite-mass or moment assumption is required. -/
+theorem sampled_photon_spectral_rigidity (ρ : Measure ℝ) (a : ℝ)
+    (ha : 0 ≤ a) (hs : ∀ᵐ s ∂ρ, 0 ≤ s) (x : ℕ → ℝ)
+    (hx : ∀ n, 0 < x n) (hmono : Monotone x) (hxTop : Tendsto x atTop atTop)
+    (hInt : ∀ n, Integrable (fun s => (x n+s)⁻¹) ρ)
+    (herror : Tendsto (fun n => (x n)^3 *
+      ((∫ s, (x n+s)⁻¹ ∂ρ) - (x n+a)⁻¹)) atTop (𝓝 0)) :
+    ρ = Measure.dirac a := by
+  let G := fun n => ∫ s : ℝ, (x n+s)⁻¹ ∂ρ
+  let G₀ := fun n => (x n+a)⁻¹
+  let err := fun n => x n ^ 3 * (G n - G₀ n)
+  have hinv := tendsto_inv_atTop_zero.comp hxTop
+  have herror₂ : Tendsto (fun n => x n ^ 2 * (G n-G₀ n)) atTop (𝓝 0) := by
+    have h : Tendsto (fun n => (x n)⁻¹ * err n) atTop (𝓝 0) := by
+      simpa using hinv.mul herror
+    exact h.congr (fun n => by dsimp [err]; field_simp [ne_of_gt (hx n)])
+  obtain ⟨hρ, hm₁_int, hm₁_real⟩ :=
+    sampled_photon_first_moment ρ a ha hs x hx hmono hxTop hInt herror₂
+  letI : IsFiniteMeasure ρ := ⟨by rw [hρ]; exact ENNReal.one_lt_top⟩
   have hvariance_identity (n : ℕ) :
       (fun s : ℝ => x n/(x n+s)*(s-a)^2) =ᵐ[ρ]
         (fun s => x n*s - x n*(x n+2*a) + (x n*(x n+a)^2)*(x n+s)⁻¹) := by

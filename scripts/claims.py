@@ -312,15 +312,22 @@ def current_index(expanded):
         "describe the precise Lean scope and hypotheses. The source comparison checks neither "
         "the surrounding prose nor changes in the meaning of external definitions.", "",
     ]
-    for title, records, document in [("Named environments", claims, "claims-expanded.md"),
-                                      ("Mapped equations", checks, "equations-expanded.md")]:
-        lines += [f"## {title}", "", f"[Proofs, assumptions and open work]({document})", "",
-                  "| Current manuscript | Inventory status |", "| --- | --- |"]
-        for entry in records:
-            label = entry["label"]
-            location = current[label][0]
-            lines.append(f"| [{label}](../{filename}#L{location}) | {entry['status']} |")
-        lines.append("")
+    lines += ["## Named environments", "", "[Proofs, assumptions and open work](claims-expanded.md)", "",
+              "| Current manuscript | Inventory status |", "| --- | --- |"]
+    for claim in claims:
+        label = claim["label"]
+        lines.append(f"| [{label}](../{filename}#L{current[label][0]}) | {claim['status']} |")
+    lines += ["", "## Labeled equations", "",
+              f"{len(checks)} of {len(equations)} displays have an individual proof entry. "
+              "The remaining displays include definitions, hypotheses and consequences that may "
+              "also appear in a named result. Each row links to the original display.", "",
+              "[Individual equation proofs and their exact scope](equations-expanded.md)", "",
+              "| Current manuscript | Individual equation status |", "| --- | --- |"]
+    by_label = {entry["label"]: entry["status"] for entry in checks}
+    for label in sorted(equations, key=lambda k: current[k][0]):
+        status = by_label.get(label, "No separate equation mapping")
+        lines.append(f"| [{label}](../{filename}#L{current[label][0]}) | {status} |")
+    lines.append("")
     return "\n".join(lines)
 
 

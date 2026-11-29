@@ -3019,5 +3019,16 @@
       "UV.ChargedDirichlet.routing_sum",
       "UV.ChargedDirichlet.routing_shared_depth"
     ]
+  },
+  "prop:pairferm-uv": {
+    "status": "partial",
+    "scope": "For a positive measure on strictly positive squared energies representing the sampled photon covariance, eliminate the mixed covariance from the two oscillator identities. Decay of the current response then gives total mass one and first moment k², without an initial finite-moment assumption. Markov’s inequality yields the stated positive-energy fraction with the same constant at every nonzero wave number. The proof applies to the nonzero Matsubara squares. Strict excess over the free transform follows for nonzero coupling when the current response is positive. Construction of the interacting Gibbs law, derivation of its oscillator identities and strict current weight from the Hamiltonian, and the graph assertions remain open.",
+    "lean": [
+      "UV.ThermalPair.oscillator_dyson",
+      "UV.ThermalPair.sampled_dyson_strict",
+      "UV.ThermalPair.sampled_weight",
+      "UV.ThermalPair.matsubara_samples",
+      "UV.RevisionSpectrum.sampled_photon_first_moment"
+    ]
   }
 }

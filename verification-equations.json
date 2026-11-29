@@ -1551,5 +1551,183 @@
       "UV.ChargedDirichlet.regulator_limit",
       "UV.ChargedDirichlet.vector_vertex"
     ]
+  },
+  "eq:OQED-mesh-contour-margin": {
+    "status": "verified",
+    "scope": "On a circle, integrate the pencil derivative over the arc to the nearest certified node. The variational lower bound propagates to every unit vector, gives invertibility on the circle and bounds the product of inverse norm and pencil error by E/d < 1. A polynomial exhibits an undetectable zero between samples when the derivative bound is omitted.",
+    "lean": [
+      "UV.PoleMesh.circle_margin",
+      "UV.PoleMesh.sampling_counterexample"
+    ]
+  },
+  "eq:OQED-certified-root-count": {
+    "status": "verified",
+    "scope": "For a positive-radius circle and a finite square holomorphic complex matrix pencil invertible on its boundary, the normalized trace integral counts zeros of the determinant with multiplicity. A quadrature error and distance from one adding to less than one half certify a unique simple determinant zero inside.",
+    "lean": [
+      "UV.PoleMesh.logDeriv_det",
+      "UV.PoleMesh.trace_circle_count",
+      "UV.PoleMesh.quadrature_count_one",
+      "UV.PoleMesh.quadrature_unique_simple"
+    ]
+  },
+  "eq:OQED-bubble-radial-tail": {
+    "status": "verified",
+    "scope": "For positive depth and masses, the absolute error of integrating the symmetrically routed scalar bubble on the closed real four-ball satisfies the displayed bound uniformly on the prescribed complex subtube. The proof evaluates the cubic exponential tail and retains the angular and Fourier normalization.",
+    "lean": [
+      "UV.scalar_tube_cutoff_error",
+      "UV.bubble_cubic_exponential_tail"
+    ]
+  },
+  "eq:OQED-contact-Hessian": {
+    "status": "verified",
+    "scope": "The pair of constant-background insertions gives the Hessian of the trace logarithm of the dressed finite-dimensional Dirac symbol, with the stated relative sign.",
+    "lean": [
+      "UV.actionGeneratedContactTensor_logdet_Hessian",
+      "UV.diracLogDet_eq_complexLog"
+    ]
+  },
+  "eq:OQED-contact-explicit": {
+    "status": "verified",
+    "scope": "The logarithmic Hessian gives the displayed tensor for the constant-background shift realization with positive masses and depth.",
+    "lean": [
+      "UV.actionGeneratedContactTensor_explicit"
+    ]
+  },
+  "eq:OQED-contact-trace": {
+    "status": "verified",
+    "scope": "The diagonal contraction gives the explicit rational and square-root expression; it is strictly positive for nonzero charge.",
+    "lean": [
+      "UV.rawContactTrace_eq",
+      "UV.rawContactTrace_pos"
+    ]
+  },
+  "eq:OQED-contact-exhaustion": {
+    "status": "verified",
+    "scope": "The normalized integral of the contracted constant-background contact coefficient over a four-ball equals the two stated boundary terms.",
+    "lean": [
+      "UV.rawContactTrace_ball_exhaustion"
+    ]
+  },
+  "eq:OQED-bubble-tube": {
+    "status": "verified",
+    "scope": "For positive masses and depth, the symmetric scalar integral agrees with the original routing on real external momenta and gives its holomorphic extension throughout the stated tube.",
+    "lean": [
+      "UV.scalarTubeBubble_ofReal",
+      "UV.scalarTubeBubble_differentiableOn",
+      "UV.oqed_bubble_tube"
+    ]
+  },
+  "eq:OQED-bubble-tube-majorant": {
+    "status": "verified",
+    "scope": "The norm of the symmetrically routed integrand is bounded by the integrable real radial exponential on every closed subtube of the specified width.",
+    "lean": [
+      "UV.scalarTubeIntegrand_norm_bound",
+      "UV.scalarTubeEnvelope_integrable"
+    ]
+  },
+  "eq:OQED-bubble-Taylor-bound": {
+    "status": "verified",
+    "scope": "For the invariant scalar bubble the disk supremum estimate yields a Cauchy coefficient bound and the displayed geometric-series remainder.",
+    "lean": [
+      "UV.oqed_bubble_tube",
+      "UV.scalarInvariantBubble_taylor_remainder_sup"
+    ]
+  },
+  "eq:OQED-scalar-positive-measure": {
+    "status": "verified",
+    "scope": "The positive finite proper-time measure represents the real invariant bubble and has the stated exponential moments strictly below the squared tube threshold.",
+    "lean": [
+      "UV.oqed_scalar_CM_enclosure",
+      "UV.scalarBubble_positive_laplace",
+      "UV.oqedScalarLaplaceMeasure_exponential_integrable"
+    ]
+  },
+  "eq:OQED-scalar-signed-enclosure": {
+    "status": "verified",
+    "scope": "For every real w ≥ 0 and every truncation order the signed Laplace Taylor remainder is nonnegative and bounded by the first omitted coefficient times its power of w.",
+    "lean": [
+      "UV.scalarLaplace_signed_taylor"
+    ]
+  },
+  "eq:OQED-subtraction-difference-square": {
+    "status": "verified",
+    "scope": "The finite-depth scalar subtraction equals one half of the normalized integral of the squared difference of the two centered translates.",
+    "lean": [
+      "UV.scalarSubtractedBubble_centered_square"
+    ]
+  },
+  "eq:OQED-subtraction-uniform-bound": {
+    "status": "verified",
+    "scope": "For positive depth and mass and nonnegative kernel mass, the real subtraction lies between zero and the stated depth-independent quadratic bound.",
+    "lean": [
+      "UV.scalarSubtractedBubble_uniform_bound"
+    ]
+  },
+  "eq:OQED-subtraction-limit": {
+    "status": "verified",
+    "scope": "The positive-depth real subtraction tends to the Feynman-parameter logarithm, uniformly on compact real external-momentum sets.",
+    "lean": [
+      "UV.scalarSubtractedBubble_zero_depth",
+      "UV.scalarSubtractedBubble_uniform_zero_depth"
+    ]
+  },
+  "eq:OQED-subtraction-slope-limit": {
+    "status": "verified",
+    "scope": "The right derivative in invariant momentum at zero tends to the displayed inverse mass-squared constant as depth decreases to zero.",
+    "lean": [
+      "UV.scalarSubtractedBubble_slope_zero_depth"
+    ]
+  },
+  "eq:OQED-unsubtracted-log-depth": {
+    "status": "verified",
+    "scope": "The normalized scalar bubble at zero external momentum has the stated logarithm, Euler constant and finite term; the remainder tends to zero uniformly on the specified compact mass ranges.",
+    "lean": [
+      "UV.oqed_zero_depth_finite_part"
+    ]
+  },
+  "eq:OQED-Schur-source-readout": {
+    "status": "verified",
+    "scope": "Solving both block equations with invertible complement and Schur complement gives the two effective source and readout factors and the direct complement response.",
+    "lean": [
+      "UV.schur_source_readout"
+    ]
+  },
+  "eq:OQED-retained-complement-error": {
+    "status": "verified",
+    "scope": "Submultiplicativity and the operator norm triangle inequality give the displayed bound for the Schur complement error on the retained space.",
+    "lean": [
+      "UV.retained_complement_error"
+    ]
+  },
+  "eq:pairferm-weight-uv": {
+    "status": "partial",
+    "scope": "For a positive measure on strictly positive squared energies representing the sampled photon covariance, eliminate the mixed covariance from the two oscillator identities. Decay of the current response then gives total mass one and first moment k², without an initial finite-moment assumption. Markov’s inequality yields the stated positive-energy fraction with the same constant at every nonzero wave number. The proof applies to the nonzero Matsubara squares. Strict excess over the free transform follows for nonzero coupling when the current response is positive. Construction of the interacting Gibbs law, derivation of its oscillator identities and strict current weight from the Hamiltonian, and the graph assertions remain open.",
+    "lean": [
+      "UV.ThermalPair.oscillator_dyson",
+      "UV.ThermalPair.sampled_dyson_strict",
+      "UV.ThermalPair.sampled_weight",
+      "UV.ThermalPair.matsubara_samples"
+    ]
+  },
+  "eq:pairferm-dyson-uv": {
+    "status": "partial",
+    "scope": "Elimination from the two oscillator covariance equations with unit and zero contacts gives the exact squared free resolvent times the current susceptibility. Derivation of the two equations as Gibbs identities of the stated interacting Hamiltonian remains open.",
+    "lean": [
+      "UV.ThermalPair.oscillator_dyson",
+      "UV.ThermalPair.sampled_dyson_strict"
+    ]
+  },
+  "eq:OQED-electron-shell-weight": {
+    "status": "verified",
+    "scope": "On a fixed sector plane the finite-height numerator retains both conjugate characters and the prescribed signed height. At the massive shell strictly below threshold the numerator is analytic, is nonzero and has the displayed common real limit, strictly greater than one. At the photon shell both limits are one. Above threshold the two actual boundary phases are conjugate. These are statements about the auxiliary numerator.",
+    "lean": [
+      "UV.SectorPlane.oqed_shell_analytic",
+      "UV.SectorPlane.Plane.oqed_numerator_characters",
+      "UV.SectorPlane.Plane.oqed_numerator_boundary",
+      "UV.SectorPlane.Plane.oqed_shell_below_threshold",
+      "UV.SectorPlane.oqed_electron_weight_gt_one",
+      "UV.SectorPlane.Plane.oqed_photon_weight",
+      "UV.SectorPlane.Plane.oqed_shell_above_threshold"
+    ]
   }
 }
