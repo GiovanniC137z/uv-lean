@@ -12,7 +12,7 @@ namespace UV.ChargedBridge
 def midpointLaw (u : ℝ → ℝ) : Measure ℝ :=
   (volume.restrict (Ioc 0 1)).withDensity fun r : ℝ => ENNReal.ofReal (u r ^ 2)
 
-private theorem inv_weight {p : ℝ} (hp : 0 < p) {r : ℝ} (hr : r ∈ Ioc (0:ℝ) 1) :
+theorem inv_weight {p : ℝ} (hp : 0 < p) {r : ℝ} (hr : r ∈ Ioc (0:ℝ) 1) :
     |r|^(-p) ≤ exp (logWeight p r) := by
   rw [abs_of_pos hr.1,rpow_def_of_pos hr.1,exp_le_exp]
   let x := -log r

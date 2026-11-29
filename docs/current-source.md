@@ -37,7 +37,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:g5M-Dirac](../paper/current/UV.tex#L5594) | partial |
 | [cor:g5R-induced-Dirac](../paper/current/UV.tex#L5897) | pending |
 | [prop:g5N-fibre](../paper/current/UV.tex#L6187) | partial |
-| [thm:uv-normal-word](../paper/current/UV.tex#L6612) | pending |
+| [thm:uv-normal-word](../paper/current/UV.tex#L6612) | partial |
 | [cor:rough-curvature-uv](../paper/current/UV.tex#L6750) | partial |
 | [prop:quartic-holonomy-uv](../paper/current/UV.tex#L6961) | partial |
 | [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |

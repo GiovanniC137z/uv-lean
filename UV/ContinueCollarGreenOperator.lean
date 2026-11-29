@@ -53,6 +53,17 @@ private theorem greenRow_bound {c : ℝ} (hc : 0<c) (r : ℝ) :
   filter_upwards [greenRow_coe hc r,radialOne_coe] with s hs h1
   simpa [hs,h1] using collarGreenKernel_bound hc r s
 
+theorem greenRow_mass_bound {c : ℝ} (hc : 0<c) (r : ℝ) :
+    ‖greenRow hc r‖ ≤ (6*c)⁻¹ := by
+  have hnorm : ‖radialOne‖^2 = 1 := by
+    rw [←real_inner_self_eq_norm_sq,L2.inner_def]
+    have he : (fun r : ℝ => ⟪radialOne r,radialOne r⟫_ℝ) =ᵐ[radialMeasure] fun _ => (1:ℝ) :=
+      radialOne_coe.mono (fun r hr => by simp [hr])
+    rw [integral_congr_ae he]
+    simp [radialMeasure]
+  have hunit : ‖radialOne‖ = 1 := by nlinarith only [hnorm,norm_nonneg radialOne]
+  simpa only [hunit,mul_one] using greenRow_bound hc r
+
 theorem greenRow_uniform {c : ℝ} (hc : 0<c) : ∃ B : ℝ,0 ≤ B ∧ ∀ r,‖greenRow hc r‖ ≤ B :=
   ⟨_,mul_nonneg (by positivity) (norm_nonneg _),greenRow_bound hc⟩
 

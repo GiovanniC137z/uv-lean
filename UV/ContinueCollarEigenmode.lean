@@ -86,6 +86,35 @@ private theorem scalar_barrier_principle {h : ℝ} (f g : ℝ → ℝ)
     exact hga ⟨le_rfl,hxb.le⟩ ht' (by rw [interior_Icc] at ht; exact ht.1)
   exact (hfa ⟨le_rfl,hxb.le⟩ ⟨hxb.le,le_rfl⟩ hxb).not_ge (hmin ⟨hxl.le.trans hxb.le,hbh.le⟩)
 
+/-- Every normalized classical Dirichlet mode lies strictly above the
+endpoint value of the quartic potential. This also excludes negative
+eigenvalues of the integral Green operator. -/
+theorem classical_energy_floor {j E : ℝ} {u g : ℝ → ℝ}
+    (hU : ContinuousOn u (Icc 0 1)) (hz : u 0 = 0) (h₁ : u 1 = 0)
+    (hu : ∀ x ∈ Ioo 0 1, HasDerivAt u (g x) x)
+    (hg : ∀ x ∈ Ioo 0 1, HasDerivAt g ((potential j x-E)*u x) x)
+    (hn : (∫ r in Ioc (0:ℝ) 1, u r^2) = 1) : 2+j^2 < E := by
+  by_contra! hE
+  have gap {r : ℝ} (hr : r ∈ Ioo 0 1) : 0 < potential j r - E := by
+    have h2 : r^2 < 1 := pow_lt_one₀ hr.1.le hr.2 (by decide)
+    have h8 : r^8 ≤ 1 := pow_le_one₀ hr.1.le hr.2.le
+    have hleft : 2 < 2/r^2 := (lt_div_iff₀ (sq_pos_of_pos hr.1)).mpr (by linarith)
+    have hright : j^2 ≤ j^2/r^8 := (le_div_iff₀ (pow_pos hr.1 8)).mpr
+      (mul_le_of_le_one_right (sq_nonneg _) h8)
+    unfold potential
+    linarith
+  have pos := scalar_barrier_principle u g hU hz.ge h₁.ge hu (fun x hx hneg =>
+    ⟨_,mul_neg_of_pos_of_neg (gap hx) hneg,hg x hx⟩)
+  have neg := scalar_barrier_principle (fun x => -u x) (fun x => -g x) hU.neg
+    (by simp [hz]) (by simp [h₁]) (fun x hx => (hu x hx).neg) (fun x hx hneg =>
+      ⟨_,neg_neg_of_pos (mul_pos (gap hx) (neg_lt_zero.mp hneg)),(hg x hx).neg⟩)
+  have ha : (fun r => u r^2) =ᵐ[volume.restrict (Ioc (0:ℝ) 1)] fun _ => (0:ℝ) := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
+    have he := le_antisymm (neg_nonneg.mp (neg r ⟨hr.1.le,hr.2⟩)) (pos r ⟨hr.1.le,hr.2⟩)
+    simp [he]
+  rw [integral_congr_ae ha, integral_zero] at hn
+  exact zero_ne_one hn
+
 /-- Pointwise version of the collar Agmon bound. It is derived directly
 from the radial ODE by comparison with r² exp(−c/r³). -/
 theorem dirichlet_mode_bound {u g : ℝ → ℝ} {j E c h : ℝ} (hc : 0 < c) (hh : 0 < h) (hEn : 0 ≤ E)

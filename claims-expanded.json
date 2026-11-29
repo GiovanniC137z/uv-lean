@@ -953,10 +953,21 @@
         "UV.ChargedBridge.midpoint_probability",
         "UV.ChargedBridge.charged_mode_short_return",
         "UV.ChargedBridge.duration_wilson_budget",
-        "UV.ChargedBridge.charged_mode_normalized_wilson"
+        "UV.ChargedBridge.charged_mode_normalized_wilson",
+        "UV.CollarEigenmode.classical_energy_floor",
+        "UV.CollarEigenmode.lowest_classical_mode",
+        "UV.CollarEigenmode.weighted_mode_spectral_bound_uniform",
+        "UV.ChargedBridge.lowest_charged_return",
+        "UV.ChargedBridge.charged_basis_exists",
+        "UV.ChargedBridge.basis_square_trace",
+        "UV.ChargedBridge.all_charges_square_trace",
+        "UV.ChargedBridge.heat_mode_cost",
+        "UV.ChargedBridge.full_radial_heat_cost",
+        "UV.ChargedBridge.single_heat_preparation",
+        "UV.ChargedBridge.all_charges_heat_preparation"
       ],
       "lean_projects": {},
-      "scope": "For any nonzero angular charge and normalized classical Dirichlet solution of the given quartic radial eigenvalue equation at nonnegative energy, all positive inverse radial moments are finite. For each such eigenfunction, the same normalized return probability has every positive real inverse duration moment, no atom at zero and a finite Wilson budget at every integer photon order. Construction of the lowest Friedrichs state, the full heat preparation summed over all nonzero charges, and identification of all physical graphs remain open.",
+      "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. Identification of this Green realization with the stated Friedrichs form closure and identification of all graphs and magnetic insertions of the physical action remain open.",
       "statement_change": "new"
     },
     {
@@ -965,10 +976,18 @@
       "title_tex": "All finite scalar words with ordinary duration measure",
       "source_line": 6481,
       "statement_tex": "On the quartic chart of Proposition~\\ref{prop:g5N-fibre}, consider a\ncyclic word of $n$ insertions $r_i^{-p_i}e^{\\ii\\ell_i\\theta}$\nas above, with $p_i\\ge0$ and $\\sum_i\\ell_i=0$. Integrate its\npositive radial trace over $0<u_i<\\delta$ with independent measures\n$\\dd u_i$, summing all starting angular momenta. For sufficiently\nsmall $\\delta>0$ the integral is finite exactly under the following\ntwo conditions.\n\\begin{enumerate}\n\\item The sectors with no zero interval satisfy\n$n>1$ and $\\sum_i p_i<8n-3$.\n\\item For each of the finitely many remaining starting modes, draw\nthe cycle with one vertex per insertion and one edge per interval.\nJoin into one block all vertices connected by nonzero-mode edges.\nKeep every zero-mode edge, including loops and repeated edges.\nFor a block $B$ put\n\\[\n d_B=1+\\tfrac13\\sum_{i\\in B}(p_i-8).\n\\]\nFor every nonempty collection $S$ of blocks, let $e_0(S)$ count\nthe zero-mode edges with both ends in $S$, each counted once.\nThen\n\\[\n                 \\sum_{B\\in S}d_B+e_0(S)<0 .\n\\]\n\\end{enumerate}\nThe second test allows a group of insertions to approach the tip\nwhile the others remain at ordinary radii.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.NormalWord.layer_step",
+        "UV.NormalWord.box_ray",
+        "UV.NormalWord.box_summable_iff",
+        "UV.NormalWord.cell_weight",
+        "UV.NormalWord.block_integral_iff",
+        "UV.NormalWord.two_shift_block_integral",
+        "UV.NormalWord.four_shift_block_integral"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For the exceptional angular modes Lean proves an exact if-and-only-if test for the reduced positive block integral, over all block coordinates 1+y ≥ 1. It has one factor with exponent d_B−1 per block and one minimum per neutral edge. Self-loops and repeated edges count separately. A finite dyadic layer adds exactly the cut exponent, and a subset at equality or above already gives a nonsummable ray. The two-shift condition is P < 10 and the four-alternating-shift conditions are P₀ < 13, P₁ < 13 and P₀+P₁ < 20. The reduction of the original ordered Friedrichs heat trace to this block integral, the localized short-time lower estimates and the sum of sectors without neutral intervals remain open.",
       "statement_change": "new"
     },
     {
