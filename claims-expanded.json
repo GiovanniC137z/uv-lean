@@ -1320,10 +1320,18 @@
         "UV.HeatLinkMaxwell.component_mean_zero",
         "UV.HeatLinkMaxwell.field_smooth",
         "UV.HeatLinkMaxwell.maxwell_vacuum",
-        "UV.HeatLinkDeterminant.chiral_basis_independent"
+        "UV.HeatLinkDeterminant.chiral_basis_independent",
+        "UV.HeatLinkMarks.full_skew",
+        "UV.HeatLinkMarks.massive_bijective",
+        "UV.HeatLinkMarks.inverse_identities",
+        "UV.HeatLinkMarks.inverse_bound",
+        "UV.HeatLinkMarks.open_minor_bound",
+        "UV.HeatLinkMarks.open_pair_parameter",
+        "UV.HeatLinkMarks.open_minor_parameter",
+        "UV.HeatLinkMarks.open_source_integrable"
       ],
       "lean_projects": {},
-      "scope": "For every positive width on a locked Euclidean four-chart, the real periodic Wilson heat hop has vanishing same-chirality blocks and opposite adjoints in the two off-diagonal slots. Its paired chiral finite sections converge to a positive basis-independent Gram determinant bounded by exp[V/(32π²m²σ⁶) (1+C exp(−c/σ²))] for σ≤1. For the normalized classical radial ODE mode and a jointly measurable continuous periodic readout, the averaged paired vacuum is finite, at least one and continuous for every real electric charge in both stated regimes, including equality of the coefficients. The standard period-2π torus is instantiated with the common Gaussian Maxwell product, zero constant mode, transverse polarizations, exact cross-depth mode covariance and simultaneous smooth harmonic readout at all positive depths. The quartic case constructs its strictly positive lowest mode. The ordinary trace-class Fredholm identification for the smooth full four-spin operator, the extensions to general torus Maxwell covariances, interacting open and source derivatives and the Taylor-to-graph identification remain open.",
+      "scope": "For every positive width on a locked Euclidean four-chart, the real periodic Wilson heat hop has vanishing same-chirality blocks and opposite adjoints in the two off-diagonal slots. Its paired chiral finite sections converge to a positive basis-independent Gram determinant bounded by exp[V/(32π²m²σ⁶) (1+C exp(−c/σ²))] for σ≤1. For the normalized classical radial ODE mode and a jointly measurable continuous periodic readout, the averaged paired vacuum is finite, at least one and continuous for every real electric charge in both stated regimes, including equality of the coefficients. The standard period-2π torus is instantiated with the common Gaussian Maxwell product, zero constant mode, transverse polarizations, exact cross-depth mode covariance and simultaneous smooth harmonic readout at all positive depths. The quartic case constructs its strictly positive lowest mode. For the actual full four-spinor massive Wilson hop, the bounded two-sided inverse has norm at most 1/m. Every finite determinant of L²-tested inverse entries is jointly measurable and integrable against that same depth and sampled field times the paired vacuum and any integrable photon weight on the field probability space. The ordinary trace-class Fredholm identification for the smooth full four-spin operator, the extensions to general torus Maxwell covariances, charge derivatives, analytic photon-source identification and the Taylor-to-graph identification remain open.",
       "statement_change": "new"
     },
     {

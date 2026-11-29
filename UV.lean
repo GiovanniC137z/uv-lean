@@ -1351,3 +1351,4 @@ import UV.HeatLinkSpectralDeficit
 import UV.HeatLinkJointVacuum
 import UV.HeatLinkMaxwellCovariance
 import UV.HeatLinkMaxwellVacuum
+import UV.HeatLinkOpenSource
