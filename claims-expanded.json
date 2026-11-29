@@ -1111,10 +1111,18 @@
       "title_tex": "All electromagnetic orders of the heat-link source",
       "source_line": 7726,
       "statement_tex": "For every $a,m>0$, each interacting bare graph of\n\\eqref{eq:s6-heatlink-source} at every finite order in $e$ has an\nabsolutely convergent momentum sum on the zero-mode-fixed torus,\nwithout UV regularization or counterterms. The finite-volume\npartition is finite and strictly positive for real $e$. For the\nstated Fourier probes the normalized source is smooth in real $e$.\nIts Taylor coefficients are given by the graph expansion.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.HeatLinkMarks.spin_mark_transform",
+        "UV.HeatLinkMarks.locked_mark",
+        "UV.HeatLinkMarks.locked_one_mark_ward",
+        "UV.HeatLinkMarks.contact_sampling",
+        "UV.HeatLinkMarks.cycle_sampling",
+        "UV.HeatLinkMarks.photon_sampling",
+        "UV.HeatLinkMarks.routed_graph_absolute"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For any finite routed spin graph of the four-dimensional heat-link Fourier rules, every positive charged width, photon smoothing distance and mass yield an absolutely summable joint momentum series on any full reciprocal lattice with the photon zero mode removed. The ordered cycles and open chains use the actual massive inverses, matrix-valued contact averages and unit transverse photon tests. The positive-phase transform identifies all marked spin-displacement moments. The finite-coupling determinant for fluctuating photons, smoothness of the normalized source and equality of its Taylor coefficients with the graph expansion remain open.",
       "statement_change": "new"
     },
     {
@@ -1229,10 +1237,12 @@
       "lean": [
         "UV.HeatLinkDeterminant.full_spin_product",
         "UV.HeatLinkDeterminant.free_normalization_threshold",
-        "UV.HeatLinkDeterminant.charged_lapse_tail"
+        "UV.HeatLinkDeterminant.charged_lapse_tail",
+        "UV.HeatLinkMarks.routed_graph_absolute",
+        "UV.HeatLinkMarks.shared_depth_graph"
       ],
       "lean_projects": {},
-      "scope": "The common zero-field determinant on the full reciprocal lattice and its one radial normalization are checked. Given the documented positive classical angular ground mode with zero tip trace, the general sharp criterion covers both (d,α)=(4,1) and (6,2) and pays every finite inverse radial power. The full fixed-depth interacting graph estimate and its identification with every coefficient of the represented source remain open.",
+      "scope": "The common zero-field determinant, its normalization criterion and the full momentum sum of the explicitly routed heat-link spin graphs are checked. Given a positive classical angular mode with the prescribed ODE and zero tip trace, the graph integral with the determinant-tilted density is finite for both (d,α)=(4,1) and (6,2). This uses the same radius in the charged and photon factors. Identifying the positive Friedrichs ground data in both geometries and deriving every graph from the normalized interacting source remain open.",
       "statement_change": "new"
     },
     {
@@ -1251,10 +1261,12 @@
         "UV.HeatLinkGround.angular_ground_density",
         "UV.HeatLinkDeterminant.power_log_critical_or_above",
         "UV.HeatLinkDeterminant.free_normalization_threshold",
-        "UV.HeatLinkDeterminant.charged_lapse_tail"
+        "UV.HeatLinkDeterminant.charged_lapse_tail",
+        "UV.HeatLinkMarks.routed_graph_absolute",
+        "UV.HeatLinkMarks.shared_depth_graph"
       ],
       "lean_projects": {},
-      "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. Identifying these positive classical data with the Friedrichs ground mode in the whole family, deriving the fixed-depth bounds for every electromagnetic graph and retaining all simultaneous photon-time and momentum gains remain open.",
+      "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. For each routed spin graph the full reciprocal-lattice momentum sum is absolutely convergent. At 0<σ,r≤1 it costs at most C σ^(−4h) r^(−2I), for h closed lines and I sewn photons. The common-lapse tail holds after integrating the actual graph sum under the specified positive classical radial input. The full-family Friedrichs ground-state identification, the simultaneous internal-momentum and photon-time gains and the action-to-graph identification remain open.",
       "statement_change": "new"
     },
     {
@@ -10503,6 +10515,33 @@
       ]
     },
     {
+      "label": "eq:s6-heatK",
+      "source_line": 7663,
+      "status": "partial",
+      "scope": "The normalized heat density and its spin-weighted negative gradient give K, including the factor 1/(2σ²). Its Fourier transform with any finite number of directional displacement marks agrees with the marked symbol in the four-plane chart. The general background connection and its represented gauge transport still require an action-level identification.",
+      "lean": [
+        "UV.HeatLinkMarks.density_eq",
+        "UV.HeatLinkMarks.density_gradient",
+        "UV.HeatLinkMarks.spinKernel_gradient",
+        "UV.HeatLinkMarks.spin_transform",
+        "UV.HeatLinkMarks.spin_mark_transform",
+        "UV.HeatLinkMarks.locked_mark"
+      ]
+    },
+    {
+      "label": "eq:s6-d",
+      "source_line": 7692,
+      "status": "verified",
+      "scope": "For the normalized four-dimensional heat displacement on one locked Euclidean copy, the positive-phase Fourier transform of its matrix gradient equals the kinetic part of the displayed symbol. The actual massive matrix inverse is the free Dirac propagator at the damped momentum. Its spinor operator norm is at most 1/m, including at zero momentum. The straight unsampled one-mark vertex obeys the finite-transfer Ward contraction.",
+      "lean": [
+        "UV.HeatLinkMarks.density_eq",
+        "UV.HeatLinkMarks.spinKernel_gradient",
+        "UV.HeatLinkMarks.spin_transform",
+        "UV.HeatLinkMarks.locked_free_inverse",
+        "UV.HeatLinkMarks.locked_one_mark_ward"
+      ]
+    },
+    {
       "label": "eq:closure-heat-maxwell-sign-uv",
       "source_line": 8603,
       "status": "verified",
@@ -10542,9 +10581,11 @@
       "label": "eq:dualrev-uvheat-tail",
       "source_line": 8966,
       "status": "partial",
-      "scope": "The integrated common-lapse factor exp(−c η^(−p/α)) holds for the actual determinant and positive radial solution after every finite inverse radial power. The additional factors for the largest internal momentum and simultaneous Schwinger-time restrictions on sewn photons still require a graph estimate.",
+      "scope": "On the full reciprocal four-lattice the actual absolute routed graph sum, integrated with one free determinant and the positive classical radial density, obeys the common-lapse bound C exp(−c η^(−p/α)) for p>2α. All charged circulations, open Fourier spin entries and sewn transverse photons are included. The simultaneous gains for the maximum internal momentum and independently shortened photon times are additional requirements.",
       "lean": [
-        "UV.HeatLinkDeterminant.charged_lapse_tail"
+        "UV.HeatLinkDeterminant.charged_lapse_tail",
+        "UV.HeatLinkMarks.routed_graph_absolute",
+        "UV.HeatLinkMarks.shared_depth_graph"
       ]
     },
     {

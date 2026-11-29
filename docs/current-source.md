@@ -43,7 +43,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | pending |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
-| [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | pending |
+| [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | pending |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | pending |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | pending |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-125 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+127 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -303,9 +303,9 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:geom-new-conformal-uv](../paper/current/UV.tex#L7376) | No separate equation mapping |
 | [eq:g5F-budget](../paper/current/UV.tex#L7571) | No separate equation mapping |
 | [eq:g5F-normal-action](../paper/current/UV.tex#L7670) | No separate equation mapping |
-| [eq:s6-heatK](../paper/current/UV.tex#L7793) | No separate equation mapping |
+| [eq:s6-heatK](../paper/current/UV.tex#L7793) | partial |
 | [eq:s6-D](../paper/current/UV.tex#L7809) | No separate equation mapping |
-| [eq:s6-d](../paper/current/UV.tex#L7822) | No separate equation mapping |
+| [eq:s6-d](../paper/current/UV.tex#L7822) | verified |
 | [eq:s6-heatlink-source](../paper/current/UV.tex#L7847) | No separate equation mapping |
 | [eq:s6-ordinary-paired-det](../paper/current/UV.tex#L7898) | No separate equation mapping |
 | [eq:s6-zero](../paper/current/UV.tex#L8004) | No separate equation mapping |

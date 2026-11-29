@@ -1339,3 +1339,5 @@ import UV.ChargedFriedrichsInverse
 import UV.ChargedCollarOperators
 import UV.HeatLinkPhysicalCollar
 import UV.HeatLinkRadialTail
+import UV.HeatLinkGraphDepth
+import UV.HeatLinkSpinTransform

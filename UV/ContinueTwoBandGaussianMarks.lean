@@ -1,7 +1,5 @@
 import UV.ContinueTwoBandSpatialWord
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import UV.GaussianSymbol
 
 /-! Bounds for every finite directional derivative of the actual spatial
 Gaussian hop. The marked polarizations are unit vectors in `Spatial`. -/
@@ -12,96 +10,18 @@ open scoped RealInnerProductSpace ContDiff BigOperators Matrix.Norms.L2Operator
 
 namespace UV.SectorPlane
 
-private def twoBandGaussianExponent (σ : ℝ) (x : Spatial) : ℝ := -(σ^2)*‖x‖^2
-
-private theorem twoBand_gaussian_exponent_smooth (σ : ℝ) :
-    ContDiff ℝ ∞ (twoBandGaussianExponent σ) := by
-  unfold twoBandGaussianExponent
-  exact contDiff_const.mul (contDiff_norm_sq ℝ)
-
-private theorem twoBand_gaussian_exponent_derivative (σ : ℝ) :
-    fderiv ℝ (twoBandGaussianExponent σ) = fun x => (-(2*σ^2):ℝ) • innerSL ℝ x := by
-  funext x
-  have hEq : twoBandGaussianExponent σ = fun x : Spatial => -(σ^2) * inner ℝ x x := by
-    funext x
-    rw [real_inner_self_eq_norm_sq]
-    rfl
-  rw [hEq]
-  change fderiv ℝ (fun y => -(σ^2) * inner ℝ (id y) (id y)) x = _
-  rw [(((hasFDerivAt_id x).inner ℝ (hasFDerivAt_id x)).const_mul (-(σ^2))).fderiv]
-  ext u
-  change -(σ^2)*(inner ℝ x u+inner ℝ u x) = -(2*σ^2)*inner ℝ x u
-  rw [real_inner_comm x u]
-  ring
-
-private theorem twoBand_gaussian_exponent_derivative_norm (σ : ℝ) (j : ℕ) (hj : 1 ≤ j) (x : Spatial) :
-    ‖iteratedFDeriv ℝ j (twoBandGaussianExponent σ) x‖ ≤ ((1+2*σ^2)*(1+‖x‖))^j := by
-  let B : Spatial →L[ℝ] Spatial →L[ℝ] ℝ := (-(2*σ^2):ℝ) • innerSL ℝ
-  have hNorm : ‖B‖ ≤ 2*σ^2 := by
-    apply B.opNorm_le_bound (by positivity)
-    intro y
-    apply (B y).opNorm_le_bound (by positivity)
-    intro z
-    change ‖(-(2*σ^2):ℝ) * inner ℝ y z‖ ≤ (2*σ^2*‖y‖)*‖z‖
-    have hNonneg : 0 ≤ (2*σ^2:ℝ) := by positivity
-    rw [Real.norm_eq_abs, abs_mul, abs_neg, abs_of_nonneg hNonneg]
-    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (abs_real_inner_le_norm y z) hNonneg
-  cases j with
-  | zero => omega
-  | succ j =>
-    rw [← norm_iteratedFDeriv_fderiv, twoBand_gaussian_exponent_derivative]
-    change ‖iteratedFDeriv ℝ j (⇑B) x‖ ≤ _
-    cases j with
-    | zero =>
-      rw [norm_iteratedFDeriv_zero, pow_one]
-      exact (B.le_opNorm x).trans ((mul_le_mul_of_nonneg_right hNorm (norm_nonneg _)).trans (by
-        nlinarith [norm_nonneg x, sq_nonneg σ]))
-    | succ j =>
-      rw [← norm_iteratedFDeriv_fderiv]
-      have hB : fderiv ℝ (⇑B) = fun _ => B := funext fun _ => B.hasFDerivAt.fderiv
-      rw [hB]
-      cases j with
-      | zero =>
-        rw [norm_iteratedFDeriv_zero]
-        apply hNorm.trans
-        have hBase : 1+2*σ^2 ≤ (1+2*σ^2)*(1+‖x‖) := le_mul_of_one_le_right
-          (by positivity) (by linarith [norm_nonneg x])
-        have hSq := pow_le_pow_left₀ (show 0 ≤ 1+2*σ^2 by positivity) hBase 2
-        exact (show 2*σ^2 ≤ (1+2*σ^2)^2 by nlinarith [sq_nonneg (2*σ^2)]).trans hSq
-      | succ j =>
-        simp only [iteratedFDeriv_succ_const, Pi.zero_apply, norm_zero]
-        positivity
-
-private theorem twoBand_gaussian_comp_smooth (σ : ℝ) : ContDiff ℝ ∞ (fun x => Real.exp (twoBandGaussianExponent σ x)) :=
-  Real.contDiff_exp.comp (twoBand_gaussian_exponent_smooth σ)
-
 theorem twoBand_gaussian_hop_smooth (g σ : ℝ) : ContDiff ℝ ∞ (twoBandSpatialHop g σ) := by
   unfold twoBandSpatialHop
-  refine contDiff_const.mul ?_
-  simpa only [twoBandGaussianExponent, neg_mul] using twoBand_gaussian_comp_smooth σ
+  exact contDiff_const.mul (Real.contDiff_exp.comp (contDiff_const.mul (contDiff_norm_sq ℝ)).neg)
 
 theorem twoBand_gaussian_hop_derivative_norm (g σ : ℝ) (n : ℕ) (x : Spatial) :
     ‖iteratedFDeriv ℝ n (twoBandSpatialHop g σ) x‖ ≤
       |g| * (n.factorial:ℝ) * ((1+2*σ^2)*(1+‖x‖))^n * Real.exp (-(σ^2*‖x‖^2)) := by
-  have hExp (j : ℕ) (_ : j ≤ n) : ‖iteratedFDeriv ℝ j Real.exp (twoBandGaussianExponent σ x)‖ ≤
-      Real.exp (twoBandGaussianExponent σ x) := by
-    rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_eq_iterate, Real.iter_deriv_exp,
-      Real.norm_of_nonneg (Real.exp_pos _).le]
-  have hb := norm_iteratedFDeriv_comp_le (N := ∞) (n := n) Real.contDiff_exp
-    (twoBand_gaussian_exponent_smooth σ) (by exact_mod_cast le_top) x hExp
-    (fun j hj _ => twoBand_gaussian_exponent_derivative_norm σ j hj x)
-  have hEq : twoBandSpatialHop g σ = g • (Real.exp ∘ twoBandGaussianExponent σ) := by
-    funext x
-    simp only [twoBandSpatialHop, Pi.smul_apply, smul_eq_mul, Function.comp_apply, twoBandGaussianExponent]
-    congr 2
-    ring
-  have hSmooth : ContDiff ℝ n (Real.exp ∘ twoBandGaussianExponent σ) :=
-    (twoBand_gaussian_comp_smooth σ).of_le (by exact_mod_cast le_top)
-  rw [hEq, iteratedFDeriv_const_smul_apply hSmooth.contDiffAt, norm_smul, Real.norm_eq_abs]
-  apply (mul_le_mul_of_nonneg_left hb (abs_nonneg g)).trans_eq
-  dsimp only [twoBandGaussianExponent]
-  rw [neg_mul]
-  ring
+  let f := fun y : Spatial => Real.exp (-(σ^2*‖y‖^2))
+  have hf : ContDiff ℝ n f := Real.contDiff_exp.comp (contDiff_const.mul (contDiff_norm_sq ℝ)).neg
+  change ‖iteratedFDeriv ℝ n (g • f) x‖ ≤ _
+  rw [iteratedFDeriv_const_smul_apply hf.contDiffAt,norm_smul,Real.norm_eq_abs]
+  simpa only [f,mul_assoc] using mul_le_mul_of_nonneg_left (UV.GaussianSymbol.gaussian_derivative_bound σ n x) (abs_nonneg g)
 
 theorem twoBand_gaussian_mark_derivative_bound (g σ : ℝ) {n : ℕ} (u : Fin n → UnitVector Spatial) (x : Spatial) :
     ‖iteratedFDeriv ℝ n (twoBandSpatialHop g σ) x (fun j => (u j).val)‖ ≤

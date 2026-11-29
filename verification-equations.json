@@ -1740,9 +1740,34 @@
   },
   "eq:dualrev-uvheat-tail": {
     "status": "partial",
-    "scope": "The integrated common-lapse factor exp(−c η^(−p/α)) holds for the actual determinant and positive radial solution after every finite inverse radial power. The additional factors for the largest internal momentum and simultaneous Schwinger-time restrictions on sewn photons still require a graph estimate.",
+    "scope": "On the full reciprocal four-lattice the actual absolute routed graph sum, integrated with one free determinant and the positive classical radial density, obeys the common-lapse bound C exp(−c η^(−p/α)) for p>2α. All charged circulations, open Fourier spin entries and sewn transverse photons are included. The simultaneous gains for the maximum internal momentum and independently shortened photon times are additional requirements.",
     "lean": [
-      "UV.HeatLinkDeterminant.charged_lapse_tail"
+      "UV.HeatLinkDeterminant.charged_lapse_tail",
+      "UV.HeatLinkMarks.routed_graph_absolute",
+      "UV.HeatLinkMarks.shared_depth_graph"
+    ]
+  },
+  "eq:s6-d": {
+    "status": "verified",
+    "scope": "For the normalized four-dimensional heat displacement on one locked Euclidean copy, the positive-phase Fourier transform of its matrix gradient equals the kinetic part of the displayed symbol. The actual massive matrix inverse is the free Dirac propagator at the damped momentum. Its spinor operator norm is at most 1/m, including at zero momentum. The straight unsampled one-mark vertex obeys the finite-transfer Ward contraction.",
+    "lean": [
+      "UV.HeatLinkMarks.density_eq",
+      "UV.HeatLinkMarks.spinKernel_gradient",
+      "UV.HeatLinkMarks.spin_transform",
+      "UV.HeatLinkMarks.locked_free_inverse",
+      "UV.HeatLinkMarks.locked_one_mark_ward"
+    ]
+  },
+  "eq:s6-heatK": {
+    "status": "partial",
+    "scope": "The normalized heat density and its spin-weighted negative gradient give K, including the factor 1/(2σ²). Its Fourier transform with any finite number of directional displacement marks agrees with the marked symbol in the four-plane chart. The general background connection and its represented gauge transport still require an action-level identification.",
+    "lean": [
+      "UV.HeatLinkMarks.density_eq",
+      "UV.HeatLinkMarks.density_gradient",
+      "UV.HeatLinkMarks.spinKernel_gradient",
+      "UV.HeatLinkMarks.spin_transform",
+      "UV.HeatLinkMarks.spin_mark_transform",
+      "UV.HeatLinkMarks.locked_mark"
     ]
   }
 }

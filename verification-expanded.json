@@ -3074,7 +3074,7 @@
   },
   "prop:dualrev-uvheat-depth": {
     "status": "partial",
-    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. Identifying these positive classical data with the Friedrichs ground mode in the whole family, deriving the fixed-depth bounds for every electromagnetic graph and retaining all simultaneous photon-time and momentum gains remain open.",
+    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. For each routed spin graph the full reciprocal-lattice momentum sum is absolutely convergent. At 0<σ,r≤1 it costs at most C σ^(−4h) r^(−2I), for h closed lines and I sewn photons. The common-lapse tail holds after integrating the actual graph sum under the specified positive classical radial input. The full-family Friedrichs ground-state identification, the simultaneous internal-momentum and photon-time gains and the action-to-graph identification remain open.",
     "lean": [
       "UV.HeatLinkDeterminant.profile_limit",
       "UV.HeatLinkDeterminant.profile_integral_value",
@@ -3084,16 +3084,33 @@
       "UV.HeatLinkGround.angular_ground_density",
       "UV.HeatLinkDeterminant.power_log_critical_or_above",
       "UV.HeatLinkDeterminant.free_normalization_threshold",
-      "UV.HeatLinkDeterminant.charged_lapse_tail"
+      "UV.HeatLinkDeterminant.charged_lapse_tail",
+      "UV.HeatLinkMarks.routed_graph_absolute",
+      "UV.HeatLinkMarks.shared_depth_graph"
     ]
   },
   "cor:s6-depth": {
     "status": "partial",
-    "scope": "The common zero-field determinant on the full reciprocal lattice and its one radial normalization are checked. Given the documented positive classical angular ground mode with zero tip trace, the general sharp criterion covers both (d,α)=(4,1) and (6,2) and pays every finite inverse radial power. The full fixed-depth interacting graph estimate and its identification with every coefficient of the represented source remain open.",
+    "scope": "The common zero-field determinant, its normalization criterion and the full momentum sum of the explicitly routed heat-link spin graphs are checked. Given a positive classical angular mode with the prescribed ODE and zero tip trace, the graph integral with the determinant-tilted density is finite for both (d,α)=(4,1) and (6,2). This uses the same radius in the charged and photon factors. Identifying the positive Friedrichs ground data in both geometries and deriving every graph from the normalized interacting source remain open.",
     "lean": [
       "UV.HeatLinkDeterminant.full_spin_product",
       "UV.HeatLinkDeterminant.free_normalization_threshold",
-      "UV.HeatLinkDeterminant.charged_lapse_tail"
+      "UV.HeatLinkDeterminant.charged_lapse_tail",
+      "UV.HeatLinkMarks.routed_graph_absolute",
+      "UV.HeatLinkMarks.shared_depth_graph"
+    ]
+  },
+  "thm:s6-heatlink-uv": {
+    "status": "partial",
+    "scope": "For any finite routed spin graph of the four-dimensional heat-link Fourier rules, every positive charged width, photon smoothing distance and mass yield an absolutely summable joint momentum series on any full reciprocal lattice with the photon zero mode removed. The ordered cycles and open chains use the actual massive inverses, matrix-valued contact averages and unit transverse photon tests. The positive-phase transform identifies all marked spin-displacement moments. The finite-coupling determinant for fluctuating photons, smoothness of the normalized source and equality of its Taylor coefficients with the graph expansion remain open.",
+    "lean": [
+      "UV.HeatLinkMarks.spin_mark_transform",
+      "UV.HeatLinkMarks.locked_mark",
+      "UV.HeatLinkMarks.locked_one_mark_ward",
+      "UV.HeatLinkMarks.contact_sampling",
+      "UV.HeatLinkMarks.cycle_sampling",
+      "UV.HeatLinkMarks.photon_sampling",
+      "UV.HeatLinkMarks.routed_graph_absolute"
     ]
   }
 }

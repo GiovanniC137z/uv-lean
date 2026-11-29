@@ -20,9 +20,10 @@ theorem normal_packet_weight_integrable : Integrable normalPacketWeight := by
   change (1+‖x‖)^(-(6:ℝ)) = ((1+‖x‖)^6)⁻¹
   rw [Real.rpow_neg (by positivity),Real.rpow_ofNat]
 
-theorem normal_lattice_packet_weight_shifts (b : NormalReciprocalBasis) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ s : OSFourSpace, let g := fun k => normalPacketWeight (k+s)
-      Integrable g (normalLatticeMeasure b) ∧ (∫ k, g k ∂normalLatticeMeasure b) ≤ B := by
+theorem normal_lattice_scaled_packet_shifts (b : NormalReciprocalBasis) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ σ : ℝ, 0<σ → σ≤1 → ∀ s : OSFourSpace,
+      let g := fun k => normalPacketWeight (σ • (k+s))
+      Integrable g (normalLatticeMeasure b) ∧ (∫ k, g k ∂normalLatticeMeasure b) ≤ B*(σ^4)⁻¹ := by
   obtain ⟨R,hR⟩ := (ZSpan.fundamentalDomain_isBounded b).exists_norm_le
   let R' := max R 0
   have hR' : 0 ≤ R' := le_max_right _ _
@@ -30,24 +31,40 @@ theorem normal_lattice_packet_weight_shifts (b : NormalReciprocalBasis) :
   have hC : 0 ≤ C := by dsimp [C]; positivity
   let A := normalCellFactor b C
   have hB : 0 ≤ ∫ k, normalPacketWeight k := integral_nonneg fun k => by dsimp [normalPacketWeight]; positivity
-  refine ⟨A.toReal*(∫ k, normalPacketWeight k),mul_nonneg ENNReal.toReal_nonneg hB,fun s => ?_⟩
-  let g := fun k => normalPacketWeight (k+s)
+  refine ⟨A.toReal*(∫ k, normalPacketWeight k),mul_nonneg ENNReal.toReal_nonneg hB,fun σ hσ h1 s => ?_⟩
+  let g := fun k => normalPacketWeight (σ • (k+s))
   have hg : Measurable g := by dsimp [g,normalPacketWeight]; fun_prop
   have hn (k) : 0 ≤ g k := by dsimp [g,normalPacketWeight]; positivity
-  have hi := (measurePreserving_add_right volume s).integrable_comp_of_integrable normal_packet_weight_integrable
+  let f := fun k : OSFourSpace => normalPacketWeight (σ • k)
+  have hfi := (integrable_comp_smul_iff volume normalPacketWeight hσ.ne').mpr normal_packet_weight_integrable
+  have hi := (measurePreserving_add_right volume s).integrable_comp_of_integrable hfi
   have hc (k : NormalReciprocalLattice b) (x) (hx : x ∈ ZSpan.fundamentalDomain b) :
       g k ≤ C * g ((k:OSFourSpace)+x) := by
-    have hnorm : 1+‖(k:OSFourSpace)+x+s‖ ≤ (1+R')*(1+‖(k:OSFourSpace)+s‖) := by
-      rw [add_right_comm (k:OSFourSpace) x s]
-      nlinarith [norm_add_le ((k:OSFourSpace)+s) x,(hR x hx).trans (le_max_left R 0),
-        mul_nonneg hR' (norm_nonneg ((k:OSFourSpace)+s))]
+    have hnorm : 1+‖σ • ((k:OSFourSpace)+x+s)‖ ≤ (1+R')*(1+‖σ • ((k:OSFourSpace)+s)‖) := by
+      rw [add_right_comm (k:OSFourSpace) x s,smul_add]
+      have hnx : ‖σ • x‖ ≤ R' := by
+        rw [norm_smul,Real.norm_of_nonneg hσ.le]
+        exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans ((hR x hx).trans (le_max_left ..))
+      nlinarith [norm_add_le (σ • ((k:OSFourSpace)+s)) (σ • x),mul_nonneg hR' (norm_nonneg (σ • ((k:OSFourSpace)+s)))]
     dsimp only [g,C,normalPacketWeight]
     rw [←div_eq_mul_inv,le_div_iff₀ (by positivity),inv_mul_eq_div,div_le_iff₀ (by positivity),←mul_pow]
     exact pow_le_pow_left₀ (by positivity) hnorm 6
   have h := normal_integral_from_cell_bound (normalLatticeMeasure b) volume hg hn hi A (normal_cell_factor_finite b C)
     (normal_lattice_cell_lintegral b C _ (ENNReal.measurable_ofReal.comp hg) (fun k x hx => by
       rw [←ENNReal.ofReal_mul hC]; exact ENNReal.ofReal_le_ofReal (hc k x hx)))
-  exact ⟨h.1,h.2.trans_eq (congrArg (A.toReal*·) (integral_add_right_eq_self normalPacketWeight s))⟩
+  refine ⟨h.1,h.2.trans_eq ?_⟩
+  change A.toReal*(∫ k, f (k+s)) = _
+  rw [integral_add_right_eq_self]
+  unfold f
+  rw [Measure.integral_comp_smul_of_nonneg volume normalPacketWeight σ (hR := hσ.le),
+    finrank_euclideanSpace_fin,smul_eq_mul]
+  ring
+
+theorem normal_lattice_packet_weight_shifts (b : NormalReciprocalBasis) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ s : OSFourSpace, let g := fun k => normalPacketWeight (k+s)
+      Integrable g (normalLatticeMeasure b) ∧ (∫ k, g k ∂normalLatticeMeasure b) ≤ B := by
+  obtain ⟨B,hB,h⟩ := normal_lattice_scaled_packet_shifts b
+  exact ⟨B,hB,fun s => by simpa using h 1 zero_lt_one le_rfl s⟩
 
 def normalSchwartzPacket (f : 𝓢(OSFourSpace,WilsonPacketSpinor)) : WilsonPacket :=
   ⟨f,f.continuous.measurable,f.memLp 2⟩
