@@ -1306,3 +1306,9 @@ import UV.ContinueWilsonGraphDepth
 import UV.ContinueWilsonLengthFourier
 import UV.ContinueWilsonMarkCharacters
 import UV.ContinueWilsonVisitedMatrix
+import UV.ContinueWilsonFreeDecay
+import UV.ContinueWilsonFreeSymbol
+import UV.ContinueWilsonKernelOperator
+import UV.ContinueWilsonReferenceKernel
+import UV.ContinueWilsonTorusBasis
+import UV.ContinueWilsonTorusHS

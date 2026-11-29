@@ -1409,5 +1409,39 @@
       "UV.wilson_first_weight_uniform"
     ],
     "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases."
+  },
+  "eq:finaluv-wilson-HS": {
+    "status": "verified",
+    "lean": [
+      "UV.SectorPlane.WilsonKernel.operator_hilbert_schmidt",
+      "UV.wilson_shifted_operator_action",
+      "UV.wilson_shifted_operator_hs",
+      "UV.wilson_modes_complete",
+      "UV.wilson_reference_coefficient",
+      "UV.wilson_reference_inverse",
+      "UV.wilson_reference_mode_action",
+      "UV.wilson_reference_insertion_hs"
+    ],
+    "scope": "The four-torus is the original 2π-period torus with normalized Haar measure. The charged inverse kernel is constructed in L² with the exact reciprocal Hessian coefficient in every mode, including the constant mode, in a proved complete Fourier basis. The shifted integral operator acts on every L² input as convolution with K_P after the multiplier and translation. Tonelli, translation invariance and Hilbert-basis Parseval give its exact squared Hilbert–Schmidt norm for every scalar L² insertion, including unbounded multipliers."
+  },
+  "eq:g5W-exact-free": {
+    "status": "verified",
+    "lean": [
+      "UV.wilson_hops_on_mode",
+      "UV.wilson_free_dirac_form",
+      "UV.wilson_cosine_mass_gap",
+      "UV.wilson_free_exact_inverse"
+    ],
+    "scope": "At physical visit coefficient one the two oriented zero-photon shifts on a charged Fourier wave produce the sine coefficient of each Hermitian Euclidean gamma matrix and the scalar cosine term. Adding the massive fourth-order symbol gives an invertible four-spin matrix with a positive mass gap for m>0 and w≥0. The inverse is the explicit Clifford propagator at its sine momentum and cosine-shifted mass."
+  },
+  "eq:g5W-Wiener": {
+    "status": "partial",
+    "lean": [
+      "UV.wilson_raw_hop_norm",
+      "UV.wilson_free_propagator_norm",
+      "UV.wilson_physical_free_bound",
+      "UV.wilson_physical_free_remainder"
+    ],
+    "scope": "For allowed lengths, the operator norm of the inverse at each real h is bounded by (m+4w)/(m pₖ), and subtracting pₖ⁻¹I gives a uniform C/pₖ² bound. The full claim controls the sum of the norms of the Fourier coefficients in h. Its Wiener algebra estimate requires further verification."
   }
 }

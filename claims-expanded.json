@@ -811,10 +811,12 @@
         "UV.wilson_cutoff_trace_error",
         "UV.wilson_first_weight_from_heat",
         "UV.wilson_first_weight_real",
-        "UV.wilson_first_weight_uniform"
+        "UV.wilson_first_weight_uniform",
+        "UV.wilson_reference_insertion_hs",
+        "UV.wilson_shifted_operator_action"
       ],
       "lean_projects": {},
-      "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The relative determinant, positivity of the full weight and its finite-coupling derivatives for this interacting source require further verification.",
+      "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The relative determinant, positivity of the full weight and its finite-coupling derivatives for this interacting source require further verification. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified.",
       "statement_change": "new"
     },
     {
@@ -823,10 +825,18 @@
       "title_tex": "Bare graph convergence at fixed physical visit coefficient",
       "source_line": 4868,
       "statement_tex": "For $m,w>0$ in \\eqref{eq:uvpeW-hops}, set $g=1$ and expand in the\nelectric coupling alone. Use the normal preparation\n\\eqref{eq:uvpeW-return}, covariance~\\eqref{eq:uvpeW-depth}, the\nshared smooth $h$ density and the displaced trace\n\\eqref{eq:polish3-wilson-first}.\nAfter the common normal integrations, each graph at every finite\nelectromagnetic order has an absolutely convergent sum in all its\ncarrier loop momenta, including all dynamical photon contractions\nand finitely many fixed external Fourier probes. The sums\ndefine the bare coefficients without ultraviolet counterterms. At each order the only charged vertices required\nare the derivatives of $T_{h,b}-T_0$ of positive photon order.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.wilson_hops_on_mode",
+        "UV.wilson_free_dirac_form",
+        "UV.wilson_cosine_mass_gap",
+        "UV.wilson_free_exact_inverse",
+        "UV.wilson_physical_free_bound",
+        "UV.wilson_physical_free_remainder",
+        "UV.wilson_reference_insertion_hs"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The length Fourier algebra control of the exact propagator and the zero-photon determinant, the determinant product formula and graph identification at fixed g=1 remain open.",
       "statement_change": "new"
     },
     {
@@ -10280,6 +10290,46 @@
         "UV.wilson_first_weight_uniform"
       ],
       "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases."
+    },
+    {
+      "label": "eq:finaluv-wilson-HS",
+      "source_line": 4771,
+      "status": "verified",
+      "lean": [
+        "UV.SectorPlane.WilsonKernel.operator_hilbert_schmidt",
+        "UV.wilson_shifted_operator_action",
+        "UV.wilson_shifted_operator_hs",
+        "UV.wilson_modes_complete",
+        "UV.wilson_reference_coefficient",
+        "UV.wilson_reference_inverse",
+        "UV.wilson_reference_mode_action",
+        "UV.wilson_reference_insertion_hs"
+      ],
+      "scope": "The four-torus is the original 2π-period torus with normalized Haar measure. The charged inverse kernel is constructed in L² with the exact reciprocal Hessian coefficient in every mode, including the constant mode, in a proved complete Fourier basis. The shifted integral operator acts on every L² input as convolution with K_P after the multiplier and translation. Tonelli, translation invariance and Hilbert-basis Parseval give its exact squared Hilbert–Schmidt norm for every scalar L² insertion, including unbounded multipliers."
+    },
+    {
+      "label": "eq:g5W-exact-free",
+      "source_line": 4859,
+      "status": "verified",
+      "lean": [
+        "UV.wilson_hops_on_mode",
+        "UV.wilson_free_dirac_form",
+        "UV.wilson_cosine_mass_gap",
+        "UV.wilson_free_exact_inverse"
+      ],
+      "scope": "At physical visit coefficient one the two oriented zero-photon shifts on a charged Fourier wave produce the sine coefficient of each Hermitian Euclidean gamma matrix and the scalar cosine term. Adding the massive fourth-order symbol gives an invertible four-spin matrix with a positive mass gap for m>0 and w≥0. The inverse is the explicit Clifford propagator at its sine momentum and cosine-shifted mass."
+    },
+    {
+      "label": "eq:g5W-Wiener",
+      "source_line": 4915,
+      "status": "partial",
+      "lean": [
+        "UV.wilson_raw_hop_norm",
+        "UV.wilson_free_propagator_norm",
+        "UV.wilson_physical_free_bound",
+        "UV.wilson_physical_free_remainder"
+      ],
+      "scope": "For allowed lengths, the operator norm of the inverse at each real h is bounded by (m+4w)/(m pₖ), and subtracting pₖ⁻¹I gives a uniform C/pₖ² bound. The full claim controls the sum of the norms of the Fourier coefficients in h. Its Wiener algebra estimate requires further verification."
     },
     {
       "label": "eq:closure-heat-maxwell-sign-uv",
