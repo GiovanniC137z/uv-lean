@@ -157,10 +157,13 @@
         "UV.CollarEigenmode.weighted_heat_operator_lower",
         "UV.CollarEigenmode.green_inverse_on_test",
         "UV.CollarEigenmode.greenOperator_injective",
-        "UV.CollarEigenmode.greenOperator_classical_mode"
+        "UV.CollarEigenmode.greenOperator_classical_mode",
+        "UV.ChargedBridge.compact_core_spectral_energy",
+        "UV.ChargedBridge.friedrichs_test_graph",
+        "UV.ChargedBridge.friedrichs_green_weak_iff"
       ],
       "lean_projects": {},
-      "scope": "The precise t^(-1/3)(1+|log t|)^4 logarithmic upper order is proved for the weighted spectral trace from the manuscript's quadratic eigenvalue lower estimate and the exact per-mode determinant upper estimate. The spectral sum is finite and positive at every positive duration when one mode has positive weight, including the duration beta/2 used in Gibbs preparation. The matching scalar lower order follows from the source bump scale K t^(1/6)(1+|log t|)^(-1/2) and its uniform determinant lower estimate across the bump support, and transfers to the logarithm of the operator-norm scalar under the explicit supported-bump Jensen inequality. Construction of the singular Friedrichs operator and derivation of its mode, supported-bump, and weighted eigenfunction estimates, the Hilbert–Schmidt identification, and transfer to arbitrary positive trace-class inputs and finite-order bare graphs remain open here. The weighted eigenmode estimates give a convergent trace for families satisfying the spectral counting conditions. Identifying the full spectrum and form domain of the singular Friedrichs operator remains essential. The sharp interval inequality yields the Dirichlet spectral lower bound from the orthogonal finite-mode Rayleigh estimates. The literal radial Green kernel is compact with a complete real eigenbasis. The normalized bump yields the lower logarithmic scale when the closed Friedrichs form and its spectral energy are identified. The Green operator inverts the radial differential expression on compactly supported smooth tests and is injective on all real radial L². Its nonzero eigenvectors have classical Dirichlet representatives. The closed Friedrichs form and spectral energy identification for the physical preparation remain open.",
+      "scope": "The weighted spectral trace satisfies the stated logarithmic upper order t^(-1/3)(1+|log t|)^4 under the spectral counting and per-mode determinant estimates. It is finite and strictly positive at every positive duration when one mode has positive weight. The supported-bump Jensen bound gives the matching lower order at the manuscript’s bump scale. The Dirichlet interval inequality controls the eigenvalue count under the orthogonal mode energy estimates. For every nonzero angular charge the explicit compact Green operator has a complete real radial eigenbasis. The metric-to-Schrödinger conjugation and the spectral energy identity hold on the full smooth test core. The form-norm closure of that core equals the square-root graph. The Green operator is the unique weak solution operator for this closed form. The remaining links include the complex weighted heat multiplier on the constructed spectrum, the concrete supported-bump test for that multiplier, and transfer to general positive trace-class inputs and bare graphs.",
       "statement_change": "new"
     },
     {
@@ -964,10 +967,14 @@
         "UV.ChargedBridge.heat_mode_cost",
         "UV.ChargedBridge.full_radial_heat_cost",
         "UV.ChargedBridge.single_heat_preparation",
-        "UV.ChargedBridge.all_charges_heat_preparation"
+        "UV.ChargedBridge.all_charges_heat_preparation",
+        "UV.ChargedBridge.quartic_metric_core",
+        "UV.ChargedBridge.quartic_core_onto",
+        "UV.ChargedBridge.friedrichs_test_graph",
+        "UV.ChargedBridge.friedrichs_green_weak_iff"
       ],
       "lean_projects": {},
-      "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. Identification of this Green realization with the stated Friedrichs form closure and identification of all graphs and magnetic insertions of the physical action remain open.",
+      "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. For the real radial components the quartic metric form is conjugate on the full smooth test core to the singular Schrödinger form. The actual closure of this test graph is the spectral square-root graph, and its weak solution operator is the explicit Green inverse. Identification of all physical graph and magnetic insertions remains open.",
       "statement_change": "new"
     },
     {

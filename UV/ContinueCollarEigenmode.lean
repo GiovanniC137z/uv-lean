@@ -115,6 +115,45 @@ theorem classical_energy_floor {j E : ℝ} {u g : ℝ → ℝ}
   rw [integral_congr_ae ha, integral_zero] at hn
   exact zero_ne_one hn
 
+/-- A quadratic Dirichlet barrier controls both endpoints of each radial
+mode without a regularity assumption on the derivative at the tip. -/
+theorem classical_boundary_tent {j E : ℝ} {u g : ℝ → ℝ}
+    (hU : ContinuousOn u (Icc 0 1)) (hz : u 0 = 0) (h₁ : u 1 = 0)
+    (hu : ∀ x ∈ Ioo 0 1, HasDerivAt u (g x) x)
+    (hg : ∀ x ∈ Ioo 0 1, HasDerivAt g ((potential j x-E)*u x) x) :
+    ∃ C : ℝ, 0 < C ∧ ∀ r ∈ Icc (0:ℝ) 1, |u r| ≤ C*(r*(1-r)) := by
+  obtain ⟨a,_,hm⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr zero_le_one) hU.abs
+  let C := |E| * |u a|+1
+  have hC : 0 < C := by dsimp [C]; positivity
+  have H (v w : ℝ → ℝ) (hv : ContinuousOn v (Icc 0 1)) (h0 : v 0 = 0) (h1 : v 1 = 0)
+      (hvb : ∀ x ∈ Icc 0 1, |v x| ≤ |u a|) (hD : ∀ x ∈ Ioo 0 1, HasDerivAt v (w x) x)
+      (hD' : ∀ x ∈ Ioo 0 1, HasDerivAt w ((potential j x-E)*v x) x) :
+      ∀ r ∈ Icc (0:ℝ) 1, 0 ≤ C*(r*(1-r))+v r := by
+    apply scalar_barrier_principle _ (fun x => C*(1-2*x)+w x) (by fun_prop) (by simp [h0]) (by simp [h1])
+    · intro x hx
+      convert ((((hasDerivAt_id x).mul ((hasDerivAt_const x (1:ℝ)).sub (hasDerivAt_id x))).const_mul C).add (hD x hx)) using 1
+      dsimp
+      ring
+    · intro x hx hf
+      have hb : 0 ≤ C*(x*(1-x)) := mul_nonneg hC.le (mul_nonneg hx.1.le (sub_nonneg.mpr hx.2.le))
+      have hneg : v x ≤ 0 := by linarith
+      have hV : 0 ≤ potential j x := by unfold potential; positivity
+      have hE := neg_abs_le (E*v x)
+      have hab := mul_le_mul_of_nonneg_left (hvb x ⟨hx.1.le,hx.2.le⟩) (abs_nonneg E)
+      rw [abs_mul] at hE
+      refine ⟨-2*C+(potential j x-E)*v x,?_,?_⟩
+      · dsimp [C] at *
+        nlinarith only [hE,hab,mul_nonpos_of_nonneg_of_nonpos hV hneg,mul_nonneg (abs_nonneg E) (abs_nonneg (u a))]
+      · convert ((((hasDerivAt_const x (1:ℝ)).sub ((hasDerivAt_id x).const_mul 2)).const_mul C).add (hD' x hx)) using 1
+        dsimp
+        ring
+  refine ⟨C,hC,fun r hr => abs_le.mpr ⟨?_,?_⟩⟩
+  · linarith only [H u g hU hz h₁ (fun _ hx => hm hx) hu hg r hr]
+  · have hn := H (fun x => -u x) (fun x => -g x) hU.neg (by simp [hz]) (by simp [h₁])
+        (fun _ hx => by simpa only [abs_neg] using hm hx) (fun x hx => (hu x hx).neg)
+        (fun x hx => by simpa only [mul_neg] using (hg x hx).neg) r hr
+    linarith only [hn]
+
 /-- Pointwise version of the collar Agmon bound. It is derived directly
 from the radial ODE by comparison with r² exp(−c/r³). -/
 theorem dirichlet_mode_bound {u g : ℝ → ℝ} {j E c h : ℝ} (hc : 0 < c) (hh : 0 < h) (hEn : 0 ≤ E)
