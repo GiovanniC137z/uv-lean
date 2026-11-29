@@ -1354,5 +1354,29 @@
       "UV.SectorPlane.twoBand_spatial_weight_gradient",
       "UV.SectorPlane.twoBand_filled_coulomb_mode"
     ]
+  },
+  "eq:uvpeW-depth": {
+    "status": "verified",
+    "scope": "On a positive shared interval the combined harmonic and Dirichlet kernels give the projected visit covariance on any two unit transverse readouts at nonzero momentum. Uniform double sampling gives the triangular distance law, its exact closed form at positive z, its value 1 at zero momentum argument and its unit limit as the interval shrinks. The upper and lower bounds by constants times (1+Lz)⁻¹ are uniform in L and z.",
+    "lean": [
+      "UV.wilson_interval_distance",
+      "UV.wilson_visit_green",
+      "UV.wilson_visit_covariance",
+      "UV.wilson_visit_triangle",
+      "UV.wilson_visit_closed_form",
+      "UV.wilson_visit_zero",
+      "UV.wilson_visit_reciprocal_bounds",
+      "UV.wilson_visit_tip_limit"
+    ]
+  },
+  "eq:uvpeW-return": {
+    "status": "verified",
+    "scope": "The two Gaussian transition densities of the diffusion with generator ∂², multiplied by the length weight exp(−L), give (2πL)⁻¹ exp(−L−d²/L). For d>0 every real power of L is integrable, the unnormalized moment of order u equals dᵘKᵤ(2d)/π, and the mass is finite and strictly positive.",
+    "lean": [
+      "UV.wilson_marked_return_density",
+      "UV.wilson_marked_return_integrable",
+      "UV.wilson_marked_return_moment",
+      "UV.wilson_marked_return_mass_pos"
+    ]
   }
 }

@@ -3812,10 +3812,15 @@
         "UV.SectorPlane.orderedHop_log_word_two_bands",
         "UV.SectorPlane.OrderedTwoBandPath.translated_marked_loop",
         "UV.SectorPlane.OrderedTwoBandPath.balanced_marked_loop",
-        "UV.SectorPlane.relative_vertex_fourier_delta"
+        "UV.SectorPlane.relative_vertex_fourier_delta",
+        "UV.SectorPlane.OrderedTwoBandPath.neutral_logarithm_fourier",
+        "UV.SectorPlane.OrderedTwoBandPath.neutral_logarithm_fourier_summable",
+        "UV.SectorPlane.OrderedTwoBandPath.lifted_density_to_logarithm",
+        "UV.SectorPlane.OrderedTwoBandPath.ambient_log_fourier_term",
+        "UV.SectorPlane.OrderedTwoBandPath.ambient_balanced_loop"
       ],
       "lean_projects": {},
-      "scope": "At m>2|g| and fixed a,σ>0, derives the signed onsite intervals, unit Wilson phases, zero onsite scalar vacuum response, Gaussian return measure and all absolutely summable polynomially marked log words. The normalized volume limit removes the symmetric time slab and nonzero spatial windings. The closed path satisfies the Ward identity and both soft estimates, on the actual affine carrier with unit spatial polarizations. Temporal self-sewing equals the equal-time squared charge with its diagonal self-contractions. For each connected ordered vacuum or two-point graph the complete products of instantaneous and transverse currents are jointly absolutely integrable over all return paths and independent photon four-momenta and absolutely summable over all independent hop counts. The external transverse two-point amplitude obeys a uniform C(ω²+‖p‖²) bound after the integrations and hop sums. The fixed order has finitely many surviving topologies. The actual slab determinant has an absolutely convergent expansion in signed position cycles. Independent real source variations of each signed log word produce the complete product of harmonic Fourier currents, including repeated marks on the same link. A Gaussian Coulomb characteristic function gives the normal-ordered-density square with self-contractions, and the transverse covariance is positive semidefinite. The full based matter logarithm can be differentiated across both the path integral and the infinite hopping sum at every finite Fourier mark order. The Maxwell Gaussian law gives the explicitly labelled two-channel Wick integrals with all self-contractions. Finite-volume determinant cycles are absolutely convergent sums of signed ordered paths over the separate winding of every hop. Translating an actual multiply marked loop gives the character of the sum of its incident four-momenta. Integration over relative vertex positions against a Schwartz packet imposes the unique tree momentum balance with unit Jacobian and factor (2π)^(-4n) for n ungrounded vertices. The periodic physical polygons, winding unfolding and signed carrier-duration substitution are checked. It remains to identify the normalized marked determinant coefficient under the joint time and spatial volume limit with this based graph.",
+      "scope": "At m>2|g| and fixed a,σ>0, derives the signed onsite intervals, unit Wilson phases, zero onsite scalar vacuum response, Gaussian return measure and all absolutely summable polynomially marked log words. The normalized volume limit removes the symmetric time slab and nonzero spatial windings. The closed path satisfies the Ward identity and both soft estimates, on the actual affine carrier with unit spatial polarizations. Temporal self-sewing equals the equal-time squared charge with its diagonal self-contractions. For each connected ordered vacuum or two-point graph the complete products of instantaneous and transverse currents are jointly absolutely integrable over all return paths and independent photon four-momenta and absolutely summable over all independent hop counts. The external transverse two-point amplitude obeys a uniform C(ω²+‖p‖²) bound after the integrations and hop sums. The fixed order has finitely many surviving topologies. The actual slab determinant has an absolutely convergent expansion in signed position cycles. Independent real source variations of each signed log word produce the complete product of harmonic Fourier currents, including repeated marks on the same link. A Gaussian Coulomb characteristic function gives the normal-ordered-density square with self-contractions, and the transverse covariance is positive semidefinite. The full based matter logarithm can be differentiated across both the path integral and the infinite hopping sum at every finite Fourier mark order. The Maxwell Gaussian law gives the explicitly labelled two-channel Wick integrals with all self-contractions. Finite-volume determinant cycles are absolutely convergent sums of signed ordered paths over the separate winding of every hop. Translating an actual multiply marked loop gives the character of the sum of its incident four-momenta. Integration over relative vertex positions against a Schwartz packet imposes the unique tree momentum balance with unit Jacobian and factor (2π)^(-4n) for n ungrounded vertices. The periodic physical polygons, winding unfolding and signed carrier-duration substitution are checked. The mixed derivative of the neutral based matter logarithm at zero sources equals its absolutely summable charged Fourier series. The original affine carrier gives exactly the common offset phase, which cancels at conserved carrier frequency. The marked lifted winding sums converge to the same derivative along independent temporal and spatial exhaustions. Identifying these sums with all marked finite-slab determinant coefficients for periodic probes and recovering every connected sewn coefficient still requires a proof.",
       "statement_change": "new"
     },
     {
@@ -3888,10 +3893,15 @@
         "UV.SectorPlane.OrderedTwoBandPath.combined_charged_scalar_multiset",
         "UV.SectorPlane.OrderedTwoBandPath.combined_borel",
         "UV.SectorPlane.orderedHop_log_word_two_bands",
-        "UV.SectorPlane.relative_vertex_fourier_delta"
+        "UV.SectorPlane.relative_vertex_fourier_delta",
+        "UV.SectorPlane.OrderedTwoBandPath.neutral_logarithm_fourier",
+        "UV.SectorPlane.OrderedTwoBandPath.neutral_logarithm_fourier_summable",
+        "UV.SectorPlane.OrderedTwoBandPath.lifted_density_to_logarithm",
+        "UV.SectorPlane.OrderedTwoBandPath.ambient_log_fourier_term",
+        "UV.SectorPlane.OrderedTwoBandPath.ambient_balanced_loop"
       ],
       "lean_projects": {},
-      "scope": "For either signed onsite mass, the exact signed divided difference inserts a mark at every allowed position in a resolvent word. Opposite frequencies on the same interval give the printed centered second difference, and a zero frequency uses the derivative. Arbitrary lists of marks on two distinct carrier intervals admit an absolute frequency integral uniform in all translations, with a factor (1+|ν|)⁻¹ for each end. The spatial straight-link Gaussian identity holds at all mark orders. Fourier transformation of the actual directed temporal Wilson pulses on either slot gives the complete permuted divided difference. With finitely many extra derivatives from soft subtractions, the complete n-interval carrier integral costs a mark-dependent constant times π m^(1−n), uniformly in all translations. Fourier inversion with the (2π)⁻⁴ normalization identifies each shifted marked four-momentum loop with its closed signed displacement integral. For the continuum representation after the soft subtraction, each graph is jointly absolutely integrable over all charged momenta and all independent photon momenta, and the resulting integral is absolutely summable in all hop counts. Coulomb lines receive the full squared opposite-frequency weight even for coinciding endpoints. Hard and soft finite source marks expand at their original positions with true unit directions and signed pulse insertions. The joint estimates include the soft interpolation integrals, the charged and photon variables on the continuum, and the corresponding rectangular torus with the zero spatial photon mode removed. Each signed marked closed loop equals the sum of its explicit independent charged Fourier integrals. The placement is jointly measurable and preserves the signed scalar-frequency multiset, including repetitions and zeros. The relative-vertex Fourier integral gives the unique tree flow on Schwartz probes. Identifying the full prepared coefficient and its torus transform with the absolute graph sum remains open.",
+      "scope": "For either signed onsite mass, the exact signed divided difference inserts a mark at every allowed position in a resolvent word. Opposite frequencies on the same interval give the printed centered second difference, and a zero frequency uses the derivative. Arbitrary lists of marks on two distinct carrier intervals admit an absolute frequency integral uniform in all translations, with a factor (1+|ν|)⁻¹ for each end. The spatial straight-link Gaussian identity holds at all mark orders. Fourier transformation of the actual directed temporal Wilson pulses on either slot gives the complete permuted divided difference. With finitely many extra derivatives from soft subtractions, the complete n-interval carrier integral costs a mark-dependent constant times π m^(1−n), uniformly in all translations. Fourier inversion with the (2π)⁻⁴ normalization identifies each shifted marked four-momentum loop with its closed signed displacement integral. For the continuum representation after the soft subtraction, each graph is jointly absolutely integrable over all charged momenta and all independent photon momenta, and the resulting integral is absolutely summable in all hop counts. Coulomb lines receive the full squared opposite-frequency weight even for coinciding endpoints. Hard and soft finite source marks expand at their original positions with true unit directions and signed pulse insertions. The joint estimates include the soft interpolation integrals, the charged and photon variables on the continuum, and the corresponding rectangular torus with the zero spatial photon mode removed. Each signed marked closed loop equals the sum of its explicit independent charged Fourier integrals. The placement is jointly measurable and preserves the signed scalar-frequency multiset, including repetitions and zeros. The relative-vertex Fourier integral gives the unique tree flow on Schwartz probes. The mixed derivative of the neutral based matter logarithm at zero sources equals its absolutely summable charged Fourier series. The original affine carrier gives exactly the common offset phase, which cancels at conserved carrier frequency. The marked lifted winding sums converge to the same derivative along independent temporal and spatial exhaustions. Identifying these sums with all marked finite-slab determinant coefficients for periodic probes and recovering every connected sewn coefficient still requires a proof.",
       "statement_change": "new"
     },
     {
@@ -10155,6 +10165,34 @@
         "UV.RootMagnetic.root_spin_ghost_trace",
         "UV.RootMagnetic.root_landau_heat_difference",
         "UV.RootMagnetic.root_heat_quadratic_coefficient"
+      ]
+    },
+    {
+      "label": "eq:uvpeW-depth",
+      "source_line": 4660,
+      "status": "verified",
+      "scope": "On a positive shared interval the combined harmonic and Dirichlet kernels give the projected visit covariance on any two unit transverse readouts at nonzero momentum. Uniform double sampling gives the triangular distance law, its exact closed form at positive z, its value 1 at zero momentum argument and its unit limit as the interval shrinks. The upper and lower bounds by constants times (1+Lz)⁻¹ are uniform in L and z.",
+      "lean": [
+        "UV.wilson_interval_distance",
+        "UV.wilson_visit_green",
+        "UV.wilson_visit_covariance",
+        "UV.wilson_visit_triangle",
+        "UV.wilson_visit_closed_form",
+        "UV.wilson_visit_zero",
+        "UV.wilson_visit_reciprocal_bounds",
+        "UV.wilson_visit_tip_limit"
+      ]
+    },
+    {
+      "label": "eq:uvpeW-return",
+      "source_line": 4718,
+      "status": "verified",
+      "scope": "The two Gaussian transition densities of the diffusion with generator ∂², multiplied by the length weight exp(−L), give (2πL)⁻¹ exp(−L−d²/L). For d>0 every real power of L is integrable, the unnormalized moment of order u equals dᵘKᵤ(2d)/π, and the mass is finite and strictly positive.",
+      "lean": [
+        "UV.wilson_marked_return_density",
+        "UV.wilson_marked_return_integrable",
+        "UV.wilson_marked_return_moment",
+        "UV.wilson_marked_return_mass_pos"
       ]
     },
     {
