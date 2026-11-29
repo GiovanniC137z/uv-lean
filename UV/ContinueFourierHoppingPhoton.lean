@@ -105,4 +105,36 @@ theorem hopping_fourier_routed_weights (L : (v : V) → HoppingFourierLoop (N v)
   intro e _
   simp [w,hoppingScalarFrequency,e.property,OrderedPhotonKind.carrierWeight,sq]
 
+/-- Extra scalar marks from external photon probes retain their full
+divided differences. Their carrier weights are bounded by one. -/
+theorem hopping_fourier_external_weights {X : Type*} [Fintype X]
+    (L : (v : V) → HoppingFourierLoop (N v)) (kind : E → OrderedPhotonKind) (q : E → OSFourSpace)
+    (R : HoppingFourierMark L ≃ HoppingScalarEnd kind ⊕ X)
+    (hr : ∀ e : HoppingScalarEnd kind, let i := R.symm (.inl e)
+      ((L i.1).time i.2.1).marks.get i.2.2 = hoppingScalarFrequency kind q e) :
+    (∏ v, (L v).weight) ≤ ∏ e, (kind e).carrierWeight (q e) := by
+  classical
+  let w := fun i : HoppingFourierMark L => (1+|((L i.1).time i.2.1).marks.get i.2.2|)⁻¹
+  have h (i : HoppingFourierMark L) : 0 ≤ w i ∧ w i ≤ 1 :=
+    ⟨inv_nonneg.mpr (by positivity),inv_le_one_of_one_le₀ (by linarith [abs_nonneg (((L i.1).time i.2.1).marks.get i.2.2)])⟩
+  have he : (∏ v, (L v).weight) = ∏ i : HoppingFourierMark L, w i := by
+    simp only [w,HoppingFourierLoop.weight,HoppingCarrierSlot.weight,hopping_weight_by_index,Fintype.prod_sigma]
+  rw [he,←R.symm.prod_comp w,Fintype.prod_sum_type]
+  apply (mul_le_of_le_one_right (Finset.prod_nonneg fun _ _ => (h _).1)
+    (Finset.prod_le_one (fun _ _ => (h _).1) (fun _ _ => (h _).2))).trans_eq
+  rw [Fintype.prod_prod_type,← Fintype.prod_subtype_mul_prod_subtype (fun e => kind e = .coulomb)]
+  have hrest : (∏ e : {e : E // ¬kind e=.coulomb}, (kind e).carrierWeight (q e))=1 := by
+    apply Finset.prod_eq_one
+    rintro ⟨e,he⟩ _
+    cases hk : kind e
+    · rfl
+    · exact (he hk).elim
+  rw [hrest,mul_one]
+  apply Finset.prod_congr rfl
+  intro e _
+  have hw (t : Bool) : w (R.symm (.inl (e,t))) = (1+|hoppingScalarFrequency kind q (e,t)|)⁻¹ := by
+    dsimp only [w]
+    rw [hr (e,t)]
+  simp [hw,hoppingScalarFrequency,e.property,OrderedPhotonKind.carrierWeight,sq]
+
 end UV.SectorPlane

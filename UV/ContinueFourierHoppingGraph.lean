@@ -35,15 +35,15 @@ def hoppingFourierGraph {N : V → ℕ} (B : WilsonIncidenceBasis A)
 /-- Fixed hopping orders and allocations. The momentum slots can share and
 depend on every photon variable. Only a measurable choice of slots and the
 matching of actual marked ends and line frequencies are required. -/
-theorem hopping_fourier_graph_absolute {N : V → ℕ} (B : WilsonIncidenceBasis A)
+theorem hopping_fourier_graph_absolute {X : Type*} [Fintype X] {N : V → ℕ} (B : WilsonIncidenceBasis A)
     (kind : E → OrderedPhotonKind) (ij : E → Fin 3 × Fin 3) (b : Fin n → OSFourSpace)
     {a m σ g : ℝ} (ha : 0<a) (hm : 0<m) (hσ : 0<σ) (M : ℕ)
     (L : (v : V) → (B.Chord → OSFourSpace) → HoppingFourierLoop (N v))
     (hL : ∀ v q, (L v q).valid m M)
     (hMeas : ∀ v, Measurable (fun z : (B.Chord → OSFourSpace) × (ℝ × Spatial) => (L v z.1).word g σ z.2))
-    (R : ∀ q, HoppingFourierMark (L · q) ≃ HoppingScalarEnd kind)
-    (hr : ∀ q (i : HoppingFourierMark (L · q)), ((L i.1 q).time i.2.1).marks.get i.2.2 =
-      hoppingScalarFrequency kind (B.flow b q) (R q i)) :
+    (R : ∀ q, HoppingFourierMark (L · q) ≃ HoppingScalarEnd kind ⊕ X)
+    (hr : ∀ q (e : HoppingScalarEnd kind), let i := (R q).symm (.inl e)
+      ((L i.1 q).time i.2.1).marks.get i.2.2 = hoppingScalarFrequency kind (B.flow b q) e) :
     let G := hoppingFourierGraph B kind ij b a g σ L
     Integrable G ∧ (∫ z, ‖G z‖) ≤ (∏ c : B.Chord, ∫ p, (kind c).envelope a p) *
       ∏ v, hoppingFourierBudget m g hσ M * (|g|/m)^(N v) := by
@@ -71,12 +71,14 @@ theorem hopping_fourier_graph_absolute {N : V → ℕ} (B : WilsonIncidenceBasis
         mul_le_mul (photon_word_bound kind ij a _) (Finset.prod_le_prod (fun _ _ => integral_nonneg fun _ => norm_nonneg _)
           (fun v _ => (hF v q).2)) (Finset.prod_nonneg fun _ _ => integral_nonneg fun _ => norm_nonneg _)
           (Finset.prod_nonneg fun e _ => (kind e).softLine_nonneg _ _)
+      _ = ((∏ e, (kind e).softLine a (B.flow b q e))*(∏ v, (L v q).weight))*(∏ v, C v) := by
+        rw [Finset.prod_mul_distrib]; ring
+      _ ≤ ((∏ e, (kind e).softLine a (B.flow b q e))*(∏ e, (kind e).carrierWeight (B.flow b q e)))*(∏ v, C v) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+          (hopping_fourier_external_weights (L · q) kind (B.flow b q) (R q) (hr q))
+          (Finset.prod_nonneg fun e _ => (kind e).softLine_nonneg _ _)) (Finset.prod_nonneg fun v _ => hC v)
       _ = (∏ e, (kind e).envelope a (B.flow b q e)) * ∏ v, C v := by
-        rw [Finset.prod_mul_distrib,hopping_fourier_routed_weights (L · q) kind (B.flow b q) (R q) (hr q)]
-        calc
-          _ = ((∏ e, (kind e).softLine a (B.flow b q e)) * ∏ e, (kind e).carrierWeight (B.flow b q e)) *
-            ∏ v, C v := by ring
-          _ = _ := by simp only [← Finset.prod_mul_distrib,OrderedPhotonKind.softLine_carrierWeight]
+        simp only [←Finset.prod_mul_distrib,OrderedPhotonKind.softLine_carrierWeight]
       _ ≤ _ := mul_le_mul_of_nonneg_right (B.ordered_product_bound kind ha.le b q) (Finset.prod_nonneg fun v _ => hC v)
   have hDom := hH.mul_const (∏ v, C v)
   have hInt : Integrable G := by

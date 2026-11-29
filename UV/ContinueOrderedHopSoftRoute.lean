@@ -23,6 +23,17 @@ theorem orderedHop_soft_direction (p : Spatial) : ‖p‖ • (orderedHopSoftDir
   · simp [h]
   · simp [orderedHopSoftDirection,h,smul_smul]
 
+/-- The chosen true unit direction is Borel across the zero-momentum branch. -/
+theorem measurable_orderedHopSoftDirection : Measurable orderedHopSoftDirection := by
+  apply Measurable.subtype_mk
+  have he : (fun p : Spatial => (orderedHopSoftDirection p).val) =
+      fun p : Spatial => if p=0 then EuclideanSpace.single 0 1 else ‖p‖⁻¹ • p := by
+    funext p; by_cases hp : p = 0 <;> simp [orderedHopSoftDirection,hp]
+  change Measurable (fun p : Spatial => (orderedHopSoftDirection p).val)
+  rw [he]
+  apply Measurable.ite (measurableSet_singleton (0:Spatial)) measurable_const
+  exact measurable_id.norm.inv.smul measurable_id
+
 private theorem relative_phase (b y : ℝ) :
     openingFourierWave 1 (b+y) - openingFourierWave 1 b =
       (Complex.I*(y:ℂ))*openingFourierWave 1 b * (∫ θ in (0:ℝ)..1, openingFourierWave y θ) := by

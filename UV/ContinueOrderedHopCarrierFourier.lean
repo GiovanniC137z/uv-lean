@@ -14,7 +14,7 @@ open scoped Topology BigOperators RealInnerProductSpace
 
 namespace UV.SectorPlane
 
-private theorem pulse_cont (ν : ℝ) : Continuous (hoppingPulse ν) :=
+theorem orderedHop_pulse_continuous (ν : ℝ) : Continuous (hoppingPulse ν) :=
   intervalIntegral.continuous_primitive (fun a b => (opening_fourier_wave_continuous ν).intervalIntegrable a b) 0
 
 private def carrierPulseList (T : HoppingCarrierSlot) := T.marks ++ List.replicate T.derivatives 0
@@ -30,7 +30,7 @@ def HoppingCarrierSlot.positionDensity (T : HoppingCarrierSlot) : ℝ → ℂ :=
 private theorem pulse_prod_cont (L : List ℝ) : Continuous (fun u => (L.map (fun ν => hoppingPulse ν u)).prod) := by
   induction L with
   | nil => exact continuous_const
-  | cons ν L ih => exact (pulse_cont ν).mul ih
+  | cons ν L ih => exact (orderedHop_pulse_continuous ν).mul ih
 
 private theorem raw_cont (T : HoppingCarrierSlot) : Continuous (carrierRaw T) := by
   unfold carrierRaw
@@ -75,7 +75,7 @@ private theorem raw_bound (T : HoppingCarrierSlot) (u : ℝ) :
   simpa only [carrierPulseList,HoppingCarrierSlot.degree,List.length_append,List.length_replicate] using
     pulse_prod_norm (carrierPulseList T) u
 
-private theorem oriented_bound (T : HoppingCarrierSlot) (ht : T.signedMass ≠ 0) (u : ℝ) :
+theorem orderedHop_carrier_density_bound (T : HoppingCarrierSlot) (ht : T.signedMass ≠ 0) (u : ℝ) :
     ‖T.positionDensity u‖ ≤ Real.exp (-|T.signedMass| * |u|)*|u|^T.degree := by
   unfold HoppingCarrierSlot.positionDensity
   split
@@ -96,7 +96,7 @@ theorem HoppingCarrierSlot.position_envelope (T : HoppingCarrierSlot) (ht : T.si
   have ha : 0 < a := half_pos (abs_pos.mpr ht)
   refine ⟨orderedHopMomentConstant a T.degree, by unfold orderedHopMomentConstant; positivity, ?_⟩
   intro u
-  apply (oriented_bound T ht u).trans
+  apply (orderedHop_carrier_density_bound T ht u).trans
   have hp := (pow_le_pow_left₀ (abs_nonneg u) (show |u| ≤ 1+|u| by linarith) T.degree).trans
     (orderedHop_nonneg_power_bound ha (abs_nonneg u) T.degree)
   apply (mul_le_mul_of_nonneg_left hp (Real.exp_pos _).le).trans_eq
@@ -202,5 +202,14 @@ theorem HoppingCarrierSlot.position_extra_pulse (T : HoppingCarrierSlot) (ν u :
   split <;> by_cases h : u ∈ Ioi (0:ℝ)
   all_goals simp [h,show (u ∈ Iic (0:ℝ)) ↔ u ∉ Ioi (0:ℝ) by simp]
   all_goals simp only [carrierRaw,carrierPulseList,List.cons_append,List.map_cons,List.prod_cons]; ring
+
+/-- The original, unmarked, unshifted scalar interval in position space. -/
+theorem orderedHop_unmarked_carrier (s u : ℝ) :
+    (HoppingCarrierSlot.mk s 0 [] 0).positionDensity u =
+      (if 0<s then (Ioi (0:ℝ)).indicator (fun x => (Real.exp (-s*x):ℂ)) u
+       else (Iic (0:ℝ)).indicator (fun x => -(Real.exp (-s*x):ℂ)) u) := by
+  have hraw : carrierRaw ⟨s,0,[],0⟩ = fun x => (Real.exp (-s*x):ℂ) := by
+    funext x; simp [carrierRaw,carrierPulseList,openingFourierWave]
+  by_cases hs : 0<s <;> simp [HoppingCarrierSlot.positionDensity,hraw,hs]
 
 end UV.SectorPlane

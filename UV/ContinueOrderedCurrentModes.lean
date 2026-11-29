@@ -27,7 +27,7 @@ private theorem chart_wave_continuous (ω : ℝ) (p : Spatial) : Continuous (cha
   unfold chartWave spatialWave
   fun_prop
 
-private theorem hop_chart (P : OrderedTwoBandPath) (j : ℕ) (ω : ℝ) (p : Spatial) :
+theorem hop_chart (P : OrderedTwoBandPath) (j : ℕ) (ω : ℝ) (p : Spatial) :
     P.hopWave j ω p = ∫ r in (0:ℝ)..1, chartWave ω p (P.time (j+1), P.position j+r • P.step j) := by
   unfold hopWave wilsonEdgeWave
   apply intervalIntegral.integral_congr

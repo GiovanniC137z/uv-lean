@@ -15,7 +15,7 @@ theorem orderedHop_zero_spatial_mark (u : UnitVector Spatial) (z : Spatial) :
     twoBandLineMode u 0 z = Complex.I*(⟪z,u.val⟫:ℝ) := by
   simp [twoBandLineMode,twoBandDisplacementWave,Real.volume_real_Icc_of_le zero_le_one]
 
-private theorem line_continuous (u : UnitVector Spatial) (q : Spatial) : Continuous (twoBandLineMode u q) := by
+theorem orderedHop_line_continuous (u : UnitVector Spatial) (q : Spatial) : Continuous (twoBandLineMode u q) := by
   have he : twoBandLineMode u q = fun z => ∫ s in (0:ℝ)..1,
       Complex.I*(⟪z,u.val⟫:ℝ)*twoBandDisplacementWave q (s • z) := by
     funext z
@@ -25,7 +25,7 @@ private theorem line_continuous (u : UnitVector Spatial) (q : Spatial) : Continu
   unfold Function.uncurry twoBandDisplacementWave
   fun_prop
 
-private theorem line_norm (u : UnitVector Spatial) (q z : Spatial) : ‖twoBandLineMode u q z‖ ≤ ‖z‖ := by
+theorem orderedHop_line_norm (u : UnitVector Spatial) (q z : Spatial) : ‖twoBandLineMode u q z‖ ≤ ‖z‖ := by
   apply (norm_integral_le_integral_norm _).trans
   have he (s : ℝ) : ‖Complex.I*(⟪z,u.val⟫:ℝ)*twoBandDisplacementWave q (s • z)‖ = |⟪z,u.val⟫| := by
     rw [norm_mul,twoBand_displacement_wave_norm,mul_one,norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Real.norm_eq_abs]
@@ -37,7 +37,7 @@ private theorem spatial_position_continuous (g σ : ℝ) {r : ℕ} (u : Fin r �
     (b : Spatial) (q : Fin r → Spatial) : Continuous (twoBandFourierLinkKernel g σ u b q 0) := by
   unfold twoBandFourierLinkKernel
   simp only [twoBand_link_variations_eval,Complex.exp_zero,mul_one,List.prod_ofFn]
-  refine Continuous.mul ?_ (continuous_finset_prod _ fun j _ => line_continuous _ _)
+  refine Continuous.mul ?_ (continuous_finset_prod _ fun j _ => orderedHop_line_continuous _ _)
   unfold twoBandDisplacementWave twoBandDisplacementDensity
   fun_prop
 
@@ -60,7 +60,7 @@ private theorem spatial_position_bound (g : ℝ) {σ : ℝ} (hσ : 0 < σ) {r : 
     one_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hd,norm_prod]
   have hP : (∏ j, ‖twoBandLineMode (u j) (q j) z‖) ≤ ‖z‖^r := by
     simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
-      Finset.prod_le_prod (s := Finset.univ) (fun _ _ => norm_nonneg _) (fun j _ => line_norm (u j) (q j) z)
+      Finset.prod_le_prod (s := Finset.univ) (fun _ _ => norm_nonneg _) (fun j _ => orderedHop_line_norm (u j) (q j) z)
   calc
     _ ≤ |g| * twoBandDisplacementDensity σ z * (orderedHopMomentConstant η r * Real.exp (η*‖z‖)) :=
       mul_le_mul_of_nonneg_left (hP.trans hr) (mul_nonneg (abs_nonneg _) hd)

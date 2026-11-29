@@ -105,16 +105,16 @@ private theorem physical_envelope (upper : Bool)
     exact (mul_le_mul_of_nonneg_right hT (mul_nonneg (abs_nonneg _) hE)).trans_eq (by unfold spatialTemporalEnvelope; ring)
   · simpa only [norm_zero,spatialTemporalEnvelope] using mul_nonneg (abs_nonneg g) (mul_nonneg ht hE)
 
-/-- At positive mass each individual directed block on the slab has
-operator norm at most `|g|/m`, uniformly in the continuous real gauge
-backgrounds, the cell periods and the slab length. -/
-theorem twoBand_slab_operator_contraction (upper : Bool) (T : ℝ)
+/-- Absolute row and column integrals for the physical kernels, before
+taking operator norms or inserting any real switching factors. -/
+theorem twoBand_slab_operator_schur_budget (upper : Bool) (T : ℝ)
     {A : TwoBandPoint → Spatial →L[ℝ] ℝ} (hA : Continuous A)
     {φ : TwoBandPoint → ℝ} (hφ : Continuous φ) {m : ℝ} (hm : 0 < m) (q g : ℝ)
     {σ L₁ L₂ L₃ : ℝ} (hσ : 0 < σ) (h₁ : 0 < L₁) (h₂ : 0 < L₂) (h₃ : 0 < L₃) :
-    ‖twoBandSlabOperator upper T hA hφ hm.le q g hσ h₁ h₂ h₃‖ ≤ |g| / m := by
-  let μ := twoBandSlabMeasure T L₁ L₂ L₃
-  let K := twoBandBoundedSlabHop upper hA hφ hm.le q g hσ h₁ h₂ h₃
+    let μ := twoBandSlabMeasure T L₁ L₂ L₃
+    let K := twoBandBoundedSlabHop upper hA hφ hm.le q g hσ h₁ h₂ h₃
+    (∀ x, (∫ y, ‖K.val x y‖ ∂μ) ≤ |g|/m) ∧ (∀ y, (∫ x, ‖K.val x y‖ ∂μ) ≤ |g|/m) := by
+  intro μ K
   have h (a : Bool) (x : TwoBandPoint) (f : TwoBandPoint → ℝ) (hf : Measurable f)
       (hn : ∀ y, 0 ≤ f y) (hb : ∀ y, f y ≤ |g| * spatialTemporalEnvelope a m σ L₁ L₂ L₃ x y) :
       (∫ y, f y ∂μ) ≤ |g| / m := by
@@ -124,7 +124,7 @@ theorem twoBand_slab_operator_contraction (upper : Bool) (T : ℝ)
     apply (integral_mono hI hE hb).trans
     rw [integral_const_mul,div_eq_mul_one_div]
     exact mul_le_mul_of_nonneg_left he (abs_nonneg _)
-  apply SlabKernel.schur_test μ K (by positivity)
+  constructor
   · intro x
     exact h upper x _ (K.measurable.comp (measurable_const.prodMk measurable_id)).norm (fun _ => norm_nonneg _)
       (physical_envelope upper A φ m q g hσ h₁ h₂ h₃ x)
@@ -133,5 +133,16 @@ theorem twoBand_slab_operator_contraction (upper : Bool) (T : ℝ)
     intro x
     rw [←envelope_swap upper m σ L₁ L₂ L₃ x y]
     exact physical_envelope upper A φ m q g hσ h₁ h₂ h₃ x y
+
+/-- At positive mass each individual directed block on the slab has
+operator norm at most `|g|/m`, uniformly in the continuous real gauge
+backgrounds, the cell periods and the slab length. -/
+theorem twoBand_slab_operator_contraction (upper : Bool) (T : ℝ)
+    {A : TwoBandPoint → Spatial →L[ℝ] ℝ} (hA : Continuous A)
+    {φ : TwoBandPoint → ℝ} (hφ : Continuous φ) {m : ℝ} (hm : 0 < m) (q g : ℝ)
+    {σ L₁ L₂ L₃ : ℝ} (hσ : 0 < σ) (h₁ : 0 < L₁) (h₂ : 0 < L₂) (h₃ : 0 < L₃) :
+    ‖twoBandSlabOperator upper T hA hφ hm.le q g hσ h₁ h₂ h₃‖ ≤ |g| / m := by
+  obtain ⟨hr,hc⟩ := twoBand_slab_operator_schur_budget upper T hA hφ hm q g hσ h₁ h₂ h₃
+  exact SlabKernel.schur_test _ _ (by positivity) hr hc
 
 end UV.SectorPlane

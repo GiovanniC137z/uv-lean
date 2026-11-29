@@ -3235,7 +3235,7 @@
         "UV.reflected_history_normalized_tilt"
       ],
       "lean_projects": {},
-      "scope": " The indicator difference is a bounded observable. For two independent reflected half histories, Lean proves the exact four-rectangle identity and strict negativity under the complete normalized tilt for every positive coupling when the equal-positive-mass neighborhood and quartic-action separation conditions hold. Strict separation of the ideal reflected quartics is derived for a nonzero compact switch and positive continuous profiles. The Gaussian time-zero disintegration, support of the Cameron–Martin shifts, and realization and approximation of the positive-time witness for the specified isotropic heat-sampled free field remain to be checked.",
+      "scope": "The indicator difference is a bounded observable. For two independent reflected half histories, Lean proves the exact four-rectangle identity and strict negativity under the complete normalized tilt for every positive coupling when the equal-positive-mass neighborhood and quartic-action separation conditions hold. Strict separation of the ideal reflected quartics is derived for a nonzero compact switch and positive continuous profiles. The Gaussian time-zero disintegration, support of the Cameron–Martin shifts, and realization and approximation of the positive-time witness for the specified isotropic heat-sampled free field remain to be checked.",
       "statement_change": "new"
     },
     {
@@ -3799,10 +3799,23 @@
         "UV.SectorPlane.twoBand_slab_relative_cycle_value",
         "UV.SectorPlane.OrderedTwoBandPath.log_word_fourier_coefficient",
         "UV.SectorPlane.OrderedTwoBandPath.coulomb_hamiltonian_characteristic",
-        "UV.SectorPlane.OrderedTwoBandPath.transverse_covariance_posSemidef"
+        "UV.SectorPlane.OrderedTwoBandPath.transverse_covariance_posSemidef",
+        "UV.SectorPlane.twoBand_slab_signed_ordered_paths",
+        "UV.SectorPlane.twoBand_vertex_winding_unfold",
+        "UV.SectorPlane.OrderedTwoBandPath.MatterSeries.marked_logarithm",
+        "UV.SectorPlane.OrderedTwoBandPath.MatterSeries.marked_logarithm_absolute",
+        "UV.SectorPlane.OrderedTwoBandPath.maxwell_wick_fourier",
+        "UV.SectorPlane.OrderedTwoBandPath.charged_gaussian_series",
+        "UV.SectorPlane.twoBand_slab_periodic_physical_paths",
+        "UV.SectorPlane.twoBand_raw_vertex_winding_unfold",
+        "UV.SectorPlane.twoBand_slab_duration_integral",
+        "UV.SectorPlane.orderedHop_log_word_two_bands",
+        "UV.SectorPlane.OrderedTwoBandPath.translated_marked_loop",
+        "UV.SectorPlane.OrderedTwoBandPath.balanced_marked_loop",
+        "UV.SectorPlane.relative_vertex_fourier_delta"
       ],
       "lean_projects": {},
-      "scope": "At m>2|g| and fixed a,σ>0, derives the signed onsite intervals, unit Wilson phases, zero onsite scalar vacuum response, Gaussian return measure and all absolutely summable polynomially marked log words. The normalized volume limit removes the symmetric time slab and nonzero spatial windings. The closed path satisfies the Ward identity and both soft estimates, on the actual affine carrier with unit spatial polarizations. Temporal self-sewing equals the equal-time squared charge with its diagonal self-contractions. For each connected ordered vacuum or two-point graph the complete products of instantaneous and transverse currents are jointly absolutely integrable over all return paths and independent photon four-momenta and absolutely summable over all independent hop counts. The external transverse two-point amplitude obeys a uniform C(ω²+‖p‖²) bound after the integrations and hop sums. The fixed order has finitely many surviving topologies. The actual slab determinant has an absolutely convergent expansion in signed position cycles. Independent real source variations of each signed log word produce the complete product of harmonic Fourier currents, including repeated marks on the same link. A Gaussian Coulomb characteristic function gives the normal-ordered-density square with self-contractions, and the transverse covariance is positive semidefinite. The remaining source identification includes the change from normalized slab vertex cycles to the continuum based marked graph coefficients.",
+      "scope": "At m>2|g| and fixed a,σ>0, derives the signed onsite intervals, unit Wilson phases, zero onsite scalar vacuum response, Gaussian return measure and all absolutely summable polynomially marked log words. The normalized volume limit removes the symmetric time slab and nonzero spatial windings. The closed path satisfies the Ward identity and both soft estimates, on the actual affine carrier with unit spatial polarizations. Temporal self-sewing equals the equal-time squared charge with its diagonal self-contractions. For each connected ordered vacuum or two-point graph the complete products of instantaneous and transverse currents are jointly absolutely integrable over all return paths and independent photon four-momenta and absolutely summable over all independent hop counts. The external transverse two-point amplitude obeys a uniform C(ω²+‖p‖²) bound after the integrations and hop sums. The fixed order has finitely many surviving topologies. The actual slab determinant has an absolutely convergent expansion in signed position cycles. Independent real source variations of each signed log word produce the complete product of harmonic Fourier currents, including repeated marks on the same link. A Gaussian Coulomb characteristic function gives the normal-ordered-density square with self-contractions, and the transverse covariance is positive semidefinite. The full based matter logarithm can be differentiated across both the path integral and the infinite hopping sum at every finite Fourier mark order. The Maxwell Gaussian law gives the explicitly labelled two-channel Wick integrals with all self-contractions. Finite-volume determinant cycles are absolutely convergent sums of signed ordered paths over the separate winding of every hop. Translating an actual multiply marked loop gives the character of the sum of its incident four-momenta. Integration over relative vertex positions against a Schwartz packet imposes the unique tree momentum balance with unit Jacobian and factor (2π)^(-4n) for n ungrounded vertices. The periodic physical polygons, winding unfolding and signed carrier-duration substitution are checked. It remains to identify the normalized marked determinant coefficient under the joint time and spatial volume limit with this based graph.",
       "statement_change": "new"
     },
     {
@@ -3865,10 +3878,20 @@
         "UV.SectorPlane.hopping_charged_loop_frequency",
         "UV.SectorPlane.orderedHop_joint_fourier_closure",
         "UV.hopping_fourier_graph_absolute",
-        "UV.hopping_fourier_graph_summable"
+        "UV.hopping_fourier_graph_summable",
+        "UV.SectorPlane.orderedHop_placed_joint_fourier",
+        "UV.SectorPlane.OrderedTwoBandPath.return_current_placement_expansion",
+        "UV.SectorPlane.OrderedTwoBandPath.closed_placement_cost",
+        "UV.hopping_fourier_fractions_all_lengths",
+        "UV.hopping_torus_graph_summable",
+        "UV.SectorPlane.OrderedTwoBandPath.complete_loop_fourier",
+        "UV.SectorPlane.OrderedTwoBandPath.combined_charged_scalar_multiset",
+        "UV.SectorPlane.OrderedTwoBandPath.combined_borel",
+        "UV.SectorPlane.orderedHop_log_word_two_bands",
+        "UV.SectorPlane.relative_vertex_fourier_delta"
       ],
       "lean_projects": {},
-      "scope": "For either signed onsite mass, the exact signed divided difference inserts a mark at every allowed position in a resolvent word. Opposite frequencies on the same interval give the printed centered second difference, and a zero frequency uses the derivative. Arbitrary lists of marks on two distinct carrier intervals admit an absolute frequency integral uniform in all translations, with a factor (1+|ν|)⁻¹ for each end. The spatial straight-link Gaussian identity holds at all mark orders. Fourier transformation of the actual directed temporal Wilson pulses on either slot gives the complete permuted divided difference. With finitely many extra derivatives from soft subtractions, the complete n-interval carrier integral costs a mark-dependent constant times π m^(1−n), uniformly in all translations. Fourier inversion with the (2π)⁻⁴ normalization identifies each shifted marked four-momentum loop with its closed signed displacement integral. For the continuum representation after the soft subtraction, each graph is jointly absolutely integrable over all charged momenta and all independent photon momenta, and the resulting integral is absolutely summable in all hop counts. Coulomb lines receive the full squared opposite-frequency weight even for coinciding endpoints. Source-level identification of the soft terms and the complete torus representation remain tracked separately.",
+      "scope": "For either signed onsite mass, the exact signed divided difference inserts a mark at every allowed position in a resolvent word. Opposite frequencies on the same interval give the printed centered second difference, and a zero frequency uses the derivative. Arbitrary lists of marks on two distinct carrier intervals admit an absolute frequency integral uniform in all translations, with a factor (1+|ν|)⁻¹ for each end. The spatial straight-link Gaussian identity holds at all mark orders. Fourier transformation of the actual directed temporal Wilson pulses on either slot gives the complete permuted divided difference. With finitely many extra derivatives from soft subtractions, the complete n-interval carrier integral costs a mark-dependent constant times π m^(1−n), uniformly in all translations. Fourier inversion with the (2π)⁻⁴ normalization identifies each shifted marked four-momentum loop with its closed signed displacement integral. For the continuum representation after the soft subtraction, each graph is jointly absolutely integrable over all charged momenta and all independent photon momenta, and the resulting integral is absolutely summable in all hop counts. Coulomb lines receive the full squared opposite-frequency weight even for coinciding endpoints. Hard and soft finite source marks expand at their original positions with true unit directions and signed pulse insertions. The joint estimates include the soft interpolation integrals, the charged and photon variables on the continuum, and the corresponding rectangular torus with the zero spatial photon mode removed. Each signed marked closed loop equals the sum of its explicit independent charged Fourier integrals. The placement is jointly measurable and preserves the signed scalar-frequency multiset, including repetitions and zeros. The relative-vertex Fourier integral gives the unique tree flow on Schwartz probes. Identifying the full prepared coefficient and its torus transform with the absolute graph sum remains open.",
       "statement_change": "new"
     },
     {
@@ -3885,10 +3908,20 @@
         "UV.SectorPlane.hopping_charged_loop_frequency",
         "UV.SectorPlane.ordered_torus_tree_balance",
         "UV.SectorPlane.ordered_torus_tree_chord_integrable",
-        "UV.SectorPlane.ordered_torus_external_packet"
+        "UV.SectorPlane.ordered_torus_external_packet",
+        "UV.SectorPlane.OrderedOpenSlab.slab_operator_eq_product",
+        "UV.SectorPlane.OrderedOpenSlab.open_inverse_series",
+        "UV.SectorPlane.OrderedOpenSlab.open_word_zero",
+        "UV.SectorPlane.OrderedOpenSlab.open_word_bound",
+        "UV.SectorPlane.OrderedOpenSlab.endpoint_wick",
+        "UV.hopping_torus_graph_summable",
+        "UV.SectorPlane.HoppingFourierOpen.position_transform",
+        "UV.SectorPlane.ordered_torus_berezin_endpoints",
+        "UV.SectorPlane.OrderedOpenSlab.onsite_adjoint",
+        "UV.SectorPlane.OrderedOpenSlab.hop_adjoint"
       ],
       "lean_projects": {},
-      "scope": "For arbitrary external shifts, signed mass and assignment of temporal marks, the complete open line with n hops has the uniform m^(−n−1) carrier supremum estimate. This includes the single interval with no hops, the full permutation sum, and vanishing frequencies. The mixed finite-volume photon and charged graph, endpoint and vacuum source, and all probe sewings are separate obligations. The mixed finite-volume graph's photon part is integrable over all independent lattice/frequency chords, with the spatial Gauss zero mode removed, also against L¹ external packets.",
+      "scope": "For arbitrary external shifts, signed mass and assignment of temporal marks, the complete open line with n hops has the uniform m^(−n−1) carrier supremum estimate. This includes the single interval with no hops, the full permutation sum, and vanishing frequencies. For the actual two-slot slab Green operator, the Neumann series including its zero-hop term is norm summable and each n-hop open operator is bounded by (|g|/m)^n/m. The endpoint exterior pairing is the determinant of the propagator contractions. Mixed open and closed routed words on the torus admit absolute integrals and hop sums, including fixed bridges. The single open position word has its Fourier representation at every hop number, including zero. The regulated Berezin integral gives its endpoint minors, and the two slab onsite operators obey the signed adjoint relation. Assembly of the prepared coefficient with general external probes remains open.",
       "statement_change": "new"
     },
     {
@@ -3902,10 +3935,16 @@
         "UV.SectorPlane.ordered_torus_angular_switch",
         "UV.SectorPlane.ordered_torus_eliminated_switch",
         "UV.SectorPlane.ordered_torus_periodized_hop_depth",
-        "UV.SectorPlane.ordered_torus_shared_depth_graph"
+        "UV.SectorPlane.ordered_torus_shared_depth_graph",
+        "UV.SectorPlane.twoBand_periodized_hop_hermitian",
+        "UV.SectorPlane.twoBand_slab_closed_cycle_real",
+        "UV.SectorPlane.twoBand_slab_relative_positive",
+        "UV.SectorPlane.switched_slab_determinant",
+        "UV.SectorPlane.switched_slab_log_depth",
+        "UV.SectorPlane.switched_slab_joint_vacuum"
       ],
       "lean_projects": {},
-      "scope": "The smooth compact nonnegative time switch has an explicit Fourier probability density in angular frequency. Each independent switch integrates to mass one, and eliminating one frequency costs at most its uniform density bound. At common depth r the actual periodic spatial Wilson kernel and the integrated Gaussian marks have a translated lattice bound proportional to r^(-3/2). For mixed lattice/frequency photon lines the joint depth and chord integral is finite against the specified exp(c/r³) moment and a charged-word/vacuum majorant. The complete unexpanded vacuum and arbitrary endpoint-source terms remain open.",
+      "scope": "The smooth compact nonnegative time switch has an explicit Fourier probability density in angular frequency. Each independent switch integrates to mass one, and eliminating one frequency costs at most its uniform density bound. At common depth r the actual periodic spatial Wilson kernel and the integrated Gaussian marks have a translated lattice bound proportional to r^(-3/2). For mixed lattice/frequency photon lines the joint depth and chord integral is finite against the specified exp(c/r³) moment and a charged-word/vacuum majorant. For arbitrary real charge and real periodic continuous backgrounds, the time-switched ordinary determinant is strictly positive at |g|<m. Its absolute logarithm is bounded by C r^(-3/2), uniformly in the charge and backgrounds. The positive finite normalization and integrability with every polynomial inverse-depth cost hold under any joint probability law on measurable continuous background families and depths with the specified exponential moment. Identifying the unregularized instantaneous Gaussian field and all marked coefficients under that law remains open.",
       "statement_change": "new"
     },
     {
@@ -3914,10 +3953,20 @@
       "title_tex": "Bare charged and photon graphs at arbitrary hopping strength",
       "source_line": 43223,
       "statement_tex": "Fix a spatial torus of period $2\\pi R$, omit the spatial harmonic photon\nand Coulomb modes, and use the neutral onsite preparation. Take the same\nspatial readout $w(p)=e^{-a|p|}$, $a>0$, on every electric component.\nOn a finite-dimensional ordinary fermion space of equal electric charge\nlet $\\beta=\\beta^*=\\beta^{-1}$ and let\n\\[\n \\begin{gathered}\n h(k)=m\\beta+T(k),\\qquad m>0,\\\\\n T(k)=T(k)^*,\\qquad \\beta T(k)+T(k)\\beta=0 .\n \\end{gathered}\n\\]\nAssume $T$ is a finite matrix sum of Schwartz symbols, with each spatial\nhop gauged by the straight Wilson transport of this common readout.\nUse the local carrier derivative and the vacuum boundary determinant of\nthe onsite filled negative slots. At every finite electric order, the\nconnected bare vacuum, photon and elementary charged Green functions\nat fixed external Euclidean momenta admit complete graph integrals\nabsolutely convergent jointly in all independent charged and photon\nmomenta. This holds for every finite hopping amplitude. No subtraction\nof an adjustable photon term enters the result.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.SectorPlane.graded_relative_schwartz_lattice",
+        "UV.SectorPlane.graded_wilson_contact_trace",
+        "UV.SectorPlane.graded_wilson_mixed_trace",
+        "UV.SectorPlane.graded_lattice_singular_pairs",
+        "UV.SectorPlane.GradedGaugeCutoff.photon_costs",
+        "UV.SectorPlane.GradedGaugeCutoff.mode_wilson",
+        "UV.SectorPlane.graded_carrier_gauge_conjugacy",
+        "UV.SectorPlane.graded_fourier_wilson_contact",
+        "UV.SectorPlane.graded_routed_graph_absolute"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For arbitrary finite graded slot dimension the gapped resolvent and the onsite-relative, single-contact and mixed Wilson words have the stated uniform shifted torus sum and frequency estimates for Schwartz Hermitian odd hopping of arbitrary amplitude. The finite singular-pair overlap, smooth scalar frequency split, Wilson endpoint conjugation, and longitudinal and scalar photon costs are proved. The marked straight link has the Fourier multiplier of the original Schwartz hopping symbol. For a positive mass, the constructed closed and open words are jointly absolutely integrable against all independent charged frequencies, torus momenta and photon transfers, including bridges. Derivation of all of these terms from the full normalized prepared source remains open.",
       "statement_change": "new"
     },
     {
@@ -3926,10 +3975,21 @@
       "title_tex": "Continuum bound at arbitrary hopping for closed components",
       "source_line": 43382,
       "statement_tex": "Under the fixed-width spinor and preparation assumptions of\nTheorem~\\ref{thm:ct-uv-gauged-graphs}, work in the zero-temperature\nspatial continuum and remove the overall momentum delta. Every\nconnected bare vacuum or photon graph of complete matter vertices\nwith no internal photon bridge admits a joint absolutely integrable\nrepresentation in the charged and photon four-momenta at each finite\nelectric order, for every finite hopping strength. Each external\ntransverse mark also admits a factor\n$\\min(1,(\\nu^2+|p|^2)^{1/2})$ at soft Euclidean momentum $(\\nu,p)$.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.SectorPlane.rooted_mode_bound",
+        "UV.SectorPlane.rooted_scalar_bound",
+        "UV.SectorPlane.rooted_connection_apply",
+        "UV.SectorPlane.rooted_loop_gauge",
+        "UV.SectorPlane.RootedHopping.actual_jet",
+        "UV.SectorPlane.RootedHopping.positive_jet_bound",
+        "UV.SectorPlane.rooted_wilson_spatial_bounds",
+        "UV.SectorPlane.RootedClosedWord.uniform",
+        "UV.SectorPlane.RootedScalarEnd.bound",
+        "UV.SectorPlane.rooted_routed_graph_absolute"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The smooth rooted gauge is realized by a straight segment on the carrier plane. Differentiation gives the curvature integral, and the endpoint phases telescope on a closed loop. The scalar unit direction supplies |p| uniformly in the carrier frequency and a unit transverse input supplies the Euclidean size of the transfer. For an arbitrary Hermitian odd Schwartz hopping symbol, every constructed rooted loop has a uniform charged four-momentum integral. The one-propagator contact uses the exact grading cancellation. Each high-frequency scalar end retains its signed temporal primitive, each low scalar end its soft spatial factor, and the projected transverse line its two soft factors. The joint integral for any finite product of these routed words includes every charged and photon four-momentum and the common finite interpolation measure. Identifying every rooted term with the derivative of the prepared continuum determinant remains open.",
       "statement_change": "new"
     },
     {

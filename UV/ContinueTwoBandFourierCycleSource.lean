@@ -23,6 +23,13 @@ private theorem basis_countable {H : Type*} [NormedAddCommGroup H] [InnerProduct
     linarith
   exact hd.countable_of_isOpen_disjoint (fun _ => Metric.isOpen_ball) (fun _ => Metric.nonempty_ball.mpr (by norm_num))
 
+theorem twoBand_slab_basis_countable (T L₁ L₂ L₃ : ℝ) {I : Type*}
+    (b : HilbertBasis I ℂ (Lp ℂ 2 (twoBandSlabMeasure T L₁ L₂ L₃))) : Countable I := by
+  letI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by norm_num⟩
+  letI : MeasurableSpace.CountablyGenerated TwoBandPoint := by infer_instance
+  letI : IsSeparable (twoBandSlabMeasure T L₁ L₂ L₃) := isSeparable_of_sigmaFinite _
+  exact basis_countable b
+
 theorem schur_cycle_position {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {I : Type*} [Countable I] (b : HilbertBasis I ℂ (Lp ℂ 2 μ)) (P N : SlabKernel.Bounded X) (n : ℕ) :
     schurCycleTrace b (SlabKernel.operator μ N) (SlabKernel.operator μ P) n =
@@ -64,10 +71,7 @@ theorem twoBand_slab_determinant_position_cycles (T : ℝ)
       Tendsto (fun s : Finset I => (1-schurSection b s V * schurSection b s U).det)
         atTop (𝓝 (Complex.exp (-(∑' n, C n)))) := by
   intro hm U V C
-  letI : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by norm_num⟩
-  letI : MeasurableSpace.CountablyGenerated TwoBandPoint := by infer_instance
-  letI : IsSeparable (twoBandSlabMeasure T L₁ L₂ L₃) := isSeparable_of_sigmaFinite _
-  letI := basis_countable b
+  letI := twoBand_slab_basis_countable T L₁ L₂ L₃ b
   have h (n : ℕ) : schurCycleTrace b V U n = twoBandSlabClosedCycle T hA hφ hm q g hσ h₁ h₂ h₃ n :=
     schur_cycle_position _ b _ _ n
   have he := twoBand_slab_determinant_trace_series T hA hφ hg q hσ h₁ h₂ h₃ b
