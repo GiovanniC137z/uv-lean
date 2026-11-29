@@ -1343,3 +1343,4 @@ import UV.HeatLinkGraphDepth
 import UV.HeatLinkSpinTransform
 import UV.HeatLinkNormalizedGraph
 import UV.HeatLinkPhotonCutoff
+import UV.HeatLinkInternalCutoff

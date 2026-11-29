@@ -10,7 +10,7 @@ open MeasureTheory MeasureTheory.Measure Set Filter Real UV.SectorPlane
 open scoped Matrix.Norms.L2Operator
 namespace UV.HeatLinkMarks
 
-private theorem pi_count_eq {I K : Type*} [Fintype I] [Countable K] [MeasurableSpace K]
+theorem pi_count_eq {I K : Type*} [Fintype I] [Countable K] [MeasurableSpace K]
     [MeasurableSingletonClass K] :
     Measure.pi (fun _ : I => (count : Measure K)) = count := by
   apply Measure.ext_of_singleton
@@ -18,7 +18,7 @@ private theorem pi_count_eq {I K : Type*} [Fintype I] [Countable K] [MeasurableS
   rw [←univ_pi_singleton k,Measure.pi_pi,univ_pi_singleton]
   simp
 
-private theorem prod_count_eq {K L : Type*} [Countable K] [Countable L] [MeasurableSpace K]
+theorem prod_count_eq {K L : Type*} [Countable K] [Countable L] [MeasurableSpace K]
     [MeasurableSpace L] [MeasurableSingletonClass K] [MeasurableSingletonClass L] :
     (count : Measure K).prod (count : Measure L) = count := by
   apply Measure.ext_of_singleton
@@ -73,7 +73,7 @@ def Routing.outer {g b} (R : Routing g b) (m σ r : ℝ) (p : g.PhotonModes b) :
 def Routing.term {g b} (R : Routing g b) (m σ r : ℝ) : g.Modes b → ℂ :=
   wilsonJointFactors (R.outer m σ r) (fun i p k => cycle (R.anchor i p) (R.tails i p) m σ k)
 
-private theorem photon_all (b : NormalReciprocalBasis) :
+theorem photon_all (b : NormalReciprocalBasis) :
     ∃ B : ℝ, 0≤B ∧ ∀ r : ℝ, 0<r → let f := fun k : NormalReciprocalLattice b => photon r k
       Integrable f count ∧ (∫ k, f k ∂count) ≤ B*((min r 1)^2)⁻¹ := by
   obtain ⟨B,hB,H⟩ := photon_sampling b

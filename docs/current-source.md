@@ -319,7 +319,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |
 | [eq:s6-freepole](../paper/current/UV.tex#L8774) | verified |
 | [eq:s6-tilted-depth-law](../paper/current/UV.tex#L9025) | verified |
-| [eq:dualrev-uvheat-tail](../paper/current/UV.tex#L9096) | partial |
+| [eq:dualrev-uvheat-tail](../paper/current/UV.tex#L9096) | verified |
 | [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | verified |
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | No separate equation mapping |
 | [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | No separate equation mapping |

@@ -3077,7 +3077,7 @@
   },
   "prop:dualrev-uvheat-depth": {
     "status": "partial",
-    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. For each routed spin graph the full reciprocal-lattice momentum sum is absolutely convergent. At 0<σ,r≤1 it costs at most C σ^(−4h) r^(−2I), for h closed lines and I sewn photons. The common-lapse tail holds after integrating the actual graph sum under the specified positive classical radial input. The quartic chart uses a constructed strictly positive ground state. For a general positive classical ODE solution the integrated estimate also gains a product of independently shortened Schwinger times and an arbitrary inverse power of the largest sewn photon momentum cutoff. The proof uses the actual Maxwell momentum factor and one free determinant. Hard tails for charged internal momenta, ground-state identification for the full family, and the action-to-graph correspondence remain open.",
+    "scope": "The full mass-normalized spin product on any full reciprocal four-lattice converges at each positive width. Its leading logarithm is V/(192π²) times σ⁻⁴ L³ in the manuscript’s volume convention. For any d>1 and positive classical radial solution with zero tip trace and the stated angular ODE, an explicit pair of barriers gives the exact two-sided ground density envelope, including its prefactor r^d. With q=|j|>0 and p=d−1, the actual determinant-weighted free normalization is finite exactly when p>2α, including divergence at equality. Every finite inverse power is integrable in the strict range. Restricting the common lapse to r^α<η gives an integrated bound C exp(−c η^(−p/α)) for each 0<c<2q/p. For each routed spin graph the full reciprocal-lattice momentum sum is absolutely convergent. At 0<σ,r≤1 it costs at most C σ^(−4h) r^(−2I), for h closed lines and I sewn photons. The common-lapse tail holds after integrating the actual graph sum under the specified positive classical radial input. The quartic chart uses a constructed strictly positive ground state. For any such positive classical ODE solution, the integrated bound holds with the product of independent photon-time windows and any inverse momentum power on a finite maximum of affine internal lines, including all charged circulations and sewn photons. The proof uses the actual marked spin kernel, unit polarization vectors and a single free determinant density. The source-to-graph identification and the construction of the Friedrichs ground mode for the full d>1 family remain open.",
     "lean": [
       "UV.HeatLinkDeterminant.profile_limit",
       "UV.HeatLinkDeterminant.profile_integral_value",
@@ -3094,7 +3094,10 @@
       "UV.HeatLinkMarks.full_proper_time",
       "UV.HeatLinkMarks.short_proper_time",
       "UV.HeatLinkMarks.sliced_depth",
-      "UV.HeatLinkMarks.hard_photon_tail"
+      "UV.HeatLinkMarks.hard_photon_tail",
+      "UV.HeatLinkMarks.controlled_of_affine",
+      "UV.HeatLinkMarks.internal_fixed_sum",
+      "UV.HeatLinkMarks.simultaneous_internal_tail"
     ]
   },
   "cor:s6-depth": {
