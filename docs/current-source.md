@@ -157,7 +157,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | pending |
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | pending |
 | [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | partial |
-| [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | pending |
+| [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | partial |
 | [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | partial |
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
 | [prop:carrier-holonomy-uv](../paper/current/UV.tex#L26070) | verified |

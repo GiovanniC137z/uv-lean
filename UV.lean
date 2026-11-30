@@ -1354,3 +1354,4 @@ import UV.HeatLinkMaxwellVacuum
 import UV.HeatLinkOpenSource
 import UV.HeatLinkProbedVacuum
 import UV.HeatLinkShiftedVacuum
+import UV.InvariantMassSpectator
