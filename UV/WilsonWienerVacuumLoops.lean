@@ -7,9 +7,23 @@ namespace UV.WilsonWiener
 open Real Set Finset UnitAddTorus
 open scoped Matrix.Norms.L2Operator ENNReal
 
+def cellLength (x : LengthTorus) (j : Fin 4) := 2*π*chartRep x j
+
+theorem cell_read (x : LengthTorus) :
+    (∀ j,cellLength x j∈Ioc (0:ℝ) (2*π)) ∧ lengthPoint (cellLength x)=x := by
+  constructor
+  · intro j
+    obtain ⟨lo,hi⟩ := (AddCircle.equivIoc (1:ℝ) 0 (x j)).2
+    exact ⟨mul_pos (by positivity) lo,(mul_le_mul_of_nonneg_left (show chartRep x j≤1 by
+      simpa only [zero_add] using hi) (by positivity : 0≤2*π)).trans_eq (mul_one _)⟩
+  · apply Eq.trans _ (chart_rep x)
+    funext j
+    apply congrArg (fun t : ℝ => (t:UnitAddCircle))
+    change 2*π*chartRep x j/(2*π)=chartRep x j
+    field_simp
+
 def preparedVacuum (m w : ℝ) (ρ : Fin 4 → ℝ → ℝ) (x : LengthTorus) : ℝ :=
-  let h := fun j => 2*π*chartRep x j
-  (∏ j,ρ j (h j))*wilsonZeroPhotonWeight m w h
+  (∏ j,ρ j (cellLength x j))*wilsonZeroPhotonWeight m w (cellLength x)
 
 theorem prepared_vacuum_symbol {m w : ℝ} (hm : 0<m) (hw : 0≤w) (ρ : Fin 4 → ℝ → ℝ)
     (sm : ∀ j,ContDiff ℝ (⊤:ℕ∞) (ρ j)) (hs : ∀ j,Function.support (ρ j)⊆Icc (1:ℝ) 2) :
@@ -17,18 +31,8 @@ theorem prepared_vacuum_symbol {m w : ℝ} (hm : 0<m) (hw : 0≤w) (ρ : Fin 4 �
   obtain ⟨F,B,rep,read⟩ := physical_density_weight hm hw ρ sm hs
   refine ⟨B,?_⟩
   have eq (x : LengthTorus) : F x=preparedVacuum m w ρ x := by
-    let h := fun j => 2*π*chartRep x j
-    have cell (j) : h j∈Ioc (0:ℝ) (2*π) := by
-      obtain ⟨lo,hi⟩ := (AddCircle.equivIoc (1:ℝ) 0 (x j)).2
-      exact ⟨mul_pos (by positivity) lo,(mul_le_mul_of_nonneg_left (show chartRep x j≤1 by
-        simpa only [zero_add] using hi) (by positivity : 0≤2*π)).trans_eq (mul_one _)⟩
-    have lift : lengthPoint h=x := by
-      change lengthPoint h=_
-      rw [←chart_rep x]; funext j
-      apply congrArg (fun t : ℝ => (t:UnitAddCircle))
-      change 2*π*chartRep x j/(2*π)=chartRep x j
-      field_simp
-    exact (congrArg F lift).symm.trans (read h cell)
+    obtain ⟨cell,lift⟩ := cell_read x
+    exact (congrArg F lift).symm.trans (read (cellLength x) cell)
   exact (funext eq) ▸ rep
 
 /-- A single determinant weights all marginal loops. Momentum offsets

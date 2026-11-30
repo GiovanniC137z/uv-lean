@@ -54,7 +54,7 @@ def inverse_smooth {m w : ℝ} (hm : 0<m) (hw : 0≤w) {R : ℝ→ℝ} (hr : Con
       · exact (ContDiff.sum fun j _ => spin_smul_smooth (Complex.ofRealCLM.contDiff.comp (extension_component_smooth hr k j)) contDiff_const).const_smul (-Complex.I)
       · exact spin_smul_smooth (Complex.ofRealCLM.contDiff.comp sm) contDiff_const
 
-private def hopForm (R : ℝ→ℝ) (w : ℝ) (p : Fin 4 × Bool) (x : LengthTorus) : DiracMatrix :=
+def orientedHop (R : ℝ→ℝ) (w : ℝ) (p : Fin 4 × Bool) (x : LengthTorus) : DiracMatrix :=
   (((if p.2 then 1 else -1 : ℝ)*reciprocalOn R (x p.1)/2 : ℝ) : ℂ) • euclideanGamma p.1 -
     ((w/2:ℝ):ℂ) • 1
 
@@ -69,19 +69,22 @@ private theorem signed_wave (j : Fin 4) (z : ℂ) (a w : ℝ) :
   simp only [smul_sub,smul_smul,←spin,←scalar,add_smul]
   abel
 
-theorem uniform_extension_budget {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (w : ℝ) :
-    ∃ B : ℝ,0≤B ∧ ∀ k,Represents B (extensionHop R w k) := by
-  let G := hopForm R w
-  have sm (p) : SmoothLength (G p) := ⟨fun y => G p (chartPoint y),by
+def oriented_hop_smooth {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (w : ℝ)
+    (p : Fin 4 × Bool) : SmoothLength (orientedHop R w p) :=
+  ⟨fun y => orientedHop R w p (chartPoint y),by
     apply ContDiff.sub _ contDiff_const; apply spin_smul_smooth _ contDiff_const
     exact Complex.ofRealCLM.contDiff.comp ((contDiff_const.mul (reciprocal_smooth hr p.1)).div_const 2),fun _ => rfl⟩
-  obtain ⟨B,hB,shifts⟩ := uniform_shifted_atoms G sm
+
+theorem uniform_extension_budget {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (w : ℝ) :
+    ∃ B : ℝ,0≤B ∧ ∀ k,Represents B (extensionHop R w k) := by
+  let G := orientedHop R w
+  obtain ⟨B,hB,shifts⟩ := uniform_shifted_atoms G (oriented_hop_smooth hr w)
   refine ⟨B,hB,fun k => ?_⟩
   let f : Fin 4 × Bool → Frequency := fun p => Pi.single p.1 (if p.2 then k p.1 else -k p.1)
   have eq : (fun x => ∑ p,mFourier (f p) x • G p x)=extensionHop R w k := by
     funext x; rw [Fintype.sum_prod_type]
     apply sum_congr rfl; intro j _
-    simp only [Fintype.sum_bool,f,G,hopForm,Bool.false_eq_true,if_false,if_true,one_mul,neg_one_mul,length_axis_character,fourier_neg]
+    simp only [Fintype.sum_bool,f,G,orientedHop,Bool.false_eq_true,if_false,if_true,one_mul,neg_one_mul,length_axis_character,fourier_neg]
     exact signed_wave j _ _ _
   exact eq ▸ shifts f
 

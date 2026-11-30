@@ -7,7 +7,7 @@ namespace UV.WilsonWiener
 open Real Set Finset UnitAddTorus AddCircle
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
-private theorem character_spin (q : Frequency) :
+theorem character_spin (q : Frequency) :
     Represents 1 (fun x => mFourier q x • (1 : DiracMatrix)) := by
   simpa using of_atoms (fun _ : Unit => q) (fun _ => (1:DiracMatrix)) (hasSum_fintype _).summable (B:=1) (by simp)
 
