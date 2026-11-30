@@ -1406,5 +1406,6 @@ import UV.ThermalPairProjectedCurrentSeries
 import UV.ThermalPairSharpCurrentWick
 import UV.ThermalPairTimeRouting
 import UV.ThermalPairChargedFourierTail
+import UV.ThermalPairCARPairFourier
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction
