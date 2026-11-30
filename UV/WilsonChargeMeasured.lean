@@ -66,18 +66,23 @@ private theorem spin_parameter (j i k : Fin 4) (σ w : ℝ) {h : Ω→ℝ} (hh :
   simp only [wilsonVisitSpin,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   fun_prop
 
+theorem sample_section_measurable {ι : Type*} (mode : ι→TorusMode) (m w : ℝ) {h : Ω→Fin 4→ℝ}
+    (hh : ∀ j,Measurable (fun y => h y j)) {F : Ω→Fin 4→Bool→Torus→ℂ}
+    (hF : ∀ j b,Measurable (fun p : Ω×Torus => F p.1 j b p.2))
+    (i k : Fin 4×ι) : Measurable (fun y => sampleSection mode m w (h y) (F y) i k) := by
+  apply Measurable.const_mul
+  apply Finset.measurable_sum
+  intro j _
+  exact ((hop_parameter (F:=fun y => F y j true) _ _ j (hh j) (hF j true)).mul (spin_parameter j _ _ 1 w (hh j))).add
+    ((hop_parameter (F:=fun y => F y j false) _ _ j (hh j).neg (hF j false)).mul (spin_parameter j _ _ (-1) w (hh j)))
+
 theorem sample_weight_measurable (s : Finset TorusMode) (m w g : ℝ) {h : Ω→Fin 4→ℝ}
     (hh : ∀ j,Measurable (fun y => h y j)) {F : Ω→Fin 4→Bool→Torus→ℂ}
     (hF : ∀ j b,Measurable (fun p : Ω×Torus => F p.1 j b p.2)) :
     Measurable (fun y => sampleWeight s m w g (h y) (F y)) := by
   let A := fun y => (g:ℂ) • sampleSection (fun k : s => k.val) m w (h y) (F y)
-  have entries (i k : Fin 4×s) : Measurable (fun y => A y i k) := by
-    apply Measurable.const_mul
-    apply Measurable.const_mul
-    apply Finset.measurable_sum
-    intro j _
-    exact ((hop_parameter (F:=fun y => F y j true) _ _ j (hh j) (hF j true)).mul (spin_parameter j _ _ 1 w (hh j))).add
-      ((hop_parameter (F:=fun y => F y j false) _ _ j (hh j).neg (hF j false)).mul (spin_parameter j _ _ (-1) w (hh j)))
+  have entries (i k : Fin 4×s) : Measurable (fun y => A y i k) :=
+    (sample_section_measurable _ m w hh hF i k).const_mul _
   have hDet : Measurable (fun y => (1+A y).det) := by
     simp only [det_apply]
     apply Finset.measurable_sum

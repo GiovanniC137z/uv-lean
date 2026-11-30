@@ -10,27 +10,29 @@ open scoped Topology
 
 private abbrev Slot := Fin 4×TorusMode
 private abbrev M := normalizedTorusVolume
-private def spinBox (s : Finset TorusMode) : Finset Slot := univ ×ˢ s
+def spinBox (s : Finset TorusMode) : Finset Slot := univ ×ˢ s
 
 private theorem spin_sum {E : Type*} [AddCommMonoid E] (s : Finset TorusMode) (f : Slot→E) :
     (∑ i : Fin 4×s, f (i.1,i.2.val)) = ∑ q ∈ spinBox s,f q := by
   rw [spinBox,sum_product,Fintype.sum_prod_type]
   exact sum_congr rfl fun i _ => sum_coe_sort s (fun k => f (i,k))
 
-private theorem spin_exhaust : Tendsto spinBox atTop atTop := by
+theorem spin_exhaust : Tendsto spinBox atTop atTop := by
   apply Monotone.tendsto_atTop_atTop
   · intro s t h; exact product_subset_product (Subset.rfl) h
   · intro s; refine ⟨s.image Prod.snd,?_⟩
     intro q hq; exact mem_product.mpr ⟨mem_univ _,mem_image_of_mem _ hq⟩
 
+def spinBoxEquiv (s : Finset TorusMode) : Fin 4×s ≃ spinBox s where
+  toFun := fun i => ⟨(i.1,i.2.val),mem_product.mpr ⟨mem_univ _,i.2.2⟩⟩
+  invFun := fun j => (j.1.1,⟨j.1.2,(mem_product.mp j.2).2⟩)
+  left_inv := fun _ => rfl
+  right_inv := fun _ => rfl
+
 private theorem spin_det (A : Slot→Slot→ℂ) (s : Finset TorusMode) :
     sectionDet A (spinBox s) =
       regularizedDet (fun i j : Fin 4×s => A (i.1,(i.2:TorusMode)) (j.1,(j.2:TorusMode))) := by
-  let E : Fin 4×s ≃ spinBox s := {
-    toFun := fun i => ⟨(i.1,i.2.val),mem_product.mpr ⟨mem_univ _,i.2.2⟩⟩
-    invFun := fun j => (j.1.1,⟨j.1.2,(mem_product.mp j.2).2⟩)
-    left_inv := fun _ => rfl
-    right_inv := fun _ => rfl }
+  let E := spinBoxEquiv s
   let B := fourierSection A (spinBox s)
   have id : (1+B).submatrix E E=1+B.submatrix E E := by
     simp [Matrix.submatrix_add,Matrix.submatrix_one_equiv]

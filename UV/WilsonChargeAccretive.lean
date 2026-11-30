@@ -112,18 +112,20 @@ private theorem principal_form (mode : ι→TorusMode) (m w : ℝ) (v : Fin 4×�
 def fullSection (mode : ι→TorusMode) (m w g : ℝ) (h : Fin 4→ℝ) (U : Fin 4→Mat ι) :=
   principalSection mode m w + (g:ℂ) • kineticBlock w h U
 
+theorem principal_lower {m w : ℝ} (hm : 0<m) (hw : 0≤w) (k : TorusMode) :
+    m+4*w ≤ wilsonPrincipal m w k := by
+  have nn : 0 ≤ ∑ j,(k j:ℝ)^2 := sum_nonneg fun _ _ => sq_nonneg _
+  have lower : 1≤(1+∑ j,(k j:ℝ)^2)^2 := by nlinarith [sq_nonneg (∑ j,(k j:ℝ)^2)]
+  exact (mul_one (m+4*w)) ▸ mul_le_mul_of_nonneg_left lower (by positivity)
+
 theorem full_section_gap (mode : ι→TorusMode) {m w g : ℝ} (hm : 0<m) (hw : 0≤w)
     (hg : g∈Set.Icc (0:ℝ) 1) (h : Fin 4→ℝ) (U : Fin 4→Mat ι)
     (contract : ∀ j (x : ι→ℂ), (∑ i, ‖((U j).mulVec x) i‖^2) ≤ ∑ i, ‖x i‖^2)
     (v : Fin 4×ι→ℂ) :
     m*(∑ i, ‖v i‖^2) ≤ (star v ⬝ᵥ (fullSection mode m w g h U) *ᵥ v).re := by
-  have p (k : TorusMode) : m+4*w ≤ wilsonPrincipal m w k := by
-    have nn : 0 ≤ ∑ j,(k j:ℝ)^2 := sum_nonneg fun _ _ => sq_nonneg _
-    have lower : 1≤(1+∑ j,(k j:ℝ)^2)^2 := by nlinarith [sq_nonneg (∑ j,(k j:ℝ)^2)]
-    exact (mul_one (m+4*w)) ▸ mul_le_mul_of_nonneg_left lower (by positivity)
   have hp : (m+4*w)*mass v ≤ (form (principalSection mode m w) v).re := by
     rw [principal_form,mass,mul_sum]
-    exact sum_le_sum fun _ _ => mul_le_mul_of_nonneg_right (p _) (sq_nonneg _)
+    exact sum_le_sum fun _ _ => mul_le_mul_of_nonneg_right (principal_lower hm hw _) (sq_nonneg _)
   have hk := mul_le_mul_of_nonneg_left (kinetic_bound hw h U contract v) hg.1
   have nn : 0≤mass v := sum_nonneg fun _ _ => sq_nonneg _
   have left : 0≤(1-g)*(w*mass v) := mul_nonneg (sub_nonneg.mpr hg.2) (mul_nonneg hw nn)
