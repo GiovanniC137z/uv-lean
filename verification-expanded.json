@@ -3211,5 +3211,14 @@
       "UV.InvariantMass.spectator_trace_bound",
       "UV.InvariantMass.spectator_recoil_uniform"
     ]
+  },
+  "prop:physical-moving-ordered-uv": {
+    "status": "partial",
+    "scope": "Proves the exponential occupation estimate for a measurable trajectory with the actual nonzero-angular lowest quartic radial marginal. The joint electromagnetic ordered graph bounds, the time-sliced interacting transfer, and its ground-state path representation remain open.",
+    "lean": [
+      "UV.MovingChargedDepth.radial_cost",
+      "UV.MovingChargedDepth.moving_cost",
+      "UV.MovingChargedDepth.quartic_moving_cost"
+    ]
   }
 }

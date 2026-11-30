@@ -119,7 +119,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | pending |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | partial |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | pending |
-| [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | pending |
+| [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | partial |
 | [prop:seam-moving-frequencies-uv](../paper/current/UV.tex#L19972) | pending |
 | [thm:seam-moving-allg-uv](../paper/current/UV.tex#L20116) | pending |
 | [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | pending |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-129 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+130 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -591,7 +591,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:seam-regular-optical-uv](../paper/current/UV.tex#L19508) | No separate equation mapping |
 | [eq:seam-selection-uv](../paper/current/UV.tex#L19578) | verified |
 | [eq:seam-cycle-uv](../paper/current/UV.tex#L19685) | No separate equation mapping |
-| [eq:physical-moving-radial-cost-uv](../paper/current/UV.tex#L19847) | No separate equation mapping |
+| [eq:physical-moving-radial-cost-uv](../paper/current/UV.tex#L19847) | verified |
 | [eq:seam-moving-mark-uv](../paper/current/UV.tex#L19997) | No separate equation mapping |
 | [eq:constitutive-volume-uv](../paper/current/UV.tex#L21514) | verified |
 | [eq:constitutive-boundary-symbol-uv](../paper/current/UV.tex#L21588) | verified |

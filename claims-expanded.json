@@ -2796,10 +2796,14 @@
       "title_tex": "Ordered electromagnetic graphs with a moving charged depth",
       "source_line": 19657,
       "statement_tex": "For $2|g|<m$ the bare vacuum normalization on this slab is\npositive and finite at every real electric charge. At every finite\nelectric order the connected vacuum and externally tested photon\ngraphs, including their Coulomb self-contractions, admit an absolute\nbound jointly in the radial process, charged durations, charged\nspatial momenta and independent photon four-momenta. This result\nuses the canonical ordered charged transfer, with the Gauss zero\nmode fixed.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.MovingChargedDepth.radial_cost",
+        "UV.MovingChargedDepth.moving_cost",
+        "UV.MovingChargedDepth.quartic_moving_cost"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "Proves the exponential occupation estimate for a measurable trajectory with the actual nonzero-angular lowest quartic radial marginal. The joint electromagnetic ordered graph bounds, the time-sliced interacting transfer, and its ground-state path representation remain open.",
       "statement_change": "new"
     },
     {
@@ -11660,6 +11664,17 @@
         "UV.SeamAngular.seam_character_directional_derivative",
         "UV.SeamAngular.seam_character_dirichlet_energy",
         "UV.SeamAngular.seam_selection_identity"
+      ]
+    },
+    {
+      "label": "eq:physical-moving-radial-cost-uv",
+      "source_line": 19653,
+      "status": "verified",
+      "scope": "For any positive finite slab and any nonnegative coefficient, derives the exponential occupation bound from stationarity of the one-time law alone. The actual positive lowest quartic Friedrichs mode in every nonzero signed angular sector supplies all required exponential moments. The assumed trajectory is jointly measurable and has this radial law at every slab time.",
+      "lean": [
+        "UV.MovingChargedDepth.radial_cost",
+        "UV.MovingChargedDepth.moving_cost",
+        "UV.MovingChargedDepth.quartic_moving_cost"
       ]
     },
     {

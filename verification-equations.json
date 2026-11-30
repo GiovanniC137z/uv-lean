@@ -1800,5 +1800,14 @@
       "UV.HeatLinkMarks.vacuum_charge_law",
       "UV.HeatLinkMaxwell.maxwell_vacuum"
     ]
+  },
+  "eq:physical-moving-radial-cost-uv": {
+    "status": "verified",
+    "scope": "For any positive finite slab and any nonnegative coefficient, derives the exponential occupation bound from stationarity of the one-time law alone. The actual positive lowest quartic Friedrichs mode in every nonzero signed angular sector supplies all required exponential moments. The assumed trajectory is jointly measurable and has this radial law at every slab time.",
+    "lean": [
+      "UV.MovingChargedDepth.radial_cost",
+      "UV.MovingChargedDepth.moving_cost",
+      "UV.MovingChargedDepth.quartic_moving_cost"
+    ]
   }
 }
