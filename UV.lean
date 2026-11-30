@@ -1359,3 +1359,4 @@ import UV.MovingDepthCost
 import UV.MovingIntervalFourier
 import UV.MovingVisitMoments
 import UV.MassTowerGap
+import UV.MovingSeamTrace

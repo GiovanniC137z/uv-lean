@@ -2816,10 +2816,13 @@
       "title_tex": "Joint bare graph bound for a moving charged normal sector",
       "source_line": 19777,
       "statement_tex": "Use the finite slab, spatial torus, charged free radial ground\npreparation $j\\ne0$, scalar two-band hopping and $2|g|<m$ of\nProposition~\\ref{prop:physical-moving-ordered-uv}. Every finite\nelectric order admits an absolute bound jointly over the radial\nlaw, one charged spatial momentum and carrier frequency per closed\nline, the photon four-momenta, and the remaining hop times.\nThis holds for normalized vacuum and photon coefficients and for\nfinitely many elementary charged endpoints in neutral combinations,\ntested with smooth time packets inside the slab and fixed spatial\nFourier modes. The time packets can be integrated in absolute value.\nThis is the diagonal Fourier trace of the original charged integral\noperator in its carrier variable, with the endpoints extended by zero\noutside the slab. Its intermediate factors need not conserve carrier\nfrequency on any individual moving trajectory.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.MovingChargedDepth.charged_seam_trace",
+        "UV.MovingChargedDepth.finite_charged_seams"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For bounded measurable time factors on the finite slab, reconstructs the actual bilinear time trace using the signed angular frequencies of its two ends, with the 1/(2π) normalization. The absolute frequency integral is bounded by the product of the two time L² norms. The proof treats any finite family of closed traces jointly at fixed remaining variables and radial trajectory. Construction of the reversible process, maximal stochastic Fourier estimates, and identification and full joint summation of all vacuum and open charged terms remain open.",
       "statement_change": "new"
     },
     {

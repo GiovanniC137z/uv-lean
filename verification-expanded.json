@@ -3234,5 +3234,13 @@
       "UV.MassTower.inverse_gap_bound",
       "UV.MassTower.tower_gap"
     ]
+  },
+  "prop:seam-moving-frequencies-uv": {
+    "status": "partial",
+    "scope": "For bounded measurable time factors on the finite slab, reconstructs the actual bilinear time trace using the signed angular frequencies of its two ends, with the 1/(2π) normalization. The absolute frequency integral is bounded by the product of the two time L² norms. The proof treats any finite family of closed traces jointly at fixed remaining variables and radial trajectory. Construction of the reversible process, maximal stochastic Fourier estimates, and identification and full joint summation of all vacuum and open charged terms remain open.",
+    "lean": [
+      "UV.MovingChargedDepth.charged_seam_trace",
+      "UV.MovingChargedDepth.finite_charged_seams"
+    ]
   }
 }

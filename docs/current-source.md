@@ -120,7 +120,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | partial |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | pending |
 | [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | partial |
-| [prop:seam-moving-frequencies-uv](../paper/current/UV.tex#L19972) | pending |
+| [prop:seam-moving-frequencies-uv](../paper/current/UV.tex#L19972) | partial |
 | [thm:seam-moving-allg-uv](../paper/current/UV.tex#L20116) | pending |
 | [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | pending |
 | [prop:seam-moving-shifts-uv](../paper/current/UV.tex#L20368) | pending |

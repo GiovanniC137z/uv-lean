@@ -95,7 +95,7 @@ private theorem grid_integral (F : ℝ → ℝ) (hf : Measurable F) (hpos : ∀ 
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ hpos) hf.aestronglyMeasurable,hgint]
   exact ENNReal.toReal_ofReal ((h 0).nonneg (fun n => hpos _))
 
-private theorem amplitude_measurable (a b : ℝ) (f : ℝ → ℂ) (hf : Measurable f) :
+theorem amplitude_measurable (a b : ℝ) (f : ℝ → ℂ) (hf : Measurable f) :
     Measurable (intervalAmplitude a b f) := by
   have hm : Measurable (fun z : ℝ × ℝ => f z.2 * UV.openingFourierWave z.1 z.2) := by
     unfold UV.openingFourierWave
