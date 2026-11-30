@@ -863,9 +863,15 @@
     "lean": [
       "UV.RevisionSpectrum.sampled_photon_spectral_rigidity",
       "UV.ThermalPair.centered_resolvent_identity",
-      "UV.ThermalPair.separated_mass_resolvent_bound"
+      "UV.ThermalPair.separated_mass_resolvent_bound",
+      "UV.RevisionSpectrum.gaussian_coordinate_stein",
+      "UV.RevisionSpectrum.gaussian_weighted_response",
+      "UV.RevisionSpectrum.radial_quadratic_absorption",
+      "UV.RevisionSpectrum.two_mark_radial_moments",
+      "UV.RevisionSpectrum.two_mark_depth_decay",
+      "UV.RevisionSpectrum.weighted_photon_rapid_bound"
     ],
-    "scope": "Proves the positive spectral-measure rigidity at strictly positive monotone samples tending to infinity. Agreement with the free Stieltjes covariance to little-o of x to the negative third power forces the measure to equal the free unit Dirac atom. The proof derives unit mass and the first moment by monotone convergence and then forces zero centered second moment. Under the probability and first-moment sum rules, positive mass on a measured set bounded above by U and separated from the free squared energy a by δ yields the explicit lower bound δ²ρ(I)/((x+a)²(x+U)) at each x>0, without a finite second-moment hypothesis. The action-specific determinant, Gaussian integration by parts, and finite-charge rapid-frequency decay remain unformalized."
+    "scope": "Proves the positive spectral-measure rigidity at strictly positive monotone samples tending to infinity. Agreement with the free Stieltjes covariance to little-o of x to the negative third power forces the measure to equal the free unit Dirac atom. The proof derives unit mass and the first moment by monotone convergence and then forces zero centered second moment. Under the probability and first-moment sum rules, positive mass on a measured set bounded above by U and separated from the free squared energy a by δ yields the explicit lower bound δ²ρ(I)/((x+a)²(x+U)) at each x>0, without a finite second-moment hypothesis. For a real Gaussian Fourier coordinate and a twice differentiable weight with the indicated absolute moments, two integrations by parts give the exact connected covariance with its common normalization. The radial density bounded by Kr⁴ exp(−A/r³) at the tip absorbs (1+r⁻ᴸ)exp(C/r²) and every inverse depth power. Two harmonic readout marks then supply an explicit factorial bound at every squared-frequency power for the normalized response, assuming the two determinant variations admit the stated representation and the first mark has zero mean. Identifying these admissible variations of the full interacting Wilson determinant and proving their uniform operator bounds at real charge remain open."
   },
   "prop:update-spectral-budget": {
     "status": "verified",
@@ -3715,5 +3721,17 @@
       "UV.OpticalBulk.neutral_vacuum_bulk_rows",
       "UV.OpticalBulk.neutral_vacuum_bulk_slab"
     ]
+  },
+  "cor:spex-magnetic-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.RevisionSpectrum.magnetic_unit_test",
+      "UV.RevisionSpectrum.weak_charge_inverse",
+      "UV.RevisionSpectrum.scaled_magnetic_obstruction",
+      "UV.RevisionSpectrum.weak_charge_magnetic_test",
+      "UV.RevisionSpectrum.large_box_magnetic_test",
+      "UV.HeatMaxwell.heatTransverseSoftCoefficient_pos"
+    ],
+    "scope": "For spatial momentum along the first axis and unit polarization along the second, the magnetic curl has squared norm k². On the actual positive squared Matsubara sequence, a little-o(x⁻³) normalized ultraviolet error and a deviation at one nonzero sample preclude any positive spectral measure for the unnormalized magnetic mode, without prior mass or moment assumptions. Inverting the inverse covariance gives the exact signed weak-charge quadratic coefficient. If the scaled first-mode box coefficients tend to the computed strictly positive heat-link continuum coefficient, the finite-box quadratic expansions and the per-box ultraviolet tail imply the obstruction on every sufficiently large box throughout a box-dependent punctured charge interval. The finite-volume Wilson determinant must still yield those expansions, the torus-to-continuum soft coefficient and the ultraviolet estimate for this measured mode."
   }
 }

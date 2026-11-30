@@ -1411,6 +1411,8 @@ import UV.ThermalPairRoutedCircle
 import UV.ThermalPairStandingResponse
 import UV.ThermalPairStandingVacuum
 import UV.ThermalPairPhotonCircle
+import UV.RevisionSpectrumRadialMarks
+import UV.RevisionMagneticReadoutTest
 import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction

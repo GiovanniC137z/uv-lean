@@ -106,7 +106,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:closure-native-uv](../paper/current/UV.tex#L17502) | verified |
 | [prop:closure-native-perimeter-uv](../paper/current/UV.tex#L17600) | verified |
 | [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | partial |
-| [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | pending |
+| [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | partial |
 | [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | pending |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
 | [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | pending |
