@@ -1512,9 +1512,10 @@
       "UV.WilsonCharge.dressed_kernel_square",
       "UV.WilsonCharge.dressed_fredholm_product",
       "UV.WilsonCharge.zero_photon_fredholm",
-      "UV.WilsonCharge.physical_determinant_factor"
+      "UV.WilsonCharge.physical_determinant_factor",
+      "UV.WilsonCharge.physical_connected_cycles"
     ],
-    "scope": "For the specified massive compact Wilson action at g=1, the actual zero-photon block is diagonal in reciprocal momentum. The dressed insertion Y multiplies the physical hop difference by the exact free Clifford propagator on its outgoing momentum, and its Fourier matrix is Hilbert–Schmidt. The product A₀Y has an absolutely summable nuclear decomposition and its basis trace is the absolutely convergent crossed Fourier sum. Lean divides the full charged Fredholm weight by the same positive zero-photon weight as the earlier mode product, and obtains exp(a₁(X)−Tr(A₀Y))det₂(I+Y). Both terms in the first-trace difference retain their original translated link and common geometry."
+    "scope": "For the specified massive compact Wilson action at g=1, the actual zero-photon block is diagonal in reciprocal momentum. The dressed insertion Y multiplies the physical hop difference by the exact free Clifford propagator on its outgoing momentum, and its Fourier matrix is Hilbert–Schmidt. The product A₀Y has an absolutely summable nuclear decomposition and its basis trace is the absolutely convergent crossed Fourier sum. Lean divides the full charged Fredholm weight by the same positive zero-photon weight as the earlier mode product, and obtains exp(a₁(X)−Tr(A₀Y))det₂(I+Y). Both terms in the first-trace difference retain their original translated link and common geometry. The exact ratio at visit parameter one extends to the auxiliary determinant family. At the free origin its connected Taylor coefficients give the displaced one-visit term and the signed cyclic factors of the absolutely summed dressed Fourier-spin loops."
   },
   "eq:seven-radial-critical-uv": {
     "status": "partial",

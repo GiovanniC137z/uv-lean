@@ -55,7 +55,7 @@ private theorem edgePath_cons {n : ℕ} (x z : ι) (k : Fin n → ι) (y : ι) :
   unfold edgePath
   rw [← Fin.cons_snoc_eq_snoc_cons]
 
-private theorem matrix_path_formula {n : ℕ} (A : Fin (n+1) → Matrix ι ι ℝ) (x y : ι) :
+private theorem matrix_path_formula {R : Type*} [CommSemiring R] {n : ℕ} (A : Fin (n+1) → Matrix ι ι R) (x y : ι) :
     (List.ofFn A).prod x y =
       ∑ k : Fin n → ι, ∏ i : Fin (n+1), A i (edgePath x k y i.castSucc) (edgePath x k y i.succ) := by
   induction n generalizing x with
@@ -81,7 +81,7 @@ private theorem matrix_path_formula {n : ℕ} (A : Fin (n+1) → Matrix ι ι �
       simp only [Fin.castSucc_zero, Fin.cons_zero, Fin.cons_succ, Fin.castSucc_succ, edgePath]
 
 /-- The finite matrix trace enumerates precisely the closed mode paths. -/
-theorem cycle_trace_formula {n : ℕ} (A : Fin (n+1) → Matrix ι ι ℝ) :
+theorem cycle_trace_formula {R : Type*} [CommSemiring R] {n : ℕ} (A : Fin (n+1) → Matrix ι ι R) :
     (List.ofFn A).prod.trace =
       ∑ k : Fin (n+1) → ι, ∏ i : Fin (n+1), A i (k i) (k (i+1)) := by
   rw [Matrix.trace]

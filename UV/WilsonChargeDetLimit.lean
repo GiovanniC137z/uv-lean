@@ -77,7 +77,7 @@ private theorem pad_distance (A : I→I→ℂ) {s t : Finset I} (sub : s⊆t) :
   by_cases hi : (i:I)∈s <;> by_cases hj : (j:I)∈s <;> simp [fourierSection,padded,hi,hj]
 
 omit [DecidableEq I] in
-private theorem cut_mass (A : I→I→ℂ) (s : Finset I) :
+theorem fourier_section_square_sum (A : I→I→ℂ) (s : Finset I) :
     squareSum (fourierSection A s) = ∑ q ∈ s ×ˢ s, ‖A q.1 q.2‖^2 := by
   rw [sum_product]
   change (∑ i:s,∑ j:s,‖A i j‖^2) = _
@@ -96,11 +96,11 @@ theorem unrestricted_det_limit (A : I→I→ℂ) (hs : Summable (fun q : I×I =>
   let H := fun s : Finset I => squareSum (fourierSection A s)
   have m0 : 0≤M := tsum_nonneg fun _ => sq_nonneg _
   have bnd (s : Finset I) : H s ≤ M := by
-    rw [show H s=_ from cut_mass A s]
+    rw [show H s=_ from fourier_section_square_sum A s]
     exact hs.sum_le_tsum _ fun _ _ => sq_nonneg _
   have lim : Tendsto H atTop (𝓝 M) := by
     have t := hs.hasSum.comp (tendsto_finset_prod_atTop.comp (tendsto_atTop_diagonal (α:=Finset I)))
-    exact t.congr (fun s => (cut_mass A s).symm)
+    exact t.congr (fun s => (fourier_section_square_sum A s).symm)
   let B := Real.sqrt M
   let C := Real.exp ((2*B+1)^2/2)
   have c0 : 0<C := Real.exp_pos _
