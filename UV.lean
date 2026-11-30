@@ -1419,7 +1419,7 @@ import UV.SoftTorusCellCount
 import UV.HeatMaxwellTorusCurvature
 import UV.HeatMaxwellWindingEstimate
 import UV.NativePartnerOscillator
-import UV.NativeBoundarySourceVariation
+import UV.NativeBoundaryQuadratic
 import UV.OpticalCurrentWilson
 import UV.WilsonPhotonBoundaryResponse
 import UV.WilsonPhotonCorrelation

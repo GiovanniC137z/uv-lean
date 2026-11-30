@@ -47,7 +47,7 @@ theorem same_band (s : ℝ) (b : Bool) (t : ℝ) :
 
 def boundaryCurrent (b : Bool) := if b then (1:ℝ) else 0
 
-private theorem mean (b : Bool) (t : ℝ) : (∫ z,boundaryCurrent z ∂boundaryLaw b t) = upperWeight b t := by
+theorem boundary_mean (b : Bool) (t : ℝ) : (∫ z,boundaryCurrent z ∂boundaryLaw b t) = upperWeight b t := by
   have int (x : Bool) (c : ℝ) : Integrable boundaryCurrent (ENNReal.ofReal c • Measure.dirac x) :=
     (integrable_dirac (f:=boundaryCurrent) (a:=x) (by finiteness)).smul_measure ENNReal.ofReal_ne_top
   rw [boundaryLaw,integral_add_measure (int _ _) (int _ _),integral_smul_measure,integral_smul_measure,
@@ -66,7 +66,7 @@ theorem boundary_contact_underdetermined (u : UnitVector Spatial) (s : ℝ) :
       deriv (deriv (F true)) 0 = 1/8 ∧ deriv (deriv (F false)) 0 = 0 := by
   intro F
   have key (b t) : F b t = upperWeight b t := by
-    simp only [F,real_inner_smul_left,real_inner_self_eq_norm_sq,u.property,one_pow,mul_one,mean]
+    simp only [F,real_inner_smul_left,real_inner_self_eq_norm_sq,u.property,one_pow,mul_one,boundary_mean]
   have d (t : ℝ) : HasDerivAt (F true) (sin t/8) t := by
     have E : F true = fun x => 1/2+(1-cos x)/8 := funext (key true)
     rw [E]
