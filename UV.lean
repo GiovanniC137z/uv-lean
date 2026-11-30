@@ -1361,4 +1361,4 @@ import UV.MovingVisitMoments
 import UV.MassTowerGap
 import UV.MovingSeamTrace
 import UV.MassTowerVisits
-import UV.MarkedRootLattice
+import UV.MarkedRootWord
