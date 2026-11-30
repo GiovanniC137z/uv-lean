@@ -3773,5 +3773,20 @@
       "UV.OpticalCurrentCone.measured_optical_band"
     ],
     "scope": "The first variation of the actual straight Wilson exponential of the degree-one spatial Dirac symbol has an absolutely integrable displacement Fourier kernel at each radius. Its common radial and harmonic average gives precisely the matrix at both current ports. The exact opposite-band spin trace yields a nonzero projected transition at k=0 and on a continuum ball. At τ=κ r^(2/3), a=√τ, its squared weight is absolutely integrable on all relative momenta and summable on the full box lattice. The explicit normalized neutral Dirichlet eigenfunction gives a positive projected spectral atom at 2m in both cases. For any angular character and positive chosen final radial ground function of finite quartic norm, the same projection gives positive weight at 2m+λℓ−λ₀, outside the forward cone whenever |P| exceeds this energy. Additional positive diagonal bands retain the atom. Construction of all charged angular ground eigenpairs for the singular radial generator and identification of this spectral sum with the complete separated g²e² coefficient of the filled-vacuum source remain open."
+  },
+  "cor:g5W-smooth": {
+    "status": "partial",
+    "lean": [
+      "UV.WilsonCharge.marked_charge_remainder",
+      "UV.WilsonCharge.charge_derivative",
+      "UV.WilsonCharge.smooth_wilson_phase",
+      "UV.WilsonCharge.gaussian_interval_moments",
+      "UV.WilsonCharge.gaussian_marked_norm",
+      "UV.WilsonCharge.mixed_interval_moments",
+      "UV.WilsonCharge.insertion_smooth",
+      "UV.WilsonCharge.insertion_derivative_hs",
+      "UV.WilsonCharge.restored_trace_smooth"
+    ],
+    "scope": "For a real measured Wilson interval with all polynomial moments, proves smoothness in real electric charge in each finite Lᵖ space with p ≥ 1. Its iterated derivatives insert powers of the same interval, with exact centered Gaussian norm scaling, including zero variance. Integrates mixed conditional variance moments. Proves smoothness of the translated torus insertion in its square-integrable kernel norm, identifies the Hilbert–Schmidt sum of every derivative, and differentiates the restored first trace with both displaced orientations. Derivatives at zero insert the bare phase marks. The finite-coupling relative partition, normalized charged and photon correlations, and identification of their derivatives with the full bare coefficients remain open."
   }
 }

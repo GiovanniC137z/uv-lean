@@ -31,7 +31,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:uvpeW-sharp-depth](../paper/current/UV.tex#L4722) | partial |
 | [prop:uvpeW-finite-coupling](../paper/current/UV.tex#L4887) | partial |
 | [thm:g5W-electromagnetic-orders](../paper/current/UV.tex#L4977) | partial |
-| [cor:g5W-smooth](../paper/current/UV.tex#L5132) | pending |
+| [cor:g5W-smooth](../paper/current/UV.tex#L5132) | partial |
 | [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | partial |
 | [thm:g5-curv-induced](../paper/current/UV.tex#L5455) | pending |
 | [thm:g5M-Dirac](../paper/current/UV.tex#L5594) | partial |
