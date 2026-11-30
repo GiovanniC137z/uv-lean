@@ -3118,10 +3118,16 @@
       "title_tex": "Volume growth of the optical vacuum with one common radius",
       "source_line": 22384,
       "statement_tex": "Put $s=(3+b)\\alpha/2$ and use the exponent hypotheses of\nTheorem~\\ref{thm:seam-calibrated-joint-uv}. For every fixed\n$T>0$ there are positive constants independent of $V$ such that,\nfor all sufficiently large cubes,\n\\[\n c_T V^{2/(2-s)}\\le\\log Z_V(T)\\le C_T V^{2/(2-s)} .\n\\]\nUnder the resulting positive zero-electric-charge vacuum path law,\n$\\Pr(\\min_{[0,T]}r_t\\ge\\epsilon)\\to0$ as $V\\to\\infty$ for\nevery $\\epsilon>0$. In particular, for the derivative spinor\nwith $\\alpha=2/3$ the logarithm grows as $V^3$ up to constant\nfactors. The statement concerns the actual vacuum normalization\nbefore division into connected correlation functions.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.OpticalPairVolume.PairEvolution.positive_slot",
+        "UV.OpticalPairVolume.PairEvolution.frozen_lower",
+        "UV.OpticalPairVolume.frozen_log_bounds",
+        "UV.OpticalPairVolume.frozen_strict_gain",
+        "UV.OpticalPairVolume.PairEvolution.pathwise_upper"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For the vacuum and pair block with onsite energies 0 and 2m and real off-diagonal Hamiltonian entries minus the hopping magnitude, the coupled time-dependent equations imply vacuum amplitude at least one and nonnegative pair amplitude. A lower bound B on the hop along the whole path gives the exact frozen-slot lower bound. Its gain is strict for B,T>0 and its logarithm lies between TB−mT−log 2 and TB. A primitive of the pathwise hop bounds the sum of the amplitudes from above. The cubic-lattice shell, the probability of staying in the annulus under the actual radial heat law, the many-slot vacuum normalization, the two-sided volume exponent and its probability consequence remain open.",
       "statement_change": "new"
     },
     {

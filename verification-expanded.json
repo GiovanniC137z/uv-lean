@@ -3284,5 +3284,16 @@
       "UV.MarkedRoot.basis_amplitude_integrable"
     ],
     "scope": "On any full Euclidean reciprocal four-lattice, including skew tori, derives the shifted heat trace and the free log 3V/(16π³r⁶)+O(1), with V=(2π)⁴ divided by the reciprocal cell volume. For a positive Dirichlet radial mode of the stated ODE, classifies the vacuum with every inverse-power insertion N, including N<d+1 at p=6 and A=b_V, and proves strict positivity of the finite free normalization. The common off-lattice holonomy gives a gap for both charged roots. Expands the covariant kinetic square in two probes, including quadratic contacts, and proves the simultaneous absolute integral of each explicitly routed signed vector or ghost component word under the strict radial conditions. All charged and transverse photon modes, one shared depth, proper times and closed-simplex fractions enter the integral, with unit polarizations throughout. Identifying the full heat-trace Duhamel coefficients and their statistical and combinatorial factors with sums of these words remains open."
+  },
+  "prop:upgrade-common-volume-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.OpticalPairVolume.PairEvolution.positive_slot",
+      "UV.OpticalPairVolume.PairEvolution.frozen_lower",
+      "UV.OpticalPairVolume.frozen_log_bounds",
+      "UV.OpticalPairVolume.frozen_strict_gain",
+      "UV.OpticalPairVolume.PairEvolution.pathwise_upper"
+    ],
+    "scope": "For the vacuum and pair block with onsite energies 0 and 2m and real off-diagonal Hamiltonian entries minus the hopping magnitude, the coupled time-dependent equations imply vacuum amplitude at least one and nonnegative pair amplitude. A lower bound B on the hop along the whole path gives the exact frozen-slot lower bound. Its gain is strict for B,T>0 and its logarithm lies between TB−mT−log 2 and TB. A primitive of the pathwise hop bounds the sum of the amplitudes from above. The cubic-lattice shell, the probability of staying in the annulus under the actual radial heat law, the many-slot vacuum normalization, the two-sided volume exponent and its probability consequence remain open."
   }
 }

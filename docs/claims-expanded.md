@@ -6,7 +6,7 @@ This inventory covers labeled theorem-like environments in the expanded upload. 
 
 A **partial** entry means only the stated component is checked. It does not certify the complete source result.
 
-203 environments: 3 assumption, 1 definition, 54 partial, 48 pending, 97 verified.
+203 environments: 3 assumption, 1 definition, 55 partial, 47 pending, 97 verified.
 
 | Source label | Result | Status | Checked scope and remaining work |
 | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ A **partial** entry means only the stated component is checked. It does not cert
 | [thm:omega-singlet-uv](../paper/expanded/UV.tex#L22038) | Bare mixed scalar and electromagnetic coefficients | pending | New statement. Not yet formalized. |
 | [cor:constitutive-bulk-uv](../paper/expanded/UV.tex#L22164) | Bare graphs with a dynamical normal momentum | pending | New statement. Not yet formalized. |
 | [prop:omega-continuum-uv](../paper/expanded/UV.tex#L22243) | Continuous spatial graph densities at moving depth | pending | New statement. Not yet formalized. |
-| [prop:upgrade-common-volume-uv](../paper/expanded/UV.tex#L22384) | Volume growth of the optical vacuum with one common radius | pending | New statement. Not yet formalized. |
+| [prop:upgrade-common-volume-uv](../paper/expanded/UV.tex#L22384) | Volume growth of the optical vacuum with one common radius | partial | New statement. For the vacuum and pair block with onsite energies 0 and 2m and real off-diagonal Hamiltonian entries minus the hopping magnitude, the coupled time-dependent equations imply vacuum amplitude at least one and nonnegative pair amplitude. A lower bound B on the hop along the whole path gives the exact frozen-slot lower bound. Its gain is strict for B,T>0 and its logarithm lies between TB−mT−log 2 and TB. A primitive of the pathwise hop bounds the sum of the amplitudes from above. The cubic-lattice shell, the probability of staying in the annulus under the actual radial heat law, the many-slot vacuum normalization, the two-sided volume exponent and its probability consequence remain open. |
 | [prop:omega-current-cone-uv](../paper/expanded/UV.tex#L22722) | A spectral test of the optically calibrated spinor | pending | New statement. Not yet formalized. |
 | [prop:omega-locality-uv](../paper/expanded/UV.tex#L22895) | Instantaneous spatial hopping and the local density test | verified | New statement. For a nonzero instantaneous vacuum-to-pair hop between separated spatial open sets, computes the density phase and its double commutator using the generator of the same strongly continuous unitary evolution. Smooth compactly supported real tests with positive spatial separation violate commutativity arbitrarily close to time zero. The specified nonzero optical heat-spin block follows by differentiating the Gaussian kernel and by its periodic Fourier test. |
 | [prop:carrier-flight-uv](../paper/expanded/UV.tex#L23011) | Moving-depth bounds with relativistic free flights | pending | New statement. Not yet formalized. |
