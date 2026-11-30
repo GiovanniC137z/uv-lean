@@ -78,7 +78,7 @@ variable {d m β : ℝ} {W V : Interaction.domain d →ₗ[ℂ] MatterOccupation
 private def OccupationDynamics.vector (S : OccupationDynamics d m β W) (i : S.index) : S.H.domain :=
   ⟨S.basis i,(S.eigen i).choose⟩
 
-private theorem OccupationDynamics.energy_lower (S : OccupationDynamics d m β W) (i : S.index) :
+theorem OccupationDynamics.energy_lower (S : OccupationDynamics d m β W) (i : S.index) :
     0≤S.energy i+S.cost := by
   let v := S.vector i
   have h := (S.lower v).2
@@ -183,6 +183,63 @@ theorem occupation_duhamel (S : OccupationDynamics d m β W) (T : OccupationDyna
     T.H.toFun (domainDifference T W) S.cost_nonnegative T.cost_nonnegative (by positivity)
     S.energy_lower T.energy_lower (fun j => (T.eigen j).choose_spec)
     (difference_graph_form T W bw bv) (difference_entry S T)
+
+set_option maxHeartbeats 500000 in
+/-- A single bounded extension of the unit-coupling interaction realizes
+the insertion for every real coupling, including zero. -/
+theorem occupation_linear_duhamel (T : OccupationDynamics d m β (0 : Interaction.domain d →ₗ[ℂ] MatterOccupation))
+    {C : ℝ} (hC : 0≤C) (bound : ∀ x, ‖W x‖≤C*Interaction.graphSize d (x:MatterOccupation)) :
+    ∃ K : Op MatterOccupation, ‖K‖≤sqrt 2*C ∧
+      (∀ j, K (T.basis j)=((sqrt (1+(T.energy j+T.cost)))⁻¹:ℝ) •
+        W ⟨T.basis j,T.photon (T.eigen j).choose⟩) ∧
+      ∀ (g : ℝ) (S : OccupationDynamics d m β ((g:ℂ) • W)) (t : ℝ), 0<t →
+        IntervalIntegrable (fun s => (occupationHeat S (t-s)).comp (K.comp (occupationGraphHeat T s)))
+          MeasureTheory.volume 0 t ∧
+        occupationHeat T t-occupationHeat S t = (g:ℂ) •
+          ∫ s in (0:ℝ)..t, (occupationHeat S (t-s)).comp (K.comp (occupationGraphHeat T s)) := by
+  have zeroBound (x : Interaction.domain d) : ‖(0 : Interaction.domain d →ₗ[ℂ] MatterOccupation) x‖ ≤
+      0*Interaction.graphSize d (x:MatterOccupation) := by simp
+  obtain ⟨K,hK,cols⟩ := physical_graph_factor T.basis T.H.domain T.vector (fun _ => rfl)
+    T.H.toFun (domainDifference T W) T.energy (show 0≤sqrt 2*C by positivity)
+    T.energy_lower (fun j => (T.eigen j).choose_spec)
+    (fun x => by simpa only [add_zero] using difference_graph_form T W bound zeroBound x)
+  have col (j : T.index) :
+      K (T.basis j)=((sqrt (1+(T.energy j+T.cost)))⁻¹:ℝ) •
+        W ⟨T.basis j,T.photon (T.eigen j).choose⟩ := by
+    simpa only [domainDifference,sub_zero,LinearMap.comp_apply,OccupationDynamics.vector] using cols j
+  refine ⟨K,hK,col,?_⟩
+  intro g S t ht
+  have hi := spectral_product_intervalIntegrable S.basis T.basis S.energy T.energy
+    S.cost_nonnegative T.cost_nonnegative S.energy_lower T.energy_lower ht K
+  refine ⟨hi,?_⟩
+  rw [← intervalIntegral.integral_smul]
+  have hscaled : IntervalIntegrable
+      (fun s => (occupationHeat S (t-s)).comp ((g:ℂ) • (K.comp (occupationGraphHeat T s))))
+      MeasureTheory.volume 0 t := by
+    rw [show (fun s => (occupationHeat S (t-s)).comp ((g:ℂ) • (K.comp (occupationGraphHeat T s)))) =
+      (g:ℂ) • (fun s => (occupationHeat S (t-s)).comp (K.comp (occupationGraphHeat T s))) by
+      funext s; exact ContinuousLinearMap.comp_smul _ _ _]
+    exact hi.smul (g:ℂ)
+  simpa only [ContinuousLinearMap.comp_smul] using
+    (duhamel_two_bases S.basis T.basis S.energy T.energy ht (occupationHeat S) (occupationHeat T)
+      (fun s => (g:ℂ) • (K.comp (occupationGraphHeat T s)))
+      (fun j => (g:ℂ) • domainDifference T W (T.vector j))
+      (fun s hs => spectralHeat_repr S.basis S.energy S.cost_nonnegative S.energy_lower hs)
+      (fun s hs => spectralHeat_eigen T.basis T.energy T.cost_nonnegative T.energy_lower hs)
+      (fun s hs j => by
+        rw [ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,occupationGraphHeat,
+          graphSpectralHeat_eigen T.basis T.energy T.cost_nonnegative T.energy_lower hs,
+          K.map_smul,cols,←Complex.coe_smul]
+        simp only [smul_smul]
+        congr 1
+        have nz : sqrt (1+(T.energy j+T.cost))≠0 :=
+          (sqrt_pos.mpr (by linarith [T.energy_lower j])).ne'
+        push_cast
+        field_simp [Complex.ofReal_ne_zero.mpr nz])
+      (fun i j => by
+        simpa only [domainDifference,sub_zero,LinearMap.comp_apply,LinearMap.smul_apply]
+          using difference_entry S T i j)
+      hscaled)
 
 /-- Starting with two photon half-energy bounded symmetric perturbations
 alone, construct both compact-resolvent Hamiltonians at the given

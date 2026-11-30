@@ -83,7 +83,7 @@ def word : {n : ℕ} → (Fin n → Op H) → Op H
 
 variable [Nontrivial H]
 
-private theorem word_norm : ∀ {n : ℕ} (F : Fin n → Op H) (w : Fin n → ℝ)
+theorem word_norm : ∀ {n : ℕ} (F : Fin n → Op H) (w : Fin n → ℝ)
     (_bound : ∀ j, ‖F j‖≤w j), ‖word F‖≤∏ j, w j := by
   intro n
   induction n with

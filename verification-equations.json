@@ -1969,7 +1969,7 @@
   },
   "eq:pairferm-H-uv": {
     "status": "verified",
-    "scope": "The two fermion species and all four spin and species slots act on the untruncated occupation space with both transverse Maxwell polarizations. The spatially phased heat smearings satisfy the exact CAR and give the physical Pauli current. On the cubic torus the standing-wave and traveling-wave modes have unit transverse polarizations, the correct physical space volume and an orthonormal normalization. Their Bochner current projections give the exact absolutely convergent sum of creation and annihilation terms, with the multiplier exp(−rk). The complete projected Hamiltonian is self-adjoint on the maximal free kinetic domain. It has compact resolvent, a lower form bound, finite occupation cuts converging in its graph, and a complete Gibbs eigenbasis. The specialization here uses a fixed cubic box and fixed positive depth. For each actual standing mode the ordinary spatial curl of the matching unit vector potential yields its normalized magnetic profile times k. The decaying harmonic half-space extension solves the depth-plus-spatial Laplace equation and yields exactly the factor exp(−rk). The resulting magnetic form is the sum of those full Hamiltonian terms.",
+    "scope": "The two fermion species and all four spin and species slots act on the untruncated occupation space with both transverse Maxwell polarizations. The spatially phased heat smearings satisfy the exact CAR and give the physical Pauli current. On the cubic torus the standing-wave and traveling-wave modes have unit transverse polarizations, the correct physical space volume and an orthonormal normalization. Their Bochner current projections give the exact absolutely convergent sum of creation and annihilation terms, with the multiplier exp(−rk). The complete projected Hamiltonian is self-adjoint on the maximal free kinetic domain. It has compact resolvent, a lower form bound, finite occupation cuts converging in its graph, and a complete Gibbs eigenbasis. The specialization here uses a fixed cubic box and fixed positive depth. For each actual standing mode the ordinary spatial curl of the matching unit vector potential yields its normalized magnetic profile times k. The decaying harmonic half-space extension solves the depth-plus-spatial Laplace equation and yields exactly the factor exp(−rk). The resulting magnetic form is the sum of those full Hamiltonian terms. The all-mode projected operator depends linearly on the real coupling on its common photon form domain.",
     "lean": [
       "UV.ThermalPair.Smeared.occupation_adjoint",
       "UV.ThermalPair.Smeared.occupation_mixed",
@@ -2025,7 +2025,8 @@
       "UV.ThermalPair.Smeared.Interaction.Cube.harmonic_magnetic_extension",
       "UV.ThermalPair.Smeared.Interaction.Cube.standing_mode_harmonic_curl",
       "UV.ThermalPair.Smeared.Interaction.Cube.standing_potential_normalized",
-      "UV.ThermalPair.Smeared.Interaction.Cube.physical_potential_phase"
+      "UV.ThermalPair.Smeared.Interaction.Cube.physical_potential_phase",
+      "UV.ThermalPair.Smeared.projectedInteraction_scale"
     ]
   }
 }

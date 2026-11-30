@@ -3072,7 +3072,7 @@
   },
   "prop:pairferm-uv": {
     "status": "partial",
-    "scope": "The full cubic-box magnetic pair Hamiltonian has a self-adjoint realization at each positive width, depth and mass and every real coupling. Its exact free kinetic domain, compact resolvent and complete Gibbs spectrum are constructed. The free current density and spin trace retain the printed normalization. The bare graph estimate sums all fermionic and photon Matsubara frequencies and reciprocal spatial momenta together at fixed positive inverse temperature and box size, for each represented graph whose charged loops have at least two lines. The two unit transverse external polarizations give the quadratic soft bound. On the same occupation space the full free CAR trace of all finite ordered mode words reduces to Wick contractions, with the exact signed half-integer Fourier line and both heat-smeared endpoints. The magnetic Gaussian law gives the corresponding photon pairing and its conserved routing. Two realized Hamiltonians for symmetric photon-form-bounded perturbations share the exact free domain. Their operator-valued Duhamel identity follows by the derived mixed spectral matrix element and bounded insertion, at every positive time. The ordered remainder word has a finite time integral with the stated power of the coupling. Identification of every connected and proper coefficient with the routed graph family, and uniform bounds in increasing boxes and the zero-temperature limit, remain open. Taking the cutoff off each finite smeared ordered word converges in operator norm and the normalized Gibbs trace, and every positional pairing has an absolutely convergent spin, species and momentum assignment. For the complete realized cubic Gibbs basis Lean derives both weak oscillator equations and the exact photon and current spectral identities for every unit real standing mode. The empty-to-sharp-pair matrix element of the same current is nonzero for some spins in each polarization, and the zero-photon interaction block vanishes. This gives an upward current transition for every coupling and positive photon mass on both sides of the free shell, with a strict resolvent excess, at nonzero coupling.",
+    "scope": "The full cubic-box magnetic pair Hamiltonian has a self-adjoint realization at each positive width, depth and mass and every real coupling. Its exact free kinetic domain, compact resolvent and complete Gibbs spectrum are constructed. The free current density and spin trace retain the printed normalization. The bare graph estimate sums all fermionic and photon Matsubara frequencies and reciprocal spatial momenta together for each represented graph whose charged loops have at least two lines. The absolute sum, with the factor 1/(β L³) for each independent circulation and photon chord, is uniformly bounded over all cubic sides L≥L₀>0 and inverse temperatures β≥β₀>0 at fixed positive mass and smearing depths. The corresponding bare graphs with measurable real routed offsets are absolutely integrable in continuous carrier frequencies and all three spatial momenta at zero temperature. The two unit transverse external polarizations give the quadratic soft bound. On the same occupation space the full free CAR trace of all finite ordered mode words reduces to Wick contractions, with the exact signed half-integer Fourier line and both heat-smeared endpoints. The magnetic Gaussian law gives the corresponding photon pairing and its conserved routing. Two realized Hamiltonians for symmetric photon-form-bounded perturbations share the exact free domain. One coupling-independent insertion is the actual projected interaction after free heat evolution on every vector. The canonical free basis and its heat agree with those of the ordered CAR trace. The exact finite-order Bochner expansion passes through the absolute Gibbs diagonal and gives the cubic-torus trace polynomial in the same coupling, with an explicit interacting simplex remainder bounded by M_N |g|^N on each bounded real coupling interval. Identification of every connected and proper coefficient with the routed graph family and convergence to a zero-temperature or infinite-volume limit of those coefficients remain open. Taking the cutoff off each finite smeared ordered word converges in operator norm and the normalized Gibbs trace, and every positional pairing has an absolutely convergent spin, species and momentum assignment. For the complete realized cubic Gibbs basis Lean derives both weak oscillator equations and the exact photon and current spectral identities for every unit real standing mode. The empty-to-sharp-pair matrix element of the same current is nonzero for some spins in each polarization, and the zero-photon interaction block vanishes. This gives an upward current transition for every coupling and positive photon mass on both sides of the free shell, with a strict resolvent excess, at nonzero coupling.",
     "lean": [
       "UV.ThermalPair.oscillator_dyson",
       "UV.ThermalPair.sampled_dyson_strict",
@@ -3219,7 +3219,23 @@
       "UV.ThermalPair.Smeared.Interaction.standing_current_witness",
       "UV.ThermalPair.Smeared.Interaction.standing_upward_witness",
       "UV.ThermalPair.spread_from_measure",
-      "UV.ThermalPair.current_spectral_mass"
+      "UV.ThermalPair.current_spectral_mass",
+      "UV.ThermalPair.Duhamel.simplex_cons_integral",
+      "UV.ThermalPair.Duhamel.insertion_expansion",
+      "UV.ThermalPair.Duhamel.NuclearCost.diagonalTrace_eq",
+      "UV.ThermalPair.Duhamel.diagonalTrace_integral",
+      "UV.ThermalPair.Duhamel.insertionWord_nuclear",
+      "UV.ThermalPair.Smeared.OccupationDynamics.gibbs_of_graph_bound",
+      "UV.ThermalPair.Smeared.occupation_linear_duhamel",
+      "UV.ThermalPair.Smeared.occupation_free_heat",
+      "UV.ThermalPair.Smeared.occupation_free_insertion",
+      "UV.ThermalPair.Smeared.free_basis_diagonal",
+      "UV.ThermalPair.Smeared.occupation_gibbs_expansion",
+      "UV.ThermalPair.Smeared.Interaction.Cube.cube_standing_gibbs_expansion",
+      "UV.ThermalPair.Graph.absolute_uniform_torus",
+      "UV.ThermalPair.Graph.continuumMagnetic_integrable",
+      "UV.ThermalPair.Graph.continuum_cycle_absolute",
+      "UV.ThermalPair.Graph.continuum_absolute"
     ]
   },
   "thm:uv-normal-word": {

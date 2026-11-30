@@ -97,19 +97,20 @@ theorem cycle_absolute {N : ℕ} (L : Cycle N) {t d u m : ℝ}
        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right sf.2 pos) (pow_nonneg (inv_nonneg.mpr hm.le) _)
        _ = _ := by ring
 
-private theorem sum_independent {V : Type*} [Fintype V] (f : V→Transfer→ℝ)
+theorem sum_independent {V X : Type*} [Fintype V] [Countable X] [MeasurableSpace X]
+    [MeasurableSingletonClass X] (f : V→X→ℝ)
     (p : ∀ v x, 0≤f v x) (h : ∀ v, Summable (f v)) :
-    (∑' z : V→Transfer, ∏ v,f v (z v)) = ∏ v, ∑' x,f v x := by
+    (∑' z : V→X, ∏ v,f v (z v)) = ∏ v, ∑' x,f v x := by
   classical
   have hs (v : V) : Integrable (f v) Measure.count :=
     integrable_count_iff.mpr (by simpa only [Real.norm_of_nonneg (p v _)] using h v)
-  have piCount : Measure.pi (fun _ : V => (Measure.count : Measure Transfer))=Measure.count := by
+  have piCount : Measure.pi (fun _ : V => (Measure.count : Measure X))=Measure.count := by
     apply Measure.ext_of_singleton
     intro n
     rw [←Set.univ_pi_singleton n,Measure.pi_pi,Set.univ_pi_singleton]; simp
   have joint := Integrable.fintype_prod hs
   rw [piCount] at joint
-  calc _ = ∫ z : V→Transfer, (∏ v,f v (z v)) ∂Measure.count := by
+  calc _ = ∫ z : V→X, (∏ v,f v (z v)) ∂Measure.count := by
            simpa [Measure.real] using (integral_countable' joint).symm
        _ = _ := by
          rw [←piCount,integral_fintype_prod_eq_prod]

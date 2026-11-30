@@ -38,9 +38,17 @@ structure Blocks (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 def Blocks.timeWord (F : Blocks H ι n β C Z) (t : Fin n → ℝ) : Op H :=
   word (fun j => F.factor j (gaps β t j))
 
-theorem longest_interval_nuclear (F : Blocks H ι n β C Z)
-    (hβ : 0<β) (hC : 0≤C) (t : Fin n → ℝ) (ht : t∈simplex n β) :
-    NuclearCost ι (F.timeWord t) (Z*C^(n+1)*∏ i, short (t i)) := by
+/-- Reserve one heat block in the longest interval, allowing different
+spectral index types and any fixed ordering of the gaps. -/
+theorem permuted_longest_interval_nuclear {J : Fin (n+1) → Type*}
+    (F : Fin (n+1) → ℝ → Op H) (e : Equiv.Perm (Fin (n+1)))
+    (hβ : 0<β) (hC : 0≤C) (hz : 0≤Z)
+    (regularized : ∀ i s, 0<s → s≤β → ‖F i s‖≤gapCost n C s i)
+    (reserved : ∀ i s, 0<s → s+reserve n β≤β →
+      NuclearCost (J i) (F i (s+reserve n β)) (Z*‖F i s‖))
+    (t : Fin n → ℝ) (ht : t∈simplex n β) :
+    ∃ j, NuclearCost (J j) (word (fun i => F (e i) (gaps β t (e i))))
+      (Z*C^(n+1)*∏ i, short (t i)) := by
   let d := gaps β t
   let τ := reserve n β
   let w : Fin (n+1) → ℝ := Fin.snoc (α := fun _ => ℝ) (fun i => C*short (t i)) C
@@ -54,9 +62,9 @@ theorem longest_interval_nuclear (F : Blocks H ι n β C Z)
     rw [eq]; simpa only [d] using div_le_div_of_nonneg_right hj (by norm_num : (0:ℝ)≤2)
   have wpos (i) : 0≤w i := Fin.lastCases (by simpa [w] using hC)
     (fun a => by simp [w,short]; positivity) i
-  have factorBound (i) (s : ℝ) (small : d i/2≤s) (large : s≤d i) : ‖F.factor i s‖≤w i := by
+  have factorBound (i) (s : ℝ) (small : d i/2≤s) (large : s≤d i) : ‖F i s‖≤w i := by
     have sp : 0<s := (half_pos (hpos i)).trans_le small
-    apply (F.regularized i s sp (large.trans (upper i))).trans
+    apply (regularized i s sp (large.trans (upper i))).trans
     revert small
     refine Fin.lastCases ?_ (fun a => ?_) i
     · simp [gapCost,w]
@@ -65,32 +73,38 @@ theorem longest_interval_nuclear (F : Blocks H ι n β C Z)
       apply mul_le_mul_of_nonneg_left _ hC
       apply add_le_add_left
       exact inv_anti₀ (sqrt_pos.mpr (half_pos (ht.1 a))) (sqrt_le_sqrt ha)
-  have hz : 0≤Z := (tsum_nonneg (fun a => (exp_pos (-τ*F.energy j a)).le)).trans (F.partition j)
-  have split := F.split j (d j-τ) τ (by linarith [hpos j]) htau (by simpa using upper j)
-  rw [sub_add_cancel] at split
-  have spec := (heat_nuclear (F.basis j) (F.heat j τ) (F.energy j) τ
-    (F.spectral j) (F.gibbs j)).mono (F.partition j)
-  have cut : NuclearCost ι (F.factor j (d j)) (Z*w j) := by
-    rw [split]
-    have h := spec.sandwich (F.factor j (d j-τ)) 1
-    simp only [mul_one,norm_one] at h
-    apply h.mono
-    exact (mul_le_mul_of_nonneg_right (factorBound j _ (by linarith) (by linarith)) hz).trans_eq (mul_comm ..)
-  have h := word_nuclear hz (fun i => F.factor i (d i)) w j wpos
-    (fun i _ => factorBound i _ (by linarith [hpos i]) le_rfl) cut
-  apply h.mono
-  rw [Fin.prod_univ_castSucc]
+  have cut : NuclearCost (J j) (F j (d j)) (Z*w j) := by
+    have h := reserved j (d j-τ) (by linarith [hpos j]) (by simpa [τ] using upper j)
+    change NuclearCost (J j) (F j (d j-τ+τ)) _ at h
+    rw [sub_add_cancel] at h
+    exact h.mono (mul_le_mul_of_nonneg_left (factorBound j _ (by linarith) (by linarith)) hz)
+  have h := word_nuclear hz (fun i => F (e i) (d (e i))) (fun i => w (e i)) (e.symm j)
+    (fun i => wpos (e i)) (fun i _ => factorBound (e i) _ (by linarith [hpos (e i)]) le_rfl)
+    (by simpa only [Equiv.apply_symm_apply] using cut)
+  refine ⟨j,h.mono ?_⟩
+  rw [Equiv.prod_comp,Fin.prod_univ_castSucc]
   simp only [w,Fin.snoc_castSucc,Fin.snoc_last,Finset.prod_mul_distrib,Finset.prod_const,
     Finset.card_univ,Fintype.card_fin,pow_succ]
   exact le_of_eq (by ring)
 
+theorem longest_interval_nuclear (F : Blocks H ι n β C Z)
+    (hβ : 0<β) (hC : 0≤C) (t : Fin n → ℝ) (ht : t∈simplex n β) :
+    NuclearCost ι (F.timeWord t) (Z*C^(n+1)*∏ i, short (t i)) := by
+  have hp : 0<reserve n β := by dsimp [reserve]; positivity
+  have hz : 0≤Z := (tsum_nonneg (fun _ => (exp_pos _).le)).trans (F.partition 0)
+  have cut (i : Fin (n+1)) (s : ℝ) (hs : 0<s) (hu : s+reserve n β≤β) :
+      NuclearCost ι (F.factor i (s+reserve n β)) (Z*‖F.factor i s‖) := by
+    rw [F.split i s (reserve n β) hs hp hu]
+    have spec := (heat_nuclear (F.basis i) _ (F.energy i) _ (F.spectral i) (F.gibbs i)).mono (F.partition i)
+    simpa only [mul_one,norm_one,mul_comm Z] using spec.sandwich (F.factor i s) 1
+  obtain ⟨_,h⟩ := permuted_longest_interval_nuclear (J := fun _ => ι) F.factor
+    (Equiv.refl _) hβ hC hz F.regularized cut t ht
+  exact h
 
 /-- Uniform on the fixed-box simplex. It depends only on the common trace
 bound and the uniform insertion bound, including for bounded real couplings. -/
 def remainderConstant (n : ℕ) (β C Z : ℝ) : ℝ :=
   Z*C^(n+1)*(∫ t in simplex n β, ∏ i, short (t i))
-
-def diagonalTrace (a : HilbertBasis κ ℂ H) (T : Op H) : ℂ := ∑' i, ⟪a i,T (a i)⟫
 
 /-- Integrate the actual full trace of the ordered word. Weak measurability
 of individual diagonal entries suffices; no uniform truncation in the

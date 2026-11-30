@@ -1388,11 +1388,14 @@ import UV.ThermalPairCARTraceFourier
 import UV.ThermalPairCARTraceSmear
 import UV.ThermalPairGraphMagnetic
 import UV.ThermalPairGraphWick
+import UV.ThermalPairGraphUniform
+import UV.ThermalPairGraphContinuum
 import UV.ThermalPairInteractionLimit
 import UV.ThermalPairInteractionReadout
 import UV.ThermalPairInteractionPairProjection
 import UV.ThermalPairCubeRealization
 import UV.ThermalPairOccupationVacuum
 import UV.ThermalPairCubeSpectrum
+import UV.ThermalPairCubeGibbsExpansion
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction
