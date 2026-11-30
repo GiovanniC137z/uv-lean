@@ -58,7 +58,8 @@ private theorem mode_variance (t : IntervalSlot) {p : TorusMode} (hp : p≠0) :
   rw [norm_sq_eq_re_inner (𝕜:=ℂ) (rootColumn _ _ _),root_inner t.2.1.2.le]
   rfl
 
-theorem photon_mode_square (t : IntervalSlot) : Summable (fun p => ‖photonMode t p‖^2) := by
+private theorem photon_mode_budget (t : IntervalSlot) :
+    (∑' p, ENNReal.ofReal (‖photonMode t p‖^2)) ≤ 8*wilsonVisitBudget t.2.1 := by
   let L := (t.2.1:ℝ)
   let j := t.1
   have bd (p : TorusMode) : ENNReal.ofReal (‖photonMode t p‖^2) ≤ 8*wilsonPhotonAxisWeight (wilsonVisitedMatrix L) p j := by
@@ -73,19 +74,33 @@ theorem photon_mode_square (t : IntervalSlot) : Summable (fun p => ‖photonMode
       exact (sq_nonneg ‖rootColumn t.2.1 p j‖).trans_eq (norm_sq_eq_re_inner (𝕜:=ℂ) (rootColumn t.2.1 p j))
     have hwin := wilson_segment_window (show |(t.2.2.1:ℝ)|≤2 by rw [abs_of_nonneg (zero_le_one.trans t.2.2.1.2.1)]; exact t.2.2.1.2.2) (p j)
     exact (mul_le_mul_of_nonneg_right hwin hd).trans_eq (by dsimp [j,d]; ring)
-  have b := (wilson_budget_sharp_bounds t.2.1.2).1.trans_lt ENNReal.ofReal_lt_top
-  rw [←wilson_visited_matrix_budget] at b
-  have bj : (∑' p, wilsonPhotonAxisWeight (wilsonVisitedMatrix L) p j)<⊤ :=
-    (ENNReal.tsum_le_tsum fun p => single_le_sum (f:=fun k => wilsonPhotonAxisWeight (wilsonVisitedMatrix L) p k)
-      (fun _ _ => zero_le _) (mem_univ j)).trans_lt b
-  have fin : (∑' p, ENNReal.ofReal (‖photonMode t p‖^2))≠⊤ := by
-    apply ne_top_of_le_ne_top _ (ENNReal.tsum_le_tsum bd)
-    rw [ENNReal.tsum_mul_left]
-    exact ENNReal.mul_ne_top (by norm_num) bj.ne
+  rw [←wilson_visited_matrix_budget]
+  apply (ENNReal.tsum_le_tsum bd).trans
+  rw [ENNReal.tsum_mul_left]
+  exact mul_le_mul_left' (ENNReal.tsum_le_tsum fun p => single_le_sum
+    (f:=fun k => wilsonPhotonAxisWeight (wilsonVisitedMatrix L) p k)
+    (fun _ _ => zero_le _) (mem_univ j)) 8
+
+theorem photon_mode_square (t : IntervalSlot) : Summable (fun p => ‖photonMode t p‖^2) := by
+  have fin : (∑' p, ENNReal.ofReal (‖photonMode t p‖^2))≠⊤ :=
+    ne_top_of_le_ne_top (ENNReal.mul_ne_top (by norm_num)
+      (((wilson_budget_sharp_bounds t.2.1.2).1.trans_lt ENNReal.ofReal_lt_top).ne)) (photon_mode_budget t)
   simpa only [ENNReal.toReal_ofReal (sq_nonneg _)] using ENNReal.summable_toReal fin
 
 def photonFeature (t : IntervalSlot) : PhotonHilbert :=
   ⟨photonMode t,memℓp_gen (by simpa using photon_mode_square t)⟩
+
+/-- Uniform one-interval variance at its actual return depth, independent
+of the starting point, physical axis and allowed hop length. -/
+theorem interval_variance_bound (t : IntervalSlot) :
+    ‖photonFeature t‖^2 ≤ (8*312*(1+|wilsonAxisSum|))/√(t.2.1:ℝ) := by
+  have eq : ‖photonFeature t‖^2=∑' p, ‖photonMode t p‖^2 := by
+    simpa only [ENNReal.toReal_ofNat,Real.rpow_two] using
+      lp.norm_rpow_eq_tsum (p:=2) (by norm_num) (photonFeature t)
+  have h := (photon_mode_budget t).trans (mul_le_mul_left' (wilson_budget_sharp_bounds t.2.1.2).1 8)
+  rw [←ENNReal.ofReal_tsum_of_nonneg (fun _ => sq_nonneg _) (photon_mode_square t),
+    ←eq,show (8:ℝ≥0∞)=ENNReal.ofReal 8 by norm_num,←ENNReal.ofReal_mul (by norm_num)] at h
+  exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp h |>.trans_eq (by ring)
 
 private theorem root_measurable (p : TorusMode) (i j : Fin 4) :
     Measurable (fun L : VisitDepth => wilsonVisitRoot L p i j) := by
