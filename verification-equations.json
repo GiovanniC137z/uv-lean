@@ -1442,7 +1442,7 @@
     "scope": "At physical visit coefficient one the two oriented zero-photon shifts on a charged Fourier wave produce the sine coefficient of each Hermitian Euclidean gamma matrix and the scalar cosine term. Adding the massive fourth-order symbol gives an invertible four-spin matrix with a positive mass gap for m>0 and w≥0. The inverse is the explicit Clifford propagator at its sine momentum and cosine-shifted mass."
   },
   "eq:g5W-Wiener": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.wilson_raw_hop_norm",
       "UV.wilson_free_propagator_norm",
@@ -1454,9 +1454,18 @@
       "UV.WilsonWiener.Represents.coefficient_bound",
       "UV.WilsonWiener.high_inverse",
       "UV.WilsonWiener.physical_high_mode_coefficients",
-      "UV.WilsonWiener.low_modes_finite"
+      "UV.WilsonWiener.low_modes_finite",
+      "UV.WilsonWiener.SmoothLength.coeff_derivative",
+      "UV.WilsonWiener.SmoothLength.coeff_power_bound",
+      "UV.WilsonWiener.SmoothLength.summable",
+      "UV.WilsonWiener.haar_reconstruction",
+      "UV.WilsonWiener.reciprocal_cosine_extension",
+      "UV.WilsonWiener.extension_inverse",
+      "UV.WilsonWiener.uniform_extension_budget",
+      "UV.WilsonWiener.all_mode_wiener",
+      "UV.WilsonWiener.all_mode_coefficients"
     ],
-    "scope": "At each allowed length, the inverse and its difference from the reference inverse obey the pointwise estimates at every charged momentum. For the four common lengths Lean constructs a periodic reciprocal window, sums the original eight signed spin hops, and identifies their absolutely convergent series with the physical hop on [1,2]⁴. For a common coefficient budget B and positive pₖ≥2B the actual Haar Fourier coefficient norms sum to at most 2/pₖ for the inverse and 2B/pₖ² for the remainder. Lean proves the exceptional set is finite for m>0 and w≥0. The uniform Wiener estimate for the inverse on that finite set remains open."
+    "scope": "For m>0 and w≥0, one real smooth periodic reciprocal-length extension agrees with 1/h on [1,2] on each of the four axes. Lean reconstructs the original signed Wilson inverse on the preparation box and bounds the sums of the operator norms of its actual Haar coefficients by C/pₖ and those of its difference from pₖ⁻¹I by C/pₖ² for every charged lattice momentum. The constant is independent of k. The large modes use the norm-convergent Neumann series. The real Clifford mass stays positive on the entire length torus. Fourier differentiation, compactness and eight integrations by parts control the finitely many smaller modes."
   },
   "eq:uvpeW-relative-det": {
     "status": "verified",

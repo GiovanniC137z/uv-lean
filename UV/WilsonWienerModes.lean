@@ -10,7 +10,7 @@ namespace UV.WilsonWiener
 
 def lengthPoint (h : Fin 4 → ℝ) : LengthTorus := fun j => ((h j/(2*π):ℝ):UnitAddCircle)
 
-private theorem axis_character (j : Fin 4) (n : ℤ) (x : LengthTorus) :
+theorem length_axis_character (j : Fin 4) (n : ℤ) (x : LengthTorus) :
     mFourier (Pi.single j n) x = fourier n (x j) := by
   rw [mFourier,ContinuousMap.coe_mk,Finset.prod_eq_single j]
   · simp
@@ -47,7 +47,7 @@ theorem physical_hop_extension (w : ℝ) :
     rw [hsum.tsum_prod,tsum_fintype,Fintype.sum_prod_type]
     apply Finset.sum_congr rfl
     intro j _
-    simp only [Fintype.sum_bool,f,Bool.false_eq_true,if_false,if_true,axis_character,c,lengthPoint]
+    simp only [Fintype.sum_bool,f,Bool.false_eq_true,if_false,if_true,length_axis_character,c,lengthPoint]
 
 /-- For every sufficiently large principal symbol pₖ, the sums of
 actual matrix Fourier coefficient norms are ≤ 2/pₖ for the inverse

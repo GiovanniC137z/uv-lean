@@ -1,0 +1,81 @@
+import UV.WilsonWienerRealExtension
+import UV.WilsonWienerReconstruction
+
+/-! The same real extension gives an invertible smooth Clifford symbol
+at every charged momentum, and its hopping budget is uniform in k. -/
+noncomputable section
+namespace UV.WilsonWiener
+open Real Set Filter MeasureTheory Finset AddCircle UnitAddTorus Complex
+open scoped Topology Matrix.Norms.L2Operator ComplexConjugate
+
+private theorem wave_smooth (k : Frequency) (j : Fin 4) :
+    ContDiff ℝ (⊤:ℕ∞) (fun a => modeWave k j (chartPoint a)) := by
+  simp only [modeWave,chartPoint,wave_real]
+  apply Complex.contDiff_exp.comp
+  apply ContDiff.mul _ contDiff_const
+  exact Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_apply ℝ ℝ j))
+
+private theorem spin_smul_smooth {f : Chart → ℂ} {A : Chart → DiracMatrix}
+    (hf : ContDiff ℝ (⊤:ℕ∞) f) (hA : ContDiff ℝ (⊤:ℕ∞) A) :
+    ContDiff ℝ (⊤:ℕ∞) (fun x => f x • A x) :=
+  (isBoundedBilinearMap_smul (𝕜:=ℝ) (𝕜':=ℂ) (E:=DiracMatrix)).contDiff.comp (hf.prodMk hA)
+
+private theorem reciprocal_smooth {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (j : Fin 4) :
+    ContDiff ℝ (⊤:ℕ∞) (fun a => reciprocalOn R (chartPoint a j)) :=
+  hr.comp (Complex.reCLM.contDiff.comp (wave_smooth (fun _ => 1) j))
+
+def inverse_smooth {m w : ℝ} (hm : 0<m) (hw : 0≤w) {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (k : Frequency) :
+    SmoothLength (fun x => ((wilsonPrincipal m w k:ℂ) • (1:DiracMatrix)+extensionHop R w k x)⁻¹) where
+  lift y := freeDiracPropagator (extensionMass m w k (chartPoint y)) (extensionMomentum R k (chartPoint y))
+  read y := extension_inverse hm hw R k _
+  smooth := by
+    let M := fun y => extensionMass m w k (chartPoint y)
+    let d := fun j (y : Chart) => (modeWave k j (chartPoint y)).im*reciprocalOn R (chartPoint y j)
+    have sm : ContDiff ℝ (⊤:ℕ∞) M :=
+      contDiff_const.sub (contDiff_const.mul (ContDiff.sum fun j _ => Complex.reCLM.contDiff.comp (wave_smooth k j)))
+    have sd (j) : ContDiff ℝ (⊤:ℕ∞) (d j) :=
+      (Complex.imCLM.contDiff.comp (wave_smooth k j)).mul (reciprocal_smooth hr j)
+    have eq (y : Chart) : ‖extensionMomentum R k (chartPoint y)‖^2=∑ j,(d j y)^2 := by
+      simp only [EuclideanSpace.norm_sq_eq,extensionMomentum,PiLp.toLp_apply,d,Real.norm_eq_abs,sq_abs]
+    simp only [freeDiracPropagator,freeDiracNumerator,diracSlash,eq]
+    apply spin_smul_smooth
+    · apply ContDiff.inv
+      · exact Complex.ofRealCLM.contDiff.comp ((ContDiff.sum fun j _ => (sd j).pow 2).add (sm.pow 2))
+      · intro y; apply Complex.ofReal_ne_zero.mpr
+        exact (add_pos_of_nonneg_of_pos (sum_nonneg (fun j _ => sq_nonneg (d j y))) (sq_pos_of_pos (extension_mass_pos hm hw k _))).ne'
+    · apply ContDiff.add
+      · exact (ContDiff.sum fun j _ => spin_smul_smooth (Complex.ofRealCLM.contDiff.comp (sd j)) contDiff_const).const_smul (-Complex.I)
+      · exact spin_smul_smooth (Complex.ofRealCLM.contDiff.comp sm) contDiff_const
+
+private def hopForm (R : ℝ→ℝ) (w : ℝ) (p : Fin 4 × Bool) (x : LengthTorus) : DiracMatrix :=
+  (((if p.2 then 1 else -1 : ℝ)*reciprocalOn R (x p.1)/2 : ℝ) : ℂ) • euclideanGamma p.1 -
+    ((w/2:ℝ):ℂ) • 1
+
+private theorem signed_wave (j : Fin 4) (z : ℂ) (a w : ℝ) :
+    z • (((a/2:ℝ):ℂ) • euclideanGamma j-((w/2:ℝ):ℂ) • 1)+
+    conj z • (((-a/2:ℝ):ℂ) • euclideanGamma j-((w/2:ℝ):ℂ) • 1) =
+    Complex.I • ((((z.im*a:ℝ):ℂ)) • euclideanGamma j)-((w*z.re:ℝ):ℂ) • 1 := by
+  have spin : z*(a/2:ℝ)+conj z*(-a/2:ℝ)=Complex.I*((z.im*a:ℝ):ℂ) := by
+    apply Complex.ext <;> (simp [Complex.mul_re,Complex.mul_im]; try ring)
+  have scalar : z*(w/2:ℝ)+conj z*(w/2:ℝ)=((w*z.re:ℝ):ℂ) := by
+    apply Complex.ext <;> (simp [Complex.mul_re,Complex.mul_im]; try ring)
+  simp only [smul_sub,smul_smul,←spin,←scalar,add_smul]
+  abel
+
+theorem uniform_extension_budget {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (w : ℝ) :
+    ∃ B : ℝ,0≤B ∧ ∀ k,Represents B (extensionHop R w k) := by
+  let G := hopForm R w
+  have sm (p) : SmoothLength (G p) := ⟨fun y => G p (chartPoint y),by
+    apply ContDiff.sub _ contDiff_const; apply spin_smul_smooth _ contDiff_const
+    exact Complex.ofRealCLM.contDiff.comp ((contDiff_const.mul (reciprocal_smooth hr p.1)).div_const 2),fun _ => rfl⟩
+  obtain ⟨B,hB,shifts⟩ := uniform_shifted_atoms G sm
+  refine ⟨B,hB,fun k => ?_⟩
+  let f : Fin 4 × Bool → Frequency := fun p => Pi.single p.1 (if p.2 then k p.1 else -k p.1)
+  have eq : (fun x => ∑ p,mFourier (f p) x • G p x)=extensionHop R w k := by
+    funext x; rw [Fintype.sum_prod_type]
+    apply sum_congr rfl; intro j _
+    simp only [Fintype.sum_bool,f,G,hopForm,Bool.false_eq_true,if_false,if_true,one_mul,neg_one_mul,length_axis_character,fourier_neg]
+    exact signed_wave j _ _ _
+  exact eq ▸ shifts f
+
+end UV.WilsonWiener

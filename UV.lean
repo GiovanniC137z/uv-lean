@@ -1325,7 +1325,7 @@ import UV.RealPoleMatrixNorm
 import UV.WilsonPowerDepth
 import UV.ChargedBridgeWilson
 import UV.RadialSingletTrialTrace
-import UV.WilsonWienerModes
+import UV.WilsonWienerAllModes
 import UV.ChargedDirichletReadout
 import UV.ChargedDirichletRouting
 import UV.PoleMeshCertificate
