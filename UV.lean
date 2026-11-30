@@ -1326,6 +1326,7 @@ import UV.WilsonPowerDepth
 import UV.ChargedBridgeWilson
 import UV.RadialSingletTrialTrace
 import UV.WilsonWienerPairedLoops
+import UV.WilsonWienerContactDepth
 import UV.WilsonWienerTwoMark
 import UV.ChargedDirichletReadout
 import UV.ChargedDirichletRouting
