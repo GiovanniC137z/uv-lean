@@ -1390,6 +1390,7 @@ import UV.ThermalPairGraphMagnetic
 import UV.ThermalPairGraphWick
 import UV.ThermalPairGraphUniform
 import UV.ThermalPairGraphContinuum
+import UV.ThermalPairGraphMatsubara
 import UV.ThermalPairInteractionLimit
 import UV.ThermalPairInteractionReadout
 import UV.ThermalPairInteractionPairProjection

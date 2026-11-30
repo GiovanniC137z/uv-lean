@@ -71,6 +71,24 @@ theorem continuumMagnetic_integrable {r : ℝ} (hr : 0<r) : Integrable (continuu
        _ = ((1+k^2)*exp (-(2*r)*k))*(1+p.1^2)⁻¹ := by simp only [div_eq_mul_inv]; ring
        _ ≤ _ := (mul_le_mul_of_nonneg_right expbound (by positivity : 0≤(1+p.1^2)⁻¹)).trans_eq (by ring)
 
+/-- The exact single-chord zero-temperature frequency integral has the
+physical measure dω/(2π) and includes the vanishing spatial zero mode. -/
+theorem continuumMagnetic_frequency (r : ℝ) (p : Spatial) :
+    (∫ ω : ℝ, continuumMagnetic r (ω,p))/(2*π) =
+      (‖p‖/2)*exp (-(2*r)*‖p‖) := by
+  let k := ‖p‖
+  by_cases h : k=0
+  · simp [continuumMagnetic, show ‖p‖=0 from h]
+  have hk : 0<k := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h)
+  have eq (ω : ℝ) : continuumMagnetic r (ω,p) =
+      (k^2*exp (-(2*r)*k))*(twoBandFrequencyBound k ω)^2 := by
+    rw [twoBand_frequency_bound_sq]
+    rfl
+  simp_rw [eq]
+  rw [integral_const_mul,(twoBand_frequency_integral hk).2]
+  change k^2*exp (-(2*r)*k)*(π/k)/(2*π) = (k/2)*exp (-(2*r)*k)
+  field_simp [pi_pos.ne', h]
+
 def continuumHeat (u : ℝ) (p : Spatial) := exp (-u*‖p‖^2)
 
 theorem continuumHeat_integrable {u : ℝ} (hu : 0<u) : Integrable (continuumHeat u) := by
