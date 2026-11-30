@@ -25,6 +25,37 @@ theorem sampled_dyson_strict {x k c G χ : ℝ} (hx : 0 < x) (hc : c ≠ 0) (hχ
   have hpos := add_pos_of_pos_of_nonneg hx (sq_nonneg k)
   exact lt_add_of_pos_right _ (mul_pos (mul_pos (sq_pos_of_ne_zero hc) (sq_pos_of_pos (inv_pos.mpr hpos))) hχ)
 
+/-- Markov’s inequality for the soft photon energy window. Strictly positive
+squared energy excludes the static sector. -/
+theorem low_energy_fraction (ρ : Measure ℝ) {k : ℝ} (hk : k ≠ 0)
+    (hm : ρ univ = 1) (hs : ∀ᵐ s ∂ρ, 0 < s) (hI : Integrable (fun s : ℝ => s) ρ)
+    (hE : ∫ s, s ∂ρ = k^2) :
+    ∀ Λ : ℝ, 1 < Λ → 1-(Λ^2)⁻¹ ≤ ρ.real (Ioc 0 (Λ^2*k^2)) := by
+  have hnonneg := hs.mono fun s h => le_of_lt h
+  letI : IsProbabilityMeasure ρ := ⟨hm⟩
+  intro Λ hΛ
+  let b := Λ^2*k^2
+  have hkpos := sq_pos_of_ne_zero hk
+  have hΛpos : 0 < Λ^2 := sq_pos_of_pos (by linarith)
+  have hb : 0 < b := mul_pos hΛpos hkpos
+  have hmark := mul_meas_ge_le_integral_of_nonneg hnonneg hI b
+  rw [hE] at hmark
+  have hsub : ρ.real (Ioi b) ≤ ρ.real {s : ℝ | b ≤ s} :=
+    ENNReal.toReal_mono (measure_ne_top ρ _) (measure_mono (show Ioi b ⊆ Ici b from Ioi_subset_Ici_self))
+  have htail : ρ.real (Ioi b) ≤ (Λ^2)⁻¹ := by
+    apply (mul_le_mul_iff_right₀ hb).mp
+    calc
+      b * ρ.real (Ioi b) ≤ k^2 := (mul_le_mul_of_nonneg_left hsub hb.le).trans hmark
+      _ = b*(Λ^2)⁻¹ := by dsimp [b]; field_simp
+  have hsame : Ioc 0 b =ᵐ[ρ] (Ioi b)ᶜ := by
+    filter_upwards [hs] with s h
+    apply propext
+    change (0 < s ∧ s ≤ b) ↔ ¬ b < s
+    simp [h]
+  rw [show ρ.real (Ioc 0 b) = ρ.real (Ioi b)ᶜ from congrArg ENNReal.toReal (measure_congr hsame),
+    measureReal_compl measurableSet_Ioi, measureReal_univ_eq_one]
+  linarith
+
 /-- Starting from a positive transition measure, the two oscillator
 equations and decay of the current response imply both sum rules and
 the fraction of weight below Λ times the mode wave number. -/
@@ -49,29 +80,7 @@ theorem sampled_weight (ρ : Measure ℝ) (k c : ℝ) (hk : k ≠ 0)
   obtain ⟨hm,hI,hE⟩ := RevisionSpectrum.sampled_photon_first_moment ρ _ (sq_nonneg k)
     hnonneg x hx hmono htop hi he
   refine ⟨hm,hI,hE,?_⟩
-  letI : IsProbabilityMeasure ρ := ⟨hm⟩
-  intro Λ hΛ
-  let b := Λ^2*k^2
-  have hkpos := sq_pos_of_ne_zero hk
-  have hΛpos : 0 < Λ^2 := sq_pos_of_pos (by linarith)
-  have hb : 0 < b := mul_pos hΛpos hkpos
-  have hmark := mul_meas_ge_le_integral_of_nonneg hnonneg hI b
-  rw [hE] at hmark
-  have hsub : ρ.real (Ioi b) ≤ ρ.real {s : ℝ | b ≤ s} :=
-    ENNReal.toReal_mono (measure_ne_top ρ _) (measure_mono (show Ioi b ⊆ Ici b from Ioi_subset_Ici_self))
-  have htail : ρ.real (Ioi b) ≤ (Λ^2)⁻¹ := by
-    apply (mul_le_mul_iff_right₀ hb).mp
-    calc
-      b * ρ.real (Ioi b) ≤ k^2 := (mul_le_mul_of_nonneg_left hsub hb.le).trans hmark
-      _ = b*(Λ^2)⁻¹ := by dsimp [b]; field_simp
-  have hsame : Ioc 0 b =ᵐ[ρ] (Ioi b)ᶜ := by
-    filter_upwards [hs] with s h
-    apply propext
-    change (0 < s ∧ s ≤ b) ↔ ¬ b < s
-    simp [h]
-  rw [show ρ.real (Ioc 0 b) = ρ.real (Ioi b)ᶜ from congrArg ENNReal.toReal (measure_congr hsame),
-    measureReal_compl measurableSet_Ioi, measureReal_univ_eq_one]
-  linarith
+  exact low_energy_fraction ρ hk hm hs hI hE
 
 /-- The nonzero positive bosonic squared frequencies provide exactly the
 monotone unbounded sequence used above. Negative frequencies give the

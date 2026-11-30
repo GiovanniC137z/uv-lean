@@ -768,10 +768,25 @@
         "UV.MarkedRoot.basis_trace_weyl",
         "UV.MarkedRoot.basis_free_log",
         "UV.MarkedRoot.basis_radial_threshold",
-        "UV.MarkedRoot.basis_amplitude_integrable"
+        "UV.MarkedRoot.basis_amplitude_integrable",
+        "UV.MarkedRoot.OrderedAction.covD_square",
+        "UV.MarkedRoot.OrderedAction.unperturbed_multiplicity",
+        "UV.MarkedRoot.OrderedAction.integrated_closed_coefficient",
+        "UV.MarkedRoot.OrderedAction.loop_collection_coeff",
+        "UV.MarkedRoot.OrderedAction.averaged_collections",
+        "UV.MarkedRoot.OrderedAction.normalized_source_iff",
+        "UV.MarkedRoot.OrderedAction.transverse_collection_wick",
+        "UV.MarkedRoot.OrderedAction.ModeCut.opposite_iff",
+        "UV.MarkedRoot.OrderedAction.ModeCut.signed_covariance",
+        "UV.MarkedRoot.OrderedAction.ModeCut.field_reverse",
+        "UV.MarkedRoot.OrderedAction.ModeCut.closed_fourier_wick",
+        "UV.MarkedRoot.OrderedAction.ModeCut.sewn_fourier_pair",
+        "UV.MarkedRoot.OrderedAction.matching_prefix_shift",
+        "UV.MarkedRoot.OrderedAction.matching_carrier_index",
+        "UV.MarkedRoot.OrderedAction.basis_cutoff_limit"
       ],
       "lean_projects": {},
-      "scope": "On any full Euclidean reciprocal four-lattice, including skew tori, derives the shifted heat trace and the free log 3V/(16π³r⁶)+O(1), with V=(2π)⁴ divided by the reciprocal cell volume. For a positive Dirichlet radial mode of the stated ODE, classifies the vacuum with every inverse-power insertion N, including N<d+1 at p=6 and A=b_V, and proves strict positivity of the finite free normalization. The common off-lattice holonomy gives a gap for both charged roots. Expands the covariant kinetic square in two probes, including quadratic contacts, and proves the simultaneous absolute integral of each explicitly routed signed vector or ghost component word under the strict radial conditions. All charged and transverse photon modes, one shared depth, proper times and closed-simplex fractions enter the integral, with unit polarizations throughout. Identifying the full heat-trace Duhamel coefficients and their statistical and combinatorial factors with sums of these words remains open.",
+      "scope": "On any full Euclidean reciprocal four-lattice, including skew tori, derives the shifted heat trace and the free log 3V/(16π³r⁶)+O(1), with V=(2π)⁴ divided by the reciprocal cell volume. For a positive Dirichlet radial mode of the stated ODE, classifies the vacuum with every inverse-power insertion N, including N<d+1 at p=6 and A=b_V, and proves strict positivity of the finite free normalization. The common off-lattice holonomy gives a gap for both charged roots. Expands the covariant kinetic square in two probes, including quadratic contacts, and proves the simultaneous absolute integral of each explicitly routed signed vector or ghost component word under the strict radial conditions. All charged and transverse photon modes, one shared depth, proper times and closed-simplex fractions enter the integral, with unit polarizations throughout. At finite Fourier insertions the signed covariant kinetic square, the polarized contact, spin and ghost terms give the ordered heat coefficient with both charged roots. Its time simplex has volume tⁿ/n!, the vector trace carries 1/2, the ghost trace −1, and ordered collections have the exponential factor 1/k!. Normalization uses the same vacuum coefficient. Positional Wick pairings of the same coefficients include intra-contact and inter-loop contractions. On inversion-closed finite sets of nonzero reciprocal modes the opposite signs share the same real sine/cosine variables. Their exact conjugacy and covariance give the positional Wick expansion and the transverse sewn edge. In each Wick matching the two ends of every internal edge recover opposite momenta and the charged Fourier index follows the intervening signed incidences. For each assigned amplitude the simultaneous charged and photon cutoffs converge in L¹ with its full free weight and the stated radial hypotheses. Identifying all differentiated terms of the complete normalized source, including every external probe and spin/contact multiplicity, with these integrated amplitudes is still open.",
       "statement_change": "new"
     },
     {
@@ -930,10 +945,27 @@
       "title_tex": "A finite nonvanishing transverse term in the Wilson comparison",
       "source_line": 5066,
       "statement_tex": "Fix $w>0$. Uniformly in $R\\ge1$, $q$ as above and all allowed $h$,\nas $m\\to\\infty$,\n\\begin{equation}\n \\begin{aligned}\n H_{R,h}(q)&=-\\frac{4e^2 w h_j^2}{M}K_R(h_j e_j)+O_w(e^2 M^{-2}),\\\\\n K_R(x)&=\\int_0^\\infty t e^{-t}\n    \\sum_{n\\in\\mathbb Z^4}\n    \\frac{e^{-|x+2\\pi R n|^2/(4t)}}{(4\\pi t)^2}\\,\\dd t .\n \\end{aligned}\n \\label{eq:s6Wilson-soft}\n\\end{equation}\nFor sufficiently large $m$ and $e\\ne0$, the order-$e^2$ transverse\nboundary correction per unit volume stays strictly negative and\nbounded away from zero along $q=1/R\\to0$, including the stipulated\ncommon history integration.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.WilsonSoft.transverse_spin_contact",
+        "UV.WilsonSoft.boxKernel_physical_trace",
+        "UV.WilsonSoft.boxKernel_uniform_lower",
+        "UV.WilsonSoft.actual_remainder_budget",
+        "UV.WilsonSoft.routed_response_sign",
+        "UV.WilsonSoft.averaged_routed_response_sign",
+        "UV.WilsonSoft.finite_mixed_relative",
+        "UV.WilsonSoft.finite_section_log_jet",
+        "UV.WilsonSoft.wilson_section_limit",
+        "UV.WilsonSoft.hilbert_schmidt_regularized_sections",
+        "UV.WilsonSoft.hs_power_trace_limit",
+        "UV.WilsonSoft.full_corrected_operator_entry",
+        "UV.WilsonSoft.corrected_fredholm_log",
+        "UV.WilsonSoft.varying_regularized_sections",
+        "UV.WilsonSoft.locally_uniform_regularized_sections",
+        "UV.WilsonSoft.mixed_derivative_sections"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. The concrete nonlinear Wilson source still needs the operator-family bounds, matching of its derivatives and linear correction, and differentiation of the history integral.",
       "statement_change": "new"
     },
     {
@@ -2720,10 +2752,34 @@
         "UV.ThermalPair.sampled_dyson_strict",
         "UV.ThermalPair.sampled_weight",
         "UV.ThermalPair.matsubara_samples",
-        "UV.RevisionSpectrum.sampled_photon_first_moment"
+        "UV.RevisionSpectrum.sampled_photon_first_moment",
+        "UV.ThermalPair.unit_spin_pair_weight",
+        "UV.ThermalPair.continuum_free_current",
+        "UV.ThermalPair.free_current_moments",
+        "UV.ThermalPair.transition_measure_identity",
+        "UV.ThermalPair.photon_mass_off_shell",
+        "UV.ThermalPair.spread_resolvent",
+        "UV.ThermalPair.mass_on_both_sides",
+        "UV.ThermalPair.eigen_commutator",
+        "UV.ThermalPair.oscillator_transition_spectrum",
+        "UV.ThermalPair.upward_trace",
+        "UV.ThermalPair.gibbs_contact_moment",
+        "UV.ThermalPair.gibbs_contact_sum_rules",
+        "UV.ThermalPair.upward_of_commutator_form",
+        "UV.ThermalPair.commutator_forces_photon_spread",
+        "UV.ThermalPair.vacuum_pair_commutator",
+        "UV.ThermalPair.upward_of_pair_vacuum",
+        "UV.ThermalPair.gibbs_positive_energy",
+        "UV.ThermalPair.low_energy_fraction",
+        "UV.ThermalPair.diagonal_contact_hasSum",
+        "UV.ThermalPair.momentum_contact_hasSum",
+        "UV.ThermalPair.position_contact_summable",
+        "UV.ThermalPair.momentum_contact_summable",
+        "UV.ThermalPair.magnetic_canonical_contacts",
+        "UV.ThermalPair.photon_weight_on_canonical_core"
       ],
       "lean_projects": {},
-      "scope": "For a positive measure on strictly positive squared energies representing the sampled photon covariance, eliminate the mixed covariance from the two oscillator identities. Decay of the current response then gives total mass one and first moment k², without an initial finite-moment assumption. Markov’s inequality yields the stated positive-energy fraction with the same constant at every nonzero wave number. The proof applies to the nonzero Matsubara squares. Strict excess over the free transform follows for nonzero coupling when the current response is positive. Construction of the interacting Gibbs law, derivation of its oscillator identities and strict current weight from the Hamiltonian, and the graph assertions remain open.",
+      "scope": "At positive mass, the Pauli current in every unit polarization has spin weight two. Its free zero-transfer continuum measure has the printed threshold density against every nonnegative measurable test; it is strictly positive above 4m² and has every nonnegative integer moment at positive width. On a common invariant domain with a complete interacting eigenbasis, the canonical oscillator equations and two finite Gibbs graph-norm moments imply unit spectral mass, mean squared energy k² and the fraction 1−Λ⁻² in (0,Λ²k²]. The proof pairs the two orientations of each transition and excludes static degeneracies. A second proof obtains the same bounds at nonzero Matsubara frequencies from the oscillator covariance identities and decay of the current response. The double commutator gives the exact photon/current measure identity. The specified vacuum and two-fermion actions yield a nonzero commutator witness in every unit polarization; for a bounded Hermitian current it implies an upward interacting transition. At nonzero coupling this forces positive photon weight on both sides of the shell and a strict resolvent excess. Construction of the physical interacting Hamiltonian with those domains, actions and thermal bounds, and the complete bare-graph assertions remain open.",
       "statement_change": "new"
     },
     {
@@ -2732,10 +2788,28 @@
       "title_tex": "The thermal weight at a common fluctuating depth",
       "source_line": 18502,
       "statement_tex": "Use $\\sigma^2=\\kappa r$, $\\kappa>0$, $0<r\\le1$, and one normalized\nboundary law with density bounded near zero by\n$C r^4\\exp(-A_*/r^3)$, $A_*>0$, as on the previously derived normal\nsurface. At fixed $\\beta,V$ there is an interval of nonzero real\ncouplings about zero on which the complete common-depth partition\n\\[\n Z_{\\beta,g}=\\int \\operatorname{Tr} e^{-\\beta H_g(r)}\\,\\mathrm d\\nu_0(r)\n\\]\nis finite. The resulting positive state obeys\n\\eqref{eq:pairferm-weight-uv} with the same constants.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ThermalPair.occupation_sum",
+        "UV.ThermalPair.free_reference_gibbs",
+        "UV.ThermalPair.thermal_depth_moments",
+        "UV.ThermalPair.thermal_partition",
+        "UV.ThermalPair.common_depth_photon_weight",
+        "UV.ThermalPair.pair_current_thermal_state",
+        "UV.ThermalPair.thermal_trace_of_form",
+        "UV.ThermalPair.thermal_form_partition",
+        "UV.ThermalPair.car_field_norm",
+        "UV.ThermalPair.current_norm",
+        "UV.ThermalPair.heat_car_current_budget",
+        "UV.ThermalPair.magnetic_form_bound",
+        "UV.ThermalPair.current_mode_budget",
+        "UV.ThermalPair.finite_box_current",
+        "UV.ThermalPair.projected_car_form",
+        "UV.ThermalPair.cubic_car_heat_sum",
+        "UV.ThermalPair.cubic_car_current_bound"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The free comparison Gibbs trace converges over four massive fermionic spin/species slots and both transverse polarizations with arbitrary photon occupations and the Maxwell zero mode removed. Uniformly for cubic sides L≥L₀>0 and 0<κr≤T, the full matter heat sum divided by V is bounded by C(L₀,T)(κr)^(−3/2). The smeared CAR and Pauli spin matrix then bound the squared Hermitian current norm by D(L₀,T)(κr)⁻³. Bessel’s inequality for Hilbert-valued current projections and the photon energy form yield a lower bound with cost proportional to g²V/(κr)³. In a complete interacting eigenbasis, a lower form comparison and finite free-form expectations control the full Gibbs trace. For the stated normalized cusp law and measurable spectra, the strict margin βDg²<A, with D the coefficient of the inverse-cube energy cost, makes the common-depth normalization positive and finite and bounds every fixed inverse-depth moment. The same positive mixture preserves both sum rules and the low-energy fraction under the stated fibre hypotheses. The interacting spectral and operator-domain construction remains open.",
       "statement_change": "new"
     },
     {
@@ -2768,10 +2842,20 @@
       "title_tex": "Neutral-tip charge asymptotic",
       "source_line": 19003,
       "statement_tex": "Put $u=e^2$, let $Y$ be a three-dimensional Gaussian vector of\ncovariance $2\\kappa I$, and set\n\\[\n D=\\frac{|\\psi_0(0)|^2\\mathbb E|Y|^{10}}\n          {5(16\\pi)^{10}}.\n\\]\nFor $g\\ne0$ the degree-nine Taylor polynomial $P_9$ at $u=0$ of\n$I_g(\\sqrt u)/g$ exists. The first nonpolynomial term is\n\\[\n I_g(\\sqrt u)/g-P_9(u)\n    =\\frac{D}{9!}u^{10}\\log(1/u)\\,[1+o(1)]\n       \\qquad (u\\downarrow0)\n\\]\nin the reference units of the normal chart. The same coefficient,\nmultiplied by $\\int_0^T e^{-2m(T-s)}\\mathrm ds$, holds for the\npositive one-hop slab integral in\nProposition~\\ref{prop:physical-neutral-tip-uv}, including Coulomb\nevolution. For its stationary reduced resolvent replace this factor\nby $1/(2m)$.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.NeutralTipCharge.scalar_half_variance_integral",
+        "UV.NeutralTipCharge.scalar_chord_tip",
+        "UV.NeutralTipCharge.chord_tip_with_log_error",
+        "UV.NeutralTipCharge.one_hop_radial_tail",
+        "UV.NeutralTipCharge.heat_step_tenth_moment",
+        "UV.NeutralTipCharge.laplace_charge_jet",
+        "UV.NeutralTipCharge.positive_tail_twentieth_order",
+        "UV.NeutralTipCharge.quartic_charge_log_coefficient",
+        "UV.NeutralTipCharge.heat_chord_charge_coefficient"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For the three-dimensional Gaussian heat step the exact tenth radial moment is 10395(2κ)⁵. The scalar zero-image chord and its rescaled limit yield the coefficient 1/(16π) for the half variance. From local convergence of the rescaled observable and its uniform twelfth-moment bound, the quartic radial measure gives the x⁻¹⁰ tail with coefficient |ψ₀(0)|² E|Y|¹⁰/[5(16π)¹⁰]. For a positive law with this tail, the first nine right Taylor coefficients are its finite moments with the exponential factorials. The subtracted Laplace transform has leading term (D/9!)u¹⁰log(1/u). This also holds for the normalized quartic radius paired with its heat-step law. The uniform torus Maxwell estimates and the moment bound for the physical Coulomb evolution still have to be derived. For the normalized Gaussian heat step the coefficient of u¹⁰log(1/u) is |ψ₀(0)|²·10395(2κ)⁵/[5(16π)¹⁰·9!]. Adding a dependent nonnegative cost with a finite moment of order greater than ten preserves the tail constant.",
       "statement_change": "new"
     },
     {
@@ -3134,10 +3218,23 @@
         "UV.OpticalPairVolume.annular_shell_gain",
         "UV.OpticalPairVolume.radius_hop_sum",
         "UV.OpticalPairVolume.positive_path_product",
-        "UV.OpticalPairVolume.full_annular_vacuum"
+        "UV.OpticalPairVolume.full_annular_vacuum",
+        "UV.OpticalPairVolume.measurable_pathVacuum",
+        "UV.OpticalPairVolume.annulus_trial_forms",
+        "UV.OpticalPairVolume.annulus_trial_heat",
+        "UV.OpticalPairVolume.quartic_radial_hardy",
+        "UV.OpticalPairVolume.optical_volume_law",
+        "UV.OpticalPairVolume.neutral_hardy_moment",
+        "UV.OpticalPairVolume.free_interval_heat_lower",
+        "UV.OpticalPairVolume.neutral_first_regular_mode",
+        "UV.OpticalPairVolume.volume_law_neutral_preparation",
+        "UV.OpticalPairVolume.gaussian_confinement",
+        "UV.OpticalPairVolume.prepared_free_confinement",
+        "UV.OpticalPairVolume.volume_law_from_gaussian_slices",
+        "UV.OpticalPairVolume.neutral_eigenmode_energy"
       ],
       "lean_projects": {},
-      "scope": "For the onsite vacuum and pair block with diagonal energies 0 and 2m, Lean constructs the time-ordered series for each continuous radial hop on the whole slab, proves absolute convergence and the coupled evolution, and compares its vacuum factor with the exact frozen hyperbolic solution and the exponential of the integrated hopping magnitude. The full cubic reciprocal sum of the slot magnitudes is at most C L³ r^(−(3+b)α/2) for 0<r≤1 and L≥1. On every continuous path bounded away from the tip the actual infinite product of vacuum slots converges to a positive number, with log at most C T L³ ε^(−(3+b)α/2) when r≥ε. On the annulus δ≤r≤2δ the logarithm of that same full product is at least c L³ K^(3+b), with K=δ^(−α/2)≥1, 2(2π/L)≤K and constants independent of L and δ. Distinct explicit reciprocal modes of norm between K/2 and 4K yield the lower bound, covering both b=0 and b=1. The actual radial path probability, its infinite-product integral and identification with the normalized Fock vacuum, the two-sided volume growth after radial integration, and macroscopic concentration remain open.",
+      "scope": "For the onsite vacuum and pair block with diagonal energies 0 and 2m, Lean constructs the time-ordered series for each continuous radial hop on the whole slab, proves absolute convergence and the coupled evolution, and compares its vacuum factor with the exact frozen hyperbolic solution and the exponential of the integrated hopping magnitude. The full cubic reciprocal sum of the slot magnitudes is at most C L³ r^(−(3+b)α/2) for 0<r≤1 and L≥1. On every continuous path bounded away from the tip the actual infinite product of vacuum slots converges to a positive number, with log at most C T L³ ε^(−(3+b)α/2) when r≥ε. On the annulus δ≤r≤2δ the logarithm of that same full product is at least c L³ K^(3+b), with K=δ^(−α/2)≥1, 2(2π/L)≤K and constants independent of L and δ. Distinct explicit reciprocal modes of norm between K/2 and 4K yield the lower bound, covering both b=0 and b=1. For the Borel measurable infinite mode product the two-sided log normalization grows between positive multiples of V^{2/(2−s)} and the probability of remaining above any fixed positive radius tends to zero, assuming the stated annular confinement and exponential inverse-square occupation estimates on the unweighted path measure. The quartic Hardy inequality and the annular Dirichlet trial norm, energy and spectral heat lower bound are checked in r⁴dr. For the neutral Schrödinger Feynman–Kac tilt, the 2/r² potential directly supplies the exponential occupation bound for 0<η≤2. The Dirichlet sine heat series and the explicit positive radial mode yield the required annular lower estimate once the confined free path measure has the corresponding interval heat content. For continuous paths with the specified finite Gaussian time slices, the annular confinement probability is bounded below by (2δ/π)exp(−π²T/δ²); preparing both endpoints supplies the δ⁵ weight. These imply the volume growth and concentration without assuming the heat content of the killed process. Identification with the prepared radial law and the action-defined Fock vacuum remains open.",
       "statement_change": "new"
     },
     {
@@ -3458,10 +3555,29 @@
         "UV.PairCurvature.pair_spin_spectral_disintegration",
         "UV.PairCurvature.spectral_tail_and_threshold",
         "UV.PairCurvature.ordered_pair_frequency",
-        "UV.PairCurvature.complete_pair_two_source"
+        "UV.PairCurvature.complete_pair_two_source",
+        "UV.PairCurvature.physical_pair_lorentz_covariance",
+        "UV.PairCurvature.physical_pair_spin_fibers",
+        "UV.PairCurvature.Vacuum.curvature_pair_matrix_element",
+        "UV.PairCurvature.Vacuum.vacuum_source_current",
+        "UV.PairCurvature.Vacuum.kinetic_transfer_variation",
+        "UV.PairCurvature.Vacuum.higher_mixed_source_vanishes",
+        "UV.PairCurvature.Vacuum.mixed_dyson_vacuum",
+        "UV.PairCurvature.Vacuum.physical_pair_wave_memLp",
+        "UV.PairCurvature.Vacuum.physical_pair_hilbert_transfer",
+        "UV.PairCurvature.Vacuum.physical_ordered_joint",
+        "UV.PairCurvature.Vacuum.complete_vacuum_source_quadratic",
+        "UV.PairCurvature.Dressing.primitive_gauge",
+        "UV.PairCurvature.Dressing.physical_source_variations",
+        "UV.PairCurvature.Dressing.photon_field_strength",
+        "UV.PairCurvature.Dressing.photon_primitive_from_connection",
+        "UV.PairCurvature.Dressing.same_connection_packet_variations",
+        "UV.PairCurvature.Dressing.magnetic_kinetic_square",
+        "UV.PairCurvature.Dressing.magnetic_square_root_vacuum",
+        "UV.PairCurvature.Dressing.simultaneous_cutoff_limit"
       ],
       "lean_projects": {},
-      "scope": "For the original massive energy projectors, Lean proves the Ward contraction and signed curvature current. An exact axial substitution along the unit vector of an orthonormal spatial frame gives the moving-frame two-particle Lebesgue measure. Its invariant-mass pushforward against every nonnegative measurable test has the stated threshold and Fourier-normalized scalar density, derived from the Lorentzian contraction of the actual spin projectors. For positive mass and pair length the unsubtracted tail is finite. Every original spin-tensor entry is absolutely integrable uniformly on compact spatial-transfer balls, with both carrier-frequency orderings. Contracting the two original, undisintegrated terms with the two external field strengths gives the quadratic bound at zero. The remaining identifications are the Lorentz action on the uncontracted spinor matrix element and the derivation of this tensor transfer from the differentiated action, including the exclusion of other source terms.",
+      "scope": "For the original massive energy projectors, Lean proves the Ward contraction and signed curvature current. An exact axial substitution along the unit vector of an orthonormal spatial frame gives the moving-frame two-particle Lebesgue measure. Its invariant-mass pushforward against every nonnegative measurable test has the stated threshold and Fourier-normalized scalar density, derived from the Lorentzian contraction of the actual spin projectors. For positive mass and pair length the unsubtracted tail is finite. Every original spin-tensor entry is absolutely integrable uniformly on compact spatial-transfer balls, with both carrier-frequency orderings. Contracting the two original, undisintegrated terms with the two external field strengths gives the quadratic bound at zero. For every future-preserving linear Lorentz transformation the same invertible spin lift carries the two covariantly normalized energy projectors and the uncontracted polarized current; the energy-normalized maps are isometries between the corresponding spin fibers. In the fermionic exterior algebra, number-preserving transfer fixes the vacuum. Extracting the mixed coefficient of the two probes kills all higher Dyson words and leaves the two ordered curvature insertions. Their actual equal-time pair waves are square integrable and their free time transfer is absolutely integrable in the joint momentum and time variables. This proves the coefficient and its O(|Q|²) bound for the implemented background expansion. For two real Fourier photon probes, the field strength and Coulomb primitive come from the same gauge field with unit polarization. First and mixed derivatives of the Fourier-inverted pair kernel against integrable endpoint packets include its opposite endpoint phases. The positive magnetic square root on each finite orbital basis gives a vacuum-preserving kinetic transfer. Construction of the full continuum magnetic transfer and identification with the differentiable continuum background action remain open. The fixed-fiber probe calculation evaluates the field strength at the insertion origin. For the implemented bare response, the simultaneous cutoffs on both momenta and the relative propagation time can be removed.",
       "statement_change": "new"
     },
     {
@@ -10627,6 +10743,30 @@
       "scope": "At each allowed length, the inverse and its difference from the reference inverse obey the pointwise estimates at every charged momentum. For the four common lengths Lean constructs a periodic reciprocal window, sums the original eight signed spin hops, and identifies their absolutely convergent series with the physical hop on [1,2]⁴. For a common coefficient budget B and positive pₖ≥2B the actual Haar Fourier coefficient norms sum to at most 2/pₖ for the inverse and 2B/pₖ² for the remainder. Lean proves the exceptional set is finite for m>0 and w≥0. The uniform Wiener estimate for the inverse on that finite set remains open."
     },
     {
+      "label": "eq:s6Wilson-soft",
+      "source_line": 5077,
+      "status": "partial",
+      "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. The concrete nonlinear Wilson source still needs the operator-family bounds, matching of its derivatives and linear correction, and differentiation of the history integral.",
+      "lean": [
+        "UV.WilsonSoft.transverse_spin_contact",
+        "UV.WilsonSoft.boxKernel_physical_trace",
+        "UV.WilsonSoft.boxKernel_uniform_lower",
+        "UV.WilsonSoft.actual_remainder_budget",
+        "UV.WilsonSoft.routed_response_sign",
+        "UV.WilsonSoft.averaged_routed_response_sign",
+        "UV.WilsonSoft.finite_mixed_relative",
+        "UV.WilsonSoft.finite_section_log_jet",
+        "UV.WilsonSoft.wilson_section_limit",
+        "UV.WilsonSoft.hilbert_schmidt_regularized_sections",
+        "UV.WilsonSoft.hs_power_trace_limit",
+        "UV.WilsonSoft.full_corrected_operator_entry",
+        "UV.WilsonSoft.corrected_fredholm_log",
+        "UV.WilsonSoft.varying_regularized_sections",
+        "UV.WilsonSoft.locally_uniform_regularized_sections",
+        "UV.WilsonSoft.mixed_derivative_sections"
+      ]
+    },
+    {
       "label": "eq:g5M-induced",
       "source_line": 5450,
       "status": "partial",
@@ -11701,12 +11841,25 @@
       "label": "eq:pairferm-weight-uv",
       "source_line": 18361,
       "status": "partial",
-      "scope": "For a positive measure on strictly positive squared energies representing the sampled photon covariance, eliminate the mixed covariance from the two oscillator identities. Decay of the current response then gives total mass one and first moment k², without an initial finite-moment assumption. Markov’s inequality yields the stated positive-energy fraction with the same constant at every nonzero wave number. The proof applies to the nonzero Matsubara squares. Strict excess over the free transform follows for nonzero coupling when the current response is positive. Construction of the interacting Gibbs law, derivation of its oscillator identities and strict current weight from the Hamiltonian, and the graph assertions remain open.",
+      "scope": "For a positive spectral measure supported on strictly positive squared energies, the two oscillator covariance equations at nonzero Matsubara frequencies and decay of the current response imply unit mass and mean k². Independently, the common Gibbs energy basis, four canonical core equations and finite thermal position and momentum graph-norm moments give the same identities by the two equal-time contacts, including degenerate eigenspaces. Markov’s inequality gives at least 1−Λ⁻² in (0,Λ²k²] for every Λ>1 and k≠0, including after the common-depth Gibbs mixture. Constructing the manuscript’s interacting Hamiltonian and proving those hypotheses for its measured current remain open.",
       "lean": [
         "UV.ThermalPair.oscillator_dyson",
         "UV.ThermalPair.sampled_dyson_strict",
         "UV.ThermalPair.sampled_weight",
-        "UV.ThermalPair.matsubara_samples"
+        "UV.ThermalPair.matsubara_samples",
+        "UV.ThermalPair.common_depth_photon_weight",
+        "UV.ThermalPair.pair_current_thermal_state",
+        "UV.ThermalPair.mass_on_both_sides",
+        "UV.ThermalPair.gibbs_contact_moment",
+        "UV.ThermalPair.gibbs_contact_sum_rules",
+        "UV.ThermalPair.gibbs_positive_energy",
+        "UV.ThermalPair.low_energy_fraction",
+        "UV.ThermalPair.diagonal_contact_hasSum",
+        "UV.ThermalPair.momentum_contact_hasSum",
+        "UV.ThermalPair.position_contact_summable",
+        "UV.ThermalPair.momentum_contact_summable",
+        "UV.ThermalPair.magnetic_canonical_contacts",
+        "UV.ThermalPair.photon_weight_on_canonical_core"
       ]
     },
     {
@@ -11768,6 +11921,15 @@
         "UV.constitutiveFrequency_ir"
       ],
       "scope": "On a nonzero spatial mode p=k n with n a unit vector, the half-line harmonic energy of a complex amplitude is k|z|². The independent curvature components for both quadratures give the exact transverse oscillator with squared frequency k²+Lk³. Its inverse multiplies the full transverse projector, its frequency integral equals π divided by that frequency and is at most π/k. The limit of squared speed at zero is one."
+    },
+    {
+      "label": "eq:repair-pair-curvature-uv",
+      "source_line": 24613,
+      "status": "verified",
+      "scope": "The two distinct species are represented by independent fermionic slots. Reading the vacuum-to-pair matrix element of the specified zero-background tensor with its two annihilators yields the exact phase −i, the invariant-mass multiplier and denominator, and the antisymmetric coordinate current at the specified on-shell momenta.",
+      "lean": [
+        "UV.PairCurvature.Vacuum.curvature_pair_matrix_element"
+      ]
     },
     {
       "label": "eq:nativefull-shell-mark-uv",
@@ -11857,6 +12019,27 @@
         "UV.OpenRadiativeCut.smeared_cut_boundary",
         "UV.OpenRadiativeCut.repaired_cut_boundary",
         "UV.OpenRadiativeCut.fixed_height_cut_tail"
+      ]
+    },
+    {
+      "label": "eq:six-open-radiative-all-uv",
+      "source_line": 40707,
+      "status": "verified",
+      "scope": "On the specified fixed time slice the primitive of each transverse wave vanishes. With genuine unit directions and polarizations, the ordered on-shell Dirac jet solves its background equation and is killed by the squared covariant operator. The flat scalar operator gives g(P²−m²) on its outgoing row. Summing all photon orderings gives the exact unprojected four-spinor identity for arbitrary complex external amplitudes. Both characters of the sector-plane vectorial prescription and removal of the height under the tested cut integral are checked. At m,L>0, with the printed infrared factors, the exclusive squared row is absolutely integrable through 124 photons for the uniform 248-ball and at every fixed finite multiplicity for the smooth normalized preparation on that ball. Its density is taken on the same ball law in each case. This scope is exclusive tree radiation on the transverse slice.",
+      "lean": [
+        "UV.OpenRadiativeFlatAction.equation_on_solution",
+        "UV.OpenRadiativeFlatAction.mass_on_solution",
+        "UV.OpenRadiativeFlatAction.gaugePhase_exponential",
+        "UV.OpenRadiativeFlatAction.unprojected_row_eq",
+        "UV.OpenRadiativeFlatAction.original_char",
+        "UV.OpenRadiativeFlatAction.smooth_char",
+        "UV.OpenRadiativeFlatAction.physical_cuts",
+        "UV.OpenRadiativeUniform.original_cut_integrable",
+        "UV.OpenRadiativeUniform.original_cut_boundary",
+        "UV.OpenRadiativeMany.same_ball_law",
+        "UV.OpenRadiativeMany.mark_rapid",
+        "UV.OpenRadiativeMany.treeWord_bound",
+        "UV.OpenRadiativeMany.integrated_treeCut_boundary"
       ]
     },
     {

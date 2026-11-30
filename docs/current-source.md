@@ -32,7 +32,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:uvpeW-finite-coupling](../paper/current/UV.tex#L4887) | partial |
 | [thm:g5W-electromagnetic-orders](../paper/current/UV.tex#L4977) | partial |
 | [cor:g5W-smooth](../paper/current/UV.tex#L5132) | pending |
-| [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | pending |
+| [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | partial |
 | [thm:g5-curv-induced](../paper/current/UV.tex#L5455) | pending |
 | [thm:g5M-Dirac](../paper/current/UV.tex#L5594) | partial |
 | [cor:g5R-induced-Dirac](../paper/current/UV.tex#L5897) | pending |
@@ -112,10 +112,10 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | pending |
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | partial |
-| [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | pending |
+| [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | partial |
 | [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | pending |
 | [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | pending |
-| [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | pending |
+| [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | partial |
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | pending |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | partial |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | pending |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-132 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+135 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -286,7 +286,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:g5W-exact-free](../paper/current/UV.tex#L4967) | verified |
 | [eq:polish3-wilson-factor](../paper/current/UV.tex#L4999) | No separate equation mapping |
 | [eq:g5W-Wiener](../paper/current/UV.tex#L5023) | partial |
-| [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | No separate equation mapping |
+| [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | partial |
 | [eq:g5-arrow-product](../paper/current/UV.tex#L5317) | No separate equation mapping |
 | [eq:g5M-parent](../paper/current/UV.tex#L5554) | No separate equation mapping |
 | [eq:g5M-induced](../paper/current/UV.tex#L5580) | partial |
@@ -598,7 +598,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:constitutive-bulk-test-uv](../paper/current/UV.tex#L22349) | No separate equation mapping |
 | [eq:upgrade-pressure-min-uv](../paper/current/UV.tex#L22677) | No separate equation mapping |
 | [eq:omega-fiber-trace-uv](../paper/current/UV.tex#L22867) | No separate equation mapping |
-| [eq:repair-pair-curvature-uv](../paper/current/UV.tex#L24829) | No separate equation mapping |
+| [eq:repair-pair-curvature-uv](../paper/current/UV.tex#L24829) | verified |
 | [eq:monomial-mass-sew-uv](../paper/current/UV.tex#L25652) | No separate equation mapping |
 | [eq:monomial-owner-uv](../paper/current/UV.tex#L26163) | No separate equation mapping |
 | [eq:nativefull-shell-contact-uv](../paper/current/UV.tex#L26276) | No separate equation mapping |
@@ -772,7 +772,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:six-dirac-block-limit-uv](../paper/current/UV.tex#L40749) | No separate equation mapping |
 | [eq:six-open-rest-mass-uv](../paper/current/UV.tex#L40797) | verified |
 | [eq:six-open-radiative-uv](../paper/current/UV.tex#L40828) | verified |
-| [eq:six-open-radiative-all-uv](../paper/current/UV.tex#L40923) | No separate equation mapping |
+| [eq:six-open-radiative-all-uv](../paper/current/UV.tex#L40923) | verified |
 | [eq:sixth-seam-data-uv](../paper/current/UV.tex#L40975) | No separate equation mapping |
 | [eq:sixth-excursion-exponential-uv](../paper/current/UV.tex#L41122) | No separate equation mapping |
 | [eq:seven-deflection-rank-uv](../paper/current/UV.tex#L41305) | No separate equation mapping |

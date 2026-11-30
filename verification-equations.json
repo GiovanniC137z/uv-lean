@@ -1701,12 +1701,25 @@
   },
   "eq:pairferm-weight-uv": {
     "status": "partial",
-    "scope": "For a positive measure on strictly positive squared energies representing the sampled photon covariance, eliminate the mixed covariance from the two oscillator identities. Decay of the current response then gives total mass one and first moment k², without an initial finite-moment assumption. Markov’s inequality yields the stated positive-energy fraction with the same constant at every nonzero wave number. The proof applies to the nonzero Matsubara squares. Strict excess over the free transform follows for nonzero coupling when the current response is positive. Construction of the interacting Gibbs law, derivation of its oscillator identities and strict current weight from the Hamiltonian, and the graph assertions remain open.",
+    "scope": "For a positive spectral measure supported on strictly positive squared energies, the two oscillator covariance equations at nonzero Matsubara frequencies and decay of the current response imply unit mass and mean k². Independently, the common Gibbs energy basis, four canonical core equations and finite thermal position and momentum graph-norm moments give the same identities by the two equal-time contacts, including degenerate eigenspaces. Markov’s inequality gives at least 1−Λ⁻² in (0,Λ²k²] for every Λ>1 and k≠0, including after the common-depth Gibbs mixture. Constructing the manuscript’s interacting Hamiltonian and proving those hypotheses for its measured current remain open.",
     "lean": [
       "UV.ThermalPair.oscillator_dyson",
       "UV.ThermalPair.sampled_dyson_strict",
       "UV.ThermalPair.sampled_weight",
-      "UV.ThermalPair.matsubara_samples"
+      "UV.ThermalPair.matsubara_samples",
+      "UV.ThermalPair.common_depth_photon_weight",
+      "UV.ThermalPair.pair_current_thermal_state",
+      "UV.ThermalPair.mass_on_both_sides",
+      "UV.ThermalPair.gibbs_contact_moment",
+      "UV.ThermalPair.gibbs_contact_sum_rules",
+      "UV.ThermalPair.gibbs_positive_energy",
+      "UV.ThermalPair.low_energy_fraction",
+      "UV.ThermalPair.diagonal_contact_hasSum",
+      "UV.ThermalPair.momentum_contact_hasSum",
+      "UV.ThermalPair.position_contact_summable",
+      "UV.ThermalPair.momentum_contact_summable",
+      "UV.ThermalPair.magnetic_canonical_contacts",
+      "UV.ThermalPair.photon_weight_on_canonical_core"
     ]
   },
   "eq:pairferm-dyson-uv": {
@@ -1839,6 +1852,54 @@
       "UV.OpenRestMass.mass_kernel_integrable",
       "UV.OpenRestMass.two_virtual_rest_integrals",
       "UV.OpenRestMass.real_photon_mark"
+    ]
+  },
+  "eq:s6Wilson-soft": {
+    "status": "partial",
+    "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. The concrete nonlinear Wilson source still needs the operator-family bounds, matching of its derivatives and linear correction, and differentiation of the history integral.",
+    "lean": [
+      "UV.WilsonSoft.transverse_spin_contact",
+      "UV.WilsonSoft.boxKernel_physical_trace",
+      "UV.WilsonSoft.boxKernel_uniform_lower",
+      "UV.WilsonSoft.actual_remainder_budget",
+      "UV.WilsonSoft.routed_response_sign",
+      "UV.WilsonSoft.averaged_routed_response_sign",
+      "UV.WilsonSoft.finite_mixed_relative",
+      "UV.WilsonSoft.finite_section_log_jet",
+      "UV.WilsonSoft.wilson_section_limit",
+      "UV.WilsonSoft.hilbert_schmidt_regularized_sections",
+      "UV.WilsonSoft.hs_power_trace_limit",
+      "UV.WilsonSoft.full_corrected_operator_entry",
+      "UV.WilsonSoft.corrected_fredholm_log",
+      "UV.WilsonSoft.varying_regularized_sections",
+      "UV.WilsonSoft.locally_uniform_regularized_sections",
+      "UV.WilsonSoft.mixed_derivative_sections"
+    ]
+  },
+  "eq:repair-pair-curvature-uv": {
+    "status": "verified",
+    "scope": "The two distinct species are represented by independent fermionic slots. Reading the vacuum-to-pair matrix element of the specified zero-background tensor with its two annihilators yields the exact phase −i, the invariant-mass multiplier and denominator, and the antisymmetric coordinate current at the specified on-shell momenta.",
+    "lean": [
+      "UV.PairCurvature.Vacuum.curvature_pair_matrix_element"
+    ]
+  },
+  "eq:six-open-radiative-all-uv": {
+    "status": "verified",
+    "scope": "On the specified fixed time slice the primitive of each transverse wave vanishes. With genuine unit directions and polarizations, the ordered on-shell Dirac jet solves its background equation and is killed by the squared covariant operator. The flat scalar operator gives g(P²−m²) on its outgoing row. Summing all photon orderings gives the exact unprojected four-spinor identity for arbitrary complex external amplitudes. Both characters of the sector-plane vectorial prescription and removal of the height under the tested cut integral are checked. At m,L>0, with the printed infrared factors, the exclusive squared row is absolutely integrable through 124 photons for the uniform 248-ball and at every fixed finite multiplicity for the smooth normalized preparation on that ball. Its density is taken on the same ball law in each case. This scope is exclusive tree radiation on the transverse slice.",
+    "lean": [
+      "UV.OpenRadiativeFlatAction.equation_on_solution",
+      "UV.OpenRadiativeFlatAction.mass_on_solution",
+      "UV.OpenRadiativeFlatAction.gaugePhase_exponential",
+      "UV.OpenRadiativeFlatAction.unprojected_row_eq",
+      "UV.OpenRadiativeFlatAction.original_char",
+      "UV.OpenRadiativeFlatAction.smooth_char",
+      "UV.OpenRadiativeFlatAction.physical_cuts",
+      "UV.OpenRadiativeUniform.original_cut_integrable",
+      "UV.OpenRadiativeUniform.original_cut_boundary",
+      "UV.OpenRadiativeMany.same_ball_law",
+      "UV.OpenRadiativeMany.mark_rapid",
+      "UV.OpenRadiativeMany.treeWord_bound",
+      "UV.OpenRadiativeMany.integrated_treeCut_boundary"
     ]
   }
 }
