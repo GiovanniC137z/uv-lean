@@ -1413,6 +1413,9 @@ import UV.ThermalPairStandingDensity
 import UV.ThermalPairPhotonCircle
 import UV.RevisionSpectrumRadialMarks
 import UV.RevisionMagneticReadoutTest
+import UV.SoftTorusCellCount
+import UV.HeatMaxwellTorusCurvature
+import UV.HeatMaxwellWindingEstimate
 import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction

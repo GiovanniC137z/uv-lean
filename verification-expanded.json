@@ -3740,5 +3740,17 @@
       "UV.HeatMaxwell.heatTransverseSoftCoefficient_pos"
     ],
     "scope": "For spatial momentum along the first axis and unit polarization along the second, the magnetic curl has squared norm k². On the actual positive squared Matsubara sequence, a little-o(x⁻³) normalized ultraviolet error and a deviation at one nonzero sample preclude any positive spectral measure for the unnormalized magnetic mode, without prior mass or moment assumptions. Inverting the inverse covariance gives the exact signed weak-charge quadratic coefficient. If the scaled first-mode box coefficients tend to the computed strictly positive heat-link continuum coefficient, the finite-box quadratic expansions and the per-box ultraviolet tail imply the obstruction on every sufficiently large box throughout a box-dependent punctured charge interval. The finite-volume Wilson determinant must still yield those expansions, the torus-to-continuum soft coefficient and the ultraviolet estimate for this measured mode."
+  },
+  "prop:softward-torus-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.EuclideanLattice.translated_ball_count",
+      "UV.HeatMaxwell.native_torus_second",
+      "UV.HeatMaxwell.quadratic_torus_limit",
+      "UV.HeatMaxwell.native_torus_curvature_limit",
+      "UV.HeatMaxwell.charged_winding_error",
+      "UV.HeatMaxwell.sampled_native_soft_limit"
+    ],
+    "scope": "On the fixed Euclidean plane the two zero-transfer derivatives of the full bare one-loop heat-link bubble plus contact can be taken under the entire charged torus sum. Its normalized curvature converges for all positive masses and widths to the strictly positive continuum coefficient in the given orthogonal unit test. For a translated soft ball the normalized lattice count is bounded by (2ε+d)⁴ at reciprocal spacing d uniformly in the translation. Under a uniform exponential bound on individual nonzero Fourier images, the full winding remainder decays exponentially with the box radius, including bounded periodic or antiperiodic phases. A finite-transfer error of that size vanishes after division by |p|² for |p|≥1/R, yielding the native soft limit with both harmonic readouts. Proving the Fourier image bound and Poisson identity for all marked physical charged vertices, and matching and taking the simultaneous external limit for all proper photon graphs, remain open. Curvature is taken at zero transfer before the thermodynamic limit in the unconditional one-loop result."
   }
 }

@@ -1220,10 +1220,17 @@
       "title_tex": "The soft Maxwell coefficient along the lowest torus modes",
       "source_line": 8100,
       "statement_tex": "Use the fixed-distance Wilson heat-link operator just defined with\n\\(a,m>0\\) and the boundary Maxwell covariance. Take the torus period\nto be \\(2\\pi R\\) in each direction, keep the dynamical harmonic mode\nfixed at zero, and use the same lengths in physical units for all\n\\(R\\ge1\\). Let \\(\\Pi_{R,j}(p)\\) be the order-\\(e^j\\) coefficient\nof the proper photon two-point correction per unit volume with the\noverall momentum delta removed. Normalize each independent momentum\nsum by \\((2\\pi R)^{-4}\\). For any nonzero lattice momenta\n\\(p_R\\in R^{-1}\\mathbb Z^4\\) such that \\(p_R\\to0\\) and\n\\(p_R/|p_R|\\to v\\), one has, on the transverse space,\n\\begin{equation}\n |p_R|^{-2}\\Pi_{R,j}(p_R)\\longrightarrow c_j\\Pi^T(v).\n \\label{eq:softward-torus-uv}\n\\end{equation}\nHere \\(c_j\\) is the continuum Maxwell coefficient obtained by first\nusing continuous momenta, and \\(\\Pi^T(v)=I-vv^{\\mathsf T}\\).\nIn particular, the limit is valid for \\(p_R=v/R\\) with \\(v\\) a\ncoordinate unit vector.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.EuclideanLattice.translated_ball_count",
+        "UV.HeatMaxwell.native_torus_second",
+        "UV.HeatMaxwell.quadratic_torus_limit",
+        "UV.HeatMaxwell.native_torus_curvature_limit",
+        "UV.HeatMaxwell.charged_winding_error",
+        "UV.HeatMaxwell.sampled_native_soft_limit"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "On the fixed Euclidean plane the two zero-transfer derivatives of the full bare one-loop heat-link bubble plus contact can be taken under the entire charged torus sum. Its normalized curvature converges for all positive masses and widths to the strictly positive continuum coefficient in the given orthogonal unit test. For a translated soft ball the normalized lattice count is bounded by (2ε+d)⁴ at reciprocal spacing d uniformly in the translation. Under a uniform exponential bound on individual nonzero Fourier images, the full winding remainder decays exponentially with the box radius, including bounded periodic or antiperiodic phases. A finite-transfer error of that size vanishes after division by |p|² for |p|≥1/R, yielding the native soft limit with both harmonic readouts. Proving the Fourier image bound and Poisson identity for all marked physical charged vertices, and matching and taking the simultaneous external limit for all proper photon graphs, remain open. Curvature is taken at zero transfer before the thermodynamic limit in the unconditional one-loop result.",
       "statement_change": "new"
     },
     {

@@ -46,7 +46,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | pending |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | pending |
-| [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | pending |
+| [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
 | [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
