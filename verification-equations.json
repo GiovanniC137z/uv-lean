@@ -1469,9 +1469,18 @@
       "UV.wilson_free_vacuum_summable",
       "UV.wilson_zero_photon_product_limit",
       "UV.wilson_free_vacuum_bounds",
-      "UV.wilson_zero_photon_partition"
+      "UV.wilson_zero_photon_partition",
+      "UV.WilsonCharge.sample_section_mark",
+      "UV.WilsonCharge.corrected_section_det",
+      "UV.WilsonCharge.regularized_det_bound",
+      "UV.WilsonCharge.regularized_det_difference",
+      "UV.WilsonCharge.unrestricted_det_limit",
+      "UV.WilsonCharge.physical_infinite_square",
+      "UV.WilsonCharge.physical_det_limit",
+      "UV.WilsonCharge.physical_full_positive",
+      "UV.WilsonCharge.measured_partition"
     ],
-    "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. A general nonzero background mixes Fourier modes and its operator det₂ remains open."
+    "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. For a mode-mixing background the restored first trace multiplies the limit of the actual determinants det((I+gA_S)exp(−gA_S)) over all finite charged mode sets S. This Hilbert–Schmidt continuous extension is independent of the exhaustion, has a strictly positive real value for physical paired phases and 0 ≤ g ≤ 1, and can be integrated over a joint probability preparation. Identification with the infinite trace-class Fredholm determinant of the corrected operator remains open."
   },
   "eq:seven-radial-critical-uv": {
     "status": "partial",
