@@ -282,7 +282,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:uvpeW-return](../paper/current/UV.tex#L4762) | verified |
 | [eq:polish3-wilson-first](../paper/current/UV.tex#L4862) | verified |
 | [eq:finaluv-wilson-HS](../paper/current/UV.tex#L4879) | verified |
-| [eq:uvpeW-relative-det](../paper/current/UV.tex#L4899) | partial |
+| [eq:uvpeW-relative-det](../paper/current/UV.tex#L4899) | verified |
 | [eq:g5W-exact-free](../paper/current/UV.tex#L4967) | verified |
 | [eq:polish3-wilson-factor](../paper/current/UV.tex#L4999) | No separate equation mapping |
 | [eq:g5W-Wiener](../paper/current/UV.tex#L5023) | partial |
