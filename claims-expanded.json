@@ -11825,6 +11825,19 @@
       ]
     },
     {
+      "label": "eq:six-open-rest-mass-uv",
+      "source_line": 40581,
+      "status": "verified",
+      "scope": "For the specified Euclidean one-loop Dirac rest coefficient at m>0, the four-component rest projector and Clifford matrices yield both the metric and longitudinal contractions. Off X=0 the longitudinal quotient is pure imaginary and the real part after transverse projection is exactly the displayed kernel. The kernel including its conventional constant (2π)⁻⁴ is absolutely integrable for the radial A4 profile and for h₀, using the actual normalized ball transform along a unit shell direction. The proof integrates the soft frequency denominator before the remaining three-momentum and controls the entire hard region. Both profiles equal one on the real photon shell. This is the specified perturbative rest coefficient at the Euclidean on-shell substitution. A global analytic continuation or a nonperturbative charged mass pole is a separate assertion.",
+      "lean": [
+        "UV.OpenRestMass.rest_dirac_contractions",
+        "UV.OpenRestMass.transverse_rest_integrand",
+        "UV.OpenRestMass.mass_kernel_integrable",
+        "UV.OpenRestMass.two_virtual_rest_integrals",
+        "UV.OpenRestMass.real_photon_mark"
+      ]
+    },
+    {
       "label": "eq:six-open-radiative-uv",
       "source_line": 40612,
       "status": "verified",
