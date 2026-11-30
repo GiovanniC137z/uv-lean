@@ -11,6 +11,7 @@ open scoped ComplexConjugate RealInnerProductSpace
 
 abbrev Torus := UnitAddTorus (Fin 3)
 abbrev Space := Fin 3 × Torus
+abbrev NonzeroWave := {n : OrderedHopWinding // n≠0}
 
 attribute [local instance] Real.fact_zero_lt_one
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
@@ -73,6 +74,34 @@ private theorem polarization_orthogonal {d : ℝ} (hd : 0<d) (k : {n : OrderedHo
   have h := orthonormal_iff_ite.mp (basis hd k).orthonormal a b
   change inner ℝ (polarization hd (a,k)).val (polarization hd (b,k)).val=_ at h
   simpa [EuclideanSpace.inner_eq_star_dotProduct,dotProduct] using h
+
+/-- The signed pair of torus wave numbers has one common transverse
+projector. Each of its two unit frames resolves that same projector. -/
+theorem polarization_resolution {d : ℝ} (hd : 0<d) (k : NonzeroWave)
+    (x y : ChargeSpatialMomentum) :
+    (∑ a : Fin 2, inner ℝ x (polarization hd (a,k)).val*inner ℝ (polarization hd (a,k)).val y) =
+      inner ℝ x ((ℝ ∙ momentum d k)ᗮ.starProjection y) := by
+  have e := congrArg (fun z : (ℝ ∙ momentum d k)ᗮ => inner ℝ x z)
+    ((basis hd k).orthogonalProjection_eq_sum y)
+  simpa only [Submodule.starProjection_apply,Submodule.coe_sum,Submodule.coe_smul,inner_sum,
+    inner_smul_right,smul_eq_mul,mul_comm] using e.symm
+
+theorem polarization_opposite {d : ℝ} (hd : 0<d) (k : NonzeroWave)
+    (x y : ChargeSpatialMomentum) :
+    let k' : NonzeroWave := ⟨-k.val,neg_ne_zero.mpr k.property⟩
+    (∑ a : Fin 2, inner ℝ x (polarization hd (a,k')).val*inner ℝ (polarization hd (a,k')).val y) =
+      ∑ a : Fin 2, inner ℝ x (polarization hd (a,k)).val*inner ℝ (polarization hd (a,k)).val y := by
+  intro k'
+  have eq : momentum d k' = -momentum d k := by
+    ext i
+    change d*((-k.val) i:ℝ) = -(d*(k.val i:ℝ))
+    simp [Pi.neg_apply]
+  have h : (ℝ ∙ momentum d k') = ℝ ∙ momentum d k := by
+    rw [eq]
+    simpa only [neg_one_smul] using
+      (Submodule.span_singleton_smul_eq (R := ℝ) (isUnit_one.neg) (momentum d k))
+  rw [polarization_resolution hd k',polarization_resolution hd k]
+  simp [h]
 
 def vectorWave {d : ℝ} (hd : 0<d) (L : ℝ) (j : MaxwellMode) (f : C(Torus,ℂ)) : C(Space,ℂ) where
   toFun z := (((polarization hd j).val z.1 /sqrt (L^3):ℝ):ℂ) * f z.2

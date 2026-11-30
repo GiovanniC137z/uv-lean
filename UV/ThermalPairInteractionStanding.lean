@@ -7,7 +7,6 @@ namespace UV.ThermalPair.Smeared.Interaction.Cube
 open MeasureTheory Real UV.SectorPlane ContinuousLinearMap
 open scoped ComplexConjugate ComplexInnerProductSpace
 
-abbrev NonzeroWave := {n : OrderedHopWinding // n≠0}
 
 private def index : OrderedHopWinding → ℕ := (Countable.exists_injective_nat OrderedHopWinding).choose
 private theorem index_injective : Function.Injective index := (Countable.exists_injective_nat OrderedHopWinding).choose_spec
@@ -25,6 +24,18 @@ private theorem not_opposite (k : NonzeroWave) : k.val ≠ -k.val := by
 of a reciprocal pair gives an orthonormal real basis of its harmonic plane. -/
 def amplitude (k : OrderedHopWinding) : ℂ :=
   if index k < index (-k) then (sqrt 2:ℂ)⁻¹ else Complex.I*(sqrt 2:ℂ)⁻¹
+
+theorem amplitude_opposite (k : NonzeroWave) :
+    let c : ℂ := (sqrt 2:ℂ)⁻¹
+    (amplitude k.val=c ∧ amplitude (-k.val)=Complex.I*c) ∨
+      (amplitude k.val=Complex.I*c ∧ amplitude (-k.val)=c) := by
+  intro c
+  have different : index k.val≠index (-k.val) := fun h => not_opposite k (index_injective h)
+  rcases lt_or_gt_of_ne different with h|h
+  · left
+    simp [amplitude,h,h.not_gt,c]
+  · right
+    simp [amplitude,h,h.not_gt,c]
 
 def standingScalar (k : NonzeroWave) : C(Torus,ℂ) :=
   amplitude k.val • UnitAddTorus.mFourier k.val+conj (amplitude k.val) • UnitAddTorus.mFourier (-k.val)
