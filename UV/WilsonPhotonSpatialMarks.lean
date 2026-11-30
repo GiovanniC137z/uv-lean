@@ -12,7 +12,7 @@ private abbrev M := normalizedTorusVolume
 def preparedSlot (j : Fin 4) (b : Bool) (q : WilsonGeometry×Torus) : IntervalSlot :=
   (j,q.1.1,q.1.2 j, if b then q.2 else q.2-wilsonAxisDisplacement j (q.1.2 j))
 
-private theorem slot_measurable (j : Fin 4) (b : Bool) : Measurable (preparedSlot j b) := by
+theorem prepared_slot_measurable (j : Fin 4) (b : Bool) : Measurable (preparedSlot j b) := by
   have hl : Measurable (fun q : WilsonGeometry×Torus => q.1.2 j) :=
     (measurable_pi_apply j).comp measurable_fst.snd
   apply measurable_const.prodMk
@@ -32,7 +32,7 @@ theorem prepared_phase_readout (e : ℝ) (Z : IntervalSlot→PhotonSample→ℝ)
 theorem prepared_interval_measurable {Z : IntervalSlot→PhotonSample→ℝ}
     (hZ : Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2)) (j : Fin 4) (b : Bool) :
     Measurable (fun z : PreparedSample×Torus => preparedInterval Z z.1 j b z.2) :=
-  (hZ.comp (((slot_measurable j b).comp (measurable_fst.fst.prodMk measurable_snd)).prodMk measurable_fst.snd)).const_mul _
+  (hZ.comp (((prepared_slot_measurable j b).comp (measurable_fst.fst.prodMk measurable_snd)).prodMk measurable_fst.snd)).const_mul _
 
 private theorem rearrange (ρ : Measure WilsonGeometry) [IsProbabilityMeasure ρ] (ν : Measure PhotonSample) [IsProbabilityMeasure ν] :
     MeasurePreserving (fun p : PreparedSample×Torus => ((p.1.1,p.2),p.1.2)) ((ρ.prod ν).prod M) ((ρ.prod M).prod ν) := by
@@ -55,7 +55,7 @@ theorem prepared_spatial_moments {d : ℝ} (hd : 0<d) (η : Measure (Fin 4→Hop
   have joint (j b) (n : ℕ) : MemLp (fun q : PreparedSample×Torus => |preparedInterval Z q.1 j b q.2|^n) 2 (μ.prod M) := by
     let c := fun _ : Unit => (if b then 1 else -1 : ℝ)
     let T := fun _ : Unit => preparedSlot j b
-    have m := shared_line_moments hd hZ marg _ dp T (fun _ => slot_measurable j b) (fun _ _ => rfl) c (p:=2) (by norm_num) n
+    have m := shared_line_moments hd hZ marg _ dp T (fun _ => prepared_slot_measurable j b) (fun _ _ => rfl) c (p:=2) (by norm_num) n
     apply (m.comp_measurePreserving (rearrange ρ ν)).ae_eq
     exact .of_forall (fun q => by simp [preparedInterval,dotProduct,c,T])
   refine ⟨joint,ae_all_iff.mpr (fun j => ae_all_iff.mpr (fun b => ae_all_iff.mpr (fun n => ?_)))⟩

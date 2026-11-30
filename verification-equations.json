@@ -1364,7 +1364,7 @@
   },
   "eq:uvpeW-depth": {
     "status": "verified",
-    "scope": "On a positive shared interval the combined harmonic and Dirichlet kernels give the projected visit covariance on any two unit transverse readouts at nonzero momentum. Uniform double sampling gives the triangular distance law, its exact closed form at positive z, its value 1 at zero momentum argument and its unit limit as the interval shrinks. The upper and lower bounds by constants times (1+Lz)⁻¹ are uniform in L and z. For one boundary and one visit the single harmonic transfer is (1−exp(−Lz))/(Lz) for L,z>0, lies between exp(−Lz) and 1, and tends to 1 as L tends to zero from above. Its full complex matrix on the four unit directions is a nonnegative scalar multiple of the transverse Gram matrix and has precisely the sharp depth budget.",
+    "scope": "On a positive shared interval the combined harmonic and Dirichlet kernels give the projected visit covariance on any two unit transverse readouts at nonzero momentum. Uniform double sampling gives the triangular distance law, its exact closed form at positive z, its value 1 at zero momentum argument and its unit limit as the interval shrinks. The upper and lower bounds by constants times (1+Lz)⁻¹ are uniform in L and z. For one boundary and one visit the single harmonic transfer is (1−exp(−Lz))/(Lz) for L,z>0, lies between exp(−Lz) and 1, and tends to 1 as L tends to zero from above. Its full complex matrix on the four unit directions is a nonnegative scalar multiple of the transverse Gram matrix and has precisely the sharp depth budget. Against two oriented integrated links this same matrix has the signed Gram entry with both segment characters. Its complete finite products have an exact conditioned Wick expansion on the common original depth, with all reciprocal photon momenta absolutely summable for each pairing.",
     "lean": [
       "UV.wilson_interval_distance",
       "UV.wilson_visit_green",
@@ -1378,7 +1378,9 @@
       "UV.wilson_boundary_transfer_range",
       "UV.wilson_boundary_transfer_tip",
       "UV.wilson_visited_matrix_positive",
-      "UV.wilson_visited_matrix_budget"
+      "UV.wilson_visited_matrix_budget",
+      "UV.WilsonCharge.interval_pair_mode_symbol",
+      "UV.WilsonCharge.marked_return_wick_expansion"
     ]
   },
   "eq:uvpeW-return": {

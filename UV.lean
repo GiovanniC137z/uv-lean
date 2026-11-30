@@ -1430,4 +1430,5 @@ import UV.ThermalStandingDomainObstruction
 import UV.SectorPlaneDensityVariation
 import UV.SectorPlaneNormalAction
 import UV.WilsonChargePhysicalCycles
-import UV.WilsonChargeCycleAverage
+import UV.WilsonChargeLeadingCycle
+import UV.WilsonPhotonAveragedWick

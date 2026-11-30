@@ -112,7 +112,7 @@ private theorem root_measurable (p : TorusMode) (i j : Fin 4) :
   simp only [wilsonVisitRoot,hf]
   fun_prop
 
-private theorem mode_measurable (p : TorusMode) : Measurable (fun t : IntervalSlot => photonMode t p) := by
+theorem photon_mode_measurable (p : TorusMode) : Measurable (fun t : IntervalSlot => photonMode t p) := by
   cases eq_or_ne p 0 with
   | inl hp => simp [photonMode,hp]
   | inr hp =>
@@ -131,7 +131,7 @@ theorem photon_feature_strong : StronglyMeasurable photonFeature := by
   apply stronglyMeasurable_of_tendsto (atTop : Filter (Finset TorusMode)) (f:=f)
   · intro s
     have h := Finset.stronglyMeasurable_sum s fun p _ => (lp.singleContinuousLinearMap ℂ (fun _ : TorusMode => PhotonFiber) 2 p).continuous.comp_stronglyMeasurable
-      (mode_measurable p).stronglyMeasurable
+      (photon_mode_measurable p).stronglyMeasurable
     convert h using 1
     funext t
     simp only [f,Finset.sum_apply,lp.singleContinuousLinearMap_apply]
