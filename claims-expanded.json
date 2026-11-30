@@ -943,10 +943,17 @@
         "UV.WilsonCharge.mixed_interval_moments",
         "UV.WilsonCharge.insertion_smooth",
         "UV.WilsonCharge.insertion_derivative_hs",
-        "UV.WilsonCharge.restored_trace_smooth"
+        "UV.WilsonCharge.restored_trace_smooth",
+        "UV.WilsonCharge.hopElement_eq_integral",
+        "UV.WilsonCharge.finite_determinant_marks",
+        "UV.WilsonCharge.section_det_zero",
+        "UV.WilsonCharge.section_det_marks",
+        "UV.WilsonCharge.section_restored_weight_smooth",
+        "UV.WilsonCharge.section_adjugate_marks",
+        "UV.WilsonCharge.section_open_at_zero"
       ],
       "lean_projects": {},
-      "scope": "For a real measured Wilson interval with all polynomial moments, proves smoothness in real electric charge in each finite Lᵖ space with p ≥ 1. Its iterated derivatives insert powers of the same interval, with exact centered Gaussian norm scaling, including zero variance. Integrates mixed conditional variance moments. Proves smoothness of the translated torus insertion in its square-integrable kernel norm, identifies the Hilbert–Schmidt sum of every derivative, and differentiates the restored first trace with both displaced orientations. Derivatives at zero insert the bare phase marks. The finite-coupling relative partition, normalized charged and photon correlations, and identification of their derivatives with the full bare coefficients remain open.",
+      "scope": "For a real measured Wilson interval with all polynomial moments, proves smoothness in real electric charge in each finite Lᵖ space with p ≥ 1. Its iterated derivatives insert powers of the same interval, with exact centered Gaussian norm scaling, including zero variance. Integrates mixed conditional variance moments. Proves smoothness of the translated torus insertion in its square-integrable kernel norm, identifies the Hilbert–Schmidt sum of every derivative, and differentiates the restored first trace with both displaced orientations. Derivatives at zero insert the bare phase marks. At every finite charged Fourier cutoff, uses the actual off-diagonal Wilson matrix elements to derive all labeled charge insertions in the ordinary relative determinant and its cofactors, smoothness of the trace-restored weight, and smoothness of each open charged matrix element at zero from its positive free determinant. Cutoff removal, the finite-coupling relative partition, normalized charged and photon correlations, and identification of their derivatives with the full bare coefficients remain open.",
       "statement_change": "new"
     },
     {
