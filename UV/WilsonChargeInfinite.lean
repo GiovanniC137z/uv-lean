@@ -39,6 +39,13 @@ private theorem spin_det (A : Slot→Slot→ℂ) (s : Finset TorusMode) :
   have tr : (B.submatrix E E).trace=B.trace := E.sum_comp (fun i => B i i)
   exact congrArg₂ (·*·) det.symm (congrArg (fun z : ℂ => Complex.exp (-z)) tr.symm)
 
+/-- Restricting a full Fourier-spin exhaustion to all four spin slots at
+each retained momentum preserves a limit of regularized determinants. -/
+theorem spin_section_limit (A : Slot→Slot→ℂ) {z : ℂ} (hz : Tendsto (sectionDet A) atTop (𝓝 z)) :
+    Tendsto (fun s : Finset TorusMode => regularizedDet
+      (fun i j : Fin 4×s => A (i.1,(i.2:TorusMode)) (j.1,(j.2:TorusMode)))) atTop (𝓝 z) :=
+  (hz.comp spin_exhaust).congr (fun s => spin_det A s)
+
 variable {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→ℝ) (hlen : ∀ j,1≤h j)
   {X : Fin 4→Bool→Torus→ℝ} (meas : ∀ j b,Measurable (X j b))
   (mom : ∀ j b (n : ℕ),MemLp (fun x => |X j b x|^n) 2 M)
@@ -89,7 +96,7 @@ theorem physical_det_limit (e g : ℝ) :
     simp [G,mul_pow,Real.norm_eq_abs]
   have hG : Summable (fun q : Slot×Slot => ‖G q.1 q.2‖^2) := (hs.mul_left (g^2)).congr (fun q => (eq q).symm)
   obtain ⟨z,hz,hbound⟩ := unrestricted_det_limit G hG
-  refine ⟨z,(hz.comp spin_exhaust).congr (fun s => spin_det G s) |>.const_mul _,hbound.trans ?_⟩
+  refine ⟨z,(spin_section_limit G hz).const_mul _,hbound.trans ?_⟩
   apply Real.exp_le_exp.mpr
   simp_rw [eq,tsum_mul_left]
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left bound (sq_nonneg _)) (by norm_num)

@@ -4,7 +4,8 @@ import UV.WilsonSoftDeterminant
 import UV.ContinueTwoBandFredholmLimit
 
 /-! Subtracting the entire linear trace before removing finite sections
-of a single Hilbert–Schmidt operator in the norm ball. -/
+of a Hilbert–Schmidt operator. The Fredholm construction holds for every
+operator norm. The logarithmic expansion uses a strict norm ball. -/
 
 noncomputable section
 open Filter Matrix Finset UV.SectorPlane
@@ -194,22 +195,31 @@ def correctionColumn (A : H →L[ℂ] H) (i : I) :=
 private def cutColumn (s : Finset I) (A : H →L[ℂ] H) (i : I) :=
   ∑' n : ℕ, (correctingWeight n:ℂ) • projected b s A (A (b i)) n
 
+private theorem factorial_weight (n : ℕ) : correctingWeight n ≤ ((n.factorial : ℝ))⁻¹ := by
+  apply (sub_le_self _ (by positivity)).trans
+  exact inv_anti₀ (by positivity) (by exact_mod_cast Nat.factorial_le (Nat.le_succ n))
+
+private def expBudget (r : ℝ) := ∑' n : ℕ, r^n / (n.factorial:ℝ)
+
+omit [CompleteSpace H] in
+private theorem weighted_bound {x y : H} {r : ℝ} (n : ℕ) (h : ‖y‖≤r^n*‖x‖) :
+    ‖(correctingWeight n:ℂ) • y‖ ≤ (r^n/(n.factorial:ℝ))*‖x‖ := by
+  rw [norm_smul,Complex.norm_real,Real.norm_of_nonneg (weight_bounds n).1,div_eq_mul_inv]
+  exact (mul_le_mul (factorial_weight n) h (norm_nonneg _) (by positivity)).trans_eq (by ring)
+
 omit [DecidableEq I] in
-private theorem column_limit (A : H →L[ℂ] H) (small : ‖A‖<1) (i : I) :
+private theorem column_limit (A : H →L[ℂ] H) (i : I) :
     Tendsto (fun s => cutColumn b s A i) atTop (𝓝 (correctionColumn b A i)) ∧
-      ∀ s, ‖cutColumn b s A i‖ ≤ (1-‖A‖)⁻¹*‖A (b i)‖ := by
-  let g := fun n : ℕ => ‖A‖^n*‖A (b i)‖
-  have summ : Summable g := (summable_geometric_of_lt_one (norm_nonneg _) small).mul_right _
+      ∀ s, ‖cutColumn b s A i‖ ≤ expBudget ‖A‖*‖A (b i)‖ := by
+  let g := fun n : ℕ => (‖A‖^n/(n.factorial:ℝ))*‖A (b i)‖
+  have summ : Summable g := (Real.summable_pow_div_factorial ‖A‖).mul_right _
   have bd (s : Finset I) (n : ℕ) :
-      ‖(correctingWeight n:ℂ) • projected b s A (A (b i)) n‖ ≤ g n := by
-    rw [norm_smul,Complex.norm_real,Real.norm_of_nonneg (weight_bounds _).1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (weight_bounds _).2).trans (projected_bound b s A _ n)
+      ‖(correctingWeight n:ℂ) • projected b s A (A (b i)) n‖ ≤ g n :=
+    weighted_bound n (projected_bound b s A _ n)
   refine ⟨tendsto_tsum_of_dominated_convergence summ (fun n => (projected_limit b A _ n).const_smul _) (Eventually.of_forall bd),?_⟩
   intro s
   have h := summ.of_nonneg_of_le (fun _ => norm_nonneg _) (bd s)
-  refine ((norm_tsum_le_tsum_norm h).trans (h.tsum_le_tsum (bd s) summ)).trans_eq ?_
-  rw [show ∑' n,g n=(∑' n : ℕ,‖A‖^n)*‖A (b i)‖ by rw [←tsum_mul_right]]
-  rw [tsum_geometric_of_lt_one (norm_nonneg _) small]
+  exact ((norm_tsum_le_tsum_norm h).trans (h.tsum_le_tsum (bd s) summ)).trans_eq (tsum_mul_right ..)
 
 private theorem off_diagonal (s : Finset I) (A : H →L[ℂ] H) (i j : s) (n : ℕ) :
     ((schurSection b s A)^(n+2)) i j =
@@ -225,19 +235,16 @@ private theorem off_diagonal (s : Finset I) (A : H →L[ℂ] H) (i j : s) (n : �
     ContinuousLinearMap.mul_apply,schur_section_action,run]
   rfl
 
-private theorem corrected_entry (s : Finset I) (A : H →L[ℂ] H) (small : ‖A‖<1)
+private theorem corrected_entry (s : Finset I) (A : H →L[ℂ] H)
     (i j : s) :
     let a := schurSection b s A
     ((1-a)*NormedSpace.exp ℂ a) i j =
       (1 : Matrix s s ℂ) i j - inner ℂ (A.adjoint (b i)) (cutColumn b s A j) := by
   intro a
   let u := fun n : ℕ => (correctingWeight n:ℂ) • projected b s A (A (b j)) n
-  have hu : Summable u := by
-    apply ((summable_geometric_of_lt_one (norm_nonneg A) small).mul_right ‖A (b j)‖).of_norm_bounded
-    intro n
-    dsimp only [u]
-    rw [norm_smul,Complex.norm_real,Real.norm_of_nonneg (weight_bounds _).1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (weight_bounds _).2).trans (projected_bound b s A _ n)
+  have hu : Summable u :=
+    ((Real.summable_pow_div_factorial ‖A‖).mul_right ‖A (b j)‖).of_norm_bounded
+      (fun n => weighted_bound n (projected_bound b s A _ n))
   have h := (Matrix.entryLinearMap ℂ ℂ i j).toContinuousLinearMap.hasSum (correction_series a)
   have v := (innerSL ℂ (A.adjoint (b i))).hasSum hu.hasSum
   have eq : (1-(1-a)*NormedSpace.exp ℂ a) i j = inner ℂ (A.adjoint (b i)) (cutColumn b s A j) := by
@@ -253,16 +260,30 @@ private theorem corrected_entry (s : Finset I) (A : H →L[ℂ] H) (small : ‖A
 private def cutMinor (s t : Finset I) (A : H →L[ℂ] H) :=
   if t ⊆ s then (Matrix.of (fun i j : t => -inner ℂ (A.adjoint (b i)) (cutColumn b s A j))).det else 0
 
+omit [DecidableEq I] in
+/-- Absolute nuclear budget for the two factors of the exponential correction. -/
+theorem corrected_nuclear_budget (A : H →L[ℂ] H) (hA : Summable (fun i => ‖A (b i)‖^2)) :
+    Summable (fun i => ‖A.adjoint (b i)‖*‖correctionColumn b A i‖) := by
+  let K := expBudget ‖A‖
+  have K0 : 0≤K := tsum_nonneg fun n => div_nonneg (pow_nonneg (norm_nonneg _) n) (by positivity)
+  apply (((SlabKernel.square_adjoint_columns b A hA).add hA).mul_left (K/2)).of_nonneg_of_le
+    (fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  intro i
+  have hb := le_of_tendsto' (column_limit b A i).1.norm (column_limit b A i).2
+  apply (mul_le_mul_of_nonneg_left hb (norm_nonneg _)).trans
+  change ‖A.adjoint (b i)‖*(K*‖A (b i)‖)≤ K/2*(‖A.adjoint (b i)‖^2+‖A (b i)‖^2)
+  nlinarith only [mul_nonneg K0 (sq_nonneg (‖A.adjoint (b i)‖-‖A (b i)‖))]
+
 /-- The ordinary Fredholm expansion of the corrected infinite operator and
 the finite regularized determinants have the same limit. The nuclear columns
 use the actual power-series remainder of the exponential. -/
-theorem corrected_fredholm_limit (A : H →L[ℂ] H) (small : ‖A‖<1)
+theorem unrestricted_corrected_fredholm (A : H →L[ℂ] H)
     (hA : Summable (fun i => ‖A (b i)‖^2)) :
     Tendsto (fun s : Finset I => ((1-schurSection b s A)*NormedSpace.exp ℂ (schurSection b s A)).det)
       atTop (𝓝 (schurNuclearDet (fun i => A.adjoint (b i)) (correctionColumn b A))) := by
   classical
-  let K := (1-‖A‖)⁻¹
-  have K0 : 0≤K := inv_nonneg.mpr (sub_nonneg.mpr small.le)
+  let K := expBudget ‖A‖
+  have K0 : 0≤K := tsum_nonneg fun n => div_nonneg (pow_nonneg (norm_nonneg _) n) (by positivity)
   let c := fun i => ‖A.adjoint (b i)‖ * (K*‖A (b i)‖)
   have c0 (i) : 0≤c i := by dsimp only [c]; positivity
   have hAdj := SlabKernel.square_adjoint_columns b A hA
@@ -279,7 +300,7 @@ theorem corrected_fredholm_limit (A : H →L[ℂ] H) (small : ‖A‖<1)
       apply ub.trans
       rw [←Finset.prod_coe_sort t c]
       exact Finset.prod_le_prod (fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
-        (fun i _ => mul_le_mul_of_nonneg_left ((column_limit b A small i).2 s) (norm_nonneg _))
+        (fun i _ => mul_le_mul_of_nonneg_left ((column_limit b A i).2 s) (norm_nonneg _))
     · rw [norm_zero]
       exact Finset.prod_nonneg fun i _ => c0 i
   have term (t : Finset I) : Tendsto (fun s => cutMinor b s t A) atTop
@@ -287,7 +308,7 @@ theorem corrected_fredholm_limit (A : H →L[ℂ] H) (small : ‖A‖<1)
     have point : Tendsto (fun s => Matrix.of (fun i j : t => -inner ℂ (A.adjoint (b i)) (cutColumn b s A j))) atTop
         (𝓝 (Matrix.of (fun i j : t => -inner ℂ (A.adjoint (b i)) (correctionColumn b A j)))) :=
       tendsto_pi_nhds.mpr fun i => tendsto_pi_nhds.mpr fun j =>
-        (tendsto_const_nhds.inner (𝕜:=ℂ) (column_limit b A small j).1).neg
+        (tendsto_const_nhds.inner (𝕜:=ℂ) (column_limit b A j).1).neg
     apply (continuous_id.matrix_det.continuousAt.tendsto.comp point).congr'
     filter_upwards [eventually_ge_atTop t] with s hs
     exact (if_pos hs).symm
@@ -299,9 +320,17 @@ theorem corrected_fredholm_limit (A : H →L[ℂ] H) (small : ‖A‖<1)
   have eq : (1-a)*NormedSpace.exp ℂ a =
       1+Matrix.of (fun i j : s => -inner ℂ (A.adjoint (b i)) (cutColumn b s A j)) := by
     ext i j
-    simpa only [Matrix.add_apply,Matrix.of_apply,sub_eq_add_neg] using corrected_entry b s A small i j
+    simpa only [Matrix.add_apply,Matrix.of_apply,sub_eq_add_neg] using corrected_entry b s A i j
   rw [eq,schur_cut_minor_sum s (fun i j : I => -inner ℂ (A.adjoint (b i)) (cutColumn b s A j))]
   exact Finset.sum_congr rfl (fun t ht => if_pos (Finset.mem_powerset.mp ht))
+
+/-- Contractive specialization used by the logarithmic trace expansion. -/
+theorem corrected_fredholm_limit (A : H →L[ℂ] H) (small : ‖A‖<1)
+    (hA : Summable (fun i => ‖A (b i)‖^2)) :
+    Tendsto (fun s : Finset I => ((1-schurSection b s A)*NormedSpace.exp ℂ (schurSection b s A)).det)
+      atTop (𝓝 (schurNuclearDet (fun i => A.adjoint (b i)) (correctionColumn b A))) := by
+  have _ := small
+  exact unrestricted_corrected_fredholm b A hA
 
 theorem corrected_fredholm_log (A : H →L[ℂ] H) (small : ‖A‖<1)
     (hA : Summable (fun i => ‖A (b i)‖^2)) :
@@ -314,7 +343,7 @@ omit [DecidableEq I] in
 /-- These nuclear columns represent the correction of the infinite operator
 itself. In particular its full matrix, before taking any determinant, is the
 identity minus the product with the Hilbert–Schmidt left factor. -/
-theorem full_corrected_operator_entry (A : H →L[ℂ] H) (small : ‖A‖<1) (i j : I) :
+theorem unrestricted_corrected_entry (A : H →L[ℂ] H) (i j : I) :
     inner ℂ (b i) (((1-A)*NormedSpace.exp ℂ A) (b j)) =
       inner ℂ (b i) (b j) - inner ℂ (A.adjoint (b i)) (correctionColumn b A j) := by
   let u := fun n : ℕ => (correctingWeight n:ℂ) • ((A^n) (A (b j)))
@@ -324,12 +353,9 @@ theorem full_corrected_operator_entry (A : H →L[ℂ] H) (small : ‖A‖<1) (i
     | succ n ih =>
       rw [pow_succ',ContinuousLinearMap.mul_apply]
       exact (A.le_opNorm _).trans ((mul_le_mul_of_nonneg_left ih (norm_nonneg _)).trans_eq (by rw [pow_succ']; ring))
-  have hu : Summable u := by
-    apply ((summable_geometric_of_lt_one (norm_nonneg _) small).mul_right ‖A (b j)‖).of_norm_bounded
-    intro n
-    dsimp only [u]
-    rw [norm_smul,Complex.norm_real,Real.norm_of_nonneg (weight_bounds n).1]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (weight_bounds _).2).trans (ub n)
+  have hu : Summable u :=
+    ((Real.summable_pow_div_factorial ‖A‖).mul_right ‖A (b j)‖).of_norm_bounded
+      (fun n => weighted_bound n (ub n))
   have sum := ((ContinuousLinearMap.apply ℂ H (b j)).hasSum (correction_series A))
   have eq : (1-(1-A)*NormedSpace.exp ℂ A) (b j) = A (correctionColumn b A j) := by
     apply sum.unique
@@ -344,6 +370,13 @@ theorem full_corrected_operator_entry (A : H →L[ℂ] H) (small : ‖A‖<1) (i
   rw [ContinuousLinearMap.adjoint_inner_left]
   linear_combination -act
 
+
+omit [DecidableEq I] in
+theorem full_corrected_operator_entry (A : H →L[ℂ] H) (small : ‖A‖<1) (i j : I) :
+    inner ℂ (b i) (((1-A)*NormedSpace.exp ℂ A) (b j)) =
+      inner ℂ (b i) (b j) - inner ℂ (A.adjoint (b i)) (correctionColumn b A j) := by
+  have _ := small
+  exact unrestricted_corrected_entry b A i j
 
 omit [CompleteSpace H] [DecidableEq I] in
 private theorem projected_filter {J : Type*} {l : Filter J} {s : J → Finset I}

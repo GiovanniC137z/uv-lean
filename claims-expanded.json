@@ -907,10 +907,18 @@
         "UV.WilsonCharge.corrected_section_det",
         "UV.WilsonCharge.sample_weight_measurable",
         "UV.WilsonCharge.measured_weight_limit",
-        "UV.WilsonCharge.measured_partition"
+        "UV.WilsonCharge.measured_partition",
+        "UV.WilsonSoft.corrected_nuclear_budget",
+        "UV.WilsonSoft.unrestricted_corrected_fredholm",
+        "UV.WilsonSoft.unrestricted_corrected_entry",
+        "UV.WilsonCharge.full_matrix_entry",
+        "UV.WilsonCharge.full_matrix_hilbert_schmidt",
+        "UV.WilsonCharge.full_corrected_factors",
+        "UV.WilsonCharge.measured_kernel_square",
+        "UV.WilsonCharge.measured_fredholm_limit"
       ],
       "lean_projects": {},
-      "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified. At g=1 and zero photon coupling the off-diagonal first trace times the finite products of positive four-component mode det₂ factors converges. The limit has finite positive normalization for every probability law on the allowed common lengths. At every finite charged Fourier-spin cutoff and real electric charge, the literal Wilson interval reverses into the translated negative forward interval. The two L² transports are inverse isometries and their compressions are adjoint contractions. Chirality and the mass gap give a strictly positive determinant of the compressed physical matrix and a resolvent bound 1/m for 0 ≤ g ≤ 1. The relative block agrees entry by entry with the marked Wilson matrix. Both its finite first trace and the displaced restored trace are real, giving a strictly positive trace-restored cutoff weight. For mode-mixing backgrounds, the measured physical hop has operator norm at most 4(1+w), and the joint square sum of the relative Fourier entries is bounded independently of the field. At every real electric charge and 0 ≤ g ≤ 1 the trace-restored determinants converge along the net of all charged Fourier cutoffs. Both the finite weights and their common real limit lie between two strictly positive constants depending only on m and w. For any joint probability law of the four lengths in [1,2] and measurable, adjoint-paired unit phases, the limiting weight is measurable, its partition is strictly positive and finite, and the integrated cutoff weights converge to that partition. Each corrected finite-section determinant equals det((I+X)exp(−X)). The infinite trace-class Fredholm identification and the construction of the joint interval process directly from the prescribed depth-dependent Gaussian covariance are separate proof obligations.",
+      "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified. At g=1 and zero photon coupling the off-diagonal first trace times the finite products of positive four-component mode det₂ factors converges. The limit has finite positive normalization for every probability law on the allowed common lengths. At every finite charged Fourier-spin cutoff and real electric charge, the literal Wilson interval reverses into the translated negative forward interval. The two L² transports are inverse isometries and their compressions are adjoint contractions. Chirality and the mass gap give a strictly positive determinant of the compressed physical matrix and a resolvent bound 1/m for 0 ≤ g ≤ 1. The relative block agrees entry by entry with the marked Wilson matrix. Both its finite first trace and the displaced restored trace are real, giving a strictly positive trace-restored cutoff weight. For mode-mixing backgrounds, the measured physical hop has operator norm at most 4(1+w), and the joint square sum of the relative Fourier entries is bounded independently of the field. At every real electric charge and 0 ≤ g ≤ 1 the trace-restored determinants converge along the net of all charged Fourier cutoffs. Both the finite weights and their common real limit lie between two strictly positive constants depending only on m and w. For any joint probability law of the four lengths in [1,2] and measurable, adjoint-paired unit phases, the limiting weight is measurable, its partition is strictly positive and finite, and the integrated cutoff weights converge to that partition. Each corrected finite-section determinant equals det((I+X)exp(−X)). The full Fourier-spin Hilbert–Schmidt operator has the exact physical matrix entries. Lean identifies its Galerkin determinant with the ordinary Fredholm series of its nuclear exponential correction (I+X)exp(−X) at arbitrary norm. Construction of the jointly measurable interval process directly from the specified conditional Gaussian covariance remains open.",
       "statement_change": "new"
     },
     {
@@ -11059,7 +11067,7 @@
     {
       "label": "eq:uvpeW-relative-det",
       "source_line": 4791,
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.wilson_free_hop_trace",
         "UV.wilson_free_relative_det",
@@ -11078,9 +11086,17 @@
         "UV.WilsonCharge.physical_infinite_square",
         "UV.WilsonCharge.physical_det_limit",
         "UV.WilsonCharge.physical_full_positive",
-        "UV.WilsonCharge.measured_partition"
+        "UV.WilsonCharge.measured_partition",
+        "UV.WilsonSoft.corrected_nuclear_budget",
+        "UV.WilsonSoft.unrestricted_corrected_fredholm",
+        "UV.WilsonSoft.unrestricted_corrected_entry",
+        "UV.WilsonCharge.full_matrix_entry",
+        "UV.WilsonCharge.full_matrix_hilbert_schmidt",
+        "UV.WilsonCharge.full_corrected_factors",
+        "UV.WilsonCharge.measured_kernel_square",
+        "UV.WilsonCharge.measured_fredholm_limit"
       ],
-      "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. For a mode-mixing background the restored first trace multiplies the limit of the actual determinants det((I+gA_S)exp(−gA_S)) over all finite charged mode sets S. This Hilbert–Schmidt continuous extension is independent of the exhaustion, has a strictly positive real value for physical paired phases and 0 ≤ g ≤ 1, and can be integrated over a joint probability preparation. Identification with the infinite trace-class Fredholm determinant of the corrected operator remains open."
+      "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. For a mode-mixing background the restored first trace multiplies the limit of the actual determinants det((I+gA_S)exp(−gA_S)) over all finite charged mode sets S. This Hilbert–Schmidt continuous extension is independent of the exhaustion, has a strictly positive real value for physical paired phases and 0 ≤ g ≤ 1, and can be integrated over a joint probability preparation. For the resulting full Hilbert–Schmidt operator X on Fourier-spin ℓ², Lean identifies the common limit with the ordinary Fredholm series of (I+X)exp(−X). It proves the exact operator entries, a summable nuclear factorization and convergence over all Fourier-spin cutoffs at arbitrary norm. This proves the displayed relative-determinant formula on the specified compact Wilson chart."
     },
     {
       "label": "eq:g5W-exact-free",

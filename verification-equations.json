@@ -1459,7 +1459,7 @@
     "scope": "At each allowed length, the inverse and its difference from the reference inverse obey the pointwise estimates at every charged momentum. For the four common lengths Lean constructs a periodic reciprocal window, sums the original eight signed spin hops, and identifies their absolutely convergent series with the physical hop on [1,2]⁴. For a common coefficient budget B and positive pₖ≥2B the actual Haar Fourier coefficient norms sum to at most 2/pₖ for the inverse and 2B/pₖ² for the remainder. Lean proves the exceptional set is finite for m>0 and w≥0. The uniform Wiener estimate for the inverse on that finite set remains open."
   },
   "eq:uvpeW-relative-det": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.wilson_free_hop_trace",
       "UV.wilson_free_relative_det",
@@ -1478,9 +1478,17 @@
       "UV.WilsonCharge.physical_infinite_square",
       "UV.WilsonCharge.physical_det_limit",
       "UV.WilsonCharge.physical_full_positive",
-      "UV.WilsonCharge.measured_partition"
+      "UV.WilsonCharge.measured_partition",
+      "UV.WilsonSoft.corrected_nuclear_budget",
+      "UV.WilsonSoft.unrestricted_corrected_fredholm",
+      "UV.WilsonSoft.unrestricted_corrected_entry",
+      "UV.WilsonCharge.full_matrix_entry",
+      "UV.WilsonCharge.full_matrix_hilbert_schmidt",
+      "UV.WilsonCharge.full_corrected_factors",
+      "UV.WilsonCharge.measured_kernel_square",
+      "UV.WilsonCharge.measured_fredholm_limit"
     ],
-    "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. For a mode-mixing background the restored first trace multiplies the limit of the actual determinants det((I+gA_S)exp(−gA_S)) over all finite charged mode sets S. This Hilbert–Schmidt continuous extension is independent of the exhaustion, has a strictly positive real value for physical paired phases and 0 ≤ g ≤ 1, and can be integrated over a joint probability preparation. Identification with the infinite trace-class Fredholm determinant of the corrected operator remains open."
+    "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. For a mode-mixing background the restored first trace multiplies the limit of the actual determinants det((I+gA_S)exp(−gA_S)) over all finite charged mode sets S. This Hilbert–Schmidt continuous extension is independent of the exhaustion, has a strictly positive real value for physical paired phases and 0 ≤ g ≤ 1, and can be integrated over a joint probability preparation. For the resulting full Hilbert–Schmidt operator X on Fourier-spin ℓ², Lean identifies the common limit with the ordinary Fredholm series of (I+X)exp(−X). It proves the exact operator entries, a summable nuclear factorization and convergence over all Fourier-spin cutoffs at arbitrary norm. This proves the displayed relative-determinant formula on the specified compact Wilson chart."
   },
   "eq:seven-radial-critical-uv": {
     "status": "partial",

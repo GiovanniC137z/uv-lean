@@ -13,17 +13,16 @@ private theorem arg_phase {z : ℂ} (unit : ‖z‖=1) : phaseMark 0 1 (-z.arg)=
   change (-I*((-z.arg:ℝ):ℂ))^0*Complex.exp ((1:ℂ)*(-I*((-z.arg:ℝ):ℂ)))=z
   simpa [unit,mul_comm I] using norm_mul_exp_arg_mul_I z
 
-/-- Cutoff removal uses only the two oriented unit phases. A bounded
-argument of the forward phase supplies an L² representative at fixed
-charge, while the backward argument is taken along the reversed hop. -/
-theorem measured_weight_limit {m w g : ℝ} (hm : 0<m) (hw : 0≤w) (hg : g∈Set.Icc (0:ℝ) 1)
-    (h : Fin 4→ℝ) (hh : ∀ j,h j∈Set.Icc (1:ℝ) 2) (F : Fin 4→Bool→Torus→ℂ)
-    (hF : ∀ j, Measurable (F j true)) (unit : ∀ j x, ‖F j true x‖=1)
+/-- Choose a bounded argument for each forward phase and transport its
+negative for the reverse phase. No moment condition on the original
+unwrapped interval is needed for the undifferentiated determinant. -/
+theorem bounded_phase_lift (h : Fin 4→ℝ) (F : Fin 4→Bool→Torus→ℂ)
+    (hF : ∀ j,Measurable (F j true)) (unit : ∀ j x,‖F j true x‖=1)
     (rev : ∀ j x,F j false x=conj (F j true (x-wilsonAxisDisplacement j (h j)))) :
-    ∃ W : ℝ, Tendsto (fun s => sampleWeight s m w g h F) atTop (𝓝 (W:ℂ)) ∧
-      weightLower m w≤W ∧ W≤weightUpper m w ∧ ∀ s,
-      (sampleWeight s m w g h F).im=0 ∧ weightLower m w≤(sampleWeight s m w g h F).re ∧
-      (sampleWeight s m w g h F).re≤weightUpper m w := by
+    ∃ Y : Fin 4→Bool→Torus→ℝ, (∀ j b, Measurable (Y j b)) ∧
+      (∀ j b (n : ℕ),MemLp (fun x => |Y j b x|^n) 2 M) ∧
+      (∀ j x,Y j false x= -Y j true (x-wilsonAxisDisplacement j (h j))) ∧
+      (fun j b x => phaseMark 0 1 (Y j b x))=F := by
   let Y (j : Fin 4) (b : Bool) (x : Torus) : ℝ := if b then -(F j true x).arg
     else (F j true (x-wilsonAxisDisplacement j (h j))).arg
   have hy (j b) : Measurable (Y j b) := by
@@ -44,6 +43,20 @@ theorem measured_weight_limit {m w g : ℝ} (hm : 0<m) (hw : 0≤w) (hg : g∈Se
       exact congrArg conj (arg_phase (unit j _))
     · exact arg_phase (unit j x)
   have lift_eq : (fun j b x => phaseMark 0 1 (Y j b x))=F := funext fun j => funext fun b => funext (phase j b)
+  exact ⟨Y,hy,moments,reverse,lift_eq⟩
+
+/-- Cutoff removal uses only the two oriented unit phases. A bounded
+argument of the forward phase supplies an L² representative at fixed
+charge, while the backward argument is taken along the reversed hop. -/
+theorem measured_weight_limit {m w g : ℝ} (hm : 0<m) (hw : 0≤w) (hg : g∈Set.Icc (0:ℝ) 1)
+    (h : Fin 4→ℝ) (hh : ∀ j,h j∈Set.Icc (1:ℝ) 2) (F : Fin 4→Bool→Torus→ℂ)
+    (hF : ∀ j, Measurable (F j true)) (unit : ∀ j x, ‖F j true x‖=1)
+    (rev : ∀ j x,F j false x=conj (F j true (x-wilsonAxisDisplacement j (h j)))) :
+    ∃ W : ℝ, Tendsto (fun s => sampleWeight s m w g h F) atTop (𝓝 (W:ℂ)) ∧
+      weightLower m w≤W ∧ W≤weightUpper m w ∧ ∀ s,
+      (sampleWeight s m w g h F).im=0 ∧ weightLower m w≤(sampleWeight s m w g h F).re ∧
+      (sampleWeight s m w g h F).re≤weightUpper m w := by
+  obtain ⟨Y,hy,moments,reverse,lift_eq⟩ := bounded_phase_lift h F hF unit rev
   obtain ⟨W,hW,hl,hu⟩ := physical_full_positive hm hw hg h hy moments reverse hh 1
   refine ⟨W,?_,hl,hu,?_⟩
   · apply hW.congr
