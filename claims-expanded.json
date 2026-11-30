@@ -2800,10 +2800,12 @@
       "lean": [
         "UV.MovingChargedDepth.radial_cost",
         "UV.MovingChargedDepth.moving_cost",
-        "UV.MovingChargedDepth.quartic_moving_cost"
+        "UV.MovingChargedDepth.quartic_moving_cost",
+        "UV.MovingChargedDepth.directed_interval_parseval",
+        "UV.MovingChargedDepth.coulomb_interval_pair"
       ],
       "lean_projects": {},
-      "scope": "Proves the exponential occupation estimate for a measurable trajectory with the actual nonzero-angular lowest quartic radial marginal. The joint electromagnetic ordered graph bounds, the time-sliced interacting transfer, and its ground-state path representation remain open.",
+      "scope": "Proves the exponential occupation estimate for a measurable trajectory with the actual nonzero-angular lowest quartic radial marginal. On the selected plane, proves the absolute Coulomb end-pair bound for the actual directed finite-interval Fourier integrals at arbitrary measurable moving depth, with coefficient π, including coincident, reversed and zero-length intervals. The joint electromagnetic ordered graph bounds, the time-sliced interacting transfer, and its ground-state path representation remain open.",
       "statement_change": "new"
     },
     {

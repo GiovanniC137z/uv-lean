@@ -1356,3 +1356,4 @@ import UV.HeatLinkProbedVacuum
 import UV.HeatLinkShiftedVacuum
 import UV.InvariantMassSpectator
 import UV.MovingDepthCost
+import UV.MovingIntervalFourier
