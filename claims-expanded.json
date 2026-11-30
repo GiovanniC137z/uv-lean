@@ -3544,10 +3544,23 @@
       "title_tex": "A spectral test of the optically calibrated spinor",
       "source_line": 22722,
       "statement_tex": "Use the degree-one optical spinor with nonzero velocity $v$,\nthe scalar phase $e^{i\\ell\\theta}$ at pair creation and its adjoint\nat annihilation. The integer $\\ell$ may vanish. Use the neutral\nnormal ground state and the onsite Fock vacuum for the free\nstationary preparation. Write $g$ for the multiplier of the whole\nspatial hopping term and $e$ for the electric coupling. In the\nseparated-time autocorrelation of the transverse matter current,\nthe complete coefficient of $g^2 e^2$ has a positive spectral atom at\n\\[\n E_* =2m+\\lambda_\\ell-\\lambda_0\n\\]\nat every nonzero spatial momentum $P$. Here $\\lambda_j$ is the\nground energy of the radial generator in angular sector $j$.\nIn particular this coefficient has support outside the forward\ncone for $|P|>E_*$. The statement holds for the continuum spatial\ncoefficient per unit volume as well as for the allowed box momenta.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.OpticalCurrentCone.mark_derivative",
+        "UV.OpticalCurrentCone.transition_square",
+        "UV.OpticalCurrentCone.positive_projected_band",
+        "UV.OpticalCurrentCone.projected_spectral_atom",
+        "UV.OpticalCurrentCone.calibrated_overlap",
+        "UV.OpticalCurrentCone.regular_neutral_bound",
+        "UV.OpticalCurrentCone.neutral_profile_normalized",
+        "UV.OpticalCurrentCone.calibrated_neutral_atom",
+        "UV.OpticalCurrentCone.calibrated_neutral_box",
+        "UV.OpticalCurrentCone.angular_ground_selection",
+        "UV.OpticalCurrentCone.calibrated_angular_band",
+        "UV.OpticalCurrentCone.diagonal_band_atom"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The first derivative of the degree-one spatial symbol with the manuscript's unit transverse probe, the exact opposite-band Dirac trace, the common positive quartic radial overlap and the straight chord average give a nonzero projected transition at k=0 and on a continuum ball. At τ=κ r^(2/3), a=√τ, its squared weight is absolutely integrable on all relative momenta and summable on the full box lattice. The explicit normalized neutral Dirichlet eigenfunction gives a positive projected spectral atom at 2m in both cases. For any angular character and positive chosen final radial ground function of finite quartic norm, the same projection gives positive weight at 2m+λℓ−λ₀, outside the forward cone whenever |P| exceeds this energy. Additional positive diagonal bands retain the atom. Construction of all charged angular ground eigenpairs for the singular radial generator and identification of this spectral sum with the complete separated g²e² coefficient of the filled-vacuum source remain open.",
       "statement_change": "new"
     },
     {

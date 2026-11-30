@@ -1418,6 +1418,7 @@ import UV.HeatMaxwellTorusCurvature
 import UV.HeatMaxwellWindingEstimate
 import UV.NativePartnerOscillator
 import UV.NativeBoundarySourceVariation
+import UV.OpticalCurrentBox
 import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction

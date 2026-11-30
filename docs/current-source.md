@@ -140,7 +140,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | partial |
 | [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | pending |
 | [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | partial |
-| [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | pending |
+| [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | partial |
 | [prop:omega-locality-uv](../paper/current/UV.tex#L23090) | verified |
 | [prop:carrier-flight-uv](../paper/current/UV.tex#L23206) | pending |
 | [prop:carrier-blocked-uv](../paper/current/UV.tex#L23326) | partial |

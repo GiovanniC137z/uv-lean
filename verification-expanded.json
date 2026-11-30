@@ -3752,5 +3752,23 @@
       "UV.HeatMaxwell.sampled_native_soft_limit"
     ],
     "scope": "On the fixed Euclidean plane the two zero-transfer derivatives of the full bare one-loop heat-link bubble plus contact can be taken under the entire charged torus sum. Its normalized curvature converges for all positive masses and widths to the strictly positive continuum coefficient in the given orthogonal unit test. For a translated soft ball the normalized lattice count is bounded by (2ε+d)⁴ at reciprocal spacing d uniformly in the translation. Under a uniform exponential bound on individual nonzero Fourier images, the full winding remainder decays exponentially with the box radius, including bounded periodic or antiperiodic phases. A finite-transfer error of that size vanishes after division by |p|² for |p|≥1/R, yielding the native soft limit with both harmonic readouts. Proving the Fourier image bound and Poisson identity for all marked physical charged vertices, and matching and taking the simultaneous external limit for all proper photon graphs, remain open. Curvature is taken at zero transfer before the thermodynamic limit in the unconditional one-loop result."
+  },
+  "prop:omega-current-cone-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.OpticalCurrentCone.mark_derivative",
+      "UV.OpticalCurrentCone.transition_square",
+      "UV.OpticalCurrentCone.positive_projected_band",
+      "UV.OpticalCurrentCone.projected_spectral_atom",
+      "UV.OpticalCurrentCone.calibrated_overlap",
+      "UV.OpticalCurrentCone.regular_neutral_bound",
+      "UV.OpticalCurrentCone.neutral_profile_normalized",
+      "UV.OpticalCurrentCone.calibrated_neutral_atom",
+      "UV.OpticalCurrentCone.calibrated_neutral_box",
+      "UV.OpticalCurrentCone.angular_ground_selection",
+      "UV.OpticalCurrentCone.calibrated_angular_band",
+      "UV.OpticalCurrentCone.diagonal_band_atom"
+    ],
+    "scope": "The first derivative of the degree-one spatial symbol with the manuscript's unit transverse probe, the exact opposite-band Dirac trace, the common positive quartic radial overlap and the straight chord average give a nonzero projected transition at k=0 and on a continuum ball. At τ=κ r^(2/3), a=√τ, its squared weight is absolutely integrable on all relative momenta and summable on the full box lattice. The explicit normalized neutral Dirichlet eigenfunction gives a positive projected spectral atom at 2m in both cases. For any angular character and positive chosen final radial ground function of finite quartic norm, the same projection gives positive weight at 2m+λℓ−λ₀, outside the forward cone whenever |P| exceeds this energy. Additional positive diagonal bands retain the atom. Construction of all charged angular ground eigenpairs for the singular radial generator and identification of this spectral sum with the complete separated g²e² coefficient of the filled-vacuum source remain open."
   }
 }
