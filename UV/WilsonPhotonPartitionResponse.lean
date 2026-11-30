@@ -1,5 +1,5 @@
 import UV.WilsonChargeWeightBudget
-import Mathlib.Analysis.Calculus.ParametricIntegral
+import UV.WilsonChargeAveragedDerivatives
 
 /-! Differentiation of the positive charged finite-volume partition after
 removing its charged Fourier cutoff and preparing its common return. -/
@@ -8,17 +8,6 @@ namespace UV.WilsonCharge
 open MeasureTheory Filter Set Matrix Real Finset UV.ExtendCurvaturePotential UV.FurtherCurvatureShell
 open scoped Topology ComplexConjugate ENNReal
 private abbrev M := normalizedTorusVolume
-
-private theorem response_measurable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {W : ℝ→Ω→ℝ} (hW : ∀ e,Measurable (W e))
-    (df : ∀ᵐ y ∂μ,∀ e,DifferentiableAt ℝ (fun v => W v y) e) (e : ℝ) :
-    AEStronglyMeasurable (fun y => deriv (fun v => W v y) e) μ := by
-  let δ (n : ℕ) : ℝ := 1/(n+1)
-  have lim : Tendsto δ atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.mpr
-    ⟨tendsto_one_div_add_atTop_nhds_zero_nat,.of_forall fun n => by change 0<1/((n:ℝ)+1); positivity⟩
-  apply aestronglyMeasurable_of_tendsto_ae (u:=atTop) (f:=fun n y => (δ n)⁻¹ • (W (e+δ n) y-W e y))
-  · exact fun n => (((hW (e+δ n)).sub (hW e)).const_mul (δ n)⁻¹).aestronglyMeasurable
-  · exact df.mono fun _ d => (d e).hasDerivAt.tendsto_slope_zero_right.comp lim
 
 /-- The Gaussian expectation of the sample charge response is the
 derivative of the positive partition at every real charge. The same
@@ -92,7 +81,7 @@ theorem marked_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0�
   intro e
   exact hasDerivAt_integral_of_dominated_loc_of_deriv_le (by norm_num : (0:ℝ)<1)
     (.of_forall fun v => (measW v).aestronglyMeasurable) (intW e)
-    (response_measurable measW df e) (localResult.mono fun y hy v _ => (hy v).2.2)
+    (derivative_measurable (fun v => (measW v).aestronglyMeasurable) df e) (localResult.mono fun y hy v _ => (hy v).2.2)
     intAll (df.mono fun y hy v _ => (hy v).hasDerivAt)
 
 end UV.WilsonCharge

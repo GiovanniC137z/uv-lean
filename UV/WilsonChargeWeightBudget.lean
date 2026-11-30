@@ -51,6 +51,48 @@ private theorem uniform_trace_slot (m w : ℝ) : ∃ C : ℝ,0≤C ∧ ∀ l∈I
     (-2*w/(m+4*w))*wilsonDisplacedKernel l by ring,abs_mul]
   exact mul_le_mul_of_nonneg_left ((hK l hl).trans (le_max_right ..)) (abs_nonneg _)
 
+def sumB (B : Fin 4→Bool→ℝ) := ∑ j,(B j true+B j false)
+
+theorem charge_mark_majorants (m w g : ℝ) :
+    ∃ C : ℝ,0≤C ∧ ∀ (h : Fin 4→ℝ), (∀ j,h j∈Icc (1:ℝ) 2) →
+      ∀ {X : Fin 4→Bool→Torus→ℝ} (meas : ∀ j b,Measurable (X j b))
+        (mom : ∀ j b (n : ℕ),MemLp (fun x => |X j b x|^n) 2 M) (e : ℝ),
+      let A := chargeKernelMark m w g h meas mom
+      let t := chargeTraceMark m w g h X
+      ∀ (n : ℕ) (B : Fin 4→Bool→ℝ),
+        (∀ j b,‖phaseLp (meas j b) (mom j b) n e‖≤B j b) →
+        (∀ j b,‖∫ x,phaseMark n e (X j b x) ∂M‖≤B j b) →
+        ‖A n e‖≤C*sumB B ∧ ‖t n e‖≤C*sumB B := by
+  obtain ⟨K,hK,hHop⟩ := uniform_fourier_leg m w
+  obtain ⟨T,hT,hTr⟩ := uniform_trace_slot m w
+  let D := max K T
+  let C := |g| *D
+  have hD : 0≤D := hK.trans (le_max_left ..)
+  refine ⟨C,mul_nonneg (abs_nonneg _) hD,?_⟩
+  intro h hh X meas mom e A t n B hb hm
+  have hk (j : Fin 4) (b : Bool) (a : ℝ) :
+      ‖fourierLeg m w j a (wilsonVisitSpin j (if b then 1 else -1) (h j) w)
+        (phaseLp (meas j b) (mom j b) n e)‖≤ D*B j b :=
+    (hHop j b _ (hh j) a _).trans (mul_le_mul (le_max_left ..) (hb j b) (norm_nonneg _) hD)
+  have kt (j : Fin 4) : ‖((-2*w*wilsonDisplacedKernel (h j)/(m+4*w):ℝ):ℂ)‖≤D :=
+    (hTr _ (hh j)).trans (le_max_right ..)
+  have sumle (f : Fin 4→ℝ) (hhf : ∀ j,f j≤D*(B j true+B j false)) : (∑ j,f j)≤D*sumB B := by
+    simpa only [sumB,mul_sum] using sum_le_sum (fun j _ => hhf j)
+  constructor
+  · rw [show ‖A n e‖=|g| *‖physicalMarkHS m w h (fun j b => phaseLp (meas j b) (mom j b) n e)‖ by simp only [A,chargeKernelMark,norm_smul,Complex.norm_real,Real.norm_eq_abs],
+        show C*sumB B=|g| *(D*sumB B) by dsimp [C]; ring]
+    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+    apply (norm_sum_le _ _).trans (sumle _ _)
+    intro j
+    exact (norm_add_le ..).trans ((add_le_add (hk j true _) (hk j false _)).trans_eq (mul_add ..).symm)
+  · rw [show ‖t n e‖=|g| *‖wilsonFirstWeight m w h (fun j b x => phaseMark n e (X j b x))‖ by simp [t,chargeTraceMark],
+        show C*sumB B=|g| *(D*sumB B) by dsimp [C]; ring]
+    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+    apply (norm_sum_le _ _).trans (sumle _ _)
+    intro j
+    rw [norm_mul]
+    exact mul_le_mul (kt j) ((norm_add_le ..).trans (add_le_add (hm j true) (hm j false))) (norm_nonneg _) hD
+
 private theorem uniform_marks (m w g : ℝ) :
     ∃ C : ℝ,0≤C ∧ ∀ (h : Fin 4→ℝ), (∀ j,h j∈Icc (1:ℝ) 2) →
       ∀ {X : Fin 4→Bool→Torus→ℝ} (meas : ∀ j b,Measurable (X j b))
@@ -58,43 +100,12 @@ private theorem uniform_marks (m w g : ℝ) :
       let A := chargeKernelMark m w g h meas mom
       let t := chargeTraceMark m w g h X
       ‖A 0 e‖ ≤ 8*C ∧ ‖t 0 e‖≤8*C ∧ ‖A 1 e‖≤C*intervalSize X ∧ ‖t 1 e‖≤C*intervalSize X := by
-  obtain ⟨K,hK,hHop⟩ := uniform_fourier_leg m w
-  obtain ⟨T,hT,hTr⟩ := uniform_trace_slot m w
-  let D := max K T
-  let C := |g| *D
-  have hD : 0≤D := hK.trans (le_max_left ..)
-  refine ⟨C,mul_nonneg (abs_nonneg _) hD,?_⟩
+  obtain ⟨C,hC,gen⟩ := charge_mark_majorants m w g
+  refine ⟨C,hC,?_⟩
   intro h hh X meas mom e A t
-  let sumB := fun (B : Fin 4→Bool→ℝ) => ∑ j,(B j true+B j false)
-  have gen (n : ℕ) (B : Fin 4→Bool→ℝ)
-      (hb : ∀ j b,‖phaseLp (meas j b) (mom j b) n e‖≤B j b)
-      (hm : ∀ j b,‖∫ x,phaseMark n e (X j b x) ∂M‖≤B j b) :
-      ‖A n e‖≤C*sumB B ∧ ‖t n e‖≤C*sumB B := by
-    have hk (j : Fin 4) (b : Bool) (a : ℝ) :
-        ‖fourierLeg m w j a (wilsonVisitSpin j (if b then 1 else -1) (h j) w)
-          (phaseLp (meas j b) (mom j b) n e)‖≤ D*B j b :=
-      (hHop j b _ (hh j) a _).trans (mul_le_mul (le_max_left ..) (hb j b) (norm_nonneg _) hD)
-    have kt (j : Fin 4) : ‖((-2*w*wilsonDisplacedKernel (h j)/(m+4*w):ℝ):ℂ)‖≤D :=
-      (hTr _ (hh j)).trans (le_max_right ..)
-    have sumle (f : Fin 4→ℝ) (hhf : ∀ j,f j≤D*(B j true+B j false)) : (∑ j,f j)≤D*sumB B := by
-      simpa only [sumB,mul_sum] using sum_le_sum (fun j _ => hhf j)
-    constructor
-    · rw [show ‖A n e‖=|g| *‖physicalMarkHS m w h (fun j b => phaseLp (meas j b) (mom j b) n e)‖ by simp only [A,chargeKernelMark,norm_smul,Complex.norm_real,Real.norm_eq_abs],
-          show C*sumB B=|g| *(D*sumB B) by dsimp [C]; ring]
-      apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-      apply (norm_sum_le _ _).trans (sumle _ _)
-      intro j
-      exact (norm_add_le ..).trans ((add_le_add (hk j true _) (hk j false _)).trans_eq (mul_add ..).symm)
-    · rw [show ‖t n e‖=|g| *‖wilsonFirstWeight m w h (fun j b x => phaseMark n e (X j b x))‖ by simp [t,chargeTraceMark],
-          show C*sumB B=|g| *(D*sumB B) by dsimp [C]; ring]
-      apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-      apply (norm_sum_le _ _).trans (sumle _ _)
-      intro j
-      rw [norm_mul]
-      exact mul_le_mul (kt j) ((norm_add_le ..).trans (add_le_add (hm j true) (hm j false))) (norm_nonneg _) hD
-  have z := gen 0 (fun _ _ => 1) (fun j b => (slot_marks (meas j b) (mom j b) e).1)
+  have z := gen h hh meas mom e 0 (fun _ _ => 1) (fun j b => (slot_marks (meas j b) (mom j b) e).1)
     (fun j b => (slot_marks (meas j b) (mom j b) e).2.1)
-  have o := gen 1 (fun j b => slotSize (X j b)) (fun j b => (slot_marks (meas j b) (mom j b) e).2.2.1)
+  have o := gen h hh meas mom e 1 (fun j b => slotSize (X j b)) (fun j b => (slot_marks (meas j b) (mom j b) e).2.2.1)
     (fun j b => (slot_marks (meas j b) (mom j b) e).2.2.2)
   have sz : sumB (fun _ _ => 1)=8 := by norm_num [sumB,Fin.sum_univ_succ]
   rw [sz,mul_comm C 8] at z

@@ -8,7 +8,7 @@ open Matrix Finset Filter Real Metric Set
 open scoped ENNReal Topology Matrix.Norms.Frobenius
 variable {I : Type*} [DecidableEq I]
 
-private def entryFunctional (i j : I) : HSKernel I→L[ℂ]ℂ :=
+def entryFunctional (i j : I) : HSKernel I→L[ℂ]ℂ :=
   LinearMap.mkContinuous
     ({toFun := fun a => matrixEntry a i j, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl} : HSKernel I→ₗ[ℂ]ℂ)
     1 (fun a => (lp.norm_apply_le_norm (by norm_num : (2:ℝ≥0∞)≠0) a (i,j)).trans_eq (one_mul _).symm)

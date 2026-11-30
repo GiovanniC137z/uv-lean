@@ -472,12 +472,11 @@ theorem varying_regularized_sections {J : Type*} {l : Filter J} {s : J → Finse
   exact (sc.of_nonneg_of_le (fun n => norm_nonneg (f j n)) hb).of_norm
 
 
-omit [DecidableEq I] in
-theorem locally_uniform_of_joint {Z : Type*} [TopologicalSpace Z]
-    {U : Set Z} {F : Finset I → Z → ℂ} {G : Z → ℂ}
-    (point : ∀ z∈U, Tendsto (fun s => F s z) atTop (𝓝 (G z)))
-    (joint : ∀ z∈U, Tendsto (fun p : Finset I × Z => F p.1 p.2) (atTop ×ˢ 𝓝[U] z) (𝓝 (G z))) :
-    TendstoLocallyUniformlyOn F G atTop U := by
+theorem locally_uniform_of_joint {J Z : Type*} [TopologicalSpace Z] {l : Filter J} [NeBot l]
+    {U : Set Z} {F : J → Z → ℂ} {G : Z → ℂ}
+    (point : ∀ z∈U, Tendsto (fun s => F s z) l (𝓝 (G z)))
+    (joint : ∀ z∈U, Tendsto (fun p : J × Z => F p.1 p.2) (l ×ˢ 𝓝[U] z) (𝓝 (G z))) :
+    TendstoLocallyUniformlyOn F G l U := by
   intro u hu z hz
   obtain ⟨ε,hε,ent⟩ := Metric.mem_uniformity_dist.mp hu
   have near := Metric.tendsto_nhds.mp (joint z hz) (ε/3) (by positivity)

@@ -31,7 +31,7 @@ theorem charge_weight_entry (e : ℝ) :
   rfl
 
 include meas mom in
-private theorem trace_derivative (n : ℕ) (e : ℝ) :
+theorem trace_derivative (n : ℕ) (e : ℝ) :
     HasDerivAt (chargeTraceMark m w g h X n) (chargeTraceMark m w g h X (n+1) e) e :=
   (restored_trace_derivative m w h X meas (fun j b k => (mom j b k).mono_exponent (by norm_num)) n e).const_mul _
 
