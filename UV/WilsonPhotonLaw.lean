@@ -12,20 +12,35 @@ abbrev PhotonSample := PhotonHilbert→ℝ
 abbrev WilsonGeometry := VisitDepth × (Fin 4→HopLength)
 abbrev PreparedSample := WilsonGeometry × PhotonSample
 
+/-- The interval variables are modifications of evaluations of the same
+isonormal Fourier process. The projective law also determines finite
+joint tests that include independent fixed Hilbert-space probes. -/
+def IsIntervalField (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ) : Prop :=
+  IsProjectiveLimit (α:=fun _ => ℝ) ν (formCovariance PhotonHilbert).family ∧
+  ∀ t,Z t =ᵐ[ν] (fun z => z (photonFeature t))
+
 /-- All finite interval marginals of this joint modification have the
 centered Gaussian law with the interval Fourier Gram matrix. -/
-theorem physical_interval_process :
+theorem physical_interval_field :
     ∃ (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ),
-      IsProbabilityMeasure ν ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
+      IsProbabilityMeasure ν ∧ IsIntervalField ν Z ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
       ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι→IntervalSlot),
         ν.map (fun z i => Z (t i) z)=(formCovariance PhotonHilbert).law (photonFeature ∘ t) := by
   obtain ⟨ν,Z,hprob,hproj,hm,eq⟩ := joint_gaussian_readout photonFeature photon_feature_strong
-  refine ⟨ν,Z,hprob,hm,?_⟩
+  refine ⟨ν,Z,hprob,⟨hproj,eq⟩,hm,?_⟩
   intro ι _ _ t
   have same : (fun z i => Z (t i) z)=ᵐ[ν] (fun z => z ∘ (photonFeature ∘ t)) := by
     filter_upwards [ae_all_iff.mpr (fun i => eq (t i))] with z hz
     exact funext hz
   rw [Measure.map_congr same,osPositiveGaussian_projection _ _ hproj]
+
+theorem physical_interval_process :
+    ∃ (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ),
+      IsProbabilityMeasure ν ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
+      ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι→IntervalSlot),
+        ν.map (fun z i => Z (t i) z)=(formCovariance PhotonHilbert).law (photonFeature ∘ t) := by
+  obtain ⟨ν,Z,prob,_,joint,marg⟩ := physical_interval_field
+  exact ⟨ν,Z,prob,joint,@marg⟩
 
 private instance : Fact (0<(2:ℝ)*Real.pi) := ⟨by positivity⟩
 
@@ -65,7 +80,7 @@ theorem prepared_phase_measurable (e : ℝ) (Z : IntervalSlot→PhotonSample→�
 def preparedKernel (m w g e : ℝ) (Z : IntervalSlot→PhotonSample→ℝ) (y : PreparedSample) :=
   chargedKernel m w g (fun j => (y.1.2 j:ℝ)) (preparedPhase e Z y)
 
-private theorem fixed_forward (e : ℝ) (Z : IntervalSlot→PhotonSample→ℝ)
+theorem prepared_forward_measurable (e : ℝ) (Z : IntervalSlot→PhotonSample→ℝ)
     (hZ : Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2))
     (y : PreparedSample) (j : Fin 4) : Measurable (preparedPhase e Z y j true) := by
   let f (x : Torus) : IntervalSlot×PhotonSample := ((j,y.1.1,y.1.2 j,x),y.2)
@@ -106,7 +121,7 @@ theorem marked_return_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤
     (fun y j => (y.1.2 j).2) F hF unit rev
   refine ⟨ν,Z,W,prob,@marg,meas,intW,?_,hl,hu,pos,conv⟩
   intro y
-  have hy := fixed_forward e Z hZ y
+  have hy := prepared_forward_measurable e Z hZ y
   have hs : Summable (fun q : FourierSpinSlot×FourierSpinSlot => ‖chargedKernel m w g (h y) (F y) q.1 q.2‖^2) :=
     measured_kernel_square hm hw g (h y) (fun j => (y.1.2 j).2.1) (F y) hy (unit y) (rev y)
   refine ⟨hs,?_⟩

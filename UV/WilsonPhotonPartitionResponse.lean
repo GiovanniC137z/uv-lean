@@ -13,10 +13,10 @@ private abbrev M := normalizedTorusVolume
 derivative of the positive partition at every real charge. The same
 samples give the pointwise limit of the differentiated Fourier sections.
 The kernel and the restored first trace use the same oriented intervals. -/
-theorem marked_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤w)
+theorem marked_field_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤w)
     (hg : g∈Icc (0:ℝ) 1) (η : Measure (Fin 4→HopLength)) [IsProbabilityMeasure η] :
     ∃ (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ) (W : ℝ→PreparedSample→ℝ),
-      IsProbabilityMeasure ν ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
+      IsProbabilityMeasure ν ∧ IsIntervalField ν Z ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
       (∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι→IntervalSlot),
         ν.map (fun z i => Z (t i) z)=(formCovariance PhotonHilbert).law (photonFeature ∘ t)) ∧
       let μ := ((normalizedReturn d).prod η).prod ν
@@ -29,7 +29,7 @@ theorem marked_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0�
         Tendsto (fun s => deriv (fun v => F s v y) e) atTop (𝓝 (Complex.ofReal (deriv (fun v => W v y) e)))) ∧
       ∀ e,Integrable (fun y => deriv (fun v => W v y) e) μ ∧
         HasDerivAt (fun v => ∫ y,W v y ∂μ) (∫ y,deriv (fun v => W v y) e ∂μ) e := by
-  obtain ⟨ν,Z,prob,hZ,marg⟩ := physical_interval_process
+  obtain ⟨ν,Z,prob,field,hZ,marg⟩ := physical_interval_field
   letI : IsProbabilityMeasure ν := prob
   letI : IsProbabilityMeasure (normalizedReturn d) := normalized_return_probability hd
   let μ := ((normalizedReturn d).prod η).prod ν
@@ -41,7 +41,7 @@ theorem marked_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0�
     (preparedPhase e Z) (prepared_phase_measurable e Z hZ) (fun _ _ _ => by simp [preparedPhase,phase_mark_norm])
     (fun _ _ _ => (phase_mark_zero_conj ..).symm)
   choose W cutW measW intW bounds lower upper posW intCut using prep
-  refine ⟨ν,Z,W,prob,hZ,@marg,fun e => ⟨measW e,intW e,posW e,cutW e,intCut e⟩,?_⟩
+  refine ⟨ν,Z,W,prob,field,hZ,@marg,fun e => ⟨measW e,intW e,posW e,cutW e,intCut e⟩,?_⟩
   let X := preparedInterval Z
   have mx (y : PreparedSample) (j b) : Measurable (X y j b) :=
     (prepared_interval_measurable hZ j b).comp (measurable_const.prodMk measurable_id)
@@ -83,5 +83,24 @@ theorem marked_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0�
     (.of_forall fun v => (measW v).aestronglyMeasurable) (intW e)
     (derivative_measurable (fun v => (measW v).aestronglyMeasurable) df e) (localResult.mono fun y hy v _ => (hy v).2.2)
     intAll (df.mono fun y hy v _ => (hy v).hasDerivAt)
+
+theorem marked_partition_response {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤w)
+    (hg : g∈Icc (0:ℝ) 1) (η : Measure (Fin 4→HopLength)) [IsProbabilityMeasure η] :
+    ∃ (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ) (W : ℝ→PreparedSample→ℝ),
+      IsProbabilityMeasure ν ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
+      (∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι→IntervalSlot),
+        ν.map (fun z i => Z (t i) z)=(formCovariance PhotonHilbert).law (photonFeature ∘ t)) ∧
+      let μ := ((normalizedReturn d).prod η).prod ν
+      let h := fun (y : PreparedSample) j => (y.1.2 j:ℝ)
+      let F := fun s e y => sampleWeight s m w g (h y) (preparedPhase e Z y)
+      (∀ e,Measurable (W e) ∧ Integrable (W e) μ ∧ 0<∫ y,W e y ∂μ ∧
+        (∀ y,Tendsto (fun s => F s e y) atTop (𝓝 (W e y:ℂ))) ∧
+        Tendsto (fun s => ∫ y,(F s e y).re ∂μ) atTop (𝓝 (∫ y,W e y ∂μ))) ∧
+      (∀ᵐ y ∂μ,∀ e, DifferentiableAt ℝ (fun v => W v y) e ∧
+        Tendsto (fun s => deriv (fun v => F s v y) e) atTop (𝓝 (Complex.ofReal (deriv (fun v => W v y) e)))) ∧
+      ∀ e,Integrable (fun y => deriv (fun v => W v y) e) μ ∧
+        HasDerivAt (fun v => ∫ y,W v y ∂μ) (∫ y,deriv (fun v => W v y) e ∂μ) e := by
+  obtain ⟨ν,Z,W,prob,_,hm,marg,rest⟩ := marked_field_partition_response hd hm hw hg η
+  exact ⟨ν,Z,W,prob,hm,@marg,rest⟩
 
 end UV.WilsonCharge

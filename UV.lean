@@ -1419,7 +1419,7 @@ import UV.HeatMaxwellWindingEstimate
 import UV.NativePartnerOscillator
 import UV.NativeBoundarySourceVariation
 import UV.OpticalCurrentWilson
-import UV.WilsonPhotonVacuumSmooth
+import UV.WilsonPhotonProbeSmooth
 import UV.WilsonPhotonCorrelation
 import UV.WilsonChargeDressedWeight
 import UV.ThermalPairChargedOrbits

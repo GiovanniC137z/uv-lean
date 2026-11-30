@@ -22,10 +22,10 @@ private theorem real_part_marks {F : ℝ→ℂ} (hf : ContDiff ℝ (⊤:ℕ∞) 
 /-- For every finite real charge order, differentiating the positive
 partition commutes with both integration and removal of the charged
 Fourier cutoff. No summation over charge orders is used. -/
-theorem marked_smooth_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤w)
+theorem marked_field_smooth_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤w)
     (hg : g∈Icc (0:ℝ) 1) (η : Measure (Fin 4→HopLength)) [IsProbabilityMeasure η] :
     ∃ (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ) (W : ℝ→PreparedSample→ℝ),
-      IsProbabilityMeasure ν ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
+      IsProbabilityMeasure ν ∧ IsIntervalField ν Z ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
       (∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι→IntervalSlot),
         ν.map (fun z i => Z (t i) z)=(formCovariance PhotonHilbert).law (photonFeature ∘ t)) ∧
       let μ := ((normalizedReturn d).prod η).prod ν
@@ -34,12 +34,12 @@ theorem marked_smooth_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤
       let P := fun e => ∫ y,W e y ∂μ
       (∀ e,Measurable (W e) ∧ Integrable (W e) μ ∧ 0<P e ∧
         ∀ y,Tendsto (fun s => F s e y) atTop (𝓝 (W e y))) ∧
-      ContDiff ℝ (⊤:ℕ∞) P ∧
+      ContDiff ℝ (⊤:ℕ∞) P ∧ (∀ s,ContDiff ℝ (⊤:ℕ∞) (fun v => ∫ y,F s v y ∂μ)) ∧
       ∀ (n : ℕ) (e : ℝ),
         Integrable (fun y => iteratedDeriv n (fun v => W v y) e) μ ∧
         iteratedDeriv n P e=∫ y,iteratedDeriv n (fun v => W v y) e ∂μ ∧
         Tendsto (fun s => iteratedDeriv n (fun v => ∫ y,F s v y ∂μ) e) atTop (𝓝 (iteratedDeriv n P e)) := by
-  obtain ⟨ν,Z,W,prob,hZ,marg,base,_,_⟩ := marked_partition_response hd hm hw hg η
+  obtain ⟨ν,Z,W,prob,field,hZ,marg,base,_,_⟩ := marked_field_partition_response hd hm hw hg η
   letI : IsProbabilityMeasure ν := prob
   letI : IsProbabilityMeasure (normalizedReturn d) := normalized_return_probability hd
   let μ := ((normalizedReturn d).prod η).prod ν
@@ -93,8 +93,8 @@ theorem marked_smooth_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤
     (fun n => ⟨B n,bi n,path.mono fun y hy e => (hy.2.2 n e).1⟩)
   have cuts (s) := averaged_real_orders (F s) (intF s) (path.mono fun y hy => hy.2.1 s)
     (fun n => ⟨B n,bi n,path.mono fun y hy e => (hy.2.2 n e).2.1 s⟩)
-  refine ⟨ν,Z,W,prob,hZ,@marg,fun e => ⟨(base e).1,(base e).2.1,(base e).2.2.1,
-    fun y => Complex.continuous_re.continuousAt.tendsto.comp ((base e).2.2.2.1 y)⟩,full.1,?_⟩
+  refine ⟨ν,Z,W,prob,field,hZ,@marg,fun e => ⟨(base e).1,(base e).2.1,(base e).2.2.1,
+    fun y => Complex.continuous_re.continuousAt.tendsto.comp ((base e).2.2.2.1 y)⟩,full.1,fun s => (cuts s).1,?_⟩
   intro n e
   refine ⟨(full.2 n e).1,(full.2 n e).2,?_⟩
   rw [(full.2 n e).2]
@@ -103,5 +103,25 @@ theorem marked_smooth_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤
     (.of_forall fun s => path.mono fun y hy => (hy.2.2 n e).2.1 s) (bi n)
     (path.mono fun y hy => (hy.2.2 n e).2.2)
   exact lim.congr fun s => ((cuts s).2 n e).2.symm
+
+theorem marked_smooth_partition {d m w g : ℝ} (hd : 0<d) (hm : 0<m) (hw : 0≤w)
+    (hg : g∈Icc (0:ℝ) 1) (η : Measure (Fin 4→HopLength)) [IsProbabilityMeasure η] :
+    ∃ (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ) (W : ℝ→PreparedSample→ℝ),
+      IsProbabilityMeasure ν ∧ Measurable (fun p : IntervalSlot×PhotonSample => Z p.1 p.2) ∧
+      (∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι→IntervalSlot),
+        ν.map (fun z i => Z (t i) z)=(formCovariance PhotonHilbert).law (photonFeature ∘ t)) ∧
+      let μ := ((normalizedReturn d).prod η).prod ν
+      let h := fun (y : PreparedSample) j => (y.1.2 j:ℝ)
+      let F := fun s e y => (sampleWeight s m w g (h y) (preparedPhase e Z y)).re
+      let P := fun e => ∫ y,W e y ∂μ
+      (∀ e,Measurable (W e) ∧ Integrable (W e) μ ∧ 0<P e ∧
+        ∀ y,Tendsto (fun s => F s e y) atTop (𝓝 (W e y))) ∧
+      ContDiff ℝ (⊤:ℕ∞) P ∧
+      ∀ (n : ℕ) (e : ℝ),
+        Integrable (fun y => iteratedDeriv n (fun v => W v y) e) μ ∧
+        iteratedDeriv n P e=∫ y,iteratedDeriv n (fun v => W v y) e ∂μ ∧
+        Tendsto (fun s => iteratedDeriv n (fun v => ∫ y,F s v y ∂μ) e) atTop (𝓝 (iteratedDeriv n P e)) := by
+  obtain ⟨ν,Z,W,prob,_,hz,marg,base,sm,_,lim⟩ := marked_field_smooth_partition hd hm hw hg η
+  exact ⟨ν,Z,W,prob,hz,@marg,base,sm,lim⟩
 
 end UV.WilsonCharge
