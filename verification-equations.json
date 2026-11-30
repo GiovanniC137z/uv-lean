@@ -1812,7 +1812,7 @@
   },
   "eq:six-open-radiative-uv": {
     "status": "verified",
-    "scope": "For the specified positive-energy open Dirac endpoint at rest and the unattenuated real photon, Lean computes the Gram matrix of the two signed transverse rows for any orthonormal pair of spatial unit polarizations perpendicular to k. It verifies the prepared rest resolvent and reduces the actual spatial phase-space integral with photon factor 1/(2|k|) to the stated density against radial tests. For m>0 the density is O(r) at zero and r times the density tends to e²/(16π²). At e≠0 it has infinite positive mass above every positive cutoff. Positive rescaled spectral measures with uniformly bounded tail mass cannot dominate this leading cut in the lower limit on every finite radial window. The physical spectral normalization and the assumed weak-charge tail budget are hypotheses for that last obstruction.",
+    "scope": "For the specified positive-energy open Dirac endpoint at rest and the unattenuated real photon, Lean computes the Gram matrix of the two signed transverse rows for any orthonormal pair of spatial unit polarizations perpendicular to k. It verifies the prepared rest resolvent and reduces the actual spatial phase-space integral with photon factor 1/(2|k|) to the stated density against radial tests. For m>0 the density is O(r) at zero and r times the density tends to e²/(16π²). At e≠0 it has infinite positive mass above every positive cutoff. Positive rescaled spectral measures with uniformly bounded tail mass cannot dominate this leading cut in the lower limit on every finite radial window. The physical spectral normalization and the assumed weak-charge tail budget are hypotheses for that last obstruction. In the subsequent specified endpoint family, using the actual normalized 248-ball at L²((E+r)²−m²) along any unit shell direction, the weighted cut is integrable on the entire positive ray if and only if its relative coefficient is one (L,m>0, e≠0). This checks the stated scalar multiplier test. Deriving the interacting endpoint variations and their multi-insertion positivity remains separate.",
     "lean": [
       "UV.OpenRadiativeCut.polarizations_gram",
       "UV.OpenRadiativeCut.positive_rest_denominator",
@@ -1820,7 +1820,9 @@
       "UV.OpenRadiativeCut.infrared_bound",
       "UV.OpenRadiativeCut.scaled_density_limit",
       "UV.OpenRadiativeCut.radial_tail_mass",
-      "UV.OpenRadiativeCut.bounded_spectral_tail_obstruction"
+      "UV.OpenRadiativeCut.bounded_spectral_tail_obstruction",
+      "UV.OpenRadiativeCut.endpoint_decay",
+      "UV.OpenRadiativeCut.repaired_cut_iff"
     ]
   }
 }
