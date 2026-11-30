@@ -216,14 +216,14 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-137 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+143 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
 | Current manuscript | Individual equation status |
 | --- | --- |
 | [eq:uvpeA-curvature](../paper/current/UV.tex#L252) | No separate equation mapping |
-| [eq:uvfinal-normal-delta](../paper/current/UV.tex#L278) | No separate equation mapping |
+| [eq:uvfinal-normal-delta](../paper/current/UV.tex#L278) | verified |
 | [eq:bernstein](../paper/current/UV.tex#L340) | No separate equation mapping |
 | [eq:covariance-intro](../paper/current/UV.tex#L682) | No separate equation mapping |
 | [eq:uvpeP-groupoid](../paper/current/UV.tex#L1000) | No separate equation mapping |
@@ -360,12 +360,12 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:directed-action](../paper/current/UV.tex#L11733) | verified |
 | [eq:ccr](../paper/current/UV.tex#L11789) | No separate equation mapping |
 | [eq:vector-ccr](../paper/current/UV.tex#L11793) | No separate equation mapping |
-| [eq:source-identity](../paper/current/UV.tex#L11803) | No separate equation mapping |
-| [eq:update-labelled-coarea](../paper/current/UV.tex#L11830) | No separate equation mapping |
-| [eq:fw-ambient-directed-action](../paper/current/UV.tex#L11871) | No separate equation mapping |
-| [eq:update-measure-delta](../paper/current/UV.tex#L11908) | No separate equation mapping |
+| [eq:source-identity](../paper/current/UV.tex#L11803) | verified |
+| [eq:update-labelled-coarea](../paper/current/UV.tex#L11830) | verified |
+| [eq:fw-ambient-directed-action](../paper/current/UV.tex#L11871) | verified |
+| [eq:update-measure-delta](../paper/current/UV.tex#L11908) | verified |
 | [eq:final-integration-ledger](../paper/current/UV.tex#L11927) | No separate equation mapping |
-| [eq:update-measure-response](../paper/current/UV.tex#L11972) | No separate equation mapping |
+| [eq:update-measure-response](../paper/current/UV.tex#L11972) | verified |
 | [eq:physical-source-carrier](../paper/current/UV.tex#L11996) | No separate equation mapping |
 | [eq:external-binder](../paper/current/UV.tex#L12014) | No separate equation mapping |
 | [eq:virtual-edge-depths](../paper/current/UV.tex#L12030) | No separate equation mapping |

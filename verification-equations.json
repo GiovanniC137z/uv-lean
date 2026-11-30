@@ -2071,5 +2071,67 @@
       "UV.ThermalPair.Smeared.Interaction.Cube.physical_potential_phase",
       "UV.ThermalPair.Smeared.projectedInteraction_scale"
     ]
+  },
+  "eq:uvfinal-normal-delta": {
+    "status": "verified",
+    "scope": "In K=n+1 ambient GT axes, the matrix of differences from the distinguished axis has Gram matrix I+11ᵀ and Gram determinant K. The equal-component carrier has norm one. On every test function its affine arclength equals √K times the product of the n individual coordinate Diracs integrated over the distinguished coordinate. This includes K=1. The space-dependent version realizes the same distribution on the labelled sector plane.",
+    "lean": [
+      "UV.SectorPlane.difference_coordinates",
+      "UV.SectorPlane.difference_gram",
+      "UV.SectorPlane.difference_gram_det",
+      "UV.SectorPlane.equalCarrier_scale",
+      "UV.SectorPlane.coordinate_dirac_product",
+      "UV.SectorPlane.equal_component_normal_delta",
+      "UV.SectorPlane.equal_component_spatial_coarea"
+    ]
+  },
+  "eq:source-identity": {
+    "status": "verified",
+    "scope": "A variation of one independent intrinsic source evaluated on a test function gives its value at the event exactly when both field and copy labels agree. On the affine unit-carrier plane, the test is pulled back with the prescribed offset and the flat coordinate Dirac acts in the varied slot. Independent copies may have identical geometric assignments.",
+    "lean": [
+      "UV.SectorPlane.labelled_source_derivative",
+      "UV.SectorPlane.locked_source_identity"
+    ]
+  },
+  "eq:update-labelled-coarea": {
+    "status": "verified",
+    "scope": "The unit GT carrier and its orthogonal complement give inverse affine normal coordinates and an orthogonal norm decomposition. In this chart the ambient distribution with one normal Dirac pushes forward positive Lebesgue measure on the centred GT and spatial coordinates to the locked plane. The equal-component chart gives the same functional with the exact √K Jacobian for integrable tests.",
+    "lean": [
+      "UV.SectorPlane.Plane.normal_projection",
+      "UV.SectorPlane.Plane.normal_event_coordinates",
+      "UV.SectorPlane.Plane.reconstruct_normal_event",
+      "UV.SectorPlane.Plane.normal_frame_norm",
+      "UV.SectorPlane.Plane.labelled_coarea",
+      "UV.SectorPlane.equal_component_spatial_coarea"
+    ]
+  },
+  "eq:fw-ambient-directed-action": {
+    "status": "verified",
+    "scope": "Integrating one normal Dirac on each of a finite family of assigned copies gives the intrinsic matter action with the single factor ℓ^(K−1) and signed vector σ_s σ_ε p̂₀ on its own unit carrier. The result holds for every strongly measurable real density, in particular on the integrable action domain.",
+    "lean": [
+      "UV.SectorPlane.Plane.labelled_coarea",
+      "UV.SectorPlane.directed_ambient_action"
+    ]
+  },
+  "eq:update-measure-delta": {
+    "status": "verified",
+    "scope": "For positive density r at the specified source point, weighting the coordinate Dirac divided by r by the actual density returns exactly that Dirac as a measure. Pairing gives evaluation for every real, complex or complete real normed-space-valued test.",
+    "lean": [
+      "UV.SectorPlane.density_dirac_cancel",
+      "UV.SectorPlane.density_dirac_test"
+    ]
+  },
+  "eq:update-measure-response": {
+    "status": "verified",
+    "scope": "Multiplication by √r preserves the squared Hilbert norm and conjugates a kernel to one with √r at both endpoints. Differentiation gives A=(∂ log r)/2. On a common invariant differentiable operator domain with the product rule, the conjugated derivative is W(∂B+[A,B])W⁻¹ and the covariant inverse derivative is −C(∂B+[A,B])C. Lean also checks actual normed-algebra derivative curves and the two endpoint derivatives.",
+    "lean": [
+      "UV.SectorPlane.half_density_norm",
+      "UV.SectorPlane.half_density_kernel",
+      "UV.SectorPlane.half_density_connection",
+      "UV.SectorPlane.half_density_kernel_derivative",
+      "UV.SectorPlane.common_domain_density_change",
+      "UV.SectorPlane.inverse_curve_change",
+      "UV.SectorPlane.conjugated_curve_change"
+    ]
   }
 }

@@ -1427,3 +1427,5 @@ import UV.WilsonChargeDressedWeight
 import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction
+import UV.SectorPlaneDensityVariation
+import UV.SectorPlaneNormalAction
