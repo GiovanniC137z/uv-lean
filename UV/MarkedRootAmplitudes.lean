@@ -69,9 +69,8 @@ theorem Marks.amplitude_bound (M : Marks R) (r : ℝ) (p : Fin I → NormalRecip
   apply (mul_le_mul_of_nonneg_left h (Finset.prod_nonneg fun _ _ => abs_nonneg _)).trans_eq
   simp only [Finset.prod_mul_distrib]; ring
 
-private theorem free_log_meas (D θ : Fin 4 → ℝ) : Measurable (freeLog (latticeTrace D θ)) := by
-  have h := lattice_trace_measurable D θ
-  have hm : Measurable (fun z : ℝ × ℝ => exp (-z.1^2/z.2)*latticeTrace D θ z.2/z.2^2) := by fun_prop
+theorem free_log_measurable {H : ℝ → ℝ} (hH : Measurable H) : Measurable (freeLog H) := by
+  have hm : Measurable (fun z : ℝ × ℝ => exp (-z.1^2/z.2)*H z.2/z.2^2) := by fun_prop
   exact measurable_const.mul (hm.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioi (0:ℝ)))).measurable
 
 set_option maxHeartbeats 600000 in
@@ -111,6 +110,41 @@ theorem Marks.measurable_amplitude {X : Type*} [MeasurableSpace X] (M : Marks R)
   have := hq i
   fun_prop
 
+/-- Integrability of the actual marked symbols once their shared radial
+weight pays the computed inverse power. -/
+theorem Marks.integrable_of_weight (M : Marks R)
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (w : X → (i : Fin L) → Fin (R.segments i+1) → ℝ) (hwm : ∀ i j,Measurable fun x => w x i j)
+    (hw : ∀ s i j,0≤w s i j) (hw1 : ∀ s i,∑ j,w s i j=1)
+    (W u : ℝ → ℝ) (hW : Measurable W) (hu : ContinuousOn u (Icc 0 1))
+    (hi : IntegrableOn (weighted W u R.costPower) (Ioc 0 1)) :
+    Integrable (fun z : ℝ × Samples I L b X => weighted W u 0 z.1 *
+      M.amplitude z.1 z.2.2.1 z.2.2.2 (w z.2.1)) (graphLaw I L b μ) := by
+  let clamp := fun r : ℝ => max 0 (min r 1)
+  have hc : Continuous clamp := continuous_const.max (continuous_id.min continuous_const)
+  have hcl (r : ℝ) : clamp r∈Icc (0:ℝ) 1 := ⟨le_max_left ..,max_le zero_le_one (min_le_right ..)⟩
+  have heq {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : clamp r=r := by simp [clamp,hr.1.le,hr.2]
+  let f := fun r : ℝ => u (clamp r)^2*exp (W r)
+  have hf : Measurable f := ((hu.comp_continuous hc hcl).measurable.pow_const 2).mul (hW.exp)
+  have hid {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : f r=weighted W u 0 r := by simp [f,heq hr,weighted]
+  let A := fun z : ℝ × Samples I L b X => f z.1*M.amplitude z.1 z.2.2.1 z.2.2.2 (w z.2.1)
+  let K := ∏ i,M.vertexConstant i
+  have hK : 0≤K := Finset.prod_nonneg fun i _ => by dsimp [Marks.vertexConstant]; positivity
+  have hm : Measurable A := (hf.comp measurable_fst).mul (M.measurable_amplitude w hwm)
+  have hC := R.graph_integrable μ w hw hw1 W u hi hK
+    (fun z => (A z:ℂ)) (Complex.continuous_ofReal.measurable.comp hm) (by
+      intro r hr s p z ht
+      change ‖((f r*M.amplitude r p z (w s):ℝ):ℂ)‖ ≤ _
+      have hpos : 0≤weighted W u 0 r := mul_nonneg (sq_nonneg _) (exp_pos _).le
+      rw [Complex.norm_real,Real.norm_eq_abs,abs_mul,hid hr,abs_of_nonneg hpos]
+      apply (mul_le_mul_of_nonneg_left (M.amplitude_bound r p z ht (w s)) hpos).trans_eq
+      change weighted W u 0 r*(K*_)=K*weighted W u 0 r*_
+      ring)
+  apply hC.re.congr
+  filter_upwards [Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc)] with z hz
+  change f z.1*_ = weighted W u 0 z.1*_
+  rw [hid hz]
+
 /-- The signed product made out of the actual Fourier vertices is absolutely
 integrable. The hypothesis on the radius is the vacuum threshold, and the
 only law on the simplex fractions is their joint probability law. -/
@@ -126,32 +160,9 @@ theorem marked_amplitude_integrable {D θ : Fin 4 → ℝ} (hD : ∀ i,0<D i)
       (2*q/(d-1)=3*carrierVolume D/(16*π^3) ∧ (R.costPower:ℝ)<d+1)))) :
     Integrable (fun z : ℝ × Samples I L (reciprocalBasis D hD) X =>
       weighted (freeLog (latticeTrace D θ)) u 0 z.1 * M.amplitude z.1 z.2.2.1 z.2.2.2 (w z.2.1))
-      (graphLaw I L (reciprocalBasis D hD) μ) := by
-  let W := freeLog (latticeTrace D θ)
-  let clamp := fun r : ℝ => max 0 (min r 1)
-  have hc : Continuous clamp := continuous_const.max (continuous_id.min continuous_const)
-  have hcl (r : ℝ) : clamp r∈Icc (0:ℝ) 1 := ⟨le_max_left ..,max_le zero_le_one (min_le_right ..)⟩
-  have heq {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : clamp r=r := by simp [clamp,hr.1.le,hr.2]
-  let f := fun r : ℝ => u (clamp r)^2*exp (W r)
-  have hf : Measurable f := ((hu.comp_continuous hc hcl).measurable.pow_const 2).mul ((free_log_meas D θ).exp)
-  have hid {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : f r=weighted W u 0 r := by simp [f,heq hr,weighted]
-  let A := fun z : ℝ × Samples I L (reciprocalBasis D hD) X => f z.1*M.amplitude z.1 z.2.2.1 z.2.2.2 (w z.2.1)
-  let K := ∏ i,M.vertexConstant i
-  have hK : 0≤K := Finset.prod_nonneg fun i _ => by dsimp [Marks.vertexConstant]; positivity
-  have hm : Measurable A := (hf.comp measurable_fst).mul (M.measurable_amplitude w hwm)
-  have hC := rectangular_graph (θ := θ) hD R μ w hw hw1 hd hq u g hu hz hp h₁ h₂ hcrit hK
-    (fun z => (A z:ℂ)) (Complex.continuous_ofReal.measurable.comp hm) (by
-      intro r hr s p z ht
-      change ‖((f r*M.amplitude r p z (w s):ℝ):ℂ)‖ ≤ _
-      have hpos : 0≤weighted W u 0 r := mul_nonneg (sq_nonneg _) (exp_pos _).le
-      rw [Complex.norm_real,Real.norm_eq_abs,abs_mul,hid hr,abs_of_nonneg hpos]
-      apply (mul_le_mul_of_nonneg_left (M.amplitude_bound r p z ht (w s)) hpos).trans_eq
-      change weighted W u 0 r*(K*_)=K*weighted W u 0 r*_
-      ring)
-  apply hC.re.congr
-  filter_upwards [Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Ioc)] with z hz
-  change f z.1*_ = weighted W u 0 z.1*_
-  rw [hid hz]
+      (graphLaw I L (reciprocalBasis D hD) μ) :=
+  M.integrable_of_weight μ w hwm hw hw1 _ u (free_log_measurable (lattice_trace_measurable D θ)) hu
+    ((lattice_marked_threshold hD θ hd hq u g hu hz hp h₁ h₂ R.costPower).mpr hcrit)
 
 /-- The same free vacuum has strictly positive mass whenever its
 unmarked integral exists, so division by its normalization is defined. -/
