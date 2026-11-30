@@ -3557,10 +3557,13 @@
         "UV.OpticalCurrentCone.calibrated_neutral_box",
         "UV.OpticalCurrentCone.angular_ground_selection",
         "UV.OpticalCurrentCone.calibrated_angular_band",
-        "UV.OpticalCurrentCone.diagonal_band_atom"
+        "UV.OpticalCurrentCone.diagonal_band_atom",
+        "UV.OpticalCurrentCone.optical_wilson_link",
+        "UV.OpticalCurrentCone.measured_wilson_current",
+        "UV.OpticalCurrentCone.measured_optical_band"
       ],
       "lean_projects": {},
-      "scope": "The first derivative of the degree-one spatial symbol with the manuscript's unit transverse probe, the exact opposite-band Dirac trace, the common positive quartic radial overlap and the straight chord average give a nonzero projected transition at k=0 and on a continuum ball. At τ=κ r^(2/3), a=√τ, its squared weight is absolutely integrable on all relative momenta and summable on the full box lattice. The explicit normalized neutral Dirichlet eigenfunction gives a positive projected spectral atom at 2m in both cases. For any angular character and positive chosen final radial ground function of finite quartic norm, the same projection gives positive weight at 2m+λℓ−λ₀, outside the forward cone whenever |P| exceeds this energy. Additional positive diagonal bands retain the atom. Construction of all charged angular ground eigenpairs for the singular radial generator and identification of this spectral sum with the complete separated g²e² coefficient of the filled-vacuum source remain open.",
+      "scope": "The first variation of the actual straight Wilson exponential of the degree-one spatial Dirac symbol has an absolutely integrable displacement Fourier kernel at each radius. Its common radial and harmonic average gives precisely the matrix at both current ports. The exact opposite-band spin trace yields a nonzero projected transition at k=0 and on a continuum ball. At τ=κ r^(2/3), a=√τ, its squared weight is absolutely integrable on all relative momenta and summable on the full box lattice. The explicit normalized neutral Dirichlet eigenfunction gives a positive projected spectral atom at 2m in both cases. For any angular character and positive chosen final radial ground function of finite quartic norm, the same projection gives positive weight at 2m+λℓ−λ₀, outside the forward cone whenever |P| exceeds this energy. Additional positive diagonal bands retain the atom. Construction of all charged angular ground eigenpairs for the singular radial generator and identification of this spectral sum with the complete separated g²e² coefficient of the filled-vacuum source remain open.",
       "statement_change": "new"
     },
     {
