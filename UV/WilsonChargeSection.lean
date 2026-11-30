@@ -197,6 +197,19 @@ theorem section_adjugate_marks (row col : Idx ι) :
   simp_rw [eq]
   exact ⟨result.1,fun n e => congrFun (result.2 n) e⟩
 
+theorem section_open_at (x : ℝ) (hn : (1+sectionMark mode m w h meas mom 0 x).det ≠ 0)
+    (row col : Idx ι) :
+    let A := sectionMark mode m w h meas mom
+    ContDiffAt ℝ (⊤:ℕ∞) (fun e =>
+      (1+A 0 e)⁻¹ row col * (wilsonPrincipal m w (mode col.2):ℂ)⁻¹) x := by
+  intro A
+  let D := fun e => 1+A 0 e
+  have hd : ContDiff ℝ (⊤:ℕ∞) (fun e => (D e).det) := (section_det_marks mode m w h meas mom).1
+  have adj := (section_adjugate_marks mode m w h meas mom row col).1
+  change ContDiffAt ℝ (⊤:ℕ∞) (fun e => (D e)⁻¹ row col * _) x
+  simp only [Matrix.inv_def,Ring.inverse_eq_inv',Matrix.smul_apply,smul_eq_mul]
+  exact ((hd.contDiffAt.inv hn).mul adj.contDiffAt).mul contDiffAt_const
+
 /-- For this same section, each open charged matrix element of
 (I+A)⁻¹P⁻¹ is smooth at zero real charge. The free determinant supplies
 the local nonvanishing from the physical mass gap. -/
@@ -206,17 +219,12 @@ theorem section_open_at_zero {m w : ℝ} (hm : 0<m) (hw : 0≤w) (inject : Funct
     ContDiffAt ℝ (⊤:ℕ∞) (fun e =>
       (1+A 0 e)⁻¹ row col * (wilsonPrincipal m w (mode col.2):ℂ)⁻¹) 0 := by
   intro A
-  let D := fun e => 1+A 0 e
-  have hd : ContDiff ℝ (⊤:ℕ∞) (fun e => (D e).det) := (section_det_marks mode m w h meas mom).1
-  have hn : (D 0).det ≠ 0 := by
+  have hn : (1+A 0 0).det ≠ 0 := by
     intro eq
     have pos := (section_det_zero mode h meas mom hm hw inject).2
-    change 0 < (D 0).det.re at pos
+    change 0 < (1+A 0 0).det.re at pos
     rw [eq,Complex.zero_re] at pos
     exact (lt_irrefl _) pos
-  have adj := (section_adjugate_marks mode m w h meas mom row col).1
-  change ContDiffAt ℝ (⊤:ℕ∞) (fun e => (D e)⁻¹ row col * _) 0
-  simp only [Matrix.inv_def,Ring.inverse_eq_inv',Matrix.smul_apply,smul_eq_mul]
-  exact ((hd.contDiffAt.inv hn).mul adj.contDiffAt).mul contDiffAt_const
+  exact section_open_at mode m w h meas mom 0 hn row col
 
 end UV.WilsonCharge

@@ -2999,9 +2999,17 @@
       "UV.wilson_free_vacuum_summable",
       "UV.wilson_zero_photon_product_limit",
       "UV.wilson_free_vacuum_bounds",
-      "UV.wilson_zero_photon_partition"
+      "UV.wilson_zero_photon_partition",
+      "UV.WilsonCharge.photon_interval_reverse",
+      "UV.WilsonCharge.link_fourier",
+      "UV.WilsonCharge.reverse_link_matrix",
+      "UV.WilsonCharge.link_matrix_contraction",
+      "UV.WilsonCharge.full_section_gap",
+      "UV.WilsonCharge.finite_positive_det",
+      "UV.WilsonCharge.relative_section_factor",
+      "UV.WilsonCharge.physical_restored_positive"
     ],
-    "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified. At g=1 and zero photon coupling the off-diagonal first trace times the finite products of positive four-component mode det₂ factors converges. The limit has finite positive normalization for every probability law on the allowed common lengths. A nonzero photon field couples the charged modes. Positivity and integrability of that full relative determinant remain open."
+    "scope": "For the four-component Wilson operator on the normalized 2π-period torus, the full signed, proper-time Fourier trace of a single insertion gives the displayed a₁, including its (m+4w)⁻¹ factor. The spin trace is −2w for each orientation. The displaced kernel is positive on [1,2], with uniform O(η) error at proper-time cutoff η. The coefficient is real for adjoint-paired translated phases and uniformly bounded for unit phases. The exact Hilbert–Schmidt norm and action of the inverse with a scalar L² multiplier and a translated hop are also verified. At g=1 and zero photon coupling the off-diagonal first trace times the finite products of positive four-component mode det₂ factors converges. The limit has finite positive normalization for every probability law on the allowed common lengths. A nonzero photon field couples the charged modes. Positivity and integrability of that full relative determinant remain open. At every finite charged Fourier-spin cutoff and real electric charge, the literal Wilson interval reverses into the translated negative forward interval. The two L² transports are inverse isometries and their compressions are adjoint contractions. Chirality and the mass gap give a strictly positive determinant of the compressed physical matrix and a resolvent bound 1/m for 0 ≤ g ≤ 1. The relative block agrees entry by entry with the marked Wilson matrix. Both its finite first trace and the displaced restored trace are real, giving a strictly positive trace-restored cutoff weight."
   },
   "thm:g5W-electromagnetic-orders": {
     "status": "partial",
@@ -3792,8 +3800,12 @@
       "UV.WilsonCharge.section_det_marks",
       "UV.WilsonCharge.section_restored_weight_smooth",
       "UV.WilsonCharge.section_adjugate_marks",
-      "UV.WilsonCharge.section_open_at_zero"
+      "UV.WilsonCharge.section_open_at_zero",
+      "UV.WilsonCharge.photon_interval_reverse",
+      "UV.WilsonCharge.measured_section_gap",
+      "UV.WilsonCharge.relative_section_factor",
+      "UV.WilsonCharge.physical_open_smooth"
     ],
-    "scope": "For a real measured Wilson interval with all polynomial moments, proves smoothness in real electric charge in each finite Lᵖ space with p ≥ 1. Its iterated derivatives insert powers of the same interval, with exact centered Gaussian norm scaling, including zero variance. Integrates mixed conditional variance moments. Proves smoothness of the translated torus insertion in its square-integrable kernel norm, identifies the Hilbert–Schmidt sum of every derivative, and differentiates the restored first trace with both displaced orientations. Derivatives at zero insert the bare phase marks. At every finite charged Fourier cutoff, uses the actual off-diagonal Wilson matrix elements to derive all labeled charge insertions in the ordinary relative determinant and its cofactors, smoothness of the trace-restored weight, and smoothness of each open charged matrix element at zero from its positive free determinant. Cutoff removal, the finite-coupling relative partition, normalized charged and photon correlations, and identification of their derivatives with the full bare coefficients remain open."
+    "scope": "For a real measured Wilson interval with all polynomial moments, proves smoothness in real electric charge in each finite Lᵖ space with p ≥ 1. Its iterated derivatives insert powers of the same interval, with exact centered Gaussian norm scaling, including zero variance. Integrates mixed conditional variance moments. Proves smoothness of the translated torus insertion in its square-integrable kernel norm, identifies the Hilbert–Schmidt sum of every derivative, and differentiates the restored first trace with both displaced orientations. Derivatives at zero insert the bare phase marks. At every finite charged Fourier cutoff, uses the actual off-diagonal Wilson matrix elements to derive all labeled charge insertions in the ordinary relative determinant and its cofactors, smoothness of the trace-restored weight, and smoothness of each open charged matrix element at zero from its positive free determinant. For the physically reversed intervals the finite charged inverse has norm at most 1/m, uniformly in real electric charge, admissible visit coupling and cutoff. This gives smooth open charged entries at every real charge at g=1. Cutoff removal, the finite-coupling relative partition, normalized charged and photon correlations, and identification of their derivatives with the full bare coefficients remain open."
   }
 }
