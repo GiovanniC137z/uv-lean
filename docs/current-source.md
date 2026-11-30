@@ -29,7 +29,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:geometry-marked-root-sewing](../paper/current/UV.tex#L4431) | partial |
 | [thm:uvpeW-sewing](../paper/current/UV.tex#L4597) | partial |
 | [cor:uvpeW-sharp-depth](../paper/current/UV.tex#L4722) | partial |
-| [prop:uvpeW-finite-coupling](../paper/current/UV.tex#L4887) | partial |
+| [prop:uvpeW-finite-coupling](../paper/current/UV.tex#L4887) | verified |
 | [thm:g5W-electromagnetic-orders](../paper/current/UV.tex#L4977) | partial |
 | [cor:g5W-smooth](../paper/current/UV.tex#L5132) | partial |
 | [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | partial |

@@ -10,7 +10,8 @@ open scoped Topology ENNReal NNReal
 
 namespace UV
 
-private theorem osAe_square_error_zero {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+/-- Geometrically summable mean-square errors converge to zero almost surely. -/
+theorem osAe_square_error_zero {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (f : ℕ → Ω → ℝ) (hi : ∀ n, Integrable (fun z => f n z ^ 2) μ)
     (hb : ∀ n, ∫ z, f n z ^ 2 ∂μ ≤ (1/2 : ℝ)^n) :
     ∀ᵐ z ∂μ, Tendsto (fun n => f n z) atTop (𝓝 0) := by

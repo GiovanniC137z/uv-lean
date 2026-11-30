@@ -16,8 +16,14 @@ def wilsonVisitedMatrix (L : ℝ) (p : TorusMode) : Matrix (Fin 4) (Fin 4) ℂ :
   fun i j => (wilsonTransverseEntry (osAxis i) (osAxis j) q *
     wilsonVisitFactor L (‖q‖^2)/(2*‖q‖^2) : ℝ)
 
-theorem wilson_visited_matrix_positive {L : ℝ} (hL : 0≤L) (p : TorusMode) :
-    (wilsonVisitedMatrix L p).PosSemidef := by
+/-- Explicit real transverse square root on the named four unit directions. -/
+def wilsonVisitRoot (L : ℝ) (p : TorusMode) : Matrix (Fin 4) (Fin 4) ℂ :=
+  let q := wilsonIntegerMomentum p
+  let d := wilsonVisitFactor L (‖q‖^2)/(2*‖q‖^2)
+  fun k i => (√d*((ℝ ∙ q)ᗮ.starProjection (osAxis i).val) k : ℝ)
+
+theorem wilson_visit_root_gram {L : ℝ} (hL : 0≤L) (p : TorusMode) :
+    wilsonVisitedMatrix L p = (wilsonVisitRoot L p)ᴴ * wilsonVisitRoot L p := by
   let q := wilsonIntegerMomentum p
   let S := (ℝ ∙ q)ᗮ
   let V := fun i => S.starProjection (osAxis i).val
@@ -45,7 +51,11 @@ theorem wilson_visited_matrix_positive {L : ℝ} (hL : 0≤L) (p : TorusMode) :
     have hr := congrArg Complex.ofReal (Real.sq_sqrt hd)
     push_cast at hr
     linear_combination -((V i k:ℂ)*(V j k:ℂ))*hr
-  rw [eqM]
+  exact eqM
+
+theorem wilson_visited_matrix_positive {L : ℝ} (hL : 0≤L) (p : TorusMode) :
+    (wilsonVisitedMatrix L p).PosSemidef := by
+  rw [wilson_visit_root_gram hL]
   exact Matrix.posSemidef_conjTranspose_mul_self _
 
 theorem wilson_visited_matrix_budget (L : ℝ) :
