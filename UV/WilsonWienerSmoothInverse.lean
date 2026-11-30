@@ -15,36 +15,43 @@ private theorem wave_smooth (k : Frequency) (j : Fin 4) :
   apply ContDiff.mul _ contDiff_const
   exact Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_apply ℝ ℝ j))
 
-private theorem spin_smul_smooth {f : Chart → ℂ} {A : Chart → DiracMatrix}
+theorem spin_smul_smooth {f : Chart → ℂ} {A : Chart → DiracMatrix}
     (hf : ContDiff ℝ (⊤:ℕ∞) f) (hA : ContDiff ℝ (⊤:ℕ∞) A) :
     ContDiff ℝ (⊤:ℕ∞) (fun x => f x • A x) :=
   (isBoundedBilinearMap_smul (𝕜:=ℝ) (𝕜':=ℂ) (E:=DiracMatrix)).contDiff.comp (hf.prodMk hA)
 
-private theorem reciprocal_smooth {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (j : Fin 4) :
+theorem reciprocal_smooth {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (j : Fin 4) :
     ContDiff ℝ (⊤:ℕ∞) (fun a => reciprocalOn R (chartPoint a j)) :=
   hr.comp (Complex.reCLM.contDiff.comp (wave_smooth (fun _ => 1) j))
+
+theorem extension_mass_smooth (m w : ℝ) (k : Frequency) :
+    ContDiff ℝ (⊤:ℕ∞) (fun y => extensionMass m w k (chartPoint y)) :=
+  contDiff_const.sub (contDiff_const.mul (ContDiff.sum fun j _ => Complex.reCLM.contDiff.comp (wave_smooth k j)))
+
+theorem extension_component_smooth {R : ℝ → ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (k : Frequency) (j : Fin 4) :
+    ContDiff ℝ (⊤:ℕ∞) (fun y => (extensionMomentum R k (chartPoint y)) j) :=
+  (Complex.imCLM.contDiff.comp (wave_smooth k j)).mul (reciprocal_smooth hr j)
+
+theorem extension_norm_sq_smooth {R : ℝ → ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (k : Frequency) :
+    ContDiff ℝ (⊤:ℕ∞) (fun y => ‖extensionMomentum R k (chartPoint y)‖^2) := by
+  simp only [EuclideanSpace.norm_sq_eq,Real.norm_eq_abs,sq_abs]
+  exact ContDiff.sum fun j _ => (extension_component_smooth hr k j).pow 2
 
 def inverse_smooth {m w : ℝ} (hm : 0<m) (hw : 0≤w) {R : ℝ→ℝ} (hr : ContDiff ℝ (⊤:ℕ∞) R) (k : Frequency) :
     SmoothLength (fun x => ((wilsonPrincipal m w k:ℂ) • (1:DiracMatrix)+extensionHop R w k x)⁻¹) where
   lift y := freeDiracPropagator (extensionMass m w k (chartPoint y)) (extensionMomentum R k (chartPoint y))
   read y := extension_inverse hm hw R k _
   smooth := by
-    let M := fun y => extensionMass m w k (chartPoint y)
-    let d := fun j (y : Chart) => (modeWave k j (chartPoint y)).im*reciprocalOn R (chartPoint y j)
-    have sm : ContDiff ℝ (⊤:ℕ∞) M :=
-      contDiff_const.sub (contDiff_const.mul (ContDiff.sum fun j _ => Complex.reCLM.contDiff.comp (wave_smooth k j)))
-    have sd (j) : ContDiff ℝ (⊤:ℕ∞) (d j) :=
-      (Complex.imCLM.contDiff.comp (wave_smooth k j)).mul (reciprocal_smooth hr j)
-    have eq (y : Chart) : ‖extensionMomentum R k (chartPoint y)‖^2=∑ j,(d j y)^2 := by
-      simp only [EuclideanSpace.norm_sq_eq,extensionMomentum,PiLp.toLp_apply,d,Real.norm_eq_abs,sq_abs]
-    simp only [freeDiracPropagator,freeDiracNumerator,diracSlash,eq]
+    have sm := extension_mass_smooth m w k
+    have sn := extension_norm_sq_smooth hr k
+    simp only [freeDiracPropagator,freeDiracNumerator,diracSlash]
     apply spin_smul_smooth
     · apply ContDiff.inv
-      · exact Complex.ofRealCLM.contDiff.comp ((ContDiff.sum fun j _ => (sd j).pow 2).add (sm.pow 2))
+      · exact Complex.ofRealCLM.contDiff.comp (sn.add (sm.pow 2))
       · intro y; apply Complex.ofReal_ne_zero.mpr
-        exact (add_pos_of_nonneg_of_pos (sum_nonneg (fun j _ => sq_nonneg (d j y))) (sq_pos_of_pos (extension_mass_pos hm hw k _))).ne'
+        exact (add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_pos (extension_mass_pos hm hw k _))).ne'
     · apply ContDiff.add
-      · exact (ContDiff.sum fun j _ => spin_smul_smooth (Complex.ofRealCLM.contDiff.comp (sd j)) contDiff_const).const_smul (-Complex.I)
+      · exact (ContDiff.sum fun j _ => spin_smul_smooth (Complex.ofRealCLM.contDiff.comp (extension_component_smooth hr k j)) contDiff_const).const_smul (-Complex.I)
       · exact spin_smul_smooth (Complex.ofRealCLM.contDiff.comp sm) contDiff_const
 
 private def hopForm (R : ℝ→ℝ) (w : ℝ) (p : Fin 4 × Bool) (x : LengthTorus) : DiracMatrix :=

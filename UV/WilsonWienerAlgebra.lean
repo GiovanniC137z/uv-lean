@@ -112,11 +112,11 @@ theorem Represents.powers {B : ℝ} {F : Symbol} (hf : Represents B F) (n : ℕ)
 
 /-- An absolutely summable series of coefficient budgets bounds the
 full series, even when its frequency supports overlap. -/
-theorem represents_series {B : ℕ → ℝ} {F : ℕ → Symbol} (hf : ∀ n, Represents (B n) (F n))
+theorem represents_series {ι : Type*} {B : ι → ℝ} {F : ι → Symbol} (hf : ∀ n, Represents (B n) (F n))
     (hs : Summable B) : Represents (∑' n, B n) (fun x => ∑' n, F n x) := by
   choose a ha hb he using hf
-  let c := fun p : ℕ × Frequency => a p.1 p.2
-  let k := fun p : ℕ × Frequency => p.2
+  let c := fun p : ι × Frequency => a p.1 p.2
+  let k := fun p : ι × Frequency => p.2
   have hn := Summable.of_nonneg_of_le (fun n => tsum_nonneg (fun q => norm_nonneg (a n q))) hb hs
   have hprod : Summable (fun p => ‖c p‖) :=
     (summable_prod_of_nonneg (fun _ => norm_nonneg _)).mpr ⟨ha,hn⟩

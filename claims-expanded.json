@@ -983,10 +983,22 @@
         "UV.WilsonWiener.extension_inverse",
         "UV.WilsonWiener.uniform_extension_budget",
         "UV.WilsonWiener.all_mode_wiener",
-        "UV.WilsonWiener.all_mode_coefficients"
+        "UV.WilsonWiener.all_mode_coefficients",
+        "UV.WilsonWiener.log_quadratic_budget",
+        "UV.WilsonWiener.clifford_log_budget",
+        "UV.WilsonWiener.log_mode_on_box",
+        "UV.WilsonWiener.all_mode_log_budget",
+        "UV.WilsonWiener.physical_log_sum",
+        "UV.WilsonWiener.heat_step_variation",
+        "UV.WilsonWiener.heat_cosine_difference",
+        "UV.WilsonWiener.transverse_weight_integrable",
+        "UV.WilsonWiener.displaced_cosine_series",
+        "UV.WilsonWiener.displaced_kernel_budget",
+        "UV.WilsonWiener.physical_weight",
+        "UV.WilsonWiener.physical_density_weight"
       ],
       "lean_projects": {},
-      "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. For every charged momentum the sums of the actual length Fourier coefficient norms are bounded by C/pₖ for the inverse and C/pₖ² for the remainder, on one common real periodic extension agreeing with the physical lengths. For the full mode-mixing Wilson field the exact Fredholm product at g=1 now follows after division by the earlier positive zero-photon mode product. The dressed matrix uses the physical free inverse, and the crossed trace of A₀Y is nuclear and absolutely convergent. The zero-photon weight in the length Fourier algebra and identification of every normalized graph at fixed g=1 remain open.",
+      "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. For every charged momentum the sums of the actual length Fourier coefficient norms are bounded by C/pₖ for the inverse and C/pₖ² for the remainder, on one common real periodic extension agreeing with the physical lengths. For the full mode-mixing Wilson field the exact Fredholm product at g=1 now follows after division by the earlier positive zero-photon mode product. The dressed matrix uses the physical free inverse, and the crossed trace of A₀Y is nuclear and absolutely convergent. The complete zero-photon determinant now belongs to the shared four-length Wiener algebra on the preparation support. The physical logarithmic remainder has a uniform C/pₖ² coefficient budget, the displaced first trace has an absolutely convergent localized cosine series, and exponentiation retains both factors. Periodizing the original four smooth length densities gives exactly the weighted determinant on the full fundamental cell, including its zeros outside the support. Identification and absolute summability of every action-generated normalized graph at fixed g=1 remain open.",
       "statement_change": "new"
     },
     {
