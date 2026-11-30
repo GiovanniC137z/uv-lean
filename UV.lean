@@ -1416,6 +1416,8 @@ import UV.RevisionMagneticReadoutTest
 import UV.SoftTorusCellCount
 import UV.HeatMaxwellTorusCurvature
 import UV.HeatMaxwellWindingEstimate
+import UV.NativePartnerOscillator
+import UV.NativeBoundarySourceVariation
 import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction
