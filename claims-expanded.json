@@ -3124,10 +3124,17 @@
         "UV.OpticalPairVolume.PairEvolution.frozen_lower",
         "UV.OpticalPairVolume.frozen_log_bounds",
         "UV.OpticalPairVolume.frozen_strict_gain",
-        "UV.OpticalPairVolume.PairEvolution.pathwise_upper"
+        "UV.OpticalPairVolume.PairEvolution.pathwise_upper",
+        "UV.OpticalPairVolume.continuous_pair_evolution",
+        "UV.OpticalPairVolume.timeOrdered_vacuum_bounds",
+        "UV.OpticalPairVolume.finite_shell_vacuum",
+        "UV.OpticalPairVolume.shell_mode_norm",
+        "UV.OpticalPairVolume.shell_mode_count",
+        "UV.OpticalPairVolume.optical_shell_hop",
+        "UV.OpticalPairVolume.annular_shell_gain"
       ],
       "lean_projects": {},
-      "scope": "For the vacuum and pair block with onsite energies 0 and 2m and real off-diagonal Hamiltonian entries minus the hopping magnitude, the coupled time-dependent equations imply vacuum amplitude at least one and nonnegative pair amplitude. A lower bound B on the hop along the whole path gives the exact frozen-slot lower bound. Its gain is strict for B,T>0 and its logarithm lies between TB−mT−log 2 and TB. A primitive of the pathwise hop bounds the sum of the amplitudes from above. The cubic-lattice shell, the probability of staying in the annulus under the actual radial heat law, the many-slot vacuum normalization, the two-sided volume exponent and its probability consequence remain open.",
+      "scope": "For the vacuum and pair block with onsite energies 0 and 2m and real off-diagonal Hamiltonian entries minus the hopping magnitude, the coupled time-dependent equations imply vacuum amplitude at least one and nonnegative pair amplitude. A lower bound B on the hop along the whole path gives the exact frozen-slot lower bound. Its gain is strict for B,T>0 and its logarithm lies between TB−mT−log 2 and TB. The actual time-ordered series for every continuous hop converges on the full slab by a factorial estimate and solves both evolution equations. For any finite set of slots on the same path its product is strictly positive, with logarithm bounded below by the sum of the exact frozen logarithms and above by the sum of the integrated hopping magnitudes. With cubic period L, Lean exhibits distinct reciprocal vectors of norm between K/2 and 4K, for K=δ^(−α/2) and spacing 2π/L≤K/2. On each continuous common path δ≤r≤2δ their signed-Hamiltonian vacuum factor has log at least c L³ K^(3+b), with c independent of L and δ, for the scalar b=0 and derivative b=1. The probability of staying in the annulus under the actual radial heat law, the many-slot vacuum normalization, the two-sided volume exponent and its probability consequence remain open.",
       "statement_change": "new"
     },
     {
