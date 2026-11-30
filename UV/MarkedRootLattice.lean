@@ -15,13 +15,14 @@ private def WeylFactor (f : ℝ → ℝ) := ∃ C : ℝ, 0≤C ∧ ∃ b : ℝ, 
   ∀ t∈Ioc (0:ℝ) 1, |f t-1| ≤ C*exp (-b/t)
 
 set_option maxHeartbeats 600000 in
-private theorem winding_estimate {D : ℝ} (hD : 0<D) (a : ℝ) : WeylFactor (winding D a) := by
+private theorem uniform_winding {D : ℝ} (hD : 0<D) :
+    ∃ C : ℝ, 0≤C ∧ ∃ b : ℝ, 0<b ∧ ∀ a t : ℝ, t∈Ioc 0 1 → |winding D a t-1|≤C*exp (-b/t) := by
   let b := π^2/(2*D^2)
   have hb : 0<b := by dsimp [b]; positivity
   let G := fun n : ℤ => exp (-(b*(n:ℝ)^2))
   have hs : Summable G := ExtendNativeHolonomy.normalWinding_gaussian_summable hb
   refine ⟨∑' n, G n,tsum_nonneg (fun _ => (exp_pos _).le),b,hb,?_⟩
-  intro t ht
+  intro a t ht
   let f := fun n : ℤ => exp (-π^2/(t*D^2)*(n:ℝ)^2)*cos (2*π*(n:ℝ)*a)
   let o := fun n : ℤ => if n=(0:ℤ) then (1:ℝ) else 0
   have so : HasSum o 1 := hasSum_ite_eq 0 1
@@ -45,6 +46,23 @@ private theorem winding_estimate {D : ℝ} (hD : 0<D) (a : ℝ) : WeylFactor (wi
   apply (norm_tsum_le_tsum_norm sd.norm).trans
   apply (sd.norm.tsum_le_tsum bound sg).trans_eq
   rw [tsum_mul_left,mul_comm]
+
+private theorem winding_estimate {D : ℝ} (hD : 0<D) (a : ℝ) : WeylFactor (winding D a) := by
+  obtain ⟨C,hC,b,hb,H⟩ := uniform_winding hD
+  exact ⟨C,hC,b,hb,H a⟩
+
+/-- The same one-dimensional error constants work for every shift. This
+uniformity allows a holonomy in one coordinate to depend on the other
+integer mode labels in a skew lattice basis. -/
+theorem uniform_shifted_theta {D : ℝ} (hD : 0<D) :
+    ∃ C : ℝ, 0≤C ∧ ∃ b : ℝ, 0<b ∧ ∀ a t : ℝ, t∈Ioc 0 1 →
+      |normalTheta (t*D^2) a/(sqrt (π/t)/D)-1|≤C*exp (-b/t) := by
+  obtain ⟨C,hC,b,hb,H⟩ := uniform_winding hD
+  refine ⟨C,hC,b,hb,?_⟩
+  intro a t ht
+  have hpos : 0<sqrt (π/t)/D := div_pos (sqrt_pos.mpr (div_pos pi_pos ht.1)) hD
+  rw [normalTheta_poisson (mul_pos ht.1 (sq_pos_of_pos hD)),←div_div,sqrt_div (div_nonneg pi_pos.le ht.1.le),sqrt_sq hD.le,mul_div_cancel_left₀ _ hpos.ne']
+  exact H a t ht
 
 private theorem factor_mul {f g : ℝ → ℝ} (hf : WeylFactor f) (hg : WeylFactor g) :
     WeylFactor (fun t => f t*g t) := by
@@ -74,7 +92,7 @@ private theorem factor_product {ι : Type*} (s : Finset ι) (f : ι → ℝ → 
   | empty => exact ⟨0,le_rfl,1,zero_lt_one,by simp⟩
   | insert i s hi ih => simpa only [Finset.prod_insert hi] using factor_mul (hf i) ih
 
-private theorem shifted_summable {v : ℝ} (hv : 0<v) (a : ℝ) :
+theorem shifted_summable {v : ℝ} (hv : 0<v) (a : ℝ) :
     Summable (fun k : ℤ => exp (-v*((k:ℝ)-a)^2)) := by
   apply ((ExtendNativeHolonomy.normalWinding_gaussian_summable (half_pos hv)).mul_left (exp (v*a^2))).of_nonneg_of_le
     (fun _ => (exp_pos _).le)
