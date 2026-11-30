@@ -104,6 +104,23 @@ theorem moving_cost {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbab
     simp only [f,abs_of_nonneg (hrpos _ _)]
   simpa only [he,ht] using h
 
+/-- One fixed normalized lowest mode supplies every radial exponential
+moment in its nonzero angular sector. -/
+theorem quartic_ground_costs (J : UV.ChargedBridge.AngularCharge) :
+    let c := UV.ChargedBridge.angularScale J
+    let E := ‖UV.CollarEigenmode.greenOperator (UV.ChargedBridge.angularScale_pos J)‖⁻¹
+    ∃ u g : ℝ → ℝ, UV.CollarEigenmode.NormalizedDirichletMode (3*c) E u g ∧
+      (∀ s∈Ioo (0:ℝ) 1, 0<u s) ∧ ∀ b : ℝ, 0≤b →
+      Integrable (fun s => exp (b*s^(-(3/2):ℝ))) (radialLaw u) := by
+  intro c E
+  obtain ⟨u,g,hU,hu⟩ := UV.CollarEigenmode.lowest_positive_mode (UV.ChargedBridge.angularScale_pos J)
+  refine ⟨u,g,hU,hu,?_⟩
+  have hv (s : ℝ) : potential 4 (3*c) s = UV.CollarEigenmode.potential (3*c) s := by
+    unfold potential UV.CollarEigenmode.potential; norm_num only [rpow_ofNat]; ring
+  have hc := UV.ChargedBridge.angularScale_pos J
+  exact radial_cost (q := 3*c) (by dsimp [c]; positivity) u g hU.cont hU.zero hu hU.first
+    (fun s hs => hv s ▸ hU.second s hs)
+
 /-- The exponential-moment premise is obtained for the actual lowest
 quartic Friedrichs mode in each nonzero signed angular sector. -/
 theorem quartic_moving_cost (J : UV.ChargedBridge.AngularCharge) :
@@ -117,14 +134,9 @@ theorem quartic_moving_cost (J : UV.ChargedBridge.AngularCharge) :
         let A := fun X => exp (b*(∫ t in Ioc (0:ℝ) T, (r (t,X))^(-(3/2):ℝ)))
         Integrable A P ∧ (∫ X,A X ∂P)≤∫ X, exp ((b*T)*(r (0,X))^(-(3/2):ℝ)) ∂P := by
   intro c E
-  have hc := UV.ChargedBridge.angularScale_pos J
-  obtain ⟨u,g,hU,hu⟩ := UV.CollarEigenmode.lowest_positive_mode hc
+  obtain ⟨u,g,hU,hu,hcost⟩ := quartic_ground_costs J
   refine ⟨u,g,hU,hu,?_⟩
   intro Ω _ P _ T b hT hb r hr hs hp
-  apply moving_cost P hT hb u r hr hs hp
-  have hv (s : ℝ) : potential 4 (3*c) s = UV.CollarEigenmode.potential (3*c) s := by
-    unfold potential UV.CollarEigenmode.potential; norm_num only [rpow_ofNat]; ring
-  exact radial_cost (q := 3*c) (by dsimp [c]; positivity) u g hU.cont hU.zero hu hU.first
-    (fun s hs => hv s ▸ hU.second s hs) _ (mul_nonneg hb hT.le)
+  exact moving_cost P hT hb u r hr hs hp (hcost _ (mul_nonneg hb hT.le))
 
 end UV.MovingChargedDepth
