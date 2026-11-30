@@ -45,7 +45,7 @@ theorem free_current_lattice_formula {β L m κ r : ℝ} (hβ : 0<β) (hL : 0<L)
   rw [(standing_current_fourier hβ hL hm hu j q).2,←Complex.ofReal_tsum]
   exact congrArg Complex.ofReal (standing_response_momentum hβ hL hm hu j ν).2.2
 
-private theorem propagator_cap {m D : ℝ} (hm : 0<m) (hD : 2*m ≤ D) (ν : ℝ) :
+theorem pair_propagator_cap {m D : ℝ} (hm : 0<m) (hD : 2*m ≤ D) (ν : ℝ) :
     0 < 2*D/(ν^2+D^2) ∧ 2*D/(ν^2+D^2) ≤ m⁻¹ := by
   have pos : 0<D := (mul_pos (by norm_num) hm).trans_le hD
   refine ⟨by positivity,?_⟩
@@ -58,7 +58,7 @@ private theorem vacuum_cap {m u : ℝ} (hm : 0<m) (hu : 0≤u) (d ν : ℝ) (p q
     0 < vacuumPairLine d u m ν p q ∧ vacuumPairLine d u m ν p q ≤ Graph.heat d u p * m⁻¹ := by
   have h (x : OrderedHopWinding) : 0 < Graph.heat d u x ∧ Graph.heat d u x ≤ 1 :=
     ⟨exp_pos _,exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hu) (sq_nonneg _))⟩
-  have cap := propagator_cap hm (pair_gap_lower hm.le d (0,p) (0,q)) ν
+  have cap := pair_propagator_cap hm (pair_gap_lower hm.le d (0,p) (0,q)) ν
   let w := Graph.heat d u p * Graph.heat d u q
   have hw : 0<w := mul_pos (h p).1 (h q).1
   have small : w ≤ Graph.heat d u p := mul_le_of_le_one_right (h p).1.le (h q).2
