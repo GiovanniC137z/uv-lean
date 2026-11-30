@@ -743,10 +743,14 @@
         "UV.MarkedRoot.inverse_gamma",
         "UV.MarkedRoot.remainder_integrable",
         "UV.MarkedRoot.free_log_estimate",
-        "UV.MarkedRoot.marked_vacuum_threshold"
+        "UV.MarkedRoot.marked_vacuum_threshold",
+        "UV.MarkedRoot.lattice_trace_modes",
+        "UV.MarkedRoot.lattice_weyl_remainder",
+        "UV.MarkedRoot.lattice_free_log",
+        "UV.MarkedRoot.lattice_marked_threshold"
       ],
       "lean_projects": {},
-      "scope": "Derives the free proper-time log coefficient 3V/(16π³) with bounded remainder from the stated short-time Weyl and late heat bounds. For an actual positive Dirichlet radial solution of the nonzero angular mode, classifies the marked integral for every real inverse-power exponent N. At the doubly critical point p=6 and A=b_V it exists exactly for N<d+1. The interacting root Hessian, charged and photon sewing, and marked graph bounds remain open here.",
+      "scope": "Derives the free proper-time log coefficient 3V/(16π³) with bounded remainder from the stated short-time Weyl and late heat bounds. For an actual positive Dirichlet radial solution of the nonzero angular mode, classifies the marked integral for every real inverse-power exponent N. At the doubly critical point p=6 and A=b_V it exists exactly for N<d+1. For any rectangular Euclidean four-torus and arbitrary flat shift, proves those heat bounds from Poisson summation on the full reciprocal lattice and instantiates the classification with its actual volume. The interacting root Hessian, charged and photon sewing, and marked graph bounds remain open here.",
       "statement_change": "new"
     },
     {
