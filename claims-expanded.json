@@ -11825,6 +11825,21 @@
       ]
     },
     {
+      "label": "eq:six-open-radiative-uv",
+      "source_line": 40612,
+      "status": "verified",
+      "scope": "For the specified positive-energy open Dirac endpoint at rest and the unattenuated real photon, Lean computes the Gram matrix of the two signed transverse rows for any orthonormal pair of spatial unit polarizations perpendicular to k. It verifies the prepared rest resolvent and reduces the actual spatial phase-space integral with photon factor 1/(2|k|) to the stated density against radial tests. For m>0 the density is O(r) at zero and r times the density tends to e²/(16π²). At e≠0 it has infinite positive mass above every positive cutoff. Positive rescaled spectral measures with uniformly bounded tail mass cannot dominate this leading cut in the lower limit on every finite radial window. The physical spectral normalization and the assumed weak-charge tail budget are hypotheses for that last obstruction.",
+      "lean": [
+        "UV.OpenRadiativeCut.polarizations_gram",
+        "UV.OpenRadiativeCut.positive_rest_denominator",
+        "UV.OpenRadiativeCut.tested_phase_space",
+        "UV.OpenRadiativeCut.infrared_bound",
+        "UV.OpenRadiativeCut.scaled_density_limit",
+        "UV.OpenRadiativeCut.radial_tail_mass",
+        "UV.OpenRadiativeCut.bounded_spectral_tail_obstruction"
+      ]
+    },
+    {
       "label": "eq:seven-radial-critical-uv",
       "source_line": 41300,
       "status": "partial",

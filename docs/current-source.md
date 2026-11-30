@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-130 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+131 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -771,7 +771,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:six-dirac-crossmark-uv](../paper/current/UV.tex#L40729) | No separate equation mapping |
 | [eq:six-dirac-block-limit-uv](../paper/current/UV.tex#L40749) | No separate equation mapping |
 | [eq:six-open-rest-mass-uv](../paper/current/UV.tex#L40797) | No separate equation mapping |
-| [eq:six-open-radiative-uv](../paper/current/UV.tex#L40828) | No separate equation mapping |
+| [eq:six-open-radiative-uv](../paper/current/UV.tex#L40828) | verified |
 | [eq:six-open-radiative-all-uv](../paper/current/UV.tex#L40923) | No separate equation mapping |
 | [eq:sixth-seam-data-uv](../paper/current/UV.tex#L40975) | No separate equation mapping |
 | [eq:sixth-excursion-exponential-uv](../paper/current/UV.tex#L41122) | No separate equation mapping |
