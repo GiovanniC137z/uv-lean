@@ -3070,9 +3070,20 @@
       "UV.WilsonWiener.Represents.coefficient_bound",
       "UV.WilsonWiener.high_inverse",
       "UV.WilsonWiener.physical_high_mode_coefficients",
-      "UV.WilsonWiener.low_modes_finite"
+      "UV.WilsonWiener.low_modes_finite",
+      "UV.WilsonCharge.free_multiplier_physical",
+      "UV.WilsonCharge.sample_free_section",
+      "UV.WilsonCharge.dressed_kernel_entry",
+      "UV.WilsonCharge.dressed_section",
+      "UV.WilsonCharge.crossed_trace_summable",
+      "UV.WilsonCharge.crossed_trace_nuclear",
+      "UV.WilsonCharge.crossed_trace_limit",
+      "UV.WilsonCharge.dressed_kernel_square",
+      "UV.WilsonCharge.dressed_fredholm_product",
+      "UV.WilsonCharge.zero_photon_fredholm",
+      "UV.WilsonCharge.physical_determinant_factor"
     ],
-    "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The length Fourier estimates for the inverse and its remainder hold for all sufficiently large principal symbols, with only a finite set of exceptional charged momenta. The low-mode length Fourier estimate, the zero-photon weight in that algebra, the interacting determinant product formula and graph identification at fixed g=1 remain open."
+    "scope": "At g=1 the actual zero-photon Wilson symbol on all charged modes has the explicit Clifford inverse and a positive uniform effective mass. Its pointwise matrix norm and its deviation from the fourth-order reference inverse obey the stated inverse powers of pₖ. Lean also constructs the Hilbert–Schmidt insertion with general L² coefficient on the reference torus. The actual zero-photon diagonal determinant, including the displaced first trace, is obtained as a finite-section limit. Its log remainder is absolutely summable uniformly in the allowed lengths. The length Fourier estimates for the inverse and its remainder hold for all sufficiently large principal symbols, with only a finite set of exceptional charged momenta. For the full mode-mixing Wilson field the exact Fredholm product at g=1 now follows after division by the earlier positive zero-photon mode product. The dressed matrix uses the physical free inverse, and the crossed trace of A₀Y is nuclear and absolutely convergent. The low-mode length Fourier estimate, the zero-photon weight in that algebra, and identification of every normalized graph at fixed g=1 remain open."
   },
   "prop:g5N-fibre": {
     "status": "partial",

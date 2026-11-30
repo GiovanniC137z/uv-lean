@@ -1490,6 +1490,23 @@
     ],
     "scope": "At zero photon coupling and physical visit coefficient g=1 the first-trace exponential times the finite products of det(I+Aₖ)exp(−Tr Aₖ) converges to the positive relative Wilson weight on the original four-torus. The log correction per mode is an explicit real scalar and is dominated by a constant times (1+|k|²)⁻⁴. The zero-photon partition is finite and strictly positive under every supported probability preparation. For a mode-mixing background the restored first trace multiplies the limit of the actual determinants det((I+gA_S)exp(−gA_S)) over all finite charged mode sets S. This Hilbert–Schmidt continuous extension is independent of the exhaustion, has a strictly positive real value for physical paired phases and 0 ≤ g ≤ 1, and can be integrated over a joint probability preparation. For the resulting full Hilbert–Schmidt operator X on Fourier-spin ℓ², Lean identifies the common limit with the ordinary Fredholm series of (I+X)exp(−X). It proves the exact operator entries, a summable nuclear factorization and convergence over all Fourier-spin cutoffs at arbitrary norm. This proves the displayed relative-determinant formula on the specified compact Wilson chart."
   },
+  "eq:polish3-wilson-factor": {
+    "status": "verified",
+    "lean": [
+      "UV.WilsonCharge.free_multiplier_physical",
+      "UV.WilsonCharge.sample_free_section",
+      "UV.WilsonCharge.dressed_kernel_entry",
+      "UV.WilsonCharge.dressed_section",
+      "UV.WilsonCharge.crossed_trace_summable",
+      "UV.WilsonCharge.crossed_trace_nuclear",
+      "UV.WilsonCharge.crossed_trace_limit",
+      "UV.WilsonCharge.dressed_kernel_square",
+      "UV.WilsonCharge.dressed_fredholm_product",
+      "UV.WilsonCharge.zero_photon_fredholm",
+      "UV.WilsonCharge.physical_determinant_factor"
+    ],
+    "scope": "For the specified massive compact Wilson action at g=1, the actual zero-photon block is diagonal in reciprocal momentum. The dressed insertion Y multiplies the physical hop difference by the exact free Clifford propagator on its outgoing momentum, and its Fourier matrix is Hilbert–Schmidt. The product A₀Y has an absolutely summable nuclear decomposition and its basis trace is the absolutely convergent crossed Fourier sum. Lean divides the full charged Fredholm weight by the same positive zero-photon weight as the earlier mode product, and obtains exp(a₁(X)−Tr(A₀Y))det₂(I+Y). Both terms in the first-trace difference retain their original translated link and common geometry."
+  },
   "eq:seven-radial-critical-uv": {
     "status": "partial",
     "scope": "For normal dimension 248 the squared-chord substitution gives a two-sided polar Gaussian estimate for all nonnegative angular rates. Under uniform two-sided Gaussian bounds for the Neumann kernel, integration against the radial contact costs two inverse powers of time on singlets and 124 on the full angular space. The complete four-torus lattice contributes another two. At every positive base scale, the Gamma-weighted integral over all times is finite exactly for d > 4 on singlets and d > 126 on all angular states, assuming bounded normal traces at late times. The cutoff integral at each critical value has positive upper and lower logarithmic bounds. The diagonal Fourier calculation retains the fixed affine sector plane. Constructing the Neumann operator on the unit ball, proving its Gaussian bounds and singlet projection, and identifying these integrals with the unbounded contact operator trace remain open.",

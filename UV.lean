@@ -1420,6 +1420,7 @@ import UV.NativePartnerOscillator
 import UV.NativeBoundarySourceVariation
 import UV.OpticalCurrentWilson
 import UV.WilsonPhotonLaw
+import UV.WilsonChargeDressedWeight
 import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction

@@ -9,7 +9,7 @@ open scoped Matrix.Norms.L2Operator Topology
 variable {I : Type*} [Fintype I] [DecidableEq I]
 private abbrev Mat (I : Type*) := Matrix I I ℂ
 
-private theorem square_product_le (A B : Mat I) :
+theorem square_product_le (A B : Mat I) :
     squareSum (A*B) ≤ ‖A‖^2*squareSum B := by
   have col (j : I) : (∑ i, ‖(A*B) i j‖^2) ≤ ‖A‖^2*∑ i, ‖B i j‖^2 := by
     let x : EuclideanSpace ℂ I := WithLp.toLp 2 (B.col j)

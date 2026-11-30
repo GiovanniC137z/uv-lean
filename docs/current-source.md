@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-136 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+137 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -284,7 +284,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:finaluv-wilson-HS](../paper/current/UV.tex#L4879) | verified |
 | [eq:uvpeW-relative-det](../paper/current/UV.tex#L4899) | verified |
 | [eq:g5W-exact-free](../paper/current/UV.tex#L4967) | verified |
-| [eq:polish3-wilson-factor](../paper/current/UV.tex#L4999) | No separate equation mapping |
+| [eq:polish3-wilson-factor](../paper/current/UV.tex#L4999) | verified |
 | [eq:g5W-Wiener](../paper/current/UV.tex#L5023) | partial |
 | [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | partial |
 | [eq:g5-arrow-product](../paper/current/UV.tex#L5317) | No separate equation mapping |
