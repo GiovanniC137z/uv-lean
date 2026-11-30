@@ -1700,8 +1700,8 @@
     ]
   },
   "eq:pairferm-weight-uv": {
-    "status": "partial",
-    "scope": "For the selected linear magnetic standing-mode Hamiltonian on a common invariant spectral domain, its oscillator equations and both contacts follow from the Hamiltonian, canonical commutator and spectator commutations. A semibounded spectator, bounded current and finite β/2 Gibbs trace imply the two thermal graph-norm bounds. Pairing both orientations and omitting the static sector gives mass one, mean squared energy k² and at least 1−Λ⁻² in (0,Λ²k²] for every k>0 and Λ>1. The bound also holds after the normalized common-depth Gibbs mixture under its fibre hypotheses. On the actual finite-photon-occupation domain the canonical equation is proved from the ladder coefficients. Existence of the full interacting torus Hamiltonian with the required spectral domain remains open.",
+    "status": "verified",
+    "scope": "For the fixed cubic torus at positive mass, width, depth and temperature, the complete all-mode magnetic Hamiltonian has a constructed self-adjoint domain and a countable complete Gibbs basis. Each real unit transverse standing mode obeys the weak canonical and oscillator equations there, with the exact magnetic coupling. Its normalized photon spectral measure on strictly positive squared energies has total mass one, mean squared energy k², and at least 1−Λ⁻² in the stated low-energy interval. The proof preserves the two sum rules after a common-depth mixture under its own hypotheses. In the actual cubic realization a nonzero current transition at nonzero coupling forces positive photon mass both below and above the free shell.",
     "lean": [
       "UV.ThermalPair.oscillator_dyson",
       "UV.ThermalPair.sampled_dyson_strict",
@@ -1740,12 +1740,23 @@
       "UV.ThermalPair.shifted_gibbs_moment",
       "UV.ThermalPair.oscillator_gibbs_moments",
       "UV.ThermalPair.photon_weight_from_oscillator_energy",
-      "UV.ThermalPair.half_gibbs_from_free_form"
+      "UV.ThermalPair.half_gibbs_from_free_form",
+      "UV.ThermalPair.weak_transition_entry",
+      "UV.ThermalPair.weak_transition_measure",
+      "UV.ThermalPair.photon_weight_from_weak_forms",
+      "UV.ThermalPair.photon_weight_from_weak_energy",
+      "UV.ThermalPair.Smeared.Interaction.form_weak_ccr",
+      "UV.ThermalPair.Smeared.Interaction.form_momentum_current",
+      "UV.ThermalPair.Smeared.Interaction.form_quadrature_energy",
+      "UV.ThermalPair.Smeared.Interaction.form_quadrature_energy_le",
+      "UV.ThermalPair.Smeared.Interaction.actual_standing_equations",
+      "UV.ThermalPair.Smeared.Interaction.realized_photon_weight",
+      "UV.ThermalPair.Smeared.Interaction.Cube.cube_standing_thermal_spectrum"
     ]
   },
   "eq:pairferm-dyson-uv": {
-    "status": "partial",
-    "scope": "For the standing Hamiltonian with the stated canonical and spectator commutations, a complete energy eigenbasis in the common domain, spectator lower and current bounds, and a finite half-temperature trace, the same Gibbs weights give the photon and current measures. The double commutator yields their exact setwise identity. Its integral gives G(x)=(x+k²)⁻¹+c²(x+k²)⁻²χ(x) at every positive squared frequency x; both integrals are finite, including at c=0. At every nonzero integer Matsubara index, the cosine Fourier coefficients of the connected time-ordered Gibbs energy sums give precisely these transforms, and their sine components vanish. Coincident energies and arbitrary constant disconnected terms are included. Extension of the finite-occupation identities to the full interacting magnetic Hamiltonian and its spectral domain remains open.",
+    "status": "verified",
+    "scope": "For the same realized finite cubic-torus standing Hamiltonian, the connected photon and current Fourier coefficients use the same interacting eigenbasis, partition function, and real unit transverse mode. At every nonzero integer Matsubara index the cosine coefficient gives the printed Dyson identity with c=gk exp(−rk). The weak spectral theorem gives zero sine components for the two Hermitian fields, including zero coupling, and the result allows arbitrary disconnected constants.",
     "lean": [
       "UV.ThermalPair.oscillator_dyson",
       "UV.ThermalPair.sampled_dyson_strict",
@@ -1768,7 +1779,20 @@
       "UV.ThermalPair.gibbs_two_point_fourier",
       "UV.ThermalPair.connected_lehmann_transform",
       "UV.ThermalPair.standing_matsubara_dyson",
-      "UV.ThermalPair.standing_matsubara_dyson_int"
+      "UV.ThermalPair.standing_matsubara_dyson_int",
+      "UV.ThermalPair.weak_transition_entry",
+      "UV.ThermalPair.weak_transition_measure",
+      "UV.ThermalPair.photon_weight_from_weak_forms",
+      "UV.ThermalPair.photon_weight_from_weak_energy",
+      "UV.ThermalPair.Smeared.Interaction.form_weak_ccr",
+      "UV.ThermalPair.Smeared.Interaction.form_momentum_current",
+      "UV.ThermalPair.Smeared.Interaction.form_quadrature_energy",
+      "UV.ThermalPair.Smeared.Interaction.form_quadrature_energy_le",
+      "UV.ThermalPair.weak_matsubara_dyson",
+      "UV.ThermalPair.weak_current_norm_symmetry",
+      "UV.ThermalPair.Smeared.Interaction.actual_standing_equations",
+      "UV.ThermalPair.Smeared.Interaction.realized_photon_weight",
+      "UV.ThermalPair.Smeared.Interaction.Cube.cube_standing_thermal_spectrum"
     ]
   },
   "eq:OQED-electron-shell-weight": {
@@ -1944,8 +1968,8 @@
     ]
   },
   "eq:pairferm-H-uv": {
-    "status": "partial",
-    "scope": "The two fermion species and their four spin and species slots act on one occupation Hilbert space with both Maxwell polarizations. Every reciprocal mode acts by the signed annihilation and creation operators. The spatially phased heat smearings converge in operator norm, obey the exact mixed and pure CAR, and give the printed Pauli current and its adjoint using the physical volume normalization. This current is norm-continuous in position and unit polarization. The standing-mode linear Hamiltonian is symmetric on the dense finite-occupation domain and satisfies the canonical oscillator equations there. The annihilation rows of the same state in every nonzero Maxwell mode realize its full photon energy and give the projected all-mode lower form estimate for any orthonormal spatial family indexed by the physical modes. The self-adjoint realization of the full spatial magnetic Hamiltonian and its spectral domain remain open.",
+    "status": "verified",
+    "scope": "The two fermion species and all four spin and species slots act on the untruncated occupation space with both transverse Maxwell polarizations. The spatially phased heat smearings satisfy the exact CAR and give the physical Pauli current. On the cubic torus the standing-wave and traveling-wave modes have unit transverse polarizations, the correct physical space volume and an orthonormal normalization. Their Bochner current projections give the exact absolutely convergent sum of creation and annihilation terms, with the multiplier exp(−rk). The complete projected Hamiltonian is self-adjoint on the maximal free kinetic domain. It has compact resolvent, a lower form bound, finite occupation cuts converging in its graph, and a complete Gibbs eigenbasis. The specialization here uses a fixed cubic box and fixed positive depth. For each actual standing mode the ordinary spatial curl of the matching unit vector potential yields its normalized magnetic profile times k. The decaying harmonic half-space extension solves the depth-plus-spatial Laplace equation and yields exactly the factor exp(−rk). The resulting magnetic form is the sum of those full Hamiltonian terms.",
     "lean": [
       "UV.ThermalPair.Smeared.occupation_adjoint",
       "UV.ThermalPair.Smeared.occupation_mixed",
@@ -1969,7 +1993,39 @@
       "UV.ThermalPair.Oscillator.finite_standing_vacuum",
       "UV.ThermalPair.Smeared.finitePhotonEnergy_of_finite_support",
       "UV.ThermalPair.Smeared.photon_rows_energy",
-      "UV.ThermalPair.Smeared.projected_maxwell_fock_form"
+      "UV.ThermalPair.Smeared.projected_maxwell_fock_form",
+      "UV.ThermalPair.compact_perturbed_inverse",
+      "UV.ThermalPair.occupationDiagonal_compact",
+      "UV.ThermalPair.shiftedDiagonal_range",
+      "UV.ThermalPair.free_relative_shift_bound",
+      "UV.ThermalPair.occupation_graph_approximation",
+      "UV.ThermalPair.compact_positive_eigenbasis",
+      "UV.ThermalPair.compact_resolvent_gibbs_basis",
+      "UV.ThermalPair.Smeared.reference_split",
+      "UV.ThermalPair.Smeared.comparison_basis_coordinate",
+      "UV.ThermalPair.Smeared.realize_occupation_hamiltonian",
+      "UV.ThermalPair.Smeared.projected_occupation_hamiltonian",
+      "UV.ThermalPair.Smeared.Interaction.operator_bound",
+      "UV.ThermalPair.Smeared.Interaction.operator_symmetric",
+      "UV.ThermalPair.Smeared.Interaction.projection_apply",
+      "UV.ThermalPair.Smeared.Interaction.projection_fibers",
+      "UV.ThermalPair.Smeared.Interaction.mode_tail",
+      "UV.ThermalPair.Smeared.Interaction.operator_cut_limit",
+      "UV.ThermalPair.Smeared.Interaction.Cube.physical_character",
+      "UV.ThermalPair.Smeared.Interaction.Cube.modes_orthonormal",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_modes_orthonormal",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_mode_real",
+      "UV.ThermalPair.Smeared.Interaction.Cube.projected_real_selfadjoint",
+      "UV.ThermalPair.Smeared.Interaction.magnetic_expectation",
+      "UV.ThermalPair.Smeared.Interaction.Cube.cube_hamiltonian",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_heat_pair_projection",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_heat_pair_nonzero",
+      "UV.ThermalPair.Smeared.Interaction.Cube.potential_polarization_geometry",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_mode_curl",
+      "UV.ThermalPair.Smeared.Interaction.Cube.harmonic_magnetic_extension",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_mode_harmonic_curl",
+      "UV.ThermalPair.Smeared.Interaction.Cube.standing_potential_normalized",
+      "UV.ThermalPair.Smeared.Interaction.Cube.physical_potential_phase"
     ]
   }
 }

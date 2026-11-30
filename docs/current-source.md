@@ -137,7 +137,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:constitutive-holonomy-uv](../paper/current/UV.tex#L21985) | partial |
 | [prop:constitutive-magnetic-uv](../paper/current/UV.tex#L22073) | pending |
 | [thm:omega-singlet-uv](../paper/current/UV.tex#L22233) | pending |
-| [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | pending |
+| [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | partial |
 | [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | pending |
 | [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | partial |
 | [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | pending |
@@ -583,9 +583,9 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:sp-uv-mobile-transfer](../paper/current/UV.tex#L18239) | No separate equation mapping |
 | [eq:closure-uv-radial-light](../paper/current/UV.tex#L18368) | No separate equation mapping |
 | [eq:closure-uv-radial-sandwich](../paper/current/UV.tex#L18393) | partial |
-| [eq:pairferm-H-uv](../paper/current/UV.tex#L18532) | partial |
-| [eq:pairferm-weight-uv](../paper/current/UV.tex#L18555) | partial |
-| [eq:pairferm-dyson-uv](../paper/current/UV.tex#L18592) | partial |
+| [eq:pairferm-H-uv](../paper/current/UV.tex#L18532) | verified |
+| [eq:pairferm-weight-uv](../paper/current/UV.tex#L18555) | verified |
+| [eq:pairferm-dyson-uv](../paper/current/UV.tex#L18592) | verified |
 | [eq:cl-gauss-charge-uv](../paper/current/UV.tex#L18852) | No separate equation mapping |
 | [eq:seam-uv-instant](../paper/current/UV.tex#L19185) | No separate equation mapping |
 | [eq:seam-regular-optical-uv](../paper/current/UV.tex#L19508) | No separate equation mapping |
