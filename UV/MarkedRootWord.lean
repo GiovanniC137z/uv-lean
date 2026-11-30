@@ -18,7 +18,7 @@ def wordEnergy {ι : Type*} [Fintype ι] (weight : ι → ℝ) (c : ι → OSFou
 from the Duhamel insertions, before the constant 1/(2π). -/
 def wordHeat (n : ℕ) (r t Q : ℝ) := t^n/t^2 * exp (-r^2/t-t*Q)
 
-private theorem budget {x r : ℝ} (hx : 0≤x) (hr : 0<r) (h1 : r≤1) (n : ℕ) :
+theorem polynomial_exp_budget {x r : ℝ} (hx : 0≤x) (hr : 0<r) (h1 : r≤1) (n : ℕ) :
     (1+x)^n*exp (-(r*x)) ≤ exp 1 * n.factorial/r^n := by
   have h := pow_mul_exp_neg_le hr (show 0≤1+x by linarith) n
   calc
@@ -70,7 +70,7 @@ theorem charged_word_bound {ι : Type*} [Fintype ι] [Nonempty ι] (u n : ℕ)
     nlinarith only [h]
   have he' : (1+P+‖k‖)^u*(1+‖k‖)^6*exp (-(r*x)) ≤ S^(u+6)*(exp 1*((u+6).factorial:ℝ)/r^(u+6)) := by
     apply (mul_le_mul_of_nonneg_right hb (exp_pos _).le).trans
-    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (budget hx hr hr1 _) (pow_nonneg (by linarith) _)
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (polynomial_exp_budget hx hr hr1 _) (pow_nonneg (by linarith) _)
   have hcomb := mul_le_mul he' hinv (div_nonneg (exp_pos _).le (sq_nonneg _))
     (mul_nonneg (pow_nonneg (by linarith) _) (by positivity))
   unfold normalPacketWeight wordHeat
