@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-135 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+136 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -583,7 +583,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:sp-uv-mobile-transfer](../paper/current/UV.tex#L18239) | No separate equation mapping |
 | [eq:closure-uv-radial-light](../paper/current/UV.tex#L18368) | No separate equation mapping |
 | [eq:closure-uv-radial-sandwich](../paper/current/UV.tex#L18393) | partial |
-| [eq:pairferm-H-uv](../paper/current/UV.tex#L18532) | No separate equation mapping |
+| [eq:pairferm-H-uv](../paper/current/UV.tex#L18532) | partial |
 | [eq:pairferm-weight-uv](../paper/current/UV.tex#L18555) | partial |
 | [eq:pairferm-dyson-uv](../paper/current/UV.tex#L18592) | partial |
 | [eq:cl-gauss-charge-uv](../paper/current/UV.tex#L18852) | No separate equation mapping |

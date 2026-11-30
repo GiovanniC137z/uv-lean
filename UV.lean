@@ -1374,6 +1374,8 @@ import UV.PairCurvatureSpinLift
 import UV.ThermalPairModes
 import UV.ThermalPairForm
 import UV.ThermalPairNoncommuting
-import UV.ThermalPairContactTrace
+import UV.ThermalPairMatsubara
+import UV.ThermalPairStandingCore
+import UV.ThermalPairMaxwellForm
 import UV.ThermalPairUniformBox
 import UV.WilsonSoftFredholm

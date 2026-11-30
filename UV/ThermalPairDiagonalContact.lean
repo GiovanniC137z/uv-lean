@@ -77,7 +77,8 @@ theorem momentum_contact_hasSum
   ring
 
 
-private theorem parseval_squares (embed : D →ₗᵢ[ℂ] K) (b : HilbertBasis ι ℂ K)
+/-- Parseval for a vector of the common core and its ambient energy basis. -/
+theorem core_parseval_squares (embed : D →ₗᵢ[ℂ] K) (b : HilbertBasis ι ℂ K)
     (u : ι → D) (basis : ∀ i, embed (u i)=b i) (v : D) :
     HasSum (fun j => ‖⟪u j,v⟫‖^2) (‖v‖^2) := by
   have p : HasSum (fun j => ‖⟪b j,embed v⟫‖^2) (‖embed v‖^2) := by
@@ -98,7 +99,7 @@ theorem position_contact_summable
   let C := H.comp A-A.comp H
   let maj := fun (z : ι × ι) => p z.1*(‖⟪u z.2,A (u z.1)⟫‖^2+‖⟪u z.2,C (u z.1)⟫‖^2)
   have row (i : ι) : HasSum (fun j => maj (i,j)) (p i*(‖A (u i)‖^2+‖C (u i)‖^2)) :=
-    ((parseval_squares embed b u basis (A (u i))).add (parseval_squares embed b u basis (C (u i)))).mul_left _
+    ((core_parseval_squares embed b u basis (A (u i))).add (core_parseval_squares embed b u basis (C (u i)))).mul_left _
   have summ : Summable maj := (summable_prod_of_nonneg (fun z => mul_nonneg (hp z.1)
     (add_nonneg (sq_nonneg _) (sq_nonneg _)))).mpr ⟨fun i => (row i).summable,by
       change Summable (fun i => ∑' j, maj (i,j))

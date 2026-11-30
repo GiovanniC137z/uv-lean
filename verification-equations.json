@@ -1701,7 +1701,7 @@
   },
   "eq:pairferm-weight-uv": {
     "status": "partial",
-    "scope": "For a positive spectral measure supported on strictly positive squared energies, the two oscillator covariance equations at nonzero Matsubara frequencies and decay of the current response imply unit mass and mean k². Independently, the common Gibbs energy basis, four canonical core equations and finite thermal position and momentum graph-norm moments give the same identities by the two equal-time contacts, including degenerate eigenspaces. Markov’s inequality gives at least 1−Λ⁻² in (0,Λ²k²] for every Λ>1 and k≠0, including after the common-depth Gibbs mixture. Constructing the manuscript’s interacting Hamiltonian and proving those hypotheses for its measured current remain open.",
+    "scope": "For the selected linear magnetic standing-mode Hamiltonian on a common invariant spectral domain, its oscillator equations and both contacts follow from the Hamiltonian, canonical commutator and spectator commutations. A semibounded spectator, bounded current and finite β/2 Gibbs trace imply the two thermal graph-norm bounds. Pairing both orientations and omitting the static sector gives mass one, mean squared energy k² and at least 1−Λ⁻² in (0,Λ²k²] for every k>0 and Λ>1. The bound also holds after the normalized common-depth Gibbs mixture under its fibre hypotheses. On the actual finite-photon-occupation domain the canonical equation is proved from the ladder coefficients. Existence of the full interacting torus Hamiltonian with the required spectral domain remains open.",
     "lean": [
       "UV.ThermalPair.oscillator_dyson",
       "UV.ThermalPair.sampled_dyson_strict",
@@ -1719,15 +1719,56 @@
       "UV.ThermalPair.position_contact_summable",
       "UV.ThermalPair.momentum_contact_summable",
       "UV.ThermalPair.magnetic_canonical_contacts",
-      "UV.ThermalPair.photon_weight_on_canonical_core"
+      "UV.ThermalPair.photon_weight_on_canonical_core",
+      "UV.ThermalPair.Oscillator.canonical_commutator",
+      "UV.ThermalPair.Oscillator.oscillator_energy_identity",
+      "UV.ThermalPair.Oscillator.finiteDomain_dense",
+      "UV.ThermalPair.Oscillator.finite_canonical_symmetric",
+      "UV.ThermalPair.Oscillator.finite_canonical_commutator",
+      "UV.ThermalPair.Oscillator.finite_spectator_commutes",
+      "UV.ThermalPair.Oscillator.finite_standing_symmetric",
+      "UV.ThermalPair.Oscillator.finite_standing_equations",
+      "UV.ThermalPair.Oscillator.finite_standing_double_commutator",
+      "UV.ThermalPair.Oscillator.finite_occupation_form",
+      "UV.ThermalPair.Oscillator.finite_free_energy",
+      "UV.ThermalPair.Oscillator.finite_standing_vacuum",
+      "UV.ThermalPair.standing_symmetric",
+      "UV.ThermalPair.standing_equations",
+      "UV.ThermalPair.standing_double_commutator",
+      "UV.ThermalPair.standing_energy_form",
+      "UV.ThermalPair.standing_photon_weight",
+      "UV.ThermalPair.shifted_gibbs_moment",
+      "UV.ThermalPair.oscillator_gibbs_moments",
+      "UV.ThermalPair.photon_weight_from_oscillator_energy",
+      "UV.ThermalPair.half_gibbs_from_free_form"
     ]
   },
   "eq:pairferm-dyson-uv": {
     "status": "partial",
-    "scope": "Elimination from the two oscillator covariance equations with unit and zero contacts gives the exact squared free resolvent times the current susceptibility. Derivation of the two equations as Gibbs identities of the stated interacting Hamiltonian remains open.",
+    "scope": "For the standing Hamiltonian with the stated canonical and spectator commutations, a complete energy eigenbasis in the common domain, spectator lower and current bounds, and a finite half-temperature trace, the same Gibbs weights give the photon and current measures. The double commutator yields their exact setwise identity. Its integral gives G(x)=(x+k²)⁻¹+c²(x+k²)⁻²χ(x) at every positive squared frequency x; both integrals are finite, including at c=0. At every nonzero integer Matsubara index, the cosine Fourier coefficients of the connected time-ordered Gibbs energy sums give precisely these transforms, and their sine components vanish. Coincident energies and arbitrary constant disconnected terms are included. Extension of the finite-occupation identities to the full interacting magnetic Hamiltonian and its spectral domain remains open.",
     "lean": [
       "UV.ThermalPair.oscillator_dyson",
-      "UV.ThermalPair.sampled_dyson_strict"
+      "UV.ThermalPair.sampled_dyson_strict",
+      "UV.ThermalPair.standing_symmetric",
+      "UV.ThermalPair.standing_equations",
+      "UV.ThermalPair.standing_double_commutator",
+      "UV.ThermalPair.standing_energy_form",
+      "UV.ThermalPair.standing_photon_weight",
+      "UV.ThermalPair.shifted_gibbs_moment",
+      "UV.ThermalPair.oscillator_gibbs_moments",
+      "UV.ThermalPair.photon_weight_from_oscillator_energy",
+      "UV.ThermalPair.half_gibbs_from_free_form",
+      "UV.ThermalPair.gibbs_resolvent_integrable_of_rows",
+      "UV.ThermalPair.bounded_current_gibbs_rows",
+      "UV.ThermalPair.dyson_from_energy_measures",
+      "UV.ThermalPair.free_shell_of_zero_coupling",
+      "UV.ThermalPair.standing_dyson_covariance",
+      "UV.ThermalPair.heat_pair_summable",
+      "UV.ThermalPair.heat_trace_fourier_sum",
+      "UV.ThermalPair.gibbs_two_point_fourier",
+      "UV.ThermalPair.connected_lehmann_transform",
+      "UV.ThermalPair.standing_matsubara_dyson",
+      "UV.ThermalPair.standing_matsubara_dyson_int"
     ]
   },
   "eq:OQED-electron-shell-weight": {
@@ -1900,6 +1941,35 @@
       "UV.OpenRadiativeMany.mark_rapid",
       "UV.OpenRadiativeMany.treeWord_bound",
       "UV.OpenRadiativeMany.integrated_treeCut_boundary"
+    ]
+  },
+  "eq:pairferm-H-uv": {
+    "status": "partial",
+    "scope": "The two fermion species and their four spin and species slots act on one occupation Hilbert space with both Maxwell polarizations. Every reciprocal mode acts by the signed annihilation and creation operators. The spatially phased heat smearings converge in operator norm, obey the exact mixed and pure CAR, and give the printed Pauli current and its adjoint using the physical volume normalization. This current is norm-continuous in position and unit polarization. The standing-mode linear Hamiltonian is symmetric on the dense finite-occupation domain and satisfies the canonical oscillator equations there. The annihilation rows of the same state in every nonzero Maxwell mode realize its full photon energy and give the projected all-mode lower form estimate for any orthonormal spatial family indexed by the physical modes. The self-adjoint realization of the full spatial magnetic Hamiltonian and its spectral domain remain open.",
+    "lean": [
+      "UV.ThermalPair.Smeared.occupation_adjoint",
+      "UV.ThermalPair.Smeared.occupation_mixed",
+      "UV.ThermalPair.Smeared.occupation_anticommutes",
+      "UV.ThermalPair.Smeared.field_inner",
+      "UV.ThermalPair.Smeared.field_anticommutes",
+      "UV.ThermalPair.Smeared.torus_field_car",
+      "UV.ThermalPair.Smeared.torus_current_continuous",
+      "UV.ThermalPair.Smeared.projected_fock_form",
+      "UV.ThermalPair.Oscillator.canonical_commutator",
+      "UV.ThermalPair.Oscillator.oscillator_energy_identity",
+      "UV.ThermalPair.Oscillator.finiteDomain_dense",
+      "UV.ThermalPair.Oscillator.finite_canonical_symmetric",
+      "UV.ThermalPair.Oscillator.finite_canonical_commutator",
+      "UV.ThermalPair.Oscillator.finite_spectator_commutes",
+      "UV.ThermalPair.Oscillator.finite_standing_symmetric",
+      "UV.ThermalPair.Oscillator.finite_standing_equations",
+      "UV.ThermalPair.Oscillator.finite_standing_double_commutator",
+      "UV.ThermalPair.Oscillator.finite_occupation_form",
+      "UV.ThermalPair.Oscillator.finite_free_energy",
+      "UV.ThermalPair.Oscillator.finite_standing_vacuum",
+      "UV.ThermalPair.Smeared.finitePhotonEnergy_of_finite_support",
+      "UV.ThermalPair.Smeared.photon_rows_energy",
+      "UV.ThermalPair.Smeared.projected_maxwell_fock_form"
     ]
   }
 }
