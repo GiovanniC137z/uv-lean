@@ -182,7 +182,7 @@ def matchings : ℕ → List (Block α) → List (List (Edge α))
 
 def amplitude (c : α→α→ℂ) (edges : List (Edge α)) := (edges.map (edgeWeight c)).prod
 
-private theorem sum_children {β : Type*} (ps : List (Edge α × β)) (L : β→List (List (Edge α))) (c : α→α→ℂ) :
+theorem matching_children_sum {β : Type*} (ps : List (Edge α × β)) (L : β→List (List (Edge α))) (c : α→α→ℂ) :
     ((ps.flatMap (fun p => (L p.2).map (p.1::·))).map (amplitude c)).sum =
       (ps.map (fun p => edgeWeight c p.1*((L p.2).map (amplitude c)).sum)).sum := by
   induction ps with
@@ -207,7 +207,7 @@ theorem vacuum_wick (v : α→M) (d : α→Module.Dual ℂ M) (n : ℕ) (xs : Li
     cases xs with
     | nil => simp [state,matchings,amplitude]
     | cons a xs =>
-      rw [vacuum_step,matchings,sum_children]
+      rw [vacuum_step,matchings,matching_children_sum]
       congr 1
       apply List.map_congr_left
       intro p hp

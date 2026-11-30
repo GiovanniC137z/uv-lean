@@ -82,18 +82,16 @@ theorem photon_mass_off_shell {ι : Type*} {β Z c : ℝ} (hβ : 0<β) (hZ : 0<Z
   rw [Measure.smul_apply,dirac_apply' _ hs,Set.indicator_of_mem (show gap ij^2∈S from hgap),Pi.one_apply,smul_eq_mul,mul_one]
   exact ENNReal.ofReal_pos.mpr (mul_pos (gibbs_factor_pos hβ hZ _) (sq_pos_of_pos (norm_pos_iff.mpr ha)))
 
-/-- The Stieltjes covariance of a genuinely spread photon spectrum strictly
-exceeds its single-shell value at every positive squared frequency. The
-difference is exactly the resolvent-weighted squared displacement. -/
-theorem spread_resolvent {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {k x : ℝ}
-    (hx : 0<x) (hs : ∀ᵐ s ∂ρ, 0≤s) (hi : Integrable (fun s : ℝ => s) ρ)
-    (hm : ∫ s, s ∂ρ = k^2) (hoff : 0<ρ (({k^2} : Set ℝ)ᶜ)) :
+/-- The resolvent excess equals an integral of a nonnegative function under
+the unit-mass and first-moment sum rules. No second moment is needed. -/
+theorem centered_resolvent_identity {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {a x : ℝ}
+    (hx : 0<x) (ha : 0≤a) (hs : ∀ᵐ s ∂ρ, 0≤s) (hi : Integrable (fun s : ℝ => s) ρ)
+    (hm : ∫ s, s ∂ρ = a) :
     let G := ∫ s, (x+s)⁻¹ ∂ρ
-    (x+k^2)⁻¹ < G ∧
-      (x+k^2)^2*(G-(x+k^2)⁻¹) = ∫ s, (s-k^2)^2/(x+s) ∂ρ := by
+    Integrable (fun s => (s-a)^2/(x+s)) ρ ∧
+      (x+a)^2*(G-(x+a)⁻¹) = ∫ s, (s-a)^2/(x+s) ∂ρ := by
   intro G
-  let a := k^2
-  have hxa : 0<x+a := add_pos_of_pos_of_nonneg hx (sq_nonneg _)
+  have hxa : 0<x+a := add_pos_of_pos_of_nonneg hx ha
   let f := fun s : ℝ => (s-a)^2/(x+s)
   let d := fun s : ℝ => (x+a)^2*(x+s)⁻¹+s-(x+2*a)
   have alg (s : ℝ) (hh : 0≤s) : f s = d s := by
@@ -117,6 +115,49 @@ theorem spread_resolvent {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {k x : ℝ
     simp only [measureReal_univ_eq_one,one_smul]
     change (x+a)^2*G+a-(x+2*a) = _
     field_simp [hxa.ne']; ring
+  exact ⟨fi,val.symm⟩
+
+/-- Measured spectral mass at distance at least δ from the free squared
+energy forces an explicit excess at each positive squared frequency.
+A compact interval of upper endpoint U is a special case of the set I. -/
+theorem separated_mass_resolvent_bound {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {a x δ U : ℝ}
+    (hx : 0<x) (ha : 0≤a) (hδ : 0≤δ) (hU : 0≤U)
+    (hs : ∀ᵐ s ∂ρ, 0≤s) (hi : Integrable (fun s : ℝ => s) ρ) (hm : ∫ s, s ∂ρ = a)
+    {I : Set ℝ} (hI : MeasurableSet I) (sep : ∀ s∈I, δ ≤ |s-a|) (cap : ∀ s∈I, s≤U) :
+    δ^2*ρ.real I / ((x+a)^2*(x+U)) ≤ (∫ s, (x+s)⁻¹ ∂ρ) - (x+a)⁻¹ := by
+  obtain ⟨fi,eq⟩ := centered_resolvent_identity hx ha hs hi hm
+  let c := δ^2/(x+U)
+  have posU := add_pos_of_pos_of_nonneg hx hU
+  have lower : I.indicator (fun _ => c) ≤ᵐ[ρ] fun s => (s-a)^2/(x+s) := by
+    filter_upwards [hs] with s h
+    by_cases mem : s∈I
+    · rw [Set.indicator_of_mem mem]
+      have sq : δ^2 ≤ (s-a)^2 := by simpa only [sq_abs] using pow_le_pow_left₀ hδ (sep s mem) 2
+      exact (div_le_div_of_nonneg_right sq posU.le).trans
+        (div_le_div_of_nonneg_left (sq_nonneg _) (add_pos_of_pos_of_nonneg hx h) (add_le_add_left (cap s mem) x))
+    · rw [Set.indicator_of_notMem mem]
+      exact div_nonneg (sq_nonneg _) (add_nonneg hx.le h)
+  have bound := integral_mono_ae ((integrable_const c).indicator hI) fi lower
+  rw [integral_indicator_const _ hI,smul_eq_mul,←eq] at bound
+  have hxa := add_pos_of_pos_of_nonneg hx ha
+  rw [div_le_iff₀ (mul_pos (sq_pos_of_pos hxa) posU)]
+  have mul := (div_le_iff₀ posU).mp (show ρ.real I*δ^2/(x+U) ≤ _ from by simpa only [c,mul_div_assoc] using bound)
+  linarith only [mul]
+
+/-- The Stieltjes covariance of a genuinely spread photon spectrum strictly
+exceeds its single-shell value at every positive squared frequency. The
+difference is exactly the resolvent-weighted squared displacement. -/
+theorem spread_resolvent {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {k x : ℝ}
+    (hx : 0<x) (hs : ∀ᵐ s ∂ρ, 0≤s) (hi : Integrable (fun s : ℝ => s) ρ)
+    (hm : ∫ s, s ∂ρ = k^2) (hoff : 0<ρ (({k^2} : Set ℝ)ᶜ)) :
+    let G := ∫ s, (x+s)⁻¹ ∂ρ
+    (x+k^2)⁻¹ < G ∧
+      (x+k^2)^2*(G-(x+k^2)⁻¹) = ∫ s, (s-k^2)^2/(x+s) ∂ρ := by
+  intro G
+  let a := k^2
+  have hxa : 0<x+a := add_pos_of_pos_of_nonneg hx (sq_nonneg _)
+  let f := fun s : ℝ => (s-a)^2/(x+s)
+  obtain ⟨fi,val⟩ := centered_resolvent_identity hx (sq_nonneg k) hs hi hm
   have pos : 0<∫ s, f s ∂ρ := by
     apply (integral_pos_iff_support_of_nonneg_ae (hs.mono fun s hh =>
       div_nonneg (sq_nonneg _) (add_nonneg hx.le hh)) fi).mpr
@@ -126,8 +167,8 @@ theorem spread_resolvent {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {k x : ℝ
       change ((s-a)^2/(x+s)≠0) ↔ s≠a
       simp [(add_pos_of_pos_of_nonneg hx hh).ne',sub_ne_zero]
     rwa [measure_congr hsupport]
-  refine ⟨?_,val.symm⟩
-  rw [val] at pos
+  refine ⟨?_,val⟩
+  rw [←val] at pos
   exact sub_pos.mp ((mul_pos_iff_of_pos_left (sq_pos_of_pos hxa)).mp pos)
 
 /-- An off-shell transition and the two sum rules force actual spectral

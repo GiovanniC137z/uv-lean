@@ -1409,5 +1409,8 @@ import UV.ThermalPairChargedFourierTail
 import UV.ThermalPairCARPairFourier
 import UV.ThermalPairRoutedCircle
 import UV.ThermalPairStandingResponse
+import UV.ThermalPairStandingVacuum
+import UV.ThermalPairPhotonCircle
+import UV.ThermalPairChargedOrbits
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction
