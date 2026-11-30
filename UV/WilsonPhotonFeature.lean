@@ -37,11 +37,11 @@ theorem segment_character_reverse (p : TorusMode) (j : Fin 4) (h : ℝ) (x : Tor
   simp only [segment_character_integral,eq]
   rw [intervalIntegral.integral_comp_sub_right,zero_sub,sub_self,intervalIntegral.integral_symm]
 
-private def rootColumn (L : ℝ) (p : TorusMode) (j : Fin 4) : PhotonFiber :=
+def visitRootColumn (L : ℝ) (p : TorusMode) (j : Fin 4) : PhotonFiber :=
   WithLp.toLp 2 ((wilsonVisitRoot L p).col j)
 
-private theorem root_inner {L : ℝ} (hL : 0≤L) (p : TorusMode) (i j : Fin 4) :
-    ⟪rootColumn L p i,rootColumn L p j⟫_ℂ=wilsonVisitedMatrix L p i j := by
+theorem visit_root_column_gram {L : ℝ} (hL : 0≤L) (p : TorusMode) (i j : Fin 4) :
+    ⟪visitRootColumn L p i,visitRootColumn L p j⟫_ℂ=wilsonVisitedMatrix L p i j := by
   rw [wilson_visit_root_gram hL,PiLp.inner_apply,Matrix.mul_apply]
   apply sum_congr rfl
   intro k _
@@ -50,12 +50,12 @@ private theorem root_inner {L : ℝ} (hL : 0≤L) (p : TorusMode) (i j : Fin 4) 
   ring
 
 def photonMode (t : IntervalSlot) (p : TorusMode) : PhotonFiber :=
-  if p=0 then 0 else segmentCharacter p t.1 t.2.2.1 t.2.2.2 • rootColumn t.2.1 p t.1
+  if p=0 then 0 else segmentCharacter p t.1 t.2.2.1 t.2.2.2 • visitRootColumn t.2.1 p t.1
 
 private theorem mode_variance (t : IntervalSlot) {p : TorusMode} (hp : p≠0) :
     ‖photonMode t p‖^2=‖wilsonSegmentMark (p t.1) t.2.2.1‖^2*(wilsonVisitedMatrix t.2.1 p t.1 t.1).re := by
   rw [photonMode,if_neg hp,norm_smul,mul_pow,segmentCharacter,norm_mul,torusCharacter_point_norm,one_mul]
-  rw [norm_sq_eq_re_inner (𝕜:=ℂ) (rootColumn _ _ _),root_inner t.2.1.2.le]
+  rw [norm_sq_eq_re_inner (𝕜:=ℂ) (visitRootColumn _ _ _),visit_root_column_gram t.2.1.2.le]
   rfl
 
 private theorem photon_mode_budget (t : IntervalSlot) :
@@ -70,8 +70,8 @@ private theorem photon_mode_budget (t : IntervalSlot) :
     let d := (wilsonVisitedMatrix L p j j).re
     have hd : 0≤d := by
       change 0≤(wilsonVisitedMatrix L p j j).re
-      rw [←root_inner t.2.1.2.le]
-      exact (sq_nonneg ‖rootColumn t.2.1 p j‖).trans_eq (norm_sq_eq_re_inner (𝕜:=ℂ) (rootColumn t.2.1 p j))
+      rw [←visit_root_column_gram t.2.1.2.le]
+      exact (sq_nonneg ‖visitRootColumn t.2.1 p j‖).trans_eq (norm_sq_eq_re_inner (𝕜:=ℂ) (visitRootColumn t.2.1 p j))
     have hwin := wilson_segment_window (show |(t.2.2.1:ℝ)|≤2 by rw [abs_of_nonneg (zero_le_one.trans t.2.2.1.2.1)]; exact t.2.2.1.2.2) (p j)
     exact (mul_le_mul_of_nonneg_right hwin hd).trans_eq (by dsimp [j,d]; ring)
   rw [←wilson_visited_matrix_budget]
@@ -150,7 +150,7 @@ theorem interval_covariance (L : VisitDepth) (i j : Fin 4) (a b : HopLength) (x 
   by_cases hp : p=0
   · simp [photonMode,hp]
   rw [real_inner_eq_re_inner ℂ]
-  simp only [photonMode,if_neg hp,inner_smul_left,inner_smul_right,root_inner L.2.le]
+  simp only [photonMode,if_neg hp,inner_smul_left,inner_smul_right,visit_root_column_gram L.2.le]
   exact congrArg Complex.re (mul_comm _ _)
 
 end UV.WilsonCharge

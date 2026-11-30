@@ -14,7 +14,7 @@ abbrev PreparedSample := WilsonGeometry × PhotonSample
 
 /-- The interval variables are modifications of evaluations of the same
 isonormal Fourier process. The projective law also determines finite
-joint tests that include independent fixed Hilbert-space probes. -/
+joint tests that include additional fixed Hilbert-space probes. -/
 def IsIntervalField (ν : Measure PhotonSample) (Z : IntervalSlot→PhotonSample→ℝ) : Prop :=
   IsProjectiveLimit (α:=fun _ => ℝ) ν (formCovariance PhotonHilbert).family ∧
   ∀ t,Z t =ᵐ[ν] (fun z => z (photonFeature t))
