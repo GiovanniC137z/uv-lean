@@ -3249,5 +3249,15 @@
       "UV.MovingChargedDepth.charged_seam_trace",
       "UV.MovingChargedDepth.finite_charged_seams"
     ]
+  },
+  "prop:geometry-marked-root-sewing": {
+    "status": "partial",
+    "lean": [
+      "UV.MarkedRoot.inverse_gamma",
+      "UV.MarkedRoot.remainder_integrable",
+      "UV.MarkedRoot.free_log_estimate",
+      "UV.MarkedRoot.marked_vacuum_threshold"
+    ],
+    "scope": "Derives the free proper-time log coefficient 3V/(16π³) with bounded remainder from the stated short-time Weyl and late heat bounds. For an actual positive Dirichlet radial solution of the nonzero angular mode, classifies the marked integral for every real inverse-power exponent N. At the doubly critical point p=6 and A=b_V it exists exactly for N<d+1. The interacting root Hessian, charged and photon sewing, and marked graph bounds remain open here."
   }
 }
