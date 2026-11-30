@@ -217,4 +217,31 @@ theorem smeared_pair_trace_fourier {β d m : ℝ} (hβ : 0<β) (hd : 0<d) (hm : 
   simp only [coeff,norm_mul,tsum_mul_left,time]
   exact ⟨e.1.mul_left _,congrArg (W*·) e.2⟩
 
+/-- A full charged graph line on the normalized thermal circle. The half-odd
+twist implements the signed external frequency shift before periodization. -/
+def chargedCircle {β : ℝ} [Fact (0<β)] (d u m : ℝ) (q : ℤ) (i : PairFermionMode)
+    (z : AddCircle β) : ℂ :=
+  (Graph.heat d u i.2 : ℂ) * twistedCircle β d m q i z
+
+theorem charged_circle_memLp {β : ℝ} [Fact (0<β)] (d u m : ℝ) (q : ℤ) (i : PairFermionMode) :
+    MemLp (chargedCircle (β := β) d u m q i) 2 haarAddCircle :=
+  (twisted_memLp d m q i).const_mul _
+
+theorem charged_circle_trace {β d m : ℝ} [hb : Fact (0<β)] (hd : 0<d) (hm : 0<m) (u : ℝ)
+    (q : ℤ) (i : PairFermionMode) {τ : ℝ} (hτ : τ ∈ Ioc 0 β) :
+    chargedCircle (β := β) d u m q i (τ : AddCircle β) =
+      (Graph.heat d u i.2 : ℂ) *
+        (Complex.exp (Complex.I * (Graph.fermionFrequency (2*π/β) q : ℂ) * (τ : ℂ)) *
+          forwardTime β d m i i τ) := by
+  rw [chargedCircle,twisted_circle_coe _ _ _ _ hτ,twistedFunction,kernel_eq hb.out hd hm i ⟨hτ.1.le,hτ.2⟩]
+  rfl
+
+theorem charged_circle_fourier {β d m : ℝ} [Fact (0<β)] (hd : 0<d) (hm : 0<m) (u : ℝ)
+    (q n : ℤ) (i : PairFermionMode) :
+    fourierCoeff (chargedCircle (β := β) d u m q i) n =
+      (β : ℂ)⁻¹ * Graph.chargedLine (2*π/β) d u m (q-n,i.2) := by
+  unfold chargedCircle
+  rw [fourierCoeff.const_mul,twisted_fourier hd hm]
+  exact mul_left_comm _ _ _
+
 end UV.ThermalPair.CARTrace
