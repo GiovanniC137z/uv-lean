@@ -29,7 +29,7 @@ theorem physical_interval_process :
 
 private instance : Fact (0<(2:ℝ)*Real.pi) := ⟨by positivity⟩
 
-private theorem axis_measurable (j : Fin 4) : Measurable (wilsonAxisDisplacement j) := by
+theorem axis_measurable (j : Fin 4) : Measurable (wilsonAxisDisplacement j) := by
   apply measurable_pi_lambda
   intro i
   by_cases h : j=i

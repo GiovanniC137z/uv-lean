@@ -29,7 +29,7 @@ def spinBoxEquiv (s : Finset TorusMode) : Fin 4×s ≃ spinBox s where
   left_inv := fun _ => rfl
   right_inv := fun _ => rfl
 
-private theorem spin_det (A : Slot→Slot→ℂ) (s : Finset TorusMode) :
+theorem spin_det (A : Slot→Slot→ℂ) (s : Finset TorusMode) :
     sectionDet A (spinBox s) =
       regularizedDet (fun i j : Fin 4×s => A (i.1,(i.2:TorusMode)) (j.1,(j.2:TorusMode))) := by
   let E := spinBoxEquiv s

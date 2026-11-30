@@ -473,7 +473,7 @@ theorem varying_regularized_sections {J : Type*} {l : Filter J} {s : J → Finse
 
 
 omit [DecidableEq I] in
-private theorem locally_uniform_of_joint {Z : Type*} [TopologicalSpace Z]
+theorem locally_uniform_of_joint {Z : Type*} [TopologicalSpace Z]
     {U : Set Z} {F : Finset I → Z → ℂ} {G : Z → ℂ}
     (point : ∀ z∈U, Tendsto (fun s => F s z) atTop (𝓝 (G z)))
     (joint : ∀ z∈U, Tendsto (fun p : Finset I × Z => F p.1 p.2) (atTop ×ˢ 𝓝[U] z) (𝓝 (G z))) :

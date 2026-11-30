@@ -93,6 +93,16 @@ theorem insertion_derivative_hs {ι : Type*} [Countable ι] (b : HilbertBasis ι
   exact wilson_shifted_operator_hs b K (F n e) a
 
 
+theorem restored_trace_derivative (m w : ℝ) (h : Fin 4→ℝ) (X : Fin 4→Bool→Torus→ℝ)
+    (meas : ∀ j b,Measurable (X j b)) (mom : ∀ j b (n : ℕ),MemLp (fun y => |X j b y|^n) 1 M)
+    (n : ℕ) (e : ℝ) :
+    HasDerivAt (fun t => wilsonFirstWeight m w h (fun j b x => phaseMark n t (X j b x)))
+      (wilsonFirstWeight m w h (fun j b x => phaseMark (n+1) e (X j b x))) e := by
+  apply HasDerivAt.fun_sum
+  intro j _
+  exact ((phase_mean_derivative (meas j true) (mom j true) n e).add
+    (phase_mean_derivative (meas j false) (mom j false) n e)).const_mul _
+
 /-- Real-charge derivatives of the restored first trace of the reference
 inverse, with the displaced physical kernel, spin coefficient, and both
 orientations kept. At charge zero these derivatives insert the bare
@@ -103,11 +113,7 @@ theorem restored_trace_smooth (m w : ℝ) (h : Fin 4→ℝ) (X : Fin 4→Bool→
     ContDiff ℝ (⊤:ℕ∞) (A 0) ∧ (∀ n,iteratedDeriv n (A 0)=A n) ∧
       ∀ n,iteratedDeriv n (A 0) 0 = wilsonFirstWeight m w h (fun j b x => (-Complex.I*(X j b x:ℂ))^n) := by
   intro A
-  have d (n : ℕ) (e : ℝ) : HasDerivAt (A n) (A (n+1) e) e := by
-    apply HasDerivAt.fun_sum
-    intro j _
-    exact ((phase_mean_derivative (meas j true) (mom j true) n e).add
-      (phase_mean_derivative (meas j false) (mom j false) n e)).const_mul _
+  have d := restored_trace_derivative m w h X meas mom
   have D (n : ℕ) : iteratedDeriv n (A 0)=A n := by
     induction n with
     | zero => simp
