@@ -68,7 +68,7 @@ def insertionWord (Q S : ℝ → Op H) {n : ℕ} (T : ℝ) (u : Fin n → ℝ) :
 def insertionCoefficient (Q S : ℝ → Op H) (n : ℕ) (T : ℝ) : Op H :=
   ∫ u in simplex n T, insertionWord Q S T u
 
-private theorem word_continuousOn {X : Type*} [TopologicalSpace X] {D : Set X} :
+theorem word_continuousOn {X : Type*} [TopologicalSpace X] {D : Set X} :
     ∀ {n : ℕ} (F : Fin n → X → Op H), (∀ i, ContinuousOn (F i) D) →
       ContinuousOn (fun x => word (fun i => F i x)) D := by
   intro n

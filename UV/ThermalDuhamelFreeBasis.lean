@@ -100,6 +100,51 @@ theorem occupation_free_heat (T : OccupationDynamics d m β
   simp only [map_smul,same] at p
   exact p.unique (by simpa only [map_smul] using q)
 
+/-- The unit-shift free resolvent maps into the photon energy domain
+with graph norm bounded by the original Hilbert norm. -/
+theorem occupation_resolvent_graph_norm (d m : ℝ) (v : MatterOccupation) :
+    Interaction.graphSize d (freeResolventToPhotonDomain d m (a:=1) one_pos v:MatterOccupation)≤‖v‖ := by
+  have g := photon_graph_weight_bound (d:=d) (m:=m) (a:=1) one_pos le_rfl v
+  have h := (shifted_diagonal_form (physicalFreeEnergy d m) (physical_nonnegative d m) (a:=1) one_pos v).2.2.2
+  apply g.trans
+  exact (sqrt_le_sqrt h).trans_eq (by rw [inv_one,one_mul,sqrt_sq (norm_nonneg _)])
+
+/-- Positive-time free heat factors through the unit-shift resolvent by
+a bounded coordinate multiplier on the complete occupation space. -/
+theorem occupation_heat_resolvent_factor (T : OccupationDynamics d m β
+      (0 : Interaction.domain d →ₗ[ℂ] MatterOccupation))
+    (hd : 0<d) (hm : 0<m) (hβ : 0<β) {s : ℝ} (hs : 0<s) :
+    ∃ D : Op MatterOccupation, ‖D‖≤1+s⁻¹ ∧ ∀ v : MatterOccupation,
+      (freeResolventToPhotonDomain d m (a:=1) one_pos (D v):MatterOccupation)=
+        occupationHeat (occupationInFreeBasis T hd hm hβ) s v := by
+  let E := physicalFreeEnergy d m
+  let w (z : JointOccupation) := (1+E z)*exp (-s*E z)
+  have wb (z : JointOccupation) : ‖(w z:ℂ)‖≤1+s⁻¹ := by
+    have he := physical_nonnegative d m z
+    have e0 := exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs.le) he)
+    have e1 : E z*exp (-s*E z)≤s⁻¹ := by
+      rw [←one_div,le_div_iff₀ hs]
+      have h := mul_le_mul_of_nonneg_right (show s*E z≤exp (s*E z) by linarith [add_one_le_exp (s*E z)])
+        (exp_pos (-s*E z)).le
+      rw [←exp_add,show s*E z+-s*E z=0 by ring,exp_zero] at h
+      linarith only [h,show E z*exp (-s*E z)*s=s*E z*exp (-s*E z) by ring]
+    rw [Complex.norm_real,Real.norm_of_nonneg (by dsimp [w]; positivity)]
+    unfold w
+    rw [add_mul,one_mul]
+    exact add_le_add e0 e1
+  let D := occupationDiagonal (fun z => (w z:ℂ)) (by positivity : 0≤1+s⁻¹) wb
+  refine ⟨D,occupationDiagonal_norm _ _ wb,?_⟩
+  intro v
+  rw [occupation_free_heat T hd hm hβ hs.le]
+  apply lp.ext
+  funext z
+  change physicalFreeResolvent d m (a := 1) one_pos (D v) z = CARTrace.freeHeat hs.le d m v z
+  rw [shiftedDiagonal_apply,occupationDiagonal_apply,CARTrace.freeHeat_apply]
+  change (((1+E z)⁻¹:ℝ):ℂ)*((w z:ℂ)*v z)=(exp (-s*E z):ℂ)*v z
+  have hn : 1+E z ≠ 0 := (add_pos_of_pos_of_nonneg zero_lt_one (physical_nonnegative d m z)).ne'
+  rw [←mul_assoc,←Complex.ofReal_mul,show (1+E z)⁻¹*w z=exp (-s*E z) by
+    dsimp only [w]; rw [←mul_assoc,inv_mul_cancel₀ hn,one_mul]]
+
 set_option maxHeartbeats 550000 in
 /-- The bounded regularized factor is the physical interaction applied
 after the free heat, on every vector of the full occupation space. -/
@@ -117,40 +162,10 @@ theorem occupation_free_insertion (T : OccupationDynamics d m β
     ∃ h : occupationHeat U s x ∈ Interaction.domain d,
       K (occupationGraphHeat U s x)=W ⟨occupationHeat U s x,h⟩ := by
   let U := occupationInFreeBasis T hd hm hβ
-  let E := physicalFreeEnergy d m
-  let w (z : JointOccupation) := (1+E z)*exp (-s*E z)
-  have wb (z : JointOccupation) : ‖(w z:ℂ)‖≤1+s⁻¹ := by
-    have he := physical_nonnegative d m z
-    have e0 := exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs.le) he)
-    have e1 : E z*exp (-s*E z)≤s⁻¹ := by
-      rw [←one_div,le_div_iff₀ hs]
-      have h := mul_le_mul_of_nonneg_right (show s*E z≤exp (s*E z) by linarith [add_one_le_exp (s*E z)])
-        (exp_pos (-s*E z)).le
-      rw [←exp_add,show s*E z+-s*E z=0 by ring,exp_zero] at h
-      linarith only [h,show E z*exp (-s*E z)*s=s*E z*exp (-s*E z) by ring]
-    rw [Complex.norm_real,Real.norm_of_nonneg (by dsimp [w]; positivity)]
-    unfold w
-    rw [add_mul,one_mul]
-    exact add_le_add e0 e1
-  let D := occupationDiagonal (fun z => (w z:ℂ)) (by positivity : 0≤1+s⁻¹) wb
+  obtain ⟨D,_,domainHeat⟩ := occupation_heat_resolvent_factor T hd hm hβ hs
   let R := freeResolventToPhotonDomain d m (a := 1) one_pos
-  have domainHeat (v : MatterOccupation) : (R (D v):MatterOccupation)=occupationHeat U s v := by
-    rw [occupation_free_heat T hd hm hβ hs.le]
-    apply lp.ext
-    funext z
-    change physicalFreeResolvent d m (a := 1) one_pos (D v) z = CARTrace.freeHeat hs.le d m v z
-    rw [shiftedDiagonal_apply,occupationDiagonal_apply,CARTrace.freeHeat_apply]
-    change (((1+E z)⁻¹:ℝ):ℂ)*((w z:ℂ)*v z)=(exp (-s*E z):ℂ)*v z
-    have hn : 1+E z ≠ 0 := (add_pos_of_pos_of_nonneg zero_lt_one (physical_nonnegative d m z)).ne'
-    rw [←mul_assoc,←Complex.ofReal_mul,show (1+E z)⁻¹*w z=exp (-s*E z) by
-      dsimp only [w]; rw [←mul_assoc,inv_mul_cancel₀ hn,one_mul]]
-  have normR (v : MatterOccupation) : Interaction.graphSize d (R v:MatterOccupation)≤‖v‖ := by
-    have g := photon_graph_weight_bound (d:=d) (m:=m) (a:=1) one_pos le_rfl v
-    have h := (shifted_diagonal_form E (physical_nonnegative d m) (a:=1) one_pos v).2.2.2
-    apply g.trans
-    exact (sqrt_le_sqrt h).trans_eq (by rw [inv_one,one_mul,sqrt_sq (norm_nonneg _)])
   let L := (W.comp R).mkContinuous C (fun v =>
-    (bound (R v)).trans (mul_le_mul_of_nonneg_left (normR v) hC))
+    (bound (R v)).trans (mul_le_mul_of_nonneg_left (occupation_resolvent_graph_norm d m v) hC))
   let F := K.comp (occupationGraphHeat U s)
   let G := L.comp D
   have col (j : U.index) : K (U.basis j)=((sqrt (1+(U.energy j+U.cost)))⁻¹:ℝ) •

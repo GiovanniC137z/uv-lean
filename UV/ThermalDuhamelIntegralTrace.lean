@@ -49,6 +49,39 @@ universe u
 /-- A plain left heat interval and free regularized insertions may use
 different complete spectra. The longest interval provides the trace norm
 regardless of which spectrum occurs there. -/
+theorem indexed_insertionWord_nuclear [Nontrivial H] {ι κ : Type u}
+    {n : ℕ} {Q : Fin n → ℝ → Op H} {S : ℝ → Op H} {T C Z : ℝ} (hT : 0<T) (hC : 0≤C) (hZ : 0≤Z)
+    (boundQ : ∀ i s, 0<s → s≤T → ‖Q i s‖≤C*(1+(sqrt s)⁻¹))
+    (boundS : ∀ s, 0<s → s≤T → ‖S s‖≤C)
+    (cutQ : ∀ i s, 0<s → s+reserve n T≤T →
+      NuclearCost ι (Q i (s+reserve n T)) (Z*‖Q i s‖))
+    (cutS : ∀ s, 0<s → s+reserve n T≤T →
+      NuclearCost κ (S (s+reserve n T)) (Z*‖S s‖))
+    {t : Fin n → ℝ} (ht : t∈simplex n T) :
+    ∃ J : Type u, NuclearCost J (S (T-∑ i,t i)*word (fun i => Q i (t i))) (Z*C^(n+1)*∏ i, short (t i)) := by
+  let F : Fin (n+1) → ℝ → Op H := Fin.snoc Q S
+  let J : Fin (n+1) → Type u := Fin.snoc (fun _ => ι) κ
+  have bound (i : Fin (n+1)) (s : ℝ) (hs : 0<s) (hu : s≤T) :
+      ‖F i s‖≤gapCost n C s i :=
+    Fin.lastCases (by simpa only [F,gapCost,Fin.snoc_last] using boundS s hs hu)
+      (fun i => by simpa only [F,gapCost,Fin.snoc_castSucc] using boundQ i s hs hu) i
+  have cut (i : Fin (n+1)) (s : ℝ) (hs : 0<s) (hu : s+reserve n T≤T) :
+      NuclearCost (J i) (F i (s+reserve n T)) (Z*‖F i s‖) :=
+    Fin.lastCases (by simpa only [F,J,Fin.snoc_last] using cutS s hs hu)
+      (fun i => by simpa only [F,J,Fin.snoc_castSucc] using cutQ i s hs hu) i
+  obtain ⟨j,h⟩ := permuted_longest_interval_nuclear (J := J) F (finRotate (n+1)).symm
+    hT hC hZ bound cut t ht
+  have fsnoc (i : Fin (n+1)) : F i (gaps T t i) =
+      Fin.snoc (α := fun _ : Fin (n+1) => Op H) (fun j => Q j (t j)) (S (T-∑ j,t j)) i :=
+    Fin.lastCases (by simp only [F,gaps,Fin.snoc_last])
+      (fun i => by simp only [F,gaps,Fin.snoc_castSucc]) i
+  simp only [fsnoc,Fin.snoc_eq_cons_rotate,Equiv.apply_symm_apply,word,Fin.cons_zero,
+    Fin.cons_succ] at h
+  exact ⟨J j,h⟩
+
+/-- A plain left heat interval and free regularized insertions may use
+different complete spectra. The longest interval provides the trace norm
+regardless of which spectrum occurs there. -/
 theorem insertionWord_nuclear [Nontrivial H] {ι κ : Type u}
     {Q S : ℝ → Op H} {n : ℕ} {T C Z : ℝ} (hT : 0<T) (hC : 0≤C) (hZ : 0≤Z)
     (boundQ : ∀ s, 0<s → s≤T → ‖Q s‖≤C*(1+(sqrt s)⁻¹))
@@ -58,26 +91,8 @@ theorem insertionWord_nuclear [Nontrivial H] {ι κ : Type u}
     (cutS : ∀ s, 0<s → s+reserve n T≤T →
       NuclearCost κ (S (s+reserve n T)) (Z*‖S s‖))
     {t : Fin n → ℝ} (ht : t∈simplex n T) :
-    ∃ J : Type u, NuclearCost J (insertionWord Q S T t) (Z*C^(n+1)*∏ i, short (t i)) := by
-  let F : Fin (n+1) → ℝ → Op H := Fin.snoc (fun _ => Q) S
-  let J : Fin (n+1) → Type u := Fin.snoc (fun _ => ι) κ
-  have bound (i : Fin (n+1)) (s : ℝ) (hs : 0<s) (hu : s≤T) :
-      ‖F i s‖≤gapCost n C s i :=
-    Fin.lastCases (by simpa only [F,gapCost,Fin.snoc_last] using boundS s hs hu)
-      (fun i => by simpa only [F,gapCost,Fin.snoc_castSucc] using boundQ s hs hu) i
-  have cut (i : Fin (n+1)) (s : ℝ) (hs : 0<s) (hu : s+reserve n T≤T) :
-      NuclearCost (J i) (F i (s+reserve n T)) (Z*‖F i s‖) :=
-    Fin.lastCases (by simpa only [F,J,Fin.snoc_last] using cutS s hs hu)
-      (fun i => by simpa only [F,J,Fin.snoc_castSucc] using cutQ s hs hu) i
-  obtain ⟨j,h⟩ := permuted_longest_interval_nuclear (J := J) F (finRotate (n+1)).symm
-    hT hC hZ bound cut t ht
-  have fsnoc (i : Fin (n+1)) : F i (gaps T t i) =
-      Fin.snoc (α := fun _ : Fin (n+1) => Op H) (fun j => Q (t j)) (S (T-∑ j,t j)) i :=
-    Fin.lastCases (by simp only [F,gaps,Fin.snoc_last])
-      (fun i => by simp only [F,gaps,Fin.snoc_castSucc]) i
-  simp only [fsnoc,Fin.snoc_eq_cons_rotate,Equiv.apply_symm_apply,word,Fin.cons_zero,
-    Fin.cons_succ] at h
-  exact ⟨J j,h⟩
+    ∃ J : Type u, NuclearCost J (insertionWord Q S T t) (Z*C^(n+1)*∏ i, short (t i)) :=
+  indexed_insertionWord_nuclear hT hC hZ (fun _ => boundQ) boundS (fun _ => cutQ) cutS ht
 
 /-- The integrated coefficients have an absolutely convergent diagonal
 trace. The same statement bounds the exact interacting remainder. -/
