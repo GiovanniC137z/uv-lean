@@ -1401,5 +1401,10 @@ import UV.ThermalPairCubeGibbsExpansion
 import UV.ThermalPairModeTime
 import UV.ThermalPairPhotonLadderMoments
 import UV.ThermalPairPhysicalModeIntegral
+import UV.ThermalPairCurrentTrace
+import UV.ThermalPairProjectedCurrentSeries
+import UV.ThermalPairSharpCurrentWick
+import UV.ThermalPairTimeRouting
+import UV.ThermalPairChargedFourierTail
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction
