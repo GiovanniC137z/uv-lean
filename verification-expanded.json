@@ -3224,5 +3224,15 @@
       "UV.MovingChargedDepth.quartic_ground_costs",
       "UV.MovingChargedDepth.weighted_visits"
     ]
+  },
+  "prop:carrier-mass-visits-uv": {
+    "status": "partial",
+    "scope": "The continuum threshold for two positive, possibly unequal internal masses is attained at equal velocities at each total intrinsic spatial momentum. For the full countable tower with energies √((m+λⱼ)²+‖k‖²), λⱼ≥0, every real spectral parameter strictly inside (−Eₘ(k), Eₘ(k)) gives a unique two-slot ℓ² solution for arbitrary ℓ² data and arbitrary bounded off-diagonal hopping with its adjoint. Proves the sharp free-gap inverse bound 1/(Eₘ(k)−|ζ|) without a mass cutoff. The graph estimates for the interacting action, thermodynamic limit and Fock-space many-body reduction remain open.",
+    "lean": [
+      "UV.MassTower.pair_threshold",
+      "UV.MassTower.diagonal_gap",
+      "UV.MassTower.inverse_gap_bound",
+      "UV.MassTower.tower_gap"
+    ]
   }
 }

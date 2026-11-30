@@ -3168,10 +3168,15 @@
       "title_tex": "Internal mass tower with independent optical visits",
       "source_line": 23507,
       "statement_tex": "On a finite slab and spatial torus, with the harmonic mode held\nfixed, the normalized vacuum, photon and smooth elementary charged\ncoefficients of this action obey the complete all-electric-orders\nbound at arbitrary finite pair hopping. The bound includes the\ninfinite internal state sums. At zero electric charge its finite-slab\nvacuum logarithm per unit spatial volume has a finite thermodynamic\nlimit. At zero pair hopping a particle and hole in mass channels\n$i,j$ have continuum threshold $\\sqrt{|P|^2+(m_i+m_j)^2}$.\nAt any fixed pair hopping the stationary zero-electric-charge\nmatter response in a neutral nonzero momentum fiber still obeys\n$E\\ge\\sqrt{|P|^2+4m^2}$ above its ground energy.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.MassTower.pair_threshold",
+        "UV.MassTower.diagonal_gap",
+        "UV.MassTower.inverse_gap_bound",
+        "UV.MassTower.tower_gap"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The continuum threshold for two positive, possibly unequal internal masses is attained at equal velocities at each total intrinsic spatial momentum. For the full countable tower with energies √((m+λⱼ)²+‖k‖²), λⱼ≥0, every real spectral parameter strictly inside (−Eₘ(k), Eₘ(k)) gives a unique two-slot ℓ² solution for arbitrary ℓ² data and arbitrary bounded off-diagonal hopping with its adjoint. Proves the sharp free-gap inverse bound 1/(Eₘ(k)−|ζ|) without a mass cutoff. The graph estimates for the interacting action, thermodynamic limit and Fock-space many-body reduction remain open.",
       "statement_change": "new"
     },
     {

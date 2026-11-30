@@ -145,7 +145,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:carrier-flight-uv](../paper/current/UV.tex#L23206) | pending |
 | [prop:carrier-blocked-uv](../paper/current/UV.tex#L23326) | partial |
 | [thm:carrier-flight-dressed-uv](../paper/current/UV.tex#L23395) | pending |
-| [prop:carrier-mass-visits-uv](../paper/current/UV.tex#L23702) | pending |
+| [prop:carrier-mass-visits-uv](../paper/current/UV.tex#L23702) | partial |
 | [prop:repair-dirac-uv](../paper/current/UV.tex#L24017) | partial |
 | [prop:repair-projector-uv](../paper/current/UV.tex#L24129) | verified |
 | [prop:repair-boost-tail-uv](../paper/current/UV.tex#L24202) | verified |
