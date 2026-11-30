@@ -1400,5 +1400,6 @@ import UV.ThermalPairCubeSpectrum
 import UV.ThermalPairCubeGibbsExpansion
 import UV.ThermalPairModeTime
 import UV.ThermalPairPhotonLadderMoments
+import UV.ThermalPairPhysicalModeIntegral
 import UV.ThermalPairStandingCurl
 import UV.ThermalStandingDomainObstruction

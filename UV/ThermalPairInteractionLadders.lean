@@ -16,7 +16,7 @@ theorem finiteSupport_of_set {ψ : MatterOccupation} (h : {z | ψ z≠0}.Finite)
 theorem domain_of_support (d : ℝ) {ψ : MatterOccupation} (h : FiniteSupport ψ) : FinitePhotonEnergy d ψ :=
   h.elim (finitePhotonEnergy_of_finite_support d ψ)
 
-private theorem annihilation_support {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (j : MaxwellMode) :
+theorem annihilation_support {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (j : MaxwellMode) :
     FiniteSupport (photonAnnihilationRow hd v v.property j) := by
   obtain ⟨S,hS⟩ := hv
   refine ⟨S.image (lower j),fun z hz => ?_⟩
@@ -24,7 +24,7 @@ private theorem annihilation_support {d : ℝ} (hd : 0<d) (v : domain d) (hv : F
   change (sqrt ((z.2 j:ℝ)+1):ℂ)*v.val (raise j z)=0
   rw [hS _ hn,mul_zero]
 
-private theorem creation_support {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (j : MaxwellMode) :
+theorem creation_support {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (j : MaxwellMode) :
     FiniteSupport (creation hd v v.property j) := by
   obtain ⟨S,hS⟩ := hv
   refine ⟨S.image (raise j),fun z hz => ?_⟩
@@ -51,7 +51,7 @@ private theorem commute_shift {i j : MaxwellMode} (hij : i≠j) (n : MaxwellMode
   · subst k; simp [Finsupp.single_eq_of_ne hij]
   · simp [Finsupp.single_eq_of_ne h]
 
-private theorem ann_ann {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (i j : MaxwellMode) :
+theorem ann_ann {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (i j : MaxwellMode) :
     photonAnnihilationRow hd (ann hd v hv j) (ann hd v hv j).property i =
     photonAnnihilationRow hd (ann hd v hv i) (ann hd v hv i).property j := by
   apply lp.ext; funext ⟨S,n⟩
@@ -61,7 +61,7 @@ private theorem ann_ann {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport 
   · simp [Finsupp.single_eq_of_ne h,Finsupp.single_eq_of_ne (Ne.symm h),add_right_comm,
       mul_left_comm]
 
-private theorem ann_cre {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (i j : MaxwellMode) :
+theorem ann_cre {d : ℝ} (hd : 0<d) (v : domain d) (hv : FiniteSupport v.val) (i j : MaxwellMode) :
     photonAnnihilationRow hd (cre hd v hv j) (cre hd v hv j).property i =
     creation hd (ann hd v hv i) (ann hd v hv i).property j+(if i=j then v.val else 0) := by
   apply lp.ext; funext ⟨S,n⟩

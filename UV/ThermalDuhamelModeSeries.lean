@@ -76,6 +76,38 @@ theorem occupation_graph_mode_series {d m β r : ℝ}
   simp only [map_smul,same] at p
   exact p.unique (by simpa only [map_smul] using q)
 
+/-- A mode factor specified by its graph-scaled free columns is the
+same sharp interaction after free heat on every occupation vector. -/
+theorem occupation_graph_mode_apply {d m β r : ℝ}
+    (T : OccupationDynamics d m β (0 : domain d →ₗ[ℂ] MatterOccupation))
+    (hd : 0<d) (hm : 0<m) (hβ : 0<β) (hr : 0<r) (g : ℝ)
+    (J : MaxwellMode → Op MatterOccupation) {M : ℝ} (hM : 0≤M) (hJ : ∀ j, ‖J j‖≤M)
+    (j : MaxwellMode) (A : Op MatterOccupation)
+    (col : let U := occupationInFreeBasis T hd hm hβ
+      ∀ i, A (U.basis i)=((sqrt (1+(U.energy i+U.cost)))⁻¹:ℝ) •
+        term hd r g J ⟨U.basis i,U.photon (U.eigen i).choose⟩ j)
+    {s : ℝ} (hs : 0<s) (x : MatterOccupation) :
+    let U := occupationInFreeBasis T hd hm hβ
+    ∃ hx : occupationHeat U s x ∈ domain d,
+      A (occupationGraphHeat U s x)=term hd r g J ⟨occupationHeat U s x,hx⟩ j := by
+  let W := singleModeInteraction hd hr g J hM hJ j
+  let C := |g/sqrt 2| *M*budgetWeight d r j
+  have pos : 0≤C := by dsimp [C,budgetWeight]; positivity
+  have bound (v : domain d) : ‖W v‖≤C*graphSize d (v:MatterOccupation) := by
+    change ‖singleModeInteraction hd hr g J hM hJ j v‖≤_
+    rw [singleModeInteraction_apply]
+    exact (term_bound hd r g J hM hJ v j).trans_eq (by dsimp [C]; ring)
+  have entries : let U := occupationInFreeBasis T hd hm hβ
+      ∀ i, A (U.basis i)=((sqrt (1+(U.energy i+U.cost)))⁻¹:ℝ) •
+        W ⟨U.basis i,U.photon (U.eigen i).choose⟩ := by
+    intro U i
+    change _=_ • singleModeInteraction hd hr g J hM hJ j _
+    rw [singleModeInteraction_apply]
+    exact col i
+  obtain ⟨hx,e⟩ := occupation_free_insertion T hd hm hβ W pos bound A entries hs x
+  refine ⟨hx,e.trans ?_⟩
+  exact singleModeInteraction_apply hd hr g J hM hJ j _
+
 set_option maxHeartbeats 500000 in
 /-- At positive time, the full physical insertion equals the absolutely
 convergent sum of the individual magnetic modes as bounded operators.
