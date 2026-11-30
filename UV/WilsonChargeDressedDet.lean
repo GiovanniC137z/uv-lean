@@ -63,7 +63,7 @@ theorem crossed_trace_nuclear {A B : Slot→Slot→ℂ} (ha : Square A) (hb : Sq
     rw [ContinuousLinearMap.adjoint_inner_left]
     exact congrArg₂ (·*·) (full_matrix_entry A ha i j).symm (full_matrix_entry B hb j i).symm
 
-private theorem free_inverse_uniform {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→ℝ)
+theorem free_inverse_uniform {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→ℝ)
     (hlen : ∀ j,1≤h j) (s : Finset TorusMode) :
     let A₀ := sampleSection (fun k : s => k.val) m w h (fun _ _ _ => 1)
     ‖(1+A₀)⁻¹‖ ≤ inverseBound m w := by

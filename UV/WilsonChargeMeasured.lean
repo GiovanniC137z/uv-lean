@@ -25,24 +25,31 @@ def sampleWeight (s : Finset TorusMode) (m w g : ℝ) (h : Fin 4→ℝ) (F : Fin
   Complex.exp ((g:ℂ)*wilsonFirstWeight m w h F)*
     regularizedDet ((g:ℂ) • sampleSection (fun k : s => k.val) m w h F)
 
-theorem sample_section_mark {ι : Type*} (mode : ι→TorusMode) (m w : ℝ) (h : Fin 4→ℝ)
+theorem sample_section_at_order {ι : Type*} (mode : ι→TorusMode) (m w : ℝ) (h : Fin 4→ℝ)
     {X : Fin 4→Bool→Torus→ℝ} (meas : ∀ j b,Measurable (X j b))
-    (mom : ∀ j b (n : ℕ),MemLp (fun x => |X j b x|^n) 2 M) (e : ℝ) :
-    sampleSection mode m w h (fun j b x => phaseMark 0 e (X j b x)) =
-      sectionMark mode m w h meas mom 0 e := by
+    (mom : ∀ j b (n : ℕ),MemLp (fun x => |X j b x|^n) 2 M) (q : ℕ) (e : ℝ) :
+    sampleSection mode m w h (fun j b x => phaseMark q e (X j b x)) =
+      sectionMark mode m w h meas mom q e := by
   have hh (k l : TorusMode) (j b) (a : ℝ) :
-      sampleHop k l j a (fun x => phaseMark 0 e (X j b x)) =
-        hopElement k l j a (phaseLp (meas j b) (mom j b) 0 e) := by
-    have hcoef := wilson_basis_coefficient (phaseLp (meas j b) (mom j b) 0 e) (k-l)
+      sampleHop k l j a (fun x => phaseMark q e (X j b x)) =
+        hopElement k l j a (phaseLp (meas j b) (mom j b) q e) := by
+    have hcoef := wilson_basis_coefficient (phaseLp (meas j b) (mom j b) q e) (k-l)
     rw [wilsonFourierBasis.repr_apply_apply,wilson_basis_mode] at hcoef
     rw [sampleHop,hopElement,hcoef]
     congr 1
     apply integral_congr_ae
-    filter_upwards [show (⇑(phaseLp (meas j b) (mom j b) 0 e):Torus→ℂ) =ᵐ[M]
-      fun x => phaseMark 0 e (X j b x) from MemLp.coeFn_toLp _] with x hx
+    filter_upwards [show (⇑(phaseLp (meas j b) (mom j b) q e):Torus→ℂ) =ᵐ[M]
+      fun x => phaseMark q e (X j b x) from MemLp.coeFn_toLp _] with x hx
     rw [hx]
   ext1 i k
   simp only [sampleSection,sectionMark,markedSection,hh]
+
+theorem sample_section_mark {ι : Type*} (mode : ι→TorusMode) (m w : ℝ) (h : Fin 4→ℝ)
+    {X : Fin 4→Bool→Torus→ℝ} (meas : ∀ j b,Measurable (X j b))
+    (mom : ∀ j b (n : ℕ),MemLp (fun x => |X j b x|^n) 2 M) (e : ℝ) :
+    sampleSection mode m w h (fun j b x => phaseMark 0 e (X j b x)) =
+      sectionMark mode m w h meas mom 0 e :=
+  sample_section_at_order mode m w h meas mom 0 e
 
 open scoped Matrix.Norms.L2Operator in
 /-- In finite dimensions the subtracted determinant is precisely the

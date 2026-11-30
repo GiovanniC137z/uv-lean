@@ -14,7 +14,7 @@ theorem measurable_det {A : Ω→Matrix I I ℂ} (h : ∀ i j,Measurable (fun y 
   simp only [det_apply]
   exact Finset.measurable_sum _ fun σ _ => (Finset.measurable_prod _ fun i _ => h (σ i) i).const_smul _
 
-private theorem measurable_inverse_entry {A : Ω→Matrix I I ℂ} (h : ∀ i j,Measurable (fun y => A y i j))
+theorem measurable_inverse_entry {A : Ω→Matrix I I ℂ} (h : ∀ i j,Measurable (fun y => A y i j))
     (i j : I) : Measurable (fun y => (A y)⁻¹ i j) := by
   simp only [Matrix.inv_def,Matrix.smul_apply,smul_eq_mul,Ring.inverse_eq_inv,adjugate_apply]
   apply (measurable_det h).inv.mul

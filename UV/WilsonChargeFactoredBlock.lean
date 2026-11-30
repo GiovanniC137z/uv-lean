@@ -75,6 +75,23 @@ theorem dressed_kernel_entry {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→�
   simp only [dressedKernel,applySpin,free_multiplier_physical hm hw,Matrix.smul_apply,smul_eq_mul]
   exact sum_congr rfl fun u _ => by ring
 
+theorem free_section_right_inverse {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→ℝ)
+    (s : Finset TorusMode) :
+    let A₀ := sampleSection (fun k : s => k.val) m w h (fun _ _ _ => 1)
+    (1+A₀)*blockDiagonal (fun k : s => freeMultiplier m w h k)=1 := by
+  intro A₀
+  let B := fun k : s => referenceHop m w h (k:TorusMode)
+  have eq : A₀=blockDiagonal B := sample_free_section _ Subtype.val_injective m w h
+  have d : 1+A₀=blockDiagonal (fun k => 1+B k) := by rw [eq,←blockDiagonal_one,←blockDiagonal_add]; rfl
+  let R := blockDiagonal (fun k : s => freeMultiplier m w h k)
+  change (1+A₀)*R=1
+  rw [d]
+  change blockDiagonal _ * blockDiagonal _=1
+  rw [←blockDiagonal_mul,←blockDiagonal_one]
+  congr 1
+  funext k
+  exact mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp (free_block_unit hm hw h k.val))
+
 theorem dressed_section {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→ℝ) (F : Fin 4→Bool→Torus→ℂ)
     (s : Finset TorusMode) :
     let A := sampleSection (fun k : s => k.val) m w h F
@@ -82,17 +99,8 @@ theorem dressed_section {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→ℝ) (F
     let Y := spinCut (dressedKernel m w h F) s
     Y=(1+A₀)⁻¹*(A-A₀) ∧ A=A₀+Y+A₀*Y := by
   intro A A₀ Y
-  let B := fun k : s => referenceHop m w h (k:TorusMode)
-  have eq : A₀=blockDiagonal B := sample_free_section _ Subtype.val_injective m w h
-  have d : 1+A₀=blockDiagonal (fun k => 1+B k) := by rw [eq,←blockDiagonal_one,←blockDiagonal_add]; rfl
   let R := blockDiagonal (fun k : s => freeMultiplier m w h k)
-  have id : (1+A₀)*R=1 := by
-    rw [d]
-    change blockDiagonal _ * blockDiagonal _=1
-    rw [←blockDiagonal_mul,←blockDiagonal_one]
-    congr 1
-    funext k
-    exact mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp (free_block_unit hm hw h k.val))
+  have id : (1+A₀)*R=1 := free_section_right_inverse hm hw h s
   have yy : Y=R*(A-A₀) := spin_left_section _ _ s
   refine ⟨yy.trans (congrArg (·*(A-A₀)) (inv_eq_right_inv id).symm),?_⟩
   have q : (1+A₀)*Y = A-A₀ := by rw [yy,←mul_assoc,id,one_mul]

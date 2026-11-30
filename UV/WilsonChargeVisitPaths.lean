@@ -54,32 +54,44 @@ private theorem cut_frobenius (s : Finset I) :
   rw [fourier_section_square_sum]
   exact hA.sum_le_tsum _ (fun _ _ => sq_nonneg _)
 
+/-- Different insertions may occur around a single ordered loop. -/
+def mixedVisitPath {n : ℕ} (G : Fin (n+2) → I → I → ℂ) (k : Fin (n+2) → I) : ℂ :=
+  ∏ i,G i (k i) (k (i+1))
+
 open scoped Matrix.Norms.Frobenius in
-private theorem path_cut_bound (s : Finset I) (n : ℕ) :
-    ∑ k ∈ pathCut s n,‖closedVisitPath A k‖≤(Real.sqrt (∑' p : I×I, ‖A p.1 p.2‖^2))^(n+2) := by
+omit hA in
+private theorem mixed_cut_bound (s : Finset I) {n : ℕ} (G : Fin (n+2) → I → I → ℂ)
+    (hg : ∀ i,Summable (fun p : I×I => ‖G i p.1 p.2‖^2)) :
+    ∑ k ∈ pathCut s n,‖mixedVisitPath G k‖≤∏ i,Real.sqrt (∑' p : I×I, ‖G i p.1 p.2‖^2) := by
   classical
-  let B : Matrix s s ℝ := fun i j => ‖A i j‖
-  have word := UV.RoughCurvature.cycle_trace_formula (fun _ : Fin (n+2) => B)
+  let B (i : Fin (n+2)) := absSection (G i) s
+  have word := UV.RoughCurvature.cycle_trace_formula B
   rw [pathCut,sum_map]
-  simp only [closedVisitPath,norm_prod]
-  change (∑ k : Fin (n+2) → s, ∏ i,B (k i) (k (i+1)))≤_
+  simp only [mixedVisitPath,norm_prod]
+  change (∑ k : Fin (n+2) → s, ∏ i,B i (k i) (k (i+1)))≤_
   rw [←word]
-  apply (le_abs_self _).trans
-  apply (UV.RoughCurvature.frobenius_cycle_le (fun _ : Fin (n+2) => B)).trans
-  simpa only [prod_const,card_univ,Fintype.card_fin] using
-    pow_le_pow_left₀ (norm_nonneg B) (cut_frobenius A hA s) (n+2)
+  exact (le_abs_self _).trans ((UV.RoughCurvature.frobenius_cycle_le B).trans
+    (prod_le_prod (fun i _ => norm_nonneg (B i)) (fun i _ => cut_frobenius (G i) (hg i) s)))
+
+omit hA in
+theorem mixed_visit_absolute {n : ℕ} (G : Fin (n+2) → I → I → ℂ)
+    (hg : ∀ i,Summable (fun p : I×I => ‖G i p.1 p.2‖^2)) :
+    Summable (fun k => ‖mixedVisitPath G k‖) ∧
+      (∑' k, ‖mixedVisitPath G k‖)≤∏ i,Real.sqrt (∑' p : I×I, ‖G i p.1 p.2‖^2) := by
+  have bound (S : Finset (Fin (n+2) → I)) :
+      ∑ k∈S,‖mixedVisitPath G k‖≤∏ i,Real.sqrt (∑' p : I×I, ‖G i p.1 p.2‖^2) := by
+    obtain ⟨s,hs⟩ := eventually_atTop.mp ((pathCut_exhaustion n).eventually (eventually_ge_atTop S))
+    exact (sum_le_sum_of_subset_of_nonneg (hs s le_rfl) (fun _ _ _ => norm_nonneg _)).trans (mixed_cut_bound s G hg)
+  have ha := summable_of_sum_le (fun k => norm_nonneg (mixedVisitPath G k)) bound
+  exact ⟨ha,ha.tsum_le_of_sum_le bound⟩
 
 /-- Absolute sum over all spin and reciprocal-momentum slots, with a
 Hilbert–Schmidt budget for each of the at least two dressed visits. -/
 theorem closed_visit_absolute (n : ℕ) :
     Summable (fun k : Fin (n+2) → I => ‖closedVisitPath A k‖) ∧
     (∑' k : Fin (n+2) → I, ‖closedVisitPath A k‖)≤(Real.sqrt (∑' p : I×I, ‖A p.1 p.2‖^2))^(n+2) := by
-  have bound (S : Finset (Fin (n+2) → I)) : ∑ k∈S,‖closedVisitPath A k‖≤(Real.sqrt (∑' p : I×I, ‖A p.1 p.2‖^2))^(n+2) := by
-    obtain ⟨s,hs⟩ := eventually_atTop.mp ((pathCut_exhaustion n).eventually (eventually_ge_atTop S))
-    exact (sum_le_sum_of_subset_of_nonneg (hs s le_rfl) (fun _ _ _ => norm_nonneg _)).trans
-      (path_cut_bound A hA s n)
-  have ha := summable_of_sum_le (fun k => norm_nonneg (closedVisitPath A k)) bound
-  exact ⟨ha,ha.tsum_le_of_sum_le bound⟩
+  simpa only [closedVisitPath,mixedVisitPath,prod_const,card_univ,Fintype.card_fin] using
+    mixed_visit_absolute (fun _ : Fin (n+2) => A) (fun _ => hA)
 
 variable [DecidableEq I]
 
