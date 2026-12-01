@@ -1460,6 +1460,13 @@ import UV.NeutralTipSlabVariation
 import UV.NeutralTipDuhamelColumn
 import UV.NeutralTipCoulombForm
 import UV.NeutralTipWilsonVacuum
+import UV.NeutralTipPairCreation
+import UV.NeutralTipPairEndpoint
+import UV.NeutralTipPairKernel
+import UV.NeutralTipSpatialModes
+import UV.NeutralTipHopReadout
+import UV.NeutralTipWilsonHop
+import UV.NeutralTipGroundHop
 import UV.NeutralTipSlabReadout
 import UV.NeutralTipCappedTransfer
 import UV.WilsonChargeBoundaryGraphBound
