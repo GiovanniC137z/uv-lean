@@ -1491,6 +1491,8 @@ import UV.NeutralTipDyadicLaw
 import UV.NeutralTipDyadicBounds
 import UV.NeutralTipPathInterpolation
 import UV.NeutralTipContinuousPath
+import UV.NeutralTipTenthDifference
+import UV.NeutralTipContinuousCharge
 import UV.NeutralTipLatticeSlab
 import UV.NeutralTipCellCoulombForm
 import UV.WilsonChargeBoundaryGraphBound

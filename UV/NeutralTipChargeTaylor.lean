@@ -431,15 +431,15 @@ private theorem weighted_laplace_derivative {Ω : Type*} [MeasurableSpace Ω] (�
   filter_upwards [hs] with v hv
   simp only [slope_def_field,integral_div,integral_sub (inp _ hv.1) (inp _ hu)]
 
-/-- All coefficients through order nine are the true derivatives from the
-physical (nonnegative) squared-charge side, including the endpoint u=0. -/
-theorem laplace_charge_jet_of_moments {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+/-- Finite absolute moments through any finite order give the corresponding
+right derivatives in squared charge at zero. -/
+theorem laplace_charge_jet_of_finite_moments {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {A : Ω → ℝ} (hA : Measurable A) (hpos : ∀ ω, 0≤A ω)
-    (moments : ∀ n : ℕ, n≤9 → Integrable (fun ω => A ω^n) μ)
-    (k : ℕ) (hk : k≤9) :
+    {N : ℕ} (moments : ∀ n : ℕ, n≤N → Integrable (fun ω => A ω^n) μ)
+    (k : ℕ) (hk : k≤N) :
     iteratedDerivWithin k (fun u : ℝ => ∫ ω, exp (-(u*A ω)) ∂μ) (Ici 0) 0 =
       (-1:ℝ)^k * ∫ ω, A ω^k ∂μ := by
-  have eq (j : ℕ) (hj : j≤9) : ∀ u ∈ Ici (0:ℝ),
+  have eq (j : ℕ) (hj : j≤N) : ∀ u ∈ Ici (0:ℝ),
       iteratedDerivWithin j (fun t : ℝ => ∫ ω, exp (-(t*A ω)) ∂μ) (Ici 0) u =
         (∫ ω, weightedMark (A ω) j u ∂μ) := by
     induction j with
@@ -456,6 +456,16 @@ theorem laplace_charge_jet_of_moments {Ω : Type*} [MeasurableSpace Ω] (μ : Me
   refine Eventually.of_forall fun ω => ?_
   dsimp only [weightedMark]
   rw [zero_mul,neg_zero,exp_zero,mul_one,neg_pow]
+
+/-- All coefficients through order nine are the true derivatives from the
+physical (nonnegative) squared-charge side, including the endpoint u=0. -/
+theorem laplace_charge_jet_of_moments {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    {A : Ω → ℝ} (hA : Measurable A) (hpos : ∀ ω, 0≤A ω)
+    (moments : ∀ n : ℕ, n≤9 → Integrable (fun ω => A ω^n) μ)
+    (k : ℕ) (hk : k≤9) :
+    iteratedDerivWithin k (fun u : ℝ => ∫ ω, exp (-(u*A ω)) ∂μ) (Ici 0) 0 =
+      (-1:ℝ)^k * ∫ ω, A ω^k ∂μ :=
+  laplace_charge_jet_of_finite_moments μ hA hpos moments k hk
 
 
 theorem laplace_charge_jet {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)

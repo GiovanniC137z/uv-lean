@@ -4350,7 +4350,13 @@
       "UV.OpticalPairVolume.neutral_continuous_radial_probability",
       "UV.OpticalPairVolume.neutral_continuous_radial_wall",
       "UV.OpticalPairVolume.neutral_continuous_radial_grid",
-      "UV.OpticalPairVolume.neutral_continuous_radial_marginal"
+      "UV.OpticalPairVolume.neutral_continuous_radial_marginal",
+      "UV.SeamResummed.neutral_continuous_clock_fourth",
+      "UV.SeamResummed.neutral_continuous_hop_probability",
+      "UV.SeamResummed.neutral_continuous_charge_moments",
+      "UV.SeamResummed.neutral_continuous_charge_jet",
+      "UV.SeamResummed.neutral_continuous_charge_tenth_obstruction",
+      "UV.SeamResummed.neutral_continuous_hopping_derivative_of_transfer"
     ]
   },
   "prop:seam-closed-uv": {
