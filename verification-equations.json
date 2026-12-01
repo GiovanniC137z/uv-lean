@@ -2145,5 +2145,16 @@
       "UV.HeatLinkMarks.closed_two_point_quadratic"
     ],
     "scope": "The soft factor with the exponential readout is derived for each anchored straight-link insertion, and multiplies over the actual contacts. The displayed estimate concerns the complete relative determinant vertex; its equality with the anchored expansion remains open."
+  },
+  "eq:seam-uv-instant": {
+    "status": "partial",
+    "scope": "In a lower-bounded multiplication representation, orthogonal L² vectors with finite form moments give the negative short-time derivative as their off-diagonal spectral form. Division by a vacuum tending to one preserves it. The explicit radial Wilson hopping form on the cubic spatial torus equals the common quartic-radius and Gaussian heat-step integral by an exact normalized change of variables. Identifying the off-diagonal spectral form of the proposed interacting Hamiltonian with this hopping matrix element remains an explicit hypothesis.",
+    "lean": [
+      "UV.NeutralTipCharge.spectral_heat_form_limit",
+      "UV.NeutralTipCharge.vacuum_slab_at_zero",
+      "UV.NeutralTipCharge.instantaneous_hopping_limit",
+      "UV.NeutralTipCharge.heat_step_dilation",
+      "UV.NeutralTipCharge.instantaneous_form_laplace"
+    ]
   }
 }

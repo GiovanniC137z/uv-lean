@@ -14,6 +14,8 @@ The expanded verification now covers the radial curvature contact on the 248-bal
 
 For the compact Wilson source the branch verifies finite real electric derivatives of the vacuum and normalized fixed-probe correlations. The [scope notes](docs/expanded-scope.md#physical-electric-derivatives-of-the-compact-wilson-source) give the exact coefficient formulas and momentum-summability hypotheses. Proof checking also found that the [visit-cycle proposition needs a restriction on its arrows](docs/expanded-scope.md#multiplicity-of-arrows-in-the-visit-cycle-proposition). A single Hilbert slot with countably many finite-rank arrows gives a counterexample under operator-norm control alone.
 
+For the neutral-tip example on the cubic torus, the explicit one-hop radial integral is finite for every real electric charge and has nineteen continuous charge derivatives. Its twentieth derivative at zero fails to exist. The finite-slab and stationary coefficient calculations use the stated path laws. [Regularity of the neutral-mode hopping integral](UV/NeutralTipGroundCharge.lean) · [Finite slab](UV/NeutralTipTimeAverage.lean) · [Stationary limit](UV/NeutralTipStationaryCharge.lean)
+
 ## Checked mathematics
 
 - The literal carrier polynomial quotient, its two-character equivalence, positive-functional/Hilbert-adjoint obstructions, and scalar/matrix character estimates.
