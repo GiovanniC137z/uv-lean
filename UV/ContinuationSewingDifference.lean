@@ -80,7 +80,7 @@ private theorem reciprocalDiff_congr_above {f g : ℝ → ℝ} {h R : ℝ}
       (reciprocalDiff h n g x - reciprocalDiff h n g (x+h))
     rw [ih x hx, ih (x+h) (by linarith)]
 
-theorem reciprocalDiff_integral (ρ : Measure ℝ) (f : ℝ → ℝ → ℝ)
+theorem reciprocalDiff_integral {Ω : Type*} [MeasurableSpace Ω] (ρ : Measure Ω) (f : ℝ → Ω → ℝ)
     {h R : ℝ} (hh : 0 ≤ h) (hf : ∀ x ≥ R, Integrable (f x) ρ)
     (n : ℕ) (x : ℝ) (hx : R ≤ x) :
     Integrable (fun s => reciprocalDiff h n (fun y => f y s) x) ρ ∧

@@ -35,6 +35,14 @@ cutoff equals one on this hop and vanishes on the separated late hop. -/
 def measuredChord {d : ℝ} (b : TransverseMode d) (x y : Spatial) (r : ℝ) : ℝ :=
   sqrt r * chordSlope b x y r
 
+theorem measured_chord_continuous {d : ℝ} (b : TransverseMode d) :
+    Continuous (fun z : (Spatial × Spatial) × ℝ => measuredChord b z.1.1 z.1.2 z.2) := by
+  unfold measuredChord chordSlope
+  apply Continuous.mul (by fun_prop)
+  apply Continuous.mul (by fun_prop)
+  apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+  dsimp [Function.uncurry]; fun_prop
+
 private theorem slope_limit {d : ℝ} (b : TransverseMode d) (x y : Spatial) :
     Tendsto (chordSlope b x y) (𝓝[>] 0)
       (𝓝 (⟪(b.polarization : Spatial),y⟫ * cos ⟪orderedTorusMomentum (fun _ => d) b.winding,x⟫)) := by
@@ -45,29 +53,37 @@ private theorem slope_limit {d : ℝ} (b : TransverseMode d) (x y : Spatial) :
   have c : Continuous (chordSlope b x y) := (by fun_prop : Continuous (fun r : ℝ => exp (-r*‖p‖) * ⟪(b.polarization : Spatial),y⟫)).mul m
   simpa [chordSlope] using (c.continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
 
-private theorem early_limit {d : ℝ} (hd : 0 < d) (y : Spatial) :
+theorem early_limit {d : ℝ} (hd : 0 < d) (y : Spatial) :
     Tendsto (fun r => sqrt r * heatChord d ((2*π/d)^3) r y) (𝓝[>] 0) (𝓝 (‖y‖/(16*π))) := by
   obtain ⟨_,_,_,_,_,h⟩ := heat_chord_bounds hd
   obtain ⟨C,err⟩ := h y
   exact chord_tip_with_log_error (norm_nonneg _) _ C err
 
+def reverseCoefficient (d u₀ : ℝ) (y : Spatial) : ℝ :=
+  ((26/d)*(exp (2*d)/(2*d)^2)/(2*(2*π/d)^3))*u₀⁻¹^2*‖y‖^2
+
 /-- On any late-depth interval [u₀,1] the variance of the reverse
 lift has an O(r) bound uniform in the late depth. -/
-theorem reverse_chord_upper {d u₀ : ℝ} (hd : 0<d) (hu : 0<u₀) (y : Spatial) :
-    ∃ C : ℝ, ∀ r ≥ 0, ∀ u ∈ Icc u₀ 1,
-      variance (fun _ => d) ((2*π/d)^3) u (-(sqrt r • y)) ≤ C*r := by
+theorem reverse_chord_estimate {d u₀ : ℝ} (hd : 0<d) (hu : 0<u₀) (y : Spatial) :
+    ∀ r ≥ 0, ∀ u ∈ Icc u₀ 1,
+      variance (fun _ => d) ((2*π/d)^3) u (-(sqrt r • y)) ≤ reverseCoefficient d u₀ y*r := by
   let V := (2*π/d)^3
   let B := ((26/d)*(exp (2*d)/(2*d)^2)/(2*V))
   have hV : 0<V := by dsimp [V]; positivity
   have b0 : 0≤B := by dsimp [B]; positivity
-  refine ⟨B*u₀⁻¹^2*‖y‖^2,?_⟩
   intro r hr u h
+  change _ ≤ B*u₀⁻¹^2*‖y‖^2*r
   have est := (long_chord_bound hd (fun _ => le_rfl) hV (hu.trans_le h.1) h.2 (-(sqrt r • y))).2
   change _ ≤ B*u⁻¹^2*‖-(sqrt r • y)‖^2 at est
   simp only [norm_neg,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sqrt_nonneg _),mul_pow,sq_sqrt hr] at est
   have inv := pow_le_pow_left₀ (inv_nonneg.mpr (hu.trans_le h.1).le) (show u⁻¹ ≤ u₀⁻¹ by simpa only [one_div] using one_div_le_one_div_of_le hu h.1) 2
   exact est.trans ((mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left inv b0)
     (mul_nonneg hr (sq_nonneg ‖y‖))).trans_eq (by ring))
+
+theorem reverse_chord_upper {d u₀ : ℝ} (hd : 0<d) (hu : 0<u₀) (y : Spatial) :
+    ∃ C : ℝ, ∀ r ≥ 0, ∀ u ∈ Icc u₀ 1,
+      variance (fun _ => d) ((2*π/d)^3) u (-(sqrt r • y)) ≤ C*r :=
+  ⟨_,reverse_chord_estimate hd hu y⟩
 
 /-- The exact Gaussian cross term can have either sign. A late chord
 with variance O(r) cannot cancel the leading early variance. -/

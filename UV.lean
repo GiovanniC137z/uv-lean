@@ -1463,3 +1463,5 @@ import UV.VisitCycleMovingFactors
 import UV.VisitCycleIndependentSections
 import UV.ClosedReturnLiftedHeat
 import UV.VisitCycleHalfWeights
+import UV.ClosedReturnChargeOrders
+import UV.ClosedReturnGaussianGrid

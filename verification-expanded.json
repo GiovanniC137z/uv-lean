@@ -4282,8 +4282,21 @@
       "UV.ClosedReturn.separated_joint_moments",
       "UV.ClosedReturn.rescaled_lift_density",
       "UV.ClosedReturn.reverse_lift_density_lower",
-      "UV.ClosedReturn.two_lifts_lower"
+      "UV.ClosedReturn.two_lifts_lower",
+      "UV.ClosedReturn.hunt_density_lower",
+      "UV.ClosedReturn.gaussian_confined_endpoint",
+      "UV.ClosedReturn.confined_radial_law",
+      "UV.ClosedReturn.endpoint_window_lower",
+      "UV.ClosedReturn.segment_reversal",
+      "UV.ClosedReturn.fourier_variance_bounds",
+      "UV.ClosedReturn.time_windows",
+      "UV.ClosedReturn.bounded_probe_window",
+      "UV.ClosedReturn.history_moments_of_floor",
+      "UV.ClosedReturn.two_hop_history_obstruction",
+      "UV.ClosedReturn.connected_probe_second",
+      "UV.ClosedReturn.divergent_transform_difference",
+      "UV.ClosedReturn.closed_return_charge_orders"
     ],
-    "scope": "Closed-return moment obstruction on a fixed cubic spatial torus with nonzero Fourier winding and transverse unit polarization. Lean uses the early projected Maxwell variance for the lifted displacement sqrt(r)y and the same covariance on the reverse late lift at depths bounded away from zero. The norm triangle inequality controls their Gaussian cross term with any nonnegative Gauss cost. With the explicit neutral radial density, the tenth vacuum moment and the squared measured chord times the twelfth moment both fail absolute radial integrability. Fubini gives joint divergence on every positive-mass window of visible base points and displacements for the stated product lower model. The exact Jacobian cancels the early spatial heat prefactor in three dimensions, and the pair of lifted heat densities has a uniform positive lower weight on each bounded displacement window for late depths in a positive compact interval. The transverse axis mode exists and its visibility set has positive spatial volume. Interpreting the moments as bare g²e²⁰ and g²e²⁶ coefficients still requires the separated-time path-law lower comparison, the Gaussian and hopping expansion of the connected observable, and the common-sign argument for the other histories. These are lower obstructions, with no assertion that these are the first divergent orders."
+    "scope": "On a fixed cubic spatial torus Lean evaluates the early short chord, bounds the reverse chord and their explicit separated-time Fourier contraction, and constructs visible windows for a real transverse unit polarization. In five dimensions Lean gives a uniform central lower bound for the free heat density minus its boundary-exit contribution. Independently, for continuous paths with the specified independent Gaussian increments, the endpoint law restricted to paths staying within radius 3/4 dominates a constant times central volume, also after radial projection. With the stated ground-state, time and lifted-heat factors, the early radial weight bounds a positive multiple of r⁴ times the neutral density. For any positive history measure containing this two-hop endpoint contribution with the stated Wilson cost and measured chord, the vacuum tenth moment and squared-chord-weighted twelfth moment diverge. For finite total mass and square-integrable chord, Lean differentiates the real source response twice, removes the zero-source term and proves that the corresponding normalized differences in charge squared tend to positive infinity. The two external charge factors give electric orders 20 and 26 at hopping order two if the manuscript Hamiltonian yields this representation. The ground-state path/Dirichlet-semigroup identification and the physical hopping and photon contractions identifying the vacuum logarithm and connected response with these integrals remain open. The results do not establish the earliest divergent coefficients."
   }
 }
