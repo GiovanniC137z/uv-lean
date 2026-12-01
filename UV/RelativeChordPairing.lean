@@ -157,11 +157,11 @@ private theorem green_split (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) :
       exact (le_div_iff₀ (pow_pos hσ _)).mpr (mul_le_of_le_one_right hB s3)))).trans
     exact le_add_right le_rfl
 
-/-- Absolute period-cell pairing of the full Wilson envelope and the
-actual massive free spin kernel, uniformly as the width tends to zero. -/
-theorem relative_chord_torus_pairing (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) :
-    ∃ C : ℝ, 0≤C ∧ ∀ σ∈Ioc (0:ℝ) 1, ∀ y : OSFourSpace,
-      (∫⁻ z in ZSpan.fundamentalDomain b, ‖diracTorusKernel b m (z-y)‖ₑ*liftEnvelope b σ (z-y)) ≤
+/-- The two factors may have independent translations. This permits averaging
+the returning propagator against a positive Fourier summation kernel. -/
+theorem relative_chord_shifted_pairing (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) :
+    ∃ C : ℝ, 0≤C ∧ ∀ σ∈Ioc (0:ℝ) 1, ∀ y v : OSFourSpace,
+      (∫⁻ z in ZSpan.fundamentalDomain b, ‖diracTorusKernel b m (z-y)‖ₑ*liftEnvelope b σ (z-v)) ≤
         ENNReal.ofReal (C/σ^4) := by
   obtain ⟨T,hT,H⟩ := green_split b hm
   obtain ⟨A,hA,sup⟩ := relative_chord_lift_sup b
@@ -169,7 +169,7 @@ theorem relative_chord_torus_pairing (b : NormalReciprocalBasis) {m : ℝ} (hm :
   have hJ : 0≤J := by dsimp [J]; positivity
   have hΓ : 0 < Gamma (5/2) := Gamma_pos_of_pos (by norm_num)
   refine ⟨T*(2*Gamma (5/2))+T*A*J,by positivity,?_⟩
-  intro σ hs y
+  intro σ hs y v
   have hσ := hs.1
   let L := NormalReciprocalLattice b
   let S := ZSpan.fundamentalDomain b
@@ -177,20 +177,29 @@ theorem relative_chord_torus_pairing (b : NormalReciprocalBasis) {m : ℝ} (hm :
   have off : ∀ᵐ z ∂volume, z ∉ (L:Set OSFourSpace) := ae_iff.mpr (by simpa using hnull)
   have shifted := (measurePreserving_add_right volume (-y)).quasiMeasurePreserving.ae off
   have hpt : ∀ᵐ z ∂volume.restrict S, _ := (ae_restrict_of_ae (s := S) shifted).mono (fun z hz =>
-    (mul_le_mul_right' (H σ hs (z-y) hz) (liftEnvelope b σ (z-y))).trans (show _ ≤
-      ENNReal.ofReal (T/σ^3)*liftEnvelope b σ (z-y) +
+    (mul_le_mul_right' (H σ hs (z-y) hz) (liftEnvelope b σ (z-v))).trans (show _ ≤
+      ENNReal.ofReal (T/σ^3)*liftEnvelope b σ (z-v) +
         (ENNReal.ofReal T*ENNReal.ofReal (A/σ^5))*cutImages b σ (z-y) by
-      rw [add_mul]; apply add_le_add_left; rw [mul_right_comm (ENNReal.ofReal T)]; gcongr; exact sup σ hs (z-y)))
+      rw [add_mul]; apply add_le_add_left; rw [mul_right_comm (ENNReal.ofReal T)]; gcongr; exact sup σ hs (z-v)))
   apply (lintegral_mono_ae hpt).trans
   have mcut : Measurable (fun z : OSFourSpace => (ENNReal.ofReal T*ENNReal.ofReal (A/σ^5))*cutImages b σ (z-y)) :=
     measurable_const.mul ((cut_meas b σ).comp (measurable_id.sub_const y))
-  rw [lintegral_add_right (f := fun z => ENNReal.ofReal (T/σ^3)*liftEnvelope b σ (z-y))
+  rw [lintegral_add_right (f := fun z => ENNReal.ofReal (T/σ^3)*liftEnvelope b σ (z-v))
     mcut,lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
     lintegral_const_mul' _ _ (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top),cut_cell b hσ y]
-  have mass := envelope_mass b hσ y
+  have mass := envelope_mass b hσ v
   rw [mass,←ENNReal.ofReal_mul (by positivity),←ENNReal.ofReal_mul hT,←ENNReal.ofReal_mul (by positivity),
     ←ENNReal.ofReal_add (by positivity) (by positivity)]
   apply ENNReal.ofReal_le_ofReal; apply le_of_eq; dsimp only [J]; field_simp
+
+/-- Absolute period-cell pairing of the full Wilson envelope and the
+actual massive free spin kernel, uniformly as the width tends to zero. -/
+theorem relative_chord_torus_pairing (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) :
+    ∃ C : ℝ, 0≤C ∧ ∀ σ∈Ioc (0:ℝ) 1, ∀ y : OSFourSpace,
+      (∫⁻ z in ZSpan.fundamentalDomain b, ‖diracTorusKernel b m (z-y)‖ₑ*liftEnvelope b σ (z-y)) ≤
+        ENNReal.ofReal (C/σ^4) := by
+  obtain ⟨C,hC,H⟩ := relative_chord_shifted_pairing b hm
+  exact ⟨C,hC,fun σ hs y => H σ hs y y⟩
 
 private theorem lift_even (b : NormalReciprocalBasis) (σ : ℝ) (z : OSFourSpace) :
     liftEnvelope b σ (-z) = liftEnvelope b σ z := by

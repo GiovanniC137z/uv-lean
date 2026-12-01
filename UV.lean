@@ -1485,3 +1485,10 @@ import UV.RelativeChordImages
 import UV.RelativeChordGreen
 import UV.RelativeChordTorus
 import UV.RelativeChordPairing
+import UV.RelativeChordFourierCell
+import UV.RelativeChordFourierOperator
+import UV.RelativeChordFourierBlocks
+import UV.RelativeChordFourierSections
+import UV.RelativeChordFourierAverage
+import UV.RelativeChordPositiveWeights
+import UV.RelativeChordDeterminantLimit
