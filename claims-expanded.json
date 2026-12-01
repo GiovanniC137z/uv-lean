@@ -3809,10 +3809,20 @@
       "title_tex": "A contractible four-hop exchange obstruction",
       "source_line": 20437,
       "statement_tex": "In this switched angular model the bare vacuum logarithm has a\ndivergent joint coefficient at $g^4e^{110}$. For some smooth real\ntransverse backgrounds of nonzero spatial momentum the normalized\nconnected two-insertion response has a divergent joint coefficient\nat $g^4e^{120}$. Each divergence is present on a contractible\nquadrilateral. The lower estimates below give at least a logarithmic\ndivergence.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ClosedReturn.exchange_time_volume",
+        "UV.ClosedReturn.exchange_heat_window",
+        "UV.ClosedReturn.exchange_angular_lower",
+        "UV.ClosedReturn.exchange_projected_gap",
+        "UV.ClosedReturn.exchange_shell_mode",
+        "UV.ClosedReturn.exchange_shell_sum",
+        "UV.ClosedReturn.exchange_radial_exponent",
+        "UV.ClosedReturn.exchange_weight_integrable",
+        "UV.ClosedReturn.exchange_critical_cutoff"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For three gaps in [r⁸,2r⁸] Lean evaluates the time volume r²⁴. With four comparable positive depths and bounded rescaled displacements, the four actual heat densities times the three-lift Jacobian are bounded below by a positive constant divided by r^(3/2). Angular killing on paths staying above r/2 with at most two occupied pairs has a uniform positive lower bound for total time at most 6r⁸. For the four signed transverse currents, the first projected length, small first phase slope and large other phase slopes give a quantitative lower bound at arbitrary visit times, under the explicit small-radius condition. A finite reciprocal-lattice patch meeting these direction and cardinality requirements contributes at least a constant divided by √r to the half-variance. The resulting radial comparison is integrable exactly for n<55+2d and its critical cutoff integral is log(R/ε). Here d counts powers of the probe, not the torus spacing. The existence and mode count of the moving spectral patch on a positive-measure quadrilateral family, the ground-transformed radial window probability, the lower bound for the measured test, the direct-history integrals and identification and signs in the connected four-hop Hamiltonian coefficient remain open. The formalization does not yet certify a divergent physical coefficient.",
       "statement_change": "new"
     },
     {

@@ -1472,3 +1472,4 @@ import UV.SwitchedPhotonCurrent
 import UV.SwitchedCoulombSewing
 import UV.SwitchedProbeFourier
 import UV.SwitchedProbeVariation
+import UV.SwitchedExchangeWindow
