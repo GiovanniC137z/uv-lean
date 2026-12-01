@@ -1468,3 +1468,7 @@ import UV.ClosedReturnGaussianGrid
 import UV.SwitchedReturnShort
 import UV.SwitchedReturnSurvival
 import UV.SwitchedReturnWindingSum
+import UV.SwitchedPhotonCurrent
+import UV.SwitchedCoulombSewing
+import UV.SwitchedProbeFourier
+import UV.SwitchedProbeVariation

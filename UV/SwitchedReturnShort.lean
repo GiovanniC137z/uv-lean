@@ -49,13 +49,13 @@ def shortDwell := {x : ℝ×ℝ | x.1∈Ioo (0:ℝ) 1 ∧ x.2∈Ioo (0:ℝ) (x.1
 Gaussian comparison integrates both halves with the same size; a single
 ordering can be restricted to the positive half. The early rescaled spatial
 lift has law heatStepLaw κ, and the reverse lift retains its own heat density. -/
-theorem switched_short_joint {d κ : ℝ} (hd : 0<d) (hk : 0<κ) (n : ℕ) :
+theorem switched_short_chord_moment {d κ : ℝ} (hd : 0<d) (hk : 0<κ) (n j : ℕ) :
     let clock := (volume.prod volume).restrict shortDwell
     let marks := (gaussianReal 0 1).prod (heatStepLaw κ)
     Integrable (fun x : (ℝ×ℝ)×ℝ×Spatial =>
       let b := x.1.1; let τ := x.1.2; let v := x.2.1; let y := x.2.2
       let u := b+sqrt (2*τ)*|v|; let z := sqrt b • y
-      returnHalfVariance d b u τ z ^ n * twoBandDisplacementDensity (sqrt (κ*u)) (-z))
+      returnHalfVariance d b u τ z ^ n * ‖y‖^j * twoBandDisplacementDensity (sqrt (κ*u)) (-z))
       (clock.prod marks) := by
   classical
   intro clock marks
@@ -92,9 +92,9 @@ theorem switched_short_joint {d κ : ℝ} (hd : 0<d) (hk : 0<κ) (n : ℕ) :
   have idens := (switched_wedge_integrable 0).const_mul (1/2:ℝ)
   have ir : Integrable (fun q : ℝ×ℝ => q.1^(-(3/2):ℝ)) clock := by
     apply idens.congr; exact ae_of_all _ (fun q => by dsimp; ring)
-  have im := (standard_radial_moment n).mul_prod (heat_step_moments hk (2*n))
+  have im := (standard_radial_moment n).mul_prod (heat_step_moments hk (2*n+j))
   have major := ((ir.mul_prod im).const_mul (K*C^n))
-  let f := fun x : X => (H x)^n*twoBandDisplacementDensity (sqrt (κ*u x)) (-(z x))
+  let f := fun x : X => (H x)^n*‖x.2.2‖^j*twoBandDisplacementDensity (sqrt (κ*u x)) (-(z x))
   have ig : Integrable f (clock.prod marks) := by
     apply major.mono' (by dsimp [f,twoBandDisplacementDensity]; fun_prop)
     filter_upwards [mi] with x hx
@@ -117,16 +117,28 @@ theorem switched_short_joint {d κ : ℝ} (hd : 0<d) (hk : 0<κ) (n : ℕ) :
     have hpos := (fourier_variance_bounds hd (bp x) ((bp x).trans_le (up x)) (tp x) (z x)).1
     have dc := density_cap hk (bp x) (up x) (-(z x))
     have nn : 0≤twoBandDisplacementDensity (sqrt (κ*u x)) (-(z x)) := by unfold twoBandDisplacementDensity; positivity
-    have p := mul_le_mul (pow_le_pow_left₀ hpos simpBound n) dc nn (by positivity)
-    change ‖(H x)^n*_‖ ≤ K*C^n*(x.1.1^(-(3/2):ℝ)*((2*x.2.1^2+1)^n*‖x.2.2‖^(2*n)))
-    rw [Real.norm_of_nonneg (mul_nonneg (pow_nonneg hpos n) nn)]
+    have vpow := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hpos simpBound n) (pow_nonneg (norm_nonneg x.2.2) j)
+    have p := mul_le_mul vpow dc nn (by positivity)
+    change ‖(H x)^n*‖x.2.2‖^j*_‖ ≤ K*C^n*(x.1.1^(-(3/2):ℝ)*((2*x.2.1^2+1)^n*‖x.2.2‖^(2*n+j)))
+    rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg (pow_nonneg hpos n) (by positivity)) nn)]
     apply p.trans_eq
     change _ * (K*(b x)^(-(3/2):ℝ))=_
-    simp only [show b x=x.1.1 from if_pos hx,pow_mul,mul_pow]
+    simp only [show b x=x.1.1 from if_pos hx,pow_add,pow_mul,mul_pow]
     ring
   apply ig.congr
   filter_upwards [mi] with x hx
   change x.1∈shortDwell at hx
   simp only [f,H,b,τ,u,z,if_pos hx]
+
+/-- The unmarked short-dwell transverse moment. -/
+theorem switched_short_joint {d κ : ℝ} (hd : 0<d) (hk : 0<κ) (n : ℕ) :
+    let clock := (volume.prod volume).restrict shortDwell
+    let marks := (gaussianReal 0 1).prod (heatStepLaw κ)
+    Integrable (fun x : (ℝ×ℝ)×ℝ×Spatial =>
+      let b := x.1.1; let τ := x.1.2; let v := x.2.1; let y := x.2.2
+      let u := b+sqrt (2*τ)*|v|; let z := sqrt b • y
+      returnHalfVariance d b u τ z ^ n * twoBandDisplacementDensity (sqrt (κ*u)) (-z))
+      (clock.prod marks) := by
+  simpa only [pow_zero,mul_one] using switched_short_chord_moment hd hk n 0
 
 end UV.ClosedReturn
