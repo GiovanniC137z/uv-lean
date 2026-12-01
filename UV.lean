@@ -1482,6 +1482,8 @@ import UV.NeutralTipRadialForm
 import UV.NeutralTipRadialModulus
 import UV.NeutralTipRadialResolvent
 import UV.NeutralTipComplexTransfer
+import UV.NeutralTipPositiveHeat
+import UV.NeutralTipLatticeSlab
 import UV.WilsonChargeBoundaryGraphBound
 import UV.WilsonChargeBoundaryRoutedOrders
 import UV.WilsonChargeClosedJetMultiplicity
