@@ -1473,3 +1473,7 @@ import UV.SwitchedCoulombSewing
 import UV.SwitchedProbeFourier
 import UV.SwitchedProbeVariation
 import UV.SwitchedExchangeWindow
+import UV.ExchangeComparison
+import UV.ExchangeDirectMass
+import UV.ExchangeConnectedLog
+import UV.ExchangeCoulomb
