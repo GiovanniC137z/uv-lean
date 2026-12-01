@@ -1455,6 +1455,12 @@ import UV.WilsonPhotonBoundaryWick
 import UV.NeutralTipGroundCharge
 import UV.NeutralTipStationaryCharge
 import UV.NeutralTipTimeAverage
+import UV.NeutralTipSlabVariation
+import UV.NeutralTipDuhamelColumn
+import UV.NeutralTipCoulombForm
+import UV.NeutralTipWilsonVacuum
+import UV.NeutralTipSlabReadout
+import UV.NeutralTipCappedTransfer
 import UV.WilsonChargeBoundaryGraphBound
 import UV.WilsonChargeBoundaryRoutedOrders
 import UV.WilsonChargeClosedJetMultiplicity

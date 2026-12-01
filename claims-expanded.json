@@ -3608,10 +3608,25 @@
         "UV.NeutralTipCharge.signed_charge_no_twentieth_derivative",
         "UV.NeutralTipCharge.first_hopping_charge_sharp",
         "UV.NeutralTipCharge.first_hopping_no_twentieth_derivative",
-        "UV.SeamResummed.time_averaged_one_hop_obstruction"
+        "UV.SeamResummed.time_averaged_one_hop_obstruction",
+        "UV.NeutralTipMaxwell.quartic_radial_hardy",
+        "UV.NeutralTipMaxwell.neutral_coulomb_cap_form",
+        "UV.NeutralTipMaxwell.chord_feature_variance",
+        "UV.NeutralTipMaxwell.spatial_wilson_vacuum",
+        "UV.SeamResummed.form_resolvent_weak_solution",
+        "UV.SeamResummed.form_slab_duhamel_column",
+        "UV.SeamResummed.normalized_slab_duhamel_column",
+        "UV.SeamResummed.free_pair_slab_mass",
+        "UV.SeamResummed.neutral_capped_readout_limit",
+        "UV.SeamResummed.neutral_capped_wilson_average",
+        "UV.SeamResummed.normalized_neutral_hop_of_capped_transfer",
+        "UV.SeamResummed.neutral_form_hopping_threshold",
+        "UV.SeamResummed.coulomb_form_cutoff_norm",
+        "UV.SeamResummed.coulomb_cutoff_heat_limit",
+        "UV.SeamResummed.uncapped_pair_matrix_of_bounded_feynman_kac"
       ],
       "lean_projects": {},
-      "scope": "On a cubic spatial torus with the zero mode removed, Lean uses the same lifted heat displacement in the transverse Maxwell variance and the full post-hop Coulomb square. With the specified quartic-radius/heat-step marginal, positive tip density and common tilted radial path marginal, the Laplace integral is finite at every real electric charge. The nine right derivatives in u=e² at zero equal the corresponding signed moments. After subtracting the moment polynomial through e¹⁸, the remainder divided by e²⁰ tends to positive infinity, with an exact logarithmic coefficient. Identifying the common law and this insertion with the derivative of the specified Hamiltonian amplitude remains open. Given the unperturbed numerator vanishes, the unperturbed denominator is independent of electric charge and positive, and the first hopping variation is the stated positive multiple of the path integral, the same divergence holds for the normalized first hopping variation with its exact rescaled logarithmic coefficient. On the specified marked preparation the actual time integral weights the hop by exp(−2m(T−s)) with radius measured at s. The signed-charge transform is globally C¹⁹. With a positive logarithmic coefficient, the nineteenth derivative has no derivative at zero. The normalized first hopping variation has this sharp threshold when the stated first-variation identity holds.",
+      "scope": "For a cubic spatial torus, Lean proves the finite real-charge path integral, its nine right derivatives in u=e², and a positive e²⁰ log(1/e²) remainder for the normalized regular quartic radial mode under the specified stationary tilted path law. The corresponding signed-charge path transform is C¹⁹ and its nineteenth derivative is not differentiable at zero. The one-hop Gaussian phase factor follows from a single jointly measurable transverse Fourier field, with the actual lifted displacement and zero mode omitted. For the full post-hop Coulomb potential the cap can be removed on each positive radial path and under the integral. The cap error in the quadratic form on the C¹ Dirichlet radial core is bounded by an explicit multiple of the radial kinetic energy divided by the cap. For a self-adjoint hopping form in energy coordinates with the specified vacuum eigenvector and one-hop action, the normalized first hopping derivative is proved from the resolvent and equals the integrated zero-hopping pair matrix element. In the free pair eigenchannel its time mass follows from the energy gap. The theorem neutral_form_hopping_threshold connects the normalized derivative to the divergent twentieth-order remainder when the unperturbed pair-sector matrix element is the limit of the capped radial readouts. Given the diagonal energy-coordinate representatives on the dense radial core, the cutoff error also bounds their operator norm difference. Norm convergence of the heat operators then passes a bounded-potential Feynman–Kac identity to the full Coulomb potential. The construction and identification of the manuscript’s physical Hamiltonian, hopping action and stationary Friedrichs path law with these data, and the transfer identity for the prepared endpoints, remain open. The sharp path calculation currently uses cubic spacing.",
       "statement_change": "new"
     },
     {
