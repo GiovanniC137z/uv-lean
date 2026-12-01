@@ -66,33 +66,47 @@ private theorem sample_packet {x y : OSFourSpace} (h : ‖x-y‖≤1) :
   rw [inv_le_comm₀ (by positivity) (by positivity),mul_inv_rev,inv_inv,←div_eq_mul_inv,div_le_iff₀ (by norm_num)]
   exact (pow_le_pow_left₀ (by positivity) rat 6).trans_eq (by ring)
 
+/-- Riemann sums on the physical reciprocal grid allow a simultaneously
+varying external momentum. Both limits can be taken along any common
+countably generated filter, with no restriction on their relative rates. -/
+theorem moving_riemann_packet {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
+    {d : ι → ℝ} (mesh : Tendsto d l (𝓝 0)) (pos : ∀ᶠ i in l,0<d i)
+    {p : ι → OSFourSpace} (soft : Tendsto p l (𝓝 0))
+    (f : OSFourSpace → OSFourSpace → ℝ) (hf : Continuous (Function.uncurry f))
+    {C : ℝ} (hC : 0≤C) (bd : ∀ q x, ‖q‖≤1 → ‖f q x‖≤C*normalPacketWeight x) :
+    Tendsto (fun i => (d i)^4 * ∑' k,f (p i) (boxMomentum (d i) k)) l (𝓝 (∫ x,f 0 x)) := by
+  let b := unitGrid
+  obtain ⟨R,_,hr⟩ := sample_displacement b
+  have lim : Tendsto (fun i => d i*R) l (𝓝 0) := by simpa using mesh.mul_const R
+  have pn : ∀ᶠ i in l, ‖p i‖<1 := soft.norm.eventually_lt_const (by simp)
+  have ev : ∀ᶠ i in l,0<d i ∧ d i*R<1 ∧ ‖p i‖≤1 := by
+    filter_upwards [pos,lim.eventually_lt_const zero_lt_one,pn] with i hd h hp using ⟨hd,h,hp.le⟩
+  let M := fun x => (C*2^6)*normalPacketWeight x
+  have major i (hi : 0<d i ∧ d i*R<1 ∧ ‖p i‖≤1) x : ‖f (p i) (sample b (d i) x)‖≤M x :=
+    (bd _ _ hi.2.2).trans ((mul_le_mul_of_nonneg_left (sample_packet ((hr _ hi.1 x).trans hi.2.1.le)) hC).trans_eq (by dsimp [M]; ring))
+  have meas i := (hf.measurable.comp ((measurable_const (a:=p i)).prodMk (sample_measurable b (d i)))).aestronglyMeasurable (μ:=volume)
+  have H : Tendsto (fun i => ∫ x,f (p i) (sample b (d i) x)) l (𝓝 (∫ x,f 0 x)) := by
+    apply tendsto_integral_filter_of_dominated_convergence M (Eventually.of_forall meas)
+      (ev.mono (fun i hi => ae_of_all _ (major i hi))) (normal_packet_weight_integrable.const_mul _)
+    apply ae_of_all
+    intro x
+    apply (hf.continuousAt (x:=(0,x))).tendsto.comp (f:=fun i => (p i,sample b (d i) x))
+    apply soft.prodMk_nhds
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    exact squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) (pos.mono fun i hi => hr _ hi x) lim
+  apply H.congr'
+  filter_upwards [ev] with i hi
+  have integ := (normal_packet_weight_integrable.const_mul (C*2^6)).mono' (meas i) (ae_of_all _ (major i hi))
+  rw [cell_integral b hi.1 (f (p i)) integ,show volume.real (ZSpan.fundamentalDomain b)=1 from unit_volume,mul_one]
+  congr 1
+  exact ((Equiv.ofBijective gridMode grid_bijection).tsum_eq (fun k => f (p i) (d i • (k:OSFourSpace)))).symm
+
 private theorem riemann_packet (f : OSFourSpace → ℝ) (hf : Continuous f) {C : ℝ} (hC : 0≤C)
     (bd : ∀ x,‖f x‖≤C*normalPacketWeight x) :
     Tendsto (fun d : ℝ => d^4 * ∑' k,f (boxMomentum d k)) (𝓝[>] (0:ℝ)) (𝓝 (∫ x,f x)) := by
-  let b := unitGrid
-  obtain ⟨R,_,hr⟩ := sample_displacement b
-  have hid : Tendsto (fun d : ℝ => d) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
-  have lim : Tendsto (fun d : ℝ => d*R) (𝓝[>] 0) (𝓝 0) := by simpa using hid.mul_const R
-  have ev : ∀ᶠ d : ℝ in 𝓝[>] 0,0<d ∧ d*R<1 := by
-    filter_upwards [self_mem_nhdsWithin (s:=Ioi (0:ℝ)),lim.eventually_lt_const zero_lt_one] with d hd h using ⟨hd,h⟩
-  let M := fun x => (C*2^6)*normalPacketWeight x
-  have major d (hd : 0<d ∧ d*R<1) x : ‖f (sample b d x)‖≤M x :=
-    (bd _).trans ((mul_le_mul_of_nonneg_left (sample_packet ((hr d hd.1 x).trans hd.2.le)) hC).trans_eq (by dsimp [M]; ring))
-  have meas d := (hf.measurable.comp (sample_measurable b d)).aestronglyMeasurable (μ:=volume)
-  have H : Tendsto (fun d : ℝ => ∫ x,f (sample b d x)) (𝓝[>] 0) (𝓝 (∫ x,f x)) := by
-    apply tendsto_integral_filter_of_dominated_convergence M (Eventually.of_forall meas)
-      (ev.mono (fun d hd => ae_of_all _ (major d hd))) (normal_packet_weight_integrable.const_mul _)
-    apply ae_of_all
-    intro x
-    apply hf.continuousAt.tendsto.comp
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    exact squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) (ev.mono fun d hd => hr d hd.1 x) lim
-  apply H.congr'
-  filter_upwards [ev] with d hd
-  have integ := (normal_packet_weight_integrable.const_mul (C*2^6)).mono' (meas d) (ae_of_all _ (major d hd))
-  rw [cell_integral b hd.1 f integ,show volume.real (ZSpan.fundamentalDomain b)=1 from unit_volume,mul_one]
-  congr 1
-  exact ((Equiv.ofBijective gridMode grid_bijection).tsum_eq (fun k => f (d • (k:OSFourSpace)))).symm
+  exact moving_riemann_packet (tendsto_id.mono_left nhdsWithin_le_nhds)
+    (self_mem_nhdsWithin (s:=Ioi (0:ℝ))) (p:=fun _ => 0) tendsto_const_nhds
+    (fun _ => f) (hf.comp continuous_snd) hC (fun _ x _ => bd x)
 
 private theorem kinetic_packet {σ : ℝ} (hs : σ∈Ioc (0:ℝ) 1) (s : OSFourSpace) :
     ∃ C : ℝ, 0≤C ∧ ∀ q : OSFourSpace, ‖kinetic σ (q+s)‖≤C*normalPacketWeight q := by

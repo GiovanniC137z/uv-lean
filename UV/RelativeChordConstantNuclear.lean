@@ -12,14 +12,14 @@ open scoped ComplexInnerProductSpace Matrix.Norms.L2Operator
 /-- An actual nuclear operator on ℓ² has exactly the entries of the
 relative Wilson interaction for a constant real connection, at all charges.
 The series of rank-one trace costs converges without a momentum cutoff. -/
-theorem relative_chord_constant_nuclear {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
+theorem relative_chord_constant_cell_nuclear {d m σ : ℝ} (hd : 0<d) (hs : 0<σ) (hm : 0<m)
     (e : ℝ) (a : OSFourSpace) :
     let b := modeBasis RelativeSpinMode
     ∃ T : Op (ℓ²(RelativeSpinMode,ℂ)), ∃ C : ℝ, NuclearCost RelativeSpinMode T C ∧
-      ∀ l k,⟪b l,T (b k)⟫ = relativeSpinMatrix hd hs e m (continuous_const (y:=a)) l k := by
+      ∀ l k,⟪b l,T (b k)⟫ = constantCellSpin hd σ e m a l k := by
   classical
   intro b
-  let B := fun k => relativeFourierBlock hd hs e (continuous_const (y:=a)) k k * freeDiracPropagator m (boxMomentum d k)
+  let B := fun k => constantCellBlock hd σ e a k k * freeDiracPropagator m (boxMomentum d k)
   let v := fun k : RelativeSpinMode => ∑ i : Fin 4,B k.2 i k.1 • b (i,k.2)
   have bound k : ‖v k‖≤4*‖B k.2‖ := by
     apply (norm_sum_le ..).trans
@@ -27,7 +27,7 @@ theorem relative_chord_constant_nuclear {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc
       _ ≤ ∑ _ : Fin 4,‖B k.2‖ := Finset.sum_le_sum (fun i _ => by
         rw [norm_smul,b.orthonormal.norm_eq_one,mul_one]; exact wilson_matrix_entry_le_opnorm ..)
       _ = _ := by simp [nsmul_eq_mul]
-  have sm := (relative_chord_constant_block_summable hd hs hm e a).mul_left 4
+  have sm := (relative_chord_cell_block_summable hd hs hm e a).mul_left 4
   have mass : Summable (fun k => ‖b k‖*‖v k‖) := by
     simp only [b.orthonormal.norm_eq_one,one_mul]
     apply (summable_prod_of_nonneg (fun k => norm_nonneg (v k))).mpr
@@ -49,7 +49,18 @@ theorem relative_chord_constant_nuclear {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc
   dsimp only [v]
   simp_rw [inner_sum,inner_smul_right,orthonormal_iff_ite.mp b.orthonormal]
   by_cases eqn : l=k
-  · subst k; simp [B,relativeSpinMatrix]
-  · simp [eqn,relativeSpinMatrix,relative_chord_constant_block]
+  · subst k; simp [B,constantCellSpin]
+  · simp [eqn,constantCellSpin,relative_chord_constant_cell_symbol hd hs]
+
+/-- An actual nuclear operator on ℓ² has exactly the entries of the
+relative Wilson interaction for a constant real connection, at all charges.
+The series of rank-one trace costs converges without a momentum cutoff. -/
+theorem relative_chord_constant_nuclear {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
+    (e : ℝ) (a : OSFourSpace) :
+    let b := modeBasis RelativeSpinMode
+    ∃ T : Op (ℓ²(RelativeSpinMode,ℂ)), ∃ C : ℝ, NuclearCost RelativeSpinMode T C ∧
+      ∀ l k,⟪b l,T (b k)⟫ = relativeSpinMatrix hd hs e m (continuous_const (y:=a)) l k := by
+  simpa only [relative_chord_constant_spin_agrees] using
+    relative_chord_constant_cell_nuclear hd hs.1 hm e a
 
 end UV.RelativeSoft

@@ -102,19 +102,26 @@ private theorem constant_transform {σ : ℝ} (hs : 0<σ) (e : ℝ) (a q x : OSF
     simp only [liftedEntry,chordPhase,intervalIntegral.integral_const,sub_zero,one_smul,
       phase,inner_add_right,real_inner_smul_right,Complex.ofReal_add,add_mul,Complex.exp_add,mul_assoc]
 
+/-- Double position-cell integral against the normalized Fourier waves for
+a constant external connection at any positive width. -/
+def constantCellBlock {d : ℝ} (hd : 0<d) (σ e : ℝ) (a : OSFourSpace) (l k : TorusMode) : DiracMatrix :=
+  let b := boxBasis hd
+  fun i j => ∫ x, conj (normalizedWave b (boxMomentum d l) x)*
+    (∫ y,relativeChordEndpoint b σ e (fun _ => a) x y (i,j)*normalizedWave b (boxMomentum d k) y ∂cellVolume b) ∂cellVolume b
+
 /-- A spatially constant real connection gives a shifted kinetic symbol at
 every reciprocal momentum. Orthogonality eliminates all off-diagonal blocks. -/
-theorem relative_chord_constant_block {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1)
+theorem relative_chord_constant_cell_symbol {d σ : ℝ} (hd : 0<d) (hs : 0<σ)
     (e : ℝ) (a : OSFourSpace) (l k : TorusMode) :
-    relativeFourierBlock hd hs e (continuous_const (y:=a)) l k =
+    constantCellBlock hd σ e a l k =
       if l=k then kinetic σ (boxMomentum d k+e • a)-kinetic σ (boxMomentum d k) else 0 := by
   classical
   let b := boxBasis hd
   let q := boxMomentum d
   ext i j
-  rw [relative_chord_fourier_entry]
-  simp_rw [relative_chord_unfolded_column hd hs.1 e (continuous_const (y:=a)),
-    constant_transform hs.1,zero_smul,add_zero,←mul_assoc,integral_mul_const]
+  unfold constantCellBlock
+  simp_rw [relative_chord_unfolded_column hd hs e (continuous_const (y:=a)),
+    constant_transform hs,zero_smul,add_zero,←mul_assoc,integral_mul_const]
   have he := orthonormal_iff_ite.mp (relative_chord_box_orthonormal hd) l k
   rw [L2.inner_def] at he
   have eqn : (∫ x,conj (normalizedWave b (q l) x)*normalizedWave b (q k) x ∂cellVolume b) =
@@ -124,5 +131,20 @@ theorem relative_chord_constant_block {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:
     rw [hl,hk,RCLike.inner_apply,mul_comm]
   rw [eqn]
   split <;> simp
+
+/-- In the range of the general square-kernel construction, its
+operator coefficients agree with the double-integral realization. -/
+theorem relative_chord_constant_cell_agrees {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1)
+    (e : ℝ) (a : OSFourSpace) (l k : TorusMode) :
+    relativeFourierBlock hd hs e (continuous_const (y:=a)) l k=constantCellBlock hd σ e a l k := by
+  ext i j; exact relative_chord_fourier_entry hd hs e continuous_const l k i j
+
+/-- A spatially constant real connection gives a shifted kinetic symbol at
+every reciprocal momentum. Orthogonality eliminates all off-diagonal blocks. -/
+theorem relative_chord_constant_block {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1)
+    (e : ℝ) (a : OSFourSpace) (l k : TorusMode) :
+    relativeFourierBlock hd hs e (continuous_const (y:=a)) l k =
+      if l=k then kinetic σ (boxMomentum d k+e • a)-kinetic σ (boxMomentum d k) else 0 := by
+  rw [relative_chord_constant_cell_agrees,relative_chord_constant_cell_symbol hd hs.1]
 
 end UV.RelativeSoft

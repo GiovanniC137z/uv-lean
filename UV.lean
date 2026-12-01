@@ -1498,3 +1498,12 @@ import UV.RelativeChordConstantNuclear
 import UV.RelativeChordConstantProduct
 import UV.RelativeChordConstantResponse
 import UV.RelativeChordConstantVolume
+import UV.RelativeChordFieldDerivatives
+import UV.RelativeChordDifferentiatedLog
+import UV.RelativeChordHessianLimit
+import UV.RelativeChordSoftGraph
+import UV.RelativeChordSoftIdentity
+import UV.RelativeChordSoftLimit
+import UV.RelativeChordSoftWidth
+import UV.RelativeChordSoftIsotropy
+import UV.RelativeChordSharedSoft

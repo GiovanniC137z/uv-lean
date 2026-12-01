@@ -47,10 +47,10 @@ private theorem mode_det {m : ℝ} (hm : 0<m) (e σ t : ℝ) (p : EuclideanPlane
 
 /-- The determinant of each physical finite section equals the exponential
 of the sum of the manuscript's scalar log densities over its momenta. -/
-theorem relative_chord_constant_section_value {d σ m : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
+theorem relative_chord_constant_cell_section {d σ m : ℝ} (hd : 0<d) (hs : 0<σ) (hm : 0<m)
     (e t : ℝ) (u : ConeUnitDirection) (S : Finset TorusMode) :
     let a := t • heatSectorCoordinates u.val
-    let X := relativeSpinMatrix hd hs e m (continuous_const (y:=a))
+    let X := constantCellSpin hd σ e m a
     (1+spinCut X S).det = (exp (∑ k∈S,constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t):ℂ) := by
   classical
   intro a X
@@ -60,9 +60,9 @@ theorem relative_chord_constant_section_value {d σ m : ℝ} (hd : 0<d) (hs : σ
     ext ⟨i,l⟩ ⟨j,k⟩
     by_cases eqn : l=k
     · subst k
-      simp only [spinCut,X,relativeSpinMatrix,relative_chord_constant_block,if_true,Matrix.blockDiagonal_apply_eq,B,q]
+      simp only [spinCut,X,constantCellSpin,relative_chord_constant_cell_symbol hd hs,if_true,Matrix.blockDiagonal_apply_eq,B,q]
     · have neq : (l:TorusMode)≠k := fun h => eqn (Subtype.ext h)
-      simp only [spinCut,X,relativeSpinMatrix,relative_chord_constant_block,if_neg neq,Matrix.zero_mul,Matrix.zero_apply,
+      simp only [spinCut,X,constantCellSpin,relative_chord_constant_cell_symbol hd hs,if_neg neq,Matrix.zero_mul,Matrix.zero_apply,
         Matrix.blockDiagonal_apply_ne B i j eqn]
   rw [block,←Matrix.blockDiagonal_one,←Matrix.blockDiagonal_add,Matrix.det_blockDiagonal]
   change (∏ k : S,(1+B k).det)=_
@@ -71,15 +71,25 @@ theorem relative_chord_constant_section_value {d σ m : ℝ} (hd : 0<d) (hs : σ
   simp_rw [he]
   rw [←Complex.ofReal_prod,←Real.exp_sum,Finset.sum_coe_sort S (fun k => constantFieldDensity e m σ (heatSectorCoordinates.symm (q k)) u t)]
 
+/-- The determinant of each physical finite section equals the exponential
+of the sum of the manuscript's scalar log densities over its momenta. -/
+theorem relative_chord_constant_section_value {d σ m : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
+    (e t : ℝ) (u : ConeUnitDirection) (S : Finset TorusMode) :
+    let a := t • heatSectorCoordinates u.val
+    let X := relativeSpinMatrix hd hs e m (continuous_const (y:=a))
+    (1+spinCut X S).det = (exp (∑ k∈S,constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t):ℂ) := by
+  simpa only [relative_chord_constant_spin_agrees] using
+    relative_chord_constant_cell_section hd hs.1 hm e t u S
+
 /-- The literal finite-volume log densities are absolutely summable over the
 momentum lattice at fixed positive width for every real constant field. -/
-theorem relative_chord_constant_log_summable {d σ m : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
+theorem relative_chord_all_widths_log_summable {d σ m : ℝ} (hd : 0<d) (hs : 0<σ) (hm : 0<m)
     (e t : ℝ) (u : ConeUnitDirection) :
     Summable (fun k => constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t) := by
   let shift := (e*t) • heatSectorCoordinates u.val
-  have h0 := relative_chord_shifted_kinetic_summable hd hs 0
+  have h0 := relative_chord_shifted_kinetic_all_widths hd hs 0
   simp only [add_zero] at h0
-  apply (((relative_chord_shifted_kinetic_summable hd hs shift).add h0).mul_left (2/m)).of_norm_bounded
+  apply (((relative_chord_shifted_kinetic_all_widths hd hs shift).add h0).mul_left (2/m)).of_norm_bounded
   intro k
   let p := heatSectorCoordinates.symm (boxMomentum d k)
   let w := p+(e*t) • u.val
@@ -91,6 +101,28 @@ theorem relative_chord_constant_log_summable {d σ m : ℝ} (hd : 0<d) (hs : σ�
     rw [←chord_symbol,compressed_clifford_norm,heatSectorCoordinates.norm_map]
   simpa only [he,w,p,map_add,map_smul,LinearIsometryEquiv.apply_symm_apply,shift,Pi.add_apply] using norm_sub_le (softChord σ w) (softChord σ p)
 
+/-- The literal finite-volume log densities are absolutely summable over the
+momentum lattice at fixed positive width for every real constant field. -/
+theorem relative_chord_constant_log_summable {d σ m : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
+    (e t : ℝ) (u : ConeUnitDirection) :
+    Summable (fun k => constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t) := by
+  exact relative_chord_all_widths_log_summable hd hs.1 hm e t u
+
+/-- The ordinary determinant is strictly positive on every constant-field
+ray. Its logarithm is the absolutely convergent sum in the original plane
+coordinates, with no small-charge assumption. -/
+theorem relative_chord_constant_cell_positive_limit {d σ m : ℝ} (hd : 0<d) (hs : 0<σ) (hm : 0<m)
+    (e t : ℝ) (u : ConeUnitDirection) :
+    let a := t • heatSectorCoordinates u.val
+    let X := constantCellSpin hd σ e m a
+    let L := ∑' k,constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t
+    Tendsto (fun S : Finset TorusMode => (1+spinCut X S).det) atTop (𝓝 (exp L:ℂ)) ∧ 0<exp L := by
+  intro a X L
+  refine ⟨?_,exp_pos _⟩
+  have ht := Real.continuous_exp.continuousAt.tendsto.comp (relative_chord_all_widths_log_summable hd hs hm e t u).hasSum
+  exact (Complex.continuous_ofReal.continuousAt.tendsto.comp ht).congr
+    (fun S => (relative_chord_constant_cell_section hd hs hm e t u S).symm)
+
 /-- The ordinary determinant is strictly positive on every constant-field
 ray. Its logarithm is the absolutely convergent sum in the original plane
 coordinates, with no small-charge assumption. -/
@@ -100,10 +132,7 @@ theorem relative_chord_constant_positive_limit {d σ m : ℝ} (hd : 0<d) (hs : �
     let X := relativeSpinMatrix hd hs e m (continuous_const (y:=a))
     let L := ∑' k,constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t
     Tendsto (fun S : Finset TorusMode => (1+spinCut X S).det) atTop (𝓝 (exp L:ℂ)) ∧ 0<exp L := by
-  intro a X L
-  refine ⟨?_,exp_pos _⟩
-  have ht := Real.continuous_exp.continuousAt.tendsto.comp (relative_chord_constant_log_summable hd hs hm e t u).hasSum
-  exact (Complex.continuous_ofReal.continuousAt.tendsto.comp ht).congr
-    (fun S => (relative_chord_constant_section_value hd hs hm e t u S).symm)
+  simpa only [relative_chord_constant_spin_agrees] using
+    relative_chord_constant_cell_positive_limit hd hs.1 hm e t u
 
 end UV.RelativeSoft

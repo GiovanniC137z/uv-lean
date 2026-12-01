@@ -51,23 +51,17 @@ def contactAverage {S : Type*} [MeasurableSpace S] (ν : Measure S) (σ : ℝ)
     {n : ℕ} (u : Fin n → UnitVector OSFourSpace) (shift : S → OSFourSpace) (k : OSFourSpace) :=
   ∫ t, mark σ u (k+shift t) ∂ν
 
-/-- Sampling commutes with probability averaging at a contact. This
-covers any number of coincident photon endpoints. -/
-theorem contact_sampling (b : NormalReciprocalBasis) (n : ℕ) :
-    ∃ C D : ℝ, 0≤C ∧ 0≤D ∧ ∀ σ : ℝ, 0<σ →
-    ∀ (u : Fin (n+1) → UnitVector OSFourSpace) {S : Type*} [MeasurableSpace S]
-      (ν : Measure S) [IsProbabilityMeasure ν] (shift : S → OSFourSpace), Measurable shift →
-      let F := contactAverage ν σ u shift
-      Measurable F ∧ (∀ k, ‖F k‖ ≤ C*σ^n) ∧ Integrable F (normalLatticeMeasure b) ∧
-        (∫ k, ‖F k‖ ∂normalLatticeMeasure b) ≤ D*σ^n*((min σ 1)^4)⁻¹ := by
-  obtain ⟨C,D,hC,hD,H⟩ := mark_sampling b n
-  refine ⟨C,D,hC,hD,?_⟩
-  intro σ hσ u S _ ν _ shift hShift
-  let μ := normalLatticeMeasure b
-  let K := D*σ^n*((min σ 1)^4)⁻¹
+/-- A probability average of translated marked kernels inherits any
+uniform pointwise and integrated bounds on its translated sections. -/
+theorem contact_average_bounds {S : Type*} [MeasurableSpace S] (ν : Measure S) [IsProbabilityMeasure ν]
+    (μ : Measure OSFourSpace) [SFinite μ] {n : ℕ} (σ : ℝ) (u : Fin n → UnitVector OSFourSpace)
+    (shift : S → OSFourSpace) (hShift : Measurable shift) (B K : ℝ)
+    (hsection : ∀ t, (∀ k, ‖mark σ u (k+shift t)‖≤B) ∧ Integrable (fun k => mark σ u (k+shift t)) μ ∧
+      (∫ k, ‖mark σ u (k+shift t)‖ ∂μ) ≤ K) :
+    let F := contactAverage ν σ u shift
+    Measurable F ∧ (∀ k, ‖F k‖≤B) ∧ Integrable F μ ∧ (∫ k, ‖F k‖ ∂μ)≤K := by
   let f := fun z : OSFourSpace × S => mark σ u (z.1+shift z.2)
   have hf : Measurable f := (mark_continuous σ u).measurable.comp (measurable_fst.add (hShift.comp measurable_snd))
-  have hsection (t : S) := H σ hσ u (shift t)
   have hN : Integrable (fun t => ∫ k, ‖f (k,t)‖ ∂μ) ν := by
     apply (integrable_const K).mono' (hf.aestronglyMeasurable.prod_swap.norm.integral_prod_right')
     refine ae_of_all _ fun t => ?_
@@ -86,6 +80,20 @@ theorem contact_sampling (b : NormalReciprocalBasis) (n : ℕ) :
       _ = ∫ t, (∫ k, ‖f (k,t)‖ ∂μ) ∂ν := integral_integral_swap hi.norm
       _ ≤ ∫ _ : S, K ∂ν := integral_mono hN (integrable_const K) (fun t => (hsection t).2.2)
       _ = K := by simp
+
+/-- Sampling commutes with probability averaging at a contact. This
+covers any number of coincident photon endpoints. -/
+theorem contact_sampling (b : NormalReciprocalBasis) (n : ℕ) :
+    ∃ C D : ℝ, 0≤C ∧ 0≤D ∧ ∀ σ : ℝ, 0<σ →
+    ∀ (u : Fin (n+1) → UnitVector OSFourSpace) {S : Type*} [MeasurableSpace S]
+      (ν : Measure S) [IsProbabilityMeasure ν] (shift : S → OSFourSpace), Measurable shift →
+      let F := contactAverage ν σ u shift
+      Measurable F ∧ (∀ k, ‖F k‖ ≤ C*σ^n) ∧ Integrable F (normalLatticeMeasure b) ∧
+        (∫ k, ‖F k‖ ∂normalLatticeMeasure b) ≤ D*σ^n*((min σ 1)^4)⁻¹ := by
+  obtain ⟨C,D,hC,hD,H⟩ := mark_sampling b n
+  refine ⟨C,D,hC,hD,?_⟩
+  intro σ hσ u S _ ν _ shift hShift
+  exact contact_average_bounds ν _ σ u shift hShift _ _ (fun t => H σ hσ u (shift t))
 
 def chordShift {n : ℕ} (s : OSFourSpace) (p : Fin n → OSFourSpace) (t : Fin n → ℝ) :=
   s + ∑ i, t i • p i
