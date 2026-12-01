@@ -1462,3 +1462,4 @@ import UV.WilsonChargeOpenJetMultiplicity
 import UV.VisitCycleMovingFactors
 import UV.VisitCycleIndependentSections
 import UV.ClosedReturnLiftedHeat
+import UV.VisitCycleHalfWeights

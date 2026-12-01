@@ -156,4 +156,92 @@ theorem rectangular_independent_sections [DecidableEq I] [DecidableEq J] [Decida
       inner_sum,inner_smul_right,mul_comm]
   exact ⟨lim.congr (fun p => (eq p).symm),lim.congr (fun p => (eq p).symm.trans (Matrix.det_one_sub_mul_comm _ _))⟩
 
+omit [CompleteSpace H] in
+private theorem projection_sum {J : Type*} [Fintype J] (U : Submodule ℂ H)
+    [FiniteDimensional ℂ U] (b : OrthonormalBasis J ℂ U) (x : H) :
+    U.starProjection x = ∑ j, ⟪(b j : H),x⟫ • (b j : H) := by
+  rw [Submodule.starProjection_apply,b.orthogonalProjection_eq_sum]
+  simp
+
+omit [CompleteSpace H] in
+private theorem moving_projection {N : Type*} {l : Filter N}
+    (V : N → Submodule ℂ H) [∀ n, FiniteDimensional ℂ (V n)]
+    (exhaust : ∀ x, Tendsto (fun n => (V n).starProjection x) l (𝓝 x))
+    {x : N → H} {x₀ : H} (hx : Tendsto x l (𝓝 x₀)) :
+    Tendsto (fun n => (V n).starProjection (x n)) l (𝓝 x₀) := by
+  have diff : Tendsto (fun n => (V n).starProjection (x n-x₀)) l (𝓝 0) := by
+    apply squeeze_zero_norm' (Eventually.of_forall fun n => (V n).norm_starProjection_apply_le _)
+    simpa using (hx.sub_const x₀).norm
+  simpa only [map_sub,sub_add_cancel,zero_add] using diff.add (exhaust x₀)
+
+/-- Matrix of an arrow between arbitrary finite-dimensional charged subspaces. -/
+def subspaceSection {J K : Type*} [Fintype J] [Fintype K]
+    {U : Submodule ℂ G} {V : Submodule ℂ H} (b : OrthonormalBasis J ℂ U)
+    (d : OrthonormalBasis K ℂ V) (T : H →L[ℂ] G) : Matrix J K ℂ :=
+  fun i j => ⟪(b i : G),T (d j : H)⟫
+
+omit [CompleteSpace H] [CompleteSpace G] in
+/-- On a mixed nuclear/bounded reciprocal cycle the cutoff subspaces may
+rotate and change rank. Strong exhaustion on each slot suffices without any
+common basis, nestedness, or prescribed relative rate of the two cutoffs. -/
+theorem rectangular_projection_exhaustion [DecidableEq I] {N : Type*} {l : Filter N}
+    (U : N → Submodule ℂ G) (V : N → Submodule ℂ H)
+    [∀ n, FiniteDimensional ℂ (U n)] [∀ n, FiniteDimensional ℂ (V n)]
+    {P Q : N → Type*} [∀ n, Fintype (P n)] [∀ n, Fintype (Q n)]
+    [∀ n, DecidableEq (P n)] [∀ n, DecidableEq (Q n)]
+    (b : ∀ n, OrthonormalBasis (P n) ℂ (U n)) (d : ∀ n, OrthonormalBasis (Q n) ℂ (V n))
+    (exU : ∀ x, Tendsto (fun n => (U n).starProjection x) l (𝓝 x))
+    (exV : ∀ x, Tendsto (fun n => (V n).starProjection x) l (𝓝 x))
+    (u : I → H) (v : I → G) {T : H →L[ℂ] G} (S : G →L[ℂ] H)
+    (cost : Summable (fun i => ‖u i‖*‖v i‖))
+    (series : HasSum (fun i => (innerSL ℂ (u i)).smulRight (v i)) T) :
+    let A n := subspaceSection (b n) (d n) T
+    let B n := subspaceSection (d n) (b n) S
+    let Z := schurNuclearDet u (fun i => S (v i))
+    Tendsto (fun n => (1-A n * B n).det) l (𝓝 Z) ∧
+    Tendsto (fun n => (1-B n * A n).det) l (𝓝 Z) := by
+  intro A B Z
+  let W n i := (V n).starProjection (S ((U n).starProjection (v i)))
+  have bound (n i) : ‖W n i‖ ≤ ‖S‖*‖v i‖ := ((V n).norm_starProjection_apply_le _).trans
+    ((S.le_opNorm _).trans (mul_le_mul_of_nonneg_left ((U n).norm_starProjection_apply_le _) (norm_nonneg _)))
+  have lim := varying_return_det u v W _ ‖S‖ cost bound
+    (fun i => moving_projection V exV (S.continuous.continuousAt.tendsto.comp (exU (v i)))) (norm_nonneg _)
+  have eq (n) : (1-A n*B n).det = schurNuclearDet u (W n) := by
+    let h (j : P n) := (V n).starProjection (S (b n j : G))
+    have hw (i) : W n i = ∑ j, ⟪(b n j : G),v i⟫ • h j := by
+      simp [W,projection_sum (U n) (b n),map_sum,h]
+    have hc : Summable (fun i => ‖u i‖*‖W n i‖) := (cost.mul_left ‖S‖).of_nonneg_of_le
+      (fun _ => by positivity) fun i => (mul_le_mul_of_nonneg_left (bound n i) (norm_nonneg _)).trans_eq (mul_left_comm ..)
+    have e := channel_det (fun j => (b n j : G)) h u v series (W n) hw hc
+    convert e using 2
+    congr 1
+    ext i j
+    simp [A,B,subspaceSection,Matrix.mul_apply,h,projection_sum (V n) (d n),map_sum,inner_sum,
+      inner_smul_right,mul_comm]
+  exact ⟨lim.congr (fun n => (eq n).symm),lim.congr (fun n => (eq n).symm.trans (Matrix.det_one_sub_mul_comm _ _))⟩
+
+/-- The same single-slot nonzero determinant is obtained from any strongly
+exhausting finite-rank orthogonal projections on the nuclear chart. -/
+theorem nuclear_projection_pivot [DecidableEq I] [DecidableEq J] {N : Type*} {l : Filter N}
+    (basis : HilbertBasis J ℂ H) (U : N → Submodule ℂ H)
+    [∀ n, FiniteDimensional ℂ (U n)] {P : N → Type*}
+    [∀ n, Fintype (P n)] [∀ n, DecidableEq (P n)]
+    (b : ∀ n, OrthonormalBasis (P n) ℂ (U n))
+    (exhaust : ∀ x, Tendsto (fun n => (U n).starProjection x) l (𝓝 x))
+    {A : UV.ThermalPair.Duhamel.Op H} {K : ℝ} (nuclear : UV.ThermalPair.Duhamel.NuclearCost I A K)
+    (chart : ‖A‖<1) :
+    pivotDet basis A ≠ 0 ∧ Tendsto (fun n => (1-subspaceSection (b n) (b n) A).det) l (𝓝 (pivotDet basis A)) := by
+  have fixed := nuclear_pivot_sections basis nuclear chart
+  obtain ⟨u,v,cost,_,series⟩ := nuclear
+  have ordinary : Tendsto (fun s : Finset J => (1-schurSection basis s A).det) atTop (𝓝 (schurNuclearDet u v)) := by
+    simpa using rectangular_composed_sections basis u v (ContinuousLinearMap.id ℂ H) cost series
+  have idmatrix (n) : subspaceSection (b n) (b n) (ContinuousLinearMap.id ℂ H) = 1 := by
+    ext i j
+    change ⟪b n i,b n j⟫ = _
+    simp [orthonormal_iff_ite.mp (b n).orthonormal,Matrix.one_apply]
+  have m := (rectangular_projection_exhaustion U U b b exhaust exhaust u v (ContinuousLinearMap.id ℂ H) cost series).1
+  refine ⟨fixed.1,?_⟩
+  rw [←tendsto_nhds_unique ordinary fixed.2]
+  simpa only [idmatrix,mul_one,ContinuousLinearMap.id_apply] using m
+
 end UV.VisitCycle

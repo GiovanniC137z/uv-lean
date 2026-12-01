@@ -62,8 +62,12 @@ private theorem word_action {K : Type*} (e : HilbertBasis J ℂ H) (A : K → Op
   | cons k tail ih => simp [List.prod_cons, ContinuousLinearMap.mul_apply, ih, diag, smul_smul, mul_comm]
 
 /-- Charged arrows compose in path order: the first arrow acts first. -/
-def Word.diagonalAction {src dst : E → V} {n : ℕ} (W : Word src dst n) (A : E → Op H) : Op H :=
+def Word.action {src dst : E → V} {n : ℕ} (W : Word src dst n) (A : E → Op H) : Op H :=
   ((List.ofFn W.edge).reverse.map A).prod
+
+/-- The ordered action specialized in the common-basis diagonal theorem. -/
+abbrev Word.diagonalAction {src dst : E → V} {n : ℕ} (W : Word src dst n) (A : E → Op H) : Op H :=
+  W.action A
 
 /-- Nuclearity for a finite, common-basis diagonal graph with complex
 entries, including zero-weight bounded arrows, repeated arrows, and
@@ -88,7 +92,7 @@ theorem Word.diagonal_action_nuclear [Fintype V] [Fintype E] {src dst : E → V}
     (fun i => a (W.edge i)) (fun i => bound _) (fun i => moment _)
   let T := W.diagonalAction A
   have eig (j : J) : T (e j) = (∏ i, a (W.edge i) j) • e j := by
-    simpa [T, Word.diagonalAction, List.map_reverse, List.map_ofFn, List.prod_ofFn] using
+    simpa [T, Word.diagonalAction, Word.action, List.map_reverse, List.map_ofFn, List.prod_ofFn] using
       word_action e A a diag (List.ofFn W.edge).reverse j
   let rank := fun j => (innerSL ℂ (e j)).smulRight (T (e j))
   have cost (j : J) : ‖e j‖ * ‖T (e j)‖ = ‖∏ i, a (W.edge i) j‖ := by
