@@ -2159,13 +2159,24 @@
   },
   "eq:phys-uv-relative-chord-bound": {
     "status": "partial",
-    "scope": "The finite Fourier determinant satisfies the width-four exponential upper bound if its ordinary real trace and spin square satisfy the displayed component estimates. Lean checks the relative endpoint costs, the massive Fourier low and high mode estimate on a cubic lattice, and the locked-plane singular trace envelope. The ordinary determinant of the full periodic relative interaction still requires the trace-class kernel identification and cutoff passage.",
+    "scope": "Lean checks the periodized massive Dirac heat kernel against every dual torus character, its uniform off-diagonal bound, the relative Wilson endpoint estimates, and the massive spin sum from Fourier column bounds. The four-power exponential bound for the finite-section determinant requires the ordinary real trace and spin-square bounds for the same interaction matrix. The full position-space spin pairing is absolutely integrable for a continuous field and has cost O(V/σ⁴). Identifying it with the operator trace, transferring the Wilson column estimates to the same Fourier matrix and passing to the full determinant remain open.",
     "lean": [
       "UV.RelativeSoft.relative_chord_endpoint_square",
       "UV.RelativeSoft.relative_chord_column_budget",
       "UV.RelativeSoft.relative_chord_spin_sum",
       "UV.RelativeSoft.relative_chord_sector_trace",
-      "UV.RelativeSoft.relative_chord_section_bound"
+      "UV.RelativeSoft.relative_chord_section_bound",
+      "UV.RelativeSoft.relative_chord_massive_decay",
+      "UV.RelativeSoft.relative_chord_regular_images",
+      "UV.RelativeSoft.relative_chord_green_integrable",
+      "UV.RelativeSoft.relative_chord_green_major",
+      "UV.RelativeSoft.relative_chord_green_transform",
+      "UV.RelativeSoft.relative_chord_periodic_green",
+      "UV.RelativeSoft.relative_chord_torus_green_bound",
+      "UV.RelativeSoft.relative_chord_lift_sup",
+      "UV.RelativeSoft.relative_chord_torus_pairing",
+      "UV.RelativeSoft.relative_chord_spin_pairing",
+      "UV.RelativeSoft.relative_chord_pair_integrable"
     ]
   }
 }

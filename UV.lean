@@ -1480,3 +1480,8 @@ import UV.ExchangeCoulomb
 import UV.RelativeChordTrace
 import UV.RelativeChordModes
 import UV.RelativeChordEndpoint
+import UV.RelativeChordGraphs
+import UV.RelativeChordImages
+import UV.RelativeChordGreen
+import UV.RelativeChordTorus
+import UV.RelativeChordPairing

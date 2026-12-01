@@ -28,16 +28,24 @@ theorem prod_count_eq {K L : Type*} [Countable K] [Countable L] [MeasurableSpace
 
 /-- Fourier spinor entry at the endpoints of an open charged line.
 The zero-vertex case retains the actual free inverse. -/
+def openEntryAtWidths {l : ℕ} {n : Fin l → ℕ} (v : (i : Fin l) → Vertex (n i)) (k t : OSFourSpace)
+    (i j : Fin 4) (m ζ σ : ℝ) : ℂ := (chainAtWidths v m ζ σ k * propagator m ζ t) i j
+
 def openEntry {l : ℕ} {n : Fin l → ℕ} (v : (i : Fin l) → Vertex (n i)) (k t : OSFourSpace)
     (i j : Fin 4) (m σ : ℝ) : ℂ := (chain v m σ k * propagator m σ t) i j
 
-theorem open_bound (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) {l : ℕ} (n : Fin l → ℕ) :
+theorem open_bound_at_widths (w : ℝ → ℝ) (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) {l : ℕ} (n : Fin l → ℕ) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ : ℝ, 0<σ → ∀ v k t i j,
-      ‖@openEntry l n v k t i j m σ‖ ≤ C*σ^(∑ i, n i) := by
-  obtain ⟨C,hC,H⟩ := chain_uniform b hm n
+      ‖@openEntryAtWidths l n v k t i j m (w σ) σ‖ ≤ C*σ^(∑ i, n i) := by
+  obtain ⟨C,hC,H⟩ := chain_uniform_at_widths w b hm n
   refine ⟨C*m⁻¹,mul_nonneg hC (inv_nonneg.mpr hm.le),fun σ hσ v k t i j => ?_⟩
   exact (wilson_matrix_entry_le_opnorm _ _ _).trans ((norm_mul_le ..).trans
-    ((mul_le_mul (H σ hσ v k) (propagator_norm hm σ t) (norm_nonneg _) (mul_nonneg hC (pow_nonneg hσ.le _))).trans_eq (by ring)))
+    ((mul_le_mul (H σ hσ v k) (propagator_norm hm (w σ) t) (norm_nonneg _) (mul_nonneg hC (pow_nonneg hσ.le _))).trans_eq (by ring)))
+
+theorem open_bound (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) {l : ℕ} (n : Fin l → ℕ) :
+    ∃ C : ℝ, 0≤C ∧ ∀ σ : ℝ, 0<σ → ∀ v k t i j,
+      ‖@openEntry l n v k t i j m σ‖ ≤ C*σ^(∑ i, n i) :=
+  open_bound_at_widths id b hm n
 
 /-- Momentum constraints, endpoints and spin contractions are applied after
 choosing the independent photon modes. Both marks of a self-contraction
@@ -66,9 +74,16 @@ structure Routing (g : Shape) (b : NormalReciprocalBasis) where
   firstSpin : Fin g.openLines → Fin 4
   lastSpin : Fin g.openLines → Fin 4
 
+def Routing.outerAtWidths {g b} (R : Routing g b) (m ζ σ r : ℝ) (p : g.PhotonModes b) : ℂ :=
+  (∏ e, ((wilsonTransverseEntry (R.photonTests e).incoming (R.photonTests e).outgoing (p e) * photon r (p e) : ℝ) : ℂ)) *
+    ∏ i, openEntryAtWidths (R.opens i p) (R.firstMode i p) (R.lastMode i p) (R.firstSpin i) (R.lastSpin i) m ζ σ
+
 def Routing.outer {g b} (R : Routing g b) (m σ r : ℝ) (p : g.PhotonModes b) : ℂ :=
   (∏ e, ((wilsonTransverseEntry (R.photonTests e).incoming (R.photonTests e).outgoing (p e) * photon r (p e) : ℝ) : ℂ)) *
     ∏ i, openEntry (R.opens i p) (R.firstMode i p) (R.lastMode i p) (R.firstSpin i) (R.lastSpin i) m σ
+
+def Routing.termAtWidths {g b} (R : Routing g b) (m ζ σ r : ℝ) : g.Modes b → ℂ :=
+  wilsonJointFactors (R.outerAtWidths m ζ σ r) (fun i p k => cycleAtWidths (R.anchor i p) (R.tails i p) m ζ σ k)
 
 def Routing.term {g b} (R : Routing g b) (m σ r : ℝ) : g.Modes b → ℂ :=
   wilsonJointFactors (R.outer m σ r) (fun i p k => cycle (R.anchor i p) (R.tails i p) m σ k)
@@ -103,15 +118,15 @@ number of its photon marks minus one. -/
 def Shape.extraMarks (g : Shape) :=
   (∑ i, ∑ j, g.openOrder i j) + ∑ i, (g.anchorOrder i + ∑ j, g.cycleOrder i j)
 
-theorem routed_graph_absolute (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) (g : Shape) :
+theorem routed_graph_absolute_at_widths (w : ℝ → ℝ) (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) (g : Shape) :
     ∃ C : ℝ, 0≤C ∧ ∀ (R : Routing g b) (σ r : ℝ), 0<σ → 0<r →
-      Summable (fun z => ‖R.term m σ r z‖) ∧
-      (∑' z, ‖R.term m σ r z‖) ≤ C*σ^g.extraMarks*
+      Summable (fun z => ‖R.termAtWidths m (w σ) σ r z‖) ∧
+      (∑' z, ‖R.termAtWidths m (w σ) σ r z‖) ≤ C*σ^g.extraMarks*
         (((min σ 1)^4)⁻¹)^g.cycles*(((min r 1)^2)⁻¹)^g.photons := by
   classical
   obtain ⟨B,hB,HB⟩ := photon_all b
-  choose O hO HO using fun i => open_bound b hm (g.openOrder i)
-  choose D hD HD using fun i => cycle_sampling b hm (g.anchorOrder i) (g.cycleOrder i)
+  choose O hO HO using fun i => open_bound_at_widths w b hm (g.openOrder i)
+  choose D hD HD using fun i => cycle_sampling_at_widths w b hm (g.anchorOrder i) (g.cycleOrder i)
   let C := B^g.photons*(∏ i,O i)*(∏ i,D i)
   have hOC := Finset.prod_nonneg (s := Finset.univ) (fun i _ => hO i)
   have hDC := Finset.prod_nonneg (s := Finset.univ) (fun i _ => hD i)
@@ -127,16 +142,16 @@ theorem routed_graph_absolute (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) (
   have hPi : Integrable (fun p : X => ∏ e, f (p e)) count := by
     rw [←pi_count_eq]; exact Integrable.fintype_prod (fun _ => hI)
   have hU : Integrable U count := hPi.mul_const op
-  have hpt (p : X) : ‖R.outer m σ r p‖ ≤ U p := by
-    simp only [Routing.outer,norm_mul,norm_prod,Complex.norm_real,Real.norm_eq_abs]
+  have hpt (p : X) : ‖R.outerAtWidths m (w σ) σ r p‖ ≤ U p := by
+    simp only [Routing.outerAtWidths,norm_mul,norm_prod,Complex.norm_real,Real.norm_eq_abs]
     apply mul_le_mul _ _ (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Finset.prod_nonneg fun _ _ => hf _)
     · apply Finset.prod_le_prod (fun _ _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
       intro e _
       rw [abs_of_nonneg (hf (p e))]
       exact mul_le_of_le_one_left (hf _) (wilson_transverse_entry_bound ..)
     · exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => HO i σ hσ ..)
-  have ho := hU.mono' (measurable_of_countable (R.outer m σ r)).aestronglyMeasurable (ae_of_all _ hpt)
-  have hbouter : (∫ p, ‖R.outer m σ r p‖ ∂count) ≤ (B*((min r 1)^2)⁻¹)^g.photons*op := by
+  have ho := hU.mono' (measurable_of_countable (R.outerAtWidths m (w σ) σ r)).aestronglyMeasurable (ae_of_all _ hpt)
+  have hbouter : (∫ p, ‖R.outerAtWidths m (w σ) σ r p‖ ∂count) ≤ (B*((min r 1)^2)⁻¹)^g.photons*op := by
     apply (integral_mono ho.norm hU hpt).trans
     dsimp only [U]
     rw [integral_mul_const,←pi_count_eq,integral_fintype_prod_eq_prod]
@@ -146,12 +161,12 @@ theorem routed_graph_absolute (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) (
   have hM (i) : 0≤M i := by dsimp [M]; have := hD i; have := lt_min hσ zero_lt_one; positivity
   have HG := wilson_joint_factors_measure (fun _ : Fin g.cycles => (count : Measure (NormalReciprocalLattice b)))
     (count : Measure X) (measurable_of_countable _) ho (F := fun i (p : X) (k : NormalReciprocalLattice b) =>
-    cycle (R.anchor i p) (R.tails i p) m σ k) (fun _ => measurable_of_countable _)
+    cycleAtWidths (R.anchor i p) (R.tails i p) m (w σ) σ k) (fun _ => measurable_of_countable _)
     (fun i p => (HD i σ hσ (R.anchor i p) (R.tails i p)).1) M
     (fun i p => (HD i σ hσ (R.anchor i p) (R.tails i p)).2)
   dsimp only at HG
   rw [pi_count_eq,prod_count_eq] at HG
-  change Integrable (R.term m σ r) count ∧ _ at HG
+  change Integrable (R.termAtWidths m (w σ) σ r) count ∧ _ at HG
   refine ⟨integrable_count_iff.mp HG.1,?_⟩
   have he := integral_countable' HG.1.norm
   simp only [measureReal_def, count_singleton, ENNReal.toReal_one,one_smul] at he
@@ -161,5 +176,12 @@ theorem routed_graph_absolute (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) (
   simp only [op,M,C,Shape.extraMarks,Finset.sum_add_distrib,pow_add,Finset.prod_mul_distrib,
     Finset.prod_const,Finset.card_univ,Fintype.card_fin,Finset.prod_pow_eq_pow_sum,mul_pow]
   ring
+
+theorem routed_graph_absolute (b : NormalReciprocalBasis) {m : ℝ} (hm : 0<m) (g : Shape) :
+    ∃ C : ℝ, 0≤C ∧ ∀ (R : Routing g b) (σ r : ℝ), 0<σ → 0<r →
+      Summable (fun z => ‖R.term m σ r z‖) ∧
+      (∑' z, ‖R.term m σ r z‖) ≤ C*σ^g.extraMarks*
+        (((min σ 1)^4)⁻¹)^g.cycles*(((min r 1)^2)⁻¹)^g.photons :=
+  routed_graph_absolute_at_widths id b hm g
 
 end UV.HeatLinkMarks

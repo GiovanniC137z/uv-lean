@@ -1851,10 +1851,25 @@
         "UV.RelativeSoft.relative_chord_spin_block",
         "UV.RelativeSoft.relative_chord_spin_sum",
         "UV.RelativeSoft.relative_chord_section_bound",
-        "UV.RelativeSoft.relative_chord_radial_margin"
+        "UV.RelativeSoft.relative_chord_radial_margin",
+        "UV.HeatLinkMarks.relative_chord_free_leg",
+        "UV.HeatLinkMarks.relative_chord_endpoint_marks",
+        "UV.HeatLinkMarks.relative_chord_graph_bound",
+        "UV.HeatLinkMarks.relative_chord_shared_depth",
+        "UV.RelativeSoft.relative_chord_massive_decay",
+        "UV.RelativeSoft.relative_chord_regular_images",
+        "UV.RelativeSoft.relative_chord_green_integrable",
+        "UV.RelativeSoft.relative_chord_green_major",
+        "UV.RelativeSoft.relative_chord_green_transform",
+        "UV.RelativeSoft.relative_chord_periodic_green",
+        "UV.RelativeSoft.relative_chord_torus_green_bound",
+        "UV.RelativeSoft.relative_chord_lift_sup",
+        "UV.RelativeSoft.relative_chord_torus_pairing",
+        "UV.RelativeSoft.relative_chord_spin_pairing",
+        "UV.RelativeSoft.relative_chord_pair_integrable"
       ],
       "lean_projects": {},
-      "scope": "The actual periodic relative Wilson kernel T_b−T₀ vanishes for a flat background or zero charge. Its absolute spin-kernel row costs O(σ⁻¹), its integral against each unit-modulus incoming wave has squared cost O(Vσ⁻²), and the full squared kernel mass is O(Vσ⁻⁶), uniformly in the real phase at 0<σ≤1. For massive free Dirac spin blocks on a cubic reciprocal lattice, right multiplication gives the exact spin-square factor (m²+|k|²)⁻¹. Summing the low and high lattice modes gives O(σ⁻⁴) when the input Fourier columns obey the stated per-column and total square bounds. Lean bounds the massive singular heat lift by 4m/ρ²+16/ρ³ and integrates the Gaussian derivative times the inverse-cube trace envelope on the locked plane. The ordinary finite-section determinant obeys the exponential bound under these trace and square costs. On the minimizing-width branch the radial factor r⁴ exp(−A/r³) absorbs exp(C/r²) and every fixed additional inverse power. Identifying the periodic massive Dirac kernel including its regular images, transferring the continuum endpoint bounds to the same Fourier matrix and trace, and deriving the full ordinary Fredholm partition, its smooth charge derivatives and the sum for each marked graph of this specific coupling remain open.",
+      "scope": "For every finite routing of the positive-order Wilson contacts with the massive free Dirac inverse, fixed Fourier probes and zero-mode-fixed transverse photons, the absolute momentum sum at shared radius 0<r≤1 and σ²=κr^α is at most B r^(-(2αL+2P)), where L counts charged cycles and P counts sewn photons. Integrability of this single inverse moment gives absolute integrability on the product of the shared depth law and the independent momentum counts. Subtraction of the field-independent endpoint preserves every positive mixed derivative. The actual periodic relative Wilson kernel T_b−T₀ vanishes for a flat background or zero charge. Its absolute spin-kernel row costs O(σ⁻¹), its integral against each unit-modulus incoming wave has squared cost O(Vσ⁻²), and the full squared kernel mass is O(Vσ⁻⁶), uniformly in the real phase at 0<σ≤1. For massive free Dirac spin blocks on a cubic reciprocal lattice, right multiplication gives the exact spin-square factor (m²+|k|²)⁻¹. Summing the low and high lattice modes gives O(σ⁻⁴) when the input Fourier columns obey the stated per-column and total square bounds. Lean bounds the massive singular heat lift by 4m/ρ²+16/ρ³ and integrates the Gaussian derivative times the inverse-cube trace envelope on the locked plane. The ordinary finite-section determinant obeys the exponential bound under these trace and square costs. On the minimizing-width branch the radial factor r⁴ exp(−A/r³) absorbs exp(C/r²) and every fixed additional inverse power. The periodized massive Dirac heat lift has the exact free spin matrix at every dual torus character. Its noncentral images admit a uniform summable majorant at nearest representatives. The full kernel off the period lattice obeys the singular bound in terms of the distance to the nearest image. The actual sixteen-entry spin contraction of the relative Wilson endpoint and the returning periodic Dirac kernel has absolute double-cell integral bounded by V C/σ⁴ uniformly in real charge; it is Bochner integrable for continuous fields. Identifying this integral with the ordinary operator trace, transferring the full endpoint square and column estimates to its Fourier matrix, and proving existence and smoothness of the unexpanded Fredholm partition remain open.",
       "statement_change": "new"
     },
     {
@@ -11894,13 +11909,24 @@
       "label": "eq:phys-uv-relative-chord-bound",
       "source_line": 9662,
       "status": "partial",
-      "scope": "The finite Fourier determinant satisfies the width-four exponential upper bound if its ordinary real trace and spin square satisfy the displayed component estimates. Lean checks the relative endpoint costs, the massive Fourier low and high mode estimate on a cubic lattice, and the locked-plane singular trace envelope. The ordinary determinant of the full periodic relative interaction still requires the trace-class kernel identification and cutoff passage.",
+      "scope": "Lean checks the periodized massive Dirac heat kernel against every dual torus character, its uniform off-diagonal bound, the relative Wilson endpoint estimates, and the massive spin sum from Fourier column bounds. The four-power exponential bound for the finite-section determinant requires the ordinary real trace and spin-square bounds for the same interaction matrix. The full position-space spin pairing is absolutely integrable for a continuous field and has cost O(V/σ⁴). Identifying it with the operator trace, transferring the Wilson column estimates to the same Fourier matrix and passing to the full determinant remain open.",
       "lean": [
         "UV.RelativeSoft.relative_chord_endpoint_square",
         "UV.RelativeSoft.relative_chord_column_budget",
         "UV.RelativeSoft.relative_chord_spin_sum",
         "UV.RelativeSoft.relative_chord_sector_trace",
-        "UV.RelativeSoft.relative_chord_section_bound"
+        "UV.RelativeSoft.relative_chord_section_bound",
+        "UV.RelativeSoft.relative_chord_massive_decay",
+        "UV.RelativeSoft.relative_chord_regular_images",
+        "UV.RelativeSoft.relative_chord_green_integrable",
+        "UV.RelativeSoft.relative_chord_green_major",
+        "UV.RelativeSoft.relative_chord_green_transform",
+        "UV.RelativeSoft.relative_chord_periodic_green",
+        "UV.RelativeSoft.relative_chord_torus_green_bound",
+        "UV.RelativeSoft.relative_chord_lift_sup",
+        "UV.RelativeSoft.relative_chord_torus_pairing",
+        "UV.RelativeSoft.relative_chord_spin_pairing",
+        "UV.RelativeSoft.relative_chord_pair_integrable"
       ]
     },
     {
