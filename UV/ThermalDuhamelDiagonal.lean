@@ -57,6 +57,12 @@ private theorem diagonal_sums (b : HilbertBasis κ ℂ H) (u v : ι → H) {T : 
   rw [(hd.of_norm : Summable (Function.uncurry D)).tsum_comm]
   exact tsum_congr (fun i => b.tsum_inner_mul_inner (u i) (v i))
 
+/-- Evaluate the trace directly from an absolutely summable rank-one expansion. -/
+theorem diagonalTrace_of_rank_series (b : HilbertBasis κ ℂ H) (u v : ι → H) {T : Op H}
+    (hs : Summable (fun i => ‖u i‖*‖v i‖))
+    (ht : HasSum (fun i => (innerSL ℂ (u i)).smulRight (v i)) T) :
+    diagonalTrace b T = ∑' i, ⟪u i,v i⟫ := (diagonal_sums b u v hs ht).2.2
+
 /-- Absolute summability includes the entire basis and all multiplicities. -/
 theorem NuclearCost.diagonal {T : Op H} {K : ℝ} (h : NuclearCost ι T K) (b : HilbertBasis κ ℂ H) :
     Summable (fun j => ‖⟪b j,T (b j)⟫‖) ∧ (∑' j, ‖⟪b j,T (b j)⟫‖)≤K := by

@@ -116,7 +116,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | pending |
 | [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | partial |
 | [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | partial |
-| [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | pending |
+| [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | partial |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | partial |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | partial |
 | [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | partial |

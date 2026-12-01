@@ -379,7 +379,7 @@ theorem full_corrected_operator_entry (A : H →L[ℂ] H) (small : ‖A‖<1) (i
   exact unrestricted_corrected_entry b A i j
 
 omit [CompleteSpace H] [DecidableEq I] in
-private theorem projected_filter {J : Type*} {l : Filter J} {s : J → Finset I}
+theorem schur_project_tendsto_filter {J : Type*} {l : Filter J} {s : J → Finset I}
     (hs : Tendsto s l atTop) {x : J → H} {y : H} (hx : Tendsto x l (𝓝 y)) :
     Tendsto (fun j => schurProject b (s j) (x j)) l (𝓝 y) := by
   have sub (j) : schurProject b (s j) (x j) - schurProject b (s j) y =
@@ -430,10 +430,10 @@ theorem varying_regularized_sections {J : Type*} {l : Filter J} {s : J → Finse
       (𝓝 ((A₀^n) (A₀ (b i)))) := by
     induction n with
     | zero => simpa only [projected,pow_zero,ContinuousLinearMap.one_apply] using
-        projected_filter b hs (eval_tendsto hA (tendsto_const_nhds (x:=b i)))
+        schur_project_tendsto_filter b hs (eval_tendsto hA (tendsto_const_nhds (x:=b i)))
     | succ n ih =>
       rw [pow_succ',ContinuousLinearMap.mul_apply]
-      exact projected_filter b hs (eval_tendsto hA ih)
+      exact schur_project_tendsto_filter b hs (eval_tendsto hA ih)
   have diag (n : ℕ) (i : I) : Tendsto (fun j => diagonal b (s j) (A j) n i) l
       (𝓝 (inner ℂ (A₀.adjoint (b i)) ((A₀^n) (A₀ (b i))))) := by
     have adj := eval_tendsto (ContinuousLinearMap.adjoint.continuous.continuousAt.tendsto.comp hA) (tendsto_const_nhds (x:=b i))

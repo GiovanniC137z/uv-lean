@@ -68,8 +68,9 @@ theorem schur_projected_nuclear_det_limit (d : HilbertBasis J ℂ H) (v u : I �
 variable [CompleteSpace H]
 
 /-- Entries of the two independently truncated hopping factors. -/
-def schurBetween (b : HilbertBasis I ℂ H) (d : HilbertBasis J ℂ H)
-    (s : Finset I) (t : Finset J) (A : H →L[ℂ] H) : Matrix s t ℂ :=
+def schurBetween {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+    (b : HilbertBasis I ℂ G) (d : HilbertBasis J ℂ H)
+    (s : Finset I) (t : Finset J) (A : H →L[ℂ] G) : Matrix s t ℂ :=
   fun i j => inner ℂ (b i) (A (d j))
 
 omit [DecidableEq J] in

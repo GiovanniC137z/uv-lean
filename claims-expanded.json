@@ -50,10 +50,20 @@
         "UV.VisitCycle.Word.long_contains_simple_cycle",
         "UV.VisitCycle.Word.closed_contains_simple_cycle",
         "UV.VisitCycle.Word.weight_ge_one",
-        "UV.VisitCycle.Word.diagonal_action_nuclear"
+        "UV.VisitCycle.Word.diagonal_action_nuclear",
+        "UV.VisitCycle.nuclear_square_columns",
+        "UV.VisitCycle.pivot_det_basis",
+        "UV.VisitCycle.nuclear_pivot_sections",
+        "UV.VisitCycle.trace_summable_pivot",
+        "UV.VisitCycle.moving_nuclear_sandwich",
+        "UV.VisitCycle.rectangular_cycle_trace",
+        "UV.VisitCycle.rectangular_pivot_exchange",
+        "UV.VisitCycle.rectangular_composed_sections",
+        "UV.VisitCycle.rectangular_fredholm_eq_pivot",
+        "UV.VisitCycle.rectangular_independent_sections"
       ],
       "lean_projects": {},
-      "scope": "Exact finite-section Schur determinant and open-block identities, equality for the two possible pivot orders, the open-kernel-matching eliminated-sector factor, and the finite reciprocal-pair determinant expansion. The Schatten cycle estimate, trace-norm limit, and ordinary Fredholm determinant construction and elimination-order independence on Hilbert direct sums remain open. An unrestricted countable family of parallel arrows gives a counterexample to the trace-class conclusion as worded. On a single complex Hilbert slot each block is finite rank with trace 1/4, the operator-norm sum is exactly 1/2, and the pivot is invertible. The sum of the arrows is not nuclear, so the ordinary trace-class Fredholm determinant is undefined. The finite-section determinants tend to zero. Stating that there are finitely many arrows restores the finite-path step used in the proof; full verification of the corrected general Schatten theorem remains open. A summable family of nuclear costs does give a nuclear decomposition of the sum on one Hilbert slot. For positive common-basis diagonal arrows, a finite sum of traces yields a positive ordinary determinant, and summability of the total diagonal is necessary for a positive product. The checked exhaustion there is by finite coordinate sets. For a finite directed arrow graph, every nonempty closed walk contains a contiguous simple cycle and therefore has total weight at least one. For operators diagonal in a common Hilbert basis the stipulated Schatten sequence bounds on the separate arrows give a nuclear product along each such word. The noncommuting operator product step remains open.",
+      "scope": "Exact finite-section Schur determinant and open-block identities, equality for the two possible pivot orders, the open-kernel-matching eliminated-sector factor, and the finite reciprocal-pair determinant expansion. An unrestricted countable family of parallel arrows gives a counterexample to the trace-class conclusion as worded. On a single complex Hilbert slot each block is finite rank with trace 1/4, the operator-norm sum is exactly 1/2, and the pivot is invertible. The sum of the arrows is not nuclear, so the ordinary trace-class Fredholm determinant is undefined. The finite-section determinants tend to zero. Stating that there are finitely many arrows restores the finite-path step used in the proof; full verification of the corrected general Schatten theorem remains open. A summable family of nuclear costs does give a nuclear decomposition of the sum on one Hilbert slot. For positive common-basis diagonal arrows, a finite sum of traces yields a positive ordinary determinant, and summability of the total diagonal is necessary for a positive product. The checked exhaustion there is by finite coordinate sets. For a finite directed arrow graph, every nonempty closed walk contains a contiguous simple cycle and therefore has total weight at least one. For operators diagonal in a common Hilbert basis the stipulated Schatten sequence bounds on the separate arrows give a nuclear product along each such word. On one Hilbert slot the summed nuclear-cost repair now gives the ordinary nonzero determinant on the contraction chart in every Hilbert basis, for arbitrary noncommuting arrows. If bounded factors move on either side of a fixed nuclear operator, uniform bounds, strong convergence on the left and strong adjoint convergence on the right give rank-one decompositions of the errors with costs tending to zero. For a reciprocal two-slot cycle with one rectangular nuclear arrow and a bounded return between possibly different Hilbert spaces, compressing both arrows in independent finite coordinate sets gives the ordinary Fredholm expansion in either elimination order at all couplings. On the norm-product chart below one, the expansion equals the nonzero trace-log determinant. The general mixed Schatten product, arbitrary direct-sum Schur updates and elimination orders, and general projection limits for the complete network are open.",
       "statement_change": "new"
     },
     {
@@ -3565,10 +3575,19 @@
       "title_tex": "A divergent connected two-photon coefficient on the neutral chart",
       "source_line": 19095,
       "statement_tex": "On a fixed spatial torus there is a smooth real transverse background\n$b$ of nonzero spatial momentum for which the connected two-insertion\nresponse has a divergent bare joint coefficient of order $g^2e^{26}$.\nThe bare vacuum logarithm before vacuum normalization already has\na divergent joint coefficient at $g^2e^{20}$. These statements\nconcern the indicated coefficients in a two-parameter expansion.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ClosedReturn.reverse_chord_upper",
+        "UV.ClosedReturn.closed_variance_lower",
+        "UV.ClosedReturn.separated_radial_moments",
+        "UV.ClosedReturn.probe_region_positive",
+        "UV.ClosedReturn.separated_joint_moments",
+        "UV.ClosedReturn.rescaled_lift_density",
+        "UV.ClosedReturn.reverse_lift_density_lower",
+        "UV.ClosedReturn.two_lifts_lower"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "Closed-return moment obstruction on a fixed cubic spatial torus with nonzero Fourier winding and transverse unit polarization. Lean uses the early projected Maxwell variance for the lifted displacement sqrt(r)y and the same covariance on the reverse late lift at depths bounded away from zero. The norm triangle inequality controls their Gaussian cross term with any nonnegative Gauss cost. With the explicit neutral radial density, the tenth vacuum moment and the squared measured chord times the twelfth moment both fail absolute radial integrability. Fubini gives joint divergence on every positive-mass window of visible base points and displacements for the stated product lower model. The exact Jacobian cancels the early spatial heat prefactor in three dimensions, and the pair of lifted heat densities has a uniform positive lower weight on each bounded displacement window for late depths in a positive compact interval. The transverse axis mode exists and its visibility set has positive spatial volume. Interpreting the moments as bare g²e²⁰ and g²e²⁶ coefficients still requires the separated-time path-law lower comparison, the Gaussian and hopping expansion of the connected observable, and the common-sign argument for the other histories. These are lower obstructions, with no assertion that these are the first divergent orders.",
       "statement_change": "new"
     },
     {

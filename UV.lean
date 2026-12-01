@@ -1459,3 +1459,6 @@ import UV.WilsonChargeBoundaryGraphBound
 import UV.WilsonChargeBoundaryRoutedOrders
 import UV.WilsonChargeClosedJetMultiplicity
 import UV.WilsonChargeOpenJetMultiplicity
+import UV.VisitCycleMovingFactors
+import UV.VisitCycleIndependentSections
+import UV.ClosedReturnLiftedHeat
