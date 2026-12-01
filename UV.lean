@@ -1485,6 +1485,12 @@ import UV.NeutralTipComplexTransfer
 import UV.NeutralTipPositiveHeat
 import UV.NeutralTipHeatKernel
 import UV.NeutralTipGroundKernel
+import UV.NeutralTipHeatIncrement
+import UV.NeutralTipRadialGrid
+import UV.NeutralTipDyadicLaw
+import UV.NeutralTipDyadicBounds
+import UV.NeutralTipPathInterpolation
+import UV.NeutralTipContinuousPath
 import UV.NeutralTipLatticeSlab
 import UV.NeutralTipCellCoulombForm
 import UV.WilsonChargeBoundaryGraphBound
