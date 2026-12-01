@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-146 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+147 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -323,7 +323,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | verified |
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | verified |
 | [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | No separate equation mapping |
-| [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | No separate equation mapping |
+| [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | partial |
 | [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | partial |
 | [eq:spec-uv-four-chord](../paper/current/UV.tex#L10057) | partial |
 | [eq:spec-uv-four-photon](../paper/current/UV.tex#L10085) | partial |

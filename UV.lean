@@ -1492,3 +1492,9 @@ import UV.RelativeChordFourierSections
 import UV.RelativeChordFourierAverage
 import UV.RelativeChordPositiveWeights
 import UV.RelativeChordDeterminantLimit
+import UV.RelativeChordLiftedColumn
+import UV.RelativeChordConstantDeterminant
+import UV.RelativeChordConstantNuclear
+import UV.RelativeChordConstantProduct
+import UV.RelativeChordConstantResponse
+import UV.RelativeChordConstantVolume

@@ -2159,7 +2159,7 @@
   },
   "eq:phys-uv-relative-chord-bound": {
     "status": "partial",
-    "scope": "On the cubic period cell of side 2π/d, d>0, the normalized waves, including the zero mode, are orthonormal for the position-cell volume. The actual relative Fourier matrix Y has squared mass O(σ⁻²) in each incoming column and O(σ⁻⁶) in total. The squared Hilbert–Schmidt mass of X=YR₀ is O(σ⁻⁴) for m>0, 0<σ≤1, every continuous real background and every real charge. Each finite weighted trace is the position-space contraction with the filtered returning Dirac kernel. The normalized autocorrelation weights of any nonempty finite mode set give an ordinary determinant with modulus at most exp(C/σ⁴); the box weights tend to one at every fixed mode. At σ²=κr these finite determinants have a common integrable radial majorant, including any fixed inverse-power loss. The second regularized determinant converges over unrestricted finite Fourier-spin sections. If the spin-summed Fourier diagonal is absolutely summable, ordinary unweighted determinants converge over finite sets of complete momentum spin blocks and obey the same form of bound. Deriving trace class for the smooth harmonic readout, identifying the ordinary operator trace with the unfiltered position pairing, strict positivity, and existence and charge smoothness of the integrated partition remain open here.",
+    "scope": "On the cubic period cell of side 2π/d, d>0, the normalized waves, including the zero mode, are orthonormal for the position-cell volume. The actual relative Fourier matrix Y has squared mass O(σ⁻²) in each incoming column and O(σ⁻⁶) in total. The squared Hilbert–Schmidt mass of X=YR₀ is O(σ⁻⁴) for m>0, 0<σ≤1, every continuous real background and every real charge. Each finite weighted trace is the position-space contraction with the filtered returning Dirac kernel. The normalized autocorrelation weights of any nonempty finite mode set give an ordinary determinant with modulus at most exp(C/σ⁴); the box weights tend to one at every fixed mode. At σ²=κr these finite determinants have a common integrable radial majorant, including any fixed inverse-power loss. The second regularized determinant converges over unrestricted finite Fourier-spin sections. If the spin-summed Fourier diagonal is absolutely summable, ordinary unweighted determinants converge over finite sets of complete momentum spin blocks and obey the same form of bound. For a constant external connection, unfolding the Wilson chord gives the exact difference of shifted and unshifted kinetic symbols. The four-spin blocks have summable norms and yield a nuclear operator with the actual Fourier entries. Along every unit-direction constant test the ordinary determinant is strictly positive at every real charge. Its logarithm is the absolutely convergent sum of the manuscript’s shifted densities. Each inversion-symmetric finite section has zero first variation at zero and the full second variation with its direct contact. The log per physical volume converges to the stated continuum integral as the reciprocal spacing decreases to zero at fixed positive mass and width. This tests externally imposed constant fields, with the integrated photon zero mode still fixed. For general nonconstant harmonic readouts, trace-class control, the unfiltered operator-trace identification, strict positivity, and existence and charge smoothness after integration remain open.",
     "lean": [
       "UV.RelativeSoft.relative_chord_endpoint_square",
       "UV.RelativeSoft.relative_chord_column_budget",
@@ -2196,7 +2196,33 @@
       "UV.RelativeSoft.relative_chord_regularized_limit",
       "UV.RelativeSoft.relative_chord_trace_sum",
       "UV.RelativeSoft.relative_chord_ordinary_limit",
-      "UV.RelativeSoft.relative_chord_section_radial_majorant"
+      "UV.RelativeSoft.relative_chord_section_radial_majorant",
+      "UV.RelativeSoft.relative_chord_unfolded_column",
+      "UV.RelativeSoft.relative_chord_constant_block",
+      "UV.RelativeSoft.relative_chord_shifted_kinetic_summable",
+      "UV.RelativeSoft.relative_chord_constant_block_summable",
+      "UV.RelativeSoft.relative_chord_constant_ordinary_limit",
+      "UV.RelativeSoft.relative_chord_constant_nuclear",
+      "UV.RelativeSoft.relative_chord_constant_section_value",
+      "UV.RelativeSoft.relative_chord_constant_log_summable",
+      "UV.RelativeSoft.relative_chord_constant_positive_limit",
+      "UV.RelativeSoft.relative_chord_constant_log_even",
+      "UV.RelativeSoft.relative_chord_constant_section_response",
+      "UV.RelativeSoft.relative_chord_box_volume",
+      "UV.RelativeSoft.relative_chord_constant_volume_limit"
+    ]
+  },
+  "eq:phys-uv-relative-chord": {
+    "status": "partial",
+    "scope": "The free massive Fourier symbol and inverse multiply to the identity. On each normalized incoming wave the literal difference of the phased and flat Wilson endpoints unfolds to its Euclidean chord integral. For every spatially constant real connection the interaction has exactly the shifted kinetic-symbol difference. The corresponding Fourier operator has a nuclear decomposition and its ordinary finite sections give the determinant of the relative symbol. The closed interacting operator and domain for general harmonic readouts remain open.",
+    "lean": [
+      "UV.freeDiracPropagator_mul_symbol",
+      "UV.HeatLinkMarks.relative_chord_free_leg",
+      "UV.RelativeSoft.relative_chord_flat_reference",
+      "UV.RelativeSoft.relative_chord_unfolded_column",
+      "UV.RelativeSoft.relative_chord_constant_block",
+      "UV.RelativeSoft.relative_chord_constant_nuclear",
+      "UV.RelativeSoft.relative_chord_constant_section_value"
     ]
   }
 }
