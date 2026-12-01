@@ -56,7 +56,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | partial |
 | [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | partial |
 | [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | pending |
-| [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | pending |
+| [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | partial |
 | [prop:spec-uv-soft-variance](../paper/current/UV.tex#L10105) | partial |
 | [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | partial |
 | [prop:closing-uv-positive-boundary](../paper/current/UV.tex#L10429) | verified |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-145 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+146 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -324,7 +324,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | verified |
 | [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | No separate equation mapping |
 | [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | No separate equation mapping |
-| [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | No separate equation mapping |
+| [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | partial |
 | [eq:spec-uv-four-chord](../paper/current/UV.tex#L10057) | partial |
 | [eq:spec-uv-four-photon](../paper/current/UV.tex#L10085) | partial |
 | [eq:spec-uv-soft-variance](../paper/current/UV.tex#L10116) | partial |

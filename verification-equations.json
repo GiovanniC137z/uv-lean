@@ -2156,5 +2156,16 @@
       "UV.NeutralTipCharge.heat_step_dilation",
       "UV.NeutralTipCharge.instantaneous_form_laplace"
     ]
+  },
+  "eq:phys-uv-relative-chord-bound": {
+    "status": "partial",
+    "scope": "The finite Fourier determinant satisfies the width-four exponential upper bound if its ordinary real trace and spin square satisfy the displayed component estimates. Lean checks the relative endpoint costs, the massive Fourier low and high mode estimate on a cubic lattice, and the locked-plane singular trace envelope. The ordinary determinant of the full periodic relative interaction still requires the trace-class kernel identification and cutoff passage.",
+    "lean": [
+      "UV.RelativeSoft.relative_chord_endpoint_square",
+      "UV.RelativeSoft.relative_chord_column_budget",
+      "UV.RelativeSoft.relative_chord_spin_sum",
+      "UV.RelativeSoft.relative_chord_sector_trace",
+      "UV.RelativeSoft.relative_chord_section_bound"
+    ]
   }
 }

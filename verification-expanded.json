@@ -4387,5 +4387,24 @@
       "UV.ClosedReturn.exchange_gauss_short_cost"
     ],
     "scope": "At fixed positive cubic torus side and heat coefficient, Lean constructs the moving reciprocal-lattice patch on an open positive-volume family of closed quadrilaterals. At least A/r^(5/2) modes contribute to the full four-current Maxwell half-variance, giving a lower bound c/√r for all four times at depths in [r/2,2r]. A single unit transverse sine polarization gives measured circulation at least c′r on a positive-volume set of bases. The variance-two continuous Gaussian comparison stays within r³ of its start with probability at least 1/2 up to time 6r⁸. Both neutral endpoint ground waves and the inverse-square and angular killing factors give a lower density c r⁴ there at occupation at most two. Combined on the same path with the three gap Jacobians, four heat densities, n powers of the cost and d probe factors, the positive restricted comparison is bounded below by c r^(53/2+d−n/2). Its critical integral is at least c log(R/ε) and diverges at n=55+2d, including the vacuum and two-probe moments 55 and 59. The nonzero-mode frequency square of the combined two-pair charge equals its integrated full Coulomb energy. This cost is nonnegative, is O(r⁷) on the confined short interval, and its finite powers are absorbed by half the nonzero angular killing under the inverse-eighth-depth clock hypothesis. For the direct terms Lean bounds the unmarked winding-summed return mass by C u^(−3/2) at one endpoint, and proves the L^p product bound for 1<p<5/3 under the neutral stationary marginals. The determinant pairing signs and normalized fourth-order log subtraction are checked algebraically. Identification of the signed, sourced Hamiltonian path expansion and finiteness of all electrically marked direct terms and lower-order subtraction products remain open. The divergent coefficients of the complete physical vacuum logarithm and response remain unverified."
+  },
+  "prop:phys-uv-relative-chord": {
+    "status": "partial",
+    "lean": [
+      "UV.RelativeSoft.relative_chord_flat_reference",
+      "UV.RelativeSoft.relative_chord_lift_mass",
+      "UV.RelativeSoft.relative_chord_endpoint_row",
+      "UV.RelativeSoft.relative_chord_column_budget",
+      "UV.RelativeSoft.relative_chord_endpoint_square",
+      "UV.RelativeSoft.relative_chord_free_lift",
+      "UV.RelativeSoft.relative_chord_trace_envelope",
+      "UV.RelativeSoft.relative_chord_sector_trace",
+      "UV.RelativeSoft.relative_chord_resolvent_cost",
+      "UV.RelativeSoft.relative_chord_spin_block",
+      "UV.RelativeSoft.relative_chord_spin_sum",
+      "UV.RelativeSoft.relative_chord_section_bound",
+      "UV.RelativeSoft.relative_chord_radial_margin"
+    ],
+    "scope": "The actual periodic relative Wilson kernel T_b−T₀ vanishes for a flat background or zero charge. Its absolute spin-kernel row costs O(σ⁻¹), its integral against each unit-modulus incoming wave has squared cost O(Vσ⁻²), and the full squared kernel mass is O(Vσ⁻⁶), uniformly in the real phase at 0<σ≤1. For massive free Dirac spin blocks on a cubic reciprocal lattice, right multiplication gives the exact spin-square factor (m²+|k|²)⁻¹. Summing the low and high lattice modes gives O(σ⁻⁴) when the input Fourier columns obey the stated per-column and total square bounds. Lean bounds the massive singular heat lift by 4m/ρ²+16/ρ³ and integrates the Gaussian derivative times the inverse-cube trace envelope on the locked plane. The ordinary finite-section determinant obeys the exponential bound under these trace and square costs. On the minimizing-width branch the radial factor r⁴ exp(−A/r³) absorbs exp(C/r²) and every fixed additional inverse power. Identifying the periodic massive Dirac kernel including its regular images, transferring the continuum endpoint bounds to the same Fourier matrix and trace, and deriving the full ordinary Fredholm partition, its smooth charge derivatives and the sum for each marked graph of this specific coupling remain open."
   }
 }

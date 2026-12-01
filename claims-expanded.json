@@ -1837,10 +1837,24 @@
       "title_tex": "Bounds for the relative Wilson chord source",
       "source_line": 9627,
       "statement_tex": "On the fixed four-torus with $m>0$ and the Maxwell zero mode fixed,\nall finite-order bare electromagnetic graphs with fixed Fourier probes\nof \\eqref{eq:phys-uv-relative-chord} are absolutely summable when the one radial law has\nevery inverse moment and the widths are $r$ and $\\sigma^2=\\kappa r^\\alpha$,\n$\\kappa,\\alpha>0$. On the minimizing surface of Corollary~\\ref{cor:geo-free-slope-uv}\nwith $\\alpha=1$ and $j\\ne0$, the unexpanded interacting partition also\nexists at every real charge and is smooth there at fixed finite volume.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.RelativeSoft.relative_chord_flat_reference",
+        "UV.RelativeSoft.relative_chord_lift_mass",
+        "UV.RelativeSoft.relative_chord_endpoint_row",
+        "UV.RelativeSoft.relative_chord_column_budget",
+        "UV.RelativeSoft.relative_chord_endpoint_square",
+        "UV.RelativeSoft.relative_chord_free_lift",
+        "UV.RelativeSoft.relative_chord_trace_envelope",
+        "UV.RelativeSoft.relative_chord_sector_trace",
+        "UV.RelativeSoft.relative_chord_resolvent_cost",
+        "UV.RelativeSoft.relative_chord_spin_block",
+        "UV.RelativeSoft.relative_chord_spin_sum",
+        "UV.RelativeSoft.relative_chord_section_bound",
+        "UV.RelativeSoft.relative_chord_radial_margin"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The actual periodic relative Wilson kernel T_b−T₀ vanishes for a flat background or zero charge. Its absolute spin-kernel row costs O(σ⁻¹), its integral against each unit-modulus incoming wave has squared cost O(Vσ⁻²), and the full squared kernel mass is O(Vσ⁻⁶), uniformly in the real phase at 0<σ≤1. For massive free Dirac spin blocks on a cubic reciprocal lattice, right multiplication gives the exact spin-square factor (m²+|k|²)⁻¹. Summing the low and high lattice modes gives O(σ⁻⁴) when the input Fourier columns obey the stated per-column and total square bounds. Lean bounds the massive singular heat lift by 4m/ρ²+16/ρ³ and integrates the Gaussian derivative times the inverse-cube trace envelope on the locked plane. The ordinary finite-section determinant obeys the exponential bound under these trace and square costs. On the minimizing-width branch the radial factor r⁴ exp(−A/r³) absorbs exp(C/r²) and every fixed additional inverse power. Identifying the periodic massive Dirac kernel including its regular images, transferring the continuum endpoint bounds to the same Fourier matrix and trace, and deriving the full ordinary Fredholm partition, its smooth charge derivatives and the sum for each marked graph of this specific coupling remain open.",
       "statement_change": "new"
     },
     {
@@ -11874,6 +11888,19 @@
         "UV.HeatLinkMarks.joint_background_vacuum",
         "UV.HeatLinkMarks.vacuum_charge_law",
         "UV.HeatLinkMaxwell.maxwell_vacuum"
+      ]
+    },
+    {
+      "label": "eq:phys-uv-relative-chord-bound",
+      "source_line": 9662,
+      "status": "partial",
+      "scope": "The finite Fourier determinant satisfies the width-four exponential upper bound if its ordinary real trace and spin square satisfy the displayed component estimates. Lean checks the relative endpoint costs, the massive Fourier low and high mode estimate on a cubic lattice, and the locked-plane singular trace envelope. The ordinary determinant of the full periodic relative interaction still requires the trace-class kernel identification and cutoff passage.",
+      "lean": [
+        "UV.RelativeSoft.relative_chord_endpoint_square",
+        "UV.RelativeSoft.relative_chord_column_budget",
+        "UV.RelativeSoft.relative_chord_spin_sum",
+        "UV.RelativeSoft.relative_chord_sector_trace",
+        "UV.RelativeSoft.relative_chord_section_bound"
       ]
     },
     {
