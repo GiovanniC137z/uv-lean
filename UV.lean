@@ -1483,6 +1483,8 @@ import UV.NeutralTipRadialModulus
 import UV.NeutralTipRadialResolvent
 import UV.NeutralTipComplexTransfer
 import UV.NeutralTipPositiveHeat
+import UV.NeutralTipHeatKernel
+import UV.NeutralTipGroundKernel
 import UV.NeutralTipLatticeSlab
 import UV.NeutralTipCellCoulombForm
 import UV.WilsonChargeBoundaryGraphBound
