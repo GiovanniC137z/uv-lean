@@ -2136,5 +2136,14 @@
       "UV.SectorPlane.inverse_curve_change",
       "UV.SectorPlane.conjugated_curve_change"
     ]
+  },
+  "eq:s6-eachleg": {
+    "status": "partial",
+    "lean": [
+      "UV.HeatLinkMarks.anchored_link_bound",
+      "UV.HeatLinkMarks.anchored_contact_bound",
+      "UV.HeatLinkMarks.closed_two_point_quadratic"
+    ],
+    "scope": "The soft factor with the exponential readout is derived for each anchored straight-link insertion, and multiplies over the actual contacts. The displayed estimate concerns the complete relative determinant vertex; its equality with the anchored expansion remains open."
   }
 }

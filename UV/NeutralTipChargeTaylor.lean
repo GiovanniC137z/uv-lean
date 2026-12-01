@@ -499,7 +499,7 @@ theorem normalized_quartic_radius {ρ : ℝ → ℝ} (hn : ∀ r : ℝ, 0<r → 
   filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Ioi] with r hr
   exact mul_nonneg (by positivity) (hn r hr)
 
-private theorem quartic_product_tail {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+theorem quartic_product_tail {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
     {ρ : ℝ → ℝ} (hρ : Measurable ρ) (hn : ∀ r : ℝ, 0<r → 0≤ρ r)
     [IsProbabilityMeasure (quarticRadiusLaw ρ)] (A : ℝ → Ω → ℝ) (hA : Measurable (Function.uncurry A))
     (t : ℝ) : ((quarticRadiusLaw ρ).prod μ).real {p | t<A p.1 p.2} =

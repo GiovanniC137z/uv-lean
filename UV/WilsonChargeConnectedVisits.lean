@@ -36,7 +36,7 @@ def connectedVisitCoefficient (c : ℂ) : ℕ → ℂ
 
 variable [DecidableEq I]
 
-private theorem small_visit_series (hT : Summable (fun i => ‖T (b i)‖^2)) (c z : ℂ)
+theorem small_visit_series (hT : Summable (fun i => ‖T (b i)‖^2)) (c z : ℂ)
     (small : ‖(-z) • T‖<1) :
     let terms := fun n : ℕ => z^n*connectedVisitCoefficient b T c n
     Summable terms ∧ connectedVisitWeight b T c z=Complex.exp (∑' n,terms n) := by

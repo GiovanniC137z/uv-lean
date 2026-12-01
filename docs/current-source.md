@@ -44,13 +44,13 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | pending |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
-| [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | pending |
-| [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | pending |
+| [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | partial |
+| [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | partial |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
 | [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
-| [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | pending |
+| [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | partial |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | partial |
 | [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | partial |
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | partial |
@@ -114,16 +114,16 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | partial |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | partial |
 | [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | pending |
-| [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | pending |
+| [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | partial |
 | [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | partial |
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | pending |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | partial |
-| [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | pending |
+| [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | partial |
 | [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | partial |
 | [prop:seam-moving-frequencies-uv](../paper/current/UV.tex#L19972) | partial |
 | [thm:seam-moving-allg-uv](../paper/current/UV.tex#L20116) | pending |
-| [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | pending |
-| [prop:seam-moving-shifts-uv](../paper/current/UV.tex#L20368) | pending |
+| [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | partial |
+| [prop:seam-moving-shifts-uv](../paper/current/UV.tex#L20368) | partial |
 | [prop:seam-switched-pair-uv](../paper/current/UV.tex#L20468) | pending |
 | [prop:seam-uv-two-pair](../paper/current/UV.tex#L20632) | pending |
 | [prop:optical-neutral-uv](../paper/current/UV.tex#L20903) | pending |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-143 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+144 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 [Individual equation proofs and their exact scope](equations-expanded.md)
 
@@ -309,7 +309,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [eq:s6-heatlink-source](../paper/current/UV.tex#L7847) | No separate equation mapping |
 | [eq:s6-ordinary-paired-det](../paper/current/UV.tex#L7898) | No separate equation mapping |
 | [eq:s6-zero](../paper/current/UV.tex#L8004) | No separate equation mapping |
-| [eq:s6-eachleg](../paper/current/UV.tex#L8035) | No separate equation mapping |
+| [eq:s6-eachleg](../paper/current/UV.tex#L8035) | partial |
 | [eq:s6-massres](../paper/current/UV.tex#L8049) | No separate equation mapping |
 | [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | No separate equation mapping |
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | No separate equation mapping |

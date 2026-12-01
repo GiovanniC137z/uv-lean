@@ -14,7 +14,7 @@ def placeMarks (W : ι → ℕ → ℂ) : ℕ → (ι→ℕ) → ℂ
   | 0, counts => ∏ i, W i (counts i)
   | n+1, counts => ∑ i, placeMarks W n (Function.update counts i (counts i+1))
 
-private theorem placements_derivative (B : ι→ℕ→ℝ→ℂ)
+theorem placements_derivative (B : ι→ℕ→ℝ→ℂ)
     (step : ∀ i k e,HasDerivAt (B i k) (B i (k+1) e) e) (n : ℕ) (counts : ι→ℕ) (e : ℝ) :
     HasDerivAt (fun t => placeMarks (fun i k => B i k t) n counts)
       (placeMarks (fun i k => B i k e) (n+1) counts) e := by

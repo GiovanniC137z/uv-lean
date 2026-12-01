@@ -65,7 +65,7 @@ theorem zero_photon_fredholm {m w : ℝ} (hm : 0<m) (hw : 0≤w) (h : Fin 4→�
   have e := free_restored_cutoff hm hw h s
   simpa only [sampleWeight,Complex.ofReal_one,one_mul,one_smul] using e.symm
 
-private theorem first_trace_sub (m w : ℝ) (h : Fin 4→ℝ) (F : Fin 4→Bool→Torus→ℂ)
+theorem first_trace_sub (m w : ℝ) (h : Fin 4→ℝ) (F : Fin 4→Bool→Torus→ℂ)
     (hi : ∀ j b,Integrable (F j b) M) :
     wilsonFirstWeight m w h (fun j b x => F j b x-1) =
       wilsonFirstWeight m w h F-wilsonFirstWeight m w h (fun _ _ _ => 1) := by

@@ -44,6 +44,13 @@ def fullMatrixOperator : ℓ²(I,ℂ) →L[ℂ] ℓ²(I,ℂ) :=
     rw [←mul_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (norm_inner_le_norm _ _) _
 
+theorem full_matrix_op_norm : ‖fullMatrixOperator A hs‖ ≤ Real.sqrt (∑' q : I×I, ‖A q.1 q.2‖^2) := by
+  unfold fullMatrixOperator
+  apply (LinearMap.mkContinuous_norm_le _ (Real.sqrt_nonneg _) _).trans_eq
+  congr 1
+  simp_rw [row_square]
+  exact hs.tsum_prod.symm
+
 theorem full_matrix_entry (i j : I) :
     ⟪modeBasis I i, fullMatrixOperator A hs (modeBasis I j)⟫ = A i j := by
   classical

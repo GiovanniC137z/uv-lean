@@ -12,6 +12,8 @@ The [current upload and source index](docs/current-source.md) link each mapped r
 
 The expanded verification now covers the radial curvature contact on the 248-ball. Under the stated Neumann heat bounds, five integer transits suffice for the singlet proper-time trace on the fixed four-torus. Keeping every angular state raises the minimum to 127. The two new equation entries specify the remaining operator and graph identifications. [Trace and cycle estimates](docs/expanded-scope.md#curvature-contact-on-radial-singlets)
 
+For the compact Wilson source the branch verifies finite real electric derivatives of the vacuum and normalized fixed-probe correlations. The [scope notes](docs/expanded-scope.md#physical-electric-derivatives-of-the-compact-wilson-source) give the exact coefficient formulas and momentum-summability hypotheses. Proof checking also found that the [visit-cycle proposition needs a restriction on its arrows](docs/expanded-scope.md#multiplicity-of-arrows-in-the-visit-cycle-proposition). A single Hilbert slot with countably many finite-rank arrows gives a counterexample under operator-norm control alone.
+
 ## Checked mathematics
 
 - The literal carrier polynomial quotient, its two-character equivalence, positive-functional/Hilbert-adjoint obstructions, and scalar/matrix character estimates.

@@ -9,7 +9,7 @@ open MeasureTheory Filter Set Matrix Finset UV.ExtendCurvaturePotential UV.Furth
 open scoped Topology ENNReal
 private abbrev M := normalizedTorusVolume
 
-private theorem real_part_marks {F : ℝ→ℂ} (hf : ContDiff ℝ (⊤:ℕ∞) F) (n : ℕ) :
+theorem real_part_marks {F : ℝ→ℂ} (hf : ContDiff ℝ (⊤:ℕ∞) F) (n : ℕ) :
     iteratedDeriv n (fun v => (F v).re)=fun v => (iteratedDeriv n F v).re := by
   induction n with
   | zero => rfl

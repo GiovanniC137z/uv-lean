@@ -42,6 +42,12 @@ def mixedVisitTrace (I : Type*) (n : ℕ) :
   rw [one_mul]
   exact (norm_tsum_le_tsum_norm (pathForm_budget a).1).trans (pathForm_budget a).2
 
+theorem mixed_visit_trace_norm (I : Type*) (n : ℕ) : ‖mixedVisitTrace I n‖ ≤ 1 := by
+  apply ContinuousMultilinearMap.opNorm_le_bound zero_le_one
+  intro a
+  rw [one_mul]
+  exact (norm_tsum_le_tsum_norm (pathForm_budget a).1).trans (pathForm_budget a).2
+
 theorem mixed_visit_trace_paths (a : Visits n → HSKernel I) :
     mixedVisitTrace I n a=∑' k,mixedVisitPath (fun i => matrixEntry (a i)) k := rfl
 

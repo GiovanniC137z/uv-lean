@@ -9,7 +9,7 @@ open MeasureTheory Filter Set Finset Matrix Real
 open scoped Topology ENNReal RealInnerProductSpace
 variable {ι κ : Type} [Fintype ι] [Fintype κ]
 
-private theorem field_char {ν : Measure PhotonSample} {Z} (field : IsIntervalField ν Z)
+theorem field_char {ν : Measure PhotonSample} {Z} (field : IsIntervalField ν Z)
     (v : ι→PhotonHilbert) (a : ι→ℝ) :
     (∫ z,Complex.exp (((∑ i,a i*z (v i):ℝ):ℂ)*Complex.I) ∂ν)=Complex.exp (-((‖∑ i,a i • v i‖^2:ℝ):ℂ)/2) := by
   classical
