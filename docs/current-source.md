@@ -124,7 +124,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:seam-moving-allg-uv](../paper/current/UV.tex#L20116) | pending |
 | [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | partial |
 | [prop:seam-moving-shifts-uv](../paper/current/UV.tex#L20368) | partial |
-| [prop:seam-switched-pair-uv](../paper/current/UV.tex#L20468) | pending |
+| [prop:seam-switched-pair-uv](../paper/current/UV.tex#L20468) | partial |
 | [prop:seam-uv-two-pair](../paper/current/UV.tex#L20632) | pending |
 | [prop:optical-neutral-uv](../paper/current/UV.tex#L20903) | pending |
 | [thm:optical-moving-dressed-uv](../paper/current/UV.tex#L21074) | pending |

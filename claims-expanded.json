@@ -3753,10 +3753,21 @@
       "title_tex": "All electric orders of the closed two-hop return",
       "source_line": 20273,
       "statement_tex": "In this preparation the complete order-$g^2$ vacuum coefficient\nand its connected derivatives in smooth transverse background\nprobes are ultraviolet finite at every finite electric order,\nincluding the full photon and Coulomb sewings. The estimate includes\ncontractible and winding returns, simultaneously short dwell time\nand depth, and both orderings of the two conjugate insertions when\npresent. It applies on the fixed spatial torus and finite slab.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ClosedReturn.switched_return_variance",
+        "UV.ClosedReturn.reverse_heat_moments",
+        "UV.ClosedReturn.switched_wedge_integrable",
+        "UV.ClosedReturn.switched_short_joint",
+        "UV.ClosedReturn.angular_absorbs_coulomb",
+        "UV.ClosedReturn.winding_reserve",
+        "UV.ClosedReturn.separated_depth_gaussian",
+        "UV.ClosedReturn.confined_angular_decay",
+        "UV.ClosedReturn.gaussian_upcrossing",
+        "UV.ClosedReturn.switched_initial_survival"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "On the cubic spatial torus, Lean proves the upper bound for the opposite-lift two-time transverse half-variance, including the cross term, with squared depth mismatch divided by the fourth power of the smaller depth and time separation divided by its cube. For each nonnegative integer moment Lean proves joint integrability on the short-dwell wedge in both time/depth coordinates, the folded one-dimensional radial Gaussian increment and the rescaled three-dimensional heat lift with the reverse heat density. Nonzero total winding has an exponentially small factor after reserving half of each Gaussian. For a nonzero angular character, half the killing cost absorbs every fixed Coulomb power under the pointwise Coulomb bound. On long dwells, a first-exit estimate on continuous paths with independent Gaussian increments gives exponential decay in inverse depth cubed on the initial window, with a bounded continuation factor. Separated radial endpoints have the same free Gaussian decay on short dwells. Identification with the angular Hamiltonian and the physical order-two hopping measure, the full periodized sum with probe insertions, and the connection to the sewn and normalized observables are outstanding.",
       "statement_change": "new"
     },
     {
