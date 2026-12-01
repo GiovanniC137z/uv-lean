@@ -113,7 +113,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | partial |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | partial |
-| [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | pending |
+| [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | partial |
 | [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | partial |
 | [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | partial |
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | partial |

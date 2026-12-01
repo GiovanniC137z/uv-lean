@@ -1467,6 +1467,7 @@ import UV.NeutralTipSpatialModes
 import UV.NeutralTipHopReadout
 import UV.NeutralTipWilsonHop
 import UV.NeutralTipGroundHop
+import UV.NeutralTipHopMass
 import UV.NeutralTipSlabReadout
 import UV.NeutralTipCappedTransfer
 import UV.WilsonChargeBoundaryGraphBound
