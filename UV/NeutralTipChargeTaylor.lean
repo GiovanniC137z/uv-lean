@@ -433,9 +433,9 @@ private theorem weighted_laplace_derivative {Ω : Type*} [MeasurableSpace Ω] (�
 
 /-- All coefficients through order nine are the true derivatives from the
 physical (nonnegative) squared-charge side, including the endpoint u=0. -/
-theorem laplace_charge_jet {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
-    [IsProbabilityMeasure μ] {A : Ω → ℝ} (hA : Measurable A) (hpos : ∀ ω, 0≤A ω)
-    {D : ℝ} (hlim : Tendsto (fun t : ℝ => t^10*μ.real {ω | t<A ω}) atTop (𝓝 D))
+theorem laplace_charge_jet_of_moments {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    {A : Ω → ℝ} (hA : Measurable A) (hpos : ∀ ω, 0≤A ω)
+    (moments : ∀ n : ℕ, n≤9 → Integrable (fun ω => A ω^n) μ)
     (k : ℕ) (hk : k≤9) :
     iteratedDerivWithin k (fun u : ℝ => ∫ ω, exp (-(u*A ω)) ∂μ) (Ici 0) 0 =
       (-1:ℝ)^k * ∫ ω, A ω^k ∂μ := by
@@ -449,14 +449,22 @@ theorem laplace_charge_jet {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
       rw [iteratedDerivWithin_succ]
       have prior := ih (by omega)
       rw [derivWithin_congr prior (prior u hu)]
-      exact (weighted_laplace_derivative μ hA hpos j (moments_of_tenth_tail μ hA hpos hlim _ (by omega))
-        (moments_of_tenth_tail μ hA hpos hlim _ hj) hu).derivWithin (uniqueDiffOn_Ici _ u hu)
+      exact (weighted_laplace_derivative μ hA hpos j (moments _ (by omega))
+        (moments _ hj) hu).derivWithin (uniqueDiffOn_Ici _ u hu)
   rw [eq k hk 0 Set.left_mem_Ici,←integral_const_mul]
   apply integral_congr_ae
   refine Eventually.of_forall fun ω => ?_
   dsimp only [weightedMark]
   rw [zero_mul,neg_zero,exp_zero,mul_one,neg_pow]
 
+
+theorem laplace_charge_jet {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] {A : Ω → ℝ} (hA : Measurable A) (hpos : ∀ ω, 0≤A ω)
+    {D : ℝ} (hlim : Tendsto (fun t : ℝ => t^10*μ.real {ω | t<A ω}) atTop (𝓝 D))
+    (k : ℕ) (hk : k≤9) :
+    iteratedDerivWithin k (fun u : ℝ => ∫ ω, exp (-(u*A ω)) ∂μ) (Ici 0) 0 =
+      (-1:ℝ)^k * ∫ ω, A ω^k ∂μ :=
+  laplace_charge_jet_of_moments μ hA hpos (moments_of_tenth_tail μ hA hpos hlim) k hk
 
 /-- For a strictly positive tail coefficient the residual after the even
 electric orders through eighteen has infinite positive coefficient at

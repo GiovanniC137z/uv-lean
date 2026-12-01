@@ -84,21 +84,19 @@ private theorem feature_strong {V d : ℝ} {δ : Fin 3→ℝ} (hd : 0<d) (hδ : 
     simp only [f,Finset.sum_apply,lp.singleContinuousLinearMap_apply]
   · exact tendsto_pi_nhds.mpr fun t => lp.hasSum_single ENNReal.ofNat_ne_top (chordFeature hd hδ hv t)
 
-/-- The same jointly measurable centered field works for every start,
-lift, depth and electric charge. Its vacuum phase is exp(-e²W/2) with
-the physical transverse mode sum, including both Fourier quadratures. -/
-theorem spatial_wilson_vacuum {V d : ℝ} {δ : Fin 3→ℝ} (hd : 0<d) (hδ : ∀ i,d≤δ i) (hv : 0<V) :
+/-- Read out the real Gaussian field on the entire family of chord features. -/
+theorem wilson_vacuum_for_features (F : ChordSlot→MaxwellModes) (mF : StronglyMeasurable F) :
     ∃ (μ : Measure (MaxwellModes→ℝ)) (Z : ChordSlot→(MaxwellModes→ℝ)→ℝ),
       IsProbabilityMeasure μ ∧ IsProjectiveLimit (α:=fun _ => ℝ) μ (formCovariance MaxwellModes).family ∧
       Measurable (fun q : ChordSlot×(MaxwellModes→ℝ) => Z q.1 q.2) ∧
-      (∀ t, Z t =ᵐ[μ] (fun u => u (chordFeature hd hδ hv t))) ∧ ∀ t e,
+      (∀ t, Z t =ᵐ[μ] (fun u => u (F t))) ∧ ∀ t e,
       (∫ u,Complex.exp (((e*Z t u:ℝ):ℂ)*Complex.I) ∂μ) =
-        (exp (-(e^2*variance δ V t.1 t.2.2)/2):ℂ) := by
+        (exp (-(e^2*‖F t‖^2)/2):ℂ) := by
   classical
-  obtain ⟨μ,Z,prob,field,joint,eval⟩ := joint_gaussian_readout _ (feature_strong hd hδ hv)
+  obtain ⟨μ,Z,prob,field,joint,eval⟩ := joint_gaussian_readout _ mF
   refine ⟨μ,Z,prob,field,joint,eval,?_⟩
   intro t e
-  let v : Fin 1→MaxwellModes := fun _ => chordFeature hd hδ hv t
+  let v : Fin 1→MaxwellModes := fun _ => F t
   let a : Fin 1→ℝ := fun _ => e
   have mp := osPositiveGaussian_projection _ _ field v
   have me : Measurable (fun u : MaxwellModes→ℝ => u ∘ v) := measurable_pi_lambda _ fun _ => measurable_pi_apply _
@@ -112,9 +110,22 @@ theorem spatial_wilson_vacuum {V d : ℝ} {δ : Fin 3→ℝ} (hd : 0<d) (hδ : �
   change (∫ x,f x ∂_) = _ at char
   refine char.trans ?_
   simp only [dotProduct,Matrix.mulVec,Fin.sum_univ_one,formCovariance,v,a,real_inner_self_eq_norm_sq,
-    chord_feature_variance hd hδ hv,Complex.ofReal_exp,Complex.ofReal_div,Complex.ofReal_neg,Complex.ofReal_mul,
+    Complex.ofReal_exp,Complex.ofReal_div,Complex.ofReal_neg,Complex.ofReal_mul,
     Complex.ofReal_pow,Complex.ofReal_ofNat]
   congr 1
   ring
+
+/-- The same jointly measurable centered field works for every start,
+lift, depth and electric charge. Its vacuum phase is exp(-e²W/2) with
+the physical transverse mode sum, including both Fourier quadratures. -/
+theorem spatial_wilson_vacuum {V d : ℝ} {δ : Fin 3→ℝ} (hd : 0<d) (hδ : ∀ i,d≤δ i) (hv : 0<V) :
+    ∃ (μ : Measure (MaxwellModes→ℝ)) (Z : ChordSlot→(MaxwellModes→ℝ)→ℝ),
+      IsProbabilityMeasure μ ∧ IsProjectiveLimit (α:=fun _ => ℝ) μ (formCovariance MaxwellModes).family ∧
+      Measurable (fun q : ChordSlot×(MaxwellModes→ℝ) => Z q.1 q.2) ∧
+      (∀ t, Z t =ᵐ[μ] (fun u => u (chordFeature hd hδ hv t))) ∧ ∀ t e,
+      (∫ u,Complex.exp (((e*Z t u:ℝ):ℂ)*Complex.I) ∂μ) =
+        (exp (-(e^2*variance δ V t.1 t.2.2)/2):ℂ) := by
+  simpa only [chord_feature_variance hd hδ hv] using
+    wilson_vacuum_for_features (chordFeature hd hδ hv) (feature_strong hd hδ hv)
 
 end UV.NeutralTipMaxwell

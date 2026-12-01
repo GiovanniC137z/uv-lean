@@ -45,9 +45,9 @@ private theorem cutoff_eventual {r : ℝ} (hr : r ∈ Ioo (0:ℝ) 1) :
   have H := (tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const hpos
   exact (H.eventually_gt_atTop 2).mono fun n hn => cutoff_flat n hn
 
-private theorem cutoff_gradient_bound {j E : ℝ} {u g : ℝ → ℝ} (h : NormalizedDirichletMode j E u g) :
+theorem cutoff_gradient_bound_of_tent {u : ℝ→ℝ} {C : ℝ} (hC : 0≤C)
+    (hb : ∀ r∈Icc (0:ℝ) 1, |u r|≤C*(r*(1-r))) :
     ∃ K ≥ (0:ℝ), ∀ n r, r ∈ Ioo (0:ℝ) 1 → |deriv (radialCutoff n) r * u r| ≤ K := by
-  obtain ⟨C,hC,hb⟩ := classical_boundary_tent h.cont h.zero h.one h.first h.second
   let s := smoothTransition
   have hc : ContDiff ℝ ∞ s := smoothTransition.contDiff
   have hD := (contDiff_infty_iff_deriv.mp hc).2.continuous
@@ -76,7 +76,7 @@ private theorem cutoff_gradient_bound {j E : ℝ} {u g : ℝ → ℝ} (h : Norma
         · exact hm hx
         · exact hb r ⟨hr.1.le,hr.2.le⟩
       _ = (M*C)*((n:ℝ)*(r*(1-r))) := by ring
-      _ ≤ _ := by nlinarith only [mul_le_mul_of_nonneg_left (le_of_not_gt hflat) (mul_nonneg (show 0 ≤ M from abs_nonneg _) hC.le)]
+      _ ≤ _ := by nlinarith only [mul_le_mul_of_nonneg_left (le_of_not_gt hflat) (mul_nonneg (show 0 ≤ M from abs_nonneg _) hC)]
 
 /-- The cutoff sequence converges in radial L²; its energies approach
 the eigenvalue itself. The second limit includes the singular potential. -/
@@ -111,7 +111,8 @@ theorem cutoff_mode_limits {j E : ℝ} {u g : ℝ → ℝ} (h : NormalizedDirich
         exact mul_le_of_le_one_left (sq_nonneg _) (by nlinarith [mul_nonneg (hcut n r).1 (sub_nonneg.mpr (hcut n r).2)])
     · filter_upwards [hmem] with r hr
       exact tendsto_const_nhds.congr' ((cutoff_eventual hr).mono fun n hn => by simp [hn.1])
-  obtain ⟨K,hK,hbound⟩ := cutoff_gradient_bound h
+  obtain ⟨C,hC,hb⟩ := classical_boundary_tent h.cont h.zero h.one h.first h.second
+  obtain ⟨K,hK,hbound⟩ := cutoff_gradient_bound_of_tent hC.le hb
   have dcost : Tendsto (fun n => ∫ r in Ioc (0:ℝ) 1, (deriv (radialCutoff n) r)^2*u r^2) atTop (𝓝 (∫ _ : ℝ, (0:ℝ) ∂radialMeasure)) := by
     refine tendsto_integral_of_dominated_convergence (fun _ => K^2) ?_ (integrableOn_const (by simp [Real.volume_Ioc])) ?_ ?_
     · intro n
