@@ -1,0 +1,37 @@
+✔ [7/20] Built Batteries.Data.Array.Match:c.o (259ms)
+✔ [8/20] Built Batteries.Data.String.Basic:c.o (74ms)
+✔ [9/20] Built Batteries.Data.String.Matcher:c.o (205ms)
+✔ [10/20] Built Cache.Lean (286ms)
+✔ [11/20] Built Cache.Lean:c.o (113ms)
+✔ [12/20] Built Cache.IO (1.4s)
+✔ [13/20] Built Cache.IO:c.o (1.9s)
+✔ [14/20] Built Cache.Hashing (650ms)
+✔ [15/20] Built Cache.Hashing:c.o (614ms)
+✔ [16/20] Built Cache.Requests (1.8s)
+✔ [17/20] Built Cache.Requests:c.o (1.3s)
+✔ [18/20] Built Cache.Main (941ms)
+✔ [19/20] Built Cache.Main:c.o (510ms)
+✔ [20/20] Built cache:exe (503ms)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+
+  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0
+100 1075k  100 1075k    0     0   127k      0  0:00:08  0:00:08 --:--:--  464k
+
+lake stdout:
+error: build failed
+lake stderr:
+error: build failed
+installing leantar 0.1.15
+Fetching ProofWidgets cloud release...
+uncaught exception: Failed to fetch ProofWidgets cloud release: lake failed with error code 1

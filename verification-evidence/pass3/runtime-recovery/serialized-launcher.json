@@ -1,0 +1,12 @@
+{
+  "launcher": "/workspace/scratch/22b724c46401/tooling/serialized-bin/lake",
+  "compiler_serialization": "native flock across both versions",
+  "extra_compiler_arguments": [
+    "-j1"
+  ],
+  "toolchain_selection": "nearest exact lean-toolchain file",
+  "proof_sources_modified": false,
+  "proof_checking_disabled": false,
+  "status_file": "/workspace/scratch/22b724c46401/work/pass3-lake-compiler-status.json",
+  "history_file": "/workspace/scratch/22b724c46401/work/pass3-lake-compiler-history.jsonl"
+}

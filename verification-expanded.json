@@ -243,7 +243,9 @@
       "UV.FurtherResidual.leastSingular_spec",
       "UV.FurtherResidual.routed_row_norm_le",
       "UV.FurtherResidual.routed_basis_norm_le_sum",
-      "UV.FurtherResidual.signed_linear_margin_basis_certificate"
+      "UV.FurtherResidual.signed_linear_margin_basis_certificate",
+      "UV.signed_linear_basis_certificate_exact",
+      "UV.signed_linear_affine_basis_certificate"
     ],
     "scope": "The actual signed residual Gram matrix gives a positive homogeneous margin and uniform affine quadratic control; signed unit-sphere linear control gives the corresponding affine bound. Actual complete numerator, every kernel and bounded covariance yield a common integrable graph majorant and uniform bound. Nonnegative residuals with full rank of the positive rows are proved sufficient. The explicit signed positive-basis certificate is additionally derived for the actual four-component routing. The scalar smallest singular value of the invertible selected block, the minimum positive residual among the selected rows, and the Euclidean norms of the negative routing rows give the exact displayed lower bound on the signed unit-sphere margin. The subsequent finite extreme-ray algorithm is a separate discussion outside the proposition."
   },
@@ -359,14 +361,16 @@
     "status": "verified",
     "lean": [
       "UV.heatTimeFourierCovariance_smooth_OS_violation",
-      "UV.heatTimeFourierHankelMatrix_not_posSemidef"
+      "UV.heatTimeFourierHankelMatrix_not_posSemidef",
+      "UV.physical_heat_position_reflection_violation_positive_frequency",
+      "UV.physical_heat_covariance_eq_iterated_timeFourier"
     ],
-    "scope": "The literal complex heat Fourier covariance has a negative positive-time Hankel matrix and actual smooth compactly supported positive-time probes with an integrable strictly negative reflection quadratic form. Approximate-Dirac transfer is proved. The named one-dimensional counterexample is complete; the later spatial-wavepacket extension is separate. The same Fourier covariance and smooth reflected test are now labeled by the Euclidean GT coordinate. The new joint and boundary OS assertions are separate results."
+    "scope": "The literal complex heat Fourier covariance has a negative positive-time Hankel matrix and actual smooth compactly supported positive-time probes with an integrable strictly negative reflection quadratic form. Approximate-Dirac transfer is proved. The spatial-wavepacket extension is proved for the position-space heat covariance at positive local squared frequency, including the massless case at nonzero central spatial momentum. The same Fourier covariance and smooth reflected test are now labeled by the Euclidean GT coordinate. The new joint and boundary OS assertions are separate results."
   },
   "ass:OS-completion": {
     "status": "assumption",
     "lean": [],
-    "scope": "Physical reconstruction is an explicit assumption in the source; it has not been established or encoded as a project axiom."
+    "scope": "The completed Schwinger functions are assumed to satisfy reflection positivity, Euclidean covariance, joint permutation symmetry, normalization and the original arity-linear OS II E0-prime growth estimate. Clustering is assumed only when clustering or uniqueness is invoked. These input hypotheses have not been established for an arbitrary completion and are not project axioms. The subsequent cited OS-to-Wightman/Hilbert reconstruction and operator local-commutativity conclusion are separate mathematical consequences; they are not themselves source assumptions and are tracked as unresolved external dependencies for the original edition in the unnumbered-display ledger."
   },
   "prop:positive-residue-matrix": {
     "status": "verified",
@@ -596,9 +600,12 @@
       "UV.radialLogdetDifference_eq",
       "UV.radialLogdetContactDifference_eq_iterated_background",
       "UV.radialLogdetContactDifference_flux",
-      "UV.radialLogdetContactDifference_exists_nonintegrable_component"
+      "UV.radialLogdetContactDifference_exists_nonintegrable_component",
+      "UV.radialLogdetContactOperator_norm_test",
+      "UV.radialLogdetContactDifference_integrable_iff",
+      "UV.nonzero_limit_contact_operator_norm_infinite"
     ],
-    "scope": "For any positive C2 radial multiplier tending to zero, the actual finite Dirac determinant and reference-subtracted constant-background trace-log variations yield the negative-log radial Hessian. Its exact annular flux proves failure of componentwise exterior absolute integrability without monotonicity or a decay-rate hypothesis. The later separate spectral-norm identity is outside the named corollary. Trial-minus-local denotes the same preintegration difference of radial trial and ordinary symbols."
+    "scope": "For any positive C2 radial multiplier tending to zero, the actual finite Dirac determinant and reference-subtracted constant-background trace-log variations yield the negative-log radial Hessian. Its exact annular flux proves failure of componentwise exterior absolute integrability without monotonicity or a decay-rate hypothesis. The adjacent spectral-norm identity, its equivalence to componentwise integrability at nonzero charge, and the example with bounded flux and infinite norm integral also have direct proofs. Trial-minus-local denotes the same preintegration difference of radial trial and ordinary symbols."
   },
   "prop:OQED-bubble-tube": {
     "status": "verified",
@@ -651,9 +658,16 @@
       "UV.graph_domain_aposteriori_schur_rate",
       "UV.graph_domain_analytic_inverse",
       "UV.graph_domain_response_family",
-      "UV.response_rate_positive_of_error"
+      "UV.response_rate_positive_of_error",
+      "UV.affine_pencil_root_null_derivative",
+      "UV.matrixPoleRoot_null_derivative",
+      "UV.affine_pencil_actual_rate_error",
+      "UV.graph_domain_actual_pole_rate_error",
+      "UV.admitted_operator_pole_derivative",
+      "UV.admitted_operator_actual_rate_error",
+      "UV.graph_domain_admitted_actual_pole_rate_error"
     ],
-    "scope": "The Neumann construction gives an actual exact equivalence from the physical space into the distinct graph domain, both inverse identities, and the exact resolvent/Schur/common-baseline first-order rate constants. Holomorphic two-space inverses and Schur families follow from analytic X,Y,D0 on the declared inverse domain. Zero-dimensional domains are included. Finite shifted-pole location is a separate source result. The named statement is unchanged in the revised manuscript."
+    "scope": "The Neumann construction gives an actual exact equivalence from the physical space into the distinct graph domain, both inverse identities, and the exact resolvent/Schur/common-baseline first-order rate constants. Holomorphic two-space inverses and Schur families follow from analytic X,Y,D0 on the declared inverse domain. Zero-dimensional domains are included. Finite shifted-pole location is a separate source result. The named statement is unchanged in the revised manuscript. The pole-derivative estimate applies to the admitted differentiable operator root and null vector on the graph domain, and the finite affine pencil has the corresponding actual first-order rate estimate."
   },
   "prop:OQED-finite-pole-enclosure": {
     "status": "verified",
@@ -677,9 +691,12 @@
       "UV.pole_taylor_coefficient_bound",
       "UV.pole_taylor_hasSum",
       "UV.pole_taylor_remainder",
-      "UV.pole_branch_rate_remainder"
+      "UV.pole_branch_rate_remainder",
+      "UV.matrix_diskRootMoment_trace",
+      "UV.matrix_unique_root_trace_moment",
+      "UV.matrixPoleRoot_null_derivative"
     ],
-    "scope": "The ordered spectral-norm complex-parameter margin derives actual divisor count one at every admitted parameter. The first logarithmic-derivative contour moment constructs the unique simple root itself; actual joint analyticity and compact circle majorants prove its holomorphy throughout the full parameter disk and its baseline value. Exact derivative-defined Taylor coefficients, the sharp coefficient bound, endpoint sum, geometric remainder and finite-rate remainder follow, with no root branch or branch analyticity premise. The named statement is unchanged in the revised manuscript."
+    "scope": "The ordered spectral-norm complex-parameter margin derives actual divisor count one at every admitted parameter. The first logarithmic-derivative contour moment constructs the unique simple root itself; actual joint analyticity and compact circle majorants prove its holomorphy throughout the full parameter disk and its baseline value. Exact derivative-defined Taylor coefficients, the sharp coefficient bound, endpoint sum, geometric remainder and finite-rate remainder follow, with no root branch or branch analyticity premise. The named statement is unchanged in the revised manuscript. The contour moment is the literal inverse-matrix trace integral, and the first root derivative equals the left/right null-vector quotient."
   },
   "prop:OQED-observable-residue-error": {
     "status": "verified",

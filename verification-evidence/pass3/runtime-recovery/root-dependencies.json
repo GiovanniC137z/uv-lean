@@ -1,0 +1,89 @@
+{
+  "project": "root",
+  "manifest_sha256": "2bcb9b06362d701080f20b9055a8b2c6ff08ee579394e49532d2ca90dcf31e23",
+  "packages": [
+    {
+      "name": "mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/mathlib",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/mathlib",
+      "elapsed_seconds": 12.406,
+      "source_clean": true
+    },
+    {
+      "name": "plausible",
+      "revision": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+      "url": "https://github.com/leanprover-community/plausible",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/plausible",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/plausible",
+      "elapsed_seconds": 5.806,
+      "source_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/LeanSearchClient",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/LeanSearchClient",
+      "elapsed_seconds": 5.8,
+      "source_clean": true
+    },
+    {
+      "name": "importGraph",
+      "revision": "d768126816be17600904726ca7976b185786e6b9",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/importGraph",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/importGraph",
+      "elapsed_seconds": 4.503,
+      "source_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "556caed0eadb7901e068131d1be208dd907d07a2",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/proofwidgets",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/proofwidgets",
+      "elapsed_seconds": 4.579,
+      "source_clean": true
+    },
+    {
+      "name": "aesop",
+      "revision": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+      "url": "https://github.com/leanprover-community/aesop",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/aesop",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/aesop",
+      "elapsed_seconds": 3.47,
+      "source_clean": true
+    },
+    {
+      "name": "Qq",
+      "revision": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+      "url": "https://github.com/leanprover-community/quote4",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/Qq",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/Qq",
+      "elapsed_seconds": 3.273,
+      "source_clean": true
+    },
+    {
+      "name": "batteries",
+      "revision": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+      "url": "https://github.com/leanprover-community/batteries",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/batteries",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/batteries",
+      "elapsed_seconds": 1.42,
+      "source_clean": true
+    },
+    {
+      "name": "Cli",
+      "revision": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/Cli",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/packages/Cli",
+      "elapsed_seconds": 3.526,
+      "source_clean": true
+    }
+  ],
+  "proof_sources_modified": false,
+  "proof_build_performed": false
+}

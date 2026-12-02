@@ -1,0 +1,35 @@
+--- lean_worker.py.before
++++ lean_worker.py.after
+@@ -21,6 +21,32 @@
+     temporary.write_text(json.dumps(record)+'\n')
+     temporary.replace(status)
+ save()
++# Read-only operating-system advice for the same import artifacts Lean will read.
++# This does not replace any compiler work, alter artifact bytes or change options.
++if '--setup' in arguments and hasattr(os,'posix_fadvise'):
++    advised=0
++    failures=0
++    advice_start=time.monotonic()
++    try:
++        setup=Path(arguments[arguments.index('--setup')+1])
++        imports=json.loads(setup.read_text()).get('importArts',{})
++        paths={name for group in imports.values() for name in group
++               if name.endswith(('.olean','.olean.private','.olean.server'))}
++        for name in paths:
++            try:
++                fd=os.open(name,os.O_RDONLY)
++                try:
++                    os.posix_fadvise(fd,0,0,os.POSIX_FADV_WILLNEED)
++                    advised+=1
++                finally:
++                    os.close(fd)
++            except OSError:
++                failures+=1
++        record['read_ahead']={'files':advised,'advice_failures':failures,
++            'elapsed_seconds':round(time.monotonic()-advice_start,3)}
++    except (OSError,ValueError,IndexError,TypeError) as error:
++        record['read_ahead']={'unavailable':type(error).__name__}
++    save()
+ process=subprocess.Popen([str(compiler),'-j1',*arguments])
+ while True:
+     try:

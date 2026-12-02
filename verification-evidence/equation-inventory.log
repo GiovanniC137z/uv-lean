@@ -1,0 +1,3 @@
+PASS: 326 equation labels; {'conditional_scope': 24, 'covered': 147, 'definition_or_hypothesis': 93, 'gap': 62}; exact source hash and proof references
+PASS: root compiled environment resolves all 488 cited constants
+PASS: jordan compiled environment resolves all 1 cited constants

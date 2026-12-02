@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "recovery_note": "The execution workspace and its Git object database were lost. These new local commits reconstruct the exact recovered archive bytes and actual extraction modes. Historical commit IDs and archive comments are provenance only; the regenerated commits do not impersonate the lost objects. Current checkpoint worktree bytes were not overwritten.",
+  "original": {
+    "historical_local_commit": "f7b1812346155ad7e85fcf90ded74183ab01a018",
+    "archive": {
+      "path": "/workspace/scratch/22b724c46401/baselines/uv-lean-main.zip",
+      "bytes": 829752,
+      "sha256": "261fc3bf90152c8f4c8101ac3ed6ef10082fb89e3bcf34784e333232b21e0da0"
+    },
+    "archive_comment": "563629773665051826717c2f8b9221f8824cb4c2",
+    "file_count": 237,
+    "executable_files": [],
+    "extraction_mode_policy": "Actual /usr/bin/unzip under umask022; absent DOS Unix metadata extracts0644, explicit executable Unix metadata extracts0755. Every extracted byte matched its archive.",
+    "commit": "315106e041123bb12dbcc512254a2a16d6834569",
+    "tree": "abcd9b505e9ba0288ab25bde71237ef168d6a948"
+  },
+  "incremental": {
+    "historical_local_commit": "80cec27217bbe12fe4eb8f69e4b8b6b555be0e34",
+    "archive": {
+      "path": "/workspace/scratch/22b724c46401/baselines/UV_Lean_Expanded_Verified.zip",
+      "bytes": 1054577,
+      "sha256": "ed76bbdf904ec32110e992f7f5c577bd4a7ecc037cb573351f2dab382ca4e7c7"
+    },
+    "archive_comment": "80cec27217bbe12fe4eb8f69e4b8b6b555be0e34",
+    "file_count": 299,
+    "executable_files": [
+      "scripts/verify_all.sh"
+    ],
+    "extraction_mode_policy": "Actual /usr/bin/unzip under umask022; absent DOS Unix metadata extracts0644, explicit executable Unix metadata extracts0755. Every extracted byte matched its archive.",
+    "commit": "a944d69e61e89753298b063278e6f3178e5dfa74",
+    "tree": "17f25f11e74b00717e929ae2d7e2ef8ebec47f09"
+  },
+  "recovered_at_utc": "2026-12-02T03:38:41.609018+00:00",
+  "recovery_commit_metadata": {
+    "identity": "UV checkpoint recovery <recovery@localhost>",
+    "normalized_timestamp_unix": 1796248800,
+    "normalized_timestamp_utc": "2026-12-02T22:00:00+00:00",
+    "note": "The two new local recovery commits use fixed synthetic metadata for reproducibility. This timestamp is not an asserted original commit time or recovery wall-clock time."
+  }
+}

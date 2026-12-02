@@ -1,0 +1,9 @@
+Observed checker rejection tests (temporary ledger copies; repository source unchanged):
+PASS: missing source label rejected by exact ordered inventory check.
+PASS: wrong source line rejected by exact ordered inventory check.
+PASS: wrong source hash rejected by provenance check.
+PASS: nonexistent public declaration rejected by reference check.
+PASS: private determinantMultilinear presented as UV.determinantMultilinear rejected.
+PASS: covered entry citing only definition UV.laplace rejected for missing public proof.
+PASS: unknown classification rejected.
+These tests validate inventory integrity, not mathematical equivalence of statements.

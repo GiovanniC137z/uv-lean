@@ -1,0 +1,11 @@
+{
+  "change": "For subsequent invocations, use two Lean worker threads within the same single compiler process. The native global process lock remains unchanged. Earlier completed modules used one worker thread; both configurations perform the same pinned kernel checks.",
+  "old_threads": 1,
+  "new_threads": 2,
+  "maximum_compiler_processes": 1,
+  "old_worker_sha256": "f8fdeb89cda6e6bf444387cb11909f5cccfce8f5d922ad21981d5bf19c90de81",
+  "new_worker_sha256": "7c240b121d3405d3c908170fa13974b8234dcfeb3303069a6748d72ebd8aa63f",
+  "proof_sources_modified": false,
+  "kernel_checking_skipped": false,
+  "warning_as_error_and_autoImplicit_settings_unchanged": true
+}

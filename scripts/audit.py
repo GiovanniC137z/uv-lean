@@ -48,7 +48,7 @@ def theorem_names():
     names = []
     for path in sorted((ROOT / "UV").glob("*.lean")):
         source = code_only(path.read_text())
-        if re.search(r"\b(sorry|admit|axiom)\b", source):
+        if re.search(r"\b(sorry|admit|axiom)\b|debug\.skipKernelTC", source):
             raise SystemExit(f"Forbidden proof placeholder or custom axiom in {path.name}")
         namespaces = re.findall(r"^namespace\s+(\S+)", source, re.M)
         if len(namespaces) != 1 or not (namespaces[0] == "UV" or namespaces[0].startswith("UV.")):

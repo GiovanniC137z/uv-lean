@@ -1,0 +1,23 @@
+{
+  "source": "paper/UV.tex",
+  "lines": [
+    2546,
+    2578
+  ],
+  "finding": "The finite-dimensional signed Berezinian is correct for an oriented Berezin volume. It is not an unrestricted positive-real-bosonic-measure change-of-variables formula.",
+  "scope": "The paragraph permits arbitrary invertible even parity/ghost-number-preserving T and does not impose positive even-block orientation. No earlier global Berezin-volume orientation convention was found; the finite real source-change proof at lines806\u2013829 calls for a Jacobian, and its Lean theorem already uses its absolute value.",
+  "counterexample": "One real commuting coordinate, no odd coordinates, T=-1. Signed inverse Berezinian=-1; positive Lebesgue Jacobian=1. The integral of 1_[0,1](-x) over R equals1, whereas multiplying the original integral by the signed factor gives-1.",
+  "correction": "Distinguish oriented Berezin volume from positive real even measure, explicitly giving |det T_even|^-1 det T_odd for ordinary real block diagonal coefficients. Preserve the already admitted continuum prescription.",
+  "lean_file": "UV/BerezinianOrientation.lean",
+  "lean_endpoint": "UV.signed_berezinian_not_unsigned_change_of_variables",
+  "verification": "Strict pinned Lean4.24 autoImplicit=false warningAsError=true: BerezinianOrientation, GrassmannBerezinIntegral, MixedBerezinChangeOfVariables and CommutativeBlockBerezin. Corresponding pass3 logs and source-hashed compiler history record exit0. The separate source clarification passes git apply --check; paper/UV.tex remains unchanged.",
+  "suggested_diff": "/workspace/scratch/22b724c46401/work/pass3-berezinian-orientation-correction.diff",
+  "mathematical_resolution": "Both ordinary finite block laws are proved in arbitrary finite dimensions, including empty blocks. This is a resolved mathematical convention ambiguity, with a source wording clarification still proposed.",
+  "constructed_integral": "UV.berezinIntegral is an actual linear functional on ExteriorAlgebra R (Fin n -> R), normalized to 1 on the ordered top monomial and to zero on other degrees. Its determinant substitution law is derived, not assumed.",
+  "positive_measure_theorem": "UV.positive_even_mixed_berezin_change",
+  "positive_measure_integrability": "UV.positive_even_mixed_berezin_integrable",
+  "oriented_volume_theorem": "UV.oriented_block_berezin_volume",
+  "odd_coordinate_theorem": "UV.berezin_integral_coordinate_substitution",
+  "commutative_coefficient_theorem": "UV.commutative_block_berezin_volume",
+  "commutative_coefficient_scope": "Any commutative ring R and arbitrary finite invertible even and odd matrix blocks, represented as units. The actual oriented top form and odd exterior coefficient transform by the inverse of the determinant-ratio unit. This includes even nilpotent coefficients; no positive Lebesgue substitution by nilpotent even coordinates is asserted."
+}

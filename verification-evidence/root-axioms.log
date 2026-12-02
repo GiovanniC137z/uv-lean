@@ -1,0 +1,3 @@
+UV theorem inventory passed: 2510 theorems
+UV namespace audit passed: 5480 declarations
+UV transitive axioms: [propext, Quot.sound, Classical.choice]

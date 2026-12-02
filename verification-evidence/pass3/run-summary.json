@@ -1,0 +1,1989 @@
+{
+  "proof_gates": "passed",
+  "all_manuscript_mathematics_verified": false,
+  "base_commit": "a944d69e61e89753298b063278e6f3178e5dfa74",
+  "original_upload_commit": "315106e041123bb12dbcc512254a2a16d6834569",
+  "historical_base_commit": "80cec27217bbe12fe4eb8f69e4b8b6b555be0e34",
+  "historical_original_upload_commit": "f7b1812346155ad7e85fcf90ded74183ab01a018",
+  "baseline_recovery": "recovery-baselines.json",
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "root_toolchain": "leanprover/lean4:v4.24.0",
+  "root_mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "jordan_toolchain": "leanprover/lean4:v4.32.2",
+  "jordan_mathlib_revision": "905b95818eb32af7874a58b427f50c1711a5e96c",
+  "schoenflies_revision": "05a43d29cde026618777db3d4e4316204ccca237",
+  "root_public_theorems_and_lemmas": 4014,
+  "root_audited_declarations": 8380,
+  "jordan_public_theorems_and_lemmas": 258,
+  "jordan_audited_declarations": 493,
+  "schoenflies_audited_declarations": 7477,
+  "baseline_root_public_theorems_and_lemmas": 2510,
+  "new_module_count": 219,
+  "new_public_theorems_and_lemmas": 1504,
+  "new_module_theorem_names": {
+    "UV/AdditionalRadialScaling.lean": [
+      "UV.radialEndpointIntegral_eq_effectiveRadialJ",
+      "UV.radialEndpointIntegral_scaling",
+      "UV.effectiveRadialJ_scaling"
+    ],
+    "UV/AdditiveSelectedMajorant.lean": [
+      "UV.one_add_sum_le_prod_one_add",
+      "UV.real_add_rpow_coarse",
+      "UV.pi_norm_rpow_le_sum",
+      "UV.selected_routing_additive_numerator_bound",
+      "UV.additiveSchwingerMajorant_integrable",
+      "UV.additiveSchwingerMajorant_continuous_integral",
+      "UV.additiveSchwingerMajorant_complete_integrand_bound"
+    ],
+    "UV/AnalyticShellBounds.lean": [
+      "UV.shellComplexPoint_re",
+      "UV.shellComplexPoint_hasDerivAt",
+      "UV.shellComplexPoint_zero",
+      "UV.shellComplexPoint_difference_norm",
+      "UV.shellComplexPoint_mem_ball",
+      "UV.shell_ball_right_half_plane",
+      "UV.analytic_shell_point_hasDerivAt",
+      "UV.analytic_shell_C1_bounds"
+    ],
+    "UV/AnalyticShellResolvent.lean": [
+      "UV.analytic_shell_resolvent_boundary"
+    ],
+    "UV/AnalyticTransverseExtension.lean": [
+      "UV.covariant_transverse_axis_even",
+      "UV.analytic_transverse_scalar_extension"
+    ],
+    "UV/AngularContactNecessity.lean": [
+      "UV.angular_uniform_limit_gives_joint_limit",
+      "UV.integrable_complex_scaled_limit_zero",
+      "UV.contact_necessary_angular_cancellation"
+    ],
+    "UV/AuxiliaryGaussianDeterminant.lean": [
+      "UV.normalized_auxiliary_gaussian_determinant",
+      "UV.auxiliary_gauge_gaussian_determinant",
+      "UV.auxiliary_gaussian_factor_positive",
+      "UV.auxiliary_gaussian_character_reconstruction",
+      "UV.auxiliary_gaussian_log_character_reconstruction",
+      "UV.auxiliary_scalar_factor_not_carrier_odd"
+    ],
+    "UV/AuxiliaryGaussianFinite.lean": [
+      "UV.normalized_auxiliary_gaussian_determinant_all_dimensions",
+      "UV.auxiliary_imaginary_gaussian_all_dimensions"
+    ],
+    "UV/AuxiliaryGaussianFourier.lean": [
+      "UV.auxiliary_B_original_imaginary_action",
+      "UV.routing_complex_integral",
+      "UV.real_matrix_factor_inner",
+      "UV.auxiliary_imaginary_gaussian_integral_ratio",
+      "UV.auxiliary_imaginary_gaussian_determinant"
+    ],
+    "UV/AuxiliaryGaussianSquare.lean": [
+      "UV.auxiliary_B_completed_square",
+      "UV.auxiliary_B_stationary_elimination",
+      "UV.auxiliary_B_imaginary_contour",
+      "UV.auxiliary_B_contour_real_part_positive"
+    ],
+    "UV/BackgroundFunctionalWard.lean": [
+      "UV.background_dual_source_pairing",
+      "UV.completed_background_exponential_invariant",
+      "UV.background_partition_ward",
+      "UV.background_connected_ward",
+      "UV.background_legendre_ward",
+      "UV.background_continuum_source_pairing"
+    ],
+    "UV/BackgroundKernelCovariance.lean": [
+      "UV.background_functional_BRST_inert",
+      "UV.background_kernel_BRST_coefficient_zero",
+      "UV.background_kernel_directional_derivative_zero",
+      "UV.covariant_unbounded_action_pairing",
+      "UV.covariant_unbounded_H_action",
+      "UV.covariant_unbounded_H_action_integrable_iff"
+    ],
+    "UV/BallChiuIdentity.lean": [
+      "UV.ballChiu_contraction_ward",
+      "UV.ballChiu_diagonal",
+      "UV.ballChiu_equal_invariant_limit",
+      "UV.ballChiu_origin"
+    ],
+    "UV/BerezinianOrientation.lean": [
+      "UV.berezin_factor_of_positive_even_orientation",
+      "UV.berezin_factor_of_negative_even_orientation",
+      "UV.reflection_signed_berezinian",
+      "UV.reflection_positive_measure_factor",
+      "UV.reflection_preserves_real_measure",
+      "UV.reflectionIntegralTest_integral",
+      "UV.signed_berezinian_not_unsigned_change_of_variables"
+    ],
+    "UV/CanonicalBVNilpotence.lean": [
+      "UV.odd_coefficient_derivative_leibniz",
+      "UV.odd_coefficient_derivative_homogeneous",
+      "UV.even_derivative_canonical_master_density",
+      "UV.canonicalHamiltonianMap_apply",
+      "UV.right_coordinate_derivative_parity",
+      "UV.even_derivative_canonical_master",
+      "UV.canonical_master_derivative_zero",
+      "UV.canonical_hamiltonian_on_antifield",
+      "UV.canonical_hamiltonian_square_on_coordinates",
+      "UV.canonical_linearized_BV_nilpotent",
+      "UV.canonical_linearized_BV_nilpotent_completed"
+    ],
+    "UV/CanonicalWardContraction.lean": [
+      "UV.freeDiracSymbol_mul_propagator_off_zero",
+      "UV.freeDiracPropagator_mul_symbol_off_zero",
+      "UV.bare_ward_trace_contraction_off_poles",
+      "UV.bare_ward_tensor_contraction_off_poles",
+      "UV.bare_ward_tensor_contraction_ae",
+      "UV.bare_ward_contracted_integrable_all_masses"
+    ],
+    "UV/ClassicalBVIdentity.lean": [
+      "UV.canonical_hamiltonian_on_field",
+      "UV.bvMasterAction_generates_brst",
+      "UV.classical_master_coordinate_variation",
+      "UV.bvMasterAction_classical_master",
+      "UV.classical_master_completed_variation"
+    ],
+    "UV/CliffordLateTraceIdentities.lean": [
+      "UV.diracSlash_conjTranspose",
+      "UV.freeDiracNumerator_conjTranspose",
+      "UV.freeDiracPropagator_adjoint_mul",
+      "UV.radialDressedPropagator_adjoint_trace",
+      "UV.bareWardLine_diagonal_mixed_trace"
+    ],
+    "UV/CommonBaselineContinuation.lean": [
+      "UV.convex_matrix_perturbation_norm",
+      "UV.common_baseline_boundary_invertible",
+      "UV.common_baseline_det_analytic",
+      "UV.common_baseline_det_joint_continuous",
+      "UV.common_baseline_unique_simple_continuation",
+      "UV.common_baseline_count_eq_one",
+      "UV.common_baseline_endpoint_identification"
+    ],
+    "UV/CommutativeBlockBerezin.lean": [
+      "UV.commutative_block_berezin_volume"
+    ],
+    "UV/CompactAnalyticZeroCount.lean": [
+      "UV.compact_meromorphic_order_finite",
+      "UV.compact_divisor_zero_of_ne",
+      "UV.compact_divisor_zero_iff",
+      "UV.compact_divisor_support_interior",
+      "UV.finite_disjoint_interior_disks",
+      "UV.compact_zero_count_disk_decomposition"
+    ],
+    "UV/CompactProbabilityLimit.lean": [
+      "UV.compact_probability_limit"
+    ],
+    "UV/CompactRootContinuation.lean": [
+      "UV.compact_zero_count_one_unique_simple",
+      "UV.compact_zero_count_of_unique_simple",
+      "UV.compact_unique_zero_continuous",
+      "UV.compact_unique_simple_root_family"
+    ],
+    "UV/CompactWeightedGaussian.lean": [
+      "UV.routingFourBasisSolution_continuous",
+      "UV.routingFourBasisSolution_compact_bound",
+      "UV.weightedFourShift_uniform_compact_bound",
+      "UV.weightedFour_gaussian_uniform_compact",
+      "UV.weightedFour_parameter_uniform_compact"
+    ],
+    "UV/CompactZeroCountStability.lean": [
+      "UV.compact_zero_count_eventually_constant",
+      "UV.compact_zero_count_locally_constant",
+      "UV.compact_zero_count_preconnected_constant"
+    ],
+    "UV/ComparisonGraphs.lean": [
+      "UV.polarizationComparisonNumerator_continuous",
+      "UV.selfEnergyComparisonNumerator_continuous",
+      "UV.vertexComparisonNumerator_continuous",
+      "UV.boxComparisonNumerator_continuous",
+      "UV.polarizationComparison_integrable",
+      "UV.selfEnergyComparison_massless_photon_integrable",
+      "UV.vertexComparison_massless_photon_integrable",
+      "UV.boxComparison_integrable",
+      "UV.comparison_massive_covariance_uniform",
+      "UV.comparisonFermionWeight_uniform",
+      "UV.comparison_one_photon_compact_local_bound"
+    ],
+    "UV/ComparisonInfrared.lean": [
+      "UV.inverse_norm_sq_integrableOn_closedBall",
+      "UV.massless_linear_moment_integrable",
+      "UV.massless_linear_polynomial_integrable",
+      "UV.comparisonFermionWeight_nonneg",
+      "UV.comparisonFermionWeight_measurable",
+      "UV.comparisonPhotonWeight_measurable",
+      "UV.comparisonPhotonWeight_bounds",
+      "UV.comparison_kernel_shift_envelope",
+      "UV.comparison_massive_line_bound",
+      "UV.comparisonFermionWeight_envelope",
+      "UV.comparison_massive_integrable",
+      "UV.comparison_one_photon_integrable"
+    ],
+    "UV/ComparisonNumerators.lean": [
+      "UV.comparisonGammaBound_nonneg",
+      "UV.diracSlash_operator_norm_bound",
+      "UV.freeDiracNumerator_operator_bound",
+      "UV.freeDiracNumerator_routed_bound",
+      "UV.comparisonNumeratorWord_bound",
+      "UV.comparisonNumeratorWord_continuous",
+      "UV.one_add_norm_nat_pow_bound",
+      "UV.comparisonNumeratorWord_polynomial_bound",
+      "UV.comparisonTrace_apply",
+      "UV.comparisonVertexBound_pos",
+      "UV.comparisonGamma_le_vertexBound",
+      "UV.comparisonOne_le_vertexBound",
+      "UV.comparisonWordConstant_nonneg",
+      "UV.comparisonCanonicalWord_bound",
+      "UV.polarizationComparison_degree_two",
+      "UV.selfEnergyComparison_degree_one",
+      "UV.vertexComparison_degree_two",
+      "UV.boxComparison_degree_four",
+      "UV.comparison_graph_moment_orders",
+      "UV.comparison_graph_actual_moments"
+    ],
+    "UV/CompleteCarrierLines.lean": [
+      "UV.completeDirectedLine_as_embedding",
+      "UV.fullRegulatedCarrierLine_coefficient",
+      "UV.fixed_carrier_complete_line",
+      "UV.fixed_carrier_boundary_transport",
+      "UV.fullRegulatedCarrierLine_character_plus",
+      "UV.fullRegulatedCarrierLine_character_minus",
+      "UV.fullRegulatedCarrierLine_neg_running_sign",
+      "UV.runningRegulatedLine_reversal",
+      "UV.running_signs_after_parameter_shift"
+    ],
+    "UV/CompletedCharacterReconstruction.lean": [
+      "UV.completed_scalar_line_projectors",
+      "UV.completed_scalar_line_reflected",
+      "UV.completed_source_matrix_projectors",
+      "UV.completed_source_matrix_graded_exchange",
+      "UV.scalar_benchmark_reflected_reconstruction",
+      "UV.scalar_benchmark_Dyson_parities",
+      "UV.scalar_benchmark_tree_Dyson",
+      "UV.characterMatrix_mul",
+      "UV.characterMatrix_trace",
+      "UV.characterMatrix_inverse",
+      "UV.characterMatrix_Ward"
+    ],
+    "UV/ComplexExponentialIntegral.lean": [
+      "UV.complexEinIntegrand_bound",
+      "UV.complexEinIntegrand_measurable",
+      "UV.complexEinIntegrand_integrable",
+      "UV.complexEin_entire",
+      "UV.complexExponentialIntegral_holomorphic",
+      "UV.complexEin_real",
+      "UV.complexEin_real_scaled",
+      "UV.complexExponentialIntegral_real",
+      "UV.complexEin_conj",
+      "UV.complexExponentialIntegral_conj"
+    ],
+    "UV/ComplexExponentialIntegralHalfPlane.lean": [
+      "UV.complexE1HalfPlaneIntegral_holomorphic",
+      "UV.complexE1HalfPlaneIntegral_real",
+      "UV.complexExponentialIntegral_positive_half_plane"
+    ],
+    "UV/ConcreteGaugeBRST.lean": [
+      "UV.oddColourBracket_self",
+      "UV.ghost_colour_jacobi",
+      "UV.connection_derivative_odd_bracket",
+      "UV.nonabelian_ghost_rule_eq",
+      "UV.nonabelian_ghost_nilpotent",
+      "UV.nonabelian_connection_nilpotent",
+      "UV.nonabelian_matter_nilpotent",
+      "UV.brst_doublet_nilpotent",
+      "UV.abelian_ghost_square_zero",
+      "UV.abelian_left_matter_nilpotent",
+      "UV.abelian_right_matter_nilpotent",
+      "UV.abelian_mass_bilinear_invariant",
+      "UV.abelian_covariant_derivative_transforms",
+      "UV.abelian_connection_nilpotent",
+      "UV.abelian_curvature_invariant",
+      "UV.odd_derivative_square_leibniz",
+      "UV.brst_generator_nilpotence_extends",
+      "UV.brst_generator_nilpotence_extends_to_completion"
+    ],
+    "UV/ContinuumBVGenerators.lean": [
+      "UV.continuum_canonical_hamiltonian_on_field",
+      "UV.continuum_canonical_hamiltonian_on_antifield"
+    ],
+    "UV/ContinuumBVNilpotence.lean": [
+      "UV.right_graded_derivative_parity",
+      "UV.canonical_hamiltonian_density_leibniz",
+      "UV.canonical_hamiltonian_density_homogeneous",
+      "UV.continuum_even_derivative_canonical_master",
+      "UV.continuum_master_derivative_zero",
+      "UV.continuum_linearized_BV_nilpotent"
+    ],
+    "UV/ContinuumBackgroundWard.lean": [
+      "UV.background_ordered_dual_pairing",
+      "UV.background_continuum_species_pairing",
+      "UV.background_continuum_exponent_invariant",
+      "UV.background_continuum_functional_ward"
+    ],
+    "UV/ContinuumClassicalBV.lean": [
+      "UV.canonical_half_master_density_brst",
+      "UV.continuum_classical_master_variation",
+      "UV.continuum_BV_antifield_variation",
+      "UV.continuum_BV_classical_master"
+    ],
+    "UV/ContinuumNielsenCoefficient.lean": [
+      "UV.canonicalBracketDensity_even",
+      "UV.odd_derivative_canonical_master_density",
+      "UV.continuum_canonical_half_master",
+      "UV.continuum_odd_derivative_canonical_master",
+      "UV.continuum_nielsen_from_extended_ST"
+    ],
+    "UV/ContinuumOpticalResolution.lean": [
+      "UV.continuum_L2_norm_square",
+      "UV.physical_optical_continuum",
+      "UV.physical_optical_continuum_channels",
+      "UV.common_distribution_coefficient_cancel",
+      "UV.optical_common_distribution_factor"
+    ],
+    "UV/ContourCounterexamples.lean": [
+      "UV.darkReadoutPencil_determinant",
+      "UV.darkReadoutPencil_simple_zero",
+      "UV.darkReadout_eq_one",
+      "UV.darkReadout_residue_zero",
+      "UV.scalar_double_pencil_residue",
+      "UV.scalar_double_pencil_residue_not_idempotent",
+      "UV.finiteSamplePolynomial_at_nodes",
+      "UV.finiteSamplePolynomial_hidden_zero",
+      "UV.finiteSampleHiddenZero_on_circle",
+      "UV.finite_samples_do_not_certify_contour"
+    ],
+    "UV/CoordinateFourierDistribution.lean": [
+      "UV.coordinateFourierSchwartz_apply",
+      "UV.coordinateTemperedCovariance_apply",
+      "UV.coordinateHeatKernel_tested_fourier"
+    ],
+    "UV/CoordinateHeatCovariance.lean": [
+      "UV.measureCovarianceMultiplier_nonneg",
+      "UV.measureCovarianceMultiplier_integrable",
+      "UV.measureCoordinateCovariance_integrable",
+      "UV.measureCoordinateCovariance_continuous",
+      "UV.coordinateHeatJoint_parameter_integrable",
+      "UV.coordinateHeatJoint_parameter_norm_integral",
+      "UV.coordinateHeatJoint_parameter_integral",
+      "UV.coordinateHeatJoint_integrable",
+      "UV.coordinateHeatJoint_gaussian",
+      "UV.measureCoordinateCovariance_heat",
+      "UV.measureCoordinateCovariance_zero",
+      "UV.measureCoordinateCovariance_coincidence_bound",
+      "UV.measureCoordinateCovariance_massless_coincidence",
+      "UV.stable_half_massless_coincidence"
+    ],
+    "UV/CoordinateLineAverage.lean": [
+      "UV.coordinateFreeMultiplier_schwartz_integrable",
+      "UV.coordinateLineTestJoint_integrable",
+      "UV.coordinateTemperedCovariance_line_average"
+    ],
+    "UV/CoordinateLocalIntegrability.lean": [
+      "UV.coordinateHeatKernel_test_integrable",
+      "UV.coordinateHeat_proper_test_integrable",
+      "UV.coordinateCoulomb_integrableOn_closedBall",
+      "UV.measureCovarianceMultiplier_integrableOn_closedBall",
+      "UV.measureCovarianceMultiplier_locallyIntegrable"
+    ],
+    "UV/CoordinateOrdinaryDistributionBridge.lean": [
+      "UV.coordinateOrdinaryFourierJoint_integrable",
+      "UV.coordinateOrdinary_inner_test",
+      "UV.measureCoordinateCovariance_test_integrable",
+      "UV.coordinateTemperedCovariance_eq_ordinary"
+    ],
+    "UV/CoordinateTemperedMultiplier.lean": [
+      "UV.lineMeasure_ae_nonnegative",
+      "UV.finite_laplace_integrable_nonnegative",
+      "UV.finite_laplace_le_total_mass",
+      "UV.finite_laplace_norm_measurable",
+      "UV.measureCovarianceMultiplier_measurable",
+      "UV.measureCovarianceMultiplier_coulomb_bound",
+      "UV.coulomb_weighted_decay_integrable",
+      "UV.coulomb_dominated_measure_temperate",
+      "UV.coordinateMultiplierMeasure_temperate",
+      "UV.coordinateMultiplier_schwartz_integrable"
+    ],
+    "UV/CoordinateWeakHeatIdentity.lean": [
+      "UV.coordinateProperFactor_nonneg",
+      "UV.coordinateProperFactor_integrable",
+      "UV.coordinateProperFactor_integral",
+      "UV.coordinateProperFactor_tested_integrable",
+      "UV.coordinateHeatTestPair_fourier",
+      "UV.coordinateProperBase_width_positive",
+      "UV.coordinateHeatTestPair_integrable",
+      "UV.coordinateTemperedCovariance_heat"
+    ],
+    "UV/CovariantQuadraticCoefficient.lean": [
+      "UV.covariant_H_ordered_quadratic_coefficient",
+      "UV.covariant_H_quadratic_independent_of_higher_coefficients"
+    ],
+    "UV/CubicOddTaylor.lean": [
+      "UV.iteratedDeriv_on_ray",
+      "UV.norm_ray_quadratic_taylor_remainder",
+      "UV.norm_cubic_odd_taylor_remainder"
+    ],
+    "UV/CubicRayTaylor.lean": [
+      "UV.norm_ray_quadratic_taylor_remainder_of_deriv_bound",
+      "UV.norm_cubic_odd_taylor_remainder_of_ray_bound"
+    ],
+    "UV/DirectedHeatGrowth.lean": [
+      "UV.heat_exponential_directed_transport",
+      "UV.directedEmbedding_norm",
+      "UV.heat_exponential_timelike_norm",
+      "UV.directed_heat_timelike_norm",
+      "UV.heat_exponential_timelike_growth",
+      "UV.directed_heat_timelike_growth"
+    ],
+    "UV/EarlyDisplayedFormulaClosures.lean": [
+      "UV.inverseMoment_positive_dilation",
+      "UV.scaledPositiveHeatLaw_inverseMoment",
+      "UV.scaledPositiveHeatLaw_inverseMoment_finite_iff",
+      "UV.powerKernelMeasure_ae_positive",
+      "UV.powerKernelMeasure_no_negative",
+      "UV.power_selectedLine_eq_profile",
+      "UV.power_selected_line_integrable_iff",
+      "UV.power_selected_line_massless_integral",
+      "UV.power_selected_line_massless_diverges",
+      "UV.truncated_radial_power_integrable",
+      "UV.truncated_radial_power_integral",
+      "UV.truncated_radial_power_integral_tendsto",
+      "UV.sunsetRouting_injective",
+      "UV.sunset_weighted_gram_determinant",
+      "UV.sunset_small_width_counterexample",
+      "UV.sunset_no_uniform_sum_width_bound",
+      "UV.endpointLogMeasure_exponential_bound",
+      "UV.massiveTilt_inverseMoment_tail_bound",
+      "UV.massiveTilt_inverseMoment_tail_finite",
+      "UV.proper_time_inverse_square_pointwise",
+      "UV.proper_time_inverse_square_integrable",
+      "UV.proper_time_inverse_square_bound",
+      "UV.source_coincidence_proper_time_bound"
+    ],
+    "UV/EffectiveBlockSchwinger.lean": [
+      "UV.effectiveBlockJoint_inner_integrable",
+      "UV.effectiveBlockJoint_inner_integral",
+      "UV.effectiveBlockRadial_integrable",
+      "UV.effectiveBlockJoint_integrable",
+      "UV.effectiveBlockJoint_outer_integral",
+      "UV.effectiveBlockRadial_schwinger",
+      "UV.effectiveBlock_spatial_schwinger",
+      "UV.effectiveBlockEuclidean_J"
+    ],
+    "UV/ElectronShellBranch.lean": [
+      "UV.shellKernelNumerator_below",
+      "UV.shellKernelNumerator_nonzero",
+      "UV.shellKernelNumerator_holomorphic_below",
+      "UV.electron_shell_weight",
+      "UV.electron_shell_weight_not_one",
+      "UV.photon_shell_weight",
+      "UV.shellKernelNumerator_rim",
+      "UV.shellScalarLine_at_branch_point",
+      "UV.shellScalarLine_branch_not_meromorphic"
+    ],
+    "UV/EndpointModeCounterexample.lean": [
+      "UV.endpointExample_qx_slit",
+      "UV.endpointExample_zy_principal",
+      "UV.endpointExample_root_squares",
+      "UV.endpointExample_root_parts",
+      "UV.endpointExample_root_norm_lower",
+      "UV.endpointExample_matched_root_inside",
+      "UV.endpointExample_tracked_root_outside",
+      "UV.endpointExample_circle_margin",
+      "UV.endpointExample_path_slit",
+      "UV.endpointExample_root_path_continuous",
+      "UV.endpointExample_path_simple",
+      "UV.endpointExample_path_endpoints",
+      "UV.endpointExample_opposite_rate_signs"
+    ],
+    "UV/EndpointMomentDivergence.lean": [
+      "UV.oqed_zero_weighted_density",
+      "UV.oqed_zero_weighted_density_tail_lower",
+      "UV.oqed_zero_weighted_density_not_integrable",
+      "UV.oqed_zero_inverseMoment_infinite",
+      "UV.oqed_zero_inverseMoment_finite_iff",
+      "UV.oqed_zero_firstMoment_infinite",
+      "UV.oqed_exponential_endpoint_firstMoment_infinite"
+    ],
+    "UV/EndpointNonholomorphy.lean": [
+      "UV.exponential_sqrt_cusp_no_differentiable_extension",
+      "UV.exponential_sqrt_cusp_no_holomorphic_extension",
+      "UV.oqedExponentialMoment_no_holomorphic_endpoint"
+    ],
+    "UV/EuclideanMatrixBlocks.lean": [
+      "UV.euclideanBlockSlice_norm_sq",
+      "UV.euclideanBlockSlice_matrix_action",
+      "UV.euclidean_matrix_kronecker_one_inner",
+      "UV.euclidean_matrix_kronecker_one_norm_le",
+      "UV.euclidean_matrix_kronecker_one_inverse_norm_le",
+      "UV.four_component_matrix_posDef",
+      "UV.four_component_matrix_sqrt_det"
+    ],
+    "UV/EuclideanTransverseTensor.lean": [
+      "UV.reflection_to_axis",
+      "UV.orthogonally_covariant_transverse_tensor",
+      "UV.orthogonally_covariant_transverse_components",
+      "UV.continuous_ward_tensor_zero"
+    ],
+    "UV/ExactSchwingerLineMoment.lean": [
+      "UV.actualSchwingerLineMoment_parameter_identity"
+    ],
+    "UV/ExponentialIntegralDirectedJump.lean": [
+      "UV.complexExponentialIntegral_lower_minus_upper",
+      "UV.complexExponentialIntegral_scaled_directed_jump",
+      "UV.carrier_exponentialIntegral_scaled_directed_jump"
+    ],
+    "UV/ExponentialNaturalMoments.lean": [
+      "UV.exponential_natural_moment_integrable",
+      "UV.exponential_natural_moment_integral"
+    ],
+    "UV/FiniteExteriorLogarithm.lean": [
+      "UV.finiteExterior_normalized_eq_positivePart",
+      "UV.finiteExterior_logTerm_eq_zero",
+      "UV.finiteExterior_log_partial_sums_stabilize",
+      "UV.finiteExterior_logTerm_summable",
+      "UV.finiteExterior_localBodyLog_eq_finite_sum",
+      "UV.finiteExterior_localBodyLog_source_formula",
+      "UV.finiteExterior_compatibleBranchLog_eq_finite_sum",
+      "UV.finiteExterior_compatibleBranchLog_source_formula",
+      "UV.finiteExterior_localBodyLog_derivative",
+      "UV.finiteExterior_compatibleBranchLog_derivative"
+    ],
+    "UV/FiniteExteriorNilpotence.lean": [
+      "UV.finiteExterior_homogeneous_le_degree",
+      "UV.finiteExteriorDegree_antitone",
+      "UV.finiteExteriorDegree_mul_le",
+      "UV.finiteExterior_mul_mem_degree",
+      "UV.finiteExterior_scalar_mem_degree_zero",
+      "UV.finiteExterior_generator_mem_degree_one",
+      "UV.finiteExterior_mem_degree_zero",
+      "UV.finiteExteriorBody_scalar",
+      "UV.finiteExteriorBody_generator",
+      "UV.finiteExterior_positivePart_mem_degree_one",
+      "UV.finiteExterior_body_zero_mem_degree_one",
+      "UV.finiteExterior_\u03b9Multi_eq_zero_of_large_degree",
+      "UV.finiteExterior_homogeneous_eq_bot",
+      "UV.finiteExteriorDegree_above_eq_bot",
+      "UV.finiteExterior_pow_mem_degree",
+      "UV.finiteExterior_body_zero_pow",
+      "UV.finiteExterior_body_zero_isNilpotent",
+      "UV.finiteExterior_positivePart_pow",
+      "UV.finiteExterior_normalized_body_zero",
+      "UV.finiteExterior_normalized_pow",
+      "UV.finiteExterior_isUnit_of_body_ne_zero"
+    ],
+    "UV/FiniteGrassmannNorm.lean": [
+      "UV.grassmannShuffleSign_norm",
+      "UV.finiteGrassmannNorm_nonneg",
+      "UV.finiteGrassmannNorm_zero_iff",
+      "UV.finiteGrassmannNorm_triangle",
+      "UV.finiteGrassmannNorm_smul",
+      "UV.finiteGrassmann_coefficient_bound",
+      "UV.grassmann_convolution_norm_sum",
+      "UV.finiteGrassmannNorm_submultiplicative"
+    ],
+    "UV/FiniteHeatNonrational.lean": [
+      "UV.complex_polynomial_heat_decay",
+      "UV.complex_polynomial_zero_of_real_ray_decay",
+      "UV.complex_polynomial_real_ray_eventually_nonzero",
+      "UV.finiteHeatMeasure_cutoff_zero_iff",
+      "UV.finiteHeatMeasure_minimum_gap_exact",
+      "UV.finitePositiveHeatProfile_eq_integral",
+      "UV.finitePositiveHeatProfile_ofReal",
+      "UV.finitePositiveHeatProfile_real_pos",
+      "UV.finitePositiveHeatProfile_real_ne_zero",
+      "UV.finitePositiveHeatProfile_polynomial_decay",
+      "UV.finitePositiveHeatProfile_not_eventually_rational",
+      "UV.finitePositiveHeatProfile_not_complex_rational",
+      "UV.finiteHeatMeasure_complex_laplace_not_rational"
+    ],
+    "UV/FlatGaugeQuadratic.lean": [
+      "UV.flat_gauge_dot_comm",
+      "UV.flat_gauge_curvature_contraction",
+      "UV.flat_gauge_symbol_bilinear",
+      "UV.flat_H_action_quadratic",
+      "UV.flat_transverse_projector_orthogonal",
+      "UV.flat_transverse_projector_on_transverse",
+      "UV.flat_transverse_projector_idempotent",
+      "UV.flat_transverse_projector_scalar",
+      "UV.flat_gauge_symbol_projector",
+      "UV.flat_H_covariance_two_sided",
+      "UV.covariant_H_quadratic_coefficient"
+    ],
+    "UV/FourierLockingCoordinates.lean": [
+      "UV.lockingShear_apply",
+      "UV.lockingDiagonal_apply",
+      "UV.lockingDiagonal_antilipschitz",
+      "UV.lockingDiagonal_inner",
+      "UV.lockingShear_sum",
+      "UV.lockingCoordinateMeasurableEquiv_apply",
+      "UV.lockingCoordinateMeasurePreserving",
+      "UV.locking_full_integral",
+      "UV.lockingShearMeasurePreserving",
+      "UV.locking_fourier_restriction_integrable"
+    ],
+    "UV/FourierLockingDistribution.lean": [
+      "UV.locking_marginal_fourier",
+      "UV.fourier_locking_normalized",
+      "UV.bare_fourier_diagonal_rescale",
+      "UV.bare_fourier_diagonal_integrable",
+      "UV.fourier_locking_distribution"
+    ],
+    "UV/FourierLockingTempered.lean": [
+      "UV.lockingZeroSum_apply",
+      "UV.lockingZeroSum_antilipschitz",
+      "UV.coordinateDiagonalDelta_apply",
+      "UV.coordinateSumDelta_apply",
+      "UV.bareFourierDilation_apply",
+      "UV.bareFourierSchwartz_apply",
+      "UV.fourier_locking_tempered_identity",
+      "UV.normalized_diagonal_measure_factor"
+    ],
+    "UV/FractionalLaplaceKernel.lean": [
+      "UV.fractionalLaplaceKernel_nonneg",
+      "UV.fractionalLaplaceKernel_near_bounds",
+      "UV.fractionalLaplaceKernel_integrable_iff",
+      "UV.fractionalLaplaceConstant_pos",
+      "UV.fractionalLaplace_scaled_integrable",
+      "UV.fractionalLaplace_scaled_integral",
+      "UV.fractionalLaplace_scaled_lintegral"
+    ],
+    "UV/GaussianDirectedE1Boundary.lean": [
+      "UV.integral_directedEmbedding",
+      "UV.gaussian_directed_E1_eq_continuation",
+      "UV.gaussian_directed_E1_boundary",
+      "UV.gaussian_directed_E1_boundary_coefficient"
+    ],
+    "UV/GaussianE1Representation.lean": [
+      "UV.complexEin_affine_difference",
+      "UV.gaussian_E1_pointwise",
+      "UV.gaussian_E1_integrable",
+      "UV.gaussian_bubble_E1"
+    ],
+    "UV/GaussianE1Uniform.lean": [
+      "UV.gaussian_remainder_inner_bound",
+      "UV.gaussian_E1_compact_majorant",
+      "UV.gaussianEndpointCutoff_pos",
+      "UV.gaussianEndpointCutoff_tendsto",
+      "UV.uniform_endpoint_integrals",
+      "UV.gaussian_E1_locally_uniform"
+    ],
+    "UV/GaussianExactDiscontinuity.lean": [
+      "UV.standardBubble_conj",
+      "UV.gaussianRemainder_conj",
+      "UV.gaussianBubbleContinuation_conj",
+      "UV.standard_boundary_negative_iff",
+      "UV.standard_bubble_upper_boundary_im",
+      "UV.gaussian_bubble_upper_boundary_tendsto",
+      "UV.gaussian_bubble_lower_boundary_tendsto",
+      "UV.gaussian_bubble_upper_boundary_im",
+      "UV.gaussian_bubble_rim_tendsto",
+      "UV.gaussian_bubble_coefficient_discontinuity",
+      "UV.gaussian_bubble_directed_rim_tendsto",
+      "UV.gaussian_bubble_directed_discontinuity",
+      "UV.gaussian_bubble_coefficient_absorptive",
+      "UV.gaussian_bubble_directed_absorptive",
+      "UV.gaussian_bubble_jump_tendsto"
+    ],
+    "UV/GaussianFullRealBoundary.lean": [
+      "UV.standardBubbleRealDenominator_nonneg_subthreshold",
+      "UV.standardBubbleUpperBoundary_im_subthreshold",
+      "UV.gaussianBubbleUpperBoundary_im_subthreshold",
+      "UV.standardBubbleUpperBoundary_eq_spacelike",
+      "UV.gaussianBubbleUpperBoundary_eq_spacelike",
+      "UV.gaussian_bubble_rim_tendsto_all_real",
+      "UV.gaussian_directed_E1_boundary_all_real",
+      "UV.gaussian_directed_E1_boundary_coefficient_all_real",
+      "UV.gaussian_bubble_coefficient_jump_all_real",
+      "UV.gaussian_bubble_jump_tendsto_all_real",
+      "UV.gaussian_directed_E1_jump_tendsto_all_real",
+      "UV.gaussian_bubble_coefficient_absorptive_all_real",
+      "UV.gaussian_bubble_directed_absorptive_all_real"
+    ],
+    "UV/GaussianNumericalCertificate.lean": [
+      "UV.gaussianCertificate_remainder",
+      "UV.gaussianCertificate_square_moment",
+      "UV.gaussianCertificate_quotient_moment",
+      "UV.exponentialIntegral_two_decimal",
+      "UV.gaussianBubble_zero_decimal",
+      "UV.gaussianBubble_one_decimal",
+      "UV.gaussianBubble_independent_proper_time_decimal"
+    ],
+    "UV/GaussianWardCoefficient.lean": [
+      "UV.wardGaussianProfile_square",
+      "UV.wardGaussianProfile_hasDerivAt",
+      "UV.wardGaussianProfile_square_integrable",
+      "UV.wardLaplaceKernel_dirac_nonnegative",
+      "UV.wardLaplaceKernel_dirac_derivative",
+      "UV.wardGaussianProfile_kappa_radial",
+      "UV.gaussian_ward_radial_moment_integrable",
+      "UV.exponential_first_moment_integral",
+      "UV.gaussian_ward_radial_moment_closed",
+      "UV.gaussian_Ward_coefficient_closed",
+      "UV.gaussian_Ward_coefficient_pos",
+      "UV.gaussian_Ward_zero_tensor"
+    ],
+    "UV/GaussianWardMajorant.lean": [
+      "UV.gaussian_norm_square_ray",
+      "UV.gaussian_shift_third_ray_derivative",
+      "UV.gaussian_ward_prefactor_bound",
+      "UV.one_add_norm_cube_bound",
+      "UV.gaussianWardCubicMajorant_integrable",
+      "UV.gaussian_ward_third_ray_bound"
+    ],
+    "UV/GaussianWardViolation.lean": [
+      "UV.gaussian_Ward_polarization_eq_dirac",
+      "UV.gaussian_Ward_kappa_eq_dirac",
+      "UV.gaussian_Ward_smallQ_cubic",
+      "UV.gaussian_Ward_violation"
+    ],
+    "UV/GaussianWidthRepresentation.lean": [
+      "UV.gaussianWidthKernel_measurable",
+      "UV.gaussianWidthKernel_nonneg",
+      "UV.gaussian_proper_width_identity",
+      "UV.gaussian_bubble_width_representation",
+      "UV.gaussian_width_kernel_cutoff",
+      "UV.gaussian_feynman_width_kernel",
+      "UV.gaussian_width_tail_measurable",
+      "UV.gaussian_width_tail_integrable",
+      "UV.gaussian_width_kernel_tail",
+      "UV.gaussian_bubble_W",
+      "UV.exponentialIntegral_scaled_tail",
+      "UV.gaussian_width_tail_inner_E1",
+      "UV.gaussian_E1_euclidean_integrable",
+      "UV.gaussian_bubble_E1_euclidean"
+    ],
+    "UV/GaussianZeroAsymptotics.lean": [
+      "UV.gaussianZeroBracket_integral",
+      "UV.gaussianZeroBracket_large_enclosure",
+      "UV.exponentialIntegral_logarithmic_ratio",
+      "UV.gaussianZeroBracket_small_ratio"
+    ],
+    "UV/GaussianZeroEvaluation.lean": [
+      "UV.exponential_shifted_denominator_integrable",
+      "UV.exponential_shifted_first_integral",
+      "UV.exponential_shifted_denominator_boundary",
+      "UV.exponential_shifted_second_integral",
+      "UV.gaussian_radial_zero_integral",
+      "UV.gaussianBubbleEuclidean_zero_radial",
+      "UV.gaussianBubbleEuclidean_zero_closed"
+    ],
+    "UV/GeneralRadialGaussian.lean": [
+      "UV.general_radial_gaussian_integrable",
+      "UV.general_radial_gaussian_integral",
+      "UV.loop_radial_gaussian_integral",
+      "UV.finite_dimensional_radial_gaussian_integral",
+      "UV.finite_dimensional_radial_gaussian_integrable",
+      "UV.zero_dimensional_gaussian_integral",
+      "UV.zero_dimensional_gaussian_gamma_formula_fails"
+    ],
+    "UV/GeneralSoftWard.lean": [
+      "UV.cliffordSlash_affine",
+      "UV.radialInverseSymbol_direction_hasDerivAt",
+      "UV.continuous_radial_ward_direction",
+      "UV.continuous_radial_ward_diagonal",
+      "UV.radialInverseSymbol_inverse_profile",
+      "UV.radialSoftVertex_contraction",
+      "UV.radialSoftVertex_radial_norm_sq",
+      "UV.radialSoftVertex_transverse_norm"
+    ],
+    "UV/GeneralStableBranchObstruction.lean": [
+      "UV.stretched_exponential_no_real_differentiable_extension",
+      "UV.stretched_exponential_no_holomorphic_extension",
+      "UV.stretched_exponential_no_meromorphic_extension",
+      "UV.stretchedExponentialComplex_ofReal",
+      "UV.stretchedExponentialComplex_differentiableOn_slitPlane",
+      "UV.stretchedExponentialComplex_continuousAt_zero",
+      "UV.stretchedExponentialComplex_not_differentiableAt_zero",
+      "UV.stretchedExponentialComplex_not_meromorphicAt_zero"
+    ],
+    "UV/GeneralStableLaw.lean": [
+      "UV.stretched_exponential_representing_measure",
+      "UV.general_stable_law_source_conclusions"
+    ],
+    "UV/GeometricKernelTable.lean": [
+      "UV.gappedGeometric_exponential_moment_series",
+      "UV.gappedGeometric_exponential_ratio_lt_one",
+      "UV.gappedGeometric_exponential_moment_finite_iff",
+      "UV.gappedGeometric_exponential_moment_infinite",
+      "UV.gappedGeometric_exponential_integrable_iff",
+      "UV.gappedGeometric_exponential_moment_domain",
+      "UV.gappedGeometric_inverse_power_integrable",
+      "UV.gappedGeometric_inverse_moment_hasSum",
+      "UV.gappedGeometric_inverse_moment_series",
+      "UV.gappedGeometric_inverse_moment_finite",
+      "UV.gappedGeometric_denominator_zero_iff",
+      "UV.gappedGeometric_analytic_iff_avoids_poles"
+    ],
+    "UV/GradedCotangentCoefficients.lean": [
+      "UV.evenScalarMatrixAction_one",
+      "UV.evenScalarMatrixAction_mul",
+      "UV.ordered_cotangent_pairing_matrix",
+      "UV.ordered_cotangent_pairing_matrix_right",
+      "UV.ordered_cotangent_pairing_invariant",
+      "UV.ordered_cotangent_pairing_right_invariant",
+      "UV.ordered_cotangent_antibracket_invariant"
+    ],
+    "UV/GradedCotangentLift.lean": [
+      "UV.cotangent_source_pairing",
+      "UV.cotangent_field_antifield_pairing",
+      "UV.cotangent_lift_evaluation",
+      "UV.cotangent_lift_inverse",
+      "UV.cotangent_signed_antifield_pairing",
+      "UV.cotangent_canonical_pairing_preserved",
+      "UV.cotangent_canonical_antibracket_contractions"
+    ],
+    "UV/GradedExponentialVariation.lean": [
+      "UV.gradedDerivative_even_power_succ",
+      "UV.gradedDerivative_exp_coefficient_succ",
+      "UV.completed_graded_exponential_derivative",
+      "UV.regulated_partition_insertion"
+    ],
+    "UV/GradedLieBRST.lean": [
+      "UV.graded_lie_odd_jacobi",
+      "UV.graded_lie_ghost_nilpotence",
+      "UV.even_covariant_derivative_ghost_bracket",
+      "UV.graded_lie_connection_jacobi",
+      "UV.graded_lie_connection_nilpotence",
+      "UV.graded_lie_covariant_nilpotence_display",
+      "UV.graded_lie_matter_nilpotence"
+    ],
+    "UV/GradedLogarithmVariation.lean": [
+      "UV.summable_geometric_left_inverse",
+      "UV.summable_geometric_of_nilpotent",
+      "UV.gradedDerivative_local_log_term",
+      "UV.local_body_log_derivative",
+      "UV.local_body_log_derivative_nilpotent"
+    ],
+    "UV/GradedLorentzianReality.lean": [
+      "UV.star_formalExpCoefficient",
+      "UV.star_completedBRSTExp",
+      "UV.lorentzian_partition_character_conjugation",
+      "UV.star_localBodyLogTerm",
+      "UV.compatible_branch_log_conjugation",
+      "UV.compatible_branch_log_at_center",
+      "UV.gradedCarrierReality_involutive",
+      "UV.gradedCarrierReality_add",
+      "UV.gradedCarrierReality_neg",
+      "UV.gradedCarrierReality_sub",
+      "UV.gradedCarrierReality_mul",
+      "UV.graded_carrier_partition_reality",
+      "UV.star_central_minus_i",
+      "UV.graded_lorentzian_connected_reality",
+      "UV.graded_lorentzian_legendre_reality",
+      "UV.carrier_anti_fixed_real_span"
+    ],
+    "UV/GrassmannBerezinIntegral.lean": [
+      "UV.berezinHomogeneousForm_top",
+      "UV.berezinHomogeneousForm_off",
+      "UV.berezin_integral_homogeneous",
+      "UV.berezin_integral_ordered_top",
+      "UV.berezin_integral_other_degree",
+      "UV.berezin_integral_linear_substitution",
+      "UV.berezin_integral_matrix_substitution",
+      "UV.oddCoordinateSubstitution_generator",
+      "UV.berezin_integral_coordinate_substitution",
+      "UV.berezin_integral_matrix_inverse_substitution"
+    ],
+    "UV/HeatTimeQuarticRemainder.lean": [
+      "UV.cos_quadratic_global_remainder",
+      "UV.heatTimeFourthBudget_nonneg",
+      "UV.heatTimeCovariance_quartic_bound",
+      "UV.heatTimeCovariance_quartic_expansion",
+      "UV.heatTimeCovariance_scaled_quartic",
+      "UV.heatTimeHankelDeterminant_quartic_expansion"
+    ],
+    "UV/JointKernelDividedDifference.lean": [
+      "UV.inverseKernel_continuous",
+      "UV.exp_dslope_continuous",
+      "UV.inverseKernel_dslope_formula",
+      "UV.inverseKernel_joint_dslope_continuousAt",
+      "UV.inverseKernel_complex_dslope",
+      "UV.inverseKernel_complex_joint_dslope_continuousAt",
+      "UV.dslope_complex_const_mul",
+      "UV.massive_ballChiu_joint_origin"
+    ],
+    "UV/KernelInterpolation.lean": [
+      "UV.affineKernelMeasure_atom",
+      "UV.affineKernelMeasure_atom_positive",
+      "UV.affineKernelMeasure_probability",
+      "UV.affineKernelMeasure_laplace",
+      "UV.oqed_affineInterpolation_atom",
+      "UV.affineKernelInterpolation_square_hasDerivAt",
+      "UV.affineKernelInterpolation_first_derivative",
+      "UV.affineKernelInterpolation_second_derivative",
+      "UV.oqed_affineInterpolation_ultraviolet",
+      "UV.oqed_affineInterpolation_first_limit",
+      "UV.oqed_affineInterpolation_second_limit",
+      "UV.oqed_kernel_off_difference_limit"
+    ],
+    "UV/KernelRayRefinements.lean": [
+      "UV.inverseKernel_invariant_hasDerivAt",
+      "UV.inverseKernel_invariant_derivative",
+      "UV.inverseKernel_origin_divided_difference",
+      "UV.massive_root_minus_radius_tendsto_zero",
+      "UV.inverseKernel_ray_ratio_tendsto_one",
+      "UV.inverseKernel_ray_equivalence",
+      "UV.kernel_tendsto_zero_invariant",
+      "UV.softWardVertex_at_origin"
+    ],
+    "UV/KernelSupportOperations.lean": [
+      "UV.positive_mixture_preserves_ungapped",
+      "UV.positive_atom_mixture_preserves_ungapped",
+      "UV.positive_mixture_preserves_no_gap",
+      "UV.positive_atom_mixture_preserves_no_gap",
+      "UV.translatedLineMeasure_gap",
+      "UV.translatedLineMeasure_probability",
+      "UV.translatedLineMeasure_laplace",
+      "UV.finite_nonnegative_laplace_integrable",
+      "UV.truncatedLineMeasure_probability",
+      "UV.truncatedLineMeasure_gap",
+      "UV.heatDirac_exponential_integrable",
+      "UV.heatDirac_exponential_moment",
+      "UV.heatDirac_exponential_moment_finite",
+      "UV.finiteHeatMeasure_complex_integrable",
+      "UV.finiteHeatMeasure_complex_laplace",
+      "UV.finiteHeatMeasure_complex_laplace_entire",
+      "UV.heatDirac_complex_laplace_entire"
+    ],
+    "UV/LaplaceDerivativeSquares.lean": [
+      "UV.positive_laplace_moment_square_pair",
+      "UV.positive_laplace_first_square_density",
+      "UV.positive_laplace_first_square_integrable",
+      "UV.positive_laplace_first_square_integral",
+      "UV.widthLaguerrePair_expand",
+      "UV.widthLaguerrePair_joint_integrable",
+      "UV.widthLaguerrePair_fiber_integral",
+      "UV.positive_laplace_laguerre_square_density",
+      "UV.positive_laplace_laguerre_square_integrable",
+      "UV.positive_laplace_laguerre_square_integral"
+    ],
+    "UV/LaplaceMeanValueTail.lean": [
+      "UV.laplace_kernel_mean_value_tail",
+      "UV.scaled_laplace_kernel_mean_value_tail"
+    ],
+    "UV/LateAnalyticDisplayClosures.lean": [
+      "UV.ward_diagonal_rational_error_bound",
+      "UV.bareWardLine_diagonal_uniform_angular_bound",
+      "UV.bareWardLine_diagonal_uniform_angular_asymptotic",
+      "UV.bareWardLine_diagonal_fixed_region_lower",
+      "UV.stableGreenHeatDensity_nonneg",
+      "UV.stableGreenHeatDensity_proper_time",
+      "UV.stableGreenHeatDensityExtended_proper_time",
+      "UV.stableGreenHeatDensity_measurable",
+      "UV.stableGreenHeatDensityExtended_measurable",
+      "UV.stableGreenHeatDensity_slice_integrable_ae",
+      "UV.stableGreenHeatDensity_ofReal_ae",
+      "UV.stableGreenHeatDensityExtended_finite_ae",
+      "UV.stableGreenHeatDensity_integrable",
+      "UV.stableGreenHeatDensity_mass",
+      "UV.stableGreenHeatDensity_characteristic",
+      "UV.stableGreenHeatDensityMeasure_integral",
+      "UV.stableGreenHeatDensityMeasure_finite",
+      "UV.stableGreenMeasure_eq_heatDensity",
+      "UV.stableGreenMeasure_eq_extendedHeatDensity",
+      "UV.stableGreenMeasure_integral_heatDensity",
+      "UV.stableGreenHeatDensityExtended_mass",
+      "UV.stableGreenHeatDensity_exponential_integrable",
+      "UV.stableGreenHeatDensity_exponential_integral_le",
+      "UV.stableGreenHeatDensityExtended_exponential_integral_le",
+      "UV.stableGreenHeatDensity_source_exponential_bound",
+      "UV.wardLaplaceKernel_shifted_product_lower",
+      "UV.wardLaplaceKernel_radial_square_integrable",
+      "UV.wardLaplaceKernel_annular_lower",
+      "UV.wardLaplaceKernel_annular_tendsto_zero",
+      "UV.wardLaplaceKernel_radial_decay_of_tensor",
+      "UV.wardLaplaceKernel_radial_mixed_integrable",
+      "UV.wardLaplaceKernel_radial_mixed_integrable_of_tensor"
+    ],
+    "UV/LocalDiskRouche.lean": [
+      "UV.disk_scalar_rouche_count"
+    ],
+    "UV/LocalNumeratorJump.lean": [
+      "UV.localPrincipalValue_sub",
+      "UV.local_numerator_jump",
+      "UV.local_weighted_pole_jump",
+      "UV.local_numerator_jump_with_test",
+      "UV.local_directed_numerator_jump",
+      "UV.local_directed_weighted_pole_jump",
+      "UV.local_fixed_carrier_pv_delta"
+    ],
+    "UV/LocalPlemelj.lean": [
+      "UV.localResolvent_denominator_ne",
+      "UV.localResolvent_continuous",
+      "UV.localResolvent_decomposition",
+      "UV.localResolvent_regular_factor_bound",
+      "UV.localResolvent_interval_integral",
+      "UV.localResolvent_interval_limit",
+      "UV.localResolvent_test_decomposition",
+      "UV.localPrincipalValue_integrable",
+      "UV.localResolvent_regular_limit",
+      "UV.local_sokhotski_plemelj"
+    ],
+    "UV/LocalPlemeljMultipliers.lean": [
+      "UV.local_dslope_norm_le",
+      "UV.localResolventPair_decomposition",
+      "UV.localResolvent_interval_norm_le",
+      "UV.localResolventPair_C1_bound",
+      "UV.localResolvent_C1_error_tendsto_zero",
+      "UV.local_sokhotski_plemelj_C1_multipliers"
+    ],
+    "UV/LocalPrincipalValue.lean": [
+      "UV.localPVTruncated_regular",
+      "UV.localPrincipalValue_eq_symmetric_limit"
+    ],
+    "UV/LorentzCurrentTrace.lean": [
+      "UV.minkowskiGamma_trace",
+      "UV.euclideanGamma_square",
+      "UV.minkowskiGamma_as_scale",
+      "UV.lorentzMetricDiagonal_square",
+      "UV.minkowskiGamma_square",
+      "UV.minkowskiGamma_anticomm",
+      "UV.minkowskiGamma_trace_mul",
+      "UV.minkowskiGamma_conjugation",
+      "UV.minkowskiGamma_contracted",
+      "UV.minkowskiGamma_square_sum",
+      "UV.minkowskiSlash_trace",
+      "UV.minkowskiSlash_trace_mul",
+      "UV.minkowski_clifford_contracted",
+      "UV.unitVertexCurrentTensor_lorentz_trace",
+      "UV.lorentzPairing_sum",
+      "UV.unitVertexCurrentTensor_two_particle_trace"
+    ],
+    "UV/LorentzOrientation.lean": [
+      "UV.lorentz_spatial_cauchy",
+      "UV.lorentz_future_pairing_pos",
+      "UV.lorentzPairing_neg_right",
+      "UV.lorentz_square_neg",
+      "UV.timelike_energy_ne_zero",
+      "UV.lorentz_observer_positive_iff",
+      "UV.lorentz_observer_sign",
+      "UV.lorentz_observer_oriented_selector"
+    ],
+    "UV/MassiveProfileBranchObstruction.lean": [
+      "UV.massiveProfileContinuation_ofReal",
+      "UV.massiveProfileContinuation_normalized",
+      "UV.massiveProfileContinuation_differentiableOn",
+      "UV.massive_profile_no_meromorphic_extension",
+      "UV.massiveProfileContinuation_not_meromorphic",
+      "UV.massiveProfileContinuation_not_analytic"
+    ],
+    "UV/MasslessMultiplierCounterexample.lean": [
+      "UV.massless_dirac_covariance_multiplier",
+      "UV.massless_dirac_covariance_multiplier_unbounded",
+      "UV.massless_dirac_covariance_multiplier_not_bounded"
+    ],
+    "UV/MasslessTensorLocal.lean": [
+      "UV.inverse_norm_gaussian_memLp_two",
+      "UV.two_inverse_norms_integrableOn_closedBall",
+      "UV.dressedBareWardEntry_inverse_norm_bound",
+      "UV.bareWardTensor_two_pole_bound",
+      "UV.bareWardTensor_integrableOn_closedBall",
+      "UV.bareWardTensor_massless_coincident_bound"
+    ],
+    "UV/MasslessWardCommonCutoff.lean": [
+      "UV.laplace_bare_ward_remainder_integrable_nonnegative_mass",
+      "UV.laplace_bare_ward_weighted_cutoff_integrable_nonnegative_mass",
+      "UV.laplace_bare_ward_integral_eq_nonnegative_mass",
+      "UV.ward_common_cutoff_nonnegative_mass",
+      "UV.ward_common_cutoff_polarization_nonnegative_mass"
+    ],
+    "UV/MixedBerezinChangeOfVariables.lean": [
+      "UV.positive_even_mixed_berezin_change",
+      "UV.positive_even_mixed_berezin_integrable",
+      "UV.oriented_block_berezin_volume",
+      "UV.ordinary_block_conventions_positive",
+      "UV.ordinary_block_conventions_negative"
+    ],
+    "UV/NielsenCoefficient.lean": [
+      "UV.odd_derivative_canonical_master",
+      "UV.nielsen_identity_from_extended_ST",
+      "UV.carrier_nielsen_reconstruction",
+      "UV.graded_carrier_nielsen_reconstruction"
+    ],
+    "UV/NondecayingQEDFactor.lean": [
+      "UV.qed_regularized_constant_not_integrable",
+      "UV.scalarFactorQEDTensor_not_all_integrable",
+      "UV.oqed_interpolation_first_tensor_not_all_integrable",
+      "UV.oqed_interpolation_second_tensor_not_all_integrable",
+      "UV.oqed_kernel_off_tensor_not_all_integrable",
+      "UV.oqed_interpolation_tensor_not_all_integrable"
+    ],
+    "UV/NonnegativeCompoundPoisson.lean": [
+      "UV.nnLaplace_integrable",
+      "UV.nnLaplace_nonneg",
+      "UV.nnLaplace_conv",
+      "UV.nnConvolutionPower_mass",
+      "UV.nnConvolutionPower_laplace",
+      "UV.compoundPoisson_exponential_series",
+      "UV.nnCompoundPoisson_mass",
+      "UV.nnCompoundPoisson_laplace",
+      "UV.nnCompoundPoisson_laplace_deficit"
+    ],
+    "UV/NonnegativeLaplaceLimit.lean": [
+      "UV.laplaceCompactification_continuous",
+      "UV.laplaceCompactPower_integral",
+      "UV.nonnegative_laplace_limit_exists"
+    ],
+    "UV/NormalizedDirectedBubble.lean": [
+      "UV.integral_directedEmbedding_unconditional",
+      "UV.intervalIntegral_directedEmbedding",
+      "UV.standard_directed_bubble_coefficient",
+      "UV.standard_directed_bubble_log_ratio",
+      "UV.gaussian_directed_remainder_coefficient",
+      "UV.normalized_bubble_directed_transport",
+      "UV.gaussian_directed_remainder_real",
+      "UV.gaussian_directed_remainder_boundary",
+      "UV.gaussian_directed_remainder_zero_jump"
+    ],
+    "UV/OQEDBRSTAssembly.lean": [
+      "UV.oqed_brst_generator_nilpotence",
+      "UV.oqed_brst_ordered_mass_invariant",
+      "UV.oqed_brst_covariant_derivative",
+      "UV.oqed_brst_curvature"
+    ],
+    "UV/OQEDUniformDisplayBounds.lean": [
+      "UV.oqed_dimensional_inverse_moment_uniform",
+      "UV.oqed_dimensional_inverse_moment_uniform_real",
+      "UV.kernel_depth_derivative_abs",
+      "UV.kernel_depth_derivative_source_bound",
+      "UV.certified_left_product_norm_bound",
+      "UV.baseline_inverse_perturbation_norm_bound"
+    ],
+    "UV/ObserverTwoBodyPhaseSpace.lean": [
+      "UV.twoBodyFourMomentum_invariant",
+      "UV.observer_two_body_phase_density_eq",
+      "UV.observer_two_body_phase_space_measure"
+    ],
+    "UV/OrderedSourceInsertions.lean": [
+      "UV.ordered_field_product_source_inert",
+      "UV.source_first_insertion_reordering",
+      "UV.actual_ordered_exponential_insertions",
+      "UV.ordered_differentiation_under_expectation",
+      "UV.actual_ordered_partition_insertions"
+    ],
+    "UV/OrientedTwoBodyPhaseSpace.lean": [
+      "UV.orientedTwoBodyPhaseDensity_eq",
+      "UV.orientedTwoBodyEnergyMeasure_actual_pushforward",
+      "UV.orientedTwoBodyEnergyMeasure_density",
+      "UV.oriented_two_body_phase_space_density"
+    ],
+    "UV/OrthogonalTensorClassification.lean": [
+      "UV.euclidean_axis_inner",
+      "UV.euclidean_axis_norm",
+      "UV.euclidean_axis_coordinate",
+      "UV.axis_reflection_fixed",
+      "UV.axis_reflection_negated",
+      "UV.covariant_axis_off_diagonal",
+      "UV.transverse_axis_swap_fixes_zero",
+      "UV.covariant_axis_transverse_diagonal",
+      "UV.ward_axis_longitudinal_zero",
+      "UV.covariant_axis_tensor_entries",
+      "UV.euclidean_bilinear_coordinate_expansion",
+      "UV.covariant_axis_tensor_classification"
+    ],
+    "UV/PhysicalGradedReality.lean": [
+      "UV.grassmann_parity_decomposition",
+      "UV.grassmann_even_part_parity",
+      "UV.grassmann_odd_part_parity",
+      "UV.physical_graded_conjugation_even_left",
+      "UV.physical_graded_conjugation_one",
+      "UV.physical_graded_conjugation_even_power",
+      "UV.physical_graded_exponential_conjugation",
+      "UV.physical_graded_partition_conjugation",
+      "UV.physical_graded_log_term_conjugation",
+      "UV.physical_graded_branch_log_conjugation",
+      "UV.physical_graded_carrier_partition_reality",
+      "UV.physical_graded_conjugation_minus_i",
+      "UV.physical_graded_connected_reality",
+      "UV.physical_graded_legendre_reality"
+    ],
+    "UV/PhysicalSourceScaling.lean": [
+      "UV.graded_derivative_inert_even_left",
+      "UV.ordered_source_derivative_inert_even_left",
+      "UV.scaled_source_chain_rule_on_generators",
+      "UV.scaled_source_chain_rule_on_completion",
+      "UV.ordered_source_scaling",
+      "UV.physical_source_scalar_prefactor",
+      "UV.physical_ordered_connected_derivatives",
+      "UV.physical_ordered_connected_derivatives_from_generators",
+      "UV.source_first_odd_coordinate_sign",
+      "UV.oqft_source_inverse_power",
+      "UV.carrier_generator_even_power",
+      "UV.carrier_generator_odd_power"
+    ],
+    "UV/PolynomialScalarTube.lean": [
+      "UV.polynomialScalarTubeIntegrand_measurable",
+      "UV.polynomialScalarTubeIntegrand_differentiableOn",
+      "UV.polynomialScalarTube_compact_majorant",
+      "UV.polynomialScalarTube_holomorphic",
+      "UV.polynomialScalarTube_integrable"
+    ],
+    "UV/PolynomialStieltjesBounds.lean": [
+      "UV.integerPolynomialEval_continuous",
+      "UV.integerPolynomialEval_map",
+      "UV.integerPolynomialEval_add",
+      "UV.integerPolynomialEval_mul",
+      "UV.integerPolynomialEval_divideTwo",
+      "UV.integerPolynomial_exponential_integrable",
+      "UV.integerPolynomial_exponential_moment",
+      "UV.polynomialStieltjes_two_bounds"
+    ],
+    "UV/PositiveMatrixGaussian.lean": [
+      "UV.positive_real_matrix_factor",
+      "UV.realMatrixEuclideanEquiv_apply",
+      "UV.realMatrixEuclideanEquiv_det",
+      "UV.real_matrix_factor_norm_sq",
+      "UV.real_matrix_factor_inverse_norm_sq",
+      "UV.positive_real_matrix_gaussian_integral"
+    ],
+    "UV/PositiveMatrixPolynomialGaussian.lean": [
+      "UV.euclidean_gaussian_moment_value",
+      "UV.gaussianMomentValue_nonneg",
+      "UV.euclidean_gaussian_integrable",
+      "UV.real_matrix_factor_inverse_rpow",
+      "UV.positive_real_matrix_polynomial_gaussian_bound",
+      "UV.positive_real_matrix_uniform_polynomial_gaussian_bound"
+    ],
+    "UV/PositiveMomentVariance.lean": [
+      "UV.positive_measure_first_moment_square_le",
+      "UV.scalarLaplace_coefficient_CauchySchwarz"
+    ],
+    "UV/PowerBubble.lean": [
+      "UV.massivePowerLine_nonneg",
+      "UV.massivePowerLine_measurable",
+      "UV.massivePowerLine_bound",
+      "UV.massivePowerLine_shift_bound",
+      "UV.massivePowerBubble_bound",
+      "UV.massivePowerBubble_integrable",
+      "UV.massivePowerBubble_radial_exponent",
+      "UV.massivePowerLine_lower",
+      "UV.massivePowerBubble_lower",
+      "UV.massivePowerBubble_radial_comparison"
+    ],
+    "UV/PowerKernelBranch.lean": [
+      "UV.principalInversePower_no_continuous_crossing",
+      "UV.principalInversePower_no_meromorphic_extension",
+      "UV.powerKernel_no_meromorphic_extension",
+      "UV.powerKernel_noninteger_not_meromorphic",
+      "UV.powerKernel_singularity_dichotomy"
+    ],
+    "UV/PowerKernelContinuation.lean": [
+      "UV.powerKernelContinuation_matches_laplace",
+      "UV.powerKernelContinuation_analytic",
+      "UV.powerKernelContinuation_integer",
+      "UV.powerKernel_affine_order",
+      "UV.powerKernel_integer_meromorphic",
+      "UV.powerKernel_integer_pole_order",
+      "UV.powerKernel_integer_pole",
+      "UV.principalInversePower_upper_rim",
+      "UV.principalInversePower_lower_rim",
+      "UV.principalInversePower_rims_ne"
+    ],
+    "UV/PowerProfileQED.lean": [
+      "UV.powerKernelMeasure_nonnegative_support",
+      "UV.powerProfile_square",
+      "UV.powerProfile_square_lintegral",
+      "UV.powerProfile_square_integrable_iff",
+      "UV.powerProfile_square_lintegral_infinite",
+      "UV.powerProfile_square_integral",
+      "UV.powerProfile_qedKappa_massless"
+    ],
+    "UV/PowerWardSplit.lean": [
+      "UV.euclidean_four_norm_le_sum_abs",
+      "UV.radial_coordinate_integrable_implies_norm_integrable",
+      "UV.bareWardCutoff_zero_integrable_implies_radial",
+      "UV.powerProfile_split_radial_lower",
+      "UV.powerProfile_split_zero_not_integrable",
+      "UV.powerWardShiftConstant_pos",
+      "UV.powerProfile_shift_lower",
+      "UV.powerProfile_cutoff_norm_lower",
+      "UV.powerProfile_cutoff_not_integrable",
+      "UV.powerProfile_original_integrable_split_not_integrable",
+      "UV.powerProfile_first_split_not_integrable",
+      "UV.powerProfile_second_split_not_integrable",
+      "UV.powerProfile_split_tail_exponents"
+    ],
+    "UV/QEDFullSpectralAxis.lean": [
+      "UV.qed_current_rest_frame_spectrum",
+      "UV.qed_massless_current_spectrum",
+      "UV.qed_massless_current_rest_frame",
+      "UV.qed_current_matches_full_analytic_spectrum",
+      "UV.qed_actual_current_test_integrable"
+    ],
+    "UV/QEDOnShellCurrent.lean": [
+      "UV.qed_transverse_norm_sq",
+      "UV.qed_axial_positive_shell",
+      "UV.qed_axial_negative_shell",
+      "UV.qed_axial_total_vector",
+      "UV.qed_axial_total_invariant",
+      "UV.qed_axial_current_trace",
+      "UV.lorentz_transverse_scalar_contraction"
+    ],
+    "UV/QEDPhaseSpaceSpectrum.lean": [
+      "UV.qed_axial_current_factor",
+      "UV.qed_current_coefficient_measurable",
+      "UV.qed_reference_phase_spectrum_measurable",
+      "UV.twoBodyPhaseDensity_nonneg",
+      "UV.qed_current_phase_density",
+      "UV.qed_reference_phase_spectrum_bounds",
+      "UV.qed_reference_test_spectrum_integrable",
+      "UV.qed_axial_current_energy_integrable",
+      "UV.qed_axial_current_tested_spectrum",
+      "UV.qed_reference_phase_matches_analytic_boundary"
+    ],
+    "UV/QEDReferenceBoundary.lean": [
+      "UV.weighted_standard_upper_log_integrable",
+      "UV.qed_reference_upper_boundary_tendsto",
+      "UV.bubbleFeynmanWeight_interval_integral",
+      "UV.qed_reference_cut_weight_integral",
+      "UV.qed_reference_upper_spectrum",
+      "UV.qed_reference_below_threshold_im",
+      "UV.qed_reference_spectrum_with_threshold"
+    ],
+    "UV/QEDReferenceJump.lean": [
+      "UV.qedReferenceScalar_conj",
+      "UV.qed_reference_lower_boundary_tendsto",
+      "UV.qed_reference_rim_tendsto",
+      "UV.qed_reference_directed_rim_tendsto",
+      "UV.qed_reference_coefficient_jump",
+      "UV.qed_reference_directed_jump",
+      "UV.qed_reference_spectral_jump",
+      "UV.qed_reference_jump_tendsto"
+    ],
+    "UV/QEDReferenceSpacelike.lean": [
+      "UV.qedReferenceScalar_holomorphic",
+      "UV.standard_bubble_subthreshold_denominator_pos",
+      "UV.standard_bubble_subthreshold_log_value",
+      "UV.qed_reference_subthreshold_boundary_value",
+      "UV.qed_reference_nonpositive_boundary_im",
+      "UV.qed_reference_spectrum_all_real",
+      "UV.qed_reference_upper_boundary_all_real",
+      "UV.qed_reference_lower_boundary_all_real",
+      "UV.qed_reference_rim_all_real",
+      "UV.qed_reference_directed_boundary_all_real"
+    ],
+    "UV/QuadraticExponentialDerivatives.lean": [
+      "UV.quadratic_exponential_hasDerivAt",
+      "UV.quadratic_exponential_first_hasDerivAt",
+      "UV.quadratic_exponential_second_hasDerivAt",
+      "UV.quadratic_exponential_third_derivative"
+    ],
+    "UV/RadialErrorFunction.lean": [
+      "UV.radialLinearGaussianMoment_integrable",
+      "UV.radialLinearGaussianMoment_boundary",
+      "UV.radialLinearGaussianMoment_first",
+      "UV.radialLinearGaussianMoment_recurrence",
+      "UV.radialLinearGaussianMoment_zero_erfc",
+      "UV.radialEndpointIntegral_erfc"
+    ],
+    "UV/RadialGaussianTaylor.lean": [
+      "UV.radialGaussianMoment_integrable",
+      "UV.radialGaussianMoment_boundary",
+      "UV.radialGaussianMoment_zero",
+      "UV.radialGaussianMoment_one",
+      "UV.radialGaussianMoment_succ_succ",
+      "UV.radialGaussianTaylor_integral",
+      "UV.radialGaussianTaylor_signed_bound"
+    ],
+    "UV/RadialNumericalCertificates.lean": [
+      "UV.sqrt_pi_decimal_enclosure",
+      "UV.sqrt_half_pi_decimal_enclosure",
+      "UV.radialGaussianTaylor_27_one",
+      "UV.radialGaussianTaylor_28_one",
+      "UV.radialGaussianTaylor_19_two",
+      "UV.radialGaussianTaylor_20_two",
+      "UV.radialEndpointIntegral_one_decimal",
+      "UV.radialEndpointIntegral_two_decimal"
+    ],
+    "UV/RealAnalyticComplexGerm.lean": [
+      "UV.complexified_real_series_norm",
+      "UV.complexified_real_series_radius",
+      "UV.complexified_real_series_on_real",
+      "UV.real_analytic_even_complex_germ"
+    ],
+    "UV/RectangularCauchyBinet.lean": [
+      "UV.routingRowSetPermutation_image",
+      "UV.routingRowSetPermutation_bijective",
+      "UV.rectangular_det_ordered_expansion",
+      "UV.rectangular_repeated_row_det_zero",
+      "UV.rectangular_det_embedding_expansion",
+      "UV.rectangular_cauchy_binet",
+      "UV.weightedRoutingGram_cauchy_binet",
+      "UV.weightedRouting_mixed_cauchy_binet",
+      "UV.weightedRoutingShift_cramer_expansion"
+    ],
+    "UV/ReducedSlavnovTaylor.lean": [
+      "UV.nonminimal_product_even",
+      "UV.nonminimal_product_derivative",
+      "UV.canonicalBracketDensity_sub_inert",
+      "UV.nonminimal_antighost_bracket_density",
+      "UV.nonminimal_multiplier_bracket_density",
+      "UV.continuum_nonminimal_half_master",
+      "UV.nonminimal_integral_antifield_derivative"
+    ],
+    "UV/RegulatedDiracIdentity.lean": [
+      "UV.diagonalCliffordSlash_square",
+      "UV.diagonalCliffordSlash_mass_product",
+      "UV.lorentzClifford_invariant",
+      "UV.dirac_finite_boundary_check",
+      "UV.dirac_regulated_scalar_factor_ne_one"
+    ],
+    "UV/RegulatedSlavnovTaylor.lean": [
+      "UV.regulated_exponent_source_identity",
+      "UV.regulated_connected_ST_insertion",
+      "UV.regulatedBRSTInsertion_zero_of_inert",
+      "UV.regulatedBRSTInsertion_zero_of_exact",
+      "UV.graded_legendre_master_value",
+      "UV.weak_continuum_legendre_master_value",
+      "UV.weak_regulated_ST_from_connected_insertion",
+      "UV.continuum_regulated_ST_from_partition"
+    ],
+    "UV/ResponseRefinements.lean": [
+      "UV.response_original_inverse_bound",
+      "UV.response_original_resolvent_identity",
+      "UV.response_original_resolvent_bound",
+      "UV.response_original_schur_error",
+      "UV.finite_pole_uncertain_center",
+      "UV.pole_combined_finite_rate_error"
+    ],
+    "UV/ScalarDerivativeCoefficients.lean": [
+      "UV.oqed_scalar_width_pair_moment_integrable",
+      "UV.scalarRadialLine_first_derivative_moment",
+      "UV.scalarRadialLine_second_derivative_moment",
+      "UV.scalarRadialLine_first_square_integrable",
+      "UV.scalarRadialLine_first_square_integral",
+      "UV.scalarRadialLine_second_square_integrable",
+      "UV.scalarRadialLine_second_square_integral",
+      "UV.scalarLaplace_first_coefficient_radial",
+      "UV.scalarLaplace_second_coefficient_radial",
+      "UV.scalarInvariant_first_coefficient_radial",
+      "UV.scalarInvariant_second_coefficient_radial",
+      "UV.scalar_first_coefficient_negative",
+      "UV.scalar_second_coefficient_positive"
+    ],
+    "UV/ScalarDisplayClosures.lean": [
+      "UV.probability_laplace_tail_bound",
+      "UV.oqedHeatMeasure_tail_bound",
+      "UV.oqedHeatMeasure_tail_majorant_tendsto_zero",
+      "UV.oqedHeatMeasure_tail_tendsto_zero",
+      "UV.standard_bubble_lower_boundary_tendsto",
+      "UV.standard_bubble_boundary_discontinuity",
+      "UV.scalar_bubble_symmetry_factor_im",
+      "UV.gaussian_bubble_symmetry_factor_im"
+    ],
+    "UV/ScalarLineWidth.lean": [
+      "UV.scalarProperWidth_measurable",
+      "UV.scalarLineWeight_measurable",
+      "UV.scalarLineWeight_nonneg",
+      "UV.scalarLineWeight_integrable",
+      "UV.scalarLineWidthBase_finite",
+      "UV.scalarLineWidthMeasure_finite",
+      "UV.scalarLineWidthMeasure_positive",
+      "UV.scalarLineWidthMeasure_integral",
+      "UV.scalarLineWidthMeasure_integrable_iff",
+      "UV.scalarLineWidthMeasure_laplace",
+      "UV.oqedLineWidthMeasure_exponential_integrable",
+      "UV.scalarRadialLine_eq_laplace"
+    ],
+    "UV/ScalarMomentumHessian.lean": [
+      "UV.scalarBubble_hasFDerivAt",
+      "UV.scalarBubble_fderiv",
+      "UV.scalarBubble_fderiv_hasFDerivAt_zero",
+      "UV.scalarBubble_momentum_hessian_zero",
+      "UV.scalarCovariance_hasFDerivAt",
+      "UV.scalarCovariance_directional_derivative",
+      "UV.scalarCovariance_coordinate_derivative",
+      "UV.radial_inner_product_average",
+      "UV.scalarCovariance_gradient_product_integrable",
+      "UV.scalarCovariance_gradient_product_integral",
+      "UV.scalarBubble_hessian_gradient_identity",
+      "UV.scalarBubble_hessian_coordinate_identity"
+    ],
+    "UV/ScalarParameterTonelli.lean": [
+      "UV.scalarProperJoint_integrable_parameters",
+      "UV.scalarProperJoint_parameter_lintegral",
+      "UV.scalarProperJoint_gaussian_lintegral",
+      "UV.scalarMeasureBubbleExtended_parameters",
+      "UV.scalarMeasureBubble_parameters_of_integrable"
+    ],
+    "UV/ScalarRadialDerivatives.lean": [
+      "UV.kernel_radial_hasDerivAt",
+      "UV.scalarRadialLine_hasDerivAt",
+      "UV.scalarRadialLine_derivative",
+      "UV.scalarRadialLine_iteratedDeriv",
+      "UV.scalarLineWidth_moment_integrable"
+    ],
+    "UV/ScalarRadialTail.lean": [
+      "UV.radial_exponential_cubic_tail"
+    ],
+    "UV/ScalarTubeTailBound.lean": [
+      "UV.fourier_exp_norm_tail",
+      "UV.scalarTubeEnvelope_fourier_tail",
+      "UV.scalarTubeBubble_radial_tail"
+    ],
+    "UV/ScalarWidthPair.lean": [
+      "UV.scalarLineWidthBase_prod",
+      "UV.scalarLineWidthMeasure_pair",
+      "UV.scalarLineWidthMeasure_pair_integral",
+      "UV.scalarLineWidthMeasure_pair_integrable_iff",
+      "UV.scalarWidthPairMoment_measurable",
+      "UV.scalarWidthPairMoment_density",
+      "UV.scalarLaplace_moment_as_width_pair",
+      "UV.scalarWidthPairMoment_integrable"
+    ],
+    "UV/ScalarZerothRadialCoefficient.lean": [
+      "UV.positive_laplace_zero_square_density",
+      "UV.scalarRadialLine_zero_square_integrable",
+      "UV.scalarLaplace_zero_coefficient_radial",
+      "UV.scalarInvariant_zero_coefficient_radial"
+    ],
+    "UV/ScaledScalarParameters.lean": [
+      "UV.scaledPositiveHeatLaw_laplace",
+      "UV.scaledPositiveHeatLaw_positive",
+      "UV.scaledPositiveHeatLaw_no_negative",
+      "UV.scaledPositiveHeatLaw_no_zero",
+      "UV.scalarProperLineBase_scaled",
+      "UV.scalarProperBase_scaled",
+      "UV.two_line_source_parameters_tonelli"
+    ],
+    "UV/SchwartzMarginal.lean": [
+      "UV.schwartz_marginal_dominated",
+      "UV.schwartz_marginal_slice_integrable",
+      "UV.schwartz_marginal_continuous",
+      "UV.schwartz_marginal_integrable"
+    ],
+    "UV/SchwingerParameterIntegral.lean": [
+      "UV.shifted_rpow_Ioi_integrable",
+      "UV.shifted_rpow_Ioi_integral",
+      "UV.schwinger_alpha_envelope_bound"
+    ],
+    "UV/SchwingerTauEnvelope.lean": [
+      "UV.alphaEnvelopeConstant_nonneg",
+      "UV.schwinger_alpha_hpower_bound",
+      "UV.schwingerWidthLine_extra_power",
+      "UV.selectedSchwingerParameter_expansion",
+      "UV.selectedSchwingerParameter_integral",
+      "UV.selectedSchwingerParameter_tau_bound",
+      "UV.selectedSchwingerParameter_integrable",
+      "UV.fullSchwingerParameter_tau_bound"
+    ],
+    "UV/SharpGaussianNumerator.lean": [
+      "UV.real_add_rpow_sharp",
+      "UV.sharp_affine_gaussian_numerator_bound"
+    ],
+    "UV/SignedIdentityRouting.lean": [
+      "UV.signedIdentity_transpose_mul",
+      "UV.orthogonal_matrix_norm_action",
+      "UV.orthogonal_matrix_abs_det",
+      "UV.orthogonal_matrix_smallest_singularValue",
+      "UV.signedIdentity_routing_constants"
+    ],
+    "UV/StableBranchNonmeromorphic.lean": [
+      "UV.masslessStableCoefficient_rim",
+      "UV.masslessStableCoefficient_no_continuous_crossing",
+      "UV.masslessStableCoefficient_no_meromorphic_extension",
+      "UV.masslessStableCoefficient_not_meromorphicAt"
+    ],
+    "UV/StableDirectedBoundary.lean": [
+      "UV.principalSqrt_tendsto_lower",
+      "UV.principalSqrt_tendsto_upper",
+      "UV.principalSqrt_directed_rim",
+      "UV.stable_half_coefficient_rim",
+      "UV.stable_half_coefficient_phase",
+      "UV.directedEmbedding_continuous",
+      "UV.stable_half_directed_rim"
+    ],
+    "UV/StableEndpointPointMass.lean": [
+      "UV.stableEndpoint_laplace_integrable",
+      "UV.laplace_two_values_determine_dirac_one",
+      "UV.stable_r_one_representing_law_unique",
+      "UV.stable_r_one_point_mass_transform",
+      "UV.stable_r_one_point_mass_inverseMoment",
+      "UV.stretched_laplace_nonnegative_argument",
+      "UV.general_stable_law_nonnegative_transform"
+    ],
+    "UV/StableExponentialDivergence.lean": [
+      "UV.stretched_laplace_exponential_not_integrable",
+      "UV.stretched_laplace_exponential_infinite"
+    ],
+    "UV/StableGlobalDiscontinuity.lean": [
+      "UV.globalPrincipalValue_eq_symmetric_limit",
+      "UV.stableGlobalRegulatedPair_split",
+      "UV.stableGlobal_tail_difference",
+      "UV.stable_global_coefficient_jump",
+      "UV.stable_massive_global_coefficient_jump",
+      "UV.stable_massive_global_directed_jump"
+    ],
+    "UV/StableGlobalRim.lean": [
+      "UV.stable_numerator_norm_le_one",
+      "UV.stableGlobalRim_norm_le_one",
+      "UV.stableGlobalRim_measurable",
+      "UV.stableGlobalRim_difference",
+      "UV.stable_sine_theta",
+      "UV.stableGlobalRim_tendsto",
+      "UV.localResolvent_tail_bound",
+      "UV.localResolvent_regulator_bound",
+      "UV.stableGlobalIntegrand_integrable",
+      "UV.stableGlobalRim_tail_integrable",
+      "UV.stableGlobal_tail_tendsto"
+    ],
+    "UV/StableHalfWardOrigin.lean": [
+      "UV.stableHalf_inverse_on_positive_ray",
+      "UV.stableHalf_radial_ward_value",
+      "UV.stableHalf_exp_quotient_limit",
+      "UV.stableHalf_ward_origin_limit",
+      "UV.stableHalf_ward_not_jointly_continuous",
+      "UV.stableHalf_ward_origin_norm_limit"
+    ],
+    "UV/StableLevyTruncations.lean": [
+      "UV.stableLevyTruncation_finite",
+      "UV.stableLevyTruncationNN_finite",
+      "UV.stableLevyTruncation_deficit",
+      "UV.stableLevyTruncation_laplace",
+      "UV.stableLevyTruncation_deficit_tendsto",
+      "UV.stable_compound_laplace_tendsto"
+    ],
+    "UV/StableLocalDiscontinuity.lean": [
+      "UV.localPrincipalValue_congr",
+      "UV.localPrincipalValue_const_mul",
+      "UV.stable_local_coefficient_jump",
+      "UV.stable_massive_local_coefficient_jump",
+      "UV.stable_massive_local_directed_jump"
+    ],
+    "UV/StableMeasureSupportGap.lean": [
+      "UV.finite_laplace_gap_bound",
+      "UV.stretched_laplace_no_positive_gap"
+    ],
+    "UV/StablePositiveMomentRange.lean": [
+      "UV.finite_nonnegative_laplace_zero",
+      "UV.stretched_laplace_total_mass",
+      "UV.laplace_probability_deficit",
+      "UV.stretched_laplace_fractionalMoment",
+      "UV.stretched_laplace_positiveMoment_lt_one_iff",
+      "UV.stablePositiveMoment_mono_order",
+      "UV.stretched_laplace_positiveMoment_iff"
+    ],
+    "UV/StableRotatedBranch.lean": [
+      "UV.principalSqrt_neg_upper",
+      "UV.principalSqrt_neg_lower",
+      "UV.stableRotatedNumerator_analytic",
+      "UV.stable_regulated_numerator_rotated",
+      "UV.stableRotatedNumerator_real_phase"
+    ],
+    "UV/StandardBubbleClosedBoundary.lean": [
+      "UV.standard_boundary_denominator_log_integral",
+      "UV.standard_boundary_log_closed_value",
+      "UV.standard_bubble_upper_boundary_closed_real",
+      "UV.standard_bubble_upper_boundary_closed_form"
+    ],
+    "UV/TauEnvelopeIntegrability.lean": [
+      "UV.inversePower_integrable_of_inverseMoment",
+      "UV.inversePower_integral_eq_inverseMoment",
+      "UV.one_add_inversePower_integrable",
+      "UV.one_add_inversePower_integral",
+      "UV.selectedTauEnvelope_product_expansion",
+      "UV.selectedTauEnvelope_integrable",
+      "UV.selectedTauEnvelope_integrable_of_gap"
+    ],
+    "UV/TwoBodyAxialPhaseSpace.lean": [
+      "UV.twoBodyAxialTotalEnergy_continuous",
+      "UV.twoBodyAxialWeight_measurable",
+      "UV.twoBodyPhaseDensity_measurable",
+      "UV.twoBodyAxial_allowed_volume",
+      "UV.twoBody_z_energy_integral",
+      "UV.twoBody_density_factor",
+      "UV.twoBodyAxialEnergyMeasure_lintegral",
+      "UV.twoBodyAxialEnergyMeasure_density"
+    ],
+    "UV/TwoBodyEnergyGeometry.lean": [
+      "UV.twoBodyAxialEnergy_continuous",
+      "UV.twoBodyAxialEnergy_pos",
+      "UV.twoBodyAxialEnergy_hasDerivAt",
+      "UV.twoBodyAxialEnergy_strictMonoOn",
+      "UV.twoBodyAxialEnergy_tendsto_atTop",
+      "UV.twoBodyAxialEnergy_image",
+      "UV.twoBody_transverse_energy_substitution",
+      "UV.sum_sqrt_lt_iff_discriminant",
+      "UV.twoBodyAxialEnergy_above_threshold",
+      "UV.twoBodyBeta_pos",
+      "UV.twoBodyBeta_sq",
+      "UV.twoBodyAxialEnergy_threshold_iff"
+    ],
+    "UV/TwoBodyPhaseSpaceBounds.lean": [
+      "UV.twoBodyPhaseDensity_bounds",
+      "UV.twoBodyPhaseDensity_smul_integrable",
+      "UV.twoBodyAxialEnergyMeasure_le_volume",
+      "UV.twoBodyAxialEnergyMeasure_Icc_finite"
+    ],
+    "UV/TwoBodyRestFrameRadial.lean": [
+      "UV.nonnegative_radial_three",
+      "UV.twoBodyTotalEnergy_rest",
+      "UV.twoBodySpatialWeight_rest",
+      "UV.twoBodyEnergyMeasure_rest_radial"
+    ],
+    "UV/TwoBodySpatialPhaseSpace.lean": [
+      "UV.twoBodyTotalEnergy_continuous",
+      "UV.twoBodySpatialWeight_measurable",
+      "UV.twoBodyEnergyMeasure_lintegral",
+      "UV.twoBodyEnergyMeasure_orthogonal",
+      "UV.twoBodyAxialCoordinates_preserving",
+      "UV.twoBodyAxialCoordinates_apply",
+      "UV.twoBodyAxialCoordinates_norm_sq",
+      "UV.twoBodyAxialCoordinates_axis_sub_norm_sq",
+      "UV.twoBodyEnergyMeasure_axis",
+      "UV.twoBodyEnergyMeasure_density",
+      "UV.two_body_phase_space_density"
+    ],
+    "UV/TwoDimensionalRadialMeasure.lean": [
+      "UV.nonnegative_radial_two",
+      "UV.nonnegative_radial_square_two",
+      "UV.nonnegative_radial_norm_sq_two"
+    ],
+    "UV/TwoLoopDecay.lean": [
+      "UV.inverseDenominatorGradient_decay_bound",
+      "UV.inverseDenominatorHessian_decay_bound",
+      "UV.inverseDenominator_tendsto_zero",
+      "UV.inverseDenominatorGradient_tendsto_zero",
+      "UV.inverseDenominatorHessian_tendsto_zero",
+      "UV.translatedMomentum_tendsto",
+      "UV.weightedTwoLoopReal_tendsto_zero",
+      "UV.weightedTwoLoopGradient_tendsto_zero",
+      "UV.twoLoopHessianSample_measurable",
+      "UV.twoLoopHessianSample_norm_bound",
+      "UV.twoLoopGradientSample_hasFDerivAt",
+      "UV.weightedTwoLoopGradient_hasFDerivAt",
+      "UV.weightedTwoLoopHessian_tendsto_zero",
+      "UV.twoLoopRealAmplitude_tendsto_zero",
+      "UV.twoLoopRealAmplitude_gradient_tendsto_zero",
+      "UV.twoLoopRealAmplitude_fderiv_tendsto_zero",
+      "UV.twoLoopRealAmplitude_second_fderiv_tendsto_zero"
+    ],
+    "UV/WardBallAsymptotics.lean": [
+      "UV.wardTraceBall_radial",
+      "UV.wardTraceBall_exact_remainder",
+      "UV.wardTraceBall_remainder_bound",
+      "UV.wardTraceBall_remainder_isBigO",
+      "UV.dressedWardBubbleTrace_ball_exhaustion"
+    ],
+    "UV/WardBallBoundaryBound.lean": [
+      "UV.ward_ball_symmetric_difference_subset_shell",
+      "UV.four_dimensional_ball_volume_real",
+      "UV.four_dimensional_closedBall_volume_real",
+      "UV.wardBallShell_volume_bound",
+      "UV.wardLaplaceKernel_antitone_nonnegative",
+      "UV.bareWardCutoffTerm_shell_bound",
+      "UV.norm_integral_ball_difference_le_shell",
+      "UV.ward_ball_boundary_error_bound"
+    ],
+    "UV/WardBoundaryDecay.lean": [
+      "UV.integrable_Ioi_tail_tendsto_zero",
+      "UV.nonnegative_antitone_integrable_mul_tendsto_zero",
+      "UV.wardLaplaceKernel_square_mul_tendsto_zero",
+      "UV.wardLaplaceKernel_shifted_square_decay",
+      "UV.ward_ball_boundary_error_tendsto_zero",
+      "UV.ward_ball_normalized_boundary_error_tendsto_zero"
+    ],
+    "UV/WardCubicRemainder.lean": [
+      "UV.ward_laplace_cubic_remainder_bound",
+      "UV.ward_laplace_smallQ_cubic"
+    ],
+    "UV/WardDerivativeIntegration.lean": [
+      "UV.qedBoundaryWeight_bounds",
+      "UV.qedBoundaryWeight_hasDerivAt",
+      "UV.wardLaplaceKernel_deriv_nonpos",
+      "UV.wardLaplaceKernel_half_square_integrable",
+      "UV.ward_derivative_density_bound",
+      "UV.ward_derivative_density_integrable",
+      "UV.ward_boundary_density_zero",
+      "UV.ward_boundary_density_infty",
+      "UV.ward_derivative_integration_by_parts",
+      "UV.qedKappa_laplace_derivative_formula"
+    ],
+    "UV/WardFiniteBalls.lean": [
+      "UV.ward_ball_translation_preimage",
+      "UV.ward_ball_translation_integral",
+      "UV.ward_ball_subset_centered_closedBall",
+      "UV.bareWardCutoffTerm_integrableOn_ball",
+      "UV.bareWardCutoffTerm_shift_integrableOn_ball",
+      "UV.bare_ward_finite_ball_identity",
+      "UV.bare_ward_finite_ball_normalized",
+      "UV.wardLaplace_finite_ball_identity"
+    ],
+    "UV/WardHalfNumericalCertificate.lean": [
+      "UV.wardHalfCertificate_lower_moment",
+      "UV.wardHalfCertificate_residual_square_moment",
+      "UV.wardQuadraticStieltjes_half_decimal"
+    ],
+    "UV/WardLaplaceDerivative.lean": [
+      "UV.ward_sharp_exp_half_bound",
+      "UV.nonnegative_laplace_first_moment_integrable",
+      "UV.nonnegative_laplace_hasDerivAt",
+      "UV.wardLaplaceKernel_hasDerivAt",
+      "UV.wardLaplaceKernel_scaled_derivative",
+      "UV.wardLaplaceKernel_scaled_derivative_bound"
+    ],
+    "UV/WardLinearCoefficient.lean": [
+      "UV.wardWeightedRealShift_measurable",
+      "UV.wardLinearRealTerm_measurable",
+      "UV.wardWeightedRealShift_contDiff",
+      "UV.wardWeightedRealShift_odd_eq_remainder",
+      "UV.wardWeightedRealShift_linear_derivative",
+      "UV.radial_second_weight_integrable_of_scalar",
+      "UV.radial_second_weight_fourier",
+      "UV.radial_inner_coordinate_average",
+      "UV.wardLinearRealTerm_laplace_integral",
+      "UV.wardLinearRealTerm_laplace_normalized"
+    ],
+    "UV/WardLocalIntegrability.lean": [
+      "UV.nonnegative_laplace_le_total_mass",
+      "UV.wardLaplaceKernel_mass_bounds",
+      "UV.bareWardLine_trace_measurable",
+      "UV.bareWardCutoffTerm_measurable",
+      "UV.bareWardRemainder_measurable",
+      "UV.inverse_norm_integrableOn_closedBall",
+      "UV.bareWardCutoffTerm_norm_le_inverse_norm",
+      "UV.bareWardRemainder_norm_le_inverse_norm",
+      "UV.bareWardCutoffTerm_integrableOn_closedBall",
+      "UV.bareWardRemainder_integrableOn_closedBall"
+    ],
+    "UV/WardMomentumDerivative.lean": [
+      "UV.radial_derivative_coefficient_fourier",
+      "UV.qedKappa_laplace_momentum_derivative",
+      "UV.gaussian_Ward_coefficient_momentum"
+    ],
+    "UV/WardNumericalBenchmarks.lean": [
+      "UV.oqedWard_zero_decimal",
+      "UV.oqedWard_half_decimal",
+      "UV.oqedWard_one_decimal",
+      "UV.oqedWard_two_decimal",
+      "UV.qedKappa_charge_ratio",
+      "UV.oqedWard_printed_benchmarks"
+    ],
+    "UV/WardOneNumericalCertificate.lean": [
+      "UV.wardOneCertificate_lower_moment",
+      "UV.wardOneCertificate_residual_square_moment",
+      "UV.wardQuadraticStieltjes_one_decimal"
+    ],
+    "UV/WardQuadraticCertificate.lean": [
+      "UV.wardQuadraticPolynomial_eval",
+      "UV.wardCertificateResidual_eval",
+      "UV.wardCertificateLower_eval",
+      "UV.wardQuadraticStieltjes_integrable",
+      "UV.wardQuadratic_polynomial_bounds"
+    ],
+    "UV/WardQuadraticReduction.lean": [
+      "UV.oqed_unit_kappa_derivative_radial",
+      "UV.oqed_unit_kappa_scaled_integral",
+      "UV.wardUnitScaledIntegrand_integral",
+      "UV.oqed_unit_kappa_quadratic_stieltjes"
+    ],
+    "UV/WardRadialExhaustion.lean": [
+      "UV.wardRadialError_bound",
+      "UV.wardRadialError_measurable",
+      "UV.wardRadialError_intervalIntegrable",
+      "UV.wardRadialError_integral_bound"
+    ],
+    "UV/WardRayCubicRemainder.lean": [
+      "UV.ward_laplace_ray_cubic_remainder_bound",
+      "UV.ward_laplace_ray_smallQ_cubic"
+    ],
+    "UV/WardSmallQFormula.lean": [
+      "UV.ward_laplace_smallQ_cubic_integral"
+    ],
+    "UV/WardTwoNumericalCertificate.lean": [
+      "UV.wardTwoCertificate_lower_moment",
+      "UV.wardTwoCertificate_residual_square_moment",
+      "UV.wardQuadraticStieltjes_two_decimal"
+    ],
+    "UV/WardWeightedTranslation.lean": [
+      "UV.ward_tent_product_integrable_of_weighted",
+      "UV.integral_translation_difference_eq_zero_of_measurable_weighted"
+    ],
+    "UV/WardZeroNumericalCertificate.lean": [
+      "UV.wardZeroCertificate_lower_moment",
+      "UV.wardZeroCertificate_residual_square_moment",
+      "UV.wardQuadraticStieltjes_zero_decimal"
+    ],
+    "UV/WeightedBasisMixture.lean": [
+      "UV.routingBasisMass_nonneg",
+      "UV.routingBasisMass_sum",
+      "UV.routingBasisProbability_nonneg",
+      "UV.routingBasisProbability_sum",
+      "UV.routingBasisProbability_singular",
+      "UV.routingBasis_cramer_weighted",
+      "UV.weightedRoutingShift_convex_mixture",
+      "UV.routingBasisProbability_le_one",
+      "UV.weightedRoutingShift_width_independent_bound",
+      "UV.weightedRoutingShift_convex_norm_bound",
+      "UV.weightedRoutingGram_selected_determinant_lower"
+    ],
+    "UV/WeightedFourGaussian.lean": [
+      "UV.weightedFourShift_convex_mixture",
+      "UV.weightedFourShift_convex_norm_bound",
+      "UV.weightedFour_complete_square",
+      "UV.fourGaussianBoundConstant_nonneg",
+      "UV.four_component_polynomial_gaussian_bound",
+      "UV.weightedFour_gaussian_bound"
+    ],
+    "UV/WeightedGaussianParameter.lean": [
+      "UV.weightedFour_gaussian_norm_bound",
+      "UV.weightedFour_full_parameter_majorant"
+    ],
+    "UV/WeightedParameterMajorant.lean": [
+      "UV.routingMinimumWidth_inverse_power_sum",
+      "UV.weightedRoutingGram_inverse_det_square_le",
+      "UV.weightedRoutingGram_parameter_majorant",
+      "UV.weightedRoutingGram_full_parameter_majorant"
+    ],
+    "UV/WeightedQuadraticCompletion.lean": [
+      "UV.weightedRoutingGram_posDef",
+      "UV.weightedRoutingGram_det_pos",
+      "UV.weightedRoutingShift_normal_equation",
+      "UV.weightedRoutingShift_orthogonal_residual",
+      "UV.weightedRoutingResidual_nonneg",
+      "UV.weightedRoutingGram_quadratic",
+      "UV.weightedRouting_complete_square",
+      "UV.weightedRouting_complete_square_components",
+      "UV.weightedRouting_components_residual_nonneg",
+      "UV.weightedRoutingShift_cramer"
+    ],
+    "UV/WeightedRoutingSpectralBound.lean": [
+      "UV.routingSmallestSingularValue_attained",
+      "UV.routingSmallestSingularValue_lower",
+      "UV.routingSmallestSingularValue_pos",
+      "UV.weightedRoutingGram_selected_quadratic",
+      "UV.weightedRoutingGram_action_lower",
+      "UV.weightedRoutingGram_inverse_norm_le",
+      "UV.routingRowSet_nonempty",
+      "UV.weightedRoutingGram_chord_inverse_bound"
+    ],
+    "UV/WidthExponentialFubini.lean": [
+      "UV.positive_width_pair_ae",
+      "UV.widthExponentialMonomial_fiber_integrable",
+      "UV.widthExponentialMonomial_fiber_integral",
+      "UV.widthExponentialMonomial_joint_integrable",
+      "UV.widthExponentialMonomial_fubini",
+      "UV.width_pair_ratio_integrable",
+      "UV.width_pair_summed_ratio_integrable"
+    ]
+  },
+  "equation_counts": {
+    "definition_or_hypothesis": 96,
+    "covered": 230
+  },
+  "adjacent_counts": {
+    "covered": 76,
+    "false_or_needs_correction": 2,
+    "gap": 2
+  },
+  "unnumbered_display_counts": {
+    "definition_or_hypothesis": 42,
+    "covered": 94,
+    "external_dependency": 2
+  },
+  "allowed_and_observed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "evidence_commands": "gate-results.json",
+  "new_module_sha256": "module-hashes.json",
+  "all_findings_completeness": "failed as expected: two external dependencies and two wording/convention issues"
+}

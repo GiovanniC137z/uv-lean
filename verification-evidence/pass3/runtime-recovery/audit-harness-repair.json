@@ -1,0 +1,45 @@
+{
+  "repair": "Split complete source-membership inventory into bounded run_cmd blocks to avoid code-generator recursion depth exhaustion.",
+  "chunk_size_limit": 256,
+  "chunk_count": 16,
+  "source_theorem_count": 4014,
+  "all_names_checked_exactly_once": true,
+  "namespace_and_transitive_axiom_traversal_unchanged": true,
+  "new_proof_module_hashes_unchanged": true,
+  "root_proof_gates": "passed",
+  "final_root_build_record": {
+    "name": "root-build",
+    "command": [
+      "lake",
+      "build"
+    ],
+    "directory": ".",
+    "started_at_utc": "2026-12-02T05:04:28.822173+00:00",
+    "expected_exit_code": 0,
+    "log": "verification-evidence/pass3/root-build.log",
+    "exit_code": 0,
+    "elapsed_seconds": 24.966,
+    "finished_at_utc": "2026-12-02T05:04:53.790427+00:00",
+    "log_sha256": "a75de210a1dcb44f86e233c332bae2cddc1edcd3c44854a3c2b7bee8b143e9e5"
+  },
+  "final_independent_audit_record": {
+    "name": "root-axiom-audit-command",
+    "command": [
+      "python3",
+      "scripts/audit.py"
+    ],
+    "directory": ".",
+    "started_at_utc": "2026-12-02T05:04:53.810543+00:00",
+    "expected_exit_code": 0,
+    "log": "verification-evidence/pass3/root-axiom-audit-command.log",
+    "exit_code": 0,
+    "elapsed_seconds": 18.322,
+    "finished_at_utc": "2026-12-02T05:05:12.149925+00:00",
+    "log_sha256": "b9be4fdac1491e179b21f1b79676aca160df7a215d719abebe76ec35479faaca"
+  },
+  "audit_sources_sha256": {
+    "scripts/audit.py": "eaf044e0934fe466a9f580617d071d072d256749ee15d0f82b9a4c03cec8e7d7",
+    "UVAudit.lean": "8cd3e4803af8ef8350dc6a9e12fe7e576e116e40884e0e735dd29c135320f5a2"
+  },
+  "original_failed_attempt": "root-build-initial-audit-recursion-failure.json"
+}

@@ -1,0 +1,550 @@
+✔ [3087/3089] Built UV.Carrier (12s)
+✔ [3088/3148] Built UV.Kernel (9.1s)
+✔ [3160/3165] Built UV.Grouped (4.4s)
+✔ [3161/3165] Built UV.Convergence (7.5s)
+✔ [3162/3165] Built UV.RealDegree (9.1s)
+✔ [3163/3165] Built UV.Application (6.0s)
+✔ [3164/3196] Built UV.Routing (4.4s)
+ℹ [3187/3196] Built UV.KernelMeasure (12s)
+info: UV/KernelMeasure.lean:91:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/KernelMeasure.lean:215:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3188/3206] Built UV.Forest (9.2s)
+ℹ [3190/3206] Built UV.Obstructions (45s)
+info: UV/Obstructions.lean:54:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3191/3206] Built UV.Response (41s)
+✔ [3192/3206] Built UV.GlobalConvergence (22s)
+✔ [3194/3206] Built UV.Gap (3.5s)
+✔ [3195/3206] Built UV.SubordinationChange (4.0s)
+✔ [3196/3206] Built UV.SubordinationTilt (176s)
+✔ [3198/3207] Built UV.PolynomialRouting (158s)
+✔ [3199/3207] Built UV.AnalyticScalar (66s)
+✔ [3201/3207] Built UV.Subordination (11s)
+✔ [3202/3207] Built UV.SchwingerEnvelope (16s)
+✔ [3204/3207] Built UV.HeatMeasure (4.3s)
+✔ [3205/3207] Built UV.CarrierStructure (11s)
+✔ [3206/3233] Built UV.JointMajorant (4.6s)
+✔ [3227/3233] Built UV.MomentRecurrence (18s)
+✔ [3231/3244] Built UV.BesselMoments (40s)
+✔ [3234/3247] Built UV.ReflectionPositivity (9.5s)
+✔ [3237/3247] Built UV.FieldRedefinitionAlgebra (20s)
+✔ [3238/3247] Built UV.RankMinor (57s)
+✔ [3240/3248] Built UV.DepthMonotonicity (19s)
+✔ [3241/3248] Built UV.FieldRedefinition (60s)
+✔ [3242/3248] Built UV.GlobalAssembly (18s)
+✔ [3243/3248] Built UV.DepthAsymptotics (43s)
+✔ [3244/3248] Built UV.KernelCounterexampleComplex (32s)
+✔ [3246/3250] Built UV.FiniteOrders (15s)
+✔ [3247/3263] Built UV.KernelCounterexample (30s)
+✔ [3259/3271] Built UV.DerivativeMeasurability (201s)
+✔ [3261/3273] Built UV.Holomorphy (9.6s)
+✔ [3264/3273] Built UV.SelectedTail (10s)
+✔ [3265/3273] Built UV.ResidualCoercivity (15s)
+✔ [3266/3274] Built UV.SmoothReflection (6.7s)
+✔ [3269/3274] Built UV.OQEDGraph (31s)
+✔ [3271/3274] Built UV.PoleCertificates (34s)
+✔ [3272/3284] Built UV.CliffordWard (241s)
+✔ [3273/3284] Built UV.ContourExchange (164s)
+ℹ [3275/3284] Built UV.ExponentialTail (183s)
+info: UV/ExponentialTail.lean:112:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3276/3284] Built UV.MassiveNeighbourhood (149s)
+✔ [3277/3284] Built UV.SourceCovariance (5.3s)
+✔ [3278/3284] Built UV.ScalarRotation (7.3s)
+✔ [3279/3284] Built UV.WardGrowth (7.7s)
+✔ [3280/3284] Built UV.GroupedHolomorphy (4.0s)
+✔ [3282/3284] Built UV.PolydiscBudget (7.1s)
+✔ [3283/3306] Built UV.PhysicalResidue (5.2s)
+✔ [3308/3320] Built UV.PrincipalSqrt (4.2s)
+✔ [3309/3320] Built UV.RealBoxIdentity (3.5s)
+✔ [3310/3320] Built UV.ScalarGaussian (4.2s)
+✔ [3312/3320] Built UV.CliffordContact (182s)
+✔ [3313/3326] Built UV.EvenDescent (38s)
+✔ [3316/3332] Built UV.ScalarTube (35s)
+✔ [3317/3332] Built UV.GraphDomainResponse (12s)
+✔ [3319/3332] Built UV.TwoLoopLines (7.4s)
+✔ [3323/3332] Built UV.GaussianRemainder (9.5s)
+✔ [3326/3333] Built UV.InverseDenominator (35s)
+✔ [3327/3333] Built UV.AlternatingExp (49s)
+✔ [3328/3333] Built UV.TwoLoopCertificate (35s)
+✔ [3329/3333] Built UV.BRST (17s)
+✔ [3331/3335] Built UV.PositiveLaplace (7.0s)
+✔ [3333/3357] Built UV.ScalarLaplace (9.3s)
+✔ [3339/3357] Built UV.FeynmanTime (4.8s)
+✔ [3340/3357] Built UV.CentralDifference (5.3s)
+✔ [3341/3357] Built UV.FixedTransfer (11s)
+✔ [3342/3357] Built UV.Frullani (3.7s)
+✔ [3343/3357] Built UV.StandardBubble (4.9s)
+✔ [3344/3357] Built UV.GeneralContact (10s)
+✔ [3346/3357] Built UV.PoissonTail (9.7s)
+✔ [3348/3357] Built UV.WardCommonCutoff (26s)
+✔ [3349/3357] Built UV.ScalarSubtraction (15s)
+✔ [3350/3357] Built UV.GaussianDecomposition (10s)
+✔ [3354/3364] Built UV.SixthDifference (5.7s)
+✔ [3357/3365] Built UV.ExponentialIntegral (7.3s)
+✔ [3360/3367] Built UV.ScalarFinitePart (13s)
+✔ [3365/3376] Built UV.HeatFourier (6.1s)
+✔ [3385/3391] Built UV.StableMomentThreshold (9.5s)
+✔ [3394/3399] Built UV.StableMoments (9.2s)
+✔ [3396/3413] Built UV.CoordinateSquareFourier (7.0s)
+✔ [3409/3422] Built UV.LogPotential (4.6s)
+✔ [3411/3422] Built UV.RadialAveraging (6.4s)
+✔ [3412/3422] Built UV.QEDTail (7.8s)
+✔ [3413/3422] Built UV.LegendreBRST (8.0s)
+✔ [3414/3422] Built UV.MatrixAdjugate (3.7s)
+ℹ [3415/3422] Built UV.GaussianBoundaryGrowth (6.1s)
+info: UV/GaussianBoundaryGrowth.lean:155:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3417/3422] Built UV.MatrixPole (6.3s)
+✔ [3418/3422] Built UV.StandardBoundaryBound (13s)
+✔ [3419/3422] Built UV.L2Correlation (10s)
+✔ [3420/3422] Built UV.GaussianGrowthCorollary (4.9s)
+✔ [3421/3448] Built UV.GeneralQED (42s)
+✔ [3462/3478] Built UV.StableGreen (10s)
+✔ [3463/3478] Built UV.StablePoisson (7.8s)
+✔ [3465/3478] Built UV.DiskZeroCount (4.8s)
+✔ [3466/3478] Built UV.ParameterCircle (3.9s)
+✔ [3469/3487] Built UV.MatrixPencilAnalytic (3.0s)
+✔ [3470/3487] Built UV.StableConvolutionRegularity (3.7s)
+✔ [3471/3487] Built UV.StableCovariance (6.4s)
+✔ [3472/3487] Built UV.ContourResidue (6.3s)
+✔ [3473/3487] Built UV.DiskHomotopy (2.0s)
+✔ [3474/3487] Built UV.DiskRootFamily (3.5s)
+✔ [3476/3487] Built UV.QEDConvolution (4.3s)
+✔ [3477/3487] Built UV.BernsteinContourHomotopy (3.5s)
+✔ [3479/3487] Built UV.BernsteinContourTensor (4.8s)
+✔ [3480/3487] Built UV.StableNonanalytic (10s)
+✔ [3482/3487] Built UV.BernsteinContourBoundary (15s)
+✔ [3483/3487] Built UV.SourceOperators (60s)
+✔ [3484/3487] Built UV.FinitePole (13s)
+✔ [3485/3487] Built UV.MatrixPencilCount (6.9s)
+✔ [3486/3487] Built UV.PoleFamily (5.1s)
+✔ [3505/3508] Built UV.SimplyConnectedContourFilling (2.8s)
+✔ [3506/3511] Built UV.JordanCauchyHomotopy (16s)
+✔ [3507/3537] Built UV.JordanHolomorphicHomotopy (5.6s)
+✔ [3515/3537] Built UV.JordanResidueAnalytic (4.3s)
+✔ [3517/3537] Built UV.MatrixObservableNeumannError (5.0s)
+✔ [3519/3537] Built UV.JordanResiduePrimitive (4.9s)
+✔ [3520/3537] Built UV.RectifiableContourParameter (3.3s)
+✔ [3521/3537] Built UV.JordanResidueWinding (6.2s)
+✔ [3522/3538] Built UV.LipschitzFTC (8.2s)
+✔ [3523/3542] Built UV.RectifiableArcLength (3.4s)
+✔ [3524/3542] Built UV.JordanResidueLiftConstruction (6.1s)
+✔ [3525/3542] Built UV.JordanResidueFormula (4.9s)
+✔ [3526/3554] Built UV.RectifiableContourIntegral (6.7s)
+✔ [3529/3554] Built UV.JordanResidueCertificate (5.5s)
+✔ [3530/3554] Built UV.RectifiableArcPath (5.5s)
+✔ [3531/3554] Built UV.RectifiableContourPrimitive (6.3s)
+✔ [3532/3554] Built UV.WeakFunctionalIntegral (4.4s)
+✔ [3534/3555] Built UV.ContinuumLegendre (7.3s)
+✔ [3535/3555] Built UV.RectifiableContourConvergence (7.6s)
+✔ [3537/3555] Built UV.ContinuumLegendreWeak (18s)
+✔ [3539/3555] Built UV.RectifiableCauchyHomotopy (27s)
+✔ [3542/3558] Built UV.ContinuumLegendreAdmission (31s)
+✔ [3543/3559] Built UV.RectifiableContourWinding (8.0s)
+✔ [3544/3559] Built UV.SimplyConnectedContourCauchy (3.7s)
+✔ [3545/3559] Built UV.ContinuumLegendreST (5.5s)
+✔ [3546/3559] Built UV.FormalBRST (6.7s)
+✔ [3549/3570] Built UV.CertifiedRectifiableResidue (5.9s)
+✔ [3550/3570] Built UV.FormalBRSTLog (23s)
+✔ [3551/3570] Built UV.FormalBRSTHierarchy (56s)
+✔ [3553/3570] Built UV.CertifiedMatrixContourResidue (6.1s)
+✔ [3555/3570] Built UV.ContinuumLegendreWard (6.5s)
+✔ [3556/3570] Built UV.RectifiableContourOrientation (22s)
+✔ [3557/3571] Built UV.ContinuumBVAction (27s)
+✔ [3558/3576] Built UV.CompletedGraphAction (6.5s)
+✔ [3560/3576] Built UV.CertifiedObservableContourError (6.9s)
+✔ [3562/3594] Built UV.ConditionalST (5.2s)
+✔ [3570/3594] Built UV.UnboundedSourceInverse (15s)
+✔ [3571/3594] Built UV.UnboundedSourceResolvent (5.4s)
+✔ [3572/3602] Built UV.FormalBRSTTopology (4.7s)
+✔ [3574/3602] Built UV.UnboundedSourceCommute (12s)
+✔ [3575/3602] Built UV.UnboundedSource (9.3s)
+✔ [3576/3602] Built UV.WeakProfileBracket (15s)
+✔ [3578/3602] Built UV.RadialRankOneNorm (8.4s)
+✔ [3579/3602] Built UV.RemainingContactExample (7.4s)
+✔ [3580/3615] Built UV.RemainingRadialIntegral (8.0s)
+✔ [3581/3615] Built UV.UnboundedSourceCutCore (6.6s)
+✔ [3582/3615] Built UV.UnboundedSourceAbstract (12s)
+✔ [3583/3615] Built UV.UnboundedSourceProjection (7.3s)
+✔ [3584/3670] Built UV.UnboundedSourceCore (5.0s)
+✔ [3585/3670] Built UV.WeakFormalIntegral (6.8s)
+✔ [3588/3670] Built UV.RemainingResidualCertificate (5.1s)
+✔ [3589/3670] Built UV.RemainingSpectralObstruction (3.8s)
+✔ [3590/3670] Built UV.AdditionalActualMomentEnvelope (5.9s)
+✔ [3591/3670] Built UV.AdditionalBRSTAlgebra (4.4s)
+✔ [3592/3670] Built UV.AdditionalCarrierCalculus (4.4s)
+✔ [3593/3673] Built UV.AdditionalEndpointMeasure (4.1s)
+✔ [3594/3673] Built UV.UnboundedSourceDomain (2.0s)
+✔ [3595/3673] Built UV.UnboundedSourceSpectral (3.7s)
+✔ [3596/3673] Built UV.UnboundedSourceGraphCore (5.2s)
+✔ [3597/3673] Built UV.UnboundedSourcePVM (4.2s)
+✔ [3599/3673] Built UV.AdditionalMomentPower (3.9s)
+✔ [3600/3673] Built UV.ContourMeshCertificate (6.5s)
+ℹ [3601/3673] Built UV.PowerKernelMeasure (4.8s)
+info: UV/PowerKernelMeasure.lean:177:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/PowerKernelMeasure.lean:248:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3602/3673] Built UV.FeynmanParameterIdentity (3.0s)
+✔ [3603/3673] Built UV.FiniteHeatMixture (3.8s)
+ℹ [3604/3673] Built UV.LaplaceMellinMoments (4.1s)
+info: UV/LaplaceMellinMoments.lean:76:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3605/3673] Built UV.LocalLaurentInverse (3.3s)
+✔ [3606/3673] Built UV.MasslessBranchExpansion (3.1s)
+✔ [3607/3673] Built UV.MatrixJacobi (3.7s)
+✔ [3608/3673] Built UV.MatrixNullVectors (3.3s)
+✔ [3609/3673] Built UV.PhysicalOpticalIdentity (4.2s)
+✔ [3610/3673] Built UV.RadialEndpointExpansion (6.0s)
+ℹ [3611/3673] Built UV.SpectralVolumeCertificate (11s)
+info: UV/SpectralVolumeCertificate.lean:102:10: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3612/3673] Built UV.AdmittedPoleDerivative (4.9s)
+✔ [3613/3673] Built UV.AdditiveSelectedMajorant (5.5s)
+✔ [3614/3673] Built UV.LocalPlemelj (4.6s)
+✔ [3615/3673] Built UV.OrthogonalTensorClassification (4.6s)
+✔ [3616/3673] Built UV.RealAnalyticComplexGerm (4.4s)
+✔ [3617/3673] Built UV.AngularContactNecessity (4.3s)
+✔ [3618/3673] Built UV.WeightedQuadraticCompletion (4.4s)
+✔ [3619/3673] Built UV.GeneralRadialGaussian (5.4s)
+✔ [3620/3673] Built UV.AuxiliaryGaussianSquare (4.1s)
+✔ [3621/3673] Built UV.BackgroundFunctionalWard (3.6s)
+✔ [3622/3673] Built UV.KernelRayRefinements (3.9s)
+✔ [3623/3673] Built UV.BerezinianOrientation (3.5s)
+✔ [3624/3673] Built UV.ClassicalBVIdentity (3.4s)
+✔ [3625/3673] Built UV.NielsenCoefficient (4.7s)
+✔ [3626/3673] Built UV.CanonicalWardContraction (4.2s)
+✔ [3627/3673] Built UV.CliffordLateTraceIdentities (10s)
+✔ [3628/3673] Built UV.LocalDiskRouche (3.8s)
+✔ [3629/3673] Built UV.ContinuumFormalST (6.2s)
+✔ [3630/3673] Built UV.OperatorComponentIntegrability (3.9s)
+✔ [3632/3673] Built UV.ConcreteGaugeBRST (5.1s)
+✔ [3634/3673] Built UV.UnboundedSourceNormalization (4.1s)
+✔ [3635/3673] Built UV.UnboundedSourceTransport (4.7s)
+✔ [3636/3673] Built UV.UnboundedSourceBorel (3.8s)
+✔ [3637/3673] Built UV.AdditionalLockedGeometry (4.2s)
+✔ [3638/3673] Built UV.EffectiveRadialEndpoints (3.7s)
+✔ [3639/3673] Built UV.KernelPowerIntegral (4.4s)
+✔ [3640/3673] Built UV.MatrixTraceContour (3.5s)
+✔ [3641/3673] Built UV.MatrixNullPole (5.6s)
+✔ [3642/3673] Built UV.LocalPlemeljMultipliers (4.1s)
+✔ [3643/3673] Built UV.EuclideanTransverseTensor (4.1s)
+✔ [3644/3673] Built UV.PositiveMatrixGaussian (5.9s)
+✔ [3645/3673] Built UV.BallChiuIdentity (4.4s)
+✔ [3646/3673] Built UV.ContinuumNielsenCoefficient (4.4s)
+✔ [3647/3673] Built UV.CompactAnalyticZeroCount (3.1s)
+✔ [3648/3673] Built UV.CompletedGraphST (7.0s)
+✔ [3649/3673] Built UV.RemainingSpatialReflection (5.9s)
+✔ [3650/3673] Built UV.RemainingContactNorm (6.0s)
+✔ [3651/3674] Built UV.GrassmannBerezinIntegral (4.4s)
+✔ [3652/3674] Built UV.BackgroundKernelCovariance (3.6s)
+✔ [3653/3674] Built UV.UnboundedSourceResolution (4.0s)
+✔ [3654/3674] Built UV.AdditionalRadialScaling (3.2s)
+✔ [3655/3674] Built UV.AnalyticShellBounds (3.5s)
+✔ [3656/3674] Built UV.AnalyticTransverseExtension (4.7s)
+✔ [3657/3674] Built UV.AuxiliaryGaussianDeterminant (4.3s)
+✔ [3658/3674] Built UV.CanonicalBVNilpotence (4.2s)
+✔ [3659/3674] Built UV.CompactZeroCountStability (3.2s)
+✔ [3660/3674] Built UV.SpatialHeatIntegrability (4.0s)
+✔ [3661/3674] Built UV.SpatialFourierPairing (6.9s)
+✔ [3662/3676] Built UV.RemainingMasslessSpatialReflection (5.1s)
+✔ [3663/3676] Built UV.RemainingContactSource (4.7s)
+✔ [3664/3676] Built UV.CommutativeBlockBerezin (2.2s)
+✔ [3666/3676] Built UV.UnboundedSourceCutDomains (5.2s)
+✔ [3667/3676] Built UV.AnalyticShellResolvent (4.3s)
+✔ [3668/3676] Built UV.AuxiliaryGaussianFourier (8.9s)
+✔ [3669/3676] Built UV.CompactRootContinuation (2.0s)
+✔ [3671/3677] Built UV.PhysicalHeatFullReflection (4.7s)
+✔ [3672/3680] Built UV.UnboundedSourceOperational (7.0s)
+✔ [3673/3680] Built UV.AuxiliaryGaussianFinite (3.9s)
+✔ [3674/3693] Built UV.CommonBaselineContinuation (5.1s)
+✔ [3680/3773] Built UV.EuclideanMatrixBlocks (4.1s)
+✔ [3681/3773] Built UV.PositiveMatrixPolynomialGaussian (7.2s)
+✔ [3682/3773] Built UV.RectangularCauchyBinet (5.1s)
+✔ [3683/3773] Built UV.ComparisonNumerators (6.5s)
+✔ [3684/3773] Built UV.WardLocalIntegrability (4.4s)
+✔ [3685/3773] Built UV.CompleteCarrierLines (4.9s)
+✔ [3686/3773] Built UV.ComplexExponentialIntegral (4.6s)
+ℹ [3687/3773] Built UV.GaussianWidthRepresentation (5.4s)
+info: UV/GaussianWidthRepresentation.lean:184:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3688/3773] Built UV.ContinuumClassicalBV (3.7s)
+✔ [3689/3773] Built UV.ContinuumBVNilpotence (3.8s)
+✔ [3690/3773] Built UV.ContinuumBackgroundWard (3.6s)
+✔ [3691/3773] Built UV.ContinuumOpticalResolution (3.7s)
+✔ [3692/3773] Built UV.ContourCounterexamples (3.6s)
+✔ [3693/3773] Built UV.CoordinateHeatCovariance (7.0s)
+✔ [3694/3773] Built UV.CovariantQuadraticCoefficient (2.7s)
+✔ [3695/3773] Built UV.CubicOddTaylor (4.3s)
+✔ [3696/3773] Built UV.StableDirectedBoundary (4.8s)
+✔ [3697/3773] Built UV.ScalarParameterTonelli (6.0s)
+✔ [3698/3773] Built UV.SchwingerParameterIntegral (4.6s)
+✔ [3699/3773] Built UV.RadialErrorFunction (4.0s)
+✔ [3700/3773] Built UV.EndpointModeCounterexample (5.9s)
+✔ [3701/3773] Built UV.EndpointMomentDivergence (3.6s)
+✔ [3702/3773] Built UV.EndpointNonholomorphy (3.7s)
+✔ [3703/3773] Built UV.ExactSchwingerLineMoment (4.7s)
+✔ [3704/3773] Built UV.ExponentialNaturalMoments (3.1s)
+✔ [3705/3773] Built UV.FiniteExteriorNilpotence (5.6s)
+✔ [3706/3773] Built UV.GradedExponentialVariation (3.8s)
+✔ [3707/3773] Built UV.GradedLorentzianReality (8.6s)
+✔ [3708/3773] Built UV.FiniteGrassmannNorm (3.7s)
+✔ [3709/3773] Built UV.KernelSupportOperations (3.9s)
+✔ [3710/3773] Built UV.FlatGaugeQuadratic (5.0s)
+✔ [3711/3773] Built UV.FourierLockingCoordinates (5.9s)
+✔ [3712/3773] Built UV.SchwartzMarginal (4.4s)
+✔ [3713/3773] Built UV.FractionalLaplaceKernel (5.0s)
+ℹ [3714/3793] Built UV.GaussianZeroEvaluation (5.5s)
+info: UV/GaussianZeroEvaluation.lean:35:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/GaussianZeroEvaluation.lean:120:16: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3716/3793] Built UV.WardLaplaceDerivative (4.7s)
+info: UV/WardLaplaceDerivative.lean:61:33: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3717/3793] Built UV.QuadraticExponentialDerivatives (2.0s)
+✔ [3718/3793] Built UV.WardWeightedTranslation (5.3s)
+✔ [3719/3793] Built UV.GeneralSoftWard (5.8s)
+✔ [3721/3793] Built UV.GeneralStableBranchObstruction (4.0s)
+✔ [3722/3793] Built UV.WeightedBasisMixture (3.9s)
+ℹ [3723/3793] Built UV.ComparisonInfrared (6.9s)
+info: UV/ComparisonInfrared.lean:156:34: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3724/3793] Built UV.WardFiniteBalls (4.0s)
+✔ [3725/3793] Built UV.CompletedCharacterReconstruction (5.1s)
+✔ [3726/3793] Built UV.ComplexExponentialIntegralHalfPlane (5.3s)
+✔ [3727/3793] Built UV.ContinuumBVGenerators (3.4s)
+✔ [3728/3793] Built UV.CoordinateTemperedMultiplier (5.8s)
+✔ [3729/3793] Built UV.CubicRayTaylor (2.0s)
+✔ [3730/3793] Built UV.GaussianExactDiscontinuity (5.1s)
+✔ [3731/3793] Built UV.StableBranchNonmeromorphic (3.8s)
+✔ [3732/3793] Built UV.DirectedHeatGrowth (3.3s)
+✔ [3733/3793] Built UV.ScaledScalarParameters (3.7s)
+✔ [3734/3793] Built UV.EffectiveBlockSchwinger (4.2s)
+✔ [3735/3793] Built UV.GradedLogarithmVariation (4.4s)
+✔ [3736/3793] Built UV.FiniteHeatNonrational (3.8s)
+✔ [3737/3793] Built UV.FourierLockingDistribution (4.9s)
+ℹ [3738/3793] Built UV.GaussianZeroAsymptotics (5.3s)
+info: UV/GaussianZeroAsymptotics.lean:100:68: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/GaussianZeroAsymptotics.lean:100:68: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3739/3793] Built UV.PolynomialStieltjesBounds (5.9s)
+✔ [3741/3793] Built UV.StableMeasureSupportGap (3.9s)
+✔ [3742/3793] Built UV.StablePositiveMomentRange (3.0s)
+✔ [3743/3793] Built UV.GeometricKernelTable (4.3s)
+✔ [3744/3793] Built UV.GradedCotangentLift (3.8s)
+✔ [3745/3793] Built UV.GradedLieBRST (5.6s)
+ℹ [3746/3793] Built UV.HeatTimeQuarticRemainder (4.5s)
+info: UV/HeatTimeQuarticRemainder.lean:104:26: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3747/3793] Built UV.JointKernelDividedDifference (5.3s)
+✔ [3748/3793] Built UV.KernelInterpolation (3.9s)
+✔ [3749/3794] Built UV.ScalarLineWidth (3.8s)
+✔ [3751/3794] Built UV.MasslessWardCommonCutoff (6.2s)
+✔ [3752/3795] Built UV.WeightedFourGaussian (6.5s)
+✔ [3753/3795] Built UV.WeightedRoutingSpectralBound (6.9s)
+✔ [3754/3795] Built UV.ComparisonGraphs (7.0s)
+✔ [3755/3795] Built UV.WardBallBoundaryBound (8.0s)
+✔ [3756/3795] Built UV.CoordinateLocalIntegrability (6.7s)
+✔ [3757/3795] Built UV.CoordinateFourierDistribution (7.4s)
+✔ [3758/3795] Built UV.GaussianE1Representation (4.0s)
+ℹ [3759/3795] Built UV.ElectronShellBranch (5.5s)
+info: UV/ElectronShellBranch.lean:81:2: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3760/3795] Built UV.LaplaceMeanValueTail (9.1s)
+✔ [3761/3795] Built UV.EarlyDisplayedFormulaClosures (10s)
+✔ [3762/3795] Built UV.FiniteExteriorLogarithm (16s)
+✔ [3763/3795] Built UV.FourierLockingTempered (5.8s)
+✔ [3764/3795] Built UV.GaussianNumericalCertificate (15s)
+✔ [3765/3795] Built UV.NonnegativeCompoundPoisson (5.6s)
+✔ [3766/3795] Built UV.StableExponentialDivergence (3.0s)
+✔ [3767/3795] Built UV.GradedCotangentCoefficients (6.0s)
+✔ [3768/3795] Built UV.ScalarWidthPair (5.8s)
+✔ [3770/3795] Built UV.CompactProbabilityLimit (6.2s)
+✔ [3772/3796] Built UV.WeightedParameterMajorant (5.9s)
+✔ [3773/3796] Built UV.WardBoundaryDecay (5.1s)
+✔ [3774/3796] Built UV.CoordinateOrdinaryDistributionBridge (6.4s)
+✔ [3775/3796] Built UV.CoordinateWeakHeatIdentity (9.4s)
+✔ [3776/3796] Built UV.GaussianE1Uniform (6.0s)
+✔ [3777/3796] Built UV.StableLevyTruncations (4.6s)
+✔ [3778/3796] Built UV.WidthExponentialFubini (5.6s)
+✔ [3779/3796] Built UV.NonnegativeLaplaceLimit (4.5s)
+✔ [3780/3797] Built UV.WeightedGaussianParameter (3.0s)
+✔ [3782/3797] Built UV.WardDerivativeIntegration (5.6s)
+✔ [3783/3797] Built UV.CoordinateLineAverage (7.2s)
+✔ [3784/3797] Built UV.GaussianDirectedE1Boundary (4.7s)
+✔ [3785/3797] Built UV.LaplaceDerivativeSquares (5.2s)
+✔ [3786/3797] Built UV.GeneralStableLaw (5.6s)
+✔ [3787/3797] Built UV.CompactWeightedGaussian (5.5s)
+✔ [3789/3797] Built UV.WardLinearCoefficient (8.9s)
+✔ [3790/3797] Built UV.GaussianWardCoefficient (8.1s)
+✔ [3791/3797] Built UV.GaussianFullRealBoundary (6.3s)
+✔ [3792/3800] Built UV.ExponentialIntegralDirectedJump (4.7s)
+✔ [3793/3800] Built UV.WardRayCubicRemainder (6.2s)
+✔ [3794/3802] Built UV.WardMomentumDerivative (4.6s)
+✔ [3795/3880] Built UV.GaussianWardMajorant (8.6s)
+✔ [3799/3882] Built UV.GaussianWardViolation (4.4s)
+ℹ [3801/3882] Built UV.LocalNumeratorJump (7.8s)
+info: UV/LocalNumeratorJump.lean:46:2: Try this:
+  abel_nf
+✔ [3802/3882] Built UV.LocalPrincipalValue (6.6s)
+✔ [3803/3882] Built UV.RegulatedDiracIdentity (5.7s)
+✔ [3804/3882] Built UV.MassiveProfileBranchObstruction (4.1s)
+✔ [3805/3882] Built UV.MasslessMultiplierCounterexample (4.8s)
+✔ [3806/3882] Built UV.MasslessTensorLocal (6.3s)
+✔ [3807/3882] Built UV.MixedBerezinChangeOfVariables (4.8s)
+✔ [3808/3882] Built UV.NondecayingQEDFactor (9.6s)
+✔ [3809/3882] Built UV.NormalizedDirectedBubble (6.9s)
+✔ [3810/3882] Built UV.OQEDBRSTAssembly (5.2s)
+✔ [3811/3882] Built UV.OQEDUniformDisplayBounds (7.1s)
+✔ [3812/3882] Built UV.TwoBodyEnergyGeometry (21s)
+✔ [3813/3882] Built UV.TwoDimensionalRadialMeasure (4.5s)
+✔ [3814/3882] Built UV.PhysicalSourceScaling (5.3s)
+✔ [3815/3882] Built UV.PhysicalGradedReality (5.0s)
+✔ [3816/3882] Built UV.PolynomialScalarTube (4.9s)
+✔ [3817/3882] Built UV.PositiveMomentVariance (4.4s)
+✔ [3818/3882] Built UV.PowerProfileQED (4.5s)
+✔ [3819/3882] Built UV.PowerKernelContinuation (5.1s)
+✔ [3820/3882] Built UV.QEDReferenceBoundary (5.3s)
+✔ [3821/3882] Built UV.RadialGaussianTaylor (5.0s)
+✔ [3822/3882] Built UV.ReducedSlavnovTaylor (4.6s)
+✔ [3823/3882] Built UV.RegulatedSlavnovTaylor (6.1s)
+✔ [3824/3882] Built UV.ResponseRefinements (4.9s)
+✔ [3825/3882] Built UV.ScalarRadialDerivatives (4.3s)
+✔ [3826/3882] Built UV.ScalarDisplayClosures (4.1s)
+✔ [3827/3882] Built UV.ScalarRadialTail (4.8s)
+✔ [3828/3882] Built UV.SchwingerTauEnvelope (6.2s)
+✔ [3829/3882] Built UV.SharpGaussianNumerator (4.5s)
+✔ [3830/3882] Built UV.SignedIdentityRouting (3.5s)
+✔ [3831/3882] Built UV.StableEndpointPointMass (5.1s)
+✔ [3832/3882] Built UV.StableRotatedBranch (4.4s)
+✔ [3833/3882] Built UV.StableHalfWardOrigin (4.6s)
+✔ [3834/3882] Built UV.StandardBubbleClosedBoundary (4.0s)
+✔ [3835/3882] Built UV.TwoLoopDecay (8.5s)
+✔ [3836/3882] Built UV.WardRadialExhaustion (9.4s)
+✔ [3837/3882] Built UV.WardCubicRemainder (4.6s)
+✔ [3839/3882] Built UV.WardQuadraticCertificate (6.2s)
+✔ [3840/3882] Built UV.LorentzCurrentTrace (4.8s)
+✔ [3841/3882] Built UV.TwoBodyAxialPhaseSpace (5.2s)
+✔ [3842/3882] Built UV.OrderedSourceInsertions (3.8s)
+✔ [3843/3882] Built UV.PowerWardSplit (7.2s)
+✔ [3844/3882] Built UV.PowerKernelBranch (5.0s)
+✔ [3845/3882] Built UV.QEDReferenceJump (5.0s)
+✔ [3846/3882] Built UV.RadialNumericalCertificates (18s)
+✔ [3847/3882] Built UV.ScalarDerivativeCoefficients (4.9s)
+✔ [3848/3882] Built UV.ScalarTubeTailBound (4.0s)
+✔ [3849/3882] Built UV.TauEnvelopeIntegrability (4.2s)
+✔ [3850/3882] Built UV.StableLocalDiscontinuity (4.6s)
+✔ [3851/3882] Built UV.WardBallAsymptotics (5.3s)
+✔ [3852/3882] Built UV.WardSmallQFormula (3.9s)
+✔ [3853/3882] Built UV.WardQuadraticReduction (4.7s)
+✔ [3854/3882] Built UV.WardTwoNumericalCertificate (36s)
+✔ [3855/3882] Built UV.WardOneNumericalCertificate (7.3s)
+✔ [3856/3882] Built UV.WardZeroNumericalCertificate (7.0s)
+✔ [3859/3882] Built UV.WardHalfNumericalCertificate (5.0s)
+✔ [3860/3882] Built UV.QEDOnShellCurrent (3.7s)
+✔ [3861/3882] Built UV.LorentzOrientation (3.9s)
+✔ [3862/3882] Built UV.TwoBodyPhaseSpaceBounds (3.7s)
+✔ [3863/3882] Built UV.TwoBodySpatialPhaseSpace (4.3s)
+✔ [3864/3882] Built UV.PowerBubble (6.6s)
+✔ [3865/3882] Built UV.QEDReferenceSpacelike (4.7s)
+✔ [3866/3882] Built UV.ScalarZerothRadialCoefficient (5.6s)
+✔ [3867/3882] Built UV.ScalarMomentumHessian (11s)
+✔ [3868/3882] Built UV.StableGlobalRim (5.6s)
+✔ [3870/3882] Built UV.WardNumericalBenchmarks (11s)
+✔ [3871/3882] Built UV.QEDPhaseSpaceSpectrum (6.6s)
+✔ [3872/3882] Built UV.TwoBodyRestFrameRadial (4.1s)
+✔ [3873/3882] Built UV.OrientedTwoBodyPhaseSpace (3.0s)
+✔ [3875/3882] Built UV.StableGlobalDiscontinuity (3.8s)
+✔ [3876/3882] Built UV.QEDFullSpectralAxis (3.4s)
+✔ [3877/3882] Built UV.ObserverTwoBodyPhaseSpace (3.0s)
+✔ [3878/3882] Built UV.LateAnalyticDisplayClosures (13s)
+✔ [3879/3882] Built UV (4.3s)
+✖ [3881/3882] Building UVAudit (12s)
+trace: .> LEAN_PATH=/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/Cli/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/batteries/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/Qq/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/aesop/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/proofwidgets/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/importGraph/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/LeanSearchClient/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/plausible/.lake/build/lib/lean:/workspace/library-files/uv-proof-runtime-22b724c46401/packages/root/mathlib/.lake/build/lib/lean:/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean /workspace/scratch/22b724c46401/tooling/serialized-lean-4.24.0/bin/lean /workspace/scratch/22b724c46401/work/uv-lean-main/UVAudit.lean -o /workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UVAudit.olean -i /workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UVAudit.ilean -c /workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UVAudit.c --setup /workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UVAudit.setup.json --json
+error: UVAudit.lean:7:0: (interpreter) unknown declaration '_eval'
+error: UVAudit.lean:7:0: maximum recursion depth reached in the code generator
+function inline stack:
+inferInstance
+info: UVAudit.lean:15:0: UV namespace audit passed: 8380 declarations
+info: UVAudit.lean:15:0: UV transitive axioms: [propext, Quot.sound, Classical.choice]
+error: Lean exited with code 1
+Some required targets logged failures:
+- UVAudit
+error: build failed

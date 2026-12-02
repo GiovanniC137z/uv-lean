@@ -1,0 +1,724 @@
+{
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "named_mathematical_results_reviewed": 45,
+  "necessary_downgrades": [],
+  "reviews": [
+    {
+      "label": "prop:free-source-normalization",
+      "source_line": 725,
+      "status": "verified",
+      "lean": [
+        "UV.normalized_spectral_covariance",
+        "UV.mixed_source_spectral_covariance_integrand",
+        "UV.mixed_source_amputation",
+        "UV.fieldDamping_endpoint_cancellation",
+        "UV.free_source_normalization_spectral_cut",
+        "UV.free_source_normalization_hilbert_block",
+        "UV.free_source_normalization_smeared",
+        "UV.sourceOperator_mixed_amputation_eq_one_iff",
+        "UV.sourceHilbertNormalizer_selfAdjoint",
+        "UV.sourceResolution_strong_commutes_graph",
+        "UV.source_jointCore_kinetic_domain",
+        "UV.source_jointCore_covariance_domain",
+        "UV.source_jointCore_normalizer_domain",
+        "UV.sourcePVM_jointCore_dense",
+        "UV.source_spectral_common_graphCore",
+        "UV.source_spectral_normalized_covariance",
+        "UV.source_spectral_mixed_covariance",
+        "UV.source_spectral_mixed_amputation",
+        "UV.source_spectral_smeared_covariance",
+        "UV.free_source_normalization_actual_spectral_resolutions"
+      ],
+      "lean_projects": {},
+      "scope_review": "The actual separate spectral resolutions named in the source build a dense common reducing union, genuine K/inverse-K/normalizer graph cores, self-adjoint inverse square root, all ordered covariance identities, and Hermitian smeared covariance. No bounded covariance or global spectral gap is assumed."
+    },
+    {
+      "label": "prop:pure-redefinition-cancellation",
+      "source_line": 803,
+      "status": "verified",
+      "lean": [
+        "UV.pure_field_redefinition_cancellation",
+        "UV.jacobianFieldPartition_eq",
+        "UV.transportedFieldPartition_ratio",
+        "UV.fieldTransportedKinetic_quadratic",
+        "UV.fieldDamping_endpoint_cancellation"
+      ],
+      "lean_projects": {},
+      "scope_review": "Finite-dimensional real Haar substitution preserves arbitrary interaction/source/kinetic form, proves the Jacobian and equality of normalized functionals on the stated existence domain."
+    },
+    {
+      "label": "prop:carrier-reality-adjoint",
+      "source_line": 934,
+      "status": "verified",
+      "lean": [
+        "UV.Carrier.quotientCharacterEquiv_root",
+        "UV.Carrier.quotientCharacterEquiv_reality",
+        "UV.Carrier.no_positive_functional_on_quotient",
+        "UV.Carrier.no_reality_preserving_hilbert_representation",
+        "UV.Carrier.no_reality_preserving_innerProduct_representation"
+      ],
+      "lean_projects": {},
+      "scope_review": "Literal quotient, reality character exchange, normalized positive-functional obstruction and nonzero Hilbert representation obstruction are exported endpoints."
+    },
+    {
+      "label": "prop:source-exchange",
+      "source_line": 1134,
+      "status": "verified",
+      "lean": [
+        "UV.source_hessian_exchange",
+        "UV.mapped_source_hessian_exchange",
+        "UV.translation_invariant_source_hessian_reversal",
+        "UV.source_hessian_fourier_exchange",
+        "UV.identical_commuting_source_fourier_even",
+        "UV.exterior_source_hessian_anticommutes",
+        "UV.polynomial_source_hessian_commutes"
+      ],
+      "lean_projects": {},
+      "scope_review": "The same functional and graded commuting derivative operators give exchange; translation yields reversal; the actual ordinary Euclidean Fourier transformation gives momentum reversal; arbitrary linear character projections preserve the sign."
+    },
+    {
+      "label": "prop:character-majorants",
+      "source_line": 1258,
+      "status": "verified",
+      "lean": [
+        "UV.Carrier.quotient_character_norm_submultiplicative",
+        "UV.Carrier.quotient_character_majorant_integrable",
+        "UV.Carrier.quotient_character_integral_norm_bound",
+        "UV.Carrier.quotient_projector_integral_reconstruction",
+        "UV.Carrier.character_pair_uniform_estimate",
+        "UV.Carrier.character_pair_norm_submultiplicative"
+      ],
+      "lean_projects": {},
+      "scope_review": "Quotient integrability, integral norm bound, projector reconstruction, uniform parameters and complete matrix normed-ring pairs are exported."
+    },
+    {
+      "label": "thm:global-uv",
+      "source_line": 1428,
+      "status": "verified",
+      "lean": [
+        "UV.global_uv",
+        "UV.exists_invertible_row_minor",
+        "UV.jointAbsolute_norm_integral_eq_graph"
+      ],
+      "lean_projects": {},
+      "scope_review": "Both actual gap/endpoint alternatives, real-degree complete numerator, bounded affine shifts, rectangular full rank, all-line Schwinger data, uniform graph bound and joint absolute integrability are in global_uv."
+    },
+    {
+      "label": "cor:damped-basis",
+      "source_line": 1630,
+      "status": "verified",
+      "lean": [
+        "UV.damped_basis_rectangular",
+        "UV.damped_basis_graph"
+      ],
+      "lean_projects": {},
+      "scope_review": "The selected rows are actually inverted. Each selected line has its own measure/scale/control; arbitrary measurable bounded unselected multipliers are admitted, including identity."
+    },
+    {
+      "label": "thm:optimized-selected-lines",
+      "source_line": 1718,
+      "status": "verified",
+      "lean": [
+        "UV.optimized_selected_lines",
+        "UV.exists_four_dimensional_routing",
+        "UV.actual_massless_selected_line_lintegral",
+        "UV.actual_massless_selected_line_integrable_iff",
+        "UV.actual_selected_line_integral_le"
+      ],
+      "lean_projects": {},
+      "scope_review": "Full Laplace factors, separate no atoms, all nonnegative real degrees, finite complete anisotropic envelope and highest line moments imply uniform convergence. Exact massless extended equality and integrability iff, plus massive upper bound, are separate exported statements."
+    },
+    {
+      "label": "cor:optimized-selected-tail",
+      "source_line": 1812,
+      "status": "verified",
+      "lean": [
+        "UV.actual_selected_line_tail_le",
+        "UV.selected_product_union_tail",
+        "UV.optimized_selected_graph_tail"
+      ],
+      "lean_projects": {},
+      "scope_review": "Actual one-line real-degree tail constant and finite anisotropic selected-coordinate union tail are both proved; the already-proved routing supplies the fixed normalization."
+    },
+    {
+      "label": "prop:two-loop-complex-certificate",
+      "source_line": 1910,
+      "status": "verified",
+      "lean": [
+        "UV.two_loop_complex_certificate",
+        "UV.twoLoopRealAmplitude_hasGradientAt",
+        "UV.twoLoopRealAmplitude_gradient_lipschitz",
+        "UV.twoLoopRealAmplitude_taylor_error"
+      ],
+      "lean_projects": {},
+      "scope_review": "The combined endpoint explicitly states tube holomorphy, exact imaginary loss, every multi-index derivative bound, real agreement, sharp gradient and real Lipschitz constants, gradient Lipschitz and quadratic remainder."
+    },
+    {
+      "label": "prop:residual-coercivity",
+      "source_line": 2021,
+      "status": "verified",
+      "lean": [
+        "UV.residual_coercivity_graph",
+        "UV.residualGram_four_coordinate_identity",
+        "UV.matrix_residual_affine_coercivity",
+        "UV.signed_linear_affine_from_sphere",
+        "UV.nonnegative_positive_row_rank_control",
+        "UV.signed_linear_basis_certificate_exact",
+        "UV.signed_linear_affine_basis_certificate"
+      ],
+      "lean_projects": {},
+      "scope_review": "Actual signed Gram/linear-sphere premises derive a common affine majorant and complete graph convergence. The nonnegative positive-row full-rank subcase is proved."
+    },
+    {
+      "label": "thm:forest",
+      "source_line": 2203,
+      "status": "verified",
+      "lean": [
+        "UV.uniform_forest_convergence",
+        "UV.conditional_forest_convergence_weighted"
+      ],
+      "lean_projects": {},
+      "scope_review": "The source assumes the complete simultaneous sector product envelope; it is not a theorem constructing arbitrary sectors. The finite Jacobian-weighted measure cover and mixed power/Gaussian scale tests prove exactly that conditional convergence. The new sharp moment-power theorem closes the preceding pointwise bridge, without changing this named theorem premise."
+    },
+    {
+      "label": "cor:all-orders",
+      "source_line": 2251,
+      "status": "verified",
+      "lean": [
+        "UV.all_finite_orders",
+        "UV.finite_graph_collection_uniform",
+        "UV.SourceGraph.bounded",
+        "UV.summable_graph_collection",
+        "UV.summable_graph_collection_of_majorants"
+      ],
+      "lean_projects": {},
+      "scope_review": "Every graph is supplied raw source criterion data. SourceGraph.bounded derives integrability, finite families have uniform bounds, and separately summable majorants prove the residual-label sum. No order-uniform or infinite perturbation-series bound is asserted."
+    },
+    {
+      "label": "thm:ST",
+      "source_line": 2767,
+      "status": "verified",
+      "lean": [
+        "UV.bvMasterAction_brst_invariant",
+        "UV.bvMasterAction_even",
+        "UV.bvMasterAction_antifield_derivative",
+        "UV.brst_partition_coefficient_ward",
+        "UV.finite_log_polynomial_ward",
+        "UV.exterior_contract_left_leibniz",
+        "UV.exterior_source_hessian_anticommutes",
+        "UV.graded_chain_rule_on_completion",
+        "UV.graded_legendre_left_field_derivative",
+        "UV.graded_legendre_left_antifield_derivative",
+        "UV.graded_legendre_right_field_derivative",
+        "UV.canonical_antibracket_even",
+        "UV.connected_ward_legendre_slavnov_taylor",
+        "UV.finite_log_legendre_slavnov_taylor",
+        "UV.graded_legendre_ST_coefficient",
+        "UV.continuum_bv_exponent_opposite_derivatives",
+        "UV.admitted_continuum_connected_ward",
+        "UV.admitted_continuum_connected_even",
+        "UV.weak_effective_action_right_field_variation",
+        "UV.weak_effective_action_left_antifield_variation",
+        "UV.conditional_continuum_slavnov_taylor",
+        "UV.weakFormalRegularBracket_eq",
+        "UV.conditional_formal_continuum_ST",
+        "UV.CompletedContinuumSTModel.loop_convolution",
+        "UV.completed_graph_conditional_slavnov_taylor"
+      ],
+      "lean_projects": {},
+      "scope_review": "Closed off-shell BRST, invariant expectation and common differentiable admitted domain are the source hypotheses. The data contain no connected Ward/master equation field; BV/exponential/logarithm then Legendre gradients derive ST. Actual variational bracket coefficient convolution and same-graph identification prove the finite loop/insertion conclusion. The separate regulated-breaking/background/Nielsen formulas do not belong to this named theorem and remain ledger gaps."
+    },
+    {
+      "label": "prop:meromorphic-counterexample",
+      "source_line": 3031,
+      "status": "verified",
+      "lean": [
+        "UV.gappedGeometric_counterexample",
+        "UV.gappedGeometricComplexLaplace_exact",
+        "UV.gappedGeometricLaplace_gap_bound"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches the actual probability law, depth-one gap, real/complex transform and explicit off-axis meromorphic poles. No ordinary analyticity across those poles is presumed."
+    },
+    {
+      "label": "thm:holomorphy",
+      "source_line": 3087,
+      "status": "verified",
+      "lean": [
+        "UV.holomorphy_from_compact_graph_majorants",
+        "UV.holomorphy_and_all_order_graph_derivatives",
+        "UV.graph_orderedMixedDeriv_commutes",
+        "UV.compact_contour_exchange_from_graph_majorants"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches point-sample a.e. measurability, one common null set of holomorphy, and each compact common L1 majorant. Actual finite-dimensional complex differentiability, all ordered mixed derivative exchanges and compact contour exchange are derived. Connectedness is unnecessary for this local theorem, so its absence is stronger rather than a lost hypothesis."
+    },
+    {
+      "label": "cor:complex-derivative-budget",
+      "source_line": 3116,
+      "status": "verified",
+      "lean": [
+        "UV.graph_mixed_cauchy_budget",
+        "UV.ordered_mixed_cauchy_budget_of_differentiable"
+      ],
+      "lean_projects": {},
+      "scope_review": "The actual scalar coordinate derivatives have precisely the multi-index factorial times product of inverse-radius powers. Closed polydisc containment, positive radii and the same pointwise majorant are all retained."
+    },
+    {
+      "label": "lem:massive-neighbourhood",
+      "source_line": 3141,
+      "status": "verified",
+      "lean": [
+        "UV.massive_neighbourhood",
+        "UV.massive_neighbourhood_affine",
+        "UV.massiveCentreMajorant_integrable"
+      ],
+      "lean_projects": {},
+      "scope_review": "Positive physical masses, full-rank real routing, finite loop degree, holomorphic coefficients, source gap/endpoint moments and one exponential moment construct a real-compact neighborhood with compact closure and actual joint L1 envelope. The affine-routing endpoint removes the more abstract global holomorphy parameterization issue."
+    },
+    {
+      "label": "prop:OS-counterexample",
+      "source_line": 3293,
+      "status": "verified",
+      "lean": [
+        "UV.heatTimeFourierCovariance_smooth_OS_violation",
+        "UV.heatTimeFourierHankelMatrix_not_posSemidef",
+        "UV.physical_heat_position_reflection_violation_positive_frequency",
+        "UV.physical_heat_covariance_eq_iterated_timeFourier"
+      ],
+      "lean_projects": {},
+      "scope_review": "The literal Fourier covariance, strictly negative Hankel witness and smooth compactly supported positive-time probes are proved for t,omega>0. The equation-level O(epsilon^4) proof expansion is not separately packaged, but the complete named failure-of-OS conclusion is established. Previous spatial/massless-positive-frequency additions are stronger adjacent coverage."
+    },
+    {
+      "label": "prop:positive-residue-matrix",
+      "source_line": 3639,
+      "status": "verified",
+      "lean": [
+        "UV.physicalResidueGram_posSemidef",
+        "UV.physicalResidueGram_overlap_sum",
+        "UV.physicalResidueGram_field_map",
+        "UV.positive_residue_matrix_normalization",
+        "UV.residue_rank_congruence",
+        "UV.singular_residue_cannot_normalize_identity",
+        "UV.physical_field_source_duality"
+      ],
+      "lean_projects": {},
+      "scope_review": "Finite positive residue Gram matrix and infinite Hilbert Parseval resolution, field congruence, constructed invertible range normalization, rank preservation/singular obstruction and dual source pairing all match. A positive physical one-particle channel remains the source premise."
+    },
+    {
+      "label": "prop:entire-bubble-remainder",
+      "source_line": 4518,
+      "status": "verified",
+      "lean": [
+        "UV.gaussian_remainder_proper_representation",
+        "UV.gaussian_remainder_entire",
+        "UV.gaussian_remainder_zero",
+        "UV.gaussian_remainder_norm_bound",
+        "UV.gaussian_remainder_real",
+        "UV.gaussian_entire_bubble_remainder",
+        "UV.gaussian_normalized_continuation_unique",
+        "UV.gaussian_normalized_bubble_compact_limit",
+        "UV.standardBubble_holomorphic"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches the actual Fourier-normalized Euclidean Gaussian loop and its uniquely continued cut-plane coefficient, complete omitted-time integral, entireness, reality, zero value, exact norm bound and compact-uniform limit. The prior complex-E1 representation is a separate equation gap; the named decomposition is proved by a direct unique continuation construction without assuming E1."
+    },
+    {
+      "label": "cor:Gaussian-growth-obstruction",
+      "source_line": 4605,
+      "status": "verified",
+      "lean": [
+        "UV.gaussian_growth_obstruction",
+        "UV.gaussian_remainder_growth_lower",
+        "UV.gaussian_remainder_add_polynomial_not_bounded",
+        "UV.gaussian_upper_boundary_add_polynomial_not_bounded"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches the exact source exponential lower bound, every finite polynomial addition obstruction, and actual normalized upper-rim continuation. The proof uses an independently established logarithmic budget rather than assuming the unformalized closed beta/log expression."
+    },
+    {
+      "label": "prop:stable-bubble-nonanalytic",
+      "source_line": 4693,
+      "status": "verified",
+      "lean": [
+        "UV.stable_bubble_nonanalytic",
+        "UV.scalarBubble_stable_coordinate_square",
+        "UV.stablePoissonKernel_inverseFourier",
+        "UV.stableCosineTransform_not_contDiffAt"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches all real-momentum finiteness, C5 regularity, failure of C6 at zero, literal coordinate asymptotic with exact constant, and impossibility of a local analytic function of momentum squared. Positive a,m are retained."
+    },
+    {
+      "label": "prop:QED-general-obstruction",
+      "source_line": 5080,
+      "status": "verified",
+      "lean": [
+        "UV.qed_general_obstruction",
+        "UV.laplace_qed_square_integrable_of_original",
+        "UV.laplace_qed_integrable_iff",
+        "UV.bareWardPolarization_zero",
+        "UV.bareWardPolarization_small_momentum",
+        "UV.qedKappa_massless",
+        "UV.qed_convolution_moment",
+        "UV.qed_square_integrable_iff_convolution_moment",
+        "UV.qed_convolution_moment_real"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches all m>=0 including massless original tensor integrability and continuity, exact positive zero value, little-o Ward contraction and squared-profile criterion iff for nonzero charge. It does not rely on the massive common-cutoff identity. Source converse refers to a nontrivial tensor, corresponding to the formal nonzero-charge premise."
+    },
+    {
+      "label": "prop:Ward-vertex-growth",
+      "source_line": 5274,
+      "status": "verified",
+      "lean": [
+        "UV.clifford_unit_contraction",
+        "UV.radial_ward_forces_symbol",
+        "UV.ward_vertex_exact_norm",
+        "UV.ward_vertex_growth_lower",
+        "UV.superpolynomial_profile_forbids_polynomial_vertex",
+        "UV.full_ward_radial_identity",
+        "UV.full_ward_vertex_norm_certificates"
+      ],
+      "lean_projects": {},
+      "scope_review": "Actual full indexed Ward identity plus Hermitian Clifford algebra and a real unit direction derive the radial contraction; exact operator norm and lower bound follow in a C-star norm. Positivity of profile at zero and radius, nonnegative mass and positive radius are retained. This named proposition does not include the later general soft diagonal/cusp claims."
+    },
+    {
+      "label": "prop:OQED-moment-certificate",
+      "source_line": 5640,
+      "status": "verified",
+      "lean": [
+        "UV.kernel_zero",
+        "UV.kernel_lower",
+        "UV.kernel_upper",
+        "UV.oqedMeasure_no_atom",
+        "UV.oqedMeasure_no_positive_gap",
+        "UV.oqedInverseMoment_finite",
+        "UV.oqedInverseMoment_zero",
+        "UV.oqedMeasure_zero_probability",
+        "UV.oqedInverseMoment_bound",
+        "UV.oqedExponentialMoment_endpoint",
+        "UV.oqedExponentialMoment_finite",
+        "UV.oqedMeasure_probability",
+        "UV.oqedLaplace",
+        "UV.oqedExponentialMoment_exact",
+        "UV.oqedExponentialMoment_finite_iff",
+        "UV.oqedInverseMoment_bessel",
+        "UV.modifiedBesselK_schlafli",
+        "UV.oqedInverseMoment_one",
+        "UV.oqedInverseMoment_two",
+        "UV.oqedInverseMoment_three"
+      ],
+      "lean_projects": {},
+      "scope_review": "Actual normalized density/transform, no atom or positive gap, all positive inverse moments, exact zero-tempering Gamma and positive-tempering Bessel-K formula, three integer evaluations, and inclusive positive-exponential threshold are proved. The proof-paragraph assertion that the first differentiated endpoint moment diverges is an adjacent unformalized detail, not a missing conclusion of the proposition statement."
+    },
+    {
+      "label": "prop:OQED-depth-stability",
+      "source_line": 5741,
+      "status": "verified",
+      "lean": [
+        "UV.kernel_iteratedDeriv_depth",
+        "UV.kernel_depth_derivative_bound",
+        "UV.kernel_deriv_auxMass_pos",
+        "UV.oqed_oneLine_depth_asymptotics"
+      ],
+      "lean_projects": {},
+      "scope_review": "Actual all-order depth derivatives, uniform compact envelope, strict auxiliary-mass derivative, one-line finiteness, exact zero-depth Gamma limit uniformly on bounded nonnegative mass sets, and both distinct fixed-parameter strong-depth regimes match the source."
+    },
+    {
+      "label": "cor:OQED-exponential-line-tail",
+      "source_line": 5823,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_exponential_line_tail",
+        "UV.oneLineTail_radial",
+        "UV.radial_exponential_tail_gamma",
+        "UV.upperIncompleteGamma_exponential_bound"
+      ],
+      "lean_projects": {},
+      "scope_review": "Actual Fourier-normalized tail and exact incomplete-Gamma bound are proved, including massless physical denominator and real d>=0. Exponential smallness is established by the separate incomplete-Gamma bound; graph inheritance remains conditional on the full complete graph envelope as in source."
+    },
+    {
+      "label": "prop:OQED-bubble-depth-monotone",
+      "source_line": 5867,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_bubble_depth_monotone",
+        "UV.scalarBubble_derivative_sharp_uniform_bound",
+        "UV.scalarBubble_strictMonoOn_mass",
+        "UV.complexScalarBubble_analyticOnNhd_rightHalfPlane"
+      ],
+      "lean_projects": {},
+      "scope_review": "Literal bubble actual all-order derivatives and strict signed positivity, exact sharp derivative uniform bound, complex-depth holomorphy with real-axis agreement, and strict auxiliary-mass monotonicity match. The theorem correctly allows M=0 but assumes m>0 and real external momentum."
+    },
+    {
+      "label": "thm:OQED-strong-depth-crossover",
+      "source_line": 5913,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_strong_depth_crossover"
+      ],
+      "lean_projects": {},
+      "scope_review": "Matches both actual line/bubble fixed-aM limits, compact-uniform mu quantifiers, exact H0 polynomial and Gamma value, and normalized large-mu Gaussian ratio. Source does not claim an unbounded joint a,M uniform limit, and formal theorem does not add one."
+    },
+    {
+      "label": "thm:OQED-fixed-graph",
+      "source_line": 6007,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_complete_integrand_convergence",
+        "UV.global_schwinger_graph",
+        "UV.oqedLaplace",
+        "UV.oqed_kernel_graph_admissible",
+        "UV.oqed_fixed_graph_polynomial",
+        "UV.oqed_fixed_graph_residual",
+        "UV.oqed_fixed_graph_forest",
+        "UV.completed_action_all_finite_orders",
+        "UV.completedGraphRealization_actual_insertions",
+        "UV.completedGraphRealization_insertion_norm_le",
+        "UV.completed_graph_conditional_slavnov_taylor"
+      ],
+      "lean_projects": {},
+      "scope_review": "The literal dimensionful heat measure proves the inverse-moment budgets used in the polynomial, signed-residual and forest alternatives. Complete graph and insertion convergence and the same-action finite-order continuum identities are proved under the source-supplied complete numerator, infrared and anomaly-free functional-domain hypotheses. No physical completion, anomaly-free measure or convergence of the infinite perturbation series is asserted. The neighboring diagram-specific numerator/infrared examples remain separate gaps."
+    },
+    {
+      "label": "prop:OQED-Ward-bubble-obstruction",
+      "source_line": 6188,
+      "status": "verified",
+      "lean": [
+        "UV.continuous_dressed_ward_diagonal",
+        "UV.softWard_line_cancellation",
+        "UV.dressedWardBubbleTrace_eq",
+        "UV.dressedWardBubbleTrace_tendsto",
+        "UV.dressedWardBubbleTrace_complex_not_integrable",
+        "UV.dressedWardBubble_exists_nonintegrable_component"
+      ],
+      "lean_projects": {},
+      "scope_review": "For the stated positive mass/depth and nonzero coupling, diagonal continuity and the actual dressed Ward identity derive the soft vertex. The literal Clifford trace, exact displayed rational formula, nonzero radial limit and nonintegrability of an actual tensor component are proved. The quantitative ball-exhaustion R^4+O(R^3) asymptotic is in the subsequent proof rather than the named statement and is separately marked as an equation gap."
+    },
+    {
+      "label": "cor:OQED-fixed-transfer-obstruction",
+      "source_line": 6250,
+      "status": "verified",
+      "lean": [
+        "UV.doubleWardBubble_unit_ray_limit",
+        "UV.fixedTransferScalar_joint_limit",
+        "UV.fixedTransferBubble_exists_nonintegrable_component"
+      ],
+      "lean_projects": {},
+      "scope_review": "The common forward/reverse Ward orientation derives the exact finite contraction without diagonal continuity. The actual joint scaled limit establishes the stated ray formula and supplies a nonempty open set of directions with a uniform negative bound. Its growing-volume argument proves tensor-component nonintegrability, so the named conclusion does not rest on a bare raywise limit."
+    },
+    {
+      "label": "lem:OQED-grouped-convergence",
+      "source_line": 6332,
+      "status": "verified",
+      "lean": [
+        "UV.complex_grouped_exhaustion_limit",
+        "UV.common_integral_uniform_tail",
+        "UV.finite_common_routing_holomorphy",
+        "UV.action_coefficient_common_domain_limit"
+      ],
+      "lean_projects": {},
+      "scope_review": "The finite common-routing complex sum retains every coefficient and sign inside the integrand. Its own common integrable majorant implies absolute exhaustion-independent convergence and locally uniform tails, and the local a.e. holomorphy plus common-majorant theorem yields holomorphy. Transfer to the action coefficient retains precisely the supplied finite-domain identification; separate summand integrability is never required."
+    },
+    {
+      "label": "prop:OQED-constant-contact",
+      "source_line": 6404,
+      "status": "verified",
+      "lean": [
+        "UV.actionGeneratedContactTensor_logdet_Hessian",
+        "UV.actionGeneratedContactTensor_explicit",
+        "UV.rawContactTrace_eq",
+        "UV.rawContactTrace_pos",
+        "UV.rawContactTrace_ball_exhaustion",
+        "UV.actionGeneratedContactTensor_exists_nonintegrable_component"
+      ],
+      "lean_projects": {},
+      "scope_review": "Within the surrounding positive-mass, positive-tempering constant-background realization, actual first and second background variations generate the bubble/contact tensor. The determinant/logdet Hessian identity, full tensor, positive trace, exact Fourier-normalized ball integral and nonintegrable component are derived. The trace is not assumed as a scalar model, and no stronger convergence hypothesis is added."
+    },
+    {
+      "label": "cor:OQED-general-contact-obstruction",
+      "source_line": 6481,
+      "status": "verified",
+      "lean": [
+        "UV.radialLogdetDifference_eq",
+        "UV.radialLogdetContactDifference_eq_iterated_background",
+        "UV.radialLogdetContactDifference_flux",
+        "UV.radialLogdetContactDifference_exists_nonintegrable_component",
+        "UV.radialLogdetContactOperator_norm_test",
+        "UV.radialLogdetContactDifference_integrable_iff",
+        "UV.nonzero_limit_contact_operator_norm_infinite"
+      ],
+      "lean_projects": {},
+      "scope_review": "The actual reference-subtracted trace-log variation is the radial negative-log Hessian. For any positive exterior C2 multiplier tending to zero, its exact annular flux forces failure of componentwise exterior absolute integrability. No monotonicity, decay rate, positive spectral moment or behavior at the origin is added. Supplemental spectral-norm and integrability-equivalence theorems cover the subsequent stronger operator-norm discussion."
+    },
+    {
+      "label": "prop:OQED-bubble-tube",
+      "source_line": 6576,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_bubble_tube",
+        "UV.scalarTubeEnvelope_fourier_integral",
+        "UV.scalarTubeBubble_invariant",
+        "UV.scalarInvariantBubble_taylor_remainder_sup"
+      ],
+      "lean_projects": {},
+      "scope_review": "The literal symmetric principal-branch four-dimensional integral is holomorphic on the full source tube, with the exact common strip majorant and its Fourier-normalized integral constant. Real rotation invariance and complex identity theorems give the invariant function on the full stated disk and the exact coefficient and supremum Taylor bounds. Polynomial-numerator extensions in later prose remain separately recorded."
+    },
+    {
+      "label": "prop:OQED-scalar-CM-enclosure",
+      "source_line": 6701,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_scalar_CM_enclosure",
+        "UV.scalarBubble_positive_laplace",
+        "UV.oqedScalarLaplaceMeasure_exponential_integrable",
+        "UV.scalarLaplaceExtension_eqOn_invariant_disk",
+        "UV.scalarLaplace_signed_taylor"
+      ],
+      "lean_projects": {},
+      "scope_review": "A genuine positive proper-time pushforward measure is identified with the actual scalar bubble using Fubini and Gaussian integration. Its finite nonzero mass on positive support and exponential-moment budget prove the claimed half-plane continuation, strict complete monotonicity, alternating derivative-defined coefficients and every finite signed Taylor enclosure. The moment representation is constructed rather than assumed."
+    },
+    {
+      "label": "thm:OQED-subtracted-zero-depth",
+      "source_line": 6819,
+      "status": "verified",
+      "lean": [
+        "UV.scalarSubtractedBubble_common_integral",
+        "UV.scalarSubtractedBubble_centered_square",
+        "UV.scalarSubtractedBubble_uniform_bound",
+        "UV.scalarSubtractedBubble_zero_depth",
+        "UV.scalarSubtractedBubble_uniform_zero_depth",
+        "UV.scalarSubtractedBubble_slope_zero_depth",
+        "UV.oqed_zero_depth_finite_part"
+      ],
+      "lean_projects": {},
+      "scope_review": "The literal common subtraction and centered square are absolutely integrable at positive depth, including M=0. The exact uniform bound, Feynman-logarithm limit, uniformity on the stated compact parameter sets and actual right-invariant slope limit are proved. The independent finite-part theorem supplies the stated unsubtracted asymptotic with its specified Euler/logarithmic constant. No interacting or Lorentzian conclusion is asserted."
+    },
+    {
+      "label": "prop:OQED-zero-depth-finite-part",
+      "source_line": 6929,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_zero_depth_finite_part",
+        "UV.scalarBubble_finite_part_uniform_bound",
+        "UV.exponentialIntegral_error_bound"
+      ],
+      "lean_projects": {},
+      "scope_review": "The actual zero-transfer scalar integral obeys the exact massless-tempering finite-part error constant and auxiliary-mass sandwich. The resulting asymptotic is uniform over bounded nonnegative M and compact positive mass intervals. Euler gamma is connected to the actual Gamma derivative; the finite constant is not introduced as an arbitrary renormalization datum."
+    },
+    {
+      "label": "cor:OQED-aposteriori-Schur",
+      "source_line": 7187,
+      "status": "verified",
+      "lean": [
+        "UV.graph_domain_inverse_certification",
+        "UV.graph_domain_inverse_bounds",
+        "UV.graph_domain_aposteriori_schur_rate",
+        "UV.graph_domain_analytic_inverse",
+        "UV.graph_domain_response_family",
+        "UV.response_rate_positive_of_error",
+        "UV.affine_pencil_root_null_derivative",
+        "UV.matrixPoleRoot_null_derivative",
+        "UV.affine_pencil_actual_rate_error",
+        "UV.graph_domain_actual_pole_rate_error",
+        "UV.admitted_operator_pole_derivative",
+        "UV.admitted_operator_actual_rate_error",
+        "UV.graph_domain_admitted_actual_pole_rate_error"
+      ],
+      "lean_projects": {},
+      "scope_review": "The physical electromagnetic space and its distinct graph domain are preserved in the Neumann inverse, exact two-sided inverse identities and Schur constants. New finite-matrix theorems derive the actual root derivative from Jacobi and a proved adjugate null-vector factorization, including the contour-constructed root. For the separately admitted operator simple-pole realization, differentiable actual root/null-vector branches satisfying the operator equation derive the same quotient by differentiation. Both actual rate bounds are assembled with the Schur estimate. Holomorphic family conclusions retain the stated analytic hypotheses. Construction of an infinite-dimensional Fredholm realization is not claimed."
+    },
+    {
+      "label": "prop:OQED-finite-pole-enclosure",
+      "source_line": 7234,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_finite_pole_enclosure",
+        "UV.disk_zeroCount_homotopy",
+        "UV.disk_zeroCount_one_unique_simple",
+        "UV.finite_pole_rate_enclosure"
+      ],
+      "lean_projects": {},
+      "scope_review": "The actual boundary spectral-norm margin constructs inverses for the affine homotopy. The proved argument principle preserves the actual divisor count and constructs the unique simple exact endpoint root, its strict disk distance and the rate difference/positivity consequence. An exact endpoint root or zero count is not assumed. Baseline mode identification remains the separate condition explicitly excluded from this named conclusion."
+    },
+    {
+      "label": "cor:OQED-pole-Taylor-remainder",
+      "source_line": 7332,
+      "status": "verified",
+      "lean": [
+        "UV.oqed_pole_taylor_remainder",
+        "UV.matrix_pole_holomorphic_family",
+        "UV.matrix_pencil_diskZeroCount_eq_one",
+        "UV.disk_unique_root_holomorphic_family",
+        "UV.pole_taylor_coefficient_bound",
+        "UV.pole_taylor_hasSum",
+        "UV.pole_taylor_remainder",
+        "UV.pole_branch_rate_remainder",
+        "UV.matrix_diskRootMoment_trace",
+        "UV.matrix_unique_root_trace_moment",
+        "UV.matrixPoleRoot_null_derivative"
+      ],
+      "lean_projects": {},
+      "scope_review": "The ordered complex-parameter margin constructs the unique simple root on the entire stated parameter disk. Its contour moment and compact majorants establish actual holomorphy and the baseline value, and the derivative-defined Taylor coefficients satisfy the exact coefficient, sum and geometric remainder bounds. Jacobi identifies the moment with the printed inverse-matrix trace, and the new null-vector theorem identifies the constructed first derivative with the source rate convention. No root-branch or branch-analyticity premise replaces these conclusions."
+    },
+    {
+      "label": "prop:OQED-observable-residue-error",
+      "source_line": 7452,
+      "status": "verified",
+      "lean": [
+        "UV.simple_denominator_residue",
+        "UV.simple_denominator_residue_error",
+        "UV.observable_simplePole_residue_error",
+        "UV.matrix_inverse_simple_pole",
+        "UV.matrix_observable_simple_pole",
+        "UV.matrix_observable_residue_zero_of_contraction_zero",
+        "UV.observable_parametrizedContour_error",
+        "UV.normalizedContour_nonzero_of_margin",
+        "UV.continuous_rectifiable_arcLength_factorization",
+        "UV.rectifiableArcPath_lipschitz",
+        "UV.rectifiableArcPath_ordered_reconstruction",
+        "UV.rectifiableArcPath_variation",
+        "UV.observable_lipschitzContour_error",
+        "UV.lipschitzContourIntegral_uniform_limit",
+        "UV.lipschitzContour_holomorphic_homotopy",
+        "UV.simplyConnectedContour_cauchy",
+        "UV.lipschitzContour_cauchyKernel_winding",
+        "UV.lipschitzContourWinding_positiveCircle",
+        "UV.analytic_simple_denominator_regular_part",
+        "UV.simplyConnectedContour_simple_denominator_residue_error",
+        "UV.rectifiableArcPath_simple_denominator_residue_error",
+        "UV.simplyConnectedContour_matrix_observable_residue",
+        "UV.matrix_observable_neumann_error",
+        "UV.simplyConnectedContour_matrix_observable_residue_error",
+        "UV.rectifiableArcPath_matrix_observable_residue_error",
+        "UV.pole_residue_nonzero_of_error"
+      ],
+      "lean_projects": {
+        "jordan": [
+          "UV.isJordanCurve_of_simple_closedPath",
+          "UV.jordanFilledRegion_path_nullhomotopy",
+          "UV.jordanContour_cauchy",
+          "UV.jordanContour_simple_denominator_residue",
+          "UV.observable_rectifiable_jordan_residue_error",
+          "UV.compatibleOperator_observable_quotient",
+          "UV.jordanContour_compatibleOperator_residue_error",
+          "UV.observable_rectifiable_jordan_residue_error_compatible"
+        ]
+      },
+      "scope_review": "The separately pinned Jordan project proves the exact statement for an actual continuous simple rectifiable positively oriented closed path. A proved Jordan-Schoenflies construction supplies the interior filling, so no disk or supplied filling restriction is added. Actual residues at possibly distinct simple zeros, arbitrary normed input and Banach output maps, original compatible operator norms, the exact original-length constant, and the strict nonzero-residue visibility consequence are all conclusions of the cited endpoint. The assumed boundary inverse of KY is precisely the source bound on KY inverse."
+    },
+    {
+      "label": "lem:Ward-common-cutoff",
+      "source_line": 8059,
+      "status": "verified",
+      "lean": [
+        "UV.ward_common_cutoff",
+        "UV.ward_common_cutoff_polarization",
+        "UV.laplace_bare_ward_remainder_integrable"
+      ],
+      "lean_projects": {},
+      "scope_review": "For the literal finite positive Laplace profile, positive physical mass/depth and explicit Clifford tensor, original componentwise tensor integrability derives the actual unsplit Ward-remainder integrability. Exact compact tent cutoffs, Haar translation and dominated convergence establish the final common-domain Ward identity without separate integrability of contracted summands. The source ball-cutoff intermediate displays and later massless extension are separate equation/adjacent gaps; the named lemma itself explicitly fixes m>0."
+    }
+  ]
+}

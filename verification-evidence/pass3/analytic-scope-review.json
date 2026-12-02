@@ -1,0 +1,261 @@
+{
+  "reviewer": "weighted_geometry",
+  "purpose": "Independent literal manuscript-versus-theorem mathematical scope review; no existing owner source was edited or recompiled by the reviewer.",
+  "outcome": "The stable law, its sharp moment domains and massive invariant-axis discontinuity match the source. Full weak coordinate heat/line-average formulas and their ordinary continuous representative now have strict validation at the reviewed hashes. This review found previously untracked stable and normalized massive branch endpoints and the r=1 uniqueness endpoint, now strictly proved in new modules; the missing weak/ordinary bridge was supplied by its owner. The finite-mixture sharp gap/nonrationality prose and actual measure support operations were also reviewed and are now strictly proved. The already recorded bounded-multiplier wording ambiguity remains a source-text correction issue.",
+  "checks": [
+    {
+      "topic": "Stable representing-law existence",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4084,
+        4089
+      ],
+      "result": "scope_matches",
+      "evidence": [
+        "UV.stretched_exponential_representing_measure",
+        "UV.general_stable_law_source_conclusions"
+      ],
+      "reason": "The endpoint existentially constructs an actual nonnegative probability measure for every 0<r<1. Compound-Poisson normalization and transform convergence are proved; a common compact ultrafilter/Riesz limit is constructed, and mass at the added compactification endpoint is excluded before the -log pushforward. Neither the representing law nor its target transform is a premise of the existence theorem."
+    },
+    {
+      "topic": "Inverse moments, no atom and no gap",
+      "source_anchor": "eq:stable-inverse-moments",
+      "line_range": [
+        4089,
+        4101
+      ],
+      "result": "scope_matches",
+      "evidence": [
+        "UV.laplace_mellin_inverseMoment",
+        "UV.stretched_laplace_source_inverseMoments",
+        "UV.stretched_laplace_no_positive_gap"
+      ],
+      "reason": "Tonelli is performed on extended nonnegative integrals before finiteness is concluded. The Gamma constant is evaluated with integrability proved for every beta>0. Decay of the actual transform derives absence of a zero atom, and a hypothetical positive support gap contradicts sublinear u^r growth. GeneralStableLaw applies these results to the constructed law."
+    },
+    {
+      "topic": "Positive and exponential moment domains",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4102,
+        4103
+      ],
+      "result": "scope_matches_including_threshold",
+      "evidence": [
+        "UV.stretched_laplace_positiveMoment_iff",
+        "UV.stretched_laplace_exponential_infinite"
+      ],
+      "reason": "For every positive p, the actual extended pth moment is finite iff p<r. The proof includes p=r and p>=1; it does not infer divergence from a total Bochner integral. Every positive exponential moment is proved equal to infinity. The stable table row has exactly the stated empty positive exponential-moment domain."
+    },
+    {
+      "topic": "Stable-half massive discontinuity",
+      "source_anchor": "eq:stable-disc",
+      "line_range": [
+        3869,
+        3891
+      ],
+      "result": "scope_matches_as_invariant_variable_distribution",
+      "evidence": [
+        "UV.analytic_shell_C1_bounds",
+        "UV.stableGlobal_tail_tendsto",
+        "UV.stable_massive_global_coefficient_jump",
+        "UV.stable_massive_global_directed_jump"
+      ],
+      "reason": "The actual finite regulator is retained. Analytic shell bounds derive C1 multiplier convergence near m^2>0, and an absolute tail envelope handles the rest of the real invariant axis, including spacelike arguments and the branch endpoint. The theta factor and cos(am) delta coefficient have the correct signs. C1 integrable tests include all compact smooth tests. The source massless cone-tip case is not silently included, and no full-graph numerator reconstruction is claimed."
+    },
+    {
+      "topic": "Weak coordinate heat and line-average formulas",
+      "source_anchor": "eq:coordinate-heat-form",
+      "line_range": [
+        4180,
+        4199
+      ],
+      "result": "scope_matches_strictly_validated_at_reviewed_hash",
+      "evidence": [
+        "UV.coordinateTemperedCovariance",
+        "UV.coordinateTemperedCovariance_heat",
+        "UV.coordinateTemperedCovariance_line_average"
+      ],
+      "reason": "The CLM is an actual continuous Schwartz functional with the positive Fourier phase and exact (2*pi)^(-4) normalization. Only finiteness and nonnegative support of the line law are assumed; atoms at zero and divergent inverse moments are allowed. Theorems cover m=0 and arbitrary real a,m through their squares. The proper-time/Schwartz joint integral is proved absolutely integrable before Fubini. The omitted q=0 point is Lebesgue-null; tau=0 atoms are retained, with alpha>0 providing positive heat width."
+    },
+    {
+      "topic": "Ordinary continuous covariance and coincidence",
+      "source_anchor": "eq:coincidence-bound",
+      "line_range": [
+        4182,
+        4218
+      ],
+      "result": "scope_matches",
+      "evidence": [
+        "UV.measureCoordinateCovariance_continuous",
+        "UV.measureCoordinateCovariance_heat",
+        "UV.measureCoordinateCovariance_coincidence_bound",
+        "UV.measureCoordinateCovariance_massless_coincidence",
+        "UV.stable_half_massless_coincidence"
+      ],
+      "reason": "Exactly the source no-zero-atom, finite inverse first moment and positive a hypotheses derive multiplier L1 integrability, continuity, heat/Fourier equality and the printed coincidence bound. The massless equality and stable-half constant are retained. These ordinary-function hypotheses are not imposed on the new weak-distribution theorem."
+    },
+    {
+      "topic": "Actual measure support operations",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4123,
+        4128
+      ],
+      "result": "scope_matches_strictly_validated",
+      "evidence": [
+        "UV.positive_mixture_preserves_ungapped",
+        "UV.translatedLineMeasure_gap",
+        "UV.translatedLineMeasure_laplace",
+        "UV.finite_nonnegative_laplace_integrable",
+        "UV.truncatedLineMeasure_probability",
+        "UV.truncatedLineMeasure_gap"
+      ],
+      "reason": "Ungapped lower-tail support is expressed using Iio(delta), so a possible atom at zero is included; a separate Ioo(0,delta) theorem covers the stable law. Positive mixing retains the original positive mass. Translation is an actual pushforward, and truncation is the actual restricted measure divided by its nonzero retained mass. That nonzero condition is precisely necessary for the source renormalization, not an extra restriction on a defined probability law. The Laplace translation identity has genuine integrability on the source nonnegative real argument domain."
+    },
+    {
+      "topic": "Atomic complex continuation and exponential domain",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4158,
+        4159
+      ],
+      "result": "scope_matches_strictly_validated",
+      "evidence": [
+        "UV.heatDirac_exponential_moment",
+        "UV.heatDirac_exponential_moment_finite",
+        "UV.finiteHeatMeasure_complex_integrable",
+        "UV.finiteHeatMeasure_complex_laplace",
+        "UV.finiteHeatMeasure_complex_laplace_entire"
+      ],
+      "reason": "The actual atomic measure has the exact finite exponential moment for every real order. The actual finite-mixture complex integral is integrable for every complex parameter and is identified with an entire finite exponential sum. The source positivity and normalization specialize these more general formulas; no formal continuation is substituted for an integral."
+    },
+    {
+      "topic": "Finite-mixture sharp gap and nonrationality",
+      "source_anchor": "eq:finite-mixture",
+      "line_range": [
+        4072,
+        4081
+      ],
+      "result": "scope_matches_strictly_validated",
+      "evidence": [
+        "UV.finiteHeatMeasure_minimum_gap_exact",
+        "UV.finitePositiveHeatProfile_not_eventually_rational",
+        "UV.finiteHeatMeasure_complex_laplace_not_rational"
+      ],
+      "reason": "Strictly positive source weights derive that the minimum selected depth is the exact support threshold. Normalized nonnegative weights and strictly positive depths imply the profile is positive on the real axis and decays against every polynomial. An assumed rational identity even only on the eventual positive ray forces its numerator and then its nonzero denominator to vanish, a contradiction. This proves literal nonrationality and excludes equality with a Pade rational approximant without claiming that rational approximations cannot exist."
+    }
+  ],
+  "findings": [
+    {
+      "id": "general_r_branch_previously_untracked",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4164,
+        4166
+      ],
+      "disposition": "closed_strictly_by_reviewer",
+      "public_reference": "UV.stretched_exponential_no_meromorphic_extension",
+      "detail": "No meromorphic germ can agree even only along the positive real ray with exp(-x^r), for every exact source exponent 0<r<1. The actual principal profile is differentiable on the slit plane, continuous at zero and nonmeromorphic there."
+    },
+    {
+      "id": "r_one_point_mass_endpoint_previously_untracked",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4104,
+        4104
+      ],
+      "disposition": "closed_strictly_by_reviewer",
+      "public_reference": "UV.stable_r_one_representing_law_unique",
+      "detail": "The actual finite nonnegative representing law is uniquely dirac 1. Total mass and zero variance of exp(-tau) are derived, not assumed. The u=0 transform endpoint is also supplied for the constructed 0<r<1 laws."
+    },
+    {
+      "id": "weak_to_ordinary_covariance_identification",
+      "source_anchor": "eq:coordinate-heat-form",
+      "line_range": [
+        4180,
+        4183
+      ],
+      "disposition": "closed_strictly_by_owner_at_reviewed_hash",
+      "public_reference": "UV.coordinateTemperedCovariance_eq_ordinary",
+      "detail": "The original ordinary function and new tempered CLM required explicit identification. CoordinateOrdinaryDistributionBridge proves its pairing equals the integral of the continuous covariance times the Schwartz test, using a derived momentum-position L1 majorant and Fubini under exactly the ordinary source hypotheses."
+    },
+    {
+      "id": "bounded_multiplier_wording",
+      "source_anchor": "eq:coordinate-heat-form",
+      "line_range": [
+        4180,
+        4183
+      ],
+      "disposition": "existing_ambiguity_confirmed",
+      "public_reference": "UV.massless_dirac_covariance_multiplier_not_bounded",
+      "detail": "The Laplace profile is bounded. The full massless covariance multiplier is not: rho=dirac 0 gives norm(q)^(-2), unbounded on nonzero q. The weak theorem correctly uses local integrability and temperate growth. The owner already records the ambiguity and a proposed wording correction; this review does not count the false full-multiplier reading as verified."
+    },
+    {
+      "id": "normalized_massive_profile_branch_previously_untracked",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4167,
+        4169
+      ],
+      "disposition": "closed_strictly_by_reviewer",
+      "public_reference": "UV.massive_profile_no_meromorphic_extension",
+      "detail": "Every putative meromorphic germ at -mu^2 agreeing from the right with the literal normalized massive kernel would translate and rescale to a forbidden stable-half germ. The actual complex profile matches the real kernel, is normalized for mu>=0, and is differentiable on its shifted slit plane."
+    },
+    {
+      "id": "finite_mixture_nonrational_prose_previously_untracked",
+      "source_anchor": "eq:finite-mixture",
+      "line_range": [
+        4080,
+        4081
+      ],
+      "disposition": "closed_strictly_by_root",
+      "public_reference": "UV.finiteHeatMeasure_complex_laplace_not_rational",
+      "detail": "The entire-function theorem alone did not establish the literal nonrationality sentence. FiniteHeatNonrational now proves nonrationality of the actual integral and exact minimum-depth gap under the source hypotheses."
+    }
+  ],
+  "validation_boundary": "All owner coordinate files cited here passed strict checks at the reviewed source hashes; the shared compiler history records exit 0. This independent source-scope review does not replace the final normal Lake build, declaration audit or cross-ledger coverage checks owned by root. It does not certify a separate four-dimensional pullback/coarea theorem beyond the source regular-shell invariant-variable coefficient identity.",
+  "files_reviewed": [
+    "UV/GeneralStableLaw.lean",
+    "UV/CompactProbabilityLimit.lean",
+    "UV/NonnegativeCompoundPoisson.lean",
+    "UV/StableLevyTruncations.lean",
+    "UV/NonnegativeLaplaceLimit.lean",
+    "UV/LaplaceMellinMoments.lean",
+    "UV/FractionalLaplaceKernel.lean",
+    "UV/StablePositiveMomentRange.lean",
+    "UV/StableExponentialDivergence.lean",
+    "UV/StableMeasureSupportGap.lean",
+    "UV/AnalyticShellBounds.lean",
+    "UV/AnalyticShellResolvent.lean",
+    "UV/StableRotatedBranch.lean",
+    "UV/StableLocalDiscontinuity.lean",
+    "UV/StableGlobalRim.lean",
+    "UV/StableGlobalDiscontinuity.lean",
+    "UV/CoordinateHeatCovariance.lean",
+    "UV/CoordinateTemperedMultiplier.lean",
+    "UV/CoordinateFourierDistribution.lean",
+    "UV/CoordinateWeakHeatIdentity.lean",
+    "UV/CoordinateLineAverage.lean",
+    "UV/CoordinateLocalIntegrability.lean",
+    "UV/CoordinateOrdinaryDistributionBridge.lean",
+    "UV/MasslessMultiplierCounterexample.lean",
+    "UV/KernelSupportOperations.lean",
+    "UV/FiniteHeatNonrational.lean",
+    "UV/MassiveProfileBranchObstruction.lean"
+  ],
+  "reviewed_snapshot_sha256": {
+    "UV/GeneralStableLaw.lean": "85cc0670657eab743ae89f54f032a63d4fb955c14781f4d51dfcd7675511d7ae",
+    "UV/StablePositiveMomentRange.lean": "87512ec215c86d49da2892b052268ab129317d2f7a0330507cc656db3a6bb1e3",
+    "UV/StableGlobalDiscontinuity.lean": "5c6fb003b104487089d98d6e0a7f93d826564eb4482a9b521df3f2b54ebdadde",
+    "UV/CoordinateWeakHeatIdentity.lean": "7a243ad12a909bb49761e975b0a4abe0a8360d34bebe63a548312e79b28fb4b0",
+    "UV/CoordinateLineAverage.lean": "eaf7ba916a637b97a25e3c4c81eeab2f438f6ddb78d7d519e7d0e7e0c3baab9c",
+    "UV/CoordinateOrdinaryDistributionBridge.lean": "c3e5bb402d7ba17965275ae077ad5063c87447ee094dee5bb937c62321ae7155",
+    "UV/KernelSupportOperations.lean": "d06846157628370b8fef60e490a002044ea03df3cae4f26f3a2db2e23fdb37f0",
+    "UV/FiniteHeatNonrational.lean": "605bbef6054281c20bf185cfa88779d9633324a20f1ca3d6deb6fe97685442ad",
+    "UV/MassiveProfileBranchObstruction.lean": "34f04f75548265b421ac76284dcf7a1ebb324ebebe331420eff09f2b28319a2a"
+  },
+  "new_strict_proof_manifests": [
+    "/workspace/scratch/22b724c46401/work/pass3-stable-endpoint-updates.json",
+    "/workspace/scratch/22b724c46401/work/pass3-massive-branch-updates.json"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "aggregate_audit_failed_after_all_local_proof_modules_compiled",
+  "original_command_record": {
+    "name": "root-build",
+    "command": [
+      "lake",
+      "build"
+    ],
+    "directory": ".",
+    "started_at_utc": "2026-12-02T03:39:09.108498+00:00",
+    "expected_exit_code": 0,
+    "log": "verification-evidence/pass3/root-build.log",
+    "exit_code": 1,
+    "elapsed_seconds": 4979.261,
+    "finished_at_utc": "2026-12-02T05:02:08.369194+00:00",
+    "log_sha256": "132a5c2c7fecc28a784b0a74627e172423fca41c5e2302084b97af29a603252b"
+  },
+  "preserved_log": "verification-evidence/pass3/runtime-recovery/root-build-initial-audit-recursion-failure.log",
+  "preserved_log_sha256": "132a5c2c7fecc28a784b0a74627e172423fca41c5e2302084b97af29a603252b",
+  "completed_local_module_count": 427,
+  "failure": "UVAudit theorem-inventory array exceeded the code-generator recursion limit; the separate namespace axiom traversal reported 8,380 declarations and only allowed axioms. No aggregate pass is asserted."
+}

@@ -1,0 +1,9 @@
+{
+  "change": "Read-only compiler CPU/fault telemetry on each existing heartbeat; tolerate process exit during telemetry read. Applies to future worker invocations.",
+  "old_worker_sha256": "49cd32cb6bf342c6784da2b223fb8d49071c2a1fa09b58e469110ff05d6a2419",
+  "new_worker_sha256": "3d149597bbf795c0071b735b124acd1bf5b3945b737540e5bcf94a19610d164d",
+  "actual_compiler_arguments_unchanged": true,
+  "proof_sources_modified": false,
+  "compiler_concurrency_unchanged": true,
+  "proof_gates_unchanged": true
+}

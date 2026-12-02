@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "purpose": "Additional equation/statement coverage beyond the unchanged named-result inventory; this is not a replacement for verification.json.",
+  "source": {
+    "path": "paper/UV.tex",
+    "sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+    "line_count": 8697,
+    "named_mathematical_results": 45,
+    "physical_assumptions": 2,
+    "definitions": 1,
+    "theorem_like_environments": 48,
+    "equation_labels": 326
+  },
+  "baseline_named_result_status_counts": {
+    "verified": 45,
+    "partial": 0,
+    "pending": 0
+  },
+  "release_validation": {
+    "status": "passed",
+    "root_toolchain": "leanprover/lean4:v4.24.0",
+    "companion_toolchain": "leanprover/lean4:v4.32.2",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "Both current pinned project builds and complete transitive axiom audits passed. These four targets remain verified; the separate all-manuscript completeness gate retains two external dependencies and two wording/convention issues.",
+    "root_public_theorems_and_lemmas": 4014,
+    "root_audited_uv_declarations": 8380,
+    "companion_public_theorems_and_lemmas": 258,
+    "companion_audited_uv_declarations": 493,
+    "companion_audited_schoenflies_declarations": 7477,
+    "new_lean_modules": 13,
+    "new_public_theorems_and_lemmas": 116,
+    "evidence": "verification-evidence/pass3/run-summary.json",
+    "module_count_scope": "The 13 modules and 116 declarations describe this four-target preceding supplement. The later complete-equation pass adds 23 modules and 223 declarations separately."
+  },
+  "targets": [
+    {
+      "id": "eq:signed-linear-basis-certificate",
+      "title": "Explicit selected-basis signed coercivity certificate",
+      "source_anchor": "eq:signed-linear-basis-certificate",
+      "source_line": 2097,
+      "status": "verified",
+      "verification_level": "integrated_build_and_complete_transitive_axiom_audit",
+      "modules": [
+        "UV/RemainingResidualCertificate.lean"
+      ],
+      "primary_theorems": [
+        "UV.signed_linear_basis_certificate_exact",
+        "UV.signed_linear_sphere_of_basis_certificate",
+        "UV.signed_linear_affine_basis_certificate"
+      ],
+      "scope": "The actual minimum positive selected residual times the variational smallest singular value of the selected routing matrix, minus the exact negative-row Euclidean-norm penalty, is a lower bound for the actual signed unit-sphere margin. The minimum and singular value are constructed; their needed attainment and positivity are derived. The same computed margin supplies the uniform affine shift bound.",
+      "hypotheses": [
+        "Nonzero finite loop dimension.",
+        "An injectively selected square row block with nonzero determinant.",
+        "Positive residuals on the selected rows; negative residuals on other rows are allowed.",
+        "For the affine endpoint, the given uniform external shift bounds."
+      ],
+      "remaining_for_target": [],
+      "evidence": "Included in the successful current root build and complete 4,014-theorem / 8,380-declaration transitive axiom audit. Only propext, Classical.choice and Quot.sound occur; see verification-evidence/pass3. This does not assert full-manuscript completeness."
+    },
+    {
+      "id": "statement:spatial-wavepacket-reflection-obstruction",
+      "title": "Normalizable spatial wavepackets for the heat reflection obstruction",
+      "source_anchor": "prop:OS-counterexample",
+      "source_line": 3335,
+      "source_location_note": "Unnumbered paragraph beginning Spatial wave packets localized near that momentum, after the named one-dimensional proposition.",
+      "status": "verified",
+      "verification_level": "integrated_build_and_complete_transitive_axiom_audit",
+      "modules": [
+        "UV/RemainingSpatialReflection.lean",
+        "UV/RemainingMasslessSpatialReflection.lean",
+        "UV/SpatialFourierPairing.lean",
+        "UV/SpatialHeatIntegrability.lean",
+        "UV/PhysicalHeatFullReflection.lean"
+      ],
+      "primary_theorems": [
+        "UV.physical_heat_position_reflection_violation_positive_frequency",
+        "UV.physical_heat_covariance_eq_iterated_timeFourier",
+        "UV.heat_spatial_packet_of_positive_frequency",
+        "UV.heat_schwartz_packet_of_positive_frequency",
+        "UV.heat_massless_schwartz_wavepacket_reflection_violation",
+        "UV.physicalSpatial_pairing_eq_momentum",
+        "UV.physicalSpatialPacket_realization"
+      ],
+      "scope": "At positive heat depth and any center with norm(k0)^2+m^2>0, constructs a square-integrable Schwartz spatial function with physical Fourier support in any requested positive-radius neighborhood, smooth compactly supported strictly positive-time probes and real coefficients giving a strictly negative actual position-space reflection form. The literal exp(i*p.x) Fourier convention, (2*pi)^(-3) spatial normalization, absolute Fubini exchanges and equality with the original iterated spatial/temporal complex Fourier covariance are proved. This includes zero mass at every nonzero center. The actual spatial covariance is proved integrable even at zero mass; no infrared-modified covariance is substituted.",
+      "hypotheses": [
+        "Positive heat depth t>0.",
+        "Positive local frequency: norm(k0)^2 + m^2 > 0.",
+        "An arbitrary positive localization radius; the constructed packet remains inside the positive-frequency region.",
+        "At zero mass the center k0 is nonzero; no zero-frequency covariance is silently assigned."
+      ],
+      "remaining_for_target": [],
+      "evidence": "Included in the successful current root build and complete 4,014-theorem / 8,380-declaration transitive axiom audit. Only propext, Classical.choice and Quot.sound occur; see verification-evidence/pass3. This does not assert full-manuscript completeness."
+    },
+    {
+      "id": "eq:spectral-obstruction",
+      "title": "Positive spectral mass limit and exclusion of ultraviolet dampers",
+      "source_anchor": "eq:spectral-obstruction",
+      "source_line": 3352,
+      "status": "verified",
+      "verification_level": "integrated_build_and_complete_transitive_axiom_audit",
+      "modules": [
+        "UV/RemainingSpectralObstruction.lean"
+      ],
+      "primary_theorems": [
+        "UV.positive_spectral_obstruction",
+        "UV.positive_spectral_mass_limit_finite",
+        "UV.positive_spectral_mass_limit_infinite",
+        "UV.no_positive_spectral_representation_of_damping"
+      ],
+      "scope": "For an arbitrary nonzero positive spectral measure supported on nonnegative spectral parameters, the scaled unsubtracted positive spectral covariance tends to the total spectral mass in (0,infinity], without a finite-mass or decay-rate assumption. Finite-mass and infinite-mass real-integral versions preserve actual integrability requirements. Any profile F(x)/(x+m^2) with F(x) tending to zero is excluded as such a nonzero positive spectral covariance.",
+      "hypotheses": [
+        "The positive measure is supported almost everywhere on nonnegative spectral parameters.",
+        "The measure is nonzero for the strict-positive-mass and exclusion endpoints.",
+        "For an infinite-mass real-integral formulation, the unsubtracted real integral exists at every positive energy; the primary extended-valued theorem has no such finiteness hypothesis.",
+        "The excluded damper profile tends to zero."
+      ],
+      "remaining_for_target": [],
+      "evidence": "Included in the successful current root build and complete 4,014-theorem / 8,380-declaration transitive axiom audit. Only propext, Classical.choice and Quot.sound occur; see verification-evidence/pass3. This does not assert full-manuscript completeness."
+    },
+    {
+      "id": "eq:OQED-contact-norm-test",
+      "title": "Exact contact spectral-norm integral and positive-limit counterexample",
+      "source_anchor": "eq:OQED-contact-norm-test",
+      "source_line": 6537,
+      "status": "verified",
+      "verification_level": "integrated_build_and_complete_transitive_axiom_audit",
+      "modules": [
+        "UV/RadialRankOneNorm.lean",
+        "UV/RemainingRadialIntegral.lean",
+        "UV/RemainingContactNorm.lean",
+        "UV/RemainingContactExample.lean",
+        "UV/OperatorComponentIntegrability.lean",
+        "UV/RemainingContactSource.lean"
+      ],
+      "primary_theorems": [
+        "UV.radialLogdetContactOperator_norm_test",
+        "UV.radialLogdetContactDifference_integrable_iff",
+        "UV.radialContactOperator_norm_test",
+        "UV.radialContactOperator_actual_logdet",
+        "UV.radialContactOperator_integrable_iff",
+        "UV.contact_hessian_components_integrable_iff",
+        "UV.nonzero_limit_contact_operator_norm_infinite"
+      ],
+      "scope": "The exact Euclidean operator norm of the radial contact Hessian is derived from its radial and tangential action. Extended-valued four-dimensional polar integration and square substitution retain the exact Fourier factor e^2/(2*pi^2). Exterior continuity suffices; no regularity inside the cutoff is added. The scalar source example F(u)=exp(-(1-(1+u)^(-1))) has limit exp(-1)>0 and bounded radial flux but infinite weighted exact norm-profile integral.",
+      "hypotheses": [
+        "For the actual source operator, F is positive and C2 on (u0,infinity); h=-log F and both radial derivatives are derived from F.",
+        "The reference mass m is positive, the cutoff R is nonnegative, and u0 < R^2.",
+        "The lower-level norm identity needs only continuity of the two derivative profiles on the exterior squared-radius ray; no regularity inside the cutoff is assumed.",
+        "The exact extended identity permits zero charge; finiteness equivalences and divergence conclusions that cancel the charge factor require e nonzero."
+      ],
+      "remaining_for_target": [],
+      "evidence": "Included in the successful current root build and complete 4,014-theorem / 8,380-declaration transitive axiom audit. Only propext, Classical.choice and Quot.sound occur; see verification-evidence/pass3. This does not assert full-manuscript completeness."
+    }
+  ],
+  "coverage_limits": [
+    "The supplied 8,697-line source differs from the historical expanded manuscript; historical classifications are not transferred to this archive.",
+    "The labeled ledger records 230 covered entries and 96 definitions/hypotheses across all 326 labels. The adjacent ledger retains 76 covered findings, two external proof dependencies and two wording/convention issues. These inventories overlap.",
+    "The unnumbered-display ledger records 94 covered entries, 42 definitions/hypotheses and 2 overlapping external dependencies across all 138 displays.",
+    "The explicit physical assumptions ass:OS-completion and ass:cut-matching remain assumptions.",
+    "The OS reconstruction/operator-locality and conditional physical crossing conclusions are external proof dependencies, separate from those input assumptions. The full massless-multiplier boundedness wording and Berezinian volume convention require the separately supplied clarifications. The original manuscript is unchanged.",
+    "No interacting anomaly-free measure, unspecified complete vertex family, convergence of the infinite perturbation series, physical scattering construction, or abstract spectral theorem from bare self-adjointness is asserted."
+  ],
+  "documented_scope_review": {
+    "reviewed": [
+      "docs/verification.md",
+      "verification.json",
+      "docs/roadmap.md"
+    ],
+    "explicit_mathematical_gaps": [
+      "Optional smallest-singular-value certificate.",
+      "Spatial-wavepacket extension beyond the one-dimensional reflection proposition.",
+      "Later contact spectral-norm identity outside the named contact corollary."
+    ],
+    "additional_untracked_equation": "eq:spectral-obstruction",
+    "other_exclusions": "Supplied spectral calculus, unspecified larger observable test spaces, arbitrary sector-cover construction, physical baseline-mode identification, and separate background/extended-ST assumptions are conditional scope or construction obligations, not absent proofs of an unconditionally stated named theorem.",
+    "review_scope": "Historical review of the then-documented exclusions only. The subsequent complete equation review is authoritative for the current open mathematical work."
+  },
+  "complete_equation_review": "equation-coverage.json"
+}

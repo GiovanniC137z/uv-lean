@@ -151,8 +151,8 @@ def extract(source_name="paper/UV.tex", source_sha=SOURCE_SHA,
             "scope": "Not yet formalized.",
         }
         entry = notes.get(label, {})
-        if set(entry) - {"status", "scope", "lean", "lean_projects"}:
-            raise SystemExit(f"Unexpected verification fields in {notes_name}: {label}")
+        if not isinstance(entry, dict) or set(entry) - {"status", "scope", "lean", "lean_projects"}:
+            raise SystemExit(f"Verification fields may not override source provenance in {notes_name}: {label}")
         record.update(entry)
         if baseline is not None:
             if kind == "assumption" and not entry:
@@ -181,6 +181,11 @@ def extract(source_name="paper/UV.tex", source_sha=SOURCE_SHA,
     for c in claims:
         if c["status"] not in {"partial", "pending", "assumption", "definition", "verified"}:
             raise SystemExit(f"Unknown status for {c['label']}")
+        if c["kind"] in {"assumption", "definition"}:
+            if c["status"] != c["kind"]:
+                raise SystemExit(f"Source input cannot be counted as a proved result: {c['label']}")
+        elif c["status"] in {"assumption", "definition"}:
+            raise SystemExit(f"Source result cannot be reclassified as an input: {c['label']}")
         if theorem_references(c["lean"], c["label"]) - names:
             raise SystemExit(f"Unknown Lean theorem in {c['label']}")
         projects = c["lean_projects"]
@@ -195,8 +200,6 @@ def extract(source_name="paper/UV.tex", source_sha=SOURCE_SHA,
                 raise SystemExit(f"Unknown Lean theorem in {c['label']} / {project}")
         if c["status"] in {"verified", "partial"} and not (c["lean"] or projects):
             raise SystemExit(f"Unsupported proof status for {c['label']}")
-        if c["kind"] in {"assumption", "definition"} and c["status"] != c["kind"]:
-            raise SystemExit(f"Source premise or definition assigned proof status: {c['label']}")
     result = {"source": source_name, "sha256": source_sha,
               "project_pins": dict(sorted(project_pins.items())), "claims": claims}
     if baseline is not None:
@@ -317,15 +320,27 @@ def current_index(expanded):
     for claim in claims:
         label = claim["label"]
         lines.append(f"| [{label}](../{filename}#L{current[label][0]}) | {claim['status']} |")
+    archived = current_anchors((ROOT / "paper/UV.tex").read_text())
+    archived_ledger = json.loads((ROOT / "equation-coverage.json").read_text())
+    shared = {row["label"] for row in archived_ledger["equations"]} & equations
+    matching = {label for label in shared if archived[label][1] == current[label][1]}
     lines += ["", "## Labeled equations", "",
               f"{len(checks)} of {len(equations)} displays have an individual proof entry. "
               "The remaining displays include definitions, hypotheses and consequences that may "
               "also appear in a named result. Each row links to the original display.", "",
+              f"The archived equation ledger shares {len(shared)} labels with this edition. "
+              f"Of these, {len(matching)} complete display environments match byte for byte and "
+              f"{len(shared) - len(matching)} have revised TeX. The archive links locate earlier proofs and "
+              "hypotheses. The individual status in this table comes from the expanded-edition review.", "",
               "[Individual equation proofs and their exact scope](equations-expanded.md)", "",
               "| Current manuscript | Individual equation status |", "| --- | --- |"]
     by_label = {entry["label"]: entry["status"] for entry in checks}
     for label in sorted(equations, key=lambda k: current[k][0]):
         status = by_label.get(label, "No separate equation mapping")
+        if label in shared:
+            match = "same display" if label in matching else "revised display"
+            anchor = label.replace(":", "-")
+            status += f" · [Archive, {match}](equation-coverage.md#{anchor})"
         lines.append(f"| [{label}](../{filename}#L{current[label][0]}) | {status} |")
     lines.append("")
     return "\n".join(lines)

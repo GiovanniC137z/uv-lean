@@ -1,0 +1,88 @@
+ℹ [3183/3299] Replayed UV.KernelMeasure
+info: UV/KernelMeasure.lean:91:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/KernelMeasure.lean:215:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3194/3299] Replayed UV.Obstructions
+info: UV/Obstructions.lean:54:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3278/3299] Replayed UV.ExponentialTail
+info: UV/ExponentialTail.lean:112:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3409/3478] Replayed UV.GaussianBoundaryGrowth
+info: UV/GaussianBoundaryGrowth.lean:155:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3595/3637] Built UV.AdditionalBRSTAlgebra (9.3s)
+✔ [3596/3637] Built UV.AdditionalActualMomentEnvelope (10s)
+✔ [3601/3639] Built UV.AdditionalEndpointMeasure (10s)
+✔ [3603/3639] Built UV.AdditionalCarrierCalculus (11s)
+✔ [3604/3639] Built Mathlib.Data.Real.Sign (2.8s)
+✔ [3605/3639] Built UV.AdditionalMomentPower (7.0s)
+✔ [3606/3639] Built UV.ContourMeshCertificate (6.6s)
+ℹ [3607/3639] Built UV.PowerKernelMeasure (5.7s)
+info: UV/PowerKernelMeasure.lean:177:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/PowerKernelMeasure.lean:248:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3608/3639] Built UV.FeynmanParameterIdentity (3.9s)
+✔ [3609/3639] Built UV.FiniteHeatMixture (4.5s)
+ℹ [3611/3639] Built UV.LaplaceMellinMoments (4.7s)
+info: UV/LaplaceMellinMoments.lean:76:4: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3612/3639] Built UV.MasslessBranchExpansion (4.8s)
+✔ [3613/3639] Built UV.LocalLaurentInverse (5.3s)
+✔ [3614/3639] Built UV.MatrixNullVectors (3.0s)
+✔ [3615/3639] Built UV.MatrixJacobi (4.2s)
+✔ [3616/3639] Built UV.PhysicalOpticalIdentity (4.4s)
+✔ [3617/3639] Built UV.RadialEndpointExpansion (6.3s)
+✔ [3621/3639] Built UV.AdmittedPoleDerivative (5.1s)
+✔ [3622/3639] Built UV.AdditionalLockedGeometry (6.2s)
+ℹ [3623/3639] Built UV.SpectralVolumeCertificate (15s)
+info: UV/SpectralVolumeCertificate.lean:102:10: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3625/3639] Built UV.EffectiveRadialEndpoints (9.2s)
+✔ [3626/3639] Built UV.KernelPowerIntegral (8.1s)
+✔ [3634/3639] Built UV.MatrixTraceContour (9.7s)
+✔ [3635/3639] Built UV.MatrixNullPole (12s)
+✔ [3636/3639] Built UV (23s)
+ℹ [3638/3639] Built UVAudit (46s)
+info: UVAudit.lean:7:0: UV theorem inventory passed: 2510 theorems
+info: UVAudit.lean:15:0: UV namespace audit passed: 5480 declarations
+info: UVAudit.lean:15:0: UV transitive axioms: [propext, Quot.sound, Classical.choice]
+Build completed successfully (3639 jobs).

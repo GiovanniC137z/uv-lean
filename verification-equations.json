@@ -2263,5 +2263,154 @@
       "UV.RelativeSoft.relative_chord_all_widths_volume_limit",
       "UV.RelativeSoft.relative_chord_nonzero_mode_response"
     ]
+  },
+  "eq:signed-linear-basis-certificate": {
+    "status": "verified",
+    "scope": "For a positive loop count, an invertible selected routing block and positive selected residuals give the printed bound for the actual four-component routing, including the Euclidean norms of all negative rows.",
+    "lean": [
+      "UV.signed_linear_basis_certificate_exact",
+      "UV.signed_linear_affine_basis_certificate"
+    ]
+  },
+  "eq:spectral-obstruction": {
+    "status": "verified",
+    "scope": "For the nonzero positive spectral law on the fixed sector, the scaled unsubtracted Stieltjes covariance tends to the total mass, including infinite total mass. The real-valued infinite-mass version requires finite covariance at each positive argument. A scalar multiplier tending to zero cannot yield this nonzero positive representation.",
+    "lean": [
+      "UV.scaledPositiveSpectralCovariance_limit",
+      "UV.positive_spectral_mass_limit_finite",
+      "UV.positive_spectral_mass_limit_infinite",
+      "UV.no_positive_spectral_representation_of_damping"
+    ]
+  },
+  "eq:OQED-contact-norm-test": {
+    "status": "verified",
+    "scope": "For the radial trial-minus-local contact on the fixed Euclidean plane, positive twice continuously differentiable F on the exterior, positive mass and an exterior cutoff in that domain give the exact extended norm integral with factor e²/(2π²). For nonzero charge its finiteness is equivalent to componentwise absolute integrability. The displayed positive-limit example has infinite norm integral.",
+    "lean": [
+      "UV.radialLogdetContactOperator_norm_test",
+      "UV.radialLogdetContactDifference_integrable_iff",
+      "UV.nonzero_limit_contact_operator_norm_infinite"
+    ]
+  },
+  "eq:coordinate-covariance": {
+    "status": "verified",
+    "scope": "In the intrinsic Euclidean four coordinates of one fixed sector, the finite positive line law supported on nonnegative times defines a continuous functional on complex Schwartz tests with the physical Fourier factor (2π)⁻⁴. The proof allows m = 0 and a zero-time atom. The Laplace profile is bounded. For the massless zero-time point law the full multiplier is unbounded at the origin.",
+    "lean": [
+      "UV.finite_laplace_le_total_mass",
+      "UV.measureCovarianceMultiplier_coulomb_bound",
+      "UV.measureCovarianceMultiplier_locallyIntegrable",
+      "UV.coordinateMultiplierMeasure_temperate",
+      "UV.coordinateTemperedCovariance_apply",
+      "UV.coordinateLineTestJoint_integrable",
+      "UV.coordinateTemperedCovariance_line_average",
+      "UV.measureCoordinateCovariance_test_integrable",
+      "UV.coordinateTemperedCovariance_eq_ordinary",
+      "UV.measureCoordinateCovariance_continuous",
+      "UV.massless_dirac_covariance_multiplier_not_bounded"
+    ]
+  },
+  "eq:coordinate-heat-form": {
+    "status": "verified",
+    "scope": "For the same fixed sector and line law, the tested Fourier covariance equals the nested heat integral after absolutely integrable exchanges. At positive depth, no atom at zero and finite first inverse moment identify the functional with the continuous pointwise covariance.",
+    "lean": [
+      "UV.coordinateHeatKernel_tested_fourier",
+      "UV.coordinateProperFactor_tested_integrable",
+      "UV.coordinateHeat_proper_test_integrable",
+      "UV.coordinateHeatTestPair_integrable",
+      "UV.coordinateTemperedCovariance_heat",
+      "UV.coordinateTemperedCovariance_eq_ordinary",
+      "UV.measureCoordinateCovariance_continuous",
+      "UV.measureCoordinateCovariance_heat"
+    ]
+  },
+  "eq:coincidence-bound": {
+    "status": "verified",
+    "scope": "For a finite nonnegative-time law on the chosen sector, positive depth, no atom at zero and finite first inverse moment give the coincidence bound with factor 1/(16π²a²). Equality holds at zero mass and the stable-half value is 1/(8π²a²).",
+    "lean": [
+      "UV.measureCoordinateCovariance_zero",
+      "UV.measureCoordinateCovariance_coincidence_bound",
+      "UV.measureCoordinateCovariance_massless_coincidence",
+      "UV.stable_half_massless_coincidence"
+    ]
+  },
+  "eq:gaussian-zero": {
+    "status": "verified",
+    "scope": "Positive Gaussian time and positive mass give the radial integral of the scalar Euclidean comparison at zero external momentum and its exponential-integral value at x = 2tm². The expression uses the scalar virtual-line convention specified in this subsection.",
+    "lean": [
+      "UV.exponential_shifted_first_integral",
+      "UV.exponential_shifted_second_integral",
+      "UV.gaussian_radial_zero_integral",
+      "UV.gaussianBubbleEuclidean_zero_radial",
+      "UV.gaussianBubbleEuclidean_zero_closed"
+    ]
+  },
+  "eq:numerical-bubble": {
+    "status": "verified",
+    "scope": "For positive time and mass with tm² = 1, the scalar Euclidean bubble lies strictly between 0.0005318466124095473 and 0.0005318466124095474. The independent proper-time integral satisfies the same enclosure.",
+    "lean": [
+      "UV.polynomialStieltjes_two_bounds",
+      "UV.gaussianCertificate_remainder",
+      "UV.gaussianCertificate_square_moment",
+      "UV.gaussianCertificate_quotient_moment",
+      "UV.exponentialIntegral_two_decimal",
+      "UV.gaussianBubble_zero_decimal",
+      "UV.gaussianBubble_independent_proper_time_decimal"
+    ]
+  },
+  "eq:OQED-explicit-Ward-obstruction": {
+    "status": "verified",
+    "scope": "The bare-vertex Euclidean coefficient at positive depth and nonnegative M has the stated upper bound and is positive at nonzero charge. Equality holds at zero electron mass and the bound is strict at positive mass and nonzero charge. For a = mₑ = 1 the four adjacent values of κ/e² have certified errors below 5 × 10⁻¹³.",
+    "lean": [
+      "UV.qedKappa_pos",
+      "UV.oqed_qedKappa_le",
+      "UV.oqed_qedKappa_massless",
+      "UV.oqed_qedKappa_lt_massive",
+      "UV.oqed_qedKappa_pos",
+      "UV.oqedWard_printed_benchmarks"
+    ]
+  },
+  "eq:OQED-pole-contour-moment": {
+    "status": "verified",
+    "scope": "On the specified finite analytic matrix pencil and circular contour, the unique simple root is the integral of z times the trace of the inverse matrix times its derivative, divided by 2πi. The determinant count follows from the complex-parameter margin on the same branch.",
+    "lean": [
+      "UV.matrix_diskRootMoment_trace",
+      "UV.matrix_unique_root_trace_moment",
+      "UV.matrix_pole_holomorphic_family"
+    ]
+  },
+  "eq:OQED-combined-finite-rate-error": {
+    "status": "verified",
+    "scope": "On the same simple finite-matrix root branch the actual first-derivative rate error and holomorphic Taylor remainder yield the printed sum, with positive complex contour margin parameter below one.",
+    "lean": [
+      "UV.pole_combined_finite_rate_error",
+      "UV.oqed_pole_taylor_remainder",
+      "UV.graph_domain_actual_pole_rate_error"
+    ]
+  },
+  "eq:CB-appendix": {
+    "status": "verified",
+    "scope": "For the real routing matrix C and positive widths, the determinant of CᵀWC is exactly the sum over unordered selected row sets of the squared minors times their width products. Singular minors contribute zero.",
+    "lean": [
+      "UV.rectangular_cauchy_binet",
+      "UV.weightedRoutingGram_cauchy_binet"
+    ]
+  },
+  "eq:Cramer-shift": {
+    "status": "verified",
+    "scope": "For full-column-rank routing and positive line widths, the inverse-defined shift equals both displayed determinant quotients, including the mixed-minor sum for the replaced column.",
+    "lean": [
+      "UV.weightedRoutingShift_cramer",
+      "UV.weightedRoutingShift_cramer_expansion",
+      "UV.routingBasis_cramer_weighted"
+    ]
+  },
+  "eq:Gaussian-moment-exact": {
+    "status": "verified",
+    "scope": "In the fixed-sector Euclidean loop coordinates of dimension n = 4L with L ≥ 1, the four-vector product-space Gaussian moment has the printed Gamma quotient for every real D ≥ 0.",
+    "lean": [
+      "UV.general_radial_gaussian_integrable",
+      "UV.general_radial_gaussian_integral",
+      "UV.loop_radial_gaussian_integral",
+      "UV.finite_dimensional_radial_gaussian_integral"
+    ]
   }
 }

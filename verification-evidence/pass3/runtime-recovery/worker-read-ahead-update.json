@@ -1,0 +1,10 @@
+{
+  "change": "Read-only POSIX_FADV_WILLNEED hints for actual Lean import artifacts listed by Lake setup JSON. Advice may be ignored by the OS; it does not replace compiler checking. Future worker invocations only.",
+  "old_worker_sha256": "3d149597bbf795c0071b735b124acd1bf5b3945b737540e5bcf94a19610d164d",
+  "new_worker_sha256": "f8fdeb89cda6e6bf444387cb11909f5cccfce8f5d922ad21981d5bf19c90de81",
+  "compiler_arguments_unchanged": true,
+  "proof_sources_modified": false,
+  "artifact_bytes_modified": false,
+  "compiler_concurrency_unchanged": true,
+  "proof_gates_unchanged": true
+}

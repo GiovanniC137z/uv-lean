@@ -1,0 +1,20 @@
+{
+  "root-cache.log": {
+    "original_sha256": "a7cb3f8866451821e45c8d46a8d9cfd3d5c872dddfb92e59daae8035abc6ac59",
+    "archived_sha256": "bd3996658bbd330dccb3d626078825e391333f014815ffef657725cebb917022",
+    "normalization": "terminal ANSI formatting, line endings and trailing whitespace only",
+    "exit_code": 0
+  },
+  "jordan-cache.log": {
+    "original_sha256": "3cd4e7032d59e8ff2311267e275f7bf0f8c953127e39726550caddedca32ebca",
+    "archived_sha256": "7d195fd4477257e5c375c5c636ff3bce632cbc4e5fabe0baaba9798315d35ecb",
+    "normalization": "terminal ANSI formatting, line endings and trailing whitespace only",
+    "exit_code": 0
+  },
+  "root-cache-initial-attempt.log": {
+    "original_sha256": "7ae55209626c0ffa7173d885b97473ff4366efb837a556cbce65b4cf3cc75f0e",
+    "archived_sha256": "51d2645b0510fa4ef602ba4918253c519e9c05c2cbd8df5cc16f379a2528f277",
+    "normalization": "terminal ANSI formatting, line endings and trailing whitespace only",
+    "exit_code": 1
+  }
+}

@@ -1,0 +1,15 @@
+test_actual_inventories_are_valid (__main__.CoverageGuards.test_actual_inventories_are_valid) ... ok
+test_assumption_cannot_be_counted_as_proved (__main__.CoverageGuards.test_assumption_cannot_be_counted_as_proved) ... ok
+test_companion_reference_cannot_use_the_root_environment (__main__.CoverageGuards.test_companion_reference_cannot_use_the_root_environment) ... ok
+test_covered_display_requires_a_public_proof (__main__.CoverageGuards.test_covered_display_requires_a_public_proof) ... ok
+test_formula_text_change_is_rejected (__main__.CoverageGuards.test_formula_text_change_is_rejected) ... ok
+test_notes_cannot_override_original_environment_kind (__main__.CoverageGuards.test_notes_cannot_override_original_environment_kind) ... ok
+test_omitted_display_is_rejected (__main__.CoverageGuards.test_omitted_display_is_rejected) ... ok
+test_result_cannot_be_reclassified_as_assumption (__main__.CoverageGuards.test_result_cannot_be_reclassified_as_assumption) ... ok
+test_unresolved_external_display_cannot_be_disguised_as_covered (__main__.CoverageGuards.test_unresolved_external_display_cannot_be_disguised_as_covered) ... ok
+test_unresolved_external_equation_cannot_be_disguised_as_input (__main__.CoverageGuards.test_unresolved_external_equation_cannot_be_disguised_as_input) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 18.107s
+
+OK

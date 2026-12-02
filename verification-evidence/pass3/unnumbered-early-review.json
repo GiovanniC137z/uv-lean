@@ -1,0 +1,849 @@
+{
+  "source": "paper/UV.tex",
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "inventory": "pass3-unnumbered-displays.json",
+  "scope": "Every unnumbered display with start line below 4300, in its surrounding source context. Definitions are not proof successes. This file is a review, not a modification to the coverage ledgers.",
+  "reviewed_count": 58,
+  "classification_counts": {
+    "conditional_scope": 2,
+    "covered": 40,
+    "definition_or_hypothesis": 16
+  },
+  "pending_literal_closures": [],
+  "external_dependencies_under_review": [
+    "unnumbered-051",
+    "unnumbered-055"
+  ],
+  "entries": [
+    {
+      "id": "unnumbered-001",
+      "line_range": [
+        356,
+        358
+      ],
+      "source_anchor": "sec:framework",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The ambient quadratic form is a metric convention; its locked pullback is separately proved.",
+      "lean_refs": [
+        "UV.ambientLockedQuadratic",
+        "UV.locked_metric_pullback"
+      ]
+    },
+    {
+      "id": "unnumbered-002",
+      "line_range": [
+        391,
+        396
+      ],
+      "source_anchor": "eq:pullback-metric",
+      "classification": "covered",
+      "rationale": "Signed coordinate definitions and their inverse readout follow from sigma squared equal to one and positive c; the absolute Jacobian is proved.",
+      "lean_refs": [
+        "UV.signed_clock_readout",
+        "UV.signed_clock_positive_jacobian",
+        "UV.signed_clock_volume_change"
+      ]
+    },
+    {
+      "id": "unnumbered-003",
+      "line_range": [
+        406,
+        412
+      ],
+      "source_anchor": "eq:pullback-metric",
+      "classification": "covered",
+      "rationale": "The equal-component unit carrier gives the printed square-root-K coordinate and momentum factors. The actual volume change has the positive absolute Jacobian.",
+      "lean_refs": [
+        "UV.equalComponentCarrier_diagonal_coordinate",
+        "UV.equalComponentCarrier_component",
+        "UV.normalized_diagonal_measure_factor"
+      ]
+    },
+    {
+      "id": "unnumbered-004",
+      "line_range": [
+        455,
+        459
+      ],
+      "source_anchor": "eq:fourier-locking",
+      "classification": "covered",
+      "rationale": "The coordinate delta is an actual continuous functional on Schwartz space. Unit-speed diagonal parametrization changes its line measure by sqrt(K), proving the invariant normalization rather than treating the delta as a pointwise function.",
+      "lean_refs": [
+        "UV.coordinateDiagonalDelta",
+        "UV.normalized_diagonal_measure_factor",
+        "UV.fourier_locking_tempered_identity"
+      ]
+    },
+    {
+      "id": "unnumbered-005",
+      "line_range": [
+        529,
+        534
+      ],
+      "source_anchor": "eq:directed-action",
+      "classification": "covered",
+      "rationale": "BRST-exact gauge fixing is the declared construction; a fixed even BRST-inert carrier pulls through the actual graded derivative.",
+      "lean_refs": [
+        "UV.graded_derivative_inert_even_left",
+        "UV.hyper_gauge_fermion_expansion"
+      ]
+    },
+    {
+      "id": "unnumbered-006",
+      "line_range": [
+        558,
+        562
+      ],
+      "source_anchor": "eq:directed-action",
+      "classification": "covered",
+      "rationale": "Under the source-admitted variational definitions, a fixed even carrier pulls through differentiation and variation. This is a formal algebraic transport claim, not a construction of a continuum canonical-current theory.",
+      "lean_refs": [
+        "UV.graded_derivative_inert_even_left",
+        "UV.ordered_source_derivative_inert_even_left"
+      ]
+    },
+    {
+      "id": "unnumbered-007",
+      "line_range": [
+        659,
+        667
+      ],
+      "source_anchor": "eq:depth-pairing-covariance",
+      "classification": "covered",
+      "rationale": "The actual positive dilation pushforward of every measure has positive-half-line inverse moment c^(-r) times the original inverse moment, with infinity retained. Specializing c=a squared gives the exact dimensional factor a^(-2r) and preserves finiteness in both directions. No Gamma-law specialization, probability assumption or finite-moment hypothesis is imposed.",
+      "lean_refs": [
+        "UV.scaledPositiveHeatLaw_inverseMoment",
+        "UV.scaledPositiveHeatLaw_inverseMoment_finite_iff"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-008",
+      "line_range": [
+        731,
+        733
+      ],
+      "source_anchor": "prop:free-source-normalization",
+      "classification": "definition_or_hypothesis",
+      "rationale": "This display defines the auxiliary covariance from the admitted positive kinetic functional calculus.",
+      "lean_refs": [
+        "UV.sourceOperatorNormalizer"
+      ]
+    },
+    {
+      "id": "unnumbered-009",
+      "line_range": [
+        776,
+        781
+      ],
+      "source_anchor": "eq:mixed-source-half-factor",
+      "classification": "covered",
+      "rationale": "Actual bounded and unbounded operational spectral realizations prove both covariance identities on the stated common core; no uniform spectral gap is silently imposed on the source unbounded case.",
+      "lean_refs": [
+        "UV.source_spectral_normalized_covariance",
+        "UV.source_spectral_mixed_covariance",
+        "UV.source_spectral_mixed_amputation"
+      ]
+    },
+    {
+      "id": "unnumbered-010",
+      "line_range": [
+        820,
+        825
+      ],
+      "source_anchor": "prop:pure-redefinition-cancellation",
+      "classification": "covered",
+      "rationale": "Transported kinetic and covariance operators are defined with actual adjoints/inverses. Their quadratic identity and endpoint cancellation give the field substitution on the source-admitted common domain; normalized Gaussian transport is separately proved.",
+      "lean_refs": [
+        "UV.fieldTransportedKinetic_quadratic",
+        "UV.fieldTransportedCovariance_endpoint_cancellation",
+        "UV.pure_field_redefinition_cancellation"
+      ]
+    },
+    {
+      "id": "unnumbered-011",
+      "line_range": [
+        906,
+        911
+      ],
+      "source_anchor": "eq:graded-carrier-source-algebra",
+      "classification": "covered",
+      "rationale": "The character realization defines the antilinear sector interchange and proves its fixed real subalgebra exactly.",
+      "lean_refs": [
+        "UV.Carrier.character_reality",
+        "UV.Carrier.carrier_reality_fixed_iff",
+        "UV.Carrier.quotientReality"
+      ]
+    },
+    {
+      "id": "unnumbered-012",
+      "line_range": [
+        915,
+        920
+      ],
+      "source_anchor": "eq:graded-carrier-source-algebra",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The source declares the tensor involution and graded reversal convention. PhysicalGradedConjugation records these rules; it does not purport to derive them from an unspecified star operation.",
+      "lean_refs": [
+        "UV.PhysicalGradedConjugation"
+      ]
+    },
+    {
+      "id": "unnumbered-013",
+      "line_range": [
+        953,
+        956
+      ],
+      "source_anchor": "eq:reality-character-interchange",
+      "classification": "covered",
+      "rationale": "The generator has reality-product minus one; positivity and normalization of a functional then contradict each other.",
+      "lean_refs": [
+        "UV.Carrier.reality_generator_mul_generator",
+        "UV.Carrier.no_normalized_positive_functional",
+        "UV.Carrier.no_positive_functional_on_quotient"
+      ]
+    },
+    {
+      "id": "unnumbered-014",
+      "line_range": [
+        1407,
+        1410
+      ],
+      "source_anchor": "eq:inverse-moment",
+      "classification": "covered",
+      "rationale": "For every nonnegative real d and positive R the actual four-dimensional ball integral is finite and equals 2*pi^2*R^(d+2)/(d+2). Its limit as R tends to infinity is genuinely atTop, proved from the exact Haar/sphere normalization and one-dimensional power integral.",
+      "lean_refs": [
+        "UV.truncated_radial_power_integrable",
+        "UV.truncated_radial_power_integral",
+        "UV.truncated_radial_power_integral_tendsto"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-015",
+      "line_range": [
+        1479,
+        1481
+      ],
+      "source_anchor": "eq:complete-square",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The displayed vector is the actual defined normal-equation shift. The surrounding square completion and residual positivity are derived from it.",
+      "lean_refs": [
+        "UV.weightedRoutingShift",
+        "UV.weightedRoutingShift_normal_equation",
+        "UV.weightedRouting_complete_square_components"
+      ]
+    },
+    {
+      "id": "unnumbered-016",
+      "line_range": [
+        1608,
+        1611
+      ],
+      "source_anchor": "eq:endpoint-measure-moments",
+      "classification": "covered",
+      "rationale": "The actual logarithmic endpoint measure satisfies the literal exp(lambda/e) times support-mass bound for every nonnegative lambda. Its mass and exponential integrability are already derived; no assumed quantitative moment estimate is used.",
+      "lean_refs": [
+        "UV.endpointLogMeasure_exponential_bound"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-017",
+      "line_range": [
+        1637,
+        1639
+      ],
+      "source_anchor": "cor:damped-basis",
+      "classification": "definition_or_hypothesis",
+      "rationale": "These are precisely the no-zero-atom and highest inverse-moment hypotheses of the damped-basis corollary, not claimed conclusions.",
+      "lean_refs": []
+    },
+    {
+      "id": "unnumbered-018",
+      "line_range": [
+        1683,
+        1686
+      ],
+      "source_anchor": "cor:damped-basis",
+      "classification": "covered",
+      "rationale": "The actual finite-dimensional affine routing equivalence is constructed from an invertible selected matrix; its inverse includes the translated selected momenta.",
+      "lean_refs": [
+        "UV.exists_four_dimensional_routing",
+        "UV.numerator_bound_after_affine_routing"
+      ]
+    },
+    {
+      "id": "unnumbered-019",
+      "line_range": [
+        1773,
+        1780
+      ],
+      "source_anchor": "eq:optimized-one-line-moment",
+      "classification": "covered",
+      "rationale": "The actual massive selected line is bounded by its massless line; the all-real-degree nonnegative Gaussian moment and inverse-moment identity supply the stated coefficient, including divergence detection.",
+      "lean_refs": [
+        "UV.actual_selected_line_integral_le",
+        "UV.actual_massless_selected_line_lintegral",
+        "UV.massless_gaussian_integral"
+      ]
+    },
+    {
+      "id": "unnumbered-020",
+      "line_range": [
+        1846,
+        1851
+      ],
+      "source_anchor": "eq:optimized-tail-bound",
+      "classification": "covered",
+      "rationale": "The actual power profile momentum integral has the printed combined Gamma quotient for every real d>=0, a,b>0 and nu>1+d/2. Integrability is equivalent to that threshold, and the nonnegative integral is infinite at and below it. The Gamma measure, full Laplace profile and selected-line integral are explicitly identified.",
+      "lean_refs": [
+        "UV.power_selectedLine_eq_profile",
+        "UV.power_selected_line_integrable_iff",
+        "UV.power_selected_line_massless_integral",
+        "UV.power_selected_line_massless_diverges"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-021",
+      "line_range": [
+        1891,
+        1897
+      ],
+      "source_anchor": "eq:two-loop-selected-certificate",
+      "classification": "covered",
+      "rationale": "The displayed Gamma density is the b=1 specialization of the actual positive probability measure, and its complete moment formula and sharp threshold are proved.",
+      "lean_refs": [
+        "UV.powerKernelDensity",
+        "UV.powerKernelMeasure_probability",
+        "UV.powerKernel_inverseMoment",
+        "UV.powerKernel_inverseMoment_finite_iff"
+      ]
+    },
+    {
+      "id": "unnumbered-022",
+      "line_range": [
+        1962,
+        1965
+      ],
+      "source_anchor": "eq:two-loop-real-second-order",
+      "classification": "covered",
+      "rationale": "The real part of the actual bilinear complex momentum square is expanded, and the tube lower bound/nonvanishing are proved.",
+      "lean_refs": [
+        "UV.twoLoopDenominator_re",
+        "UV.twoLoopDenominator_norm_lower",
+        "UV.twoLoopDenominator_ne_zero"
+      ]
+    },
+    {
+      "id": "unnumbered-023",
+      "line_range": [
+        1977,
+        1981
+      ],
+      "source_anchor": "eq:two-loop-real-second-order",
+      "classification": "covered",
+      "rationale": "The gradient is derived from the function, its exact norm is computed, and its sharp scalar maximum is proved.",
+      "lean_refs": [
+        "UV.inverseDenominator_hasGradientAt",
+        "UV.inverseDenominatorGradient_norm",
+        "UV.inverseDenominatorGradient_sharp_scalar",
+        "UV.inverseDenominatorGradient_norm_le"
+      ]
+    },
+    {
+      "id": "unnumbered-024",
+      "line_range": [
+        1989,
+        1992
+      ],
+      "source_anchor": "eq:two-loop-real-second-order",
+      "classification": "covered",
+      "rationale": "The actual Frechet derivative of the proved gradient is computed; the Hessian is not an assumed derivative.",
+      "lean_refs": [
+        "UV.inverseDenominatorGradient_hasFDerivAt",
+        "UV.inverseDenominatorHessian_apply"
+      ]
+    },
+    {
+      "id": "unnumbered-025",
+      "line_range": [
+        2082,
+        2084
+      ],
+      "source_anchor": "eq:residual-coercive-bound",
+      "classification": "covered",
+      "rationale": "The signed reverse-triangle estimate is proved for every real coefficient and every normed additive group.",
+      "lean_refs": [
+        "UV.signed_norm_add_lower"
+      ]
+    },
+    {
+      "id": "unnumbered-026",
+      "line_range": [
+        2217,
+        2220
+      ],
+      "source_anchor": "thm:forest",
+      "classification": "covered",
+      "rationale": "This bound uses exactly the stated simultaneous finite-sector envelope hypothesis. Its radial integrals and the weighted finite cover with the actual Jacobian imply integrability; arbitrary sector construction is not asserted.",
+      "lean_refs": [
+        "UV.sector_power_integral",
+        "UV.mixed_sector_envelope_integrable",
+        "UV.conditional_forest_convergence_weighted"
+      ]
+    },
+    {
+      "id": "unnumbered-027",
+      "line_range": [
+        2238,
+        2241
+      ],
+      "source_anchor": "thm:forest",
+      "classification": "covered",
+      "rationale": "An explicit full-rank 3-by-2 sunset routing has actual weighted Gram determinant w0*w1+w0*w2+w1*w2. For every c>0 a positive delta gives widths (1,delta,delta) violating c*(sum widths)^2 <= determinant. This proves the source negative assertion on the full positive cone.",
+      "lean_refs": [
+        "UV.sunsetRouting_injective",
+        "UV.sunset_weighted_gram_determinant",
+        "UV.sunset_small_width_counterexample",
+        "UV.sunset_no_uniform_sum_width_bound"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-028",
+      "line_range": [
+        2303,
+        2307
+      ],
+      "source_anchor": "sec:brst",
+      "classification": "definition_or_hypothesis",
+      "rationale": "These displays define the color bracket and background covariant derivative. The graded Lie rules are the supplied algebraic structure; ensuing nilpotence is separately proved.",
+      "lean_refs": [
+        "UV.SourceGradedLie",
+        "UV.graded_lie_covariant_nilpotence_display"
+      ]
+    },
+    {
+      "id": "unnumbered-029",
+      "line_range": [
+        2361,
+        2364
+      ],
+      "source_anchor": "sec:completion-required",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The paragraph explicitly starts Suppose and specifies the propagator/inverse representation to which the following Ward argument applies. Concrete and general radial-symbol models realize it; no arbitrary propagator representation is deduced.",
+      "lean_refs": [
+        "UV.dressedDiracPropagator",
+        "UV.dressedDiracSymbol",
+        "UV.dressedDiracSymbol_mul_propagator",
+        "UV.radialInverseSymbol_inverse_profile"
+      ]
+    },
+    {
+      "id": "unnumbered-030",
+      "line_range": [
+        2389,
+        2392
+      ],
+      "source_anchor": "eq:completed-action",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The formal action and BRST coupling expansions specify their coefficients. The resulting coefficient hierarchy is separately proved.",
+      "lean_refs": [
+        "UV.couplingBRSTVariation",
+        "UV.coupling_BRST_hierarchy_iff",
+        "UV.quadratic_vertex_hierarchy"
+      ]
+    },
+    {
+      "id": "unnumbered-031",
+      "line_range": [
+        2453,
+        2456
+      ],
+      "source_anchor": "eq:hyper-gauge-expansion",
+      "classification": "covered",
+      "rationale": "Completing the auxiliary square and the actual normalized imaginary-contour Gaussian in every finite dimension give the printed positive gauge-fixing quadratic. The source treats the continuum functional integral as an admitted formal/regulated realization.",
+      "lean_refs": [
+        "UV.normalized_auxiliary_gaussian_determinant_all_dimensions",
+        "UV.auxiliary_imaginary_gaussian_all_dimensions"
+      ]
+    },
+    {
+      "id": "unnumbered-032",
+      "line_range": [
+        2517,
+        2526
+      ],
+      "source_anchor": "eq:bv-action",
+      "classification": "definition_or_hypothesis",
+      "rationale": "This is the explicit sign-expanded definition of the BV action under the stated antifield convention. Its action parity, BRST variation and master identity are proved independently.",
+      "lean_refs": [
+        "UV.continuumBVAction",
+        "UV.continuum_bv_action_even",
+        "UV.continuum_BV_classical_master"
+      ]
+    },
+    {
+      "id": "unnumbered-033",
+      "line_range": [
+        2551,
+        2555
+      ],
+      "source_anchor": "eq:bv-action",
+      "classification": "covered",
+      "rationale": "The source/antifield transforms are cotangent pullback definitions; fixed scalar coefficients commute with the actual derivatives. The ordered coefficient formulas keep the Grassmann order.",
+      "lean_refs": [
+        "UV.cotangentSourcePull",
+        "UV.cotangent_source_pairing",
+        "UV.ordered_cotangent_pairing_matrix"
+      ]
+    },
+    {
+      "id": "unnumbered-034",
+      "line_range": [
+        2561,
+        2564
+      ],
+      "source_anchor": "eq:bv-action",
+      "classification": "covered",
+      "rationale": "The actual dual pullback preserves the field-antifield pairing for every variation when the transformation is fixed.",
+      "lean_refs": [
+        "UV.cotangent_field_antifield_pairing",
+        "UV.ordered_cotangent_pairing_matrix"
+      ]
+    },
+    {
+      "id": "unnumbered-035",
+      "line_range": [
+        2568,
+        2571
+      ],
+      "source_anchor": "eq:bv-action",
+      "classification": "covered",
+      "rationale": "The ordered finite-matrix pairing and the grade-preserving sign operator yield the displayed signed BRST pairing without swapping odd coefficients.",
+      "lean_refs": [
+        "UV.cotangent_signed_antifield_pairing",
+        "UV.ordered_cotangent_pairing_invariant"
+      ]
+    },
+    {
+      "id": "unnumbered-036",
+      "line_range": [
+        2625,
+        2629
+      ],
+      "source_anchor": "eq:physical-L-source-functional",
+      "classification": "covered",
+      "rationale": "For the actual finite ExteriorAlgebra the augmentation ideal is nilpotent and nonzero body gives a unit. Every compatible chosen body logarithm has the printed finite source sum, without nilpotence or invertibility supplied as conclusions. Formal completion is explicitly a source convention.",
+      "lean_refs": [
+        "UV.finiteExterior_compatibleBranchLog_source_formula",
+        "UV.finiteExterior_compatibleBranchLog_eq_finite_sum",
+        "UV.finiteExterior_compatibleBranchLog_derivative"
+      ]
+    },
+    {
+      "id": "unnumbered-037",
+      "line_range": [
+        2635,
+        2639
+      ],
+      "source_anchor": "eq:physical-L-source-functional",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The source explicitly says normalization and branches are chosen to obey these relations. The compatible graded branch consequences are verified, but arbitrary branches are not asserted to respect conjugation.",
+      "lean_refs": [
+        "UV.physical_graded_branch_log_conjugation"
+      ]
+    },
+    {
+      "id": "unnumbered-038",
+      "line_range": [
+        2690,
+        2695
+      ],
+      "source_anchor": "eq:physical-L-Legendre",
+      "classification": "covered",
+      "rationale": "From the declared action/measure/normalization/branch reality assumptions the actual graded partition, connected functional and Legendre conjugation identities are derived with their central-i sign.",
+      "lean_refs": [
+        "UV.physical_graded_carrier_partition_reality",
+        "UV.physical_graded_connected_reality",
+        "UV.physical_graded_legendre_reality"
+      ]
+    },
+    {
+      "id": "unnumbered-039",
+      "line_range": [
+        2793,
+        2795
+      ],
+      "source_anchor": "eq:ST-master",
+      "classification": "covered",
+      "rationale": "The actual source-first graded Leibniz rule for BRST-inert sources gives this sign; the continuum integrated version is proved.",
+      "lean_refs": [
+        "UV.continuum_bv_source_variation"
+      ]
+    },
+    {
+      "id": "unnumbered-040",
+      "line_range": [
+        2958,
+        2960
+      ],
+      "source_anchor": "sec:Nielsen",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The two BRST rules define the adjoined Nielsen doublet. Its square-zero relation is the usual odd Grassmann consequence, formalized for the actual supercommutative grading.",
+      "lean_refs": [
+        "UV.abelian_ghost_square_zero",
+        "UV.brst_doublet_nilpotent"
+      ]
+    },
+    {
+      "id": "unnumbered-041",
+      "line_range": [
+        3045,
+        3047
+      ],
+      "source_anchor": "eq:meromorphic-counterexample",
+      "classification": "covered",
+      "rationale": "The actual geometric atomic measure has the printed convergent Laplace series and closed continuation.",
+      "lean_refs": [
+        "UV.gappedGeometricLaplace_series",
+        "UV.gappedGeometricContinuation"
+      ]
+    },
+    {
+      "id": "unnumbered-042",
+      "line_range": [
+        3050,
+        3052
+      ],
+      "source_anchor": "eq:meromorphic-counterexample",
+      "classification": "covered",
+      "rationale": "Every displayed point is an actual meromorphic pole, and the later exact denominator-zero theorem proves the list exhaustive.",
+      "lean_refs": [
+        "UV.gappedGeometricPole_order_negative",
+        "UV.gappedGeometric_denominator_zero_iff",
+        "UV.gappedGeometric_analytic_iff_avoids_poles"
+      ]
+    },
+    {
+      "id": "unnumbered-043",
+      "line_range": [
+        3149,
+        3152
+      ],
+      "source_anchor": "lem:massive-neighbourhood",
+      "classification": "definition_or_hypothesis",
+      "rationale": "This is the explicitly assumed finite polynomial numerator with holomorphic coefficient family; its compact uniform norm bound is derived.",
+      "lean_refs": [
+        "UV.massivePolynomial",
+        "UV.massivePolynomial_norm_bound"
+      ]
+    },
+    {
+      "id": "unnumbered-044",
+      "line_range": [
+        3171,
+        3174
+      ],
+      "source_anchor": "lem:massive-neighbourhood",
+      "classification": "covered",
+      "rationale": "The routing is affine in external momentum; its exact real-center split is proved. The proof constructs a finite compact cover with arbitrarily small routing-displacement squares, which is the actual needed conclusion of the C_G delta estimate.",
+      "lean_refs": [
+        "UV.massiveComplexMomentum_eq_shift",
+        "UV.massive_compact_routing_cover"
+      ]
+    },
+    {
+      "id": "unnumbered-045",
+      "line_range": [
+        3177,
+        3180
+      ],
+      "source_anchor": "lem:massive-neighbourhood",
+      "classification": "covered",
+      "rationale": "The pointwise real-part lower bound for the actual complex bilinear square is proved coordinatewise and summed.",
+      "lean_refs": [
+        "UV.massive_coordinate_square_lower",
+        "UV.massive_square_lower"
+      ]
+    },
+    {
+      "id": "unnumbered-046",
+      "line_range": [
+        3182,
+        3187
+      ],
+      "source_anchor": "lem:massive-neighbourhood",
+      "classification": "covered",
+      "rationale": "The fixed-center line exponential bound and actual finite-product numerator estimate yield the printed pre-Gaussian envelope without assuming integrability of the original graph.",
+      "lean_refs": [
+        "UV.massive_complex_line_bound",
+        "UV.massivePreGaussian_centre_bound"
+      ]
+    },
+    {
+      "id": "unnumbered-047",
+      "line_range": [
+        3195,
+        3200
+      ],
+      "source_anchor": "lem:massive-neighbourhood",
+      "classification": "covered",
+      "rationale": "The actual unnormalized exponential tilt satisfies the literal sharper bound exp(lambda)*M_r plus the same-lambda exponential tail restricted to (1,infinity), for arbitrary measures and nonnegative lambda,r. Finiteness follows from those exact two terms; a weaker whole-line larger-order moment is not substituted for the displayed inequality.",
+      "lean_refs": [
+        "UV.massiveTilt_inverseMoment_tail_bound",
+        "UV.massiveTilt_inverseMoment_tail_finite"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-048",
+      "line_range": [
+        3306,
+        3311
+      ],
+      "source_anchor": "eq:heat-time-covariance",
+      "classification": "covered",
+      "rationale": "Both coefficients are actual absolutely convergent Gaussian-weighted Fourier moments; positivity follows from their nonzero nonnegative integrands.",
+      "lean_refs": [
+        "UV.heatTimeWeight_moment_integrable",
+        "UV.heatTimeCovariance_zero_pos",
+        "UV.heatTimeSecond_zero_neg"
+      ]
+    },
+    {
+      "id": "unnumbered-049",
+      "line_range": [
+        3315,
+        3320
+      ],
+      "source_anchor": "eq:heat-time-covariance",
+      "classification": "definition_or_hypothesis",
+      "rationale": "This is the defined 2-by-2 time Hankel matrix. Its negative determinant near zero and non-positivity, the surrounding claims, are separately proved.",
+      "lean_refs": [
+        "UV.heatTimeHankelMatrix",
+        "UV.heatTimeCovariance_negative_hankel",
+        "UV.heatTimeHankelMatrix_not_posSemidef"
+      ]
+    },
+    {
+      "id": "unnumbered-050",
+      "line_range": [
+        3398,
+        3402
+      ],
+      "source_anchor": "eq:OS-hierarchy-growth",
+      "classification": "covered",
+      "rationale": "The actual matrix quadratic form is a square; positivity and the first-order truncation determinant minus g squared are proved.",
+      "lean_refs": [
+        "UV.positiveQuadraticMatrix_posSemidef",
+        "UV.firstOrderTruncatedMatrix_det",
+        "UV.firstOrderTruncatedMatrix_not_posSemidef"
+      ]
+    },
+    {
+      "id": "unnumbered-051",
+      "line_range": [
+        3411,
+        3414
+      ],
+      "source_anchor": "eq:OS-hierarchy-growth",
+      "classification": "conditional_scope",
+      "rationale": "Source3363\u20133387 assumes reflection positivity, Euclidean covariance, permutation symmetry, S0=1 and sufficient OS1975 E0-prime hierarchy bounds. Source3407\u20133414 invokes bosonic OS reconstruction to DERIVE the positive Hilbert/Wightman/spectrum/locality conclusion. No reconstruction theorem or full Schwinger/Wightman interface was found in this repo or its pinned Mathlib. This is an unformalized cited background theorem dependency, not an assumption of locality and not a proved new kernel result. Parent is investigating external formal developments; this review does not prejudge their scope.",
+      "lean_refs": [],
+      "review_kind": "cited_background_theorem_dependency_under_review"
+    },
+    {
+      "id": "unnumbered-052",
+      "line_range": [
+        3666,
+        3670
+      ],
+      "source_anchor": "eq:positive-pole-Gram-matrix",
+      "classification": "covered",
+      "rationale": "The actual Hilbert-space Gram matrix is positive semidefinite; a complete orthonormal resolution gives its overlap sum. This uses precisely the positive physical one-particle resolution admitted in the source.",
+      "lean_refs": [
+        "UV.physicalResidueGram_posSemidef",
+        "UV.physicalResidueGram_overlap_sum"
+      ]
+    },
+    {
+      "id": "unnumbered-053",
+      "line_range": [
+        3961,
+        3964
+      ],
+      "source_anchor": "eq:optical",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The source says if the amplitude has this Hermitian analytic boundary relation. It is an additional physical analytic hypothesis, not inferred from carrier conjugation.",
+      "lean_refs": []
+    },
+    {
+      "id": "unnumbered-054",
+      "line_range": [
+        3966,
+        3973
+      ],
+      "source_anchor": "eq:optical",
+      "classification": "definition_or_hypothesis",
+      "rationale": "The source separately assumes that the matched discontinuity factorizes in this way. The optical equality deduced when both assumptions hold is elementary; no arbitrary-channel cutting construction is claimed.",
+      "lean_refs": []
+    },
+    {
+      "id": "unnumbered-055",
+      "line_range": [
+        4022,
+        4030
+      ],
+      "source_anchor": "eq:optical",
+      "classification": "conditional_scope",
+      "rationale": "Source3996\u20134030 schematically invokes a crossing theorem under physical reconstruction, LSZ, an admissible connected analytic channel domain, growth and physical boundary identification. The source distinguishes the cited Bros\u2013Epstein\u2013Glaser domain theorem from the separately assumed physical boundary identification. No formal channel/crossing interface or theorem was found locally; the display is not a fully specified mathematical predicate and must not be counted proved by assuming its crossing conclusion.",
+      "lean_refs": [],
+      "review_kind": "schematic_external_theorem_invocation"
+    },
+    {
+      "id": "unnumbered-056",
+      "line_range": [
+        4132,
+        4135
+      ],
+      "source_anchor": "eq:stable-half-density",
+      "classification": "definition_or_hypothesis",
+      "rationale": "This display defines the set of finite positive exponential-moment orders. Exact domains for the listed kernel families are proved separately.",
+      "lean_refs": [
+        "UV.gappedGeometric_exponential_moment_domain"
+      ]
+    },
+    {
+      "id": "unnumbered-057",
+      "line_range": [
+        4201,
+        4205
+      ],
+      "source_anchor": "eq:coordinate-heat-form",
+      "classification": "covered",
+      "rationale": "The actual proper-time function is integrable on the positive ray and its integral is at most 1/kappa for every kappa>0 and every real m. The literal kappa=a squared times tau specialization retains the source scale and requires exactly a,tau>0.",
+      "lean_refs": [
+        "UV.proper_time_inverse_square_integrable",
+        "UV.proper_time_inverse_square_bound",
+        "UV.source_coincidence_proper_time_bound"
+      ],
+      "review_kind": "literal_formula_closure_strictly_verified"
+    },
+    {
+      "id": "unnumbered-058",
+      "line_range": [
+        4244,
+        4250
+      ],
+      "source_anchor": "eq:two-line-bubble",
+      "classification": "covered",
+      "rationale": "The two-line complete-square identity is proved for actual Euclidean four-vectors and every nonzero summed width; the source positive widths imply that premise.",
+      "lean_refs": [
+        "UV.two_line_complete_square"
+      ]
+    }
+  ]
+}

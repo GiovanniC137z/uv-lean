@@ -1,0 +1,253 @@
+{
+  "base_commit": "a944d69e61e89753298b063278e6f3178e5dfa74",
+  "historical_base_commit": "80cec27217bbe12fe4eb8f69e4b8b6b555be0e34",
+  "recovered_baseline_provenance": "verification-evidence/pass3/recovery-baselines.json",
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "commands": [
+    {
+      "name": "root-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:04:28.822173+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/root-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 24.966,
+      "finished_at_utc": "2026-12-02T05:04:53.790427+00:00",
+      "log_sha256": "a75de210a1dcb44f86e233c332bae2cddc1edcd3c44854a3c2b7bee8b143e9e5"
+    },
+    {
+      "name": "root-axiom-audit-command",
+      "command": [
+        "python3",
+        "scripts/audit.py"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:04:53.810543+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/root-axiom-audit-command.log",
+      "exit_code": 0,
+      "elapsed_seconds": 18.322,
+      "finished_at_utc": "2026-12-02T05:05:12.149925+00:00",
+      "log_sha256": "b9be4fdac1491e179b21f1b79676aca160df7a215d719abebe76ec35479faaca"
+    },
+    {
+      "name": "named-source-inventory",
+      "command": [
+        "python3",
+        "scripts/claims.py"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:12.150326+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/named-source-inventory.log",
+      "exit_code": 0,
+      "elapsed_seconds": 1.052,
+      "finished_at_utc": "2026-12-02T05:05:13.202710+00:00",
+      "log_sha256": "d1794ea882d2135cd73fe4bccb3c2e389089f6ce2fe552879c1c6fa59eb294f5"
+    },
+    {
+      "name": "coverage-guard-regressions",
+      "command": [
+        "python3",
+        "scripts/test_coverage_guards.py"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:13.203734+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/coverage-guard-regressions.log",
+      "exit_code": 0,
+      "elapsed_seconds": 18.197,
+      "finished_at_utc": "2026-12-02T05:05:31.400542+00:00",
+      "log_sha256": "d4e6ff65cce823ae83a2214eae542d25e33000d30b373da6f45cfeabbfae060c"
+    },
+    {
+      "name": "supplemental-source-inventory",
+      "command": [
+        "python3",
+        "scripts/supplemental.py"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:31.401804+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/supplemental-source-inventory.log",
+      "exit_code": 0,
+      "elapsed_seconds": 1.896,
+      "finished_at_utc": "2026-12-02T05:05:33.297528+00:00",
+      "log_sha256": "db6f8cd3859f401af63b15bb52707898cc0677abe4935900c148da8673af452b"
+    },
+    {
+      "name": "root-equation-references",
+      "command": [
+        "python3",
+        "scripts/equations.py",
+        "--check-compiled",
+        "--project",
+        "root"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:33.298389+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/root-equation-references.log",
+      "exit_code": 0,
+      "elapsed_seconds": 8.039,
+      "finished_at_utc": "2026-12-02T05:05:41.337793+00:00",
+      "log_sha256": "e21f5a2211da000751da89405bb8b72916de1efc7bc60b36b27b80d1ea0ad74c"
+    },
+    {
+      "name": "root-display-references",
+      "command": [
+        "python3",
+        "scripts/displays.py",
+        "--check-compiled",
+        "--project",
+        "root"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:41.338306+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/root-display-references.log",
+      "exit_code": 0,
+      "elapsed_seconds": 5.765,
+      "finished_at_utc": "2026-12-02T05:05:47.103319+00:00",
+      "log_sha256": "80077133f092578a0bc50864fc8709f43717f07f5c8326e47d99326a8bdad28f"
+    },
+    {
+      "name": "all-displays-completeness",
+      "command": [
+        "python3",
+        "scripts/displays.py",
+        "--require-complete"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:47.104090+00:00",
+      "expected_exit_code": 1,
+      "log": "verification-evidence/pass3/all-displays-completeness.log",
+      "exit_code": 1,
+      "elapsed_seconds": 1.825,
+      "finished_at_utc": "2026-12-02T05:05:48.929391+00:00",
+      "log_sha256": "344032f18dbcfd08a684b7c033d84b32966a36983450679bdbb452a3d80b514b"
+    },
+    {
+      "name": "tracked-scope-completeness",
+      "command": [
+        "python3",
+        "scripts/completeness.py"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:05:48.930058+00:00",
+      "expected_exit_code": 1,
+      "log": "verification-evidence/pass3/tracked-scope-completeness.log",
+      "exit_code": 1,
+      "elapsed_seconds": 6.562,
+      "finished_at_utc": "2026-12-02T05:05:55.491938+00:00",
+      "log_sha256": "86ce3bcf6237231c40ecfc46307ac7dc1dd234408b9b2bd39a1f8a642591ee58"
+    },
+    {
+      "name": "jordan-port-provenance",
+      "command": [
+        "python3",
+        "scripts/check_ports.py",
+        "--check-current-root"
+      ],
+      "directory": "jordan",
+      "started_at_utc": "2026-12-02T05:05:55.779600+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/jordan-port-provenance.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.04,
+      "finished_at_utc": "2026-12-02T05:05:55.819903+00:00",
+      "log_sha256": "bf3e11b175152425cd114b85f49a1566c35d3e07eca9d4617aead210809a9553"
+    },
+    {
+      "name": "jordan-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "directory": "jordan",
+      "started_at_utc": "2026-12-02T05:05:55.820395+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/jordan-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 754.923,
+      "finished_at_utc": "2026-12-02T05:18:30.743102+00:00",
+      "log_sha256": "c750be04f1b50449c6a4957243838e7fc97edfa497abe6123ad8a111bcc4b413"
+    },
+    {
+      "name": "jordan-axiom-audit-command",
+      "command": [
+        "python3",
+        "scripts/audit.py"
+      ],
+      "directory": "jordan",
+      "started_at_utc": "2026-12-02T05:18:30.744008+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/jordan-axiom-audit-command.log",
+      "exit_code": 0,
+      "elapsed_seconds": 5.989,
+      "finished_at_utc": "2026-12-02T05:18:36.733368+00:00",
+      "log_sha256": "66c800bddfac48bcd52e49ada4e8bb9346cca59705ef0bb5672cb7ea597a8bf1"
+    },
+    {
+      "name": "jordan-equation-references",
+      "command": [
+        "python3",
+        "scripts/equations.py",
+        "--check-compiled",
+        "--project",
+        "jordan"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:18:36.734157+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/jordan-equation-references.log",
+      "exit_code": 0,
+      "elapsed_seconds": 9.039,
+      "finished_at_utc": "2026-12-02T05:18:45.773608+00:00",
+      "log_sha256": "d8151aeb015639d09472367d670264ad4755091567bd0b798cfb9fc9a846855d"
+    },
+    {
+      "name": "jordan-display-references",
+      "command": [
+        "python3",
+        "scripts/displays.py",
+        "--check-compiled",
+        "--project",
+        "jordan"
+      ],
+      "directory": ".",
+      "started_at_utc": "2026-12-02T05:18:45.774235+00:00",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/jordan-display-references.log",
+      "exit_code": 0,
+      "elapsed_seconds": 5.763,
+      "finished_at_utc": "2026-12-02T05:18:51.537543+00:00",
+      "log_sha256": "03f9b6beab35e671defa09a75a3ad75205263f45a8d8e30fc3b5a74157f88a86"
+    },
+    {
+      "name": "final-supplemental-completeness",
+      "command": [
+        "python3",
+        "scripts/supplemental.py",
+        "--require-complete"
+      ],
+      "directory": ".",
+      "expected_exit_code": 0,
+      "log": "verification-evidence/pass3/final-supplemental-completeness.log",
+      "started_at_utc": "2026-12-02T05:19:15.112168+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 1.898,
+      "finished_at_utc": "2026-12-02T05:19:17.010449+00:00",
+      "log_sha256": "db6f8cd3859f401af63b15bb52707898cc0677abe4935900c148da8673af452b"
+    }
+  ],
+  "all_manuscript_mathematics_verified": false,
+  "root_proof_gates": "passed",
+  "all_displays_completeness": "incomplete: exact two external proof dependencies retained",
+  "jordan_proof_gates": "passed",
+  "final_supplemental_completeness": "passed"
+}

@@ -2472,7 +2472,9 @@
         "UV.FurtherResidual.leastSingular_spec",
         "UV.FurtherResidual.routed_row_norm_le",
         "UV.FurtherResidual.routed_basis_norm_le_sum",
-        "UV.FurtherResidual.signed_linear_margin_basis_certificate"
+        "UV.FurtherResidual.signed_linear_margin_basis_certificate",
+        "UV.signed_linear_basis_certificate_exact",
+        "UV.signed_linear_affine_basis_certificate"
       ],
       "lean_projects": {},
       "scope": "The actual signed residual Gram matrix gives a positive homogeneous margin and uniform affine quadratic control; signed unit-sphere linear control gives the corresponding affine bound. Actual complete numerator, every kernel and bounded covariance yield a common integrable graph majorant and uniform bound. Nonnegative residuals with full rank of the positive rows are proved sufficient. The explicit signed positive-basis certificate is additionally derived for the actual four-component routing. The scalar smallest singular value of the invertible selected block, the minimum positive residual among the selected rows, and the Euclidean norms of the negative routing rows give the exact displayed lower bound on the signed unit-sphere margin. The subsequent finite extreme-ray algorithm is a separate discussion outside the proposition.",
@@ -2651,10 +2653,12 @@
       "status": "verified",
       "lean": [
         "UV.heatTimeFourierCovariance_smooth_OS_violation",
-        "UV.heatTimeFourierHankelMatrix_not_posSemidef"
+        "UV.heatTimeFourierHankelMatrix_not_posSemidef",
+        "UV.physical_heat_position_reflection_violation_positive_frequency",
+        "UV.physical_heat_covariance_eq_iterated_timeFourier"
       ],
       "lean_projects": {},
-      "scope": "The literal complex heat Fourier covariance has a negative positive-time Hankel matrix and actual smooth compactly supported positive-time probes with an integrable strictly negative reflection quadratic form. Approximate-Dirac transfer is proved. The named one-dimensional counterexample is complete; the later spatial-wavepacket extension is separate. The same Fourier covariance and smooth reflected test are now labeled by the Euclidean GT coordinate. The new joint and boundary OS assertions are separate results.",
+      "scope": "The literal complex heat Fourier covariance has a negative positive-time Hankel matrix and actual smooth compactly supported positive-time probes with an integrable strictly negative reflection quadratic form. Approximate-Dirac transfer is proved. The spatial-wavepacket extension is proved for the position-space heat covariance at positive local squared frequency, including the massless case at nonzero central spatial momentum. The same Fourier covariance and smooth reflected test are now labeled by the Euclidean GT coordinate. The new joint and boundary OS assertions are separate results.",
       "statement_change": "revised"
     },
     {
@@ -2666,7 +2670,7 @@
       "status": "assumption",
       "lean": [],
       "lean_projects": {},
-      "scope": "Physical reconstruction is an explicit assumption in the source; it has not been established or encoded as a project axiom.",
+      "scope": "The completed Schwinger functions are assumed to satisfy reflection positivity, Euclidean covariance, joint permutation symmetry, normalization and the original arity-linear OS II E0-prime growth estimate. Clustering is assumed only when clustering or uniqueness is invoked. These input hypotheses have not been established for an arbitrary completion and are not project axioms. The subsequent cited OS-to-Wightman/Hilbert reconstruction and operator local-commutativity conclusion are separate mathematical consequences; they are not themselves source assumptions and are tracked as unresolved external dependencies for the original edition in the unnumbered-display ledger.",
       "statement_change": "unchanged"
     },
     {
@@ -5950,10 +5954,13 @@
         "UV.radialLogdetDifference_eq",
         "UV.radialLogdetContactDifference_eq_iterated_background",
         "UV.radialLogdetContactDifference_flux",
-        "UV.radialLogdetContactDifference_exists_nonintegrable_component"
+        "UV.radialLogdetContactDifference_exists_nonintegrable_component",
+        "UV.radialLogdetContactOperator_norm_test",
+        "UV.radialLogdetContactDifference_integrable_iff",
+        "UV.nonzero_limit_contact_operator_norm_infinite"
       ],
       "lean_projects": {},
-      "scope": "For any positive C2 radial multiplier tending to zero, the actual finite Dirac determinant and reference-subtracted constant-background trace-log variations yield the negative-log radial Hessian. Its exact annular flux proves failure of componentwise exterior absolute integrability without monotonicity or a decay-rate hypothesis. The later separate spectral-norm identity is outside the named corollary. Trial-minus-local denotes the same preintegration difference of radial trial and ordinary symbols.",
+      "scope": "For any positive C2 radial multiplier tending to zero, the actual finite Dirac determinant and reference-subtracted constant-background trace-log variations yield the negative-log radial Hessian. Its exact annular flux proves failure of componentwise exterior absolute integrability without monotonicity or a decay-rate hypothesis. The adjacent spectral-norm identity, its equivalence to componentwise integrability at nonzero charge, and the example with bounded flux and infinite norm integral also have direct proofs. Trial-minus-local denotes the same preintegration difference of radial trial and ordinary symbols.",
       "statement_change": "revised"
     },
     {
@@ -6040,10 +6047,17 @@
         "UV.graph_domain_aposteriori_schur_rate",
         "UV.graph_domain_analytic_inverse",
         "UV.graph_domain_response_family",
-        "UV.response_rate_positive_of_error"
+        "UV.response_rate_positive_of_error",
+        "UV.affine_pencil_root_null_derivative",
+        "UV.matrixPoleRoot_null_derivative",
+        "UV.affine_pencil_actual_rate_error",
+        "UV.graph_domain_actual_pole_rate_error",
+        "UV.admitted_operator_pole_derivative",
+        "UV.admitted_operator_actual_rate_error",
+        "UV.graph_domain_admitted_actual_pole_rate_error"
       ],
       "lean_projects": {},
-      "scope": "The Neumann construction gives an actual exact equivalence from the physical space into the distinct graph domain, both inverse identities, and the exact resolvent/Schur/common-baseline first-order rate constants. Holomorphic two-space inverses and Schur families follow from analytic X,Y,D0 on the declared inverse domain. Zero-dimensional domains are included. Finite shifted-pole location is a separate source result. The named statement is unchanged in the revised manuscript.",
+      "scope": "The Neumann construction gives an actual exact equivalence from the physical space into the distinct graph domain, both inverse identities, and the exact resolvent/Schur/common-baseline first-order rate constants. Holomorphic two-space inverses and Schur families follow from analytic X,Y,D0 on the declared inverse domain. Zero-dimensional domains are included. Finite shifted-pole location is a separate source result. The named statement is unchanged in the revised manuscript. The pole-derivative estimate applies to the admitted differentiable operator root and null vector on the graph domain, and the finite affine pencil has the corresponding actual first-order rate estimate.",
       "statement_change": "unchanged"
     },
     {
@@ -6080,10 +6094,13 @@
         "UV.pole_taylor_coefficient_bound",
         "UV.pole_taylor_hasSum",
         "UV.pole_taylor_remainder",
-        "UV.pole_branch_rate_remainder"
+        "UV.pole_branch_rate_remainder",
+        "UV.matrix_diskRootMoment_trace",
+        "UV.matrix_unique_root_trace_moment",
+        "UV.matrixPoleRoot_null_derivative"
       ],
       "lean_projects": {},
-      "scope": "The ordered spectral-norm complex-parameter margin derives actual divisor count one at every admitted parameter. The first logarithmic-derivative contour moment constructs the unique simple root itself; actual joint analyticity and compact circle majorants prove its holomorphy throughout the full parameter disk and its baseline value. Exact derivative-defined Taylor coefficients, the sharp coefficient bound, endpoint sum, geometric remainder and finite-rate remainder follow, with no root branch or branch analyticity premise. The named statement is unchanged in the revised manuscript.",
+      "scope": "The ordered spectral-norm complex-parameter margin derives actual divisor count one at every admitted parameter. The first logarithmic-derivative contour moment constructs the unique simple root itself; actual joint analyticity and compact circle majorants prove its holomorphy throughout the full parameter disk and its baseline value. Exact derivative-defined Taylor coefficients, the sharp coefficient bound, endpoint sum, geometric remainder and finite-rate remainder follow, with no root branch or branch analyticity premise. The named statement is unchanged in the revised manuscript. The contour moment is the literal inverse-matrix trace integral, and the first root derivative equals the left/right null-vector quotient.",
       "statement_change": "unchanged"
     },
     {
@@ -12666,6 +12683,28 @@
       ]
     },
     {
+      "label": "eq:signed-linear-basis-certificate",
+      "source_line": 13976,
+      "status": "verified",
+      "scope": "For a positive loop count, an invertible selected routing block and positive selected residuals give the printed bound for the actual four-component routing, including the Euclidean norms of all negative rows.",
+      "lean": [
+        "UV.signed_linear_basis_certificate_exact",
+        "UV.signed_linear_affine_basis_certificate"
+      ]
+    },
+    {
+      "label": "eq:spectral-obstruction",
+      "source_line": 15551,
+      "status": "verified",
+      "scope": "For the nonzero positive spectral law on the fixed sector, the scaled unsubtracted Stieltjes covariance tends to the total mass, including infinite total mass. The real-valued infinite-mass version requires finite covariance at each positive argument. A scalar multiplier tending to zero cannot yield this nonzero positive representation.",
+      "lean": [
+        "UV.scaledPositiveSpectralCovariance_limit",
+        "UV.positive_spectral_mass_limit_finite",
+        "UV.positive_spectral_mass_limit_infinite",
+        "UV.no_positive_spectral_representation_of_damping"
+      ]
+    },
+    {
       "label": "eq:update-joint-OS-witness",
       "source_line": 15651,
       "status": "verified",
@@ -13745,6 +13784,81 @@
       ]
     },
     {
+      "label": "eq:coordinate-covariance",
+      "source_line": 44599,
+      "status": "verified",
+      "scope": "In the intrinsic Euclidean four coordinates of one fixed sector, the finite positive line law supported on nonnegative times defines a continuous functional on complex Schwartz tests with the physical Fourier factor (2π)⁻⁴. The proof allows m = 0 and a zero-time atom. The Laplace profile is bounded. For the massless zero-time point law the full multiplier is unbounded at the origin.",
+      "lean": [
+        "UV.finite_laplace_le_total_mass",
+        "UV.measureCovarianceMultiplier_coulomb_bound",
+        "UV.measureCovarianceMultiplier_locallyIntegrable",
+        "UV.coordinateMultiplierMeasure_temperate",
+        "UV.coordinateTemperedCovariance_apply",
+        "UV.coordinateLineTestJoint_integrable",
+        "UV.coordinateTemperedCovariance_line_average",
+        "UV.measureCoordinateCovariance_test_integrable",
+        "UV.coordinateTemperedCovariance_eq_ordinary",
+        "UV.measureCoordinateCovariance_continuous",
+        "UV.massless_dirac_covariance_multiplier_not_bounded"
+      ]
+    },
+    {
+      "label": "eq:coordinate-heat-form",
+      "source_line": 44605,
+      "status": "verified",
+      "scope": "For the same fixed sector and line law, the tested Fourier covariance equals the nested heat integral after absolutely integrable exchanges. At positive depth, no atom at zero and finite first inverse moment identify the functional with the continuous pointwise covariance.",
+      "lean": [
+        "UV.coordinateHeatKernel_tested_fourier",
+        "UV.coordinateProperFactor_tested_integrable",
+        "UV.coordinateHeat_proper_test_integrable",
+        "UV.coordinateHeatTestPair_integrable",
+        "UV.coordinateTemperedCovariance_heat",
+        "UV.coordinateTemperedCovariance_eq_ordinary",
+        "UV.measureCoordinateCovariance_continuous",
+        "UV.measureCoordinateCovariance_heat"
+      ]
+    },
+    {
+      "label": "eq:coincidence-bound",
+      "source_line": 44620,
+      "status": "verified",
+      "scope": "For a finite nonnegative-time law on the chosen sector, positive depth, no atom at zero and finite first inverse moment give the coincidence bound with factor 1/(16π²a²). Equality holds at zero mass and the stable-half value is 1/(8π²a²).",
+      "lean": [
+        "UV.measureCoordinateCovariance_zero",
+        "UV.measureCoordinateCovariance_coincidence_bound",
+        "UV.measureCoordinateCovariance_massless_coincidence",
+        "UV.stable_half_massless_coincidence"
+      ]
+    },
+    {
+      "label": "eq:gaussian-zero",
+      "source_line": 45071,
+      "status": "verified",
+      "scope": "Positive Gaussian time and positive mass give the radial integral of the scalar Euclidean comparison at zero external momentum and its exponential-integral value at x = 2tm². The expression uses the scalar virtual-line convention specified in this subsection.",
+      "lean": [
+        "UV.exponential_shifted_first_integral",
+        "UV.exponential_shifted_second_integral",
+        "UV.gaussian_radial_zero_integral",
+        "UV.gaussianBubbleEuclidean_zero_radial",
+        "UV.gaussianBubbleEuclidean_zero_closed"
+      ]
+    },
+    {
+      "label": "eq:numerical-bubble",
+      "source_line": 45077,
+      "status": "verified",
+      "scope": "For positive time and mass with tm² = 1, the scalar Euclidean bubble lies strictly between 0.0005318466124095473 and 0.0005318466124095474. The independent proper-time integral satisfies the same enclosure.",
+      "lean": [
+        "UV.polynomialStieltjes_two_bounds",
+        "UV.gaussianCertificate_remainder",
+        "UV.gaussianCertificate_square_moment",
+        "UV.gaussianCertificate_quotient_moment",
+        "UV.exponentialIntegral_two_decimal",
+        "UV.gaussianBubble_zero_decimal",
+        "UV.gaussianBubble_independent_proper_time_decimal"
+      ]
+    },
+    {
       "label": "eq:gauge-covariances",
       "source_line": 45329,
       "status": "verified",
@@ -13804,6 +13918,20 @@
       ]
     },
     {
+      "label": "eq:OQED-explicit-Ward-obstruction",
+      "source_line": 46756,
+      "status": "verified",
+      "scope": "The bare-vertex Euclidean coefficient at positive depth and nonnegative M has the stated upper bound and is positive at nonzero charge. Equality holds at zero electron mass and the bound is strict at positive mass and nonzero charge. For a = mₑ = 1 the four adjacent values of κ/e² have certified errors below 5 × 10⁻¹³.",
+      "lean": [
+        "UV.qedKappa_pos",
+        "UV.oqed_qedKappa_le",
+        "UV.oqed_qedKappa_massless",
+        "UV.oqed_qedKappa_lt_massive",
+        "UV.oqed_qedKappa_pos",
+        "UV.oqedWard_printed_benchmarks"
+      ]
+    },
+    {
       "label": "eq:OQED-contact-Hessian",
       "source_line": 47113,
       "status": "verified",
@@ -13839,6 +13967,17 @@
       "scope": "The normalized integral of the contracted constant-background contact coefficient over a four-ball equals the two stated boundary terms.",
       "lean": [
         "UV.rawContactTrace_ball_exhaustion"
+      ]
+    },
+    {
+      "label": "eq:OQED-contact-norm-test",
+      "source_line": 47286,
+      "status": "verified",
+      "scope": "For the radial trial-minus-local contact on the fixed Euclidean plane, positive twice continuously differentiable F on the exterior, positive mass and an exterior cutoff in that domain give the exact extended norm integral with factor e²/(2π²). For nonzero charge its finiteness is equivalent to componentwise absolute integrability. The displayed positive-limit example has infinite norm integral.",
+      "lean": [
+        "UV.radialLogdetContactOperator_norm_test",
+        "UV.radialLogdetContactDifference_integrable_iff",
+        "UV.nonzero_limit_contact_operator_norm_infinite"
       ]
     },
     {
@@ -13964,6 +14103,28 @@
       ]
     },
     {
+      "label": "eq:OQED-pole-contour-moment",
+      "source_line": 48271,
+      "status": "verified",
+      "scope": "On the specified finite analytic matrix pencil and circular contour, the unique simple root is the integral of z times the trace of the inverse matrix times its derivative, divided by 2πi. The determinant count follows from the complex-parameter margin on the same branch.",
+      "lean": [
+        "UV.matrix_diskRootMoment_trace",
+        "UV.matrix_unique_root_trace_moment",
+        "UV.matrix_pole_holomorphic_family"
+      ]
+    },
+    {
+      "label": "eq:OQED-combined-finite-rate-error",
+      "source_line": 48299,
+      "status": "verified",
+      "scope": "On the same simple finite-matrix root branch the actual first-derivative rate error and holomorphic Taylor remainder yield the printed sum, with positive complex contour margin parameter below one.",
+      "lean": [
+        "UV.pole_combined_finite_rate_error",
+        "UV.oqed_pole_taylor_remainder",
+        "UV.graph_domain_actual_pole_rate_error"
+      ]
+    },
+    {
       "label": "eq:OQED-mesh-contour-margin",
       "source_line": 48416,
       "status": "verified",
@@ -14001,6 +14162,39 @@
       "scope": "Solving both block equations with invertible complement and Schur complement gives the two effective source and readout factors and the direct complement response.",
       "lean": [
         "UV.schur_source_readout"
+      ]
+    },
+    {
+      "label": "eq:CB-appendix",
+      "source_line": 49381,
+      "status": "verified",
+      "scope": "For the real routing matrix C and positive widths, the determinant of CᵀWC is exactly the sum over unordered selected row sets of the squared minors times their width products. Singular minors contribute zero.",
+      "lean": [
+        "UV.rectangular_cauchy_binet",
+        "UV.weightedRoutingGram_cauchy_binet"
+      ]
+    },
+    {
+      "label": "eq:Cramer-shift",
+      "source_line": 49395,
+      "status": "verified",
+      "scope": "For full-column-rank routing and positive line widths, the inverse-defined shift equals both displayed determinant quotients, including the mixed-minor sum for the replaced column.",
+      "lean": [
+        "UV.weightedRoutingShift_cramer",
+        "UV.weightedRoutingShift_cramer_expansion",
+        "UV.routingBasis_cramer_weighted"
+      ]
+    },
+    {
+      "label": "eq:Gaussian-moment-exact",
+      "source_line": 49426,
+      "status": "verified",
+      "scope": "In the fixed-sector Euclidean loop coordinates of dimension n = 4L with L ≥ 1, the four-vector product-space Gaussian moment has the printed Gamma quotient for every real D ≥ 0.",
+      "lean": [
+        "UV.general_radial_gaussian_integrable",
+        "UV.general_radial_gaussian_integral",
+        "UV.loop_radial_gaussian_integral",
+        "UV.finite_dimensional_radial_gaussian_integral"
       ]
     }
   ]

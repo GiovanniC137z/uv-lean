@@ -1,0 +1,34 @@
+{
+  "source": "paper/UV.tex",
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "finding": "conditional-physical-crossing",
+  "display": "unnumbered-055",
+  "line_range": [
+    3996,
+    4033
+  ],
+  "status": "unformalized_external_dependency",
+  "physical_boundary_identification": "Explicit source premise; not inferred from the existence of the analytic domain.",
+  "gaps": [
+    "Formal physical asymptotic state and LSZ interfaces tied to the completed observable theory.",
+    "The cited massive two-particle analytic channel-domain construction or a proved adapter to a formalized version.",
+    "The actual channel relation from the identified physical boundary values, without defining the desired conclusion as a premise."
+  ],
+  "review_actions": [
+    "Read complete source Conditional crossing and locality subsection.",
+    "Reviewed existing root proof interfaces and pinned mathlib: local graph holomorphy and finite-dimensional boundary formulas do not supply a physical scattering construction.",
+    "Searched public Lean/formal-QFT sources for a usable exact Bros-Epstein-Glaser/LSZ crossing endpoint; no compatible proof dependency was located.",
+    "Inspected exact OS reconstruction public package commit cf0904e34a7c146a9f312f601e3707dca4a87697; it does not contain physical LSZ/crossing reconstruction."
+  ],
+  "external_sources": [
+    {
+      "url": "https://doi.org/10.1007/BF01646307",
+      "role": "Original cited two-particle crossing/domain theorem; a paper citation is not a Lean proof."
+    },
+    {
+      "url": "https://github.com/xiyin137/OSreconstruction/tree/cf0904e34a7c146a9f312f601e3707dca4a87697",
+      "role": "Inspected source contract only; not imported, compiled or axiom-audited in this repository."
+    }
+  ],
+  "interpretation": "This review does not claim that the source conditional invocation is false, that no formalization exists anywhere, or that an unconditional crossing theorem follows. It records the exact missing dependency in this compiled repository."
+}

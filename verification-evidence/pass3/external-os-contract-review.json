@@ -1,0 +1,124 @@
+{
+  "reviewer": "weighted_geometry",
+  "external_repository": "/workspace/scratch/22b724c46401/work/external-os-reconstruction",
+  "external_commit": "cf0904e34a7c146a9f312f601e3707dca4a87697",
+  "actual_toolchain": "leanprover/lean4:v4.35.0-rc4",
+  "source": {
+    "file": "paper/UV.tex",
+    "sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+    "source_anchor": "ass:OS-completion",
+    "line_range": [
+      3362,
+      3424
+    ]
+  },
+  "result": "No straightforward adapter covers the literal source reconstruction and commutator assertion under exactly its stated hypotheses.",
+  "validation_scope": "Read-only source-scope inspection of the pinned commit. No external source was edited or compiled by this reviewer, and no narrower external theorem is promoted to full source coverage.",
+  "matching_parts": [
+    {
+      "topic": "Dimension and test spaces",
+      "detail": "Specializing d=3 matches the source four-dimensional spacetime. Input Schwinger distributions are on ZeroDiagonalSchwartz; output W_n acts on full Schwartz space. This matches the source distinction between zero-diagonal Euclidean tests and tempered Wightman distributions.",
+      "evidence": [
+        "Specification.lean:56-72",
+        "Specification/Wightman.lean:21-25,192-212"
+      ]
+    },
+    {
+      "topic": "Literal E0-prime growth",
+      "detail": "OSIIOriginalLinearGrowthCondition has normalization at arity zero, a positive integer Sobolev order r, and norm(S_n f)<=alpha*(n!)^gamma*p_(n*r)(f) for n>0. The source bound with positive C_OS,beta_OS and 0<sigma_n<=C_OS*(n!)^beta_OS directly gives this shape after identifying its explicitly modeled original OS II coordinate seminorm. No exponential beta^n factor has to be assumed. The original-to-arity adapter is proved internally.",
+      "evidence": [
+        "Specification.lean:242-257",
+        "WickRotation/OSIIOriginalGrowth.lean:63-106",
+        "WickRotation/OSIIQuantitativeEndpoint.lean:67-74"
+      ]
+    },
+    {
+      "topic": "Genuine distributional output under the package input",
+      "detail": "The public theorem constructs a scalar WightmanFunctions family with continuity, linearity, normalization, Lorentz invariance, positive spectral support, positivity, Hermiticity and adjacent local commutativity. The spectral_support field is separate from compact-height forward-tube analyticity; the obsolete global polynomial tube bound described in the root README is not the current contract.",
+      "evidence": [
+        "Specification/Wightman.lean:192-244",
+        "Reconstruction/Main.lean:29-35",
+        "WickRotation/OSToWightmanReconstruction.lean:21-39"
+      ]
+    }
+  ],
+  "blocking_mismatches": [
+    {
+      "id": "mandatory_cluster_input",
+      "severity": "stronger_hypothesis",
+      "paper_scope": "Paper3385-3387 requires joint multiplet conditions and adds clustering only when vacuum clustering or uniqueness is invoked. Existence, spectrum and locality at3406-3414 are stated without that extra premise.",
+      "package_scope": "OsterwalderSchraderAxioms has a mandatory E4_cluster field. Every public forward theorem takes that whole record. constructWightmanFunctionsCore merely forgets output locality/clustering after calling the full constructor and retains the same strong input.",
+      "why_adapter_fails": "A wrapper cannot construct the E4 field from a source input lacking clustering. Forgetting output fields does not weaken input assumptions. The direct cluster-field use is visible in schwinger_cluster_osConjTensorProduct_translate_spatial_right_local; this suggests a proof refactoring may be possible, but it is not an existing theorem or a record coercion.",
+      "evidence": [
+        "Specification.lean:117-140",
+        "Reconstruction/Main.lean:30-35",
+        "WickRotation/OSToWightmanReconstruction.lean:51-64",
+        "WickRotation/OSToWightmanBoundaryValuesBase.lean:137-156"
+      ]
+    },
+    {
+      "id": "scalar_only_no_joint_multiplet",
+      "severity": "narrower_domain",
+      "paper_scope": "The source explicitly includes finite self-adjoint observable multiplets and all mixed correlations (3383-3386), and its commutator quantifies O and O-prime in the admitted observable algebra.",
+      "package_scope": "The public family has one scalar distribution W_n on n copies of spacetime, with no component or adjoint label. Its Lorentz predicate is scalar invariance, not a nontrivial finite-dimensional transformation law.",
+      "why_adapter_fails": "Separate scalar reconstructions do not construct one joint Hilbert representation and do not prove cross-observable commutators. A labeled/multiplet extension preserving joint positivity and simultaneous permutation/covariance, or a proved encoding into the existing scalar test algebra, is required.",
+      "evidence": [
+        "Specification/Wightman.lean:21-25,43-59,192-194",
+        "Specification.lean:56-58,91-98,110-116"
+      ]
+    },
+    {
+      "id": "missing_operator_reconstruction_endpoint",
+      "severity": "missing_conclusion",
+      "paper_scope": "Paper3406-3414 claims a positive physical Hilbert space with reconstructed observables whose spacelike commutators vanish.",
+      "package_scope": "The Main interface concludes a Wightman distribution family and Wick pairing. It does not produce a field operator-valued distribution, common invariant dense domain, cyclic vacuum representation, or theorem deriving operator locality from those W_n. README and Main explicitly exclude operator/GNS reconstruction as an endpoint.",
+      "why_adapter_fails": "IsAdjacentLocallyCommutativeWeak is a distributional adjacent-swap equality. Projecting it is not the literal operator commutator theorem. WightmanQFT exists as a structure, but its locality is an input field; supplying that field as the desired conclusion would be circular.",
+      "evidence": [
+        "os-reconstruction/README.md:56",
+        "Reconstruction/Main.lean:10-15,30-35",
+        "Specification/Wightman.lean:77-87",
+        "Wightman/WightmanAxioms.lean:75-90,117-184"
+      ]
+    }
+  ],
+  "important_qualifications": [
+    "There are genuine internal positive Hilbert objects: SchwingerOS defines the OS pre-Hilbert quotient and inner-product structure, and OSToWightmanSemigroup defines its Hilbert completion and Euclidean contraction semigroup. Therefore the accurate gap is the full field-operator reconstruction and locality bridge, not absence of all Hilbert-space constructions.",
+    "The source point notation [O(x),O-prime(y)]=0 must be represented as operator-valued distribution locality, normally spacelike-separated smearings on a common invariant domain. A theorem about pointwise bounded operators would not match the standard reconstruction claim.",
+    "The package uses mostly-positive Minkowski signature, with spacelike squared separation positive; the source writes spacelike squared separation negative. This is an elementary signature adapter, not a substantive obstruction.",
+    "The package original-coordinate theorem proves uniqueness of the Wick-paired distribution family. This is distinct from uniqueness of the vacuum in an operator representation, so it does not supply the source vacuum-uniqueness claim.",
+    "E0_reality is explicit in the package record. A concrete adapter must express the source self-adjoint/adjoint-paired reflection convention and establish this field; the review treats this as an explicit bridge obligation, not as a demonstrated counterexample to the source.",
+    "The repository-root README still mentions Lean4.33.0-rc1, whereas the package README and actual lean-toolchain at the pinned commit specify Lean4.35.0-rc4. Any future adapter must be checked in the actual pinned toolchain or ported with its full proof closure; its declarations cannot simply be imported into the Lean4.24 root project.",
+    "WightmanAxioms.SpectralConditionQFT (lines43-69) explicitly calls itself a quadratic-form proxy rather than the full joint-spectrum condition. The distributional Wightman output has genuine spectral support, but constructing a physical operator representation would still require its correct joint-spectrum bridge; merely filling the existing proxy structure does not prove that stronger conclusion."
+  ],
+  "honest_partial_adapter": {
+    "additional_restrictions": [
+      "one scalar self-adjoint field",
+      "E4 clustering supplied as an additional hypothesis"
+    ],
+    "construction": "Build the package OS record and OSIIOriginalLinearGrowthCondition at d=3, apply os_to_wightman_osii_original, and extract its adjacent-swap distributional locality plus spectral support and Wick pairing.",
+    "coverage": "This verifies a stronger-input scalar distributional specialization only. It does not close the literal paper commutator or the nonclustering finite-multiplet reconstruction."
+  },
+  "required_full_closure": [
+    "Refactor or separately prove forward distributional reconstruction from the minimal E0/E1/E2/E3 plus original E0-prime input, with clustering a separate optional theorem.",
+    "Provide joint finite-component/adjoint test algebra and corresponding covariance/permutation rules, or prove an exact faithful encoding.",
+    "Construct the positive Hilbert representation and smeared field operators on a common invariant dense domain, prove they realize the reconstructed mixed W_n, and derive spacelike operator commutation from distributional locality.",
+    "Validate the resulting statement and full import closure in a pinned compatible toolchain, with no new locality, clustering or reconstruction assumptions."
+  ],
+  "coverage_recommendation": "Keep the exact physical OS reconstruction/locality finding open unless those bridges are proved. Retain the external scalar clustered theorem as supporting mathematics only; do not relabel it full coverage.",
+  "files_reviewed_sha256": {
+    "README.md": "98a5b6f7d642fe501e7ed3af6496cd7421e6e807a768ad1b69c81a743b24792c",
+    "os-reconstruction/README.md": "5ac8afe64f908b15a07e294d0b55476229a91886f4c536fd9adda3b79e62d403",
+    "os-reconstruction/lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+    "os-reconstruction/OSReconstruction/Specification.lean": "19d4bde8b16122138ce480cc72880fa3b04a9956584805f9d6dec47b82091353",
+    "os-reconstruction/OSReconstruction/Specification/Wightman.lean": "f40c18a76103497c1c14257c897be9ea05abc761429f4c4b309d9aed8b76a588",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/Main.lean": "ca37f56f29e821c782ed85e4bc4c85a9d5bec3e2b5866557c14f31f7c4ba7159",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/WickRotation/OSToWightmanReconstruction.lean": "812409f960189622ee53eeb7255e483a65f1047c26c752b64b5bbcda529fb6d1",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/WickRotation/OSIIQuantitativeEndpoint.lean": "af1b0ddf1de5e0cff8dcf53e9e4b795e1d0d49b833e13271519a12a296fe9201",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/WickRotation/OSIIOriginalGrowth.lean": "8a03fa6fbd5b24004ae03c6b2d20d2da6a9003ad3286bdf2813c457ade11e16c",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/WickRotation/OSIIOriginalSeminorm.lean": "5ef84a7a88b546e88f74385fd1d25759e3bd2803645a24768ed27c4d1b30dcaa",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/SchwingerOS.lean": "8f9b7d1e6d6633077242cbc32bc8f8a79246b872a291807055c00f333cd6d8ac",
+    "os-reconstruction/OSReconstruction/Wightman/Reconstruction/WickRotation/OSToWightmanSemigroup.lean": "03691a8f0f1cd9cbb0cbae5ea3e8feddcf5f445b0be1fb790e5709d66ca18792",
+    "os-reconstruction/OSReconstruction/Wightman/WightmanAxioms.lean": "2f8f82e482684fa2d091e1a27a7bedd2b4a1d396a72bdfd6426366b735dfa980",
+    "os-reconstruction/OSReconstruction/Wightman/Spacetime/Metric.lean": "06c110db0c093c854a6be869fe27f4bf8b88adb1b593bdb147d9488d44247c0d"
+  }
+}

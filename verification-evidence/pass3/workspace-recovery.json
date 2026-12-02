@@ -1,0 +1,15 @@
+{
+  "restored_checkpoint": {
+    "filename": "UV-Lean-pass3-reviewed-checkpoint.zip",
+    "version": 3,
+    "bytes": 1812515,
+    "sha256": "5ef4d4d60fdad81bf9c9c06345d4503018214742c096927c8b0f3801125a2515"
+  },
+  "restored_new_Lean_modules": 219,
+  "new_module_hashes_verified_against_saved_manifest": true,
+  "paper_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "prior_aggregate_build_result": "Unavailable: execution environment was lost before a completed result was received. No previous incomplete build is counted as passed.",
+  "current_verification_policy": "Rerun both normal pinned project builds and complete audits after restoring exact dependencies. Preserve actual command exit statuses.",
+  "source_guard_fixture_repair": "The external-adjacent negative test injects an external flag into a temporary test entry, so the regression does not require an original mathematical gap to remain forever.",
+  "proof_sources_changed_during_recovery": false
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "project": "root",
+    "revision": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "published_tags_at_revision": [
+      "v0.0.74"
+    ],
+    "reason": "Root Lake official release fetch requires the published exact Git tag; shallow source recovery originally omitted tags. Fetching the tag changed Git metadata only."
+  },
+  {
+    "project": "jordan",
+    "revision": "6e311e2a844da9b2cc3971187df2fe0066947b93",
+    "published_tags_at_revision": [
+      "v0.0.105"
+    ],
+    "reason": "Published exact tag retained for provenance. This newer package ships widget/js in its source checkout and does not require the older release fetch route. Fetching the tag changed Git metadata only."
+  }
+]

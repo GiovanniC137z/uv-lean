@@ -111,9 +111,13 @@ run_cmd do
 
 
 def main():
+    from check_ports import check_port_manifest
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
+    ports, roots = check_port_manifest()
+    print(f"PASS: {ports} ported source hashes; {roots} recorded proof roots", flush=True)
     names = theorem_names()
     expected = audit_source(names)
     path = ROOT / "UVAudit.lean"

@@ -1,0 +1,83 @@
+{
+  "reviewer": "gauge_identities",
+  "scope": [
+    "pass3-run-gates.py",
+    "pass3-integrate.py",
+    "pass3-integrate-displays.py"
+  ],
+  "method": "Read-only source review and current-input consistency inspection; no compiler or release script was run, and no root-owned file was edited.",
+  "current_inputs": {
+    "paper_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+    "unnumbered_inventory_count": 138,
+    "reviewed_display_count": 138,
+    "missing_review_ids": [],
+    "extra_review_ids": [],
+    "unknown_display_override_ids": [],
+    "review_line_anchor_environment_drift": [],
+    "supplied_source_hash_mismatches": [],
+    "expected_incomplete_adjacent_findings": {
+      "early-graded-berezinian-change-of-variables": "false_or_needs_correction",
+      "adj:coordinate-multiplier-boundedness-wording": "false_or_needs_correction",
+      "adj:physical-os-reconstruction-locality": "gap",
+      "adj:conditional-physical-crossing": "gap"
+    },
+    "expected_incomplete_display_ids": [
+      "unnumbered-051",
+      "unnumbered-055"
+    ]
+  },
+  "findings": [
+    {
+      "id": "stale-passed-phase-after-failed-rerun",
+      "file": "pass3-run-gates.py",
+      "locations_at_review": [
+        "24-28",
+        "37-56",
+        "60-98"
+      ],
+      "issue": "Loading an existing result preserves an old passed phase flag. A rerun that fails a command or later exact-scope check saves its failure record without clearing that flag.",
+      "minimal_fix": "Set the active phase to running and save before executing commands; set it to failed on command, launch, interruption, or postcondition failure; set passed only after the full phase completes."
+    },
+    {
+      "id": "wording-corrections-omitted-from-unresolved-summary",
+      "file": "pass3-integrate.py",
+      "locations_at_review": [
+        "66-88"
+      ],
+      "issue": "The unresolved list contains only gap and conditional_scope. The all_mathematics_verified flag would therefore become true if the external gaps closed while false_or_needs_correction findings remained. The current flag remains false because the two external gaps are present.",
+      "minimal_fix": "Calculate all-mathematics completeness from every classification other than covered or definition_or_hypothesis. Permit the exact reviewed correction records separately in the integration acceptance rule; retain all four in completeness evidence."
+    },
+    {
+      "id": "gate-evidence-not-bound-to-integration-hashes",
+      "file": "pass3-run-gates.py",
+      "locations_at_review": [
+        "24-28",
+        "86-97"
+      ],
+      "issue": "Existing gate-results source_sha256 is loaded without comparison, and module-hashes.json is not checked against current files. A successful fresh build could coexist with stale integration hash evidence.",
+      "minimal_fix": "Before marking a phase passed, verify the pinned manuscript hash against coverage-review and any existing gate-results hash, and compare all module-hashes entries with the current files. Reject stale evidence rather than silently retaining it.",
+      "qualification": "Downstream source inventory/equation/display checkers already reject any manuscript differing from pinned SOURCE_SHA. This issue concerns coherence of release metadata, not bypass of those source-pin checks."
+    },
+    {
+      "id": "display-merge-drops-unmatched-input-rows",
+      "file": "pass3-integrate-displays.py",
+      "locations_at_review": [
+        "20-36",
+        "45-60"
+      ],
+      "issue": "The merger rejects missing reviews and duplicate ownership, but silently ignores extra review IDs and unknown override IDs and does not validate review source_sha256.",
+      "minimal_fix": "Require review IDs to equal inventory IDs, override IDs to be a subset of inventory IDs, and each review source hash to equal the pinned/current source hash before merging.",
+      "qualification": "All current inputs satisfy these conditions; no current mapping defect was found."
+    }
+  ],
+  "sound_existing_controls": [
+    "Subprocess return codes are recorded directly without shell-pipeline masking.",
+    "Unexpected command exit codes stop the phase.",
+    "Expected incompleteness is checked against exact four adjacent records and exact two display IDs, not only a total count.",
+    "Claim update owners, display reviewers, and explicit display override owners each reject duplicates.",
+    "Non-preview integration rejects pending modules, unmanifested modules, unexpected modules, and unpermitted gaps.",
+    "Downstream source validators pin the manuscript and verify exact inventory/provenance and declaration references.",
+    "The build/audit/reference gates remain necessary after integration; integration success is not presented as compilation success."
+  ],
+  "no_optional_tests_or_refactors_requested": true
+}

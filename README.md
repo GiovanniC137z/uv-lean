@@ -6,6 +6,8 @@ A Lean 4 verification project for Giovanni Joseph Chiappone's *Conditional All-O
 
 **Archived edition:** all 45 named mathematical results are verified under their documented hypotheses. The unchanged source inventory contains 48 environments: 45 results, two explicit physical assumptions and one definition. The checked results include convergence, exact kernel/scalar certificates, continuum ST, unbounded source normalization, finite-matrix poles and universal rectifiable Jordan-contour residue errors. This verifies the stated conditional mathematics; it does not construct the source's assumed interacting physical completion.
 
+The archived equation ledger covers all 326 labels. It maps 230 to proofs and classifies 96 as definitions or hypotheses. Of 138 unnumbered displays, 94 have proof mappings, 42 are definitions or hypotheses, and two invoke external results. The review of 80 neighboring findings identifies those same two physical dependencies (OS reconstruction with operator locality, and physical crossing) and two manuscript clarifications (boundedness of the massless multiplier and the even-volume convention for the Berezinian). The four inventories overlap. [Equation proofs](docs/equation-coverage.md) · [Unnumbered displays](docs/display-coverage.md) · [Mathematical report](docs/remaining-verification.md) · [Proposed TeX changes](docs/proposed-manuscript-clarifications.diff)
+
 **Expanded PE-CGG-HOUQFT edition:** formalization is in progress. The [expanded claim inventory](docs/claims-expanded.md) maps verified, partial, and pending results to the [new source](paper/expanded/UV.tex). The [equation checks](docs/equations-expanded.md) record proof evidence for the locked sector plane, unit vectors, finite-height vectorial pole prescription, and selected boundary limits. The [expanded scope and review index](docs/expanded-scope.md) describe the remaining mathematical work.
 
 The [current upload and source index](docs/current-source.md) link each mapped result to its current TeX line. It includes the power-law Wilson depth threshold, operator-norm recovery of spectral atoms on both pole characters, and the incomplete Gamma identity relating midpoint and duration moments. For the constrained Dirac–Maxwell example, the hidden determinant and induced vertex are checked at finite cutoff. The full charged lattice line estimate and its shared-depth routing bound are also checked. The Wilson inverse has the stated Fourier coefficient estimates for all sufficiently large modes.
@@ -41,19 +43,14 @@ See the [precise scope](docs/verification.md), [complete claim inventory](docs/c
 Install [elan](https://github.com/leanprover/elan), Python 3.11 or newer, and Git. The root project pins Lean 4.24.0; the independent [Jordan companion](jordan/README.md) pins Lean 4.32.2 and its exact mathlib/Schoenflies revisions. Each project rebuilds its own complete proof chain; compiled proofs are never imported across Lean versions.
 
 ```sh
-git clone https://github.com/GiovanniC137z/uv-lean.git
+git clone --branch verify-expanded-uv https://github.com/GiovanniC137z/uv-lean.git
 cd uv-lean
 lake exe cache get
-lake build
-python3 scripts/audit.py
-cd jordan
-MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-python3 scripts/fetch_cache.py
-lake build
-python3 scripts/audit.py
-cd ..
-python3 scripts/claims.py
+(cd jordan && MATHLIB_NO_CACHE_ON_UPDATE=1 lake update && python3 scripts/fetch_cache.py)
+bash scripts/verify_all.sh
 ```
+
+The script builds and audits both projects, checks the manuscript inventories, and resolves equation and display references in their pinned Lean environments. After these checks, `python3 scripts/completeness.py --edition archived` lists the four unresolved archived findings and the two overlapping displays. `bash scripts/verify_all.sh --require-complete` additionally requires the tracked scope of both editions to be closed. Expanded equations without individual mappings are listed separately.
 
 The root toolchain supports its public cache mirror with `USE_FRO_CACHE=1 lake exe cache get`. The companion uses its pinned newer cache client. Cache downloads are optional; compilation from source is also possible.
 

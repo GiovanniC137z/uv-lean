@@ -1,0 +1,98 @@
+{
+  "project": "jordan",
+  "manifest_sha256": "c669494e3cacaca92dc3204d0af8ef8ea0707478a77323ba4ae984972a4e0542",
+  "packages": [
+    {
+      "name": "schoenflies-lean",
+      "revision": "05a43d29cde026618777db3d4e4316204ccca237",
+      "url": "https://github.com/alonamaloh/schoenflies-lean.git",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/schoenflies-lean",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/schoenflies-lean",
+      "elapsed_seconds": 4.62,
+      "source_clean": true
+    },
+    {
+      "name": "mathlib",
+      "revision": "905b95818eb32af7874a58b427f50c1711a5e96c",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/mathlib",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/mathlib",
+      "elapsed_seconds": 12.429,
+      "source_clean": true
+    },
+    {
+      "name": "plausible",
+      "revision": "e12c1910fe855cbfc38803cd4e55543906d5fa62",
+      "url": "https://github.com/leanprover-community/plausible",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/plausible",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/plausible",
+      "elapsed_seconds": 4.224,
+      "source_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/LeanSearchClient",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/LeanSearchClient",
+      "elapsed_seconds": 5.014,
+      "source_clean": true
+    },
+    {
+      "name": "importGraph",
+      "revision": "7e9612bf0b9ee66db3cb5b9988a35afc706f5a12",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/importGraph",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/importGraph",
+      "elapsed_seconds": 4.579,
+      "source_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "6e311e2a844da9b2cc3971187df2fe0066947b93",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/proofwidgets",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/proofwidgets",
+      "elapsed_seconds": 3.916,
+      "source_clean": true
+    },
+    {
+      "name": "aesop",
+      "revision": "a7dbf0c63b694e47f425f3dcddbc0e178bb432d3",
+      "url": "https://github.com/leanprover-community/aesop",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/aesop",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/aesop",
+      "elapsed_seconds": 3.648,
+      "source_clean": true
+    },
+    {
+      "name": "Qq",
+      "revision": "38d591e778f100aec9762bb582f9c7f55f50e9dc",
+      "url": "https://github.com/leanprover-community/quote4",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/Qq",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/Qq",
+      "elapsed_seconds": 3.457,
+      "source_clean": true
+    },
+    {
+      "name": "batteries",
+      "revision": "023ce7d62a0531e22a5331e20b587817a80d49ff",
+      "url": "https://github.com/leanprover-community/batteries",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/batteries",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/batteries",
+      "elapsed_seconds": 3.159,
+      "source_clean": true
+    },
+    {
+      "name": "Cli",
+      "revision": "88679d088c9720c27ebdf2ba4dafe17341747f94",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "directory": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan/Cli",
+      "local_link": "/workspace/scratch/22b724c46401/work/uv-lean-main/jordan/.lake/packages/Cli",
+      "elapsed_seconds": 2.777,
+      "source_clean": true
+    }
+  ],
+  "proof_sources_modified": false,
+  "proof_build_performed": false
+}

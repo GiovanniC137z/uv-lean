@@ -1,0 +1,5 @@
+UV theorem inventory passed: 258 theorems
+UV namespace audit passed: 493 declarations
+Schoenflies namespace audit passed: 7477 declarations
+Schoenflies anchor audit passed: [Schoenflies.squareExtension]
+UV/Jordan transitive axioms: [Quot.sound, Classical.choice, propext]

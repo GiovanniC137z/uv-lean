@@ -11,13 +11,18 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       USE_FRO_CACHE: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Verify source provenance and inventory
-        run: python3 scripts/claims.py
+        run: |
+          python3 scripts/claims.py
+          python3 scripts/supplemental.py --require-complete
+          python3 scripts/equations.py
+          python3 scripts/displays.py
+          python3 scripts/test_coverage_guards.py
       - name: Compile pinned Lean project
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
@@ -28,6 +33,10 @@ jobs:
           use-mathlib-cache: "true"
       - name: Audit every theorem's transitive axioms
         run: python3 scripts/audit.py
+      - name: Resolve equation and display references in the compiled root project
+        run: |
+          python3 scripts/equations.py --check-compiled --project root
+          python3 scripts/displays.py --check-compiled --project root
 
   jordan:
     name: Universal Jordan-contour companion
@@ -57,9 +66,16 @@ jobs:
         run: |
           lake update
           python3 scripts/fetch_cache.py
+      - name: Check the ported source hashes against their roots
+        working-directory: jordan
+        run: python3 scripts/check_ports.py --check-current-root
       - name: Compile the full Jordan proof
         working-directory: jordan
         run: lake build
       - name: Audit local and imported Schoenflies proofs
         working-directory: jordan
         run: python3 scripts/audit.py
+      - name: Resolve companion equation references
+        run: |
+          python3 scripts/equations.py --check-compiled --project jordan
+          python3 scripts/displays.py --check-compiled --project jordan

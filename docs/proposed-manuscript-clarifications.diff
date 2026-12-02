@@ -1,0 +1,39 @@
+--- a/paper/UV.tex
++++ b/paper/UV.tex
+@@ -2571,10 +2571,18 @@
+ \]
+ Thus the canonical antibracket and its declared signs are
+ preserved character by character. For the corresponding
+-finite-dimensional change of variables, the measure factor is
+-\(\mathcal D\psi=\operatorname{Ber}(T^{-1})\mathcal D\phi\);
+-its continuum counterpart requires the declared determinant and
+-measure prescription. It may be absorbed only into a compatible
++finite-dimensional change of variables, an oriented Berezin volume
++transforms as
++\(\mathcal D\psi=\operatorname{Ber}(T^{-1})\mathcal D\phi\).
++For a positive measure on the real commuting block and a fixed odd
++Berezin ordering, the factor for an ordinary real block-diagonal map
++\(T=\operatorname{diag}(T_{\bar0},T_{\bar1})\) is
++\(|\det T_{\bar0}|^{-1}\det T_{\bar1}\).
++The two factors agree when the even block preserves orientation.
++For orientation-reversing maps, the chosen volume or density
++convention must be stated and used consistently.
++The continuum counterpart requires the declared determinant and
++measure prescription. The factor may be absorbed only into a compatible
+ normalization.
+ For a nonlinear map one needs its graded canonical lift and
+ Jacobian on the reduced domain; the free covariance identity alone
+@@ -4178,9 +4186,10 @@
+ \subsection{Coordinate-space covariance and coincidence limit}
+
+ For a finite positive line measure and \(m\geq0\), the bounded
+-multiplier defines the following Fourier transform initially as a
+-tempered distribution. Under the coincidence hypotheses stated below,
+-it is an ordinary continuous covariance function:
++profile multiplying the locally integrable free covariance defines
++the following Fourier transform initially as a tempered distribution.
++Under the coincidence hypotheses stated below, it is an ordinary
++continuous covariance function:
+ \begin{align}
+  C_{\Ph,E}(x-y)
+  &=\int\rho(\dd\tau)

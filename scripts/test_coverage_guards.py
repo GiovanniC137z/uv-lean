@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Regression checks for source-provenance and false-completeness failures.
+
+Every mutation is made in a temporary inventory copy. The actual manuscript,
+proof sources and delivered ledgers are never changed by these checks.
+"""
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import claims
+import displays
+import equations
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CoverageGuards(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="uv-coverage-guards-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        (self.root / "paper").mkdir()
+        for relative in ["paper/UV.tex", "verification.json", "equation-coverage.json",
+                         "display-coverage.json"]:
+            shutil.copyfile(ROOT / relative, self.root / relative)
+        for relative in ["UV", "jordan"]:
+            (self.root / relative).symlink_to(ROOT / relative, target_is_directory=True)
+        for module in [claims, equations, displays]:
+            setting = patch.object(module, "ROOT", self.root)
+            setting.start()
+            self.addCleanup(setting.stop)
+
+    def mutate(self, name, change):
+        path = self.root / name
+        data = json.loads(path.read_text())
+        change(data)
+        path.write_text(json.dumps(data))
+
+    def test_actual_inventories_are_valid(self):
+        self.assertEqual(len(claims.extract()["claims"]), 48)
+        self.assertEqual(len(equations.check()["equations"]), 326)
+        self.assertEqual(len(displays.check()["displays"]), 138)
+
+    def test_result_cannot_be_reclassified_as_assumption(self):
+        target = next(c["label"] for c in claims.extract()["claims"] if c["kind"] == "theorem")
+        self.mutate("verification.json", lambda d: d[target].update(status="assumption"))
+        with self.assertRaisesRegex(SystemExit, "cannot be reclassified as an input"):
+            claims.extract()
+
+    def test_assumption_cannot_be_counted_as_proved(self):
+        target = next(c["label"] for c in claims.extract()["claims"] if c["kind"] == "assumption")
+        self.mutate("verification.json", lambda d: d[target].update(status="verified"))
+        with self.assertRaisesRegex(SystemExit, "input cannot be counted as a proved result"):
+            claims.extract()
+
+    def test_notes_cannot_override_original_environment_kind(self):
+        target = next(c["label"] for c in claims.extract()["claims"] if c["kind"] == "theorem")
+        self.mutate("verification.json", lambda d: d[target].update(kind="assumption"))
+        with self.assertRaisesRegex(SystemExit, "may not override source provenance"):
+            claims.extract()
+
+    def test_unresolved_external_equation_cannot_be_disguised_as_input(self):
+        def change(data):
+            row = data["adjacent_findings"][0]
+            row["external_dependency"] = True
+            row["classification"] = "definition_or_hypothesis"
+        self.mutate("equation-coverage.json", change)
+        with self.assertRaisesRegex(SystemExit, "External proof obligation cannot be counted"):
+            equations.check()
+
+    def test_unresolved_external_display_cannot_be_disguised_as_covered(self):
+        def change(data):
+            row = next(r for r in data["displays"] if r["classification"] == "covered")
+            row["external_dependency"] = True
+        self.mutate("display-coverage.json", change)
+        with self.assertRaisesRegex(SystemExit, "External display obligation cannot be counted"):
+            displays.check()
+
+    def test_omitted_display_is_rejected(self):
+        self.mutate("display-coverage.json", lambda d: d["displays"].pop())
+        with self.assertRaisesRegex(SystemExit, "every unnumbered display exactly once"):
+            displays.check()
+
+    def test_formula_text_change_is_rejected(self):
+        self.mutate("display-coverage.json", lambda d: d["displays"][0].update(tex="0 = 1"))
+        with self.assertRaisesRegex(SystemExit, "every unnumbered display exactly once"):
+            displays.check()
+
+    def test_covered_display_requires_a_public_proof(self):
+        def change(data):
+            row = next(r for r in data["displays"] if r["classification"] == "covered")
+            row["lean_references"] = []
+        self.mutate("display-coverage.json", change)
+        with self.assertRaisesRegex(SystemExit, "no public UV proof reference"):
+            displays.check()
+
+    def test_companion_reference_cannot_use_the_root_environment(self):
+        def change(data):
+            row = next(r for r in data["displays"] if r.get("proof_project") == "jordan")
+            row["proof_project"] = "root"
+        self.mutate("display-coverage.json", change)
+        with self.assertRaisesRegex(SystemExit, "Unknown UV declarations"):
+            displays.check()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

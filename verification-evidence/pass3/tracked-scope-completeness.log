@@ -1,0 +1,31 @@
+{
+  "tracked_scope_complete": false,
+  "overlapping_records_are_not_independent_counts": true,
+  "unresolved": {
+    "named_results": [],
+    "labeled_equations": [],
+    "adjacent_findings": [
+      {
+        "id": "early-graded-berezinian-change-of-variables",
+        "classification": "false_or_needs_correction"
+      },
+      {
+        "id": "adj:physical-os-reconstruction-locality",
+        "classification": "gap"
+      },
+      {
+        "id": "adj:conditional-physical-crossing",
+        "classification": "gap"
+      },
+      {
+        "id": "adj:coordinate-multiplier-boundedness-wording",
+        "classification": "false_or_needs_correction"
+      }
+    ],
+    "unnumbered_displays": [
+      "unnumbered-051",
+      "unnumbered-055"
+    ]
+  }
+}
+INCOMPLETE: unresolved source findings remain; a green proof build is not an all-manuscript certificate

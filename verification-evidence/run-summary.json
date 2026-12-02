@@ -1,0 +1,491 @@
+{
+  "status": "passed",
+  "verification_pass": "complete-equation-review",
+  "date": "2026-12-01",
+  "source": {
+    "path": "paper/UV.tex",
+    "sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+    "line_count": 8697,
+    "named_mathematical_results": 45,
+    "physical_assumptions": 2,
+    "definitions": 1,
+    "theorem_like_environments": 48,
+    "equation_labels": 326
+  },
+  "patch_baseline": {
+    "local_checkpoint": "cdb6a64e7464b5713541bc5386bfb520292bc653",
+    "delivered_archive": "UV_Lean_Remaining_Verified.zip",
+    "original_upload_checkpoint": "f7b1812346155ad7e85fcf90ded74183ab01a018"
+  },
+  "root": {
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "public_theorems_and_lemmas": 2510,
+    "baseline_public_theorems_and_lemmas": 2287,
+    "uv_declarations_audited": 5480,
+    "build_jobs": 3639,
+    "build": "root-build.log",
+    "axiom_audit": "root-axioms.log"
+  },
+  "jordan": {
+    "toolchain": "leanprover/lean4:v4.32.2",
+    "mathlib_revision": "905b95818eb32af7874a58b427f50c1711a5e96c",
+    "schoenflies_revision": "05a43d29cde026618777db3d4e4316204ccca237",
+    "public_theorems_and_lemmas": 258,
+    "uv_declarations_audited": 493,
+    "schoenflies_declarations_audited": 7477,
+    "mandatory_anchor": "Schoenflies.squareExtension",
+    "ported_source_hashes_checked": 31,
+    "recorded_proof_roots": 4,
+    "current_root_matches_original_port_hashes": true,
+    "build_jobs": 3618,
+    "build": "jordan-build.log",
+    "axiom_audit": "jordan-axioms.log"
+  },
+  "allowed_and_observed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_module_public_theorems_and_lemmas": {
+    "UV/AdditionalActualMomentEnvelope.lean": 6,
+    "UV/AdditionalBRSTAlgebra.lean": 7,
+    "UV/AdditionalCarrierCalculus.lean": 23,
+    "UV/AdditionalEndpointMeasure.lean": 18,
+    "UV/AdditionalLockedGeometry.lean": 23,
+    "UV/AdditionalMomentPower.lean": 5,
+    "UV/AdmittedPoleDerivative.lean": 3,
+    "UV/ContourMeshCertificate.lean": 8,
+    "UV/EffectiveRadialEndpoints.lean": 4,
+    "UV/FeynmanParameterIdentity.lean": 6,
+    "UV/FiniteHeatMixture.lean": 12,
+    "UV/KernelPowerIntegral.lean": 11,
+    "UV/LaplaceMellinMoments.lean": 10,
+    "UV/LocalLaurentInverse.lean": 10,
+    "UV/MasslessBranchExpansion.lean": 7,
+    "UV/MatrixJacobi.lean": 7,
+    "UV/MatrixNullPole.lean": 10,
+    "UV/MatrixNullVectors.lean": 5,
+    "UV/MatrixTraceContour.lean": 6,
+    "UV/PhysicalOpticalIdentity.lean": 8,
+    "UV/PowerKernelMeasure.lean": 20,
+    "UV/RadialEndpointExpansion.lean": 7,
+    "UV/SpectralVolumeCertificate.lean": 7
+  },
+  "new_module_sha256": {
+    "UV/AdditionalActualMomentEnvelope.lean": "341d15d49818923d55024702cb5f65cf876741ffc7ba0f8e3fbaa6c4ef01ebbe",
+    "UV/AdditionalBRSTAlgebra.lean": "deeae1ce723877effde6b0ee0d0d459b0da6e68f82b3e3449dbbdf4f89b44cfb",
+    "UV/AdditionalCarrierCalculus.lean": "b3127512d4cef1254e35d2ad48aa2ba4cddc31e846182caa84f9662d5390075a",
+    "UV/AdditionalEndpointMeasure.lean": "c19fb01491ac327db6d68894adefdb3385ee4b3870c28c80dff16fc1d2373ba9",
+    "UV/AdditionalLockedGeometry.lean": "c17b4b55d1bbfa1044fb15e0eeb090391f763dfa82a9f9ce1ee258700f641420",
+    "UV/AdditionalMomentPower.lean": "f2232711e311874ec793abf82b1ed458940e7b3f567572b7973cfc56420df906",
+    "UV/AdmittedPoleDerivative.lean": "dd1f31e98c346768f78c8b510b63056f0b412f85bcd92f32f4efd3e76fbb3e90",
+    "UV/ContourMeshCertificate.lean": "d4ddad5b298da66a91bfa6d02aa6c4fd033d881b199543a6f933f5dd8e7e6a0c",
+    "UV/EffectiveRadialEndpoints.lean": "5017ed6e30739792e382a5d19ecaea182824f4f54895d725d78e199c6f2ee9ea",
+    "UV/FeynmanParameterIdentity.lean": "ef37db2e78773691587fa9a14eb451b5c26d1c695a1f9a9b76d01f0666d36e11",
+    "UV/FiniteHeatMixture.lean": "bbb165791c78fe12f9befa089cdf484b68a202aafea92a1bdd40e5c39435b80d",
+    "UV/KernelPowerIntegral.lean": "9c00fd680746ab372b0abf434773a253c3c0b7171173c2fbd642eb4330ce6ab0",
+    "UV/LaplaceMellinMoments.lean": "345ad99d8329ecd452f9e6704f0a03b5d7ee4f7dd29ed1885d20d785ec521908",
+    "UV/LocalLaurentInverse.lean": "fc7eba7de4bbe79f23c85efad77acb1bcf75787736348d2e0088596d11ee5426",
+    "UV/MasslessBranchExpansion.lean": "7419ee9f2fc7d96204938441400aab3d296563f6f6aae140bc1023fdfb9df6d7",
+    "UV/MatrixJacobi.lean": "cc808f690063d20488dde96b9a7f1f8581dea5959f5455b234c22a5e2d3c13cd",
+    "UV/MatrixNullPole.lean": "a5f65c3a618685f38170459efa2ad52a95e893079f07bdae5733dfbdc0b2edca",
+    "UV/MatrixNullVectors.lean": "a5cec319e40b818244c7d924252e079806bf4c691bf771c10ec2650960a3e580",
+    "UV/MatrixTraceContour.lean": "7e217d649f7671105d7ef226c3999096fc6311ba3a266e9883e2ac3f5829b6ba",
+    "UV/PhysicalOpticalIdentity.lean": "fac0490660f18349b59581917de293158b808aa65c0f1a1352b485462faec41b",
+    "UV/PowerKernelMeasure.lean": "b6943c577ac7c50d70581479c88c7def1238ba009540e91905b6196c58c7421c",
+    "UV/RadialEndpointExpansion.lean": "cc2304a2042ebe87171456f974fa7a717349d6b1bffd19b8d019b4ecd62b0161",
+    "UV/SpectralVolumeCertificate.lean": "6f587b43f96f345c7a6056284dda5357af1c8061f68299f10d0b5c3d870f4490"
+  },
+  "new_module_theorem_names": {
+    "UV/AdditionalActualMomentEnvelope.lean": [
+      "UV.actualLineMoment_eq_selected_integral",
+      "UV.actualSelectedIntegrand_eq_selected",
+      "UV.selectedWeight_integral_eq_actual_moments",
+      "UV.anisotropic_actual_moment_bound",
+      "UV.optimized_complete_actual_moment_bound",
+      "UV.exists_optimized_complete_actual_moment_bound"
+    ],
+    "UV/AdditionalBRSTAlgebra.lean": [
+      "UV.couplingBRSTVariation_zero_coefficient",
+      "UV.couplingBRSTVariation_succ_coefficient",
+      "UV.coupling_BRST_hierarchy_iff",
+      "UV.quadratic_vertex_hierarchy",
+      "UV.unchanged_cubic_requires_closed_quadratic_difference",
+      "UV.hyper_gauge_fermion_expansion",
+      "UV.ordered_ghost_inverse"
+    ],
+    "UV/AdditionalCarrierCalculus.lean": [
+      "UV.Carrier.directedEmbedding_characters",
+      "UV.Carrier.directedEmbedding_formula",
+      "UV.Carrier.directedEmbedding_injective",
+      "UV.Carrier.directedEmbedding_reality",
+      "UV.Carrier.carrier_reality_fixed_iff",
+      "UV.Carrier.carrier_even_odd_reconstruction",
+      "UV.Carrier.carrier_even_odd_characters",
+      "UV.Carrier.carrierParity_involutive",
+      "UV.Carrier.coefficientAdjoint_involutive",
+      "UV.Carrier.coefficientAdjoint_generator",
+      "UV.Carrier.carrier_reality_eq_parity_adjoint",
+      "UV.Carrier.coefficientAdjoint_norm_square",
+      "UV.Carrier.carrierFunction_directed",
+      "UV.Carrier.carrierFunction_directed_iff",
+      "UV.Carrier.carrierFunction_reality",
+      "UV.Carrier.carrierInverse_directed",
+      "UV.Carrier.carrierInverse_mul",
+      "UV.Carrier.carrierInverse_eq_conjugate",
+      "UV.Carrier.directedDenominator_ne_zero",
+      "UV.Carrier.directed_regulated_inverse",
+      "UV.Carrier.directed_imaginary_unit_sq",
+      "UV.Carrier.central_imaginary_ne_directed",
+      "UV.Carrier.central_imaginary_anti_fixed"
+    ],
+    "UV/AdditionalEndpointMeasure.lean": [
+      "UV.endpointLogDensity_measurable",
+      "UV.endpointLogDensity_nonneg",
+      "UV.endpoint_exp_neg_image",
+      "UV.endpointLogDensity_change",
+      "UV.endpointLogMeasure_moment_change",
+      "UV.endpoint_inverse_square_integral",
+      "UV.endpointLogMeasure_endpoint_moment",
+      "UV.exponential_over_square_lower",
+      "UV.endpointLogMeasure_higher_moment",
+      "UV.endpointLogMeasure_ae_support",
+      "UV.endpointLogMeasure_no_atom",
+      "UV.endpointLogMeasure_total_mass_eq",
+      "UV.endpointLogMeasure_mass_le_one",
+      "UV.endpointLogMeasure_finite",
+      "UV.endpointLogMeasure_ne_zero",
+      "UV.endpointLogMeasure_no_positive_gap",
+      "UV.endpointLogMeasure_exponential_integrable",
+      "UV.endpointLogMeasure_laplace_entire"
+    ],
+    "UV/AdditionalLockedGeometry.lean": [
+      "UV.locked_carrier_component",
+      "UV.locked_projection_of_aligned",
+      "UV.locked_projection_zero_iff",
+      "UV.locked_projection_zero_iff_aligned",
+      "UV.running_carrier_normalization",
+      "UV.running_carrier_reversal",
+      "UV.locked_projection_orthogonal",
+      "UV.locked_projection_idempotent",
+      "UV.locked_embedding_satisfies_constraint",
+      "UV.locked_embedding_coordinate",
+      "UV.locked_embedding_injective",
+      "UV.locked_embedding_range_independent_offset",
+      "UV.locked_embedding_sub",
+      "UV.locked_metric_pullback",
+      "UV.locked_momentum_phase",
+      "UV.locked_ambient_momentum_phase",
+      "UV.signed_clock_readout",
+      "UV.signed_clock_positive_jacobian",
+      "UV.signed_clock_volume_change",
+      "UV.equalComponentCarrier_norm",
+      "UV.equalComponentCarrier_component",
+      "UV.equalComponentCarrier_diagonal_coordinate",
+      "UV.diagonal_profile_fourier_sum"
+    ],
+    "UV/AdditionalMomentPower.lean": [
+      "UV.rpow_mul_exp_neg_sharp",
+      "UV.rpow_mul_exp_neg_sharp_equality",
+      "UV.laplace_integrand_inverse_power_bound",
+      "UV.positiveLaplace_moment_power_bound",
+      "UV.laplace_moment_power_bound"
+    ],
+    "UV/AdmittedPoleDerivative.lean": [
+      "UV.admitted_operator_pole_derivative",
+      "UV.admitted_operator_actual_rate_error",
+      "UV.graph_domain_admitted_actual_pole_rate_error"
+    ],
+    "UV/ContourMeshCertificate.lean": [
+      "UV.contourSmallestSingularValue_attained",
+      "UV.contourSmallestSingularValue_nonneg",
+      "UV.contourSmallestSingularValue_lower",
+      "UV.contourSmallestSingularValue_sub_le",
+      "UV.contourSmallestSingularValue_lipschitz",
+      "UV.contour_inverse_bound_of_singularValue",
+      "UV.circle_derivative_arc_bound",
+      "UV.finite_node_contour_margin"
+    ],
+    "UV/EffectiveRadialEndpoints.lean": [
+      "UV.effectiveRadialJ_integrable",
+      "UV.effectiveRadialJ_zero_linear",
+      "UV.effectiveRadialJ_zero_quadratic",
+      "UV.effectiveRadialJ_tendsto_zero_quadratic"
+    ],
+    "UV/FeynmanParameterIdentity.lean": [
+      "UV.feynman_parameter_primitive_hasDerivAt",
+      "UV.feynman_parameter_identity",
+      "UV.feynman_same_imaginary_segment",
+      "UV.feynman_parameter_same_prescription",
+      "UV.feynman_lorentz_square_shift",
+      "UV.exact_finite_regulator_feynman_combination"
+    ],
+    "UV/FiniteHeatMixture.lean": [
+      "UV.finiteHeatMeasure_apply",
+      "UV.finiteHeatMeasure_probability",
+      "UV.finiteHeatMeasure_gap",
+      "UV.finiteHeatMeasure_positive_gap",
+      "UV.finiteHeatMeasure_no_atom",
+      "UV.finiteHeatMeasure_integrable",
+      "UV.finiteHeatMeasure_integral",
+      "UV.finiteHeatMeasure_laplace",
+      "UV.finiteHeatMeasure_inverseMoment",
+      "UV.finiteHeatMeasure_inverseMoment_finite",
+      "UV.heatDirac_laplace",
+      "UV.heatDirac_inverseMoment"
+    ],
+    "UV/KernelPowerIntegral.lean": [
+      "UV.kernel_rpow_eq_depth_mul",
+      "UV.oqed_kernel_lintegral",
+      "UV.oqed_kernel_rpow_lintegral",
+      "UV.oqed_kernel_rpow_integrable",
+      "UV.oqed_kernel_rpow_integral",
+      "UV.oqed_kernel_square_integrable",
+      "UV.oqed_kernel_square_integral",
+      "UV.oqed_qedKappa_massless",
+      "UV.oqed_qedKappa_pos",
+      "UV.oqed_qedKappa_le",
+      "UV.oqed_qedKappa_lt_massive"
+    ],
+    "UV/LaplaceMellinMoments.lean": [
+      "UV.gamma_laplace_lintegral",
+      "UV.laplace_mellin_inverseMoment",
+      "UV.stretched_mellin_integrable",
+      "UV.stretched_mellin_integral",
+      "UV.stretched_mellin_lintegral",
+      "UV.stretched_laplace_inverseMoment",
+      "UV.stretched_laplace_all_inverseMoments_finite",
+      "UV.laplace_decay_no_atom_zero",
+      "UV.stretched_exponential_tendsto_zero",
+      "UV.stretched_laplace_source_inverseMoments"
+    ],
+    "UV/LocalLaurentInverse.lean": [
+      "UV.localLaurentDenominator_nonzero_near",
+      "UV.localLaurentReciprocal_eq_inverse",
+      "UV.localLaurentReciprocal_zero",
+      "UV.localLaurentReciprocal_analyticAt",
+      "UV.localLaurentReciprocal_hasDerivAt",
+      "UV.local_laurent_inverse",
+      "UV.localLaurentCorrection_analyticAt",
+      "UV.localLaurentCorrection_hasDerivAt",
+      "UV.local_laurent_tree_matching",
+      "UV.local_laurent_dyson_matching"
+    ],
+    "UV/MasslessBranchExpansion.lean": [
+      "UV.principalSqrt_ne_zero",
+      "UV.principalSqrt_norm_sq",
+      "UV.masslessStableRemainder_eq",
+      "UV.massless_branch_exponent_norm_sq",
+      "UV.massless_branch_remainder_bound",
+      "UV.massless_branch_remainder_bound_of_norm",
+      "UV.massless_branch_puiseux"
+    ],
+    "UV/MatrixJacobi.lean": [
+      "UV.determinant_updateRow_adjugate",
+      "UV.determinant_hasDerivAt",
+      "UV.determinant_deriv",
+      "UV.matrix_jacobi_logDeriv",
+      "UV.simple_determinant_adjugate_ne_zero",
+      "UV.matrix_pencil_parameter_hasDerivAt",
+      "UV.matrix_pencil_parameter_deriv"
+    ],
+    "UV/MatrixNullPole.lean": [
+      "UV.matrix_inverse_null_residue",
+      "UV.matrix_observable_null_residue",
+      "UV.matrix_inverse_null_resolvent",
+      "UV.affine_pencil_root_null_derivative",
+      "UV.matrixPoleRoot_null_derivative",
+      "UV.matrixNullRow_eval",
+      "UV.matrixNullRow_matrix",
+      "UV.affine_pencil_root_response_derivative",
+      "UV.affine_pencil_actual_rate_error",
+      "UV.graph_domain_actual_pole_rate_error"
+    ],
+    "UV/MatrixNullVectors.lean": [
+      "UV.matrix_kernel_coordinate",
+      "UV.matrix_kernel_span_null",
+      "UV.matrix_adjugate_null_factorization",
+      "UV.trace_vecMulVec_mul",
+      "UV.matrix_adjugate_normalized_nullvectors"
+    ],
+    "UV/MatrixTraceContour.lean": [
+      "UV.matrix_diskRootMoment_trace",
+      "UV.matrix_disk_argument_principle",
+      "UV.matrix_diskZeroCount_nonneg",
+      "UV.matrix_unique_root_trace_moment",
+      "UV.certified_integer_count_one",
+      "UV.matrix_disk_count_one_of_certified_quadrature"
+    ],
+    "UV/PhysicalOpticalIdentity.lean": [
+      "UV.physical_scattering_star_product",
+      "UV.physical_unitarity_identity",
+      "UV.physical_optical_wavepacket",
+      "UV.physical_optical_complete_resolution",
+      "UV.positiveQuadraticMatrix_posSemidef",
+      "UV.firstOrderTruncatedMatrix_det",
+      "UV.firstOrderTruncatedMatrix_not_posSemidef",
+      "UV.imaginary_addition_preserves_jump"
+    ],
+    "UV/PowerKernelMeasure.lean": [
+      "UV.powerKernelDensity_measurable",
+      "UV.powerKernelDensity_pos",
+      "UV.powerKernel_weighted_density",
+      "UV.gammaCore_integrable_iff",
+      "UV.powerKernel_weighted_integrable_iff",
+      "UV.powerKernel_weighted_integral",
+      "UV.powerKernel_inverseMoment_eq",
+      "UV.powerKernel_inverseMoment_finite_iff",
+      "UV.powerKernel_inverseMoment",
+      "UV.powerKernel_inverseMoment_infinite",
+      "UV.powerKernelMeasure_probability",
+      "UV.powerKernelMeasure_integral",
+      "UV.powerKernel_laplace",
+      "UV.powerKernelMeasure_no_atom",
+      "UV.powerKernelMeasure_no_positive_gap",
+      "UV.powerKernelMeasure_integrable_iff",
+      "UV.gammaPositiveShapeCore_integrable_iff",
+      "UV.powerKernel_exponential_density",
+      "UV.powerKernel_exponential_integrable_iff",
+      "UV.powerKernel_exponential_integral"
+    ],
+    "UV/RadialEndpointExpansion.lean": [
+      "UV.radial_exponential_nat_moment_integrable",
+      "UV.radial_exponential_nat_moment",
+      "UV.radialEndpointIntegral_integrable",
+      "UV.radialEndpointIntegral_zero",
+      "UV.radialEndpointPolynomial_integral",
+      "UV.radialEndpointIntegral_signed_enclosure",
+      "UV.radialEndpointIntegral_cubic_enclosure"
+    ],
+    "UV/SpectralVolumeCertificate.lean": [
+      "UV.spectralVolumeSeries_summable",
+      "UV.spectralVolumeShell_measurable",
+      "UV.spectralVolumeShell_tail_cover",
+      "UV.spectralVolume_shell_bound",
+      "UV.spectralVolume_tail_bound",
+      "UV.spectralVolume_real_tail_bound",
+      "UV.spectralVolume_graph_integrable"
+    ]
+  },
+  "equation_classification_counts": {
+    "conditional_scope": 24,
+    "covered": 147,
+    "definition_or_hypothesis": 93,
+    "gap": 62
+  },
+  "adjacent_classification_counts": {
+    "conditional_scope": 3,
+    "gap": 33
+  },
+  "compiled_equation_references": {
+    "root": 488,
+    "jordan": 1
+  },
+  "commands": [
+    {
+      "name": "root-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "log": "root-build.log"
+    },
+    {
+      "name": "root-audit",
+      "command": [
+        "python3",
+        "scripts/audit.py"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "elapsed_seconds": 43.66,
+      "log": "root-audit-command.log"
+    },
+    {
+      "name": "jordan-port-provenance",
+      "command": [
+        "python3",
+        "scripts/check_ports.py",
+        "--check-current-root"
+      ],
+      "working_directory": "jordan",
+      "exit_code": 0,
+      "elapsed_seconds": 0.18,
+      "log": "jordan-port-provenance.log"
+    },
+    {
+      "name": "jordan-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "working_directory": "jordan",
+      "exit_code": 0,
+      "elapsed_seconds": 6.76,
+      "log": "jordan-build.log"
+    },
+    {
+      "name": "jordan-audit",
+      "command": [
+        "python3",
+        "scripts/audit.py"
+      ],
+      "working_directory": "jordan",
+      "exit_code": 0,
+      "elapsed_seconds": 9.11,
+      "log": "jordan-audit-command.log"
+    },
+    {
+      "name": "named-inventory",
+      "command": [
+        "python3",
+        "scripts/claims.py"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "elapsed_seconds": 0.66,
+      "log": "named-inventory.log"
+    },
+    {
+      "name": "supplemental-inventory",
+      "command": [
+        "python3",
+        "scripts/supplemental.py",
+        "--require-complete"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "elapsed_seconds": 1.45,
+      "log": "supplemental-inventory.log"
+    },
+    {
+      "name": "equation-inventory",
+      "command": [
+        "python3",
+        "scripts/equations.py",
+        "--check-compiled"
+      ],
+      "working_directory": ".",
+      "exit_code": 0,
+      "elapsed_seconds": 37.99,
+      "log": "equation-inventory.log"
+    }
+  ],
+  "final_static_inventories": {
+    "command_log": "source-inventories.log",
+    "claims": "passed",
+    "supplemental_require_complete": "passed",
+    "equations_and_compiled_references": "passed"
+  },
+  "notes": [
+    "Public declaration counts include supporting lemmas and are not independent manuscript findings.",
+    "All 326 equation labels are reviewed, but 24 conditional-scope entries and 62 gaps remain. Definitions/hypotheses are not proof successes.",
+    "The 36 adjacent findings overlap some equation-level obligations and do not enumerate every sentence mechanically.",
+    "Companion proof counts are not added to root counts as unique new results.",
+    "The admitted operator-pole theorem differentiates actual admitted root/null-vector branches; it does not construct a Fredholm realization.",
+    "Only source, documentation and evidence are distributed; no build caches or toolchains are included."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "status": "completed",
+  "operation": "POSIX_FADV_DONTNEED through O_RDONLY|O_NOFOLLOW|O_NOATIME file descriptors; before/after residency measured by read-only mmap+mincore without faulting content pages",
+  "started_at_epoch": 1796183396.4262714,
+  "finished_at_epoch": 1796183401.716426,
+  "scopes": [
+    {
+      "scope": "/workspace/library-files/uv-proof-runtime-22b724c46401/toolchains/lean-4.32.2-linux",
+      "files": 14698,
+      "logical_bytes": 2929860136,
+      "resident_before_bytes": 0,
+      "resident_after_bytes": 0,
+      "advised_files": 0
+    },
+    {
+      "scope": "/workspace/library-files/uv-proof-runtime-22b724c46401/packages/jordan",
+      "files": 55141,
+      "logical_bytes": 3386239263,
+      "resident_before_bytes": 0,
+      "resident_after_bytes": 0,
+      "advised_files": 0
+    },
+    {
+      "scope": "/workspace/library-files/uv-proof-runtime-22b724c46401/mathlib-download-cache/jordan",
+      "files": 3436,
+      "logical_bytes": 219316483,
+      "resident_before_bytes": 0,
+      "resident_after_bytes": 0,
+      "advised_files": 0
+    },
+    {
+      "scope": "/workspace/library-files/uv-proof-runtime-22b724c46401/archives/lean-4.32.2-linux.tar.zst",
+      "files": 1,
+      "logical_bytes": 563991635,
+      "resident_before_bytes": 0,
+      "resident_after_bytes": 0,
+      "advised_files": 0
+    }
+  ],
+  "total_files_examined": 73276,
+  "total_files_advised": 0,
+  "resident_before_bytes": 0,
+  "resident_after_bytes": 0,
+  "file_bytes_written_or_deleted": false,
+  "source_compiler_options_or_pins_changed": false,
+  "root_active_files_touched": false,
+  "unchanged_metadata_for_all_examined_files": true,
+  "skipped_file_count": 15,
+  "memory_before": {
+    "MemTotal": 10451402752,
+    "MemFree": 1452503040,
+    "MemAvailable": 5040017408,
+    "Cached": 4626247680,
+    "Active(anon)": 614420480,
+    "Inactive(anon)": 3562311680,
+    "Active(file)": 3167068160,
+    "Inactive(file)": 585691136,
+    "Dirty": 1712128,
+    "Writeback": 0,
+    "Shmem": 855490560
+  },
+  "memory_after": {
+    "MemTotal": 10451402752,
+    "MemFree": 1339633664,
+    "MemAvailable": 4984938496,
+    "Cached": 4609413120,
+    "Active(anon)": 614490112,
+    "Inactive(anon)": 3637878784,
+    "Active(file)": 3712315392,
+    "Inactive(file)": 87773184,
+    "Dirty": 2600960,
+    "Writeback": 0,
+    "Shmem": 832872448
+  },
+  "memory_note": "The root compiler continued running, so changes in global MemAvailable cannot be attributed entirely to this operation. Per-file residency totals describe the measured inactive scopes.",
+  "compiler_before": {
+    "compiler": "/workspace/scratch/22b724c46401/tooling/lean-toolchains/leanprover--lean4---v4.24.0/bin/lean",
+    "arguments": [
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/UV/JointMajorant.lean",
+      "-o",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/JointMajorant.olean",
+      "-i",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/JointMajorant.ilean",
+      "-c",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/JointMajorant.c",
+      "--setup",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/JointMajorant.setup.json",
+      "--json"
+    ],
+    "actual_command": [
+      "/workspace/scratch/22b724c46401/tooling/lean-toolchains/leanprover--lean4---v4.24.0/bin/lean",
+      "-j1",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/UV/JointMajorant.lean",
+      "-o",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/JointMajorant.olean",
+      "-i",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/JointMajorant.ilean",
+      "-c",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/JointMajorant.c",
+      "--setup",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/JointMajorant.setup.json",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/22b724c46401/work/uv-lean-main",
+    "acquired_at": 1796183394.9417217,
+    "source_sha256": {
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/UV/JointMajorant.lean": "e2adeafdb3bdbcfc604725994cd7dcc90c03278349c478b7d14cb1e8b3e6835d"
+    },
+    "state": "running"
+  },
+  "compiler_after": {
+    "compiler": "/workspace/scratch/22b724c46401/tooling/lean-toolchains/leanprover--lean4---v4.24.0/bin/lean",
+    "arguments": [
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/UV/MomentRecurrence.lean",
+      "-o",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/MomentRecurrence.olean",
+      "-i",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/MomentRecurrence.ilean",
+      "-c",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/MomentRecurrence.c",
+      "--setup",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/MomentRecurrence.setup.json",
+      "--json"
+    ],
+    "actual_command": [
+      "/workspace/scratch/22b724c46401/tooling/lean-toolchains/leanprover--lean4---v4.24.0/bin/lean",
+      "-j1",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/UV/MomentRecurrence.lean",
+      "-o",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/MomentRecurrence.olean",
+      "-i",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/lib/lean/UV/MomentRecurrence.ilean",
+      "-c",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/MomentRecurrence.c",
+      "--setup",
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/.lake/build/ir/UV/MomentRecurrence.setup.json",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/22b724c46401/work/uv-lean-main",
+    "acquired_at": 1796183399.6122847,
+    "source_sha256": {
+      "/workspace/scratch/22b724c46401/work/uv-lean-main/UV/MomentRecurrence.lean": "ee7812456d206ca040949ea9d149b2ae75679bd344ca94055c6b58254a548b24"
+    },
+    "state": "running"
+  },
+  "manifest_path": "/workspace/scratch/22b724c46401/work/inactive-jordan-page-advice-manifest.json",
+  "manifest_sha256": "0aa49e71c3cc4a8ddf00b0d0f58ae5bbaf149131ccb38caa1499853782e6c671",
+  "resident_bytes_released": 0
+}

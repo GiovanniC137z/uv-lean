@@ -1,0 +1,21 @@
+--- lean_worker.py.before
++++ lean_worker.py.after
+@@ -28,9 +28,15 @@
+         break
+     except subprocess.TimeoutExpired:
+         record['heartbeat_at']=time.time()
+-        p=Path('/proc')/str(process.pid)/'status'
+-        if p.exists():
+-            record['resource_status']=[line for line in p.read_text().splitlines() if line.startswith(('VmHWM:','VmRSS:','VmSwap:','Threads:'))]
++        proc=Path('/proc')/str(process.pid)
++        try:
++            record['resource_status']=[line for line in (proc/'status').read_text().splitlines() if line.startswith(('VmHWM:','VmRSS:','VmSwap:','Threads:'))]
++            fields=(proc/'stat').read_text().rsplit(')',1)[1].split()
++            record['compiler_telemetry']={'state':fields[0],
++                'cpu_seconds':round((int(fields[11])+int(fields[12]))/os.sysconf('SC_CLK_TCK'),3),
++                'minor_faults':int(fields[7]),'major_faults':int(fields[9])}
++        except OSError:
++            pass
+         save()
+ record.update(state='finished',exit_code=result,finished_at=time.time(),elapsed_seconds=round(time.time()-start,3))
+ save()

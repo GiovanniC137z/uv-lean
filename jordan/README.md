@@ -16,6 +16,8 @@ The exact dependencies are:
 
 `uv-port-manifest.json` records the original root source revision and the hashes of the 31 independently rechecked contour modules, together with their compatibility changes. Copyright notices are retained; the former Poincare backport now invokes the pinned mathlib's identical native theorem.
 
+The companion audit checks the 31 ported source hashes, its toolchain, dependency pins, and recorded proof roots. Run `python3 scripts/check_ports.py --check-current-root` here to also compare the original root files.
+
 From this directory, with elan and Python 3.11 or newer:
 
 ```sh

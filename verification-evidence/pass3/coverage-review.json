@@ -1,0 +1,2769 @@
+{
+  "base_commit": "80cec27217bbe12fe4eb8f69e4b8b6b555be0e34",
+  "source_sha256": "7e9a9aca1a1f2d757ce99614c50e9a05662ca05c969253af29cb3c40d2d9a340",
+  "equation_updates": [
+    {
+      "label": "eq:fourier-locking",
+      "line": 447,
+      "classification": "covered",
+      "lean_references": [
+        "UV.lockingShearMeasurePreserving",
+        "UV.schwartz_marginal_continuous",
+        "UV.schwartz_marginal_integrable",
+        "UV.locking_marginal_fourier",
+        "UV.fourier_locking_distribution",
+        "UV.fourier_locking_tempered_identity"
+      ],
+      "justification": "Both the bare coordinate diagonal delta and the delta on the sum of momenta are constructed as actual continuous linear functionals on the full ambient Schwartz space. A genuine momentum-sum linear shear is proved Lebesgue-measure preserving by triangular translations. Schwartz seminorm bounds provide an integrable continuous marginal; actual Fourier inversion and the exp(-i kappa.x) normalization then prove equality of the two tempered distributions with exactly 2pi. This holds in every positive dimension K=n+1, including the empty tail K=1; neither a Gaussian-test restriction nor a formal delta integral is used. All integral convergence needed for Fubini and inversion is proved."
+    },
+    {
+      "label": "eq:fixed-carrier-line",
+      "line": 1095,
+      "classification": "covered",
+      "lean_references": [
+        "UV.completeDirectedLine_as_embedding",
+        "UV.fullRegulatedCarrierLine_coefficient",
+        "UV.fixed_carrier_complete_line",
+        "UV.fixed_carrier_boundary_transport"
+      ],
+      "justification": "The complete line retains its directed unit, central imaginary prefactor, reflection-compatible numerator and regulated inverse. Its actual scalar expression is identified exactly, and continuous carrier transport preserves every admitted scalar boundary limit. The distributional existence question is separately audited."
+    },
+    {
+      "label": "eq:carrier-pv-delta",
+      "line": 1106,
+      "classification": "covered",
+      "lean_references": [
+        "UV.localResolvent_decomposition",
+        "UV.local_fixed_carrier_pv_delta",
+        "UV.localPrincipalValue_eq_symmetric_limit"
+      ],
+      "justification": "The finite resolvent decomposition is exact. Actual compact-chart test integrals converge by dominated convergence and the evaluated arctangent kernel integral. Their PV functional is proved equal to the symmetric Cauchy principal-value limit. The full fixed-carrier prefactor and directed embedding give the printed signed delta and PV terms."
+    },
+    {
+      "label": "eq:line-character-values",
+      "line": 1125,
+      "classification": "covered",
+      "lean_references": [
+        "UV.fullRegulatedCarrierLine_character_plus",
+        "UV.fullRegulatedCarrierLine_character_minus"
+      ],
+      "justification": "Both complete characters are evaluated with their full prefactor, numerator branch and opposite regulator signs; no projection of only the numerator is substituted."
+    },
+    {
+      "label": "eq:running-line-reversal",
+      "line": 1171,
+      "classification": "covered",
+      "lean_references": [
+        "UV.fullRegulatedCarrierLine_neg_running_sign",
+        "UV.runningRegulatedLine_reversal"
+      ],
+      "justification": "The actual Lorentz quadratic invariant is even and sign(k0) is odd. The complete finite-regulator running-sign line reverses as stated, including its overall directed prefactor."
+    },
+    {
+      "label": "eq:complete-square",
+      "line": 1474,
+      "classification": "covered",
+      "lean_references": [
+        "UV.weightedRouting_complete_square_components",
+        "UV.weightedRouting_components_residual_nonneg",
+        "UV.weightedRoutingGram_posDef"
+      ],
+      "justification": "For an arbitrary finite rectangular real routing matrix with injective column action and strictly positive widths, the Gram matrix is proved positive definite. The actual inverse-defined shift solves the normal equation; orthogonality of the actual residual proves the exact completed-square identity in any finite number of Euclidean components, including four. The Schur remainder is an explicitly defined sum of weighted residual squares and is proved nonnegative."
+    },
+    {
+      "label": "eq:shift-mixture",
+      "line": 1489,
+      "classification": "covered",
+      "lean_references": [
+        "UV.weightedRoutingShift_convex_mixture",
+        "UV.routingBasisProbability_nonneg",
+        "UV.routingBasisProbability_sum",
+        "UV.routingBasisProbability_singular",
+        "UV.weightedRoutingShift_width_independent_bound",
+        "UV.weightedRoutingShift_convex_norm_bound",
+        "UV.weightedFourShift_convex_mixture",
+        "UV.weightedFourShift_uniform_compact_bound"
+      ],
+      "justification": "The actual inverse-defined weighted shift equals the finite mixture of the actual inverse-selected-row solutions. Weights are exactly squared-minor determinants times products of widths divided by the actual Gram determinant; their positivity and sum one are proved from Cauchy–Binet. The index contains every unordered row set of the correct cardinality; singular minors have proved zero weights, hence the sum equals the source sum over invertible minors. Width-independent norm bounds are derived from this identity."
+    },
+    {
+      "label": "eq:gaussian-bound",
+      "line": 1505,
+      "classification": "covered",
+      "lean_references": [
+        "UV.positive_real_matrix_factor",
+        "UV.positive_real_matrix_polynomial_gaussian_bound",
+        "UV.euclidean_matrix_kronecker_one_inverse_norm_le",
+        "UV.four_component_matrix_sqrt_det",
+        "UV.weightedFour_complete_square",
+        "UV.weightedFour_gaussian_norm_bound",
+        "UV.routingFourBasisSolution_compact_bound",
+        "UV.weightedFour_gaussian_uniform_compact"
+      ],
+      "justification": "The actual finite-dimensional SPD Gaussian factor is constructed from the spectral theorem. Actual Haar change of variables and exact radial moments yield a polynomial Gaussian bound with the constant numerator term and affine shift retained. The Euclidean Kronecker inverse norm and fourth determinant power are derived, then the actual routed four-component phase is completed with its nonnegative residual. Measurable real, complex and tensor numerators with the source polynomial growth are covered, with integrability derived. Finally compact external data and continuity of the affine routing shifts yield an actual width-independent bound on the finite subsystem family, constructing a single Gaussian constant uniform over the positive width orthant and compact external set. Source L>=1 is retained."
+    },
+    {
+      "label": "eq:chord-bounds",
+      "line": 1519,
+      "classification": "covered",
+      "lean_references": [
+        "UV.weightedRoutingGram_selected_determinant_lower",
+        "UV.weightedRoutingGram_chord_inverse_bound",
+        "UV.routingSmallestSingularValue_attained",
+        "UV.routingSmallestSingularValue_pos",
+        "UV.weightedRoutingGram_selected_quadratic"
+      ],
+      "justification": "Both literal inequalities are proved for an invertible selected row set and positive widths. The determinant bound follows from the proved Cauchy–Binet expansion. The inverse bound uses the actual Euclidean spectral norm, the actual finite minimum of selected widths, and the variational smallest singular value; attainment and strict positivity of that singular value are derived. The nonempty selected index is required for the printed minimum and smallest-singular-value notation."
+    },
+    {
+      "label": "eq:parameter-majorant",
+      "line": 1534,
+      "classification": "covered",
+      "lean_references": [
+        "UV.weightedRoutingGram_parameter_majorant",
+        "UV.weightedRoutingGram_full_parameter_majorant",
+        "UV.weightedFour_full_parameter_majorant",
+        "UV.weightedFour_parameter_uniform_compact"
+      ],
+      "justification": "The exact selected-width product and one-plus-sum are derived from the actual Gram inverse norm and determinant bounds. The endpoint theorem starts from the original measurable real/complex/tensor numerator with polynomial growth, the actual four-component routed phase and bounded finite subsystem shifts, and proves the literal loop-integrated all-line Schwinger envelope inequality. All nonchord E factors remain present; constants depend only on fixed routing, degree and external shift/numerator bounds. The result holds for every strictly positive width vector, including nonuniform limits. The compact-uniform endpoint derives the required finite-family shift bound from continuous routing shifts on the actual compact external-data set, so that uniformity is proved rather than assumed."
+    },
+    {
+      "label": "eq:alpha-envelope-bound",
+      "line": 1548,
+      "classification": "covered",
+      "lean_references": [
+        "UV.shifted_rpow_Ioi_integral",
+        "UV.schwinger_alpha_envelope_bound"
+      ],
+      "justification": "The exact shifted power integral is proved by positive-half-line translation. The actual nonnegative E-weighted integrand is shown integrable and bounded by the literal K/(gamma-1)*kappa^(1-gamma) plus alpha0^(-gamma)*integral E under source gamma>1, kappa>0, local E bound and full proper-time integrability. The tail term is retained."
+    },
+    {
+      "label": "eq:final-tau-majorant",
+      "line": 1564,
+      "classification": "covered",
+      "lean_references": [
+        "UV.schwinger_alpha_hpower_bound",
+        "UV.selectedSchwingerParameter_expansion",
+        "UV.selectedSchwingerParameter_integrable",
+        "UV.selectedSchwingerParameter_integral",
+        "UV.selectedSchwingerParameter_tau_bound",
+        "UV.fullSchwingerParameter_tau_bound",
+        "UV.selectedTauEnvelope_integrable",
+        "UV.selectedTauEnvelope_integrable_of_gap",
+        "UV.inversePower_integral_eq_inverseMoment"
+      ],
+      "justification": "The literal selected alpha majorant is expanded as a zeroth product plus one higher-power factor per summand. Integrability of each factor is derived from the actual source E envelope, and finite-product Fubini evaluates the actual alpha integral. The exact printed product h1 plus sum of one h_(1+D/2) factor is obtained with an explicit coefficient independent of the positive tau vector. The full endpoint includes every nonchord alpha coordinate as an independent product; their full proper-time integrals are retained in the constant and actual joint integrability is proved. The exact tau envelope is furthermore proved integrable under the actual endpoint inverse moments with separate no-zero-atom/support hypotheses, or under the individual positive-gap alternative; independent line measures are used throughout."
+    },
+    {
+      "label": "eq:real-parameter-majorant",
+      "line": 1694,
+      "classification": "covered",
+      "lean_references": [
+        "UV.selected_routing_additive_numerator_bound",
+        "UV.additiveSchwingerMajorant_complete_integrand_bound",
+        "UV.additiveSchwingerMajorant_integrable",
+        "UV.additiveSchwingerMajorant_continuous_integral"
+      ],
+      "justification": "The literal additive 1+sum_j norm(ell_j)^D majorant is defined. An explicit width-independent constant is derived from the original polynomial numerator bound, fixed inverse routing and bounded external shift; the full transformed numerator times the bounded unselected product is proved dominated by that exact majorant. Its integrability follows from individual actual infrared envelopes and highest inverse moments. The real-data continuity consequence is proved under precisely the additional a.e. continuity premise, by dominated convergence. The nonempty selected index is the usual positive loop-count case; zero-loop evaluation is degenerate."
+    },
+    {
+      "label": "eq:nilpotence",
+      "line": 2330,
+      "classification": "covered",
+      "lean_references": [
+        "UV.graded_lie_odd_jacobi",
+        "UV.graded_lie_ghost_nilpotence",
+        "UV.graded_lie_connection_nilpotence",
+        "UV.graded_lie_covariant_nilpotence_display",
+        "UV.graded_lie_matter_nilpotence",
+        "UV.brst_doublet_nilpotent",
+        "UV.brst_generator_nilpotence_extends_to_completion"
+      ],
+      "justification": "The actual graded Jacobi and odd Leibniz calculations prove s squared zero on the nonabelian ghost, connection, arbitrary graded matter representation and nonminimal doublet, with arbitrary real coupling. The covariant derivative is built from the coordinate derivative and connection bracket. The conclusion extends from algebra generators to the admitted dense continuous completion. The hypotheses are the standard Lie/representation, parity and differential laws, not nilpotence or the displayed conclusion; no matrix-representation or rational-coupling restriction remains."
+    },
+    {
+      "label": "eq:kernel-inert",
+      "line": 2341,
+      "classification": "covered",
+      "lean_references": [
+        "UV.background_functional_BRST_inert",
+        "UV.background_kernel_BRST_coefficient_zero",
+        "UV.background_kernel_directional_derivative_zero"
+      ],
+      "justification": "For any admitted background-only functional calculus, the entire background argument is unchanged by the quantum BRST variation, including an arbitrary Grassmann coefficient. The resulting operator-valued functional is exactly constant; its extracted BRST coefficient and real directional derivative vanish. No unjustified bounded commutator inference is used."
+    },
+    {
+      "label": "eq:covariant-H-action",
+      "line": 2419,
+      "classification": "definition_or_hypothesis",
+      "lean_references": [
+        "UV.covariant_unbounded_H_action",
+        "UV.covariant_unbounded_H_action_integrable_iff",
+        "UV.flat_H_action_quadratic",
+        "UV.covariant_H_quadratic_coefficient",
+        "UV.flat_gauge_symbol_projector",
+        "UV.flat_H_covariance_two_sided",
+        "UV.covariant_H_ordered_quadratic_coefficient",
+        "UV.covariant_H_quadratic_independent_of_higher_coefficients"
+      ],
+      "justification": "This source display explicitly defines an admitted formal action/source template, so it is not counted as a proved existence theorem. The actual unbounded-domain action is invariant under admitted unitary conjugation, with domains and integrability transported. Its flat curvature contraction, Hessian and two-sided transverse inverse are computed for arbitrary finite coordinates; the formal power-series coefficient proof shows only H at zero field enters the quadratic term. The source defines an admitted formal action and explicitly withholds automatic higher-vertex UV estimates; those are not inferred here. The quadratic formal coefficient theorem now permits any noncommutative coefficient semiring and keeps the left-curvature, kernel and right-curvature factors in their original order."
+    },
+    {
+      "label": "eq:physical-L-source-functional",
+      "line": 2595,
+      "classification": "definition_or_hypothesis",
+      "lean_references": [
+        "UV.physical_graded_partition_conjugation",
+        "UV.physical_graded_connected_reality",
+        "UV.physical_graded_legendre_reality",
+        "UV.actual_ordered_partition_insertions"
+      ],
+      "justification": "This source display explicitly defines an admitted formal action/source template, so it is not counted as a proved existence theorem. This display defines an admitted Lorentzian functional and its nonzero-body/logarithm prescription, rather than claiming existence of a path measure. Actual compatible expectation of the exponential, source-first insertions, chosen branch logarithm and Legendre consequences are proved. Full physical conjugation is the source graded anti-involution with its Koszul sign, not an ordinary StarRing on arbitrary Grassmann elements. Measure/contour/normalization compatibility and analytic or formal completion remain precisely the declared physical input."
+    },
+    {
+      "label": "eq:physical-source-derivative-parity",
+      "line": 2662,
+      "classification": "covered",
+      "lean_references": [
+        "UV.physical_ordered_connected_derivatives_from_generators",
+        "UV.actual_ordered_exponential_insertions",
+        "UV.actual_ordered_partition_insertions",
+        "UV.source_first_insertion_reordering",
+        "UV.source_first_odd_coordinate_sign",
+        "UV.oqft_source_inverse_power",
+        "UV.carrier_generator_even_power",
+        "UV.carrier_generator_odd_power"
+      ],
+      "justification": "The chain rule for the actual source rescaling is derived from primitive generator variations and extended to the common completion. Arbitrary ordered derivatives, with the rightmost acting first, give the exact i^(1-n) a_J^(-n) connected-generator factor. Actual exponential/expectation differentiation separately derives the ordered moment insertions and cancels the two Koszul signs needed for source-first ordering. Literal a_J=eta e inverse powers give even/odd carrier factors; it is not an assumption that all correlators have fixed parity."
+    },
+    {
+      "label": "eq:regulated-ST-breaking",
+      "line": 2834,
+      "classification": "covered",
+      "lean_references": [
+        "UV.completed_graded_exponential_derivative",
+        "UV.regulated_partition_insertion",
+        "UV.local_body_log_derivative_nilpotent",
+        "UV.regulated_connected_ST_insertion",
+        "UV.weak_continuum_legendre_master_value",
+        "UV.continuum_regulated_ST_from_partition"
+      ],
+      "justification": "Starting from the actual admitted BRST-compatible expectation of exp(X), graded differentiation produces the nonzero regulator insertion. The chosen local body logarithm gives the connected Ward identity with its minus sign. The ordinary unsubtracted weak continuum Legendre transform then gives the displayed plus insertion in the half master equation. The direct final theorem covers both equations together. BRST measure invariance, common domain differentiability and branch admission are the source hypotheses; neither ST conclusion nor Jacobi is assumed."
+    },
+    {
+      "label": "eq:reduced-ST",
+      "line": 2878,
+      "classification": "covered",
+      "lean_references": [
+        "UV.nonminimal_antighost_bracket_density",
+        "UV.nonminimal_multiplier_bracket_density",
+        "UV.nonminimal_integral_antifield_derivative",
+        "UV.continuum_nonminimal_half_master"
+      ],
+      "justification": "The actual antighost sector of Gamma=Gamma_red minus the linear antighost-antifield multiplier integral contributes plus B times the left antighost derivative. The multiplier-antifield sector vanishes from the specified independence. The full weak continuum bracket is decomposed into minimal and nonminimal integrals; imposing the established full master identity yields the displayed reduced identity, with its sign. The primitive antifield derivative is also derived from its weak integral and canonical smeared kernel evaluation."
+    },
+    {
+      "label": "eq:background-Ward",
+      "line": 2924,
+      "classification": "covered",
+      "lean_references": [
+        "UV.background_ordered_dual_pairing",
+        "UV.background_continuum_species_pairing",
+        "UV.background_continuum_exponent_invariant",
+        "UV.background_continuum_functional_ward"
+      ],
+      "justification": "Actual source-first dual transformation for an arbitrary invertible species matrix preserves its ordered coefficient pairing without commuting odd factors. Integrating on the full continuum domain, the admitted action/measure/domain/mean-field covariance carries the actual exponential expectation, paired logarithm and ordinary Legendre functional to the displayed background Ward equation. No rational-matrix or finite-spacetime restriction remains. Existence and covariance of the physical completion are expressly assumed in the source."
+    },
+    {
+      "label": "eq:Nielsen",
+      "line": 2975,
+      "classification": "covered",
+      "lean_references": [
+        "UV.continuum_nielsen_from_extended_ST",
+        "UV.continuum_odd_derivative_canonical_master",
+        "UV.nielsen_identity_from_extended_ST"
+      ],
+      "justification": "The actual odd derivative of the half canonical master density is computed with its minus sign, integrated on the admitted common weak continuum domain, and evaluated at chi=0. The source assumes the extended identity; its displayed Nielsen coefficient and sign are conclusions. No scalar or finite-field restriction is needed."
+    },
+    {
+      "label": "eq:carrier-Nielsen",
+      "line": 2992,
+      "classification": "covered",
+      "lean_references": [
+        "UV.continuum_nielsen_from_extended_ST",
+        "UV.graded_carrier_nielsen_reconstruction",
+        "UV.carrier_nielsen_reconstruction"
+      ],
+      "justification": "Both independently established full graded character Nielsen identities reconstruct through the central idempotents. The coefficient algebra can contain all Grassmann degrees; no fixed carrier parity is imposed on the effective action."
+    },
+    {
+      "label": "eq:heat-continuation",
+      "line": 3074,
+      "classification": "covered",
+      "lean_references": [
+        "UV.heat_exponential_directed_transport",
+        "UV.heat_exponential_timelike_norm",
+        "UV.directed_heat_timelike_norm",
+        "UV.heat_exponential_timelike_growth",
+        "UV.directed_heat_timelike_growth"
+      ],
+      "justification": "The literal reflected functional calculus transports the complex exponential into the real carrier. Its coefficient and carrier norms are exactly exp(t*s) for every real regulator and orientation; for t>0 they tend to infinity along real timelike s->infinity. This proves the nearby exact growth statement, rather than only recording exponential transport as a definition."
+    },
+    {
+      "label": "eq:OS-negative-determinant",
+      "line": 3324,
+      "classification": "covered",
+      "lean_references": [
+        "UV.cos_quadratic_global_remainder",
+        "UV.heatTimeCovariance_quartic_bound",
+        "UV.heatTimeCovariance_quartic_expansion",
+        "UV.heatTimeHankelDeterminant_quartic_expansion",
+        "UV.heatTimeCovariance_negative_hankel"
+      ],
+      "justification": "The actual time covariance has a global fourth-order remainder bound obtained from the cosine Taylor remainder and its finite fourth Gaussian moment. This yields the literal O(u^4) covariance expansion and O(epsilon^4) determinant remainder with leading coefficient C(0)*Csecond(0)=-c0*c2. Combined with the existing strictly negative small-positive-epsilon theorem, the exact displayed statement is proved."
+    },
+    {
+      "label": "eq:LSZ-two-character-reconstruction",
+      "line": 3511,
+      "classification": "covered",
+      "lean_references": [
+        "UV.completed_scalar_line_projectors",
+        "UV.completed_scalar_line_reflected"
+      ],
+      "justification": "Literal finite-regulator reconstruction retains the independent complete Rplus and Rminus coefficients, their own opposite prescription arguments, the running sign, and the opposite character numerator signs. The stated reflection premise alone yields the single-sheet directed line. No shared Laurent data, spectral state space, or LSZ limit is inferred."
+    },
+    {
+      "label": "eq:LSZ-general-source-matrix",
+      "line": 3534,
+      "classification": "covered",
+      "lean_references": [
+        "UV.completed_source_matrix_projectors",
+        "UV.completed_source_matrix_graded_exchange"
+      ],
+      "justification": "Every supplied full source-matrix component has its exact quotient-projector reconstruction. The two coefficient reciprocity premises imply the reconstructed graded exchange identity, for arbitrary index and momentum types; neither scalar invariant dependence nor common numerator factorization is imposed. Physical source channels and asymptotic limits remain the explicit source admissions."
+    },
+    {
+      "label": "eq:directed-discontinuity-reconstruction",
+      "line": 3777,
+      "classification": "covered",
+      "lean_references": [
+        "UV.local_directed_numerator_jump",
+        "UV.directedEmbedding_continuous"
+      ],
+      "justification": "The source linear reconstruction is established for actual local tested numerator boundary distributions. The displayed identity only presupposes the corresponding admitted boundary coefficients, and complete embedding preserves their difference."
+    },
+    {
+      "label": "eq:numerator-disc",
+      "line": 3799,
+      "classification": "covered",
+      "lean_references": [
+        "UV.local_numerator_jump_with_test",
+        "UV.local_sokhotski_plemelj_C1_multipliers",
+        "UV.localResolventPair_C1_bound",
+        "UV.localPrincipalValue_eq_symmetric_limit"
+      ],
+      "justification": "Actual local normal-coordinate tested resolvents converge to the difference-numerator PV term and sum-numerator shell delta term. A regulator-uniform C1 bound and a vanishing-error theorem establish precisely the stated sufficient multiplier condition. Banach-valued tests allow integrable transverse chart data; this is the source local assertion, with no global distribution claim."
+    },
+    {
+      "label": "eq:weighted-pole-disc",
+      "line": 3818,
+      "classification": "covered",
+      "lean_references": [
+        "UV.local_weighted_pole_jump",
+        "UV.local_sokhotski_plemelj_C1_multipliers"
+      ],
+      "justification": "The common-numerator actual tested resolvent difference converges to -2*pi*i times its shell value, with PV cancellation proved and C1 regulated numerator transport established."
+    },
+    {
+      "label": "eq:directed-numerator-discontinuity",
+      "line": 3827,
+      "classification": "covered",
+      "lean_references": [
+        "UV.local_directed_numerator_jump",
+        "UV.local_directed_weighted_pole_jump"
+      ],
+      "justification": "Continuity and real-algebra linearity transport the complete actual scalar boundary jump into both characters of the directed embedding, including complex numerators."
+    },
+    {
+      "label": "eq:stable-directed-boundary",
+      "line": 3867,
+      "classification": "covered",
+      "lean_references": [
+        "UV.principalSqrt_tendsto_lower",
+        "UV.principalSqrt_tendsto_upper",
+        "UV.principalSqrt_directed_rim",
+        "UV.stable_half_coefficient_rim",
+        "UV.stable_half_coefficient_phase",
+        "UV.stable_half_directed_rim"
+      ],
+      "justification": "The actual principal complex square root is evaluated by its real and imaginary parts on each side of the negative axis. For every s>=0 and eta^2=1, the full finite-regulator stable coefficient converges to exp(i eta a sqrt(s)); its real-algebra directed embedding converges in both carrier characters to cos(a sqrt(s))+eta j_e sin(a sqrt(s)). The square-root boundary limit is derived, not assumed."
+    },
+    {
+      "label": "eq:stable-disc",
+      "line": 3881,
+      "classification": "covered",
+      "lean_references": [
+        "UV.analytic_shell_C1_bounds",
+        "UV.stable_regulated_numerator_rotated",
+        "UV.stableGlobalRim_tendsto",
+        "UV.stableGlobal_tail_tendsto",
+        "UV.stable_sine_theta",
+        "UV.globalPrincipalValue_eq_symmetric_limit",
+        "UV.stable_massive_global_coefficient_jump",
+        "UV.stable_massive_global_directed_jump"
+      ],
+      "justification": "For a>=0, m>0 and every integrable C1 test function on the entire real invariant axis, the actual regulated stable-half resolvent difference converges to 2i theta(s)sin(a sqrt(s)) PV(1/(s-m^2)) minus 2pi i cos(am)delta(s-m^2). Compact shell bounds on the analytic rotated branch and its derivative derive the required uniform C1 O(epsilon) multiplier convergence. Dominated convergence proves the full complement contribution, including spacelike s and the branch endpoint. The sine term is identically zero for s<=0, yielding the exact theta factor. The PV functional is the actual symmetric local truncation limit plus the ordinary tail integral. Directed embedding transports the complete coefficient jump to both carrier characters."
+    },
+    {
+      "label": "eq:optical",
+      "line": 3948,
+      "classification": "covered",
+      "lean_references": [
+        "UV.physical_optical_wavepacket",
+        "UV.continuum_L2_norm_square",
+        "UV.physical_optical_continuum",
+        "UV.physical_optical_continuum_channels",
+        "UV.common_distribution_coefficient_cancel",
+        "UV.optical_common_distribution_factor"
+      ],
+      "justification": "Under the stated physical unitarity and complete positive state resolution, the exact continuum L2 integral and convergent channel sum follow from the actual transition operator. The coefficient map need only be a linear isometric embedding, not a surjection onto all L2 functions. For the source's separately admitted momentum coefficient representation, a common nonzero conservation distribution is canceled by its action on tests. Construction of asymptotic states or that common-distribution factorization from an arbitrary unitary operator is neither assumed automatic nor claimed."
+    },
+    {
+      "label": "eq:stable-family",
+      "line": 4087,
+      "classification": "covered",
+      "lean_references": [
+        "UV.compact_probability_limit",
+        "UV.nnCompoundPoisson_probability",
+        "UV.nnCompoundPoisson_laplace_deficit",
+        "UV.stable_compound_laplace_tendsto",
+        "UV.nonnegative_laplace_limit_exists",
+        "UV.stretched_exponential_representing_measure",
+        "UV.general_stable_law_source_conclusions",
+        "UV.stretched_laplace_nonnegative_argument",
+        "UV.general_stable_law_nonnegative_transform"
+      ],
+      "justification": "For every 0<r<1, an actual nonnegative probability law with Laplace transform exp(-u^r) is constructed. Finite truncations of the Levy density tau^(-r-1)/C_r yield normalized compound-Poisson measures, defined as convergent sums of convolution powers; their exact transforms converge by the proved fractional Laplace integral. Compactification x=exp(-tau), a common ultrafilter limit of all continuous-test integrals, and the Riesz representation theorem construct a compact probability limit. Its power moments at u down to zero exclude mass at the added point; the map -log then gives the required nonnegative law. No representing-law, compactness-of-probability-laws, moment-finiteness or target-transform existence premise is assumed. The same constructed law is proved to have no zero atom, all source Gamma inverse moments, positive mass in every interval (0,delta), positive moments finite exactly for p<r, and infinite positive exponential moments. The zero argument is included by the derived probability normalization, so the actual constructed law has the stated transform on all u>=0."
+    },
+    {
+      "label": "eq:coordinate-covariance",
+      "line": 4190,
+      "classification": "covered",
+      "lean_references": [
+        "UV.finite_laplace_le_total_mass",
+        "UV.measureCovarianceMultiplier_coulomb_bound",
+        "UV.measureCovarianceMultiplier_locallyIntegrable",
+        "UV.coordinateMultiplierMeasure_temperate",
+        "UV.coordinateTemperedCovariance_apply",
+        "UV.coordinateLineTestJoint_integrable",
+        "UV.coordinateTemperedCovariance_line_average",
+        "UV.measureCoordinateCovariance_test_integrable",
+        "UV.coordinateTemperedCovariance_eq_ordinary",
+        "UV.measureCoordinateCovariance_continuous"
+      ],
+      "justification": "Coverage concerns the asserted existence of the tempered Fourier covariance and equality with its literal line-measure Fourier average. For every finite positive law supported on [0,infinity), an actual continuous linear functional on the full complex Schwartz space is constructed from the displayed covariance multiplier, with physical phase exp(i*q dot x) and factor (2*pi)^(-4). Local integrability and temperate growth are derived from the mass/|q|^2 bound; the q-by-tau absolute integral is controlled before exchanging the finite line law with the tested Fourier integral. Atoms at zero and m=0 are included. Under precisely the later coincidence assumptions, an explicit Fubini identity identifies this same functional with integration against the proved ordinary continuous covariance. The separate ambiguity in the adjective bounded is tracked in its adjacent wording record."
+    },
+    {
+      "label": "eq:coordinate-heat-form",
+      "line": 4196,
+      "classification": "covered",
+      "lean_references": [
+        "UV.coordinateHeatKernel_tested_fourier",
+        "UV.coordinateProperFactor_tested_integrable",
+        "UV.coordinateHeat_proper_test_integrable",
+        "UV.coordinateHeatTestPair_integrable",
+        "UV.coordinateTemperedCovariance_heat",
+        "UV.coordinateTemperedCovariance_eq_ordinary",
+        "UV.measureCoordinateCovariance_continuous",
+        "UV.measureCoordinateCovariance_heat"
+      ],
+      "justification": "The full initial distributional assertion is proved for every finite positive law supported on nonnegative proper times, including an atom at zero, with no inverse-moment assumption and with m=0 allowed. The actual continuous linear functional on Schwartz space equals the exact nested heat-kernel/test-function integral with the source normalization. Actual absolute parameter integrability is derived from the covariance-weighted Fourier test, and every fixed positive-width heat/test pairing is integrable. Under the separately stated no-zero-atom, M1-finite and a>0 hypotheses, the same tempered functional is explicitly identified by Fourier Fubini with the existing ordinary continuous covariance, whose pointwise double-heat formula is also proved. No conditional ordinary-function proof is substituted for the preliminary full-scope weak equality."
+    },
+    {
+      "label": "eq:coincidence-bound",
+      "line": 4210,
+      "classification": "covered",
+      "lean_references": [
+        "UV.measureCoordinateCovariance_zero",
+        "UV.measureCoordinateCovariance_coincidence_bound",
+        "UV.measureCoordinateCovariance_massless_coincidence",
+        "UV.stable_half_massless_coincidence"
+      ],
+      "justification": "The actual continuous covariance at coincidence is identified with the normalized one-line Fourier integral. The source M1/(16*pi^2*a^2) massive bound, exact equality at m=0, and stable-half value 1/(8*pi^2*a^2) are derived for the source finite-law/no-zero-atom/M1 hypotheses. The moment/coincidence bridge and Fourier normalization are explicit."
+    },
+    {
+      "label": "eq:two-line-parameters",
+      "line": 4261,
+      "classification": "covered",
+      "lean_references": [
+        "UV.scalarMeasureBubbleExtended_parameters",
+        "UV.scalarMeasureBubble_parameters_of_integrable",
+        "UV.scaledPositiveHeatLaw_laplace",
+        "UV.two_line_source_parameters_tonelli"
+      ],
+      "justification": "Tonelli is proved for the literal nonnegative four-dimensional loop and the independent pair of heat/proper times. The source a^2 scaling is explicitly transported in the heat law, retaining the exact 1/(16*pi^2) factor and widths alpha_i+a^2*tau_i. The equality is valid as an extended nonnegative integral without an imposed inverse-moment assumption; where the defining loop is finite, the ordinary Bochner equality and parameter integrability are derived."
+    },
+    {
+      "label": "eq:scalar-benchmark-Dyson-reconstruction",
+      "line": 4307,
+      "classification": "covered",
+      "lean_references": [
+        "UV.scalar_benchmark_reflected_reconstruction",
+        "UV.scalar_benchmark_Dyson_parities",
+        "UV.scalar_benchmark_tree_Dyson"
+      ],
+      "justification": "Under precisely the benchmark reflected-coefficient premise, the full amplitude pair equals its directed embedding and the oppositely signed Dyson pair equals directed-i times that amplitude. The different real/imaginary parity decompositions and real tree-coupling specialization are checked explicitly."
+    },
+    {
+      "label": "eq:gaussian-W",
+      "line": 4340,
+      "classification": "covered",
+      "lean_references": [
+        "UV.gaussian_bubble_width_representation",
+        "UV.gaussian_width_kernel_cutoff",
+        "UV.gaussian_width_tail_integrable",
+        "UV.gaussian_width_kernel_tail",
+        "UV.gaussian_bubble_W"
+      ],
+      "justification": "The actual Gaussian loop is shifted from the two original Schwinger times to widths w_i=t+alpha_i. The proven positive Feynman substitution supplies its actual Jacobian W, and the source cutoff W>t/min(x,1-x) is obtained from the original width inequalities. An explicit integrable exponential envelope justifies the W/x Fubini swap. The exact unsubtracted coefficient exp(2*t*m^2)/(16*pi^2) and original Euclidean momentum dependence are retained."
+    },
+    {
+      "label": "eq:Gaussian-directed-boundary-and-coefficient",
+      "line": 4369,
+      "classification": "covered",
+      "lean_references": [
+        "UV.integral_directedEmbedding",
+        "UV.gaussian_directed_E1_eq_continuation",
+        "UV.gaussian_bubble_rim_tendsto_all_real",
+        "UV.gaussian_directed_E1_boundary_all_real",
+        "UV.gaussian_directed_E1_boundary_coefficient_all_real"
+      ],
+      "justification": "For exactly the source massive Gaussian assumptions t>0, m>0 and eta^2=1, the actual convergent principal E1 integral is transported through both carrier characters before the regulator limit. Its finite-regulator equality with the matched Euclidean analytic continuation yields the full directed and extracted coefficient limits for every real s. The spacelike region is handled by actual cut-plane analyticity and its real logarithmic boundary; the existing logarithmic domination includes the threshold double root. No timelike-only restriction remains."
+    },
+    {
+      "label": "eq:gaussian-E1",
+      "line": 4379,
+      "classification": "covered",
+      "lean_references": [
+        "UV.complexExponentialIntegral_holomorphic",
+        "UV.complexExponentialIntegral_positive_half_plane",
+        "UV.gaussian_E1_pointwise",
+        "UV.gaussian_E1_integrable",
+        "UV.gaussian_bubble_E1",
+        "UV.gaussian_E1_compact_majorant",
+        "UV.gaussian_E1_locally_uniform"
+      ],
+      "justification": "The actual principal complex E1 is constructed as -gamma-log(z) plus its canonical entire finite-part integral and proved equal to the literal exp(-z*u)/u integral on Re(z)>0. A pointwise identity decomposes E1(Wmin*Delta) into its real Euclidean zero term, standard logarithm and actual Gaussian entire remainder. All terms are integrable, giving the exact source representation on the full cut plane for the analytically matched original loop. An integrable compact-set majorant and dominated convergence prove actual uniform convergence of endpoint-truncated x integrals."
+    },
+    {
+      "label": "eq:gaussian-disc",
+      "line": 4423,
+      "classification": "covered",
+      "lean_references": [
+        "UV.standard_bubble_upper_boundary_im",
+        "UV.standardBubbleUpperBoundary_im_subthreshold",
+        "UV.gaussian_bubble_coefficient_jump_all_real",
+        "UV.gaussian_bubble_jump_tendsto_all_real",
+        "UV.gaussian_directed_E1_jump_tendsto_all_real",
+        "UV.gaussian_bubble_directed_discontinuity"
+      ],
+      "justification": "The actual Gaussian boundary jump is now proved on the entire real axis: eta*i*exp(2tm^2)*beta/(8pi) above 4m^2 and zero below and at threshold. The actual regulated difference tends to this value, and the full directed E1 integral difference tends to its carrier embedding. The subthreshold vanishing is derived from nonnegativity of the real Feynman denominator, not postulated. The original source has t,m>0 and orientation eta=+/-1."
+    },
+    {
+      "label": "eq:Gaussian-directed-absorptive-coefficient",
+      "line": 4431,
+      "classification": "covered",
+      "lean_references": [
+        "UV.gaussian_bubble_coefficient_absorptive_all_real",
+        "UV.gaussian_bubble_directed_absorptive_all_real",
+        "UV.gaussian_directed_E1_jump_tendsto_all_real"
+      ],
+      "justification": "For every real s under the source massive Gaussian and eta^2=1 assumptions, dividing the actual coefficient jump by 2eta*i gives exp(2tm^2)*beta/(16pi) above threshold and zero otherwise. Multiplication by the actual two-character inverse of 2eta*j_e yields precisely the same central real coefficient. No extra hypothesis supplying a jump or a boundary value is used."
+    },
+    {
+      "label": "eq:two-body-phase-space",
+      "line": 4449,
+      "classification": "covered",
+      "lean_references": [
+        "UV.twoBody_transverse_energy_substitution",
+        "UV.twoBodyAxialEnergy_threshold_iff",
+        "UV.nonnegative_radial_norm_sq_two",
+        "UV.twoBodyAxialEnergyMeasure_density",
+        "UV.twoBodyEnergyMeasure_orthogonal",
+        "UV.twoBodyEnergyMeasure_density",
+        "UV.two_body_phase_space_density",
+        "UV.twoBodyPhaseDensity_bounds",
+        "UV.twoBodyFourMomentum_invariant",
+        "UV.observer_two_body_phase_density_eq",
+        "UV.observer_two_body_phase_space_measure"
+      ],
+      "justification": "The standard on-shell product measure after resolving its spatial delta is defined with the actual energies sqrt(norm(q)^2+m^2), both 1/(2 omega) factors, and the exact remaining (2*pi)^(-2) normalization. Its genuine energy pushforward is evaluated first for arbitrary axial total momentum by 2D radial integration, an actual monotone transverse energy substitution, and the exact allowed axial interval. An explicit volume-preserving Householder map transports this result to every spatial total momentum P. The resulting full energy density vanishes outside E>0 and E^2-norm(P)^2>4*m^2, and equals sqrt(1-4*m^2/s)/(8*pi) above threshold. No Lorentz covariance, coarea formula, or phase-space answer is assumed. The actual four-momentum invariant and future-cone Cauchy estimate identify the selector with eta*(e dot P)>0 for every future timelike observer e; this is derived from the explicit momentum coordinates."
+    },
+    {
+      "label": "eq:normalized-bubble-directed-transport",
+      "line": 4585,
+      "classification": "covered",
+      "lean_references": [
+        "UV.standard_directed_bubble_coefficient",
+        "UV.standard_directed_bubble_log_ratio",
+        "UV.gaussian_directed_remainder_coefficient",
+        "UV.normalized_bubble_directed_transport",
+        "UV.gaussian_directed_remainder_real",
+        "UV.gaussian_directed_remainder_boundary",
+        "UV.gaussian_directed_remainder_zero_jump"
+      ],
+      "justification": "The literal logarithmic integral and double proper-time remainder integral are transported before taking a boundary limit. Their extracted coefficients are exactly the already-proved scalar decomposition. The entire real-axis remainder has an actual carrier-even limit from either direction and zero jump. The inherited positive-depth analytic integrability results, rather than a postulated boundary value, supply the genuine integral interpretation."
+    },
+    {
+      "label": "eq:gaussian-zero",
+      "line": 4659,
+      "classification": "covered",
+      "lean_references": [
+        "UV.exponential_shifted_first_integral",
+        "UV.exponential_shifted_second_integral",
+        "UV.gaussian_radial_zero_integral",
+        "UV.gaussianBubbleEuclidean_zero_radial",
+        "UV.gaussianBubbleEuclidean_zero_closed"
+      ],
+      "justification": "The actual normalized four-dimensional Gaussian bubble at P=0 is reduced radially, then squared-radius substitution gives the literal one-dimensional integral. A positive dilation/translation evaluates I1 as exp(x)E1(x); an integrable total derivative proves I2=1/m^2-2t I1. The exact printed (1+x)exp(x)E1(x)-1 formula follows for t,m>0, with original Fourier normalization."
+    },
+    {
+      "label": "eq:numerical-bubble",
+      "line": 4665,
+      "classification": "covered",
+      "lean_references": [
+        "UV.polynomialStieltjes_two_bounds",
+        "UV.gaussianCertificate_remainder",
+        "UV.gaussianCertificate_square_moment",
+        "UV.gaussianCertificate_quotient_moment",
+        "UV.exponentialIntegral_two_decimal",
+        "UV.gaussianBubble_zero_decimal",
+        "UV.gaussianBubble_independent_proper_time_decimal"
+      ],
+      "justification": "Every displayed digit is certified by strict Lean bounds: 0.0005318466124095473 < B(t,m,0) < 0.0005318466124095474 whenever t,m>0 and t*m^2=1. A degree-68 integer polynomial supplies an exact Stieltjes-integral enclosure; its square/division and factorial moments are kernel-checked with decide, without native_decide or floating-point premises. Positivity bounds the remainder, and proved rational pi bounds preserve the original Fourier constants. The independently dimensionless proper-time integral is identified with the same certified value."
+    },
+    {
+      "label": "eq:running-signs-after-parameter-shift",
+      "line": 4791,
+      "classification": "covered",
+      "lean_references": [
+        "UV.running_signs_after_parameter_shift"
+      ],
+      "justification": "The actual time-coordinate substitution k=ell+xP is performed on both line signs; the signs retain their shifted arguments."
+    },
+    {
+      "label": "eq:effective-J",
+      "line": 4826,
+      "classification": "covered",
+      "lean_references": [
+        "UV.effectiveBlockJoint_integrable",
+        "UV.effectiveBlockRadial_schwinger",
+        "UV.effectiveBlock_spatial_schwinger",
+        "UV.effectiveBlockEuclidean_J"
+      ],
+      "justification": "The declared single effective-block Euclidean integral is reconstructed with exact Fourier normalization. Positive a and mass imply radial and joint Schwinger integrability, so actual Fubini yields the 1/(8*pi^2) double integral against the literal J(u,a), with Delta=m^2+x(1-x)||P||^2. No parameter-exchange equality or convergent loop value is assumed."
+    },
+    {
+      "label": "eq:J-closed",
+      "line": 4858,
+      "classification": "covered",
+      "lean_references": [
+        "UV.complementaryErrorFunction",
+        "UV.radialLinearGaussianMoment_zero_erfc",
+        "UV.radialLinearGaussianMoment_first",
+        "UV.radialLinearGaussianMoment_recurrence",
+        "UV.radialEndpointIntegral_erfc"
+      ],
+      "justification": "The complementary error function is defined by its canonical Gaussian-tail integral. Completing the square with actual dilation and translation Jacobians proves the zeroth moment. Integrable total derivatives and vanishing boundary terms give the first and higher moment recursions. Their exact algebra yields the printed erfc formula for the actual J integral for u>0,a>0; no differentiation under an integral is assumed."
+    },
+    {
+      "label": "eq:Dirac-finite-boundary-check",
+      "line": 4997,
+      "classification": "covered",
+      "lean_references": [
+        "UV.diagonalCliffordSlash_square",
+        "UV.diagonalCliffordSlash_mass_product",
+        "UV.lorentzClifford_invariant",
+        "UV.dirac_finite_boundary_check",
+        "UV.dirac_regulated_scalar_factor_ne_one"
+      ],
+      "justification": "The Lorentz-signature slash-square identity is derived from arbitrary Clifford generators. Multiplication by the actual regulated line yields D/(D+i eta epsilon), not an unregulated inverse, with the finite nonzero-regulator remainder retained."
+    },
+    {
+      "label": "eq:Ward-remainder",
+      "line": 5076,
+      "classification": "covered",
+      "lean_references": [
+        "UV.bare_ward_tensor_contraction_ae",
+        "UV.laplace_bare_ward_remainder_integrable_nonnegative_mass",
+        "UV.laplace_bare_ward_weighted_cutoff_integrable_nonnegative_mass",
+        "UV.ward_common_cutoff_nonnegative_mass",
+        "UV.ward_common_cutoff_polarization_nonnegative_mass"
+      ],
+      "justification": "The actual canonical free propagators satisfy Ward contraction away from the two null poles, including m=0. The true 1/|k| local singularity is proved integrable on compact four-dimensional balls; original tensor L1 and existing actual tail inequalities yield remainder and weighted-cutoff L1 without a positive mass. A measurable common-cutoff translation theorem then establishes the exact remainder identity for every nonnegative mass and real depth, preserving the source e^2 and (2pi)^(-4) normalization. No separately integrable full-space split terms or auxiliary mass are assumed."
+    },
+    {
+      "label": "eq:general-Ward-obstruction-derivative",
+      "line": 5157,
+      "classification": "covered",
+      "lean_references": [
+        "UV.qedBoundaryWeight_hasDerivAt",
+        "UV.wardLaplaceKernel_deriv_nonpos",
+        "UV.ward_derivative_density_bound",
+        "UV.ward_derivative_density_integrable",
+        "UV.ward_boundary_density_zero",
+        "UV.ward_boundary_density_infty",
+        "UV.ward_derivative_integration_by_parts",
+        "UV.qedKappa_laplace_derivative_formula"
+      ],
+      "justification": "Literal derivative coefficient formula is proved by actual improper integration by parts. Finite positive law, a>0 and exactly the source squared-profile integrability imply the derivative density L1 via the sharp CM derivative bound and dilation. Both endpoint limits of u^2 F(u)^2/(u+m^2) are proved, using boundedness at zero and u F(u)^2 tending to zero at infinity. No endpoint decay, derivative L1 or integration-by-parts equality is assumed; all real masses and origin cusps are allowed."
+    },
+    {
+      "label": "eq:Ward-smallQ",
+      "line": 5202,
+      "classification": "covered",
+      "lean_references": [
+        "UV.norm_cubic_odd_taylor_remainder",
+        "UV.wardWeightedRealShift_linear_derivative",
+        "UV.wardLinearRealTerm_laplace_integral",
+        "UV.wardLinearRealTerm_laplace_normalized",
+        "UV.ward_laplace_cubic_remainder_bound",
+        "UV.ward_laplace_smallQ_cubic",
+        "UV.qedKappa_laplace_momentum_derivative",
+        "UV.ward_laplace_smallQ_cubic_integral"
+      ],
+      "justification": "The actual canonical tensor has the literal source derivative-integral linear coefficient and a genuine O(|Q|^3) remainder. A quantitative Banach-space ray Taylor argument derives the pointwise odd remainder from actual C3 radial smoothness and a common L1 bound on the third derivative of the complete weighted expression. Actual CM differentiability, source squared-profile integrability, radial averaging and Fourier normalization yield the coefficient and its L1 integrability. The tensor/common-cutoff identity is then integrated with an explicit L1 remainder estimate; no Taylor remainder or coefficient identity is assumed. The source first-through-third bound implies the stated third-derivative-only hypothesis."
+    },
+    {
+      "label": "eq:gaussian-Ward-coefficient",
+      "line": 5214,
+      "classification": "covered",
+      "lean_references": [
+        "UV.gaussian_Ward_coefficient_momentum",
+        "UV.wardGaussianProfile_kappa_radial",
+        "UV.gaussian_ward_radial_moment_integrable",
+        "UV.gaussian_ward_radial_moment_closed",
+        "UV.gaussian_Ward_coefficient_closed",
+        "UV.gaussian_Ward_coefficient_pos"
+      ],
+      "justification": "All three equalities of the actual Gaussian coefficient are checked with the literal Fourier normalization: the derivative momentum integral, positive radial moment, and exact E1 closed form. Actual differentiation and radial Jacobians are proved; E1 is the defining positive integral. Convergence and strict positivity for nonzero e are conclusions."
+    },
+    {
+      "label": "eq:gaussian-Ward-violation",
+      "line": 5223,
+      "classification": "covered",
+      "lean_references": [
+        "UV.gaussian_shift_third_ray_derivative",
+        "UV.gaussian_ward_prefactor_bound",
+        "UV.gaussianWardCubicMajorant_integrable",
+        "UV.gaussian_ward_third_ray_bound",
+        "UV.gaussian_Ward_smallQ_cubic",
+        "UV.gaussian_Ward_zero_tensor",
+        "UV.gaussian_Ward_violation"
+      ],
+      "justification": "The Gaussian instance is unconditional for t>0,m>0. Actual first three derivatives of an exponential quadratic give an explicit integrable third-ray-derivative bound for the full weighted canonical expression, including its numerator and denominator. The actual general common-cutoff and Taylor theorems then establish O(|Q|^3), while rotational averaging proves the exact zero-transfer tensor and the positive radial integral proves nonzero-charge positivity. No Gaussian regularity or majorant is assumed."
+    },
+    {
+      "label": "eq:longitudinal-vertex",
+      "line": 5256,
+      "classification": "covered",
+      "lean_references": [
+        "UV.ballChiu_contraction_ward",
+        "UV.ballChiu_diagonal",
+        "UV.ballChiu_equal_invariant_limit"
+      ],
+      "justification": "The full Ball-Chiu average and both divided differences are defined for arbitrary profiles A,B and a real-linear slash map. Direct contraction gives the exact Ward difference even at equal invariants; differentiability supplies the prescribed one-variable derivative limit and literal diagonal value."
+    },
+    {
+      "label": "eq:soft-Ward-vertex",
+      "line": 5329,
+      "classification": "covered",
+      "lean_references": [
+        "UV.radialInverseSymbol_direction_hasDerivAt",
+        "UV.continuous_radial_ward_direction",
+        "UV.continuous_radial_ward_diagonal",
+        "UV.radialInverseSymbol_inverse_profile"
+      ],
+      "justification": "For every differentiable radial inverse profile A=1/F and every jointly continuous Ward-compatible indexed vertex, the directional derivative is derived and forces the exact diagonal component i*A*gamma+2*p*A_prime*(i*slash(p)+m). The proof works in an arbitrary complex normed algebra and finite Clifford index set; it is not limited to the square-root exponential profile."
+    },
+    {
+      "label": "eq:soft-Ward-norms",
+      "line": 5341,
+      "classification": "covered",
+      "lean_references": [
+        "UV.radialSoftVertex_contraction",
+        "UV.radialSoftVertex_radial_norm_sq",
+        "UV.radialSoftVertex_transverse_norm",
+        "UV.continuous_radial_ward_diagonal"
+      ],
+      "justification": "The actual soft vertex contraction is evaluated for radial and orthogonal unit directions. Hermitian Clifford anticommutators derive the involution identities in an arbitrary C*-algebra; the exact operator norm formulas follow. Positivity of A=1/F gives the printed unsigned transverse value."
+    },
+    {
+      "label": "eq:stable-half-vertex-origin-limit",
+      "line": 5369,
+      "classification": "covered",
+      "lean_references": [
+        "UV.stableHalf_inverse_on_positive_ray",
+        "UV.stableHalf_radial_ward_value",
+        "UV.stableHalf_exp_quotient_limit",
+        "UV.stableHalf_ward_origin_limit",
+        "UV.stableHalf_ward_not_jointly_continuous",
+        "UV.stableHalf_ward_origin_norm_limit"
+      ],
+      "justification": "The full indexed Ward identity for the actual M=0 inverse profile forces the exact radial contraction. Its right limit is i*slash(n)+a*m*I. Applying joint continuity to opposite unit directions gives a contradiction for a,m>0. In a C*-Clifford representation the actual contracted norm squared tends to1+a^2*m^2; the obstruction is a bounded directional discontinuity, not divergence."
+    },
+    {
+      "label": "eq:QED-character-reconstruction",
+      "line": 5399,
+      "classification": "covered",
+      "lean_references": [
+        "UV.Carrier.quotient_character_reconstruction",
+        "UV.characterMatrix_mul",
+        "UV.characterMatrix_trace",
+        "UV.characterMatrix_inverse",
+        "UV.characterMatrix_Ward"
+      ],
+      "justification": "Reconstruction is proved for actual finite complex matrices with independent complete character entries. Products and traces retain one character throughout the loop; two-sided coefficient inverses give the two-sided carrier matrix inverse, and the pair of explicitly supplied Ward identities reconstructs the full one. These are mathematical consequences for the admitted completed propagator/vertex/tensor data, not existence of a completed physical gauge theory."
+    },
+    {
+      "label": "eq:Pi-transverse",
+      "line": 5435,
+      "classification": "covered",
+      "lean_references": [
+        "UV.covariant_axis_off_diagonal",
+        "UV.covariant_axis_transverse_diagonal",
+        "UV.covariant_axis_tensor_classification",
+        "UV.orthogonally_covariant_transverse_tensor",
+        "UV.orthogonally_covariant_transverse_components"
+      ],
+      "justification": "A genuine complex-valued real-bilinear tensor on Euclidean R4 is assumed covariant under all orthogonal linear isometries, with the Ward identity. Stabilizer reflections force all off-diagonal entries to zero and equate the three transverse diagonal entries; Ward removes the longitudinal entry. An actual Householder reflection transports arbitrary nonzero momentum to an axis and derives the printed (Q squared delta minus QQ) scalar(Q squared) form. Tensor symmetry and the tensor ansatz are conclusions, not assumptions."
+    },
+    {
+      "label": "eq:QED-reference-spectrum",
+      "line": 5471,
+      "classification": "covered",
+      "lean_references": [
+        "UV.unitVertexCurrentTensor_two_particle_trace",
+        "UV.qed_axial_current_trace",
+        "UV.lorentz_transverse_scalar_contraction",
+        "UV.twoBodyAxialEnergyMeasure_density",
+        "UV.qed_axial_current_tested_spectrum",
+        "UV.qed_axial_current_energy_integrable",
+        "UV.qed_reference_phase_matches_analytic_boundary",
+        "UV.qed_reference_spectrum_all_real",
+        "UV.qed_current_rest_frame_spectrum",
+        "UV.qed_massless_current_spectrum",
+        "UV.qed_current_matches_full_analytic_spectrum",
+        "UV.qed_actual_current_test_integrable"
+      ],
+      "justification": "The literal unit-vertex Lorentzian Clifford current trace is derived, including on-shell contraction -4(s+2m^2), and the transverse projection fixes -1/(3s). With the optical factor 1/2, its actual normalized two-particle measure pushforward gives the tested current density e^2/(12pi)(1+2m^2/s)beta(s), with the physical threshold. All L1 energy tests are integrable by a proved global density bound. Independently, the actual subtracted massive logarithmic reference has upper/lower boundaries and the same spectrum on the full real invariant axis, including spacelike zero imaginary part. No completed damped current or equality to an unspecified physical theory is inferred. The rest-frame formula is established for every real invariant, the physical massless cut is computed separately, and test integrability is transported back to the actual raw momentum measure."
+    },
+    {
+      "label": "eq:QED-directed-reference-jump",
+      "line": 5492,
+      "classification": "covered",
+      "lean_references": [
+        "UV.qed_reference_upper_boundary_tendsto",
+        "UV.qedReferenceScalar_conj",
+        "UV.qed_reference_lower_boundary_tendsto",
+        "UV.qed_reference_directed_rim_tendsto",
+        "UV.qed_reference_directed_jump",
+        "UV.qed_reference_jump_tendsto",
+        "UV.qed_reference_upper_boundary_all_real",
+        "UV.qed_reference_lower_boundary_all_real",
+        "UV.qed_reference_directed_boundary_all_real"
+      ],
+      "justification": "The actual subtracted unit-vertex reference parameter integral has proved upper/lower boundary limits with reflection, not a prescribed imaginary part. Transport before taking the regulator limit yields the literal factor 2 eta directed-i times the actual upper imaginary coefficient; the threshold spectrum itself is also computed analytically. Independent physical phase-space normalization is tracked separately in eq:QED-reference-spectrum. The analytic boundary construction is extended to the full real invariant axis for positive mass."
+    },
+    {
+      "label": "eq:OQED-Abelian-BRST",
+      "line": 5593,
+      "classification": "covered",
+      "lean_references": [
+        "UV.oqed_brst_generator_nilpotence",
+        "UV.oqed_brst_ordered_mass_invariant",
+        "UV.oqed_brst_covariant_derivative",
+        "UV.oqed_brst_curvature"
+      ],
+      "justification": "A single literal charge i e assembly proves nilpotence for all displayed generators, including opposite conjugate charges and right-ordered conjugate ghosts. It derives ghost square zero from supercommutation and proves ordered mass invariance, covariant derivative transformation and curvature invariance. It does not claim that these algebraic identities construct or validate an unspecified nonlocal matter/contact completion, which the source expressly treats separately."
+    },
+    {
+      "label": "eq:OQED-inverse-derivative",
+      "line": 6178,
+      "classification": "covered",
+      "lean_references": [
+        "UV.inverseKernel_invariant_hasDerivAt",
+        "UV.inverseKernel_invariant_derivative"
+      ],
+      "justification": "The literal derivative with respect to u of the normalized inverse square-root exponential kernel is proved on u+M^2 nonzero, hence for all u>=0 and M>0 with its printed coefficient."
+    },
+    {
+      "label": "eq:OQED-Ward-bubble-exhaustion",
+      "line": 6243,
+      "classification": "covered",
+      "lean_references": [
+        "UV.wardRadialError_bound",
+        "UV.wardRadialError_intervalIntegrable",
+        "UV.wardTraceBall_exact_remainder",
+        "UV.wardTraceBall_remainder_bound",
+        "UV.wardTraceBall_remainder_isBigO",
+        "UV.dressedWardBubbleTrace_ball_exhaustion"
+      ],
+      "justification": "The literal radial trace remainder has an explicit integrable bound e²[(16+4a²M²)r+8ar²], valid down to r>0 and including M=0. Actual four-dimensional polar integration gives the exact quartic coefficient and a quantitative quadratic-plus-cubic error, hence the stated O(R³). Almost-everywhere equality from the actual Ward identity transports the result to every continuous Ward-compatible matrix vertex."
+    },
+    {
+      "label": "eq:OQED-bubble-radial-tail",
+      "line": 6663,
+      "classification": "covered",
+      "lean_references": [
+        "UV.radial_exponential_cubic_tail",
+        "UV.fourier_exp_norm_tail",
+        "UV.scalarTubeEnvelope_fourier_tail",
+        "UV.scalarTubeBubble_radial_tail"
+      ],
+      "justification": "The omitted radial envelope is evaluated exactly by a proved antiderivative and exponential-polynomial decay. Actual four-dimensional polar integration and the original complex integrand envelope give the literal error outside the retained closed ball, with the exact polynomial T_a(R), Fourier normalization and original massive tube hypotheses."
+    },
+    {
+      "label": "eq:OQED-bubble-first-coefficients",
+      "line": 6681,
+      "classification": "covered",
+      "lean_references": [
+        "UV.scalarRadialLine_hasDerivAt",
+        "UV.scalarRadialLine_derivative",
+        "UV.scalarLineWidthMeasure_finite",
+        "UV.scalarLineWidthMeasure_positive",
+        "UV.scalarRadialLine_eq_laplace",
+        "UV.scalarRadialLine_iteratedDeriv",
+        "UV.scalarLaplace_moment_as_width_pair",
+        "UV.positive_laplace_first_square_integrable",
+        "UV.positive_laplace_first_square_integral",
+        "UV.scalarRadialLine_zero_square_integrable",
+        "UV.scalarRadialLine_first_square_integrable",
+        "UV.scalarLaplace_zero_coefficient_radial",
+        "UV.scalarLaplace_first_coefficient_radial",
+        "UV.scalarInvariant_zero_coefficient_radial",
+        "UV.scalarInvariant_first_coefficient_radial",
+        "UV.scalar_first_coefficient_negative"
+      ],
+      "justification": "All three literal source formulas are proved for a>0, M>0, m>0. The actual radial line is f(u)=kernel(a,M,u)/(u+m²), and its actual derivative equals −f(u)[a/(2sqrt(u+M²))+1/(u+m²)] for every u≥0. The finite positive measure of total line width τ+α is constructed from the actual heat measure and massive Schwinger weight; its Laplace transform equals f. The actual bubble-measure moments are identified with pair-width integrals. Absolutely integrable proper-time Fubini evaluations give ∫u² f′²=2∫wv/(w+v)³ and the exact b0 u-integral. These are connected to the actual analytic invariant Taylor coefficients, yielding b0=(16π²)⁻¹∫u f² and b1=−(32π²)⁻¹∫u² f′²<0. All relevant L1 properties are conclusions, without assuming boundary cancellation or the desired coefficient formula."
+    },
+    {
+      "label": "eq:OQED-scalar-second-coefficient",
+      "line": 6773,
+      "classification": "covered",
+      "lean_references": [
+        "UV.scalarRadialLine_second_derivative_moment",
+        "UV.widthLaguerrePair_joint_integrable",
+        "UV.widthLaguerrePair_fiber_integral",
+        "UV.positive_laplace_laguerre_square_integrable",
+        "UV.positive_laplace_laguerre_square_integral",
+        "UV.scalarRadialLine_second_square_integrable",
+        "UV.scalarLaplace_second_coefficient_radial",
+        "UV.scalarInvariant_second_coefficient_radial",
+        "UV.scalar_second_coefficient_positive",
+        "UV.positive_measure_first_moment_square_le",
+        "UV.scalarLaplace_coefficient_CauchySchwarz"
+      ],
+      "justification": "For exactly the source a>0, M>0, m>0 hypotheses, the actual second derivative f″ is the second Laplace moment of the constructed line-width measure. Squaring 2f′+u f″ yields an actual pair-width integral; its signed proper-time expansion is proved absolutely integrable before Fubini. Exact exponential moments give ∫u(2f′+u f″)²=6∫(wv)²/(w+v)⁴, hence the literal b2=(192π²)⁻¹ integral for the actual analytic Taylor coefficient, with strict positivity. Separately, the nonnegative actual two-point variance proves moment Cauchy–Schwarz for the finite bubble measure, and its actual coefficient definitions yield b1²≤2b0b2."
+    },
+    {
+      "label": "eq:OQED-electron-shell-weight",
+      "line": 6789,
+      "classification": "covered",
+      "lean_references": [
+        "UV.shellKernelNumerator_below",
+        "UV.shellKernelNumerator_holomorphic_below",
+        "UV.electron_shell_weight",
+        "UV.electron_shell_weight_not_one",
+        "UV.photon_shell_weight"
+      ],
+      "justification": "The literal complex kernel numerator is evaluated at the electron shell below the branch point, with local holomorphy and nonvanishing proved. For positive depth and positive mass below M its value is strictly different from1; the photon value at zero is exactly1."
+    },
+    {
+      "label": "eq:OQED-interpolation-atom",
+      "line": 7022,
+      "classification": "covered",
+      "lean_references": [
+        "UV.affineKernelMeasure_atom",
+        "UV.affineKernelMeasure_probability",
+        "UV.affineKernelMeasure_laplace",
+        "UV.oqed_affineInterpolation_atom",
+        "UV.oqed_affineInterpolation_ultraviolet",
+        "UV.oqed_interpolation_tensor_not_all_integrable"
+      ],
+      "justification": "The actual finite positive law (1-t)delta0+t*rho is constructed and its transform is identified with1-t+tF. Its positive zero atom for t<1 and the literal positive-mass or massless QED tensor nonintegrability follow; no moment assertion is assumed."
+    },
+    {
+      "label": "eq:OQED-interpolation-derivatives",
+      "line": 7031,
+      "classification": "covered",
+      "lean_references": [
+        "UV.affineKernelInterpolation_first_derivative",
+        "UV.affineKernelInterpolation_second_derivative",
+        "UV.oqed_affineInterpolation_first_limit",
+        "UV.oqed_affineInterpolation_second_limit",
+        "UV.scalarFactorQEDTensor_not_all_integrable",
+        "UV.oqed_interpolation_first_tensor_not_all_integrable",
+        "UV.oqed_interpolation_second_tensor_not_all_integrable",
+        "UV.oqed_kernel_off_tensor_not_all_integrable"
+      ],
+      "justification": "The exact first and second interpolation derivatives and their nonzero ultraviolet limits are proved. A tail lower bound for the actual summed Dirac tensor then proves that neither derivative nor the literal kernel-off subtraction has all absolutely integrable tensor components. This is a tensor integral obstruction, not just a scalar factor limit."
+    },
+    {
+      "label": "eq:OQED-medium-line",
+      "line": 7067,
+      "classification": "definition_or_hypothesis",
+      "lean_references": [],
+      "justification": "The source explicitly specifies this scalar commuting spectral realization using supplied physical-state, kinetic, and reference-line data. It is a model definition, not a derived mathematical finding or a proof of a nonequilibrium/noncommuting realization; the subsequent ultraviolet estimates retain their stated hypotheses."
+    },
+    {
+      "label": "eq:OQED-completed-skeleton",
+      "line": 7083,
+      "classification": "definition_or_hypothesis",
+      "lean_references": [],
+      "justification": "The source explicitly specifies this skeleton from supplied state measure, full vertices, lines, contact terms and transition kernels. It is a definition of the completed-model object, not an existence or convergence assertion for unspecified physical data. Its separately stated measure/moment ultraviolet criteria are verified at their own labels."
+    },
+    {
+      "label": "eq:OQED-Schur-error-bound",
+      "line": 7129,
+      "classification": "covered",
+      "lean_references": [
+        "UV.response_original_inverse_bound",
+        "UV.response_original_resolvent_identity",
+        "UV.response_original_resolvent_bound",
+        "UV.response_original_schur_error"
+      ],
+      "justification": "The exact ordered resolvent difference for (D^-1-X)^-1 is proved in a Banach algebra. The source margins are the actual norms of D*X and D*Y, and the literal two-sided U/V Schur error retains both independent denominator factors."
+    },
+    {
+      "label": "eq:OQED-common-baseline-contour",
+      "line": 7322,
+      "classification": "covered",
+      "lean_references": [
+        "UV.common_baseline_boundary_invertible",
+        "UV.common_baseline_count_eq_one",
+        "UV.common_baseline_unique_simple_continuation",
+        "UV.common_baseline_endpoint_identification"
+      ],
+      "justification": "The literal two-parameter affine matrix pencil remains boundary-invertible under the stated max-norm Neumann margin. On an arbitrary compact preconnected filled region, actual meromorphic-divisor counts are locally constant by a finite disjoint-disk decomposition, local scalar Rouche and compactness; connectedness of the full parameter square fixes the count at one. The resulting root is unique, simple and continuous, starts at the actual common baseline for every t, and agrees with endpoint-disk roots by containment. No outer-circle restriction, smooth-boundary assumption, assumed family zero count, or assumed root continuation is used. The source Jordan closed interior supplies compactness and preconnectedness; the theorem works on all such regions."
+    },
+    {
+      "label": "eq:OQED-combined-finite-rate-error",
+      "line": 7405,
+      "classification": "covered",
+      "lean_references": [
+        "UV.pole_combined_finite_rate_error",
+        "UV.oqed_pole_taylor_remainder",
+        "UV.graph_domain_actual_pole_rate_error"
+      ],
+      "justification": "An explicit common-branch wrapper adds the actual first derivative rate certificate and the finite holomorphic root Taylor remainder, giving exactly the printed 2 Lambda E plus 2 R theta^2/(1-theta) bound."
+    },
+    {
+      "label": "eq:CB-appendix",
+      "line": 7833,
+      "classification": "covered",
+      "lean_references": [
+        "UV.rectangular_cauchy_binet",
+        "UV.weightedRoutingGram_cauchy_binet"
+      ],
+      "justification": "Rectangular Cauchy–Binet is proved by determinant multilinearity, elimination of repeated rows and a proved bijection between ordered injective row choices and unordered row sets with permutations. Its actual weighted Gram specialization gives one squared-minor term per unordered selected row set with exactly the printed product of widths."
+    },
+    {
+      "label": "eq:Cramer-shift",
+      "line": 7847,
+      "classification": "covered",
+      "lean_references": [
+        "UV.weightedRoutingShift_cramer",
+        "UV.weightedRoutingShift_cramer_expansion",
+        "UV.routingBasis_cramer_weighted"
+      ],
+      "justification": "Both displayed Cramer equalities are proved for the actual Gram inverse shift. The Gram determinant is derived positive from source full column rank and positive widths, and the mixed rectangular Cauchy–Binet expansion is established without assuming the determinant identity."
+    },
+    {
+      "label": "eq:Gaussian-moment-exact",
+      "line": 7878,
+      "classification": "covered",
+      "lean_references": [
+        "UV.general_radial_gaussian_integrable",
+        "UV.general_radial_gaussian_integral",
+        "UV.loop_radial_gaussian_integral",
+        "UV.finite_dimensional_radial_gaussian_integral"
+      ],
+      "justification": "The actual Lebesgue integral equals the literal Gamma quotient in every positive integer dimension and for every nonnegative real degree, also with arbitrary positive Gaussian scale. The source graph setup explicitly assumes L>=1 at paper/UV.tex:1330; hence its n=4L is positive and the theorem matches that source scope. Zero-dimensional evaluation is outside those graph hypotheses."
+    },
+    {
+      "label": "eq:one-line-moment",
+      "line": 7911,
+      "classification": "covered",
+      "lean_references": [
+        "UV.actualSchwingerLineMoment_parameter_identity",
+        "UV.actualSchwingerLineMoment"
+      ],
+      "justification": "For the source finite representing law supported on nonnegative heat times with no zero atom, positive depth, nonnegative real degree and its required endpoint inverse moment, the actual four-dimensional Qd integral with the actual general Schwinger covariance equals exactly pi^2*Gamma(2+d/2) times the printed nested parameter integral. The proof derives joint absolute integrability from the source envelope and moment hypotheses, applies actual Fubini, and evaluates the Gaussian; it never assumes the desired parameter identity or joint integrability."
+    },
+    {
+      "label": "eq:Ward-finite-cutoff",
+      "line": 8136,
+      "classification": "covered",
+      "lean_references": [
+        "UV.ward_ball_translation_integral",
+        "UV.bare_ward_finite_ball_identity",
+        "UV.bare_ward_finite_ball_normalized",
+        "UV.wardLaplace_finite_ball_identity"
+      ],
+      "justification": "The actual finite-ball common cutoff identity is proved for all real masses, including zero. Local integrability is derived from bounded measurable nonnegative F. Translation maps the shifted integral exactly to the ball centered at Q; the actual symmetric-ball error is retained, with arbitrary common Fourier normalization."
+    },
+    {
+      "label": "eq:Ward-boundary-error",
+      "line": 8146,
+      "classification": "covered",
+      "lean_references": [
+        "UV.ward_ball_symmetric_difference_subset_shell",
+        "UV.wardBallShell_volume_bound",
+        "UV.bareWardCutoffTerm_shell_bound",
+        "UV.ward_ball_boundary_error_bound",
+        "UV.nonnegative_antitone_integrable_mul_tendsto_zero",
+        "UV.wardLaplaceKernel_shifted_square_decay",
+        "UV.ward_ball_boundary_error_tendsto_zero",
+        "UV.ward_ball_normalized_boundary_error_tendsto_zero"
+      ],
+      "justification": "Actual finite-ball symmetric difference is contained in the stated shell, whose four-dimensional volume is bounded explicitly by 8 pi^2 |Q| R^3. The canonical trace gives the actual error estimate with constant 128 pi^2 |Q|. Original tensor L1 implies integrable F^2, actual half-interval integrals prove u F(u)^2 tends to zero, and continuous-radius shifted-square decay proves the actual complex error tends to zero. Fourier normalization is retained by the normalized theorem; all nonnegative masses including zero are allowed."
+    },
+    {
+      "label": "eq:Ward-CM-derivative",
+      "line": 8155,
+      "classification": "covered",
+      "lean_references": [
+        "UV.ward_sharp_exp_half_bound",
+        "UV.nonnegative_laplace_hasDerivAt",
+        "UV.wardLaplaceKernel_hasDerivAt",
+        "UV.wardLaplaceKernel_scaled_derivative",
+        "UV.wardLaplaceKernel_scaled_derivative_bound"
+      ],
+      "justification": "Actual differentiation under the finite positive Laplace law at every positive argument is derived using a local constant bound, without an unweighted first-moment assumption. The exact -u F prime integral and literal sharp 2/e bound hold for a>0,u>0, allowing zero atoms and cusps at the origin."
+    }
+  ],
+  "adjacent_updates": [
+    {
+      "id": "fourier-locking-invariant-carrier-normalization",
+      "classification": "covered",
+      "lean_references": [
+        "UV.normalized_diagonal_measure_factor",
+        "UV.diagonal_profile_fourier_sum",
+        "UV.equalComponentCarrier_diagonal_coordinate"
+      ],
+      "justification": "The normalized diagonal coordinate is sqrt(K) times the bare coordinate. Its actual Schwartz-test line integral is proved to equal sqrt(K) times the bare coordinate-elimination delta functional. The existing exact diagonal profile integral depends on the sum of ambient momenta, independently of any assumed alignment.",
+      "source_anchor": "eq:fourier-locking",
+      "line_range": [
+        448,
+        463
+      ]
+    },
+    {
+      "id": "early-inverse-moment-dilation",
+      "source_anchor": "eq:depth-pairing-covariance",
+      "line_range": [
+        659,
+        667
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.scaledPositiveHeatLaw_inverseMoment",
+        "UV.scaledPositiveHeatLaw_inverseMoment_finite_iff"
+      ],
+      "justification": "The actual positive dilation pushforward of every measure has positive-half-line inverse moment c^(-r) times the original inverse moment, with infinity retained. Specializing c=a squared gives the exact dimensional factor a^(-2r) and preserves finiteness in both directions. No Gamma-law specialization, probability assumption or finite-moment hypothesis is imposed."
+    },
+    {
+      "id": "early-finite-grassmann-coefficient-norm",
+      "source_anchor": "eq:character-integral-majorant",
+      "line_range": [
+        1298,
+        1303
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.finiteGrassmannNorm_submultiplicative",
+        "UV.grassmann_convolution_norm_sum",
+        "UV.finiteGrassmann_coefficient_bound",
+        "UV.finiteGrassmannNorm_zero_iff",
+        "UV.finiteGrassmannNorm_triangle"
+      ],
+      "justification": "The finite monomial coefficient model has the actual signed disjoint-subset Grassmann convolution. The sum-of-coefficient-absolute-values norm is nonnegative, definite, homogeneous, triangular and submultiplicative. This proves the stated norm/convolution assertion; it does not claim a separate exterior-algebra presentation or associativity construction."
+    },
+    {
+      "id": "early-truncated-radial-power-divergence",
+      "source_anchor": "eq:inverse-moment",
+      "line_range": [
+        1407,
+        1410
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.truncated_radial_power_integrable",
+        "UV.truncated_radial_power_integral",
+        "UV.truncated_radial_power_integral_tendsto"
+      ],
+      "justification": "For every nonnegative real d and positive R the actual four-dimensional ball integral is finite and equals 2*pi^2*R^(d+2)/(d+2). Its limit as R tends to infinity is genuinely atTop, proved from the exact Haar/sphere normalization and one-dimensional power integral."
+    },
+    {
+      "id": "weighted-signed-chord-routing-constants",
+      "source_anchor": "eq:chord-bounds",
+      "line_range": [
+        1523,
+        1525
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.signedIdentity_transpose_mul",
+        "UV.signedIdentity_routing_constants"
+      ],
+      "justification": "For every finite real diagonal sign matrix with each diagonal entry squared equal to one, the actual absolute determinant and variational smallest singular value are both exactly one."
+    },
+    {
+      "id": "weighted-independent-tau-endpoint-gap-integrability",
+      "source_anchor": "eq:final-tau-majorant",
+      "line_range": [
+        1566,
+        1573
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.inversePower_integrable_of_inverseMoment",
+        "UV.one_add_inversePower_integral",
+        "UV.selectedTauEnvelope_product_expansion",
+        "UV.selectedTauEnvelope_integrable",
+        "UV.selectedTauEnvelope_integrable_of_gap"
+      ],
+      "justification": "Actual independent tau integral integrability is derived from the actual endpoint inverse moments, with separate no-zero-atom and support hypotheses, or from positive gaps. Lower moment order is derived rather than postulated."
+    },
+    {
+      "id": "early-endpoint-exponential-moment-bound",
+      "source_anchor": "eq:endpoint-measure-moments",
+      "line_range": [
+        1608,
+        1611
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.endpointLogMeasure_exponential_bound"
+      ],
+      "justification": "The actual logarithmic endpoint measure satisfies the literal exp(lambda/e) times support-mass bound for every nonnegative lambda. Its mass and exponential integrability are already derived; no assumed quantitative moment estimate is used."
+    },
+    {
+      "id": "early-power-kernel-bubble-sharp-example",
+      "source_anchor": "eq:endpoint-measure-moments",
+      "line_range": [
+        1621,
+        1628
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.massivePowerBubble_integrable",
+        "UV.massivePowerBubble_radial_comparison",
+        "UV.massivePowerBubble_radial_exponent",
+        "UV.powerKernel_inverseMoment_finite_iff"
+      ],
+      "justification": "For the literal shifted product of two power profiles and positive-mass denominators, explicit global Japanese-bracket upper and lower bounds are derived. They prove absolute convergence for every real nu>0 and a two-sided comparison of the actual radial integrand with r^(-1-4nu), uniform over every unit direction. This covers 0<nu<=1 rather than substituting the stronger selected-line sufficient criterion; the existing exact Gamma-moment threshold explains why that criterion asks for nu>1."
+    },
+    {
+      "id": "early-power-selected-line-gamma-constant",
+      "source_anchor": "eq:optimized-tail-bound",
+      "line_range": [
+        1846,
+        1851
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.power_selectedLine_eq_profile",
+        "UV.power_selected_line_integrable_iff",
+        "UV.power_selected_line_massless_integral",
+        "UV.power_selected_line_massless_diverges"
+      ],
+      "justification": "The actual power profile momentum integral has the printed combined Gamma quotient for every real d>=0, a,b>0 and nu>1+d/2. Integrability is equivalent to that threshold, and the nonnegative integral is infinite at and below it. The Gamma measure, full Laplace profile and selected-line integral are explicitly identified."
+    },
+    {
+      "id": "early-two-loop-external-decay",
+      "source_anchor": "eq:two-loop-real-second-order",
+      "line_range": [
+        2003,
+        2010
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.inverseDenominatorGradient_decay_bound",
+        "UV.inverseDenominatorHessian_decay_bound",
+        "UV.weightedTwoLoopGradient_hasFDerivAt",
+        "UV.twoLoopRealAmplitude_tendsto_zero",
+        "UV.twoLoopRealAmplitude_fderiv_tendsto_zero",
+        "UV.twoLoopRealAmplitude_second_fderiv_tendsto_zero"
+      ],
+      "justification": "The actual inverse-denominator value, gradient and Hessian tend to zero in operator norm under arbitrary real external escape. Their explicit uniform bounds supply an integrable selected-weight majorant. Dominated convergence proves decay of the actual amplitude, while dominated differentiation identifies both actual Frechet derivatives with the integrated gradient/Hessian and proves their decay as well."
+    },
+    {
+      "id": "early-sunset-uniform-determinant-counterexample",
+      "source_anchor": "thm:forest",
+      "line_range": [
+        2238,
+        2245
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.sunsetRouting_injective",
+        "UV.sunset_weighted_gram_determinant",
+        "UV.sunset_small_width_counterexample",
+        "UV.sunset_no_uniform_sum_width_bound"
+      ],
+      "justification": "An explicit full-rank 3-by-2 sunset routing has actual weighted Gram determinant w0*w1+w0*w2+w1*w2. For every c>0 a positive delta gives widths (1,delta,delta) violating c*(sum widths)^2 <= determinant. This proves the source negative assertion on the full positive cone."
+    },
+    {
+      "id": "covariant-H-derived-invariance-and-flat-quadratic",
+      "classification": "covered",
+      "lean_references": [
+        "UV.covariant_unbounded_H_action",
+        "UV.covariant_unbounded_H_action_integrable_iff",
+        "UV.flat_H_action_quadratic",
+        "UV.covariant_H_quadratic_coefficient",
+        "UV.flat_gauge_symbol_projector",
+        "UV.flat_H_covariance_two_sided",
+        "UV.covariant_H_ordered_quadratic_coefficient",
+        "UV.covariant_H_quadratic_independent_of_higher_coefficients"
+      ],
+      "justification": "Every stated gauge-invariance and flat-quadratic consequence of the formally defined common-domain action is proved. The formal definition itself is classified separately; the paper explicitly withholds automatic nonlinear UV estimates. The quadratic formal coefficient theorem now permits any noncommutative coefficient semiring and keeps the left-curvature, kernel and right-curvature factors in their original order.",
+      "source_anchor": "eq:covariant-H-action",
+      "line_range": [
+        2421,
+        2433
+      ]
+    },
+    {
+      "id": "early-auxiliary-b-elimination",
+      "source_anchor": "eq:hyper-gauge-expansion",
+      "line_range": [
+        2450,
+        2456
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.auxiliary_B_completed_square",
+        "UV.auxiliary_B_stationary_elimination",
+        "UV.auxiliary_B_original_imaginary_action",
+        "UV.auxiliary_imaginary_gaussian_integral_ratio",
+        "UV.auxiliary_imaginary_gaussian_determinant",
+        "UV.auxiliary_imaginary_gaussian_all_dimensions"
+      ],
+      "justification": "Both the literal completed quadratic-action elimination and the actual original imaginary contour B=i b integral are proved. A positive-matrix factorization, the ordinary Gaussian Fourier transform and an explicit Haar Jacobian derive the factor exp[-F H F/(2 zeta)], with integrability, without assuming a contour shift. Thus the effective action has the printed positive F H F/(2 zeta) coefficient."
+    },
+    {
+      "id": "early-auxiliary-gaussian-determinant",
+      "source_anchor": "eq:ghost-ordering",
+      "line_range": [
+        2464,
+        2475
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.normalized_auxiliary_gaussian_determinant",
+        "UV.auxiliary_imaginary_gaussian_determinant",
+        "UV.auxiliary_gaussian_character_reconstruction",
+        "UV.auxiliary_gaussian_log_character_reconstruction",
+        "UV.auxiliary_scalar_factor_not_carrier_odd",
+        "UV.auxiliary_imaginary_gaussian_all_dimensions",
+        "UV.normalized_auxiliary_gaussian_determinant_all_dimensions"
+      ],
+      "justification": "For every finite dimension, including the empty block, positive definite real H and zeta>0, the actual normalized integral on B=i b retains det(zeta H)^(-1/2), together with its effective-action factor. The two retained character factors and chosen branch logarithm values reconstruct in central idempotents. A concrete scalar factor disproves automatic pure carrier-odd parity. The zero-dimensional case is evaluated directly using its Dirac volume and determinant one. The continuum determinant/measure prescription is explicitly admitted by the source, not constructed by a finite determinant proof."
+    },
+    {
+      "id": "early-classical-bv-generator-and-master",
+      "source_anchor": "eq:bv-action",
+      "line_range": [
+        2515,
+        2528
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.continuum_canonical_hamiltonian_on_field",
+        "UV.continuum_canonical_hamiltonian_on_antifield",
+        "UV.continuum_BV_antifield_variation",
+        "UV.continuum_classical_master_variation",
+        "UV.continuum_BV_classical_master"
+      ],
+      "justification": "The source signed continuum antifield integral yields its actual canonical Hamiltonian BRST rule on smeared fields and the canonical antifield variation. Classical master cancellation is derived from the BRST-invariant gauge-fixed action and proved generator nilpotence, using the actual continuum canonical bracket and common weak domain. The antifield derivative and variational chain rule are derived from primitive smeared-coordinate rules; no quantum master-series hypothesis or master conclusion is assumed."
+    },
+    {
+      "id": "early-linear-graded-cotangent-lift",
+      "source_anchor": "eq:bv-action",
+      "line_range": [
+        2546,
+        2573
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.cotangent_source_pairing",
+        "UV.cotangent_field_antifield_pairing",
+        "UV.cotangent_signed_antifield_pairing",
+        "UV.cotangent_canonical_pairing_preserved",
+        "UV.cotangent_canonical_antibracket_contractions",
+        "UV.ordered_cotangent_antibracket_invariant"
+      ],
+      "justification": "The invertible cotangent map on arbitrary modules preserves evaluation, source and field-antifield pairings and the signed term when it commutes with parity. Actual finite ordered coefficient contractions prove canonical right/left bracket invariance without commuting odd factors. The domain map and ghost-number/parity preservation remain exactly the specified hypotheses; a nonlinear lift is not inferred."
+    },
+    {
+      "id": "early-graded-berezinian-change-of-variables",
+      "source_anchor": "eq:bv-action",
+      "line_range": [
+        2574,
+        2578
+      ],
+      "classification": "false_or_needs_correction",
+      "lean_references": [
+        "UV.berezin_integral_ordered_top",
+        "UV.berezin_integral_other_degree",
+        "UV.oddCoordinateSubstitution_generator",
+        "UV.berezin_integral_coordinate_substitution",
+        "UV.positive_even_mixed_berezin_change",
+        "UV.positive_even_mixed_berezin_integrable",
+        "UV.oriented_block_berezin_volume",
+        "UV.ordinary_block_conventions_positive",
+        "UV.ordinary_block_conventions_negative",
+        "UV.signed_berezinian_not_unsigned_change_of_variables",
+        "UV.commutative_block_berezin_volume"
+      ],
+      "justification": "The mathematical alternatives are both proved, and the remaining source issue is an unspecified volume convention. Actual finite-dimensional Berezin integration is constructed on the exterior algebra over any commutative coefficient ring: it extracts the ordered top coefficient, kills the other degrees and transforms by the determinant under the literal odd-coordinate substitution. For arbitrary ordinary real even blocks and complex odd blocks, the actual mixed integral and its integrability transport give |det E|^-1 det O, including empty blocks. The oriented even top form gives the signed inverse Berezinian; this law is proved over every commutative coefficient ring with invertible matrix blocks, including rings with even nilpotents. These agree for det E>0 and differ by a sign for det E<0. The actual one-dimensional reflected Lebesgue test integral disproves an unsigned reading of the printed signed formula; it does not refute an oriented-volume definition. The source does not specify this orientation convention, and the separate minimal diff makes both valid conventions explicit. The continuum prescription remains the source admission, and the original paper is unchanged."
+    },
+    {
+      "id": "finite-grassmann-logarithm-termination",
+      "source_anchor": "eq:physical-L-source-functional",
+      "line_range": [
+        2621,
+        2630
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.finiteExteriorDegree_mul_le",
+        "UV.finiteExterior_positivePart_mem_degree_one",
+        "UV.finiteExterior_homogeneous_eq_bot",
+        "UV.finiteExteriorDegree_above_eq_bot",
+        "UV.finiteExterior_body_zero_pow",
+        "UV.finiteExterior_body_zero_isNilpotent",
+        "UV.finiteExterior_positivePart_pow",
+        "UV.finiteExterior_normalized_pow",
+        "UV.finiteExterior_isUnit_of_body_ne_zero",
+        "UV.finiteExterior_logTerm_eq_zero",
+        "UV.finiteExterior_log_partial_sums_stabilize",
+        "UV.finiteExterior_logTerm_summable",
+        "UV.finiteExterior_localBodyLog_eq_finite_sum",
+        "UV.finiteExterior_localBodyLog_source_formula",
+        "UV.finiteExterior_compatibleBranchLog_eq_finite_sum",
+        "UV.finiteExterior_compatibleBranchLog_source_formula",
+        "UV.finiteExterior_localBodyLog_derivative",
+        "UV.finiteExterior_compatibleBranchLog_derivative"
+      ],
+      "justification": "For the actual ExteriorAlgebra over complex coefficients on n Grassmann generators, the scalar body is the canonical augmentation algebra homomorphism. A proved degree filtration multiplies degree bounds additively; alternating-map linear dependence makes every homogeneous component of degree greater than n zero. Algebra induction proves that x minus its actual scalar body has positive degree. Consequently every zero-body element has actual ring power x^(n+1)=0, including mixed parity, so the source even case follows without an assumed nilpotence property. A nonzero scalar body is proved to make the full element a unit through the finite geometric inverse. The existing localBodyLogTerm vanishes at every index j>=n, finite partial sums stabilize, and summability and the exact finite logarithm formula follow. Wrappers for compatibleBranchLog allow every chosen scalar branch value ell, preserving the source independent paired-branch prescription; no principal-branch restriction is imposed on the source statement. The previously proved logarithmic derivative is specialized to this actual finite exterior algebra with neither nilpotence nor invertibility supplied as hypotheses. Its declared graded and continuous differentiation hypotheses are retained. This mapping covers the finite-Grassmann clause; the infinite formal source-degree series remains covered by the existing formal-series development."
+    },
+    {
+      "id": "physical-L-derived-graded-functional-consequences",
+      "classification": "covered",
+      "lean_references": [
+        "UV.physical_graded_partition_conjugation",
+        "UV.physical_graded_connected_reality",
+        "UV.physical_graded_legendre_reality",
+        "UV.actual_ordered_partition_insertions"
+      ],
+      "justification": "The actual compatible expectation of the exponential, source-first ordered insertions, chosen logarithm and Legendre reality consequences are proved with the source graded anti-involution/Koszul sign. This is conditional on precisely the declared compatible contour/expectation and normalization/branch input, not an existence theorem for a physical path measure.",
+      "source_anchor": "eq:physical-L-source-functional",
+      "line_range": [
+        2639,
+        2703
+      ]
+    },
+    {
+      "id": "early-lorentzian-functional-reality",
+      "source_anchor": "eq:physical-L-Legendre",
+      "line_range": [
+        2687,
+        2702
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.physical_graded_conjugation_even_left",
+        "UV.physical_graded_exponential_conjugation",
+        "UV.physical_graded_partition_conjugation",
+        "UV.physical_graded_branch_log_conjugation",
+        "UV.physical_graded_carrier_partition_reality",
+        "UV.physical_graded_connected_reality",
+        "UV.physical_graded_legendre_reality",
+        "UV.carrier_anti_fixed_real_span"
+      ],
+      "justification": "The corrected model uses the manuscript graded anti-involution (XY)^ddagger=(-1)^(|X||Y|) Y^ddagger X^ddagger. Even multiplication reversal is derived by parity decomposition. It proves actual exponential/expectation conjugation, paired arbitrary local logarithm branch conjugation, Z reality, W and source-scaled Gamma anti-reality, and the exact bosonic anti-fixed span_R{i,e}. The earlier ordinary StarRing companion is retained as a supporting special case only. Action/measure/contour/normalization compatibility and nonzero-body branch admission are the declared hypotheses; the proof neither imposes principal logs on both branches nor constructs a path measure."
+    },
+    {
+      "id": "early-linearized-bv-nilpotence",
+      "source_anchor": "eq:loop-ST",
+      "line_range": [
+        2884,
+        2888
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.canonical_hamiltonian_square_on_coordinates",
+        "UV.canonical_linearized_BV_nilpotent_completed",
+        "UV.continuum_master_derivative_zero",
+        "UV.continuum_linearized_BV_nilpotent"
+      ],
+      "justification": "The odd Hamiltonian derivative is constructed from the actual finite or weak continuum canonical bracket, with its Leibniz and parity laws proved from the density. Differentiating the classical master equation, using standard graded mixed partials and smeared canonical generator rules, yields zero square on generators. The admitted dense completion extends it to all functionals. The result does not assume a canonical Jacobi identity, nilpotence or the intended generator-square conclusion, and is not restricted to finitely many spacetime points."
+    },
+    {
+      "id": "early-exponential-tilt-sharp-tail-bound",
+      "source_anchor": "lem:massive-neighbourhood",
+      "line_range": [
+        3195,
+        3200
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.massiveTilt_inverseMoment_tail_bound",
+        "UV.massiveTilt_inverseMoment_tail_finite"
+      ],
+      "justification": "The actual unnormalized exponential tilt satisfies the literal sharper bound exp(lambda)*M_r plus the same-lambda exponential tail restricted to (1,infinity), for arbitrary measures and nonnegative lambda,r. Finiteness follows from those exact two terms; a weaker whole-line larger-order moment is not substituted for the displayed inequality."
+    },
+    {
+      "id": "adj:physical-os-reconstruction-locality",
+      "source_anchor": "ass:OS-completion",
+      "line_range": [
+        3408,
+        3424
+      ],
+      "classification": "gap",
+      "external_dependency": true,
+      "lean_references": [],
+      "justification": "The source assumes OS positivity, covariance, joint symmetry, normalization and the original E0-prime growth condition, then invokes a cited OS reconstruction theorem to obtain Hilbert/Wightman reconstruction and operator local commutativity. Those conclusions are not assumptions. They are not in this compiled proof closure. The exact public OSreconstruction commit cf0904e34a7c146a9f312f601e3707dca4a87697 was inspected: its E0-prime endpoint matches, but it requires clustering unconditionally, treats a single scalar distribution family, and has no derived full operator-valued reconstruction endpoint for the source mixed-observable commutator. A narrower wrapper would not verify the original claim. No custom reconstruction axiom or assumed locality conclusion has been introduced."
+    },
+    {
+      "id": "adj:massless-stable-nonmeromorphicity",
+      "source_anchor": "eq:massless-branch",
+      "line_range": [
+        3898,
+        3899
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.masslessStableCoefficient_rim",
+        "UV.masslessStableCoefficient_no_continuous_crossing",
+        "UV.masslessStableCoefficient_no_meromorphic_extension",
+        "UV.masslessStableCoefficient_not_meromorphicAt"
+      ],
+      "justification": "For every a>0 no function meromorphic at zero can agree with the literal stable-half coefficient even merely at all nonreal points near zero. Actual upper/lower rim limits differ at arbitrarily small positive real s with sin(a sqrt(s))>0. A meromorphic germ must be continuous at all sufficiently close nonzero points, yielding a contradiction. Thus the nonmeromorphicity is proved independently of the value assigned on the cut."
+    },
+    {
+      "id": "adj:conditional-physical-crossing",
+      "source_anchor": "eq:optical",
+      "line_range": [
+        3996,
+        4033
+      ],
+      "classification": "gap",
+      "external_dependency": true,
+      "lean_references": [],
+      "justification": "The displayed implication invokes physical reconstruction, stable asymptotic states and LSZ, a connected admissible channel domain, and identification of the physical boundary values. The source separately cites the massive two-particle Bros-Epstein-Glaser domain theorem and explicitly assumes the physical-boundary identification. The repository does not construct the physical scattering/LSZ objects or formally derive the channel relation from those exact predicates. No usable pinned formalization of that full implication was found in the inspected dependencies and public source search. Generic holomorphic identity theorems, a definition of crossing as its own input, or a propositional assumed crossing conclusion do not close this source claim. This is an unformalized cited dependency, not a counterexample or an unconditional scattering claim."
+    },
+    {
+      "id": "late-finite-heat-mixture-sharp-gap-and-nonrationality",
+      "source_anchor": "eq:finite-mixture",
+      "line_range": [
+        4079,
+        4081
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.finiteHeatMeasure_cutoff_zero_iff",
+        "UV.finiteHeatMeasure_minimum_gap_exact",
+        "UV.complex_polynomial_heat_decay",
+        "UV.complex_polynomial_zero_of_real_ray_decay",
+        "UV.finitePositiveHeatProfile_polynomial_decay",
+        "UV.finitePositiveHeatProfile_not_eventually_rational",
+        "UV.finitePositiveHeatProfile_not_complex_rational",
+        "UV.finiteHeatMeasure_complex_laplace_not_rational"
+      ],
+      "justification": "For the exact finite atomic measure with strictly positive source weights, the support cutoff is sharp: rho((-infinity,delta))=0 iff delta is no greater than every depth. Normalization rules out an empty index set, and the attained minimum is positive under the source positive-depth assumption. For the literal finite complex exponential sum, every complex polynomial times the profile tends to zero along the positive real ray. Any purported rational identity forces its numerator and then its nonzero denominator polynomial to vanish, a contradiction. Equality is excluded even eventually on the real ray after cross multiplication and hence for every complex polynomial quotient on its domain. The same result is explicitly stated for the actual finite-measure complex Laplace integral. This verifies the exact nonrational/Padé distinction; it does not claim that finite-order rational approximations cannot be formed."
+    },
+    {
+      "id": "adj:stable-representing-law-existence",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4084,
+        4090
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.compact_probability_limit",
+        "UV.nnCompoundPoisson_probability",
+        "UV.nnCompoundPoisson_laplace_deficit",
+        "UV.stable_compound_laplace_tendsto",
+        "UV.nonnegative_laplace_limit_exists",
+        "UV.stretched_exponential_representing_measure",
+        "UV.general_stable_law_source_conclusions"
+      ],
+      "justification": "For every 0<r<1, an actual nonnegative probability law with Laplace transform exp(-u^r) is constructed. Finite truncations of the Levy density tau^(-r-1)/C_r yield normalized compound-Poisson measures, defined as convergent sums of convolution powers; their exact transforms converge by the proved fractional Laplace integral. Compactification x=exp(-tau), a common ultrafilter limit of all continuous-test integrals, and the Riesz representation theorem construct a compact probability limit. Its power moments at u down to zero exclude mass at the added point; the map -log then gives the required nonnegative law. No representing-law, compactness-of-probability-laws, moment-finiteness or target-transform existence premise is assumed. The same constructed law is proved to have no zero atom, all source Gamma inverse moments, positive mass in every interval (0,delta), positive moments finite exactly for p<r, and infinite positive exponential moments."
+    },
+    {
+      "id": "adj:stable-no-positive-gap",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4089,
+        4090
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.finite_laplace_gap_bound",
+        "UV.stretched_laplace_no_positive_gap",
+        "UV.general_stable_law_source_conclusions"
+      ],
+      "justification": "For every 0<r<1 and every actual finite nonnegative representing law with Laplace transform exp(-u^r), positive mass is derived in every interval (0,delta). A hypothetical gap bounds its transform by totalMass*exp(-delta*u); the sublinear power u^r makes this impossible at infinity. No atom at zero is derived from the transform. The separate general-r existence assertion remains unproved by this theorem. GeneralStableLaw now constructs such a law for every 0<r<1 and proves all of these consequences for that constructed measure, closing the separate existence premise."
+    },
+    {
+      "id": "adj:stable-positive-moment-range",
+      "source_anchor": "eq:stable-inverse-moments",
+      "line_range": [
+        4102,
+        4103
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.fractionalLaplaceKernel_integrable_iff",
+        "UV.fractionalLaplaceConstant_pos",
+        "UV.fractionalLaplace_scaled_lintegral",
+        "UV.stretched_laplace_total_mass",
+        "UV.stretched_laplace_fractionalMoment",
+        "UV.stretched_laplace_positiveMoment_iff",
+        "UV.stretched_laplace_exponential_not_integrable",
+        "UV.stretched_laplace_exponential_infinite",
+        "UV.general_stable_law_source_conclusions"
+      ],
+      "justification": "For every actual finite nonnegative law with transform exp(-u^r), 0<r<1, and every positive order p, the extended pth moment is finite if and only if p<r. The total mass is derived from the zero-transform limit. A positive fractional Laplace kernel has a proved scaling law and exact integrability threshold; Tonelli identifies its possibly infinite integral with a positive finite constant times the actual moment. Orders at and above one are handled by moment comparison, including divergence at p=r. This proves the general range without assuming moment finiteness or law existence. The actual exponential moment is also proved infinite for every positive exponential order, deriving the stable table exponential-domain claim from first-moment divergence. GeneralStableLaw now constructs such a law for every 0<r<1 and proves all of these consequences for that constructed measure, closing the separate existence premise."
+    },
+    {
+      "id": "adj:stable-endpoint-point-mass",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4104,
+        4104
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.laplace_two_values_determine_dirac_one",
+        "UV.stable_r_one_representing_law_unique",
+        "UV.stable_r_one_point_mass_transform",
+        "UV.stable_r_one_point_mass_inverseMoment",
+        "UV.stretched_laplace_nonnegative_argument",
+        "UV.general_stable_law_nonnegative_transform"
+      ],
+      "justification": "The r=1 claim is proved as uniqueness, not just an exhibited example. For any finite positive nonnegative representing law with Laplace transform exp(-u), the total mass is derived from the transform at the origin. Its actual values at u=1 and u=2 give zero variance of exp(-tau); integrability is proved before evaluating the variance, and strict injectivity of exp forces tau=1 almost everywhere. The measure is therefore exactly dirac 1. The exact transform and inverse moments of that point mass are also proved. Separately, the positive-argument transform of every constructed 0<r<1 stable law extends to u=0 using its proved probability normalization, giving the source formula for every nonnegative argument."
+    },
+    {
+      "id": "adj:kernel-gap-measure-operations",
+      "source_anchor": "eq:stable-family",
+      "line_range": [
+        4123,
+        4128
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.positive_mixture_preserves_ungapped",
+        "UV.positive_atom_mixture_preserves_ungapped",
+        "UV.positive_mixture_preserves_no_gap",
+        "UV.translatedLineMeasure_gap",
+        "UV.translatedLineMeasure_probability",
+        "UV.translatedLineMeasure_laplace",
+        "UV.finite_nonnegative_laplace_integrable",
+        "UV.truncatedLineMeasure_probability",
+        "UV.truncatedLineMeasure_gap"
+      ],
+      "justification": "Actual positive measure mixing preserves every near-zero lower-tail mass whenever the original coefficient is positive; the general statement includes a possible zero atom, and a separate open-positive-interval version preserves the stable law support. The actual translation pushforward of a nonnegative-supported law has the stated gap, preserves probability, and multiplies its Laplace transform by exp(-tau_star*z). The Laplace integral is genuinely integrable for finite nonnegative-supported laws and z>=0. Restriction to [tau_star,infinity) followed by division by its nonzero retained mass is proved to be a probability law with the gap. Nonzero retained mass is the explicit condition for this normalization to be defined; no conclusion for normalizing the zero measure is asserted."
+    },
+    {
+      "id": "adj:finite-atomic-entire-and-exponential-domain",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4158,
+        4159
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.heatDirac_laplace",
+        "UV.heatDirac_inverseMoment",
+        "UV.heatDirac_exponential_integrable",
+        "UV.heatDirac_exponential_moment",
+        "UV.heatDirac_exponential_moment_finite",
+        "UV.heatDirac_complex_laplace_entire",
+        "UV.finiteHeatMeasure_complex_integrable",
+        "UV.finiteHeatMeasure_complex_laplace",
+        "UV.finiteHeatMeasure_complex_laplace_entire"
+      ],
+      "justification": "For the actual positive-time Dirac law the exact Laplace profile and all inverse moments are computed. Every real exponential order has the exact finite exponential moment, giving the entire positive exponential-moment domain. The actual complex Laplace integral is entire, and the finite-mixture extension is proved by genuine integrability and finite measure integration for every complex parameter. No formal infinite-series continuation or unproved exchange is used."
+    },
+    {
+      "id": "late-power-kernel-pole-or-branch-dichotomy",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4160,
+        4163
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.powerKernelContinuation_matches_laplace",
+        "UV.powerKernelContinuation_analytic",
+        "UV.powerKernel_integer_meromorphic",
+        "UV.powerKernel_integer_pole_order",
+        "UV.powerKernel_integer_pole",
+        "UV.principalInversePower_upper_rim",
+        "UV.principalInversePower_lower_rim",
+        "UV.principalInversePower_rims_ne",
+        "UV.powerKernel_no_meromorphic_extension",
+        "UV.powerKernel_noninteger_not_meromorphic",
+        "UV.powerKernel_singularity_dichotomy"
+      ],
+      "justification": "For every source b>0 and nu>0, the actual principal complex power matches the proved positive gamma-law Laplace transform on the nonnegative real axis and is analytic on its affine slit domain. Positive integer nu=n gives a meromorphic continuation with exact pole order -n at z=-b. For every nonintegral nu the two actual negative-axis limits differ, and this rules out every meromorphic germ at -b agreeing with both sides of the selected sheet; agreement is required only off the real axis, so the argument does not depend on point values assigned on the cut. The final dichotomy covers every positive real exponent, without replacing general nu by an integer or half-integer subclass."
+    },
+    {
+      "id": "adj:stable-general-branch-obstruction",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4164,
+        4166
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.stretched_exponential_no_real_differentiable_extension",
+        "UV.stretched_exponential_no_holomorphic_extension",
+        "UV.stretched_exponential_no_meromorphic_extension",
+        "UV.stretchedExponentialComplex_ofReal",
+        "UV.stretchedExponentialComplex_differentiableOn_slitPlane",
+        "UV.stretchedExponentialComplex_continuousAt_zero",
+        "UV.stretchedExponentialComplex_not_differentiableAt_zero",
+        "UV.stretchedExponentialComplex_not_meromorphicAt_zero"
+      ],
+      "justification": "For every exact source exponent 0<r<1, no complex differentiable germ can agree even only on the positive real ray near zero with exp(-x^r). The reparametrization x=t^(1/r) has derivative zero at the origin, whereas the forced composed profile exp(-t) has right derivative -1. This is independent of any convention for values on the branch cut. The stronger theorem rules out every meromorphic germ with the same positive-ray values: its finite nonzero ray limit excludes negative and positive meromorphic order, leaving an analytic order-zero germ and the preceding contradiction. The literal principal profile exp(-z^r) is proved to match the source on the nonnegative real axis, to be complex differentiable on the slit plane, continuous at zero, and nonmeromorphic there."
+    },
+    {
+      "id": "adj:normalized-massive-profile-branch",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4167,
+        4169
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.massiveProfileContinuation_ofReal",
+        "UV.massiveProfileContinuation_normalized",
+        "UV.massiveProfileContinuation_differentiableOn",
+        "UV.massive_profile_no_meromorphic_extension",
+        "UV.massiveProfileContinuation_not_meromorphic",
+        "UV.massiveProfileContinuation_not_analytic"
+      ],
+      "justification": "The literal complex profile exp(mu-principalSqrt(z+mu^2)) is proved to equal the actual normalized real kernel on u>=-mu^2, to equal one at u=0 for mu>=0, and to be complex differentiable on the shifted slit plane. The endpoint statement excludes every meromorphic germ at z=-mu^2 which agrees even only along the right real ray with the actual kernel. Translation to zero and multiplication by the nonzero exp(-mu) would otherwise give a forbidden meromorphic germ for exp(-sqrt(x)); the general stable germ obstruction supplies the contradiction. Thus nonmeromorphicity is intrinsic and does not depend on values assigned on a cut. The obstruction holds for every real mu and therefore includes the exact source mu>0 table row."
+    },
+    {
+      "id": "late-geometric-kernel-table-sharp-moments-and-poles",
+      "source_anchor": "tab:kernel-comparison",
+      "line_range": [
+        4170,
+        4173
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.gappedGeometric_inverse_moment_hasSum",
+        "UV.gappedGeometric_inverse_moment_series",
+        "UV.gappedGeometric_inverse_moment_finite",
+        "UV.gappedGeometric_exponential_moment_domain",
+        "UV.gappedGeometric_exponential_moment_finite_iff",
+        "UV.gappedGeometric_denominator_zero_iff",
+        "UV.gappedGeometric_analytic_iff_avoids_poles",
+        "UV.gappedGeometricPole_order_negative",
+        "UV.gappedGeometricContinuation_complexLaplace"
+      ],
+      "justification": "For the actual probability measure sum_{n>=1} 2^{-n} delta_n, the inverse moment is the displayed convergent real series, identified with its nonnegative integral, for every beta>=0. The extended exponential moment is finite exactly when epsilon<log 2, hence the source positive-order domain is exactly (0,log 2); divergence includes the endpoint. The matched complex continuation is meromorphic, every displayed lattice point is an actual pole, and the new denominator/analyticity equivalences prove there are no other singularities. The source beta>0 case is included without additional moment assumptions."
+    },
+    {
+      "id": "adj:coordinate-multiplier-boundedness-wording",
+      "classification": "false_or_needs_correction",
+      "source_anchor": "eq:coordinate-heat-form",
+      "line_range": [
+        4180,
+        4183
+      ],
+      "lean_references": [
+        "UV.massless_dirac_covariance_multiplier",
+        "UV.massless_dirac_covariance_multiplier_unbounded",
+        "UV.massless_dirac_covariance_multiplier_not_bounded",
+        "UV.finite_laplace_le_total_mass",
+        "UV.measureCovarianceMultiplier_locallyIntegrable",
+        "UV.coordinateMultiplierMeasure_temperate"
+      ],
+      "justification": "The word bounded is ambiguous. It is correct for the Laplace profile alone. If it modifies the full displayed covariance multiplier Phi(a^2*norm(q)^2)/(norm(q)^2+m^2), the assertion is false at m=0: the finite positive nonnegative law delta_0 gives exactly norm(q)^(-2), and the Lean theorem constructs a nonzero q above every proposed real bound. The corrected full weak Fourier/heat statement remains true because the full multiplier is locally integrable with temperate growth; it does not require global boundedness. The proposed text explicitly distinguishes the bounded profile from the locally integrable free covariance."
+    },
+    {
+      "id": "early-coincidence-proper-time-bound",
+      "source_anchor": "eq:coordinate-heat-form",
+      "line_range": [
+        4201,
+        4205
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.proper_time_inverse_square_integrable",
+        "UV.proper_time_inverse_square_bound",
+        "UV.source_coincidence_proper_time_bound"
+      ],
+      "justification": "The actual proper-time function is integrable on the positive ray and its integral is at most 1/kappa for every kappa>0 and every real m. The literal kappa=a squared times tau specialization retains the source scale and requires exactly a,tau>0."
+    },
+    {
+      "id": "late-principal-E1-directed-branch-jump",
+      "source_anchor": "eq:gaussian-disc",
+      "line_range": [
+        4398,
+        4406
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.complexExponentialIntegral_lower_minus_upper",
+        "UV.complexExponentialIntegral_scaled_directed_jump",
+        "UV.carrier_exponentialIntegral_scaled_directed_jump"
+      ],
+      "justification": "The actual principal E1 function, defined from the entire Ein remainder and the principal logarithm, has lower-minus-upper jump 2pi*i on the negative real cut. The proved limit includes every positive W,d,c and both eta orientations, with the actual scaled regulated arguments W(-d +/- eta*c*epsilon*i). Continuity of the directed embedding transports the limit through both characters, yielding 2pi*eta*j_e. No E1 jump or boundary value is hypothesized."
+    },
+    {
+      "id": "adj:oriented-two-body-phase-space",
+      "classification": "covered",
+      "source_anchor": "eq:oriented-one-particle-measure",
+      "lean_references": [
+        "UV.orientedTwoBodyEnergyMeasure_actual_pushforward",
+        "UV.orientedTwoBodyEnergyMeasure_density",
+        "UV.oriented_two_body_phase_space_density",
+        "UV.twoBodyFourMomentum_invariant",
+        "UV.observer_two_body_phase_density_eq",
+        "UV.observer_two_body_phase_space_measure"
+      ],
+      "justification": "For eta^2=1 the actual energy pushforward of the standard one-particle on-shell product is derived, with eta multiplying both positive intrinsic energies. Its density is the exact positive-orientation density evaluated at eta*E, hence it has selector eta*E>0, threshold E^2-norm(P)^2>4*m^2, and coefficient beta/(8*pi). The ordinary invariant threshold remains unchanged. The explicit four-momentum invariant, future-cone Cauchy estimate and observer_two_body_phase_space_measure prove the same actual measure has the literal selector eta*(e dot P)>0 for every future timelike observer e.",
+      "line_range": [
+        4454,
+        4466
+      ]
+    },
+    {
+      "id": "adj:scalar-benchmark-normalizations",
+      "source_anchor": "eq:oriented-one-particle-measure",
+      "line_range": [
+        4479,
+        4484
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.standard_bubble_lower_boundary_tendsto",
+        "UV.standard_bubble_boundary_discontinuity",
+        "UV.standard_bubble_upper_boundary_im",
+        "UV.scalar_bubble_symmetry_factor_im",
+        "UV.gaussian_bubble_symmetry_factor_im"
+      ],
+      "justification": "Both directed boundary values are actual limits, using the proved upper rim and Schwarz reflection. For m>0 and s>4*m^2 the exact discontinuity is i*beta/(8*pi), the imaginary part is beta/(16*pi), and multiplication by the actual lambda^2/2 symmetry factor gives lambda^2*beta/(32*pi). The Gaussian imaginary part has exactly the source exp(2*t*m^2) multiplier."
+    },
+    {
+      "id": "adj:standard-bubble-closed-boundary",
+      "source_anchor": "eq:Gaussian-remainder-growth-lower",
+      "line_range": [
+        4631,
+        4635
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.standard_boundary_denominator_log_integral",
+        "UV.standard_boundary_log_closed_value",
+        "UV.standard_bubble_upper_boundary_closed_real",
+        "UV.standard_bubble_upper_boundary_closed_form"
+      ],
+      "justification": "The actual logarithmic Feynman-parameter integral is evaluated above threshold, with all translated logarithm singularities proved integrable. For every m>0 and s>4*m^2 the actual upper boundary has exactly 16*pi^2*b_std=2-beta*log((1+beta)/(1-beta))+i*pi*beta. The absorptive term is the actual boundary theorem already proved; no endpoint log identity or integral evaluation is assumed."
+    },
+    {
+      "id": "adj:fermion-propagator-frobenius-trace",
+      "classification": "covered",
+      "source_anchor": "eq:general-Ward-obstruction",
+      "line_range": [
+        5113,
+        5116
+      ],
+      "lean_references": [
+        "UV.diracSlash_conjTranspose",
+        "UV.freeDiracNumerator_conjTranspose",
+        "UV.freeDiracPropagator_adjoint_mul",
+        "UV.radialDressedPropagator_adjoint_trace"
+      ],
+      "justification": "The displayed tr(S_F† S_F)=4 F(norm(k)^2)^2/(norm(k)^2+m^2) is derived from the actual canonical Hermitian Euclidean gamma matrices and actual rational free propagator, for every real radial profile and every real mass. Hermitian slash, the numerator adjoint and the exact matrix product are established before taking the trace. The totalized value at the massless origin is explicitly identified as an a.e.-irrelevant representative; no finite physical value at that singular point is asserted."
+    },
+    {
+      "id": "adj:power-kernel-QED-square-threshold",
+      "source_anchor": "eq:stable-half-Ward-coefficient",
+      "line_range": [
+        5174,
+        5175
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.powerProfile_square_lintegral",
+        "UV.powerProfile_square_integrable_iff",
+        "UV.powerProfile_square_lintegral_infinite"
+      ],
+      "justification": "The actual squared power profile is identified with the Gamma-law inverse first moment at shape2nu and rate1/a^2. Its half-line integral is finite exactly for nu>1/2 and is infinite at and below that endpoint, for the source a,nu>0."
+    },
+    {
+      "id": "adj:power-kernel-QED-massless-coefficient",
+      "source_anchor": "eq:stable-half-Ward-coefficient",
+      "line_range": [
+        5175,
+        5176
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.powerProfile_square_integral",
+        "UV.powerProfile_qedKappa_massless"
+      ],
+      "justification": "The actual squared-profile integral is exactly1/[a^2(2nu-1)]. Substitution into the already proved massless QED coefficient yields the printed coefficient with its exact8pi^2 normalization."
+    },
+    {
+      "id": "late-transverse-origin-and-analytic-scalar-extension",
+      "classification": "covered",
+      "lean_references": [
+        "UV.continuous_ward_tensor_zero",
+        "UV.real_analytic_even_complex_germ",
+        "UV.covariant_transverse_axis_even",
+        "UV.analytic_transverse_scalar_extension"
+      ],
+      "justification": "The actual Ward tensor, if continuous at zero, is proved zero there by punctured radial limits, without assuming scalar regularity. If its components are real analytic at zero, the axis germ is complexified from its original Taylor coefficients with equal radius; O(4) covariance makes it even. Genuine even square descent and a removable divided difference construct an analytic scalar in squared momentum that reproduces the tensor locally, including zero. No complexification or scalar analyticity is supplied as a hypothesis.",
+      "source_anchor": "eq:Pi-transverse",
+      "line_range": [
+        5436,
+        5443
+      ]
+    },
+    {
+      "id": "adj:OQED-differentiated-exponential-endpoint",
+      "source_anchor": "eq:OQED-exponential-moment",
+      "line_range": [
+        5699,
+        5702
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.oqed_zero_inverseMoment_finite_iff",
+        "UV.oqed_zero_firstMoment_infinite",
+        "UV.oqed_exponential_endpoint_firstMoment_infinite"
+      ],
+      "justification": "A tail lower bound for the literal density proves the sharp inverse-moment threshold r>-1/2 at zero tempering and divergence otherwise. Exact cancellation of the endpoint tilt gives infinity for the actual first exponentially weighted moment at b=mu^2."
+    },
+    {
+      "id": "adj:OQED-exponential-endpoint-nonholomorphy",
+      "source_anchor": "eq:OQED-exponential-moment",
+      "line_range": [
+        5701,
+        5702
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.exponential_sqrt_cusp_no_differentiable_extension",
+        "UV.exponential_sqrt_cusp_no_holomorphic_extension",
+        "UV.oqedExponentialMoment_no_holomorphic_endpoint"
+      ],
+      "justification": "The exact actual subthreshold exponential-moment integral is used to rule out every complex-differentiable extension at b=mu^2. A hypothetical differentiable extension composed with b=mu^2-t^2 has derivative0 at t=0, whereas its forced positive-t values exp(mu-t) have derivative-exp(mu). Equality of endpoint values follows from continuity. This proves endpoint nonholomorphy independently of the separate first weighted-moment divergence."
+    },
+    {
+      "id": "late-dimensional-inverse-moment-uniform-bound",
+      "source_anchor": "eq:OQED-dimensional-moment",
+      "line_range": [
+        5714,
+        5717
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.oqed_dimensional_inverse_moment_uniform",
+        "UV.oqed_dimensional_inverse_moment_uniform_real"
+      ],
+      "justification": "The actual dimensionful OQED measure and its real inverse moment satisfy the printed bound for every nonnegative real moment order, positive lower depth, a>=a_min, and a*M<=mu_max. The density estimate, Gamma constant, positive-depth dilation, inverse-power monotonicity and exponential monotonicity are combined explicitly."
+    },
+    {
+      "id": "late-comparison-graph-degrees",
+      "source_anchor": "thm:OQED-fixed-graph",
+      "line_range": [
+        6062,
+        6076
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.comparisonNumeratorWord_bound",
+        "UV.comparisonNumeratorWord_polynomial_bound",
+        "UV.polarizationComparison_degree_two",
+        "UV.selfEnergyComparison_degree_one",
+        "UV.vertexComparison_degree_two",
+        "UV.boxComparison_degree_four",
+        "UV.comparison_graph_moment_orders",
+        "UV.comparison_graph_actual_moments"
+      ],
+      "justification": "The four literal ordered Dirac comparison numerators are constructed, including their finite Lorentz-index sums and traces. Each affine routed fermion numerator contributes one power, while constant local trilinear matrices contribute only an explicit norm constant. For bounded external shifts the resulting actual degrees are 2,1,2,4 uniformly; their exact moment orders 2,3/2,2,3 are instantiated in the actual O-QED law and proved finite. The massless photon IR requirement is handled separately rather than hidden by this numerator count."
+    },
+    {
+      "id": "late-massless-photon-comparison-ir",
+      "source_anchor": "thm:OQED-fixed-graph",
+      "line_range": [
+        6078,
+        6087
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.inverse_norm_sq_integrableOn_closedBall",
+        "UV.comparison_massive_covariance_uniform",
+        "UV.comparison_one_photon_compact_local_bound",
+        "UV.polarizationComparison_integrable",
+        "UV.selfEnergyComparison_massless_photon_integrable",
+        "UV.vertexComparison_massless_photon_integrable",
+        "UV.boxComparison_integrable"
+      ],
+      "justification": "The complete literal comparison integrands retain every massive fermion denominator and every chosen O-QED profile; self-energy and vertex retain the actual massless photon denominator at q=0. Its 1/|q|² singularity is proved integrable in four dimensions. Massive covariances have an external-momentum-independent bound and the actual routed numerators give common compact-external local envelopes. Actual linear exponential tail moments then prove full L1 of all four matrix/scalar integrands with arbitrary positive fermion depths and nonnegative kernel masses, without adding a photon mass."
+    },
+    {
+      "id": "late-ward-numerical-benchmarks",
+      "source_anchor": "eq:OQED-explicit-Ward-obstruction",
+      "line_range": [
+        6151,
+        6170
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.oqed_unit_kappa_derivative_radial",
+        "UV.oqed_unit_kappa_quadratic_stieltjes",
+        "UV.wardQuadratic_polynomial_bounds",
+        "UV.wardQuadraticStieltjes_zero_decimal",
+        "UV.wardQuadraticStieltjes_half_decimal",
+        "UV.wardQuadraticStieltjes_one_decimal",
+        "UV.wardQuadraticStieltjes_two_decimal",
+        "UV.oqedWard_zero_decimal",
+        "UV.oqedWard_half_decimal",
+        "UV.oqedWard_one_decimal",
+        "UV.oqedWard_two_decimal",
+        "UV.qedKappa_charge_ratio",
+        "UV.oqedWard_printed_benchmarks"
+      ],
+      "justification": "Every printed 12-decimal Ward ratio κ/e² for a=m=1 and M=0, 1/2, 1, 2 has an actual Lean rational interval enclosure, strictly inside the half-unit rounding window. The source CM integration-by-parts formula and exact one-dimensional Jacobian, including the M=0 cusp, prove κ=(2M−1+8J)/(16π²), J=∫₀∞exp(−x)/(x²+4Mx+4). For integer-polynomial candidates h=H/D, the actual error equals ∫(1−Qh)² exp(−x)/Q, bounded by one quarter of the residual-square integral because Q≥4. The polynomial factorial moments are kernel-checked by ordinary decide, with no floating-point premise or native_decide. Proved 20-digit π bounds finish the actual κ normalization. The charge ratio is proved for every nonzero real e."
+    },
+    {
+      "id": "late-regular-origin-vertex",
+      "source_anchor": "eq:OQED-inverse-derivative",
+      "line_range": [
+        6179,
+        6185
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.inverseKernel_dslope_formula",
+        "UV.inverseKernel_joint_dslope_continuousAt",
+        "UV.inverseKernel_complex_joint_dslope_continuousAt",
+        "UV.massive_ballChiu_joint_origin",
+        "UV.ballChiu_origin"
+      ],
+      "justification": "A literal closed formula for the two-variable divided difference of the massive inverse kernel is proved, including its derivative value on the diagonal. This proves joint continuity at (u,v)=(0,0), and then joint continuity of the complete two-momentum Ball-Chiu vertex at (p,p prime)=(0,0), for every continuous Clifford slash representation. Its value is exactly i gamma; no fixed-base limit is substituted for joint regularity."
+    },
+    {
+      "id": "late-inverse-kernel-ray-equivalence",
+      "source_anchor": "eq:OQED-inverse-derivative",
+      "line_range": [
+        6186,
+        6186
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.massive_root_minus_radius_tendsto_zero",
+        "UV.inverseKernel_ray_ratio_tendsto_one",
+        "UV.inverseKernel_ray_equivalence"
+      ],
+      "justification": "Rationalizing the actual square-root difference proves it tends to zero. The ratio of the inverse kernel to exp(a(R-M)) therefore tends to1, giving the literal asymptotic equivalence."
+    },
+    {
+      "id": "late-contact-necessary-angular-cancellation",
+      "source_anchor": "lem:OQED-grouped-convergence",
+      "line_range": [
+        6370,
+        6383
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.angular_uniform_limit_gives_joint_limit",
+        "UV.integrable_complex_scaled_limit_zero",
+        "UV.contact_necessary_angular_cancellation"
+      ],
+      "justification": "The stated continuous uniform angular limit on the unit sphere is proved to induce the full joint scaled limit needed for a positive-volume nonintegrability argument. Absolute integrability of the actual double-Ward bubble plus complex contact function forces its complete leading limit to vanish in every direction. The proved actual bubble limit gives precisely the printed positive contact coefficient, constraining both real and imaginary parts."
+    },
+    {
+      "id": "late-polynomial-complex-tube-extension",
+      "source_anchor": "prop:OQED-bubble-tube",
+      "line_range": [
+        6643,
+        6650
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.polynomialScalarTubeIntegrand_measurable",
+        "UV.polynomialScalarTubeIntegrand_differentiableOn",
+        "UV.polynomialScalarTube_compact_majorant",
+        "UV.polynomialScalarTube_holomorphic",
+        "UV.polynomialScalarTube_integrable"
+      ],
+      "justification": "For every finite polynomial in all four loop-momentum coordinates with arbitrary holomorphic external coefficients, the literal symmetric two-line integrand has a common polynomial times exponential envelope on each compact subset of the original massive tube. Compact coefficient bounds and the original scalar covariance envelope are derived, their product is integrable, and actual joint complex holomorphy and integrability of the normalized integral follow."
+    },
+    {
+      "id": "adj:scalar-momentum-hessian-gradient",
+      "source_anchor": "eq:OQED-bubble-first-coefficients",
+      "line_range": [
+        6686,
+        6690
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.scalarBubble_hasFDerivAt",
+        "UV.scalarBubble_fderiv",
+        "UV.scalarBubble_fderiv_hasFDerivAt_zero",
+        "UV.scalarBubble_momentum_hessian_zero",
+        "UV.scalarCovariance_hasFDerivAt",
+        "UV.scalarCovariance_directional_derivative",
+        "UV.scalarCovariance_coordinate_derivative",
+        "UV.radial_inner_product_average",
+        "UV.scalarCovariance_gradient_product_integrable",
+        "UV.scalarCovariance_gradient_product_integral",
+        "UV.scalarBubble_hessian_gradient_identity",
+        "UV.scalarBubble_hessian_coordinate_identity",
+        "UV.scalarInvariantCoefficient_as_laplace",
+        "UV.scalarTubeBubble_ofReal"
+      ],
+      "justification": "For the exact source a,M,m>0 scope, the actual original scalarBubble is twice Frechet differentiable at zero, and its full Hessian in arbitrary real momentum directions v,w is 2*b1*inner(v,w). The actual scalarCovariance gradient is computed pointwise, every directional gradient product is proved Bochner integrable, and its Fourier-normalized integral is evaluated as -2*b1*inner(v,w). Their equality proves the literal source integration-by-parts identity itself; neither a differentiated-integral identity nor its boundary cancellation is assumed. The proof obtains the Hessian from the established actual positive Laplace representation and independently evaluates the gradient tensor by exact radial averaging and the established derivative-square integral. The coordinate specialization is precisely -integral(partial_i C*partial_j C)=2*delta_ij*b1. Existing scalarInvariantCoefficient_as_laplace identifies this b1 with the actual invariant Taylor coefficient, and scalarTubeBubble_ofReal identifies the symmetric routing with the original real bubble. The positive M hypothesis is exactly the continuing source hypothesis: line6578 declares a,M,m>0, lines6642-6649 retain the same positive-mass comparison, and line6672 continues its holomorphic b(w); lines6570-6572 explicitly distinguish the M=0 nonanalytic endpoint."
+    },
+    {
+      "id": "late-electron-branch-boundaries",
+      "source_anchor": "eq:OQED-electron-shell-weight",
+      "line_range": [
+        6791,
+        6800
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.shellKernelNumerator_rim",
+        "UV.shellScalarLine_at_branch_point",
+        "UV.shellScalarLine_branch_not_meromorphic"
+      ],
+      "justification": "Both actual over-threshold regulated numerator limits are exp(a*M)*exp(i*eta*a*sqrt(s-M^2)). At the coincident pole s=M^2 the translated literal line is a nonzero constant times the proved massless stable coefficient, so it is not meromorphic at that point."
+    },
+    {
+      "id": "adj:literal-heat-law-concentration",
+      "source_anchor": "eq:OQED-subtraction-difference-square",
+      "line_range": [
+        6896,
+        6899
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.probability_laplace_tail_bound",
+        "UV.oqedHeatMeasure_tail_bound",
+        "UV.oqedHeatMeasure_tail_majorant_tendsto_zero",
+        "UV.oqedHeatMeasure_tail_tendsto_zero"
+      ],
+      "justification": "The literal Markov bound for the actual OQED heat probability law is proved from its Laplace transform and nonnegative support. For every positive s and delta and M>=0, the exact denominator is 1-exp(-s*delta), and both the upper bound and the actual tail tend to zero as a decreases to zero. The proof uses actual measure integrals and does not assume concentration."
+    },
+    {
+      "id": "late-positive-depth-derivative-uniform-bound",
+      "source_anchor": "eq:OQED-interpolation-derivatives",
+      "line_range": [
+        7045,
+        7048
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.kernel_depth_derivative_abs",
+        "UV.kernel_depth_derivative_source_bound"
+      ],
+      "justification": "For every natural derivative order the actual iterated depth derivative has absolute value h_M(u)^n*F_(a,M)(u). Its exact bound by u^(n/2)*F_(a_min,M)(u) follows from nonnegative h_M(u)<=sqrt(u) and depth monotonicity for M,u>=0 and a>=a_min. No a_max, mass cap, or unsupported zero-depth limit is added."
+    },
+    {
+      "id": "late-endpoint-matching-counterexample",
+      "source_anchor": "eq:OQED-common-baseline-contour",
+      "line_range": [
+        7287,
+        7314
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.endpointExample_root_parts",
+        "UV.endpointExample_matched_root_inside",
+        "UV.endpointExample_tracked_root_outside",
+        "UV.endpointExample_circle_margin",
+        "UV.endpointExample_root_path_continuous",
+        "UV.endpointExample_path_simple",
+        "UV.endpointExample_path_endpoints",
+        "UV.endpointExample_opposite_rate_signs"
+      ],
+      "justification": "The literal quadratic pencils and principal-root continuation paths are defined. Exact rational inequalities put the endpoint-matched negative root inside the printed disk while excluding the continued positive root, prove the Neumann ratio at most 8/39<0.206 on the entire circle, and prove both paths are continuous and simple with common baseline +1. The two endpoint rates have rigorously opposite signs."
+    },
+    {
+      "id": "late-baseline-inverse-perturbation-norm-bound",
+      "source_anchor": "eq:OQED-pole-contour-moment",
+      "line_range": [
+        7394,
+        7397
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.certified_left_product_norm_bound",
+        "UV.baseline_inverse_perturbation_norm_bound"
+      ],
+      "justification": "In every normed ring the actual algebraic inverse times the exact correction obeys the printed norm estimate whenever the correction difference has the certified E bound. The proof uses the triangle inequality and submultiplicativity; source invertibility and holomorphic contour premises remain supplied by their separate theorems, rather than being inferred from this elementary norm inequality."
+    },
+    {
+      "id": "late-dark-readout-example",
+      "source_anchor": "eq:OQED-observable-pole-residue",
+      "line_range": [
+        7440,
+        7444
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.darkReadoutPencil_determinant",
+        "UV.darkReadout_eq_one",
+        "UV.darkReadout_residue_zero"
+      ],
+      "justification": "The stated diagonal2x2 pencil and concrete endpoint maps are evaluated using the actual matrix inverse. The observable is identically1 away from the pole and its actual punctured residue limit is zero, while the determinant has a simple zero."
+    },
+    {
+      "id": "late-residue-not-projector-example",
+      "source_anchor": "eq:OQED-readout-resolvent",
+      "line_range": [
+        7447,
+        7450
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.scalar_double_pencil_residue",
+        "UV.scalar_double_pencil_residue_not_idempotent"
+      ],
+      "justification": "The literal scalar pencil2(z-p) has actual residue1/2, and its square differs from itself."
+    },
+    {
+      "id": "late-finite-sampling-counterexample",
+      "source_anchor": "eq:OQED-mesh-contour-margin",
+      "line_range": [
+        7531,
+        7535
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.finiteSamplePolynomial_at_nodes",
+        "UV.finiteSamplePolynomial_hidden_zero",
+        "UV.finiteSampleHiddenZero_on_circle",
+        "UV.finite_samples_do_not_certify_contour"
+      ],
+      "justification": "For every positive radius and every positive integer number of nodes, the actual polynomial1+(z/r)^n takes value2 at all equally spaced sample nodes yet has a zero between them on the same circle."
+    },
+    {
+      "id": "late-uncertain-center-root-distance",
+      "source_anchor": "eq:OQED-certified-root-count",
+      "line_range": [
+        7546,
+        7553
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.finite_pole_uncertain_center"
+      ],
+      "justification": "Triangle inequalities give the literal radius-plus-center-error root bound and its corresponding twice-radius-plus-twice-center-error rate bound."
+    },
+    {
+      "id": "gaussian-sharp-affine-numerator",
+      "source_anchor": "eq:Gaussian-moment-exact",
+      "line_range": [
+        7865,
+        7873
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.real_add_rpow_sharp",
+        "UV.sharp_affine_gaussian_numerator_bound"
+      ],
+      "justification": "The exact stated c_D inequality is proved for every nonnegative real degree. Applying the actual invertible Gaussian factor gives the exact affine numerator bound with this coefficient and the actual inverse matrix operator norm."
+    },
+    {
+      "id": "adj:two-body-rest-frame-radial-measure",
+      "source_anchor": "sec:appendix-checks",
+      "line_range": [
+        7950,
+        7954
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.nonnegative_radial_three",
+        "UV.twoBodyTotalEnergy_rest",
+        "UV.twoBodySpatialWeight_rest",
+        "UV.twoBodyEnergyMeasure_rest_radial",
+        "UV.twoBodyEnergyMeasure_lintegral"
+      ],
+      "justification": "For every real mass m and every measurable nonnegative extended-real test function F, the actual standard twoBodyEnergyMeasure at spatial momentum zero satisfies integral F d(mu)=ofReal(1/[4*(2*pi)^2])*integral_(r>0) ofReal(4*pi*r^2/(r^2+m^2))*F(2*sqrt(r^2+m^2)) dr. This is the literal printed delta-function radial expression interpreted as its energy pushforward measure, with the original on-shell weights and all state/Fourier constants retained. The proof derives the three-dimensional polar factor4*pi from the actual Haar/sphere measure and volume of the Euclidean unit ball, then rewrites the actual rest-frame energies and weights. The arbitrary ENNReal test preserves infinite integral values, so there is no added L1 assumption. The theorem includes m=0; omission of the radial origin is justified by the existing nonnegative polar measure theorem, and the real coefficient identity also holds with total division at the null origin."
+    },
+    {
+      "id": "late-gaussian-zero-momentum-formula",
+      "source_anchor": "sec:appendix-checks",
+      "line_range": [
+        7965,
+        7993
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.exponential_shifted_first_integral",
+        "UV.exponential_shifted_second_integral",
+        "UV.gaussianBubbleEuclidean_zero_closed",
+        "UV.gaussianZeroBracket_integral",
+        "UV.gaussianZeroBracket_large_enclosure",
+        "UV.exponentialIntegral_logarithmic_ratio",
+        "UV.gaussianZeroBracket_small_ratio"
+      ],
+      "justification": "The literal normalized Gaussian zero-momentum bubble and intermediate I1/I2 evaluations are proved. For x>0 the bracket differs from x^(-2) by a nonpositive term whose absolute value is at most4/x^3, proving the printed large-x expansion with an explicit bound. At x downarrow0 the bracket divided by -log(x) tends to1, proving logarithmic divergence with its exact leading coefficient."
+    },
+    {
+      "id": "late-radial-endpoint-scaling",
+      "source_anchor": "eq:J-truncation-bound",
+      "line_range": [
+        8030,
+        8036
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.radialEndpointIntegral_scaling",
+        "UV.effectiveRadialJ_scaling",
+        "UV.radialEndpointIntegral_eq_effectiveRadialJ"
+      ],
+      "justification": "The exact positive half-line substitution x=a*r is carried out with its Jacobian; for every a>0 and real u, J(u,a)=a^(-4)J(u/a^2,1). For u>=0 the existing integrability theorem applies. The two previously introduced literal J definitions are identified."
+    },
+    {
+      "id": "late-radial-numerical-benchmarks",
+      "source_anchor": "eq:J-endpoint-expansion",
+      "line_range": [
+        8039,
+        8050
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.radialGaussianTaylor_signed_bound",
+        "UV.sqrt_pi_decimal_enclosure",
+        "UV.sqrt_half_pi_decimal_enclosure",
+        "UV.radialEndpointIntegral_one_decimal",
+        "UV.radialEndpointIntegral_two_decimal",
+        "UV.radialEndpointIntegral_erfc"
+      ],
+      "justification": "Both displayed decimals have actual Lean-certified rational enclosures for their defining integrals: 0.1475638093305838<J(1,1)<0.1475638093305839 and 0.0866141036832218<J(2,2/5)<0.0866141036832220. The bounds follow from finite Gaussian-weighted Taylor polynomials of exp(-a*r), exact Gaussian moments and Mathlib rational pi bounds; no floating-point value is assumed. The independently proved erfc identity links the same enclosures to the closed evaluation."
+    },
+    {
+      "id": "adj:ward-diagonal-uniform-angular-expansion",
+      "classification": "covered",
+      "source_anchor": "eq:Ward-radial-tail",
+      "line_range": [
+        8096,
+        8103
+      ],
+      "lean_references": [
+        "UV.bareWardLine_diagonal_mixed_trace",
+        "UV.bareWardLine_diagonal_uniform_angular_bound",
+        "UV.bareWardLine_diagonal_uniform_angular_asymptotic",
+        "UV.bareWardLine_diagonal_fixed_region_lower"
+      ],
+      "justification": "The actual per-diagonal canonical Clifford trace has the printed leading term 4(2*n_mu^2-1)/r^2, with an explicit error bounded by 16*(5*norm(Q)+3*m^2+norm(Q)^2)/r^3 for r>=max(1,2*norm(Q)). The bound is uniform in every unit direction and every diagonal component, for every real mass and transfer. On the source fixed region n_mu^2<=1/4, the same component is bounded below by 1/r^2 beyond a finite radius."
+    },
+    {
+      "id": "adj:ward-shifted-profile-product",
+      "classification": "covered",
+      "source_anchor": "eq:Ward-radial-tail",
+      "line_range": [
+        8105,
+        8107
+      ],
+      "lean_references": [
+        "UV.wardLaplaceKernel_shifted_product_lower"
+      ],
+      "justification": "The exact shifted-product lower bound is proved for the actual dimensional Laplace profile of every finite positive nonnegative line law, using the triangle inequality and antitonicity on nonnegative arguments. It retains the original dimensional scale and transfer."
+    },
+    {
+      "id": "adj:ward-annular-tail-estimate",
+      "classification": "covered",
+      "source_anchor": "eq:Ward-radial-tail",
+      "line_range": [
+        8111,
+        8116
+      ],
+      "lean_references": [
+        "UV.wardLaplaceKernel_annular_lower",
+        "UV.wardLaplaceKernel_annular_tendsto_zero",
+        "UV.wardLaplaceKernel_radial_decay_of_tensor"
+      ],
+      "justification": "The literal coefficient 3/8 in the half-annulus lower bound is obtained by integrating r exactly on [R/2,R]. The actual annulus integral and R^2*F(R^2)^2 both tend to zero. Their needed radial integrability is derived from the original tensor L1 hypothesis, for every nonnegative free mass; no independent decay premise is added."
+    },
+    {
+      "id": "adj:literal-symmetric-laplace-tail",
+      "source_anchor": "eq:Ward-CM-derivative",
+      "line_range": [
+        8160,
+        8163
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.laplace_kernel_mean_value_tail",
+        "UV.scaled_laplace_kernel_mean_value_tail"
+      ],
+      "justification": "For every finite positive heat law supported on nonnegative times, including a possible zero atom, the literal symmetric profile difference is at most32*norm(Q)/norm(k) times its value at norm(k)^2/8 whenever norm(k)>0 and2*norm(Q)<=norm(k). A genuine scaled-measure pushforward proves the same exact inequality with the source a^2 scale. No positive moment, strict gap or separately shifted integral is assumed."
+    },
+    {
+      "id": "adj:ward-mixed-radial-integrability",
+      "classification": "covered",
+      "source_anchor": "eq:Ward-CM-derivative",
+      "line_range": [
+        8166,
+        8171
+      ],
+      "lean_references": [
+        "UV.wardLaplaceKernel_radial_mixed_integrable",
+        "UV.wardLaplaceKernel_radial_mixed_integrable_of_tensor"
+      ],
+      "justification": "The literal positive radial function r*F(r^2)*F(r^2/8) is proved integrable on the positive half-line. Antitonicity bounds it by the rescaled square profile; the square-substitution and constant-rescaling integrability are derived explicitly. The public source endpoint derives its premise from the actual original tensor L1 hypothesis, including nonnegative fermion mass."
+    },
+    {
+      "id": "late-massless-common-cutoff-extension",
+      "source_anchor": "lem:Ward-common-cutoff",
+      "line_range": [
+        8180,
+        8188
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.ward_tent_product_integrable_of_weighted",
+        "UV.integral_translation_difference_eq_zero_of_measurable_weighted",
+        "UV.inverse_norm_integrableOn_closedBall",
+        "UV.bareWardCutoffTerm_integrableOn_closedBall",
+        "UV.bareWardRemainder_integrableOn_closedBall",
+        "UV.bare_ward_tensor_contraction_ae",
+        "UV.bare_ward_contracted_integrable_all_masses",
+        "UV.inverse_norm_gaussian_memLp_two",
+        "UV.two_inverse_norms_integrableOn_closedBall",
+        "UV.dressedBareWardEntry_inverse_norm_bound",
+        "UV.bareWardTensor_two_pole_bound",
+        "UV.bareWardTensor_integrableOn_closedBall",
+        "UV.bareWardTensor_massless_coincident_bound",
+        "UV.ward_common_cutoff_nonnegative_mass",
+        "UV.ward_common_cutoff_polarization_nonnegative_mass",
+        "UV.wardLaplace_finite_ball_identity",
+        "UV.ward_ball_boundary_error_tendsto_zero",
+        "UV.bareWardLine_trace_norm_bound"
+      ],
+      "justification": "The unchanged canonical free propagator satisfies its actual inverse and Ward contraction off the two null poles, hence almost everywhere, for m=0 as well as positive mass. Exact local bounds for traces, cutoff/remainder terms and the tensor are proved: the tensor is bounded by 16 M²/(|k||k+Q|), with the coincident bound 16 M²/|k|². Actual local L1 follows from four-dimensional inverse-norm Gaussian L2 estimates and translation-preserving product integrability. The common-cutoff translation theorem is generalized to measurable coefficients, without continuity at the massless pole. It then yields the literal normalized polarization identity from only original tensor L1; finite-ball identities and vanishing boundary error are also proved. No additional IR modification is asserted to preserve the Ward identity automatically."
+    },
+    {
+      "id": "late-power-kernel-unsplit-example",
+      "source_anchor": "lem:Ward-common-cutoff",
+      "line_range": [
+        8190,
+        8195
+      ],
+      "classification": "covered",
+      "lean_references": [
+        "UV.powerProfile_split_radial_lower",
+        "UV.powerProfile_cutoff_not_integrable",
+        "UV.powerProfile_original_integrable_split_not_integrable",
+        "UV.powerProfile_first_split_not_integrable",
+        "UV.powerProfile_second_split_not_integrable",
+        "UV.powerProfile_split_tail_exponents"
+      ],
+      "justification": "For every positive depth a, 1/2 < beta <= 3/4, every real mass (thus source m>0) and every Q, the actual canonical tensor is L1, while both actual contracted split terms are not L1, for each component. Nonintegrability is derived through actual volume-preserving coordinate symmetry, polar integrability, explicit radial power lower bounds and a global shifted-profile comparison. The exact source radial exponent thresholds are checked including beta=3/4."
+    },
+    {
+      "id": "adj:massive-green-heat-density",
+      "classification": "covered",
+      "source_anchor": "eq:four-dimensional-Poisson-kernel",
+      "line_range": [
+        8228,
+        8234
+      ],
+      "lean_references": [
+        "UV.stableGreenHeatDensityExtended_proper_time",
+        "UV.stableGreenHeatDensity_slice_integrable_ae",
+        "UV.stableGreenHeatDensity_ofReal_ae",
+        "UV.stableGreenHeatDensity_characteristic",
+        "UV.stableGreenMeasure_eq_extendedHeatDensity",
+        "UV.stableGreenMeasure_integral_heatDensity",
+        "UV.stableGreenHeatDensity_mass",
+        "UV.stableGreenHeatDensityExtended_mass"
+      ],
+      "justification": "The literal massive proper-time heat mixture is constructed as a nonnegative extended density. Joint Gaussian integrability proves its slices finite almost everywhere, identifies its real Bochner representative only almost everywhere, and computes the exact mass m^(-2). The actual Fourier characteristic function is evaluated and finite-measure uniqueness identifies this density measure with the previously constructed Green pushforward. No finite pointwise Green value at the spatial origin is asserted or obtained by Bochner totalization."
+    },
+    {
+      "id": "adj:massive-green-exponential-density-bound",
+      "classification": "covered",
+      "source_anchor": "eq:four-dimensional-Poisson-kernel",
+      "line_range": [
+        8235,
+        8241
+      ],
+      "lean_references": [
+        "UV.stableGreenHeatDensity_exponential_integrable",
+        "UV.stableGreenHeatDensity_exponential_integral_le",
+        "UV.stableGreenHeatDensityExtended_exponential_integral_le",
+        "UV.stableGreenHeatDensity_source_exponential_bound"
+      ],
+      "justification": "The exact bound integral exp(c*norm(y))*G_m(y) <= 4/(m^2-2*c^2) and actual integrability are transferred to the literal heat density through the proved measure identity. The source wrapper retains m>0 and 0<c<m/sqrt(2), and an extended-integral version preserves the possible singular value at the origin."
+    }
+  ],
+  "modules": [
+    "AdditionalRadialScaling",
+    "AdditiveSelectedMajorant",
+    "AnalyticShellBounds",
+    "AnalyticShellResolvent",
+    "AnalyticTransverseExtension",
+    "AngularContactNecessity",
+    "AuxiliaryGaussianDeterminant",
+    "AuxiliaryGaussianFinite",
+    "AuxiliaryGaussianFourier",
+    "AuxiliaryGaussianSquare",
+    "BackgroundFunctionalWard",
+    "BackgroundKernelCovariance",
+    "BallChiuIdentity",
+    "BerezinianOrientation",
+    "CanonicalBVNilpotence",
+    "CanonicalWardContraction",
+    "ClassicalBVIdentity",
+    "CliffordLateTraceIdentities",
+    "CommonBaselineContinuation",
+    "CommutativeBlockBerezin",
+    "CompactAnalyticZeroCount",
+    "CompactProbabilityLimit",
+    "CompactRootContinuation",
+    "CompactWeightedGaussian",
+    "CompactZeroCountStability",
+    "ComparisonGraphs",
+    "ComparisonInfrared",
+    "ComparisonNumerators",
+    "CompleteCarrierLines",
+    "CompletedCharacterReconstruction",
+    "ComplexExponentialIntegral",
+    "ComplexExponentialIntegralHalfPlane",
+    "ConcreteGaugeBRST",
+    "ContinuumBVGenerators",
+    "ContinuumBVNilpotence",
+    "ContinuumBackgroundWard",
+    "ContinuumClassicalBV",
+    "ContinuumNielsenCoefficient",
+    "ContinuumOpticalResolution",
+    "ContourCounterexamples",
+    "CoordinateFourierDistribution",
+    "CoordinateHeatCovariance",
+    "CoordinateLineAverage",
+    "CoordinateLocalIntegrability",
+    "CoordinateOrdinaryDistributionBridge",
+    "CoordinateTemperedMultiplier",
+    "CoordinateWeakHeatIdentity",
+    "CovariantQuadraticCoefficient",
+    "CubicOddTaylor",
+    "CubicRayTaylor",
+    "DirectedHeatGrowth",
+    "EarlyDisplayedFormulaClosures",
+    "EffectiveBlockSchwinger",
+    "ElectronShellBranch",
+    "EndpointModeCounterexample",
+    "EndpointMomentDivergence",
+    "EndpointNonholomorphy",
+    "EuclideanMatrixBlocks",
+    "EuclideanTransverseTensor",
+    "ExactSchwingerLineMoment",
+    "ExponentialIntegralDirectedJump",
+    "ExponentialNaturalMoments",
+    "FiniteExteriorLogarithm",
+    "FiniteExteriorNilpotence",
+    "FiniteGrassmannNorm",
+    "FiniteHeatNonrational",
+    "FlatGaugeQuadratic",
+    "FourierLockingCoordinates",
+    "FourierLockingDistribution",
+    "FourierLockingTempered",
+    "FractionalLaplaceKernel",
+    "GaussianDirectedE1Boundary",
+    "GaussianE1Representation",
+    "GaussianE1Uniform",
+    "GaussianExactDiscontinuity",
+    "GaussianFullRealBoundary",
+    "GaussianNumericalCertificate",
+    "GaussianWardCoefficient",
+    "GaussianWardMajorant",
+    "GaussianWardViolation",
+    "GaussianWidthRepresentation",
+    "GaussianZeroAsymptotics",
+    "GaussianZeroEvaluation",
+    "GeneralRadialGaussian",
+    "GeneralSoftWard",
+    "GeneralStableBranchObstruction",
+    "GeneralStableLaw",
+    "GeometricKernelTable",
+    "GradedCotangentCoefficients",
+    "GradedCotangentLift",
+    "GradedExponentialVariation",
+    "GradedLieBRST",
+    "GradedLogarithmVariation",
+    "GradedLorentzianReality",
+    "GrassmannBerezinIntegral",
+    "HeatTimeQuarticRemainder",
+    "JointKernelDividedDifference",
+    "KernelInterpolation",
+    "KernelRayRefinements",
+    "KernelSupportOperations",
+    "LaplaceDerivativeSquares",
+    "LaplaceMeanValueTail",
+    "LateAnalyticDisplayClosures",
+    "LocalDiskRouche",
+    "LocalNumeratorJump",
+    "LocalPlemelj",
+    "LocalPlemeljMultipliers",
+    "LocalPrincipalValue",
+    "LorentzCurrentTrace",
+    "LorentzOrientation",
+    "MassiveProfileBranchObstruction",
+    "MasslessMultiplierCounterexample",
+    "MasslessTensorLocal",
+    "MasslessWardCommonCutoff",
+    "MixedBerezinChangeOfVariables",
+    "NielsenCoefficient",
+    "NondecayingQEDFactor",
+    "NonnegativeCompoundPoisson",
+    "NonnegativeLaplaceLimit",
+    "NormalizedDirectedBubble",
+    "OQEDBRSTAssembly",
+    "OQEDUniformDisplayBounds",
+    "ObserverTwoBodyPhaseSpace",
+    "OrderedSourceInsertions",
+    "OrientedTwoBodyPhaseSpace",
+    "OrthogonalTensorClassification",
+    "PhysicalGradedReality",
+    "PhysicalSourceScaling",
+    "PolynomialScalarTube",
+    "PolynomialStieltjesBounds",
+    "PositiveMatrixGaussian",
+    "PositiveMatrixPolynomialGaussian",
+    "PositiveMomentVariance",
+    "PowerBubble",
+    "PowerKernelBranch",
+    "PowerKernelContinuation",
+    "PowerProfileQED",
+    "PowerWardSplit",
+    "QEDFullSpectralAxis",
+    "QEDOnShellCurrent",
+    "QEDPhaseSpaceSpectrum",
+    "QEDReferenceBoundary",
+    "QEDReferenceJump",
+    "QEDReferenceSpacelike",
+    "QuadraticExponentialDerivatives",
+    "RadialErrorFunction",
+    "RadialGaussianTaylor",
+    "RadialNumericalCertificates",
+    "RealAnalyticComplexGerm",
+    "RectangularCauchyBinet",
+    "ReducedSlavnovTaylor",
+    "RegulatedDiracIdentity",
+    "RegulatedSlavnovTaylor",
+    "ResponseRefinements",
+    "ScalarDerivativeCoefficients",
+    "ScalarDisplayClosures",
+    "ScalarLineWidth",
+    "ScalarMomentumHessian",
+    "ScalarParameterTonelli",
+    "ScalarRadialDerivatives",
+    "ScalarRadialTail",
+    "ScalarTubeTailBound",
+    "ScalarWidthPair",
+    "ScalarZerothRadialCoefficient",
+    "ScaledScalarParameters",
+    "SchwartzMarginal",
+    "SchwingerParameterIntegral",
+    "SchwingerTauEnvelope",
+    "SharpGaussianNumerator",
+    "SignedIdentityRouting",
+    "StableBranchNonmeromorphic",
+    "StableDirectedBoundary",
+    "StableEndpointPointMass",
+    "StableExponentialDivergence",
+    "StableGlobalDiscontinuity",
+    "StableGlobalRim",
+    "StableHalfWardOrigin",
+    "StableLevyTruncations",
+    "StableLocalDiscontinuity",
+    "StableMeasureSupportGap",
+    "StablePositiveMomentRange",
+    "StableRotatedBranch",
+    "StandardBubbleClosedBoundary",
+    "TauEnvelopeIntegrability",
+    "TwoBodyAxialPhaseSpace",
+    "TwoBodyEnergyGeometry",
+    "TwoBodyPhaseSpaceBounds",
+    "TwoBodyRestFrameRadial",
+    "TwoBodySpatialPhaseSpace",
+    "TwoDimensionalRadialMeasure",
+    "TwoLoopDecay",
+    "WardBallAsymptotics",
+    "WardBallBoundaryBound",
+    "WardBoundaryDecay",
+    "WardCubicRemainder",
+    "WardDerivativeIntegration",
+    "WardFiniteBalls",
+    "WardHalfNumericalCertificate",
+    "WardLaplaceDerivative",
+    "WardLinearCoefficient",
+    "WardLocalIntegrability",
+    "WardMomentumDerivative",
+    "WardNumericalBenchmarks",
+    "WardOneNumericalCertificate",
+    "WardQuadraticCertificate",
+    "WardQuadraticReduction",
+    "WardRadialExhaustion",
+    "WardRayCubicRemainder",
+    "WardSmallQFormula",
+    "WardTwoNumericalCertificate",
+    "WardWeightedTranslation",
+    "WardZeroNumericalCertificate",
+    "WeightedBasisMixture",
+    "WeightedFourGaussian",
+    "WeightedGaussianParameter",
+    "WeightedParameterMajorant",
+    "WeightedQuadraticCompletion",
+    "WeightedRoutingSpectralBound",
+    "WidthExponentialFubini"
+  ],
+  "counts": {
+    "equations": {
+      "definition_or_hypothesis": 96,
+      "covered": 230
+    },
+    "adjacent_findings": {
+      "covered": 76,
+      "false_or_needs_correction": 2,
+      "gap": 2
+    },
+    "new_modules": 219,
+    "manifested_modules": 219,
+    "unmanifested_modules": [],
+    "unexpected_manifested_modules": [],
+    "pending_modules": [],
+    "unresolved": [
+      "early-graded-berezinian-change-of-variables",
+      "adj:physical-os-reconstruction-locality",
+      "adj:conditional-physical-crossing",
+      "adj:coordinate-multiplier-boundedness-wording"
+    ],
+    "all_mathematics_verified": false,
+    "recorded_unresolved_external_dependencies": [
+      "adj:physical-os-reconstruction-locality",
+      "adj:conditional-physical-crossing"
+    ]
+  }
+}

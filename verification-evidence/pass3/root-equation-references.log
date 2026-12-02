@@ -1,0 +1,2 @@
+PASS: 326 equation labels; {'covered': 230, 'definition_or_hypothesis': 96}; exact source hash and proof references
+PASS: root compiled environment resolves all 1211 cited constants

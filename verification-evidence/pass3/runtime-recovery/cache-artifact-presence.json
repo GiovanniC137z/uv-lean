@@ -1,0 +1,19 @@
+{
+  "root": {
+    "requested_direct_external_import_count": 214,
+    "missing_direct_import_olean_files": [],
+    "official_cache_files_downloaded_and_decompressed": 3436,
+    "cache_command_exit_code": 0,
+    "pinned_configuration_unchanged": true,
+    "proof_build_performed_by_this_check": false
+  },
+  "jordan": {
+    "requested_direct_external_import_count": 69,
+    "missing_direct_import_olean_files": [],
+    "official_cache_files_downloaded_and_decompressed": 3436,
+    "cache_command_exit_code": 0,
+    "pinned_configuration_unchanged": true,
+    "proof_build_performed_by_this_check": false,
+    "official_backend_resolution": "Initial mathlib4-master miss, followed by successful built-in mathlib4 fallback at lakecache.blob.core.windows.net; all3436 files then recovered."
+  }
+}

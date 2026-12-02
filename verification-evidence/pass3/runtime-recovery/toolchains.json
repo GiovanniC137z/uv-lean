@@ -1,0 +1,32 @@
+{
+  "toolchains": [
+    {
+      "version": "4.24.0",
+      "official_asset": "https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst",
+      "archive": "/workspace/library-files/uv-proof-runtime-22b724c46401/archives/lean-4.24.0-linux.tar.zst",
+      "archive_bytes": 459625674,
+      "sha256": "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec",
+      "official_sha256": "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec",
+      "toolchain": "/workspace/library-files/uv-proof-runtime-22b724c46401/toolchains/lean-4.24.0-linux",
+      "compatibility_link": "/workspace/scratch/22b724c46401/tooling/lean-toolchains/leanprover--lean4---v4.24.0",
+      "lean_version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "lake_version": "Lake version 5.0.0-src+797c613 (Lean version 4.24.0)",
+      "elapsed_seconds": 32.303
+    },
+    {
+      "version": "4.32.2",
+      "official_asset": "https://github.com/leanprover/lean4/releases/download/v4.32.2/lean-4.32.2-linux.tar.zst",
+      "archive": "/workspace/library-files/uv-proof-runtime-22b724c46401/archives/lean-4.32.2-linux.tar.zst",
+      "archive_bytes": 563991635,
+      "sha256": "5f2069e6f5db73780f374ccb49ce8ea649aa20a0cebf0116816744c999ce72aa",
+      "official_sha256": "5f2069e6f5db73780f374ccb49ce8ea649aa20a0cebf0116816744c999ce72aa",
+      "toolchain": "/workspace/library-files/uv-proof-runtime-22b724c46401/toolchains/lean-4.32.2-linux",
+      "compatibility_link": "/workspace/scratch/22b724c46401/tooling/lean-toolchains/leanprover--lean4---v4.32.2",
+      "lean_version": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+      "lake_version": "Lake version 5.0.0-src+f3b06c7 (Lean version 4.32.2)",
+      "elapsed_seconds": 34.261
+    }
+  ],
+  "proof_sources_modified": false,
+  "proof_build_performed": false
+}

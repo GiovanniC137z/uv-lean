@@ -1,0 +1,10 @@
+{
+  "change": "Supplement import read-ahead hints with actual read-only sequential reads of the same import artifact paths from Lake setup JSON, using a bounded1MiB buffer. This warms file data before starting the unchanged exact compiler invocation; it does not verify or replace proofs.",
+  "old_worker_sha256": "7c240b121d3405d3c908170fa13974b8234dcfeb3303069a6748d72ebd8aa63f",
+  "new_worker_sha256": "099df8fcc58c80ea3aad6a65dfb0388e3e201d9d57d79ffc21bab8313d60e1d8",
+  "compiler_arguments_unchanged": true,
+  "maximum_compiler_processes": 1,
+  "proof_sources_modified": false,
+  "artifact_bytes_modified": false,
+  "proof_gates_unchanged": true
+}
