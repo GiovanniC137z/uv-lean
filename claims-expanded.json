@@ -12689,6 +12689,20 @@
       ]
     },
     {
+      "label": "eq:real-parameter-majorant",
+      "source_line": 13222,
+      "status": "verified",
+      "scope": "The literal additive 1+sum_j norm(ell_j)^D majorant is defined. An explicit width-independent constant is derived from the original polynomial numerator bound, fixed inverse routing and bounded external shift; the full transformed numerator times the bounded unselected product is proved dominated by that exact majorant. Its integrability follows from individual actual infrared envelopes and highest inverse moments. The real-data continuity consequence is proved under precisely the additional a.e. continuity premise, by dominated convergence. The nonempty selected index is the usual positive loop-count case; zero-loop evaluation is degenerate.",
+      "lean": [
+        "UV.selected_routing_additive_numerator_bound",
+        "UV.additiveSchwingerMajorant_complete_integrand_bound",
+        "UV.additiveSchwingerMajorant_integrable",
+        "UV.additiveSchwingerMajorant_continuous_integral"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "00a54350c85be40fdef1b02645950f06a6c3e64c86e414dbf67e477977b4b029"
+    },
+    {
       "label": "eq:uvpeB-joint-holder",
       "source_line": 13637,
       "status": "verified",
@@ -12706,6 +12720,41 @@
         "UV.signed_linear_basis_certificate_exact",
         "UV.signed_linear_affine_basis_certificate"
       ]
+    },
+    {
+      "label": "eq:dressed-WTI",
+      "source_line": 14338,
+      "status": "definition_or_hypothesis",
+      "scope": "The dressed Ward identity is a compatibility requirement on a completed vertex. Existing soft-vertex results derive consequences from that requirement rather than constructing a completion.",
+      "lean": [
+        "UV.continuous_ward_direction_diagonal"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
+    },
+    {
+      "label": "eq:completed-action",
+      "source_line": 14350,
+      "status": "definition_or_hypothesis",
+      "scope": "An invariant complete action plus a BRST-exact gauge-fixing term is the source input. The invariant BV extension is proved on the admitted common domain.",
+      "lean": [
+        "UV.continuum_bv_action_brst_invariant"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
+    },
+    {
+      "label": "eq:quadratic-vertex-hierarchy",
+      "source_line": 14369,
+      "status": "verified",
+      "scope": "The actual formal variation by s0+g*s1 is equivalent to the full coefficient recursion. The three displayed equations and the obstruction to changing only the quadratic term are derived.",
+      "lean": [
+        "UV.coupling_BRST_hierarchy_iff",
+        "UV.quadratic_vertex_hierarchy",
+        "UV.unchanged_cubic_requires_closed_quadratic_difference"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
     },
     {
       "label": "eq:spectral-obstruction",
@@ -13933,6 +13982,189 @@
       ]
     },
     {
+      "label": "eq:longitudinal-vertex",
+      "source_line": 45718,
+      "status": "verified",
+      "scope": "The full Ball-Chiu average and both divided differences are defined for arbitrary profiles A,B and a real-linear slash map. Direct contraction gives the exact Ward difference even at equal invariants; differentiability supplies the prescribed one-variable derivative limit and literal diagonal value.",
+      "lean": [
+        "UV.ballChiu_contraction_ward",
+        "UV.ballChiu_diagonal",
+        "UV.ballChiu_equal_invariant_limit"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "6832510ea45c5ae84b19810d8413caab7a7011684777f4ec6e68bb885a45fc1f"
+    },
+    {
+      "label": "eq:Ward-vertex-exact-norm",
+      "source_line": 45745,
+      "status": "verified",
+      "scope": "Actual full indexed Ward identity and Hermitian Clifford/unit-direction hypotheses derive the exact C-star operator-norm square, without assuming the radial contraction.",
+      "lean": [
+        "UV.full_ward_vertex_norm_certificates",
+        "UV.ward_vertex_exact_norm"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "6832510ea45c5ae84b19810d8413caab7a7011684777f4ec6e68bb885a45fc1f"
+    },
+    {
+      "label": "eq:Ward-vertex-growth-lower",
+      "source_line": 45753,
+      "status": "verified",
+      "scope": "Exact source reverse-triangle bound and the exclusion of a global polynomial bound for superpolynomially decreasing profiles are proved with the full compatible Ward identity.",
+      "lean": [
+        "UV.ward_vertex_growth_lower",
+        "UV.superpolynomial_profile_forbids_polynomial_vertex"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "6832510ea45c5ae84b19810d8413caab7a7011684777f4ec6e68bb885a45fc1f"
+    },
+    {
+      "label": "eq:soft-Ward-vertex",
+      "source_line": 45791,
+      "status": "verified",
+      "scope": "For every differentiable radial inverse profile A=1/F and every jointly continuous Ward-compatible indexed vertex, the directional derivative is derived and forces the exact diagonal component i*A*gamma+2*p*A_prime*(i*slash(p)+m). The proof works in an arbitrary complex normed algebra and finite Clifford index set; it is not limited to the square-root exponential profile.",
+      "lean": [
+        "UV.radialInverseSymbol_direction_hasDerivAt",
+        "UV.continuous_radial_ward_direction",
+        "UV.continuous_radial_ward_diagonal",
+        "UV.radialInverseSymbol_inverse_profile"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "0c91cc0e005b02fb4c2d5a62e434f002a95dc2bcd322902e33ba21c947abef0b"
+    },
+    {
+      "label": "eq:soft-Ward-norms",
+      "source_line": 45803,
+      "status": "verified",
+      "scope": "The actual soft vertex contraction is evaluated for radial and orthogonal unit directions. Hermitian Clifford anticommutators derive the involution identities in an arbitrary C*-algebra; the exact operator norm formulas follow. Positivity of A=1/F gives the printed unsigned transverse value.",
+      "lean": [
+        "UV.radialSoftVertex_contraction",
+        "UV.radialSoftVertex_radial_norm_sq",
+        "UV.radialSoftVertex_transverse_norm",
+        "UV.continuous_radial_ward_diagonal"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "0c91cc0e005b02fb4c2d5a62e434f002a95dc2bcd322902e33ba21c947abef0b"
+    },
+    {
+      "label": "eq:stable-half-vertex-origin-limit",
+      "source_line": 45831,
+      "status": "verified",
+      "scope": "The full indexed Ward identity for the actual M=0 inverse profile forces the exact radial contraction. Its right limit is i*slash(n)+a*m*I. Applying joint continuity to opposite unit directions gives a contradiction for a,m>0. In a C*-Clifford representation the actual contracted norm squared tends to1+a^2*m^2; the obstruction is a bounded directional discontinuity, not divergence.",
+      "lean": [
+        "UV.stableHalf_inverse_on_positive_ray",
+        "UV.stableHalf_radial_ward_value",
+        "UV.stableHalf_exp_quotient_limit",
+        "UV.stableHalf_ward_origin_limit",
+        "UV.stableHalf_ward_not_jointly_continuous",
+        "UV.stableHalf_ward_origin_norm_limit"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+    },
+    {
+      "label": "eq:QED-character-reconstruction",
+      "source_line": 45861,
+      "status": "verified",
+      "scope": "Reconstruction is proved for actual finite complex matrices with independent complete character entries. Products and traces retain one character throughout the loop; two-sided coefficient inverses give the two-sided carrier matrix inverse, and the pair of explicitly supplied Ward identities reconstructs the full one. These are mathematical consequences for the admitted completed propagator/vertex/tensor data, not existence of a completed physical gauge theory.",
+      "lean": [
+        "UV.Carrier.quotient_character_reconstruction",
+        "UV.characterMatrix_mul",
+        "UV.characterMatrix_trace",
+        "UV.characterMatrix_inverse",
+        "UV.characterMatrix_Ward"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+    },
+    {
+      "label": "eq:QED-character-Ward-identities",
+      "source_line": 45871,
+      "status": "definition_or_hypothesis",
+      "scope": "Explicit coefficient Ward premises for both completed characters; carrier linearity reconstructs them but does not derive them for an unspecified completed Lorentzian graph.",
+      "lean": [
+        "UV.Carrier.quotient_character_reconstruction"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+    },
+    {
+      "label": "eq:Pi-complete",
+      "source_line": 45885,
+      "status": "definition_or_hypothesis",
+      "scope": "Definition splitting full polarization into the bare benchmark and required completion graphs. It asserts no cancellation from bare damping alone.",
+      "lean": [],
+      "proof_project": "root",
+      "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+    },
+    {
+      "label": "eq:Pi-transverse",
+      "source_line": 45897,
+      "status": "verified",
+      "scope": "A genuine complex-valued real-bilinear tensor on Euclidean R4 is assumed covariant under all orthogonal linear isometries, with the Ward identity. Stabilizer reflections force all off-diagonal entries to zero and equate the three transverse diagonal entries; Ward removes the longitudinal entry. An actual Householder reflection transports arbitrary nonzero momentum to an axis and derives the printed (Q squared delta minus QQ) scalar(Q squared) form. Tensor symmetry and the tensor ansatz are conclusions, not assumptions.",
+      "lean": [
+        "UV.covariant_axis_off_diagonal",
+        "UV.covariant_axis_transverse_diagonal",
+        "UV.covariant_axis_tensor_classification",
+        "UV.orthogonally_covariant_transverse_tensor",
+        "UV.orthogonally_covariant_transverse_components"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+    },
+    {
+      "label": "eq:QED-reference-spectrum",
+      "source_line": 45933,
+      "status": "verified",
+      "scope": "The literal unit-vertex Lorentzian Clifford current trace is derived, including on-shell contraction -4(s+2m^2), and the transverse projection fixes -1/(3s). With the optical factor 1/2, its actual normalized two-particle measure pushforward gives the tested current density e^2/(12pi)(1+2m^2/s)beta(s), with the physical threshold. All L1 energy tests are integrable by a proved global density bound. Independently, the actual subtracted massive logarithmic reference has upper/lower boundaries and the same spectrum on the full real invariant axis, including spacelike zero imaginary part. No completed damped current or equality to an unspecified physical theory is inferred. The rest-frame formula is established for every real invariant, the physical massless cut is computed separately, and test integrability is transported back to the actual raw momentum measure.",
+      "lean": [
+        "UV.unitVertexCurrentTensor_two_particle_trace",
+        "UV.qed_axial_current_trace",
+        "UV.lorentz_transverse_scalar_contraction",
+        "UV.twoBodyAxialEnergyMeasure_density",
+        "UV.qed_axial_current_tested_spectrum",
+        "UV.qed_axial_current_energy_integrable",
+        "UV.qed_reference_phase_matches_analytic_boundary",
+        "UV.qed_reference_spectrum_all_real",
+        "UV.qed_current_rest_frame_spectrum",
+        "UV.qed_massless_current_spectrum",
+        "UV.qed_current_matches_full_analytic_spectrum",
+        "UV.qed_actual_current_test_integrable"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+    },
+    {
+      "label": "eq:QED-directed-spectrum-interface",
+      "source_line": 45947,
+      "status": "definition_or_hypothesis",
+      "scope": "Definition of transported scalar current-correlation boundary and coefficient extraction on the declared reference sheet.",
+      "lean": [
+        "UV.Carrier.directedEmbedding"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+    },
+    {
+      "label": "eq:QED-directed-reference-jump",
+      "source_line": 45954,
+      "status": "verified",
+      "scope": "The actual subtracted unit-vertex reference parameter integral has proved upper/lower boundary limits with reflection, not a prescribed imaginary part. Transport before taking the regulator limit yields the literal factor 2 eta directed-i times the actual upper imaginary coefficient; the threshold spectrum itself is also computed analytically. Independent physical phase-space normalization is tracked separately in eq:QED-reference-spectrum. The analytic boundary construction is extended to the full real invariant axis for positive mass.",
+      "lean": [
+        "UV.qed_reference_upper_boundary_tendsto",
+        "UV.qedReferenceScalar_conj",
+        "UV.qed_reference_lower_boundary_tendsto",
+        "UV.qed_reference_directed_rim_tendsto",
+        "UV.qed_reference_directed_jump",
+        "UV.qed_reference_jump_tendsto",
+        "UV.qed_reference_upper_boundary_all_real",
+        "UV.qed_reference_lower_boundary_all_real",
+        "UV.qed_reference_directed_boundary_all_real"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+    },
+    {
       "label": "eq:OQED-explicit-Ward-obstruction",
       "source_line": 46756,
       "status": "verified",
@@ -14140,6 +14372,43 @@
       ]
     },
     {
+      "label": "eq:OQED-readout-resolvent",
+      "source_line": 48318,
+      "status": "verified",
+      "scope": "A nonzero cofactor proves the full one-dimensional null-space structure and the adjugate rank-one factorization. Jacobi fixes its exact left/right normalization. The actual inverse is now proved equal to the normalized pole plus a constructed holomorphic regular part on a genuine neighbourhood.",
+      "lean": [
+        "UV.matrix_adjugate_null_factorization",
+        "UV.matrix_adjugate_normalized_nullvectors",
+        "UV.matrix_inverse_null_residue",
+        "UV.matrix_inverse_null_resolvent"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "12c9dea2256ff81a4dc53c34feeb6f2c202d88bcef5a8feeb5a37ca8e54415a8"
+    },
+    {
+      "label": "eq:OQED-observable-pole-residue",
+      "source_line": 48331,
+      "status": "verified",
+      "scope": "The actual holomorphic input/output observable now has exactly the source normalized outer product of its projected right/left null vectors. The denominator is the actual matrix derivative contraction, and vanishing endpoint contraction can eliminate the pole; the rank-one property is derived rather than assumed.",
+      "lean": [
+        "UV.matrix_observable_null_residue",
+        "UV.matrix_observable_residue_zero_of_contraction_zero"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "12c9dea2256ff81a4dc53c34feeb6f2c202d88bcef5a8feeb5a37ca8e54415a8"
+    },
+    {
+      "label": "eq:OQED-observable-residue-error",
+      "source_line": 48375,
+      "status": "verified",
+      "scope": "The companion Jordan proof project constructs the Jordan-Schoenflies filling from the source simple closed rectifiable contour. Its endpoint derives the actual observable residue error in arbitrary original compatible operator norms, with exact geometric length and strict visibility implication. No simply-connected domain certificate is supplied by the caller.",
+      "lean": [
+        "UV.observable_rectifiable_jordan_residue_error_compatible"
+      ],
+      "proof_project": "jordan",
+      "archive_section_sha256": "12c9dea2256ff81a4dc53c34feeb6f2c202d88bcef5a8feeb5a37ca8e54415a8"
+    },
+    {
       "label": "eq:OQED-mesh-contour-margin",
       "source_line": 48416,
       "status": "verified",
@@ -14211,6 +14480,30 @@
         "UV.loop_radial_gaussian_integral",
         "UV.finite_dimensional_radial_gaussian_integral"
       ]
+    },
+    {
+      "label": "eq:J-endpoint-expansion",
+      "source_line": 49554,
+      "status": "verified",
+      "scope": "New proof evaluates J(0,a)=6/a^4 and gives the exact 6,-120,2520,-60480 coefficients with explicit error <=1663200*u^4/a^12, implying the displayed endpoint asymptotic.",
+      "lean": [
+        "UV.radialEndpointIntegral_zero",
+        "UV.radialEndpointIntegral_cubic_enclosure"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "5188a5ece4b39f4e0c85b6df5225ea68f5e0eb014af97619f868b05d44f37ee6"
+    },
+    {
+      "label": "eq:J-truncation-bound",
+      "source_line": 49571,
+      "status": "verified",
+      "scope": "New proof integrates the finite exponential remainder for every N and all u>=0, giving exactly the factorial remainder constant and its alternating sign without assuming an invalid positive exponential moment in r^2.",
+      "lean": [
+        "UV.radialEndpointPolynomial_integral",
+        "UV.radialEndpointIntegral_signed_enclosure"
+      ],
+      "proof_project": "root",
+      "archive_section_sha256": "5188a5ece4b39f4e0c85b6df5225ea68f5e0eb014af97619f868b05d44f37ee6"
     }
   ]
 }
