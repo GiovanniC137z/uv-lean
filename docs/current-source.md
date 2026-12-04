@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-161 of 758 displays have an individual proof entry. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+183 of 758 displays have an individual mapping, including 151 verified, 27 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -427,7 +427,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:final-tau-majorant](../paper/current/UV.tex#L13280) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-final-tau-majorant) |
 | [eq:endpoint-measure-example](../paper/current/UV.tex#L13308) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-endpoint-measure-example) |
 | [eq:endpoint-measure-moments](../paper/current/UV.tex#L13319) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-endpoint-measure-moments) |
-| [eq:real-parameter-majorant](../paper/current/UV.tex#L13409) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-real-parameter-majorant) |
+| [eq:real-parameter-majorant](../paper/current/UV.tex#L13409) | verified · [Archive, same display](equation-coverage.md#eq-real-parameter-majorant) |
 | [eq:optimized-selected-factor](../paper/current/UV.tex#L13444) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-optimized-selected-factor) |
 | [eq:anisotropic-complete-envelope](../paper/current/UV.tex#L13453) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-anisotropic-complete-envelope) |
 | [eq:optimized-moment-budget](../paper/current/UV.tex#L13463) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-optimized-moment-budget) |
@@ -472,9 +472,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:nilpotence](../paper/current/UV.tex#L14487) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-nilpotence) |
 | [eq:kernel-inert](../paper/current/UV.tex#L14497) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-kernel-inert) |
 | [eq:background-transform](../paper/current/UV.tex#L14504) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-background-transform) |
-| [eq:dressed-WTI](../paper/current/UV.tex#L14525) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-dressed-WTI) |
-| [eq:completed-action](../paper/current/UV.tex#L14537) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-completed-action) |
-| [eq:quadratic-vertex-hierarchy](../paper/current/UV.tex#L14556) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-quadratic-vertex-hierarchy) |
+| [eq:dressed-WTI](../paper/current/UV.tex#L14525) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-dressed-WTI) |
+| [eq:completed-action](../paper/current/UV.tex#L14537) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-completed-action) |
+| [eq:quadratic-vertex-hierarchy](../paper/current/UV.tex#L14556) | verified · [Archive, same display](equation-coverage.md#eq-quadratic-vertex-hierarchy) |
 | [eq:covariant-H-action](../paper/current/UV.tex#L14576) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-covariant-H-action) |
 | [eq:hyper-gauge-fermion](../paper/current/UV.tex#L14601) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-hyper-gauge-fermion) |
 | [eq:hyper-gauge-expansion](../paper/current/UV.tex#L14609) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-hyper-gauge-expansion) |
@@ -857,19 +857,19 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:Ward-smallQ](../paper/current/UV.tex#L45895) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-smallQ) |
 | [eq:gaussian-Ward-coefficient](../paper/current/UV.tex#L45907) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-gaussian-Ward-coefficient) |
 | [eq:gaussian-Ward-violation](../paper/current/UV.tex#L45916) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-gaussian-Ward-violation) |
-| [eq:longitudinal-vertex](../paper/current/UV.tex#L45949) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-longitudinal-vertex) |
-| [eq:Ward-vertex-exact-norm](../paper/current/UV.tex#L45976) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-vertex-exact-norm) |
-| [eq:Ward-vertex-growth-lower](../paper/current/UV.tex#L45984) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-vertex-growth-lower) |
-| [eq:soft-Ward-vertex](../paper/current/UV.tex#L46022) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-soft-Ward-vertex) |
-| [eq:soft-Ward-norms](../paper/current/UV.tex#L46034) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-soft-Ward-norms) |
-| [eq:stable-half-vertex-origin-limit](../paper/current/UV.tex#L46062) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-stable-half-vertex-origin-limit) |
-| [eq:QED-character-reconstruction](../paper/current/UV.tex#L46092) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-character-reconstruction) |
-| [eq:QED-character-Ward-identities](../paper/current/UV.tex#L46102) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-character-Ward-identities) |
-| [eq:Pi-complete](../paper/current/UV.tex#L46116) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Pi-complete) |
-| [eq:Pi-transverse](../paper/current/UV.tex#L46128) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Pi-transverse) |
-| [eq:QED-reference-spectrum](../paper/current/UV.tex#L46164) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-reference-spectrum) |
-| [eq:QED-directed-spectrum-interface](../paper/current/UV.tex#L46178) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-directed-spectrum-interface) |
-| [eq:QED-directed-reference-jump](../paper/current/UV.tex#L46185) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-directed-reference-jump) |
+| [eq:longitudinal-vertex](../paper/current/UV.tex#L45949) | verified · [Archive, same display](equation-coverage.md#eq-longitudinal-vertex) |
+| [eq:Ward-vertex-exact-norm](../paper/current/UV.tex#L45976) | verified · [Archive, same display](equation-coverage.md#eq-Ward-vertex-exact-norm) |
+| [eq:Ward-vertex-growth-lower](../paper/current/UV.tex#L45984) | verified · [Archive, same display](equation-coverage.md#eq-Ward-vertex-growth-lower) |
+| [eq:soft-Ward-vertex](../paper/current/UV.tex#L46022) | verified · [Archive, same display](equation-coverage.md#eq-soft-Ward-vertex) |
+| [eq:soft-Ward-norms](../paper/current/UV.tex#L46034) | verified · [Archive, same display](equation-coverage.md#eq-soft-Ward-norms) |
+| [eq:stable-half-vertex-origin-limit](../paper/current/UV.tex#L46062) | verified · [Archive, same display](equation-coverage.md#eq-stable-half-vertex-origin-limit) |
+| [eq:QED-character-reconstruction](../paper/current/UV.tex#L46092) | verified · [Archive, same display](equation-coverage.md#eq-QED-character-reconstruction) |
+| [eq:QED-character-Ward-identities](../paper/current/UV.tex#L46102) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-QED-character-Ward-identities) |
+| [eq:Pi-complete](../paper/current/UV.tex#L46116) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-Pi-complete) |
+| [eq:Pi-transverse](../paper/current/UV.tex#L46128) | verified · [Archive, same display](equation-coverage.md#eq-Pi-transverse) |
+| [eq:QED-reference-spectrum](../paper/current/UV.tex#L46164) | verified · [Archive, same display](equation-coverage.md#eq-QED-reference-spectrum) |
+| [eq:QED-directed-spectrum-interface](../paper/current/UV.tex#L46178) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-QED-directed-spectrum-interface) |
+| [eq:QED-directed-reference-jump](../paper/current/UV.tex#L46185) | verified · [Archive, same display](equation-coverage.md#eq-QED-directed-reference-jump) |
 | [eq:OQED-source-matter](../paper/current/UV.tex#L46233) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-source-matter) |
 | [eq:OQED-source-action](../paper/current/UV.tex#L46258) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-source-action) |
 | [eq:fw-oqed-rescaling](../paper/current/UV.tex#L46286) | No separate equation mapping |
@@ -961,9 +961,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-pole-remainder-certificate](../paper/current/UV.tex#L48485) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-pole-remainder-certificate) |
 | [eq:OQED-pole-contour-moment](../paper/current/UV.tex#L48502) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-contour-moment) |
 | [eq:OQED-combined-finite-rate-error](../paper/current/UV.tex#L48530) | verified · [Archive, same display](equation-coverage.md#eq-OQED-combined-finite-rate-error) |
-| [eq:OQED-readout-resolvent](../paper/current/UV.tex#L48549) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-readout-resolvent) |
-| [eq:OQED-observable-pole-residue](../paper/current/UV.tex#L48562) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-observable-pole-residue) |
-| [eq:OQED-observable-residue-error](../paper/current/UV.tex#L48606) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-observable-residue-error) |
+| [eq:OQED-readout-resolvent](../paper/current/UV.tex#L48549) | verified · [Archive, same display](equation-coverage.md#eq-OQED-readout-resolvent) |
+| [eq:OQED-observable-pole-residue](../paper/current/UV.tex#L48562) | verified · [Archive, same display](equation-coverage.md#eq-OQED-observable-pole-residue) |
+| [eq:OQED-observable-residue-error](../paper/current/UV.tex#L48606) | verified · [Archive, same display](equation-coverage.md#eq-OQED-observable-residue-error) |
 | [eq:OQED-mesh-contour-margin](../paper/current/UV.tex#L48647) | verified · [Archive, same display](equation-coverage.md#eq-OQED-mesh-contour-margin) |
 | [eq:OQED-certified-root-count](../paper/current/UV.tex#L48664) | verified · [Archive, same display](equation-coverage.md#eq-OQED-certified-root-count) |
 | [eq:OQED-retained-complement-error](../paper/current/UV.tex#L48692) | verified · [Archive, same display](equation-coverage.md#eq-OQED-retained-complement-error) |
@@ -973,8 +973,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:Gaussian-moment-exact](../paper/current/UV.tex#L49690) | verified · [Archive, revised display](equation-coverage.md#eq-Gaussian-moment-exact) |
 | [eq:one-line-moment](../paper/current/UV.tex#L49724) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-one-line-moment) |
 | [eq:one-line-moment-bound](../paper/current/UV.tex#L49735) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-one-line-moment-bound) |
-| [eq:J-endpoint-expansion](../paper/current/UV.tex#L49818) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-J-endpoint-expansion) |
-| [eq:J-truncation-bound](../paper/current/UV.tex#L49835) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-J-truncation-bound) |
+| [eq:J-endpoint-expansion](../paper/current/UV.tex#L49818) | verified · [Archive, same display](equation-coverage.md#eq-J-endpoint-expansion) |
+| [eq:J-truncation-bound](../paper/current/UV.tex#L49835) | verified · [Archive, same display](equation-coverage.md#eq-J-truncation-bound) |
 | [eq:Ward-radial-tail](../paper/current/UV.tex#L49906) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-radial-tail) |
 | [eq:Ward-finite-cutoff](../paper/current/UV.tex#L49949) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-finite-cutoff) |
 | [eq:Ward-boundary-error](../paper/current/UV.tex#L49959) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-boundary-error) |
