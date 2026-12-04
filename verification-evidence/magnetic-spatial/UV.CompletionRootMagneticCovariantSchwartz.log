@@ -1,0 +1,3 @@
+Concrete covariant Schwartz public roots: 17
+Concrete covariant Schwartz compiled declarations: 71
+Concrete covariant Schwartz transitive axioms: [propext, Classical.choice, Quot.sound]

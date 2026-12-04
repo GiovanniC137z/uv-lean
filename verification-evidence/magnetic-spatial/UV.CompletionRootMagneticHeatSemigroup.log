@@ -1,0 +1,3 @@
+Magnetic heat-semigroup public roots: 13
+Magnetic heat-semigroup compiled declarations: 33
+Magnetic heat-semigroup transitive axioms: [propext, Classical.choice, Quot.sound]

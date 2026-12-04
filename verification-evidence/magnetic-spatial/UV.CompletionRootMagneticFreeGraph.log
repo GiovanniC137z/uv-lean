@@ -1,0 +1,3 @@
+Actual free spatial graph public roots: 14
+Actual free spatial graph compiled declarations: 57
+Actual free spatial graph transitive axioms: [propext, Classical.choice, Quot.sound]

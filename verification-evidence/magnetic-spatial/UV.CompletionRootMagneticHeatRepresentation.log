@@ -1,0 +1,3 @@
+Magnetic heat representation public roots: 6
+Magnetic heat representation compiled declarations: 25
+Magnetic heat representation transitive axioms: [propext, Classical.choice, Quot.sound]

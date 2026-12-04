@@ -1,0 +1,3 @@
+Magnetic heat-generator public roots: 5
+Magnetic heat-generator compiled declarations: 17
+Magnetic heat-generator transitive axioms: [propext, Classical.choice, Quot.sound]

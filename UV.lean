@@ -1835,3 +1835,6 @@ import UV.CompletionRootMagneticMomentumSplit
 import UV.CompletionWilsonPreparedSource
 import UV.CompletionWilsonPreparedWick
 import UV.CompletionRootMagneticDifferentialClosure
+import UV.CompletionRootMagneticBackgroundAction
+import UV.CompletionRootMagneticFreeHeat
+import UV.CompletionRootMagneticHeatRepresentation

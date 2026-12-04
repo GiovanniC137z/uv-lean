@@ -1,0 +1,3 @@
+Magnetic heat-row public roots: 7
+Magnetic heat-row compiled declarations: 27
+Magnetic heat-row transitive axioms: [propext, Classical.choice, Quot.sound]
