@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-183 of 758 displays have an individual mapping, including 152 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+188 of 758 displays have an individual mapping, including 157 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -243,7 +243,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeA-induced](../paper/current/UV.tex#L1452) | No separate equation mapping |
 | [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | No separate equation mapping |
 | [eq:uvpeA-hessian](../paper/current/UV.tex#L1521) | No separate equation mapping |
-| [eq:uvpeA-fermionic-schur](../paper/current/UV.tex#L1654) | No separate equation mapping |
+| [eq:uvpeA-fermionic-schur](../paper/current/UV.tex#L1654) | verified |
 | [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | No separate equation mapping |
 | [eq:g5I-cost](../paper/current/UV.tex#L1998) | No separate equation mapping |
 | [eq:g5I-rate](../paper/current/UV.tex#L2080) | No separate equation mapping |
@@ -275,9 +275,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeC-root-response](../paper/current/UV.tex#L4169) | verified |
 | [eq:uvpeC-gauge-heat](../paper/current/UV.tex#L4194) | verified |
 | [eq:uvpeC-mixed-heat](../paper/current/UV.tex#L4209) | No separate equation mapping |
-| [eq:uvpeC-offdiagonal](../paper/current/UV.tex#L4229) | No separate equation mapping |
-| [eq:uvpeC-displacement-cost](../paper/current/UV.tex#L4241) | No separate equation mapping |
-| [eq:uvpeC-word-cost](../paper/current/UV.tex#L4340) | No separate equation mapping |
+| [eq:uvpeC-offdiagonal](../paper/current/UV.tex#L4229) | verified |
+| [eq:uvpeC-displacement-cost](../paper/current/UV.tex#L4241) | verified |
+| [eq:uvpeC-word-cost](../paper/current/UV.tex#L4340) | verified |
 | [eq:uvpeW-hops](../paper/current/UV.tex#L4541) | No separate equation mapping |
 | [eq:uvpeW-budget](../paper/current/UV.tex#L4604) | verified |
 | [eq:uvpeW-depth](../paper/current/UV.tex#L4704) | verified |
@@ -294,7 +294,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:g5M-induced](../paper/current/UV.tex#L5580) | partial |
 | [eq:g5M-HSmarks](../paper/current/UV.tex#L5709) | No separate equation mapping |
 | [eq:g5M-sewing](../paper/current/UV.tex#L5718) | No separate equation mapping |
-| [eq:s6A-photon-ring](../paper/current/UV.tex#L5795) | No separate equation mapping |
+| [eq:s6A-photon-ring](../paper/current/UV.tex#L5795) | verified |
 | [eq:g5R-Ward-vertex](../paper/current/UV.tex#L5947) | No separate equation mapping |
 | [eq:g5M-soft-mass](../paper/current/UV.tex#L5990) | No separate equation mapping |
 | [eq:g5N-bridge](../paper/current/UV.tex#L6124) | verified |

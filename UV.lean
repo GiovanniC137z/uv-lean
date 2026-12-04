@@ -1846,3 +1846,7 @@ import UV.RoughCurvatureTwoVertexObstruction
 import UV.WilsonSoftComplexResponse
 import UV.CompletionWilsonSoftHistoryHessian
 import UV.CompletionWilsonSoftQuadraticJet
+import UV.ChargedBlockReduction
+import UV.RootVisitIntegrals
+import UV.CompletionWilsonSoftIntegratedPairing
+import UV.PhotonRingCriterion

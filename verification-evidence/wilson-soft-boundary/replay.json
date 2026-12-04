@@ -7,7 +7,7 @@
     "-DautoImplicit=false"
   ],
   "roots": [
-    "UV.CompletionWilsonSoftQuadraticJet"
+    "UV.CompletionWilsonSoftIntegratedPairing"
   ],
   "modules": {
     "UV.CompletionWilsonSoftBulkPairing": {
@@ -30,6 +30,49 @@
       "checkpoint_source_sha256": "49b40b8eea553a9bc7f92c91c4fadc54b3762df612924985d53cd69eef3bf789",
       "exit_code": 0,
       "compiler_log_sha256": "76585c3b7431fea50a9842d7af7fab3606a7f3565e73c1f79b971fcf0b33e843"
+    },
+    "UV.CompletionWilsonSoftFiniteJetCoordinates": {
+      "source_sha256": "542753af5ae40edbd3962806d5329906119da587462a07b82e009f2686413080",
+      "output_sha256": "69e0fc3dca434f88934b7896af8c4617c3e3ed5c16ad7c01dfb5d1f3619e133f",
+      "imports": {
+        "UV.CompletionWilsonSoftQuadraticJet": "e47fccdafada076168c30f9ce84cb849d46a0b285eb48ac2acaca8b56f0dc05b"
+      },
+      "checkpoint_source_sha256": "9c8520ac36947ce8c9d807439c93d5416c90d283885b83e4988a975f9c517505",
+      "exit_code": 0,
+      "compiler_log_sha256": "70ec3bed66a5c95a18e366c7f7323f6b4d3dbe43e184f3d21a3647e19ce46b44"
+    },
+    "UV.CompletionWilsonSoftNonlinearPhase": {
+      "source_sha256": "a8bec56786b9dec197a6347670786de95e92ea482070e11f4549ee16dcc27434",
+      "output_sha256": "31048727a5c43d7bdc0b91d2b701fe9405aacb25a09b7c8bfd143503ab40e256",
+      "imports": {
+        "UV.WilsonChargeFourierMarks": "ad98f372e24cbf207674c24d1b0067e198d0efa8fc5cb495af260e8edf45c942",
+        "UV.WilsonSoftClosure": "2c5059aa21a6f1ad21bb90a64718ed8c91eba54b70213e3b2c7a4be05e65c586"
+      },
+      "checkpoint_source_sha256": "bb2aa4e7c9a9533cf5e9eadcf8b64a32d1b50db623dd2cf3940d516fb47b4d12",
+      "exit_code": 0,
+      "compiler_log_sha256": "db9fc0e665a2e403fc20af61e64b5c296962f7878ac346b8d93f4ddcaea0bb1b"
+    },
+    "UV.CompletionWilsonSoftSpatialMarks": {
+      "source_sha256": "a3bffe1deb2e0ee5578e1cddd10082578264d31e16f3c9b20430c62b10c57096",
+      "output_sha256": "ce5c229e8d15b23ce6cc30cd1cd01a14daacc9df3e531db3f4e81bfa81a7bdcc",
+      "imports": {
+        "UV.CompletionWilsonSoftFiniteJetCoordinates": "69e0fc3dca434f88934b7896af8c4617c3e3ed5c16ad7c01dfb5d1f3619e133f",
+        "UV.CompletionWilsonSoftNonlinearPhase": "31048727a5c43d7bdc0b91d2b701fe9405aacb25a09b7c8bfd143503ab40e256"
+      },
+      "checkpoint_source_sha256": "fb375bee50ee7036c125dac43bd2ea4315bdd79dbd84dc7b1b2dacfb89e1b9b7",
+      "exit_code": 0,
+      "compiler_log_sha256": "a0027a3e069d427bf7343e251dbdfa587d7564ebd953c87b243c69135b9e5e11"
+    },
+    "UV.CompletionWilsonSoftIntegratedPairing": {
+      "source_sha256": "cfe2fa45e8454e339e48c53993ffca13ace1923c24a155bcd01c8df9954179c6",
+      "output_sha256": "d7913784be9860a339cecd92e5ce055dd67a45d691b29605684b7fce0aed19a7",
+      "imports": {
+        "UV.CompletionWilsonSoftSpatialMarks": "ce5c229e8d15b23ce6cc30cd1cd01a14daacc9df3e531db3f4e81bfa81a7bdcc",
+        "UV.WilsonPhotonPreparedPorts": "ddb45415959b67762a3147bc23df4a5dcfafbcc005b0785dcb30da1da08871b5"
+      },
+      "checkpoint_source_sha256": "e92fe055049b631b70a60c5cf5cf336ac84bf6a1c2a461865bbdbf32008065a8",
+      "exit_code": 0,
+      "compiler_log_sha256": "7728e6e4d880a1e7fdbc398bab8b4cfb621e6eb2c33b4367b1e86d0976c26b70"
     }
   }
 }

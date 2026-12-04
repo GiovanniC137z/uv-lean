@@ -1,0 +1,3 @@
+Wilson spatial-mark roots passed: 8
+Wilson spatial-mark namespace audit passed: 8502
+Wilson spatial-mark transitive axioms: [propext, Quot.sound, Classical.choice]

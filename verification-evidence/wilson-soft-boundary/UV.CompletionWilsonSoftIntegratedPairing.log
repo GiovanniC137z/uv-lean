@@ -1,0 +1,3 @@
+Wilson integrated connected-pair roots passed: 3
+Wilson integrated connected-pair namespace audit passed: 8542
+Wilson integrated connected-pair transitive axioms: [propext, Quot.sound, Classical.choice]

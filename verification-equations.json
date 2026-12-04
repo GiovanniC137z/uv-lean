@@ -2499,5 +2499,44 @@
   },
   "eq:J-truncation-bound": {
     "archive_section_sha256": "5188a5ece4b39f4e0c85b6df5225ea68f5e0eb014af97619f868b05d44f37ee6"
+  },
+  "eq:uvpeA-fermionic-schur": {
+    "status": "verified",
+    "scope": "At each finite regulator, for arbitrary complex retained and eliminated index sets, invertibility of H and B−EH⁻¹F suffices. The retained block of the inverse of the full matrix is (B−EH⁻¹F)⁻¹ and the full determinant is det H times det(B−EH⁻¹F), for the same background blocks.",
+    "lean": [
+      "UV.ChargedReduction.retained_inverse_and_determinant"
+    ]
+  },
+  "eq:uvpeC-offdiagonal": {
+    "status": "verified",
+    "scope": "Computes the literal one-dimensional Lebesgue Fourier integral with dξ/(2π), positive proper time, arbitrary real displacement and signed real shift. It gives exp(−ivd) exp(−d²/(4t))/√(4πt). Replacing v by −v gives the other root, including at zero displacement.",
+    "lean": [
+      "UV.RootVisits.shifted_heat_kernel"
+    ]
+  },
+  "eq:uvpeC-displacement-cost": {
+    "status": "verified",
+    "scope": "For T>0 and either sign of d≠0, the positive proper-time integrand is integrable on (0,T] and its integral is erfc(|d|/(2√T))/|d|. The proof uses the defining Gaussian-tail integral for erfc and the inverse-time substitution.",
+    "lean": [
+      "UV.RootVisits.single_displacement_cost",
+      "UV.RootVisits.inverse_time_moment"
+    ]
+  },
+  "eq:uvpeC-word-cost": {
+    "status": "verified",
+    "scope": "For m≥1 positive-time legs forming a closed normal-line word, multiply the original normalized Fourier integrals. The signed flat phases cancel, and the real heat exponent contains D²=∑ dⱼ²/λⱼ. For D>0 and T>0 the proper-time integral is absolutely convergent and equals Γ(m/2,D²/(4T))/(π^{m/2} D^m √(∏λⱼ)), including odd m and the manuscript’s normalized time partitions.",
+    "lean": [
+      "UV.RootVisits.closed_word_heat_product",
+      "UV.RootVisits.point_visit_word_cost",
+      "UV.RootVisits.closed_word_proper_time"
+    ]
+  },
+  "eq:s6A-photon-ring": {
+    "status": "verified",
+    "scope": "For each nonzero photon mode take a Hermitian quadratic vertex H and a positive semidefinite covariance D on its finite polarization space. With M=√D H √D the cyclic traces of (HD)ⁿ and Mⁿ coincide, including for singular D. Absolute summability of the polarization traces at every positive ring order is equivalent to absolute summability of the first trace and summability of the squared Hilbert–Schmidt norm. This is the signed quadratic-ring test with the polarization trace taken before the momentum sum.",
+    "lean": [
+      "UV.PhotonRings.covariance_ring_criterion",
+      "UV.PhotonRings.all_rings_iff"
+    ]
   }
 }

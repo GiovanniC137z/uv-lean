@@ -1399,10 +1399,15 @@
         "UV.WilsonSoft.soft_connected_equal_energy_transfer",
         "UV.WilsonSoft.soft_connected_boundary_contact",
         "UV.WilsonSoft.soft_physical_finite_second_jet",
-        "UV.WilsonSoft.soft_physical_second_jet_limit"
+        "UV.WilsonSoft.soft_physical_second_jet_limit",
+        "UV.WilsonSoft.soft_physical_second_coordinate_sum",
+        "UV.WilsonSoft.soft_physical_second_coefficients_independent",
+        "UV.WilsonSoft.soft_physical_coordinate_spatial",
+        "UV.WilsonSoft.soft_prepared_connected_transfer",
+        "UV.WilsonSoft.soft_prepared_connected_contact"
       ],
       "lean_projects": {},
-      "scope": "Proves the fixed-length asymptotic for the full complex mixed derivative of the negative logarithm of the actual trace-restored relative determinant at g = 1. For w ≥ 0, R ≥ 1, M = m + 4w ≥ 8(1+w), real e, lengths hᵢ in [1,2], and transverse reciprocal-lattice transfer q with qⱼ = 0 (physical momentum q/R), there is a constant depending only on w. After division by the physical volume (2πR)⁴ the modulus of the difference from −4e²whⱼ²K_R(hⱼeⱼ)/M is at most C(w)e²/M². Lean proves the absolutely summable complex remainder identity, equality with the four-dimensional Gaussian image formula at the actual displacement, and positivity and integrability of the displaced kernel. The zero-source determinant is real and positive, and a local logarithm near that value allows the mixed derivative to pass through the full-spin Fourier exhaustion. The estimate is uniform over the box radius, lengths, charge and transverse mode in the stated ranges. For w > 0 and large enough M the real part is bounded above by −c(w)e²/M, uniformly in transverse momentum, including along 1/R at fixed nonzero charge and fixed large mass. Finite and infinite determinant weights are uniformly bounded on each fixed complex bidisc over all allowed lengths, directions and modes. For any common probability law supported on the allowed length vectors, the cutoff and complex-source limit passes through the history integral. The real mixed log Hessian at nonzero transverse momentum is the average of the actual fixed-history responses under the positive normalized zero-source determinant weight. Both first source derivatives vanish at each history. For fixed sufficiently large M and nonzero e the history response times the independently averaged squared return transfer is eventually at most −c(w)e²/M along physical momentum 1/R → 0. In the joint Gaussian interval and boundary field the vacuum pairing cancels under centering, the two mixed pairings survive, and equal-energy modes supply a squared transfer. For measurable interval fields with every required L² moment, the finite-section second electric derivative of the measured Wilson determinant contains the two first marks and the contact mark and converges to its infinite-section derivative. The outstanding implication identifies the normalized order-e² boundary correction of the full varying-radius photon and charged action with the factored history response per unit volume, for the manuscript’s boundary modes and normalization.",
+      "scope": "Proves the fixed-length asymptotic for the full complex mixed derivative of the negative logarithm of the actual trace-restored relative determinant at g = 1. For w ≥ 0, R ≥ 1, M = m + 4w ≥ 8(1+w), real e, lengths hᵢ in [1,2], and transverse reciprocal-lattice transfer q with qⱼ = 0 (physical momentum q/R), there is a constant depending only on w. After division by the physical volume (2πR)⁴ the modulus of the difference from −4e²whⱼ²K_R(hⱼeⱼ)/M is at most C(w)e²/M². Lean proves the absolutely summable complex remainder identity, equality with the four-dimensional Gaussian image formula at the actual displacement, and positivity and integrability of the displaced kernel. The zero-source determinant is real and positive, and a local logarithm near that value allows the mixed derivative to pass through the full-spin Fourier exhaustion. The estimate is uniform over the box radius, lengths, charge and transverse mode in the stated ranges. For w > 0 and large enough M the real part is bounded above by −c(w)e²/M, uniformly in transverse momentum, including along 1/R at fixed nonzero charge and fixed large mass. Finite and infinite determinant weights are uniformly bounded on each fixed complex bidisc over all allowed lengths, directions and modes. For any common probability law supported on the allowed length vectors, the cutoff and complex-source limit passes through the history integral. The real mixed log Hessian at nonzero transverse momentum is the average of the actual fixed-history responses under the positive normalized zero-source determinant weight. Both first source derivatives vanish at each history. For fixed sufficiently large M and nonzero e the history response times the independently averaged squared return transfer is eventually at most −c(w)e²/M along physical momentum 1/R → 0. In the joint Gaussian interval and boundary field the vacuum pairing cancels under centering, the two mixed pairings survive, and equal-energy modes supply a squared transfer. For measurable interval fields with every required L² moment, the finite-section second electric derivative of the measured Wilson determinant contains the two first marks and the contact mark and converges to its infinite-section derivative. At each finite carrier the second electric derivative is a finite sum of products of explicit torus integrals for its first and second marks, with field-independent coefficients at zero source. For a jointly measurable Gaussian interval field on the reference torus and a bounded measurable weight on prepared geometries with the specified return law, the vacuum-subtracted pair and contact are integrable over the joint law. The transfer factors survive this integration, including coincident insertions. The outstanding implication identifies the normalized order-e² boundary correction of the full varying-radius photon and charged action with the factored history response per unit volume, for the manuscript’s boundary modes and normalization.",
       "statement_change": "new"
     },
     {
@@ -11641,6 +11646,15 @@
       ]
     },
     {
+      "label": "eq:uvpeA-fermionic-schur",
+      "source_line": 1618,
+      "status": "verified",
+      "scope": "At each finite regulator, for arbitrary complex retained and eliminated index sets, invertibility of H and B−EH⁻¹F suffices. The retained block of the inverse of the full matrix is (B−EH⁻¹F)⁻¹ and the full determinant is det H times det(B−EH⁻¹F), for the same background blocks.",
+      "lean": [
+        "UV.ChargedReduction.retained_inverse_and_determinant"
+      ]
+    },
+    {
       "label": "eq:g5I-codim",
       "source_line": 2855,
       "status": "verified",
@@ -11876,6 +11890,36 @@
       ]
     },
     {
+      "label": "eq:uvpeC-offdiagonal",
+      "source_line": 4193,
+      "status": "verified",
+      "scope": "Computes the literal one-dimensional Lebesgue Fourier integral with dξ/(2π), positive proper time, arbitrary real displacement and signed real shift. It gives exp(−ivd) exp(−d²/(4t))/√(4πt). Replacing v by −v gives the other root, including at zero displacement.",
+      "lean": [
+        "UV.RootVisits.shifted_heat_kernel"
+      ]
+    },
+    {
+      "label": "eq:uvpeC-displacement-cost",
+      "source_line": 4205,
+      "status": "verified",
+      "scope": "For T>0 and either sign of d≠0, the positive proper-time integrand is integrable on (0,T] and its integral is erfc(|d|/(2√T))/|d|. The proof uses the defining Gaussian-tail integral for erfc and the inverse-time substitution.",
+      "lean": [
+        "UV.RootVisits.single_displacement_cost",
+        "UV.RootVisits.inverse_time_moment"
+      ]
+    },
+    {
+      "label": "eq:uvpeC-word-cost",
+      "source_line": 4304,
+      "status": "verified",
+      "scope": "For m≥1 positive-time legs forming a closed normal-line word, multiply the original normalized Fourier integrals. The signed flat phases cancel, and the real heat exponent contains D²=∑ dⱼ²/λⱼ. For D>0 and T>0 the proper-time integral is absolutely convergent and equals Γ(m/2,D²/(4T))/(π^{m/2} D^m √(∏λⱼ)), including odd m and the manuscript’s normalized time partitions.",
+      "lean": [
+        "UV.RootVisits.closed_word_heat_product",
+        "UV.RootVisits.point_visit_word_cost",
+        "UV.RootVisits.closed_word_proper_time"
+      ]
+    },
+    {
       "label": "eq:uvpeW-budget",
       "source_line": 4560,
       "status": "verified",
@@ -12105,6 +12149,16 @@
         "UV.ChargedDirichlet.parent_determinant",
         "UV.ChargedDirichlet.regulator_limit",
         "UV.ChargedDirichlet.vector_vertex"
+      ]
+    },
+    {
+      "label": "eq:s6A-photon-ring",
+      "source_line": 5665,
+      "status": "verified",
+      "scope": "For each nonzero photon mode take a Hermitian quadratic vertex H and a positive semidefinite covariance D on its finite polarization space. With M=√D H √D the cyclic traces of (HD)ⁿ and Mⁿ coincide, including for singular D. Absolute summability of the polarization traces at every positive ring order is equivalent to absolute summability of the first trace and summability of the squared Hilbert–Schmidt norm. This is the signed quadratic-ring test with the polarization trace taken before the momentum sum.",
+      "lean": [
+        "UV.PhotonRings.covariance_ring_criterion",
+        "UV.PhotonRings.all_rings_iff"
       ]
     },
     {
