@@ -1808,3 +1808,4 @@ import UV.RoughCurvatureRadialReadout
 import UV.CompletionDiracParentNormalization
 import UV.CompletionDiracMaxwellDerivatives
 import UV.CompletionDiracMaxwellWick
+import UV.CompletionDiracMaxwellClosedCoefficients

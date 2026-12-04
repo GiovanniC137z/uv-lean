@@ -9,7 +9,8 @@
   "roots": [
     "UV.CompletionDiracParentNormalization",
     "UV.CompletionDiracMaxwellDerivatives",
-    "UV.CompletionDiracMaxwellWick"
+    "UV.CompletionDiracMaxwellWick",
+    "UV.CompletionDiracMaxwellClosedCoefficients"
   ],
   "modules": {
     "UV.CompletionDiracParentNormalization": {
@@ -193,6 +194,58 @@
         "UV.FiniteGaussianWick": "2e584da72edae8621cf9f60c2d54c3a9dca79c9bad0a7732caf12f93a4caf148"
       },
       "checkpoint_source_sha256": "f178ab8d4026654de6b2266f606154cf82ec35f172ab8ee680808c5dfb64303d"
+    },
+    "UV.CompletionDeterminantOrderings": {
+      "source_sha256": "c6fce6c5b797904215d8f69194b569c8067304529c297c7077c4356e4a8a432b",
+      "output_sha256": "cb1edaeff2a312a451b1f876e87fc13d970d9c31cea6c0ef073974899dc47902",
+      "imports": {},
+      "checkpoint_source_sha256": "59acde94eb386594f1feda5b9ff591dc7a8d9e6fca8d3a6b0c9d41734bb04eeb"
+    },
+    "UV.CompletionDiracMaxwellFiniteGraphs": {
+      "source_sha256": "ee1b7b76918a34a2dd94e00691a3515ccf8312bf578d2fefaab510e983927a15",
+      "output_sha256": "01eba3d447d1cd7d29f14b3a53d8bbfaf9c3581284e63a5fb0c6e2c944a0129b",
+      "imports": {
+        "UV.CompletionDiracMaxwellWick": "75ef35d6f60d2e94a816506317e07e28932ce902fdc36557b9cc722652d44387",
+        "UV.CompletionDiracMaxwellCutoff": "0a17db7251bfc5de11914606df42bbaeea0cf13952398f146589a32f93581822",
+        "UV.CompletionDeterminantOrderings": "cb1edaeff2a312a451b1f876e87fc13d970d9c31cea6c0ef073974899dc47902"
+      },
+      "checkpoint_source_sha256": "3798e4feefa44c5b243bf7b72197cac1862e82120f8c99c8c32c7d50d4a90a14"
+    },
+    "UV.ChargedDirichletRoutingCore": {
+      "source_sha256": "9952aa6f4b473b373de0e5d7f4d377df262fa9601a4deb751399168ba6aa16f9",
+      "output_sha256": "97c6f333fb1efa9ac94b64f8512b9cd6c2830ff77057ce5ee7005cab25720425",
+      "imports": {
+        "UV.ChargedDirichletRouting": "95cde8454e5ef1641bfc61eb9ab0c882e8a095eb7249bdc4a653211130084669"
+      },
+      "checkpoint_source_sha256": "e2f523e146ac4891aa648385fc54df263a7762477158112108b674721afbb1e1"
+    },
+    "UV.CompletionDiracMaxwellGraphBounds": {
+      "source_sha256": "c7e781e32fa5ba495b348b6955748f4d69bfa382f4cff63e3648f6b6361663b8",
+      "output_sha256": "284668803a88d8bff68d37c5e9baf2b5355a5c6ad037147f9b789085513a1800",
+      "imports": {
+        "UV.CompletionDiracMaxwellFiniteGraphs": "01eba3d447d1cd7d29f14b3a53d8bbfaf9c3581284e63a5fb0c6e2c944a0129b",
+        "UV.ChargedDirichletRoutingCore": "97c6f333fb1efa9ac94b64f8512b9cd6c2830ff77057ce5ee7005cab25720425"
+      },
+      "checkpoint_source_sha256": "fe65aa6710193d865a1fe0d916835d87c7d7acd65a0bdbe3de2e188d1ddf56a4"
+    },
+    "UV.CompletionDiracMaxwellParent": {
+      "source_sha256": "218eb2062bf5be1fe9ae49551cc111488305d8dff3349cd8184b03af0336f70e",
+      "output_sha256": "f0efdb6083a4cae68ac32ecf30442576de0be3f44cacc4184bc4801647135265",
+      "imports": {
+        "UV.CompletionDiracParentNormalization": "7996aa4a203d7963e528b7062327b86482647a29cb71a5029b0fb6c424009c7b",
+        "UV.CompletionDiracMaxwellCutoff": "0a17db7251bfc5de11914606df42bbaeea0cf13952398f146589a32f93581822"
+      },
+      "checkpoint_source_sha256": "895db49eca21298a3a1abe1dfd1a29f4da3967a72622b49aeb7e874d7a1d2c33"
+    },
+    "UV.CompletionDiracMaxwellClosedCoefficients": {
+      "source_sha256": "94f44f2afd6c1083b0b9a462e436d54273cafde44e0d886d113a4a09bca1a2dd",
+      "output_sha256": "8b995dcaec712d3144fbb1ead7b878a2fda6b0354debf8c416002b7d6b952d20",
+      "imports": {
+        "UV.CompletionDiracMaxwellDerivatives": "9fc06f2436e00e4f43d6fb40214376251280967f7980e2c5ba2b97118d33d543",
+        "UV.CompletionDiracMaxwellGraphBounds": "284668803a88d8bff68d37c5e9baf2b5355a5c6ad037147f9b789085513a1800",
+        "UV.CompletionDiracMaxwellParent": "f0efdb6083a4cae68ac32ecf30442576de0be3f44cacc4184bc4801647135265"
+      },
+      "checkpoint_source_sha256": "d3e12893662513ae49247c0b376cc61f0349fec35b45c237efc82420f1223e95"
     }
   }
 }
