@@ -744,7 +744,7 @@
       "title_tex": "An unsuppressed transverse gauge response",
       "source_line": 4124,
       "statement_tex": "In background Feynman gauge the complete root-pair contribution to\nthe bare one-loop background action, per unit four-volume on the\nUV proper-time interval $\\varepsilon<t<T$, satisfies\n\\begin{equation}\n [B^2]\\bigl(\\Gamma^{(1)}(B)-\\Gamma^{(1)}(0)\\bigr)\n =-\\frac{7}{2(4\\pi)^2}\n \\int_\\varepsilon^T e^{-tv^2}\\frac{\\dd t}{t}.\n \\label{eq:uvpeC-root-response}\n\\end{equation}\nThe divergence persists for any fixed $v$ even after the normal\npolarization and Faddeev--Popov ghost have been included.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.RootMagnetic.landau_level_sum",
         "UV.RootMagnetic.root_spin_ghost_trace",
@@ -780,10 +780,23 @@
         "UV.RootMagneticHeatGenerator.heat_generator_literal_graph",
         "UV.RootMagneticFreeHeat.free_heat_generator_literal_graph",
         "UV.RootMagneticHeatRows.spectralRow_norm_square",
-        "UV.RootMagneticHeatRepresentation.spatialHeat_half_row_ae"
+        "UV.RootMagneticHeatRepresentation.spatialHeat_half_row_ae",
+        "UV.RootMagneticLocalTrace.magnetic_local_heat_trace_all_bases",
+        "UV.RootMagneticFreeTrace.free_local_heat_trace",
+        "UV.RootMagneticSpinTrace.vector_local_heat_trace_all_bases",
+        "UV.RootMagneticSpinTrace.free_vector_local_heat_trace",
+        "UV.RootMagneticVectorClosure.vector_heat_generator_literal_graph",
+        "UV.RootMagneticSourceIdentification.fourCoordinates_volume",
+        "UV.RootMagneticSourceIdentification.coordinateUnitary_localProjection",
+        "UV.RootMagneticSourceIdentification.magneticDifferential_schwartz_chart",
+        "UV.RootMagneticSourceIdentification.rootCartanSpin_source_entries",
+        "UV.RootMagneticSourceIdentification.concrete_hessian_scalar_spin",
+        "UV.RootMagneticSourceIdentification.magneticTestScalar_normal_sign",
+        "UV.RootMagneticSourceIdentification.common_region_root_heat_formula",
+        "UV.RootMagneticSourceIdentification.source_root_action_response"
       ],
       "lean_projects": {},
-      "scope": "Starting from the specified scalar Landau levels, their area degeneracy, the two spin shifts, three zero shifts, and root/ghost statistics, Lean sums the heat trace and derives the stated negative quadratic coefficient of the finite-interval proper-time integral. The coefficient persists for every fixed real v. Lean bounds log(T/ε) minus the integrated proper-time cost between zero and (T−ε)v². The five-component Yang–Mills plus background gauge-fixing Hessian, Cartan-root polarization frame and heat trace, and area degeneracy of normalized shifted Landau fibers are derived. The Hermite-Gaussian modes solve the actual oscillator differential equation. The normalized Hermite–Gaussian modes form a complete orthonormal basis of the actual Lebesgue fiber. An unbounded self-adjoint operator on its maximal spectral graph agrees with the Landau differential expression on every smooth compactly supported test. Tonelli on the full positive fiber diagonal gives the normalized heat density after integration of the conserved transverse wave number. The physical Fourier transform uses the momentum measure dk/(2π)^d. The actual product-space Landau transform is unitary and transports the maximal real spectral multiplier to a self-adjoint spatial operator. Lean identifies its graph coefficientwise, proves the spectral cutoff core, and computes the split momentum diagonal integral. For each nonzero magnetic field the literal scalar covariant differential expression on the explicit smooth Landau core has graph closure equal to that self-adjoint spatial operator. The derivatives act along the physical unit coordinate directions, and the inverse transform uses the same momentum normalization. The second variation of the background-subtracted action on Schwartz tests gives the concrete Feynman-gauge Hessian. The scalar magnetic and free heat semigroups have right generators equal to the negatives of the corresponding closed differential operators. The magnetic half-time integral represents that semigroup on every spatial L² input almost everywhere, and its row has the predicted squared norm at every spatial point. Computing the localized traces of the full vector and ghost operators on the same region and taking the free-subtracted response remain open.",
+      "scope": "For the r-independent SU(2) Cartan background per unit normal length, the second variation of the concrete gauge-fixed curvature action on Schwartz tests gives the five-component Hessian. Its scalar differential expression in physical coordinates and its spin matrix entries agree with the Landau-gauge operator. On the explicit finite-Hermite and smooth compact-momentum core, the kernel checks identify the graph closures with the magnetic scalar and vector heat generators. The free heat generator uses the four-dimensional Laplacian with mass squared v². Lean computes the localized traces of these operators and forms the two charged-root contributions with vector weight 1/2 and scalar ghost weight −1. A measure-preserving coordinate chart makes the magnetic and free subtractions use the same finite region of positive four-volume. For any real v and 0 < ε < T the quadratic response per unit volume is −7/[2(4π)²] times the integral of exp(−tv²)/t from ε to T. The proper-time integral diverges logarithmically as ε decreases to zero. This statement uses the real Euclidean background and the proper-time convention specified in the source.",
       "statement_change": "new"
     },
     {
@@ -1479,10 +1492,14 @@
         "UV.ChargedBridge.friedrichs_test_graph",
         "UV.ChargedBridge.friedrichs_green_weak_iff",
         "UV.ChargedBridge.charged_complex_mode_density",
-        "UV.CollarEigenmode.lowest_positive_mode"
+        "UV.CollarEigenmode.lowest_positive_mode",
+        "UV.ChargedReturn.jointMeasure_duration_marginal",
+        "UV.ChargedReturn.normalizedJoint_duration_marginal",
+        "UV.ChargedReturn.normalizedJoint_probability",
+        "UV.ChargedReturn.normalizedJoint_inverse_moment"
       ],
       "lean_projects": {},
-      "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. The Green kernel is positivity improving, so a normalized bottom mode is strictly positive at every interior radius. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. For the real radial components the quartic metric form is conjugate on the full smooth test core to the singular Schrödinger form. The actual closure of this test graph is the spectral square-root graph, and its weak solution operator is the explicit Green inverse. The real modes lift to a complete complex Hilbert basis in each signed angular sector with the same pointwise radial densities almost everywhere. Identification of all physical graph and magnetic insertions remains open.",
+      "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. The Green kernel is positivity improving, so a normalized bottom mode is strictly positive at every interior radius. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. For the real radial components the quartic metric form is conjugate on the full smooth test core to the singular Schrödinger form. The actual closure of this test graph is the spectral square-root graph, and its weak solution operator is the explicit Green inverse. The real modes lift to a complete complex Hilbert basis in each signed angular sector with the same pointwise radial densities almost everywhere. For a probability preparation supported at positive radius ≤ 1 with all inverse radial moments, the two Gaussian transitions define one normalized joint law on the preparation variable and duration. Its duration marginal agrees with the source return law, and every inverse duration moment is finite before the preparation variable is integrated out. Identification of all physical graph and magnetic insertions remains open.",
       "statement_change": "new"
     },
     {
@@ -11795,23 +11812,25 @@
       "label": "eq:uvpeC-root-response",
       "source_line": 4133,
       "status": "verified",
-      "scope": "For the stated root-pair spectral data, extracting the B² coefficient after integration on 0<ε<t<T gives exactly −7/[2(4π)²] times the proper-time integral. Lean proves nonintegrability at zero for every real v and bounds log(T/ε) minus the cost between 0 and (T−ε)v². The parent result separately tracks the background-operator derivation.",
+      "scope": "For the constructed vector and ghost heat operators in the common physical region, the B² response after integration on 0 < ε < T is exactly −7/[2(4π)²] times the proper-time integral. For each real v the integral diverges at zero, and the difference from log(T/ε) lies between 0 and (T−ε)v².",
       "lean": [
         "UV.RootMagnetic.root_level_action_response",
         "UV.RootMagnetic.root_proper_time_not_integrable",
-        "UV.RootMagnetic.root_proper_time_log_bounds"
+        "UV.RootMagnetic.root_proper_time_log_bounds",
+        "UV.RootMagneticSourceIdentification.source_root_action_response"
       ]
     },
     {
       "label": "eq:uvpeC-gauge-heat",
       "source_line": 4158,
       "status": "verified",
-      "scope": "For the supplied Landau spectrum and spin spectrum of the two charged roots, the geometric series and the statistical trace of the two shifted and three unshifted polarizations and the ghost give the displayed finite-time heat difference. The continuously normalized zero-field value is included.",
+      "scope": "The sum of both charged roots with five polarizations and a scalar ghost, minus the free contribution, gives the displayed heat density at every positive proper time. The proof takes the localized traces over the same measurable physical region of finite positive volume.",
       "lean": [
         "UV.RootMagnetic.landau_level_sum",
         "UV.RootMagnetic.root_spin_ghost_trace",
         "UV.RootMagnetic.root_landau_heat_difference",
-        "UV.RootMagnetic.root_heat_quadratic_coefficient"
+        "UV.RootMagnetic.root_heat_quadratic_coefficient",
+        "UV.RootMagneticSourceIdentification.common_region_root_heat_formula"
       ]
     },
     {

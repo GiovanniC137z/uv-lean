@@ -25,7 +25,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:uv-network-phase](../paper/current/UV.tex#L3709) | verified |
 | [thm:uvpeC-curvature](../paper/current/UV.tex#L3961) | verified |
 | [cor:uvpeC-coupling](../paper/current/UV.tex#L4090) | verified |
-| [prop:uvpeC-root](../paper/current/UV.tex#L4161) | partial |
+| [prop:uvpeC-root](../paper/current/UV.tex#L4161) | verified |
 | [prop:geometry-marked-root-sewing](../paper/current/UV.tex#L4431) | partial |
 | [thm:uvpeW-sewing](../paper/current/UV.tex#L4597) | partial |
 | [cor:uvpeW-sharp-depth](../paper/current/UV.tex#L4722) | partial |

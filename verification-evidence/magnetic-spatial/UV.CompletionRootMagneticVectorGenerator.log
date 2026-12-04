@@ -1,0 +1,3 @@
+Actual vector generator public roots: 17
+Actual vector generator compiled declarations: 26
+Actual vector generator transitive axioms: [propext, Quot.sound, Classical.choice]

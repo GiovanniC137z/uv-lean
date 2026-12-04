@@ -1,0 +1,3 @@
+Joint return moment roots passed: 8
+Joint return moment namespace audit passed: 29
+Joint return moment transitive axioms: [propext, Classical.choice, Quot.sound]

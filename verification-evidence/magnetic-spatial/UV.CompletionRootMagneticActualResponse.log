@@ -1,0 +1,3 @@
+Actual root-pair response public roots: 7
+Actual root-pair response compiled declarations: 26
+Actual root-pair response transitive axioms: [propext, Classical.choice, Quot.sound]

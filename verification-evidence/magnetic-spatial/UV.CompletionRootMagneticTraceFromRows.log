@@ -1,0 +1,3 @@
+Represented local-trace assembly public roots: 3
+Represented local-trace assembly compiled declarations: 4
+Represented local-trace assembly transitive axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+Magnetic source-identification public roots: 17
+Magnetic source-identification compiled declarations: 35
+Magnetic source-identification transitive axioms: [propext, Classical.choice, Quot.sound]

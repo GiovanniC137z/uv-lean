@@ -1,0 +1,3 @@
+Literal vector graph-closure public roots: 7
+Literal vector graph-closure compiled declarations: 24
+Literal vector graph-closure transitive axioms: [propext, Classical.choice, Quot.sound]

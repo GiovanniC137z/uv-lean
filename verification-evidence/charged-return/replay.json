@@ -1,0 +1,34 @@
+{
+  "checkpoint_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "lean": "leanprover/lean4:v4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false"
+  ],
+  "roots": [
+    "UV.CompletionChargedReturnMoments"
+  ],
+  "modules": {
+    "UV.CompletionChargedReturnJoint": {
+      "source_sha256": "b8ca614064b6af3d378e0899be3a946315bb8d11c5d10106fad468a66d0b5590",
+      "output_sha256": "647d5ae681bbffbcb643922348d168f95899561e95a3047fca490331eeafc3f6",
+      "imports": {
+        "UV.ChargedBridgeWilson": "16d691505d33868cedba73ea99715c6d406bc9cdcf0a5dae930aff1d6e4c8d34"
+      },
+      "checkpoint_source_sha256": "8052954e42a9d4e386d74432a64a440c2abd41fa88d18dff5fbd9ba86184aa8b",
+      "exit_code": 0,
+      "compiler_log_sha256": "39ca3554e7b6c9cb41b505cbdf4c972e82916ea91261276a8654f714d049919b"
+    },
+    "UV.CompletionChargedReturnMoments": {
+      "source_sha256": "23e149a550aba01079765f4272ec8af8a051ae33072d5f62ac8ee22afe2e11ba",
+      "output_sha256": "7d250d19184e03bdae02ab1ff87c0481b5469e687a48fb1566d0b5be66849528",
+      "imports": {
+        "UV.CompletionChargedReturnJoint": "647d5ae681bbffbcb643922348d168f95899561e95a3047fca490331eeafc3f6"
+      },
+      "checkpoint_source_sha256": "f302d949a4e3365318a11e1f2e0ab43d9b098091126248319cca99d77ea0bdd0",
+      "exit_code": 0,
+      "compiler_log_sha256": "a5dbbeb01f9049226771e792acb2debabfbc977fa8ea989ce898a8924741cfd1"
+    }
+  }
+}

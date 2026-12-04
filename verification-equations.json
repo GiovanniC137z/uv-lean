@@ -841,21 +841,23 @@
   },
   "eq:uvpeC-gauge-heat": {
     "status": "verified",
-    "scope": "For the supplied Landau spectrum and spin spectrum of the two charged roots, the geometric series and the statistical trace of the two shifted and three unshifted polarizations and the ghost give the displayed finite-time heat difference. The continuously normalized zero-field value is included.",
+    "scope": "The sum of both charged roots with five polarizations and a scalar ghost, minus the free contribution, gives the displayed heat density at every positive proper time. The proof takes the localized traces over the same measurable physical region of finite positive volume.",
     "lean": [
       "UV.RootMagnetic.landau_level_sum",
       "UV.RootMagnetic.root_spin_ghost_trace",
       "UV.RootMagnetic.root_landau_heat_difference",
-      "UV.RootMagnetic.root_heat_quadratic_coefficient"
+      "UV.RootMagnetic.root_heat_quadratic_coefficient",
+      "UV.RootMagneticSourceIdentification.common_region_root_heat_formula"
     ]
   },
   "eq:uvpeC-root-response": {
     "status": "verified",
-    "scope": "For the stated root-pair spectral data, extracting the B² coefficient after integration on 0<ε<t<T gives exactly −7/[2(4π)²] times the proper-time integral. Lean proves nonintegrability at zero for every real v and bounds log(T/ε) minus the cost between 0 and (T−ε)v². The parent result separately tracks the background-operator derivation.",
+    "scope": "For the constructed vector and ghost heat operators in the common physical region, the B² response after integration on 0 < ε < T is exactly −7/[2(4π)²] times the proper-time integral. For each real v the integral diverges at zero, and the difference from log(T/ε) lies between 0 and (T−ε)v².",
     "lean": [
       "UV.RootMagnetic.root_level_action_response",
       "UV.RootMagnetic.root_proper_time_not_integrable",
-      "UV.RootMagnetic.root_proper_time_log_bounds"
+      "UV.RootMagnetic.root_proper_time_log_bounds",
+      "UV.RootMagneticSourceIdentification.source_root_action_response"
     ]
   },
   "eq:cut-directed-coefficient-extraction": {

@@ -1,0 +1,9 @@
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Actual Cartan spin trace public roots: 17
+Actual Cartan spin trace compiled declarations: 38
+Actual Cartan spin trace transitive axioms: [Quot.sound, propext, Classical.choice]

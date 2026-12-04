@@ -1,0 +1,3 @@
+Actual free local heat-trace public roots: 10
+Actual free local heat-trace compiled declarations: 33
+Actual free local heat-trace transitive axioms: [propext, Classical.choice, Quot.sound]

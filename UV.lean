@@ -1838,3 +1838,5 @@ import UV.CompletionRootMagneticDifferentialClosure
 import UV.CompletionRootMagneticBackgroundAction
 import UV.CompletionRootMagneticFreeHeat
 import UV.CompletionRootMagneticHeatRepresentation
+import UV.CompletionRootMagneticSourceIdentification
+import UV.CompletionChargedReturnMoments

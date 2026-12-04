@@ -1,0 +1,3 @@
+Finite Hilbert block public roots: 14
+Finite Hilbert block compiled declarations: 28
+Finite Hilbert block transitive axioms: [propext, Quot.sound, Classical.choice]
