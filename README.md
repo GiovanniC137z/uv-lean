@@ -50,7 +50,7 @@ lake exe cache get
 bash scripts/verify_all.sh
 ```
 
-The script builds and audits both projects, checks the manuscript inventories, and resolves equation and display references in their pinned Lean environments. After these checks, `python3 scripts/completeness.py --edition archived` lists the four unresolved archived findings and the two overlapping displays. `bash scripts/verify_all.sh --require-complete` additionally requires the tracked scope of both editions to be closed. Expanded equations without individual mappings are listed separately.
+The script builds and audits both projects, checks the manuscript inventories, and resolves equation and display references in their pinned Lean environments. After these checks, `python3 scripts/completeness.py --edition archived` lists the four unresolved archived findings and the two overlapping displays. `bash scripts/verify_all.sh --require-complete` additionally requires the tracked scope of both editions to be closed. Its report lists the verified count, claims awaiting a verdict, and original statements disproved by a cited Lean counterexample for each edition. A disproved statement has a verdict and continues to block an affirmative proof of the original text. Expanded equations without individual mappings are listed separately.
 
 The root toolchain supports its public cache mirror with `USE_FRO_CACHE=1 lake exe cache get`. The companion uses its pinned newer cache client. Cache downloads are optional; compilation from source is also possible.
 

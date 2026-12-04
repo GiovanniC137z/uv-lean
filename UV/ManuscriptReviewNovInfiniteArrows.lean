@@ -159,4 +159,14 @@ theorem section_determinants_vanish :
       (fun i _ => pow_nonneg (sub_nonneg.mpr (unit (i : Fin N))) _)
       (fun i _ => shell (i : Fin N))
 
+/-- The weight-one self-arrows meet the one-slot cycle and smallness hypotheses.
+Their sum violates the trace-class requirement at the very first Schur pivot. -/
+theorem visit_cycle_counterexample (ι : Type*) :
+    (∀ n, NuclearCost (Fin (2 ^ n)) (arrow n) (1 / 4)) ∧
+    HasSum arrow total ∧ (∑' n, ‖arrow n‖) < 1 ∧ IsUnit (1 - total) ∧
+    (∀ K : ℝ, ¬ NuclearCost ι total K) ∧
+    Tendsto (fun N => (sectionPivot N).det) atTop (𝓝 0) :=
+  ⟨arrow_nuclear, sum_arrows, chart_small, pivot_invertible,
+    total_not_nuclear ι, section_determinants_vanish⟩
+
 end UV.CountableVisitArrows
