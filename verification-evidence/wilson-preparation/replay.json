@@ -1,0 +1,47 @@
+{
+  "checkpoint_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "lean": "leanprover/lean4:v4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false"
+  ],
+  "roots": [
+    "UV.CompletionWilsonPreparedSource",
+    "UV.CompletionWilsonPreparedWick"
+  ],
+  "modules": {
+    "UV.CompletionWilsonPreparedMoments": {
+      "source_sha256": "efa0b843435b977a355e928adf26716ea6d292d1e02d7b365e0983828af2891c",
+      "output_sha256": "07f2066e86142963a24dd2086b86cc43601dde3e81316b2870c0d05b00e6b5c9",
+      "imports": {
+        "UV.WilsonPhotonSpatialMarks": "0009f66e27f887616318f141380a292ee8e7abc93ee9d326c33cacf062c04f17"
+      },
+      "checkpoint_source_sha256": "2505bd2582f0da6909fbc5bc254349d5be962d8c95711b216529380cc000b1c0",
+      "exit_code": 0,
+      "compiler_log_sha256": "82e9c2e4d308a1b24e04daa21bedd736b7e9bdb7945a56799fe696dacb66d091"
+    },
+    "UV.CompletionWilsonPreparedSource": {
+      "source_sha256": "26b649f2d99cbefe04c1dc18f137bf344bdd0d8aabd476237b64cc046308a550",
+      "output_sha256": "8c73733591977f3f2dd5051057852b9ba6f18c52af578f178f4fecf36ef4dfde",
+      "imports": {
+        "UV.CompletionWilsonPreparedMoments": "07f2066e86142963a24dd2086b86cc43601dde3e81316b2870c0d05b00e6b5c9",
+        "UV.WilsonChargeVacuumCoefficients": "9d8bbc2a35c69a941b4a79e1a27fdc0792c452bfa9a010118bf6598c14c1581f"
+      },
+      "checkpoint_source_sha256": "26b649f2d99cbefe04c1dc18f137bf344bdd0d8aabd476237b64cc046308a550",
+      "exit_code": 0,
+      "compiler_log_sha256": "7bf38035147fcfe717807659f3b67ea696687345e2e56d59a8eb737e8fa33288"
+    },
+    "UV.CompletionWilsonPreparedWick": {
+      "source_sha256": "3ef5bd6d45f2a4eb4e12cee180674f8022dcfb4b12f7a3222059510c4329c5cd",
+      "output_sha256": "253ba6fe5906dcc05c6f4a8e427fcc41cb1bead93e3f167cc19909f49123d255",
+      "imports": {
+        "UV.CompletionWilsonPreparedMoments": "07f2066e86142963a24dd2086b86cc43601dde3e81316b2870c0d05b00e6b5c9",
+        "UV.WilsonChargeSpinWick": "25076fc9b8bf4cfeb95ef81c38771de3a7c6faded5b07b400b15e2d8b4fd5956"
+      },
+      "checkpoint_source_sha256": "0c2abb31a627b50e803ac6047740128b8c0c57b65136f5e795e3557e70cb8628",
+      "exit_code": 0,
+      "compiler_log_sha256": "54a7fd97761890b6a8c22887e6eb8de6e78a6d7386ad71f13ab58f0ea2e7b52a"
+    }
+  }
+}

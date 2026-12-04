@@ -1,0 +1,3 @@
+Literal Landau core-representative public roots: 10
+Literal Landau core-representative compiled declarations: 26
+Literal Landau core-representative transitive axioms: [propext, Classical.choice, Quot.sound]

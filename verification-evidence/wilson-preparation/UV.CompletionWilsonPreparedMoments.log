@@ -1,0 +1,3 @@
+Prepared Wilson moment roots passed: 3
+Prepared Wilson moment namespace audit passed: 7808
+Prepared Wilson moment transitive axioms: [propext, Quot.sound, Classical.choice]

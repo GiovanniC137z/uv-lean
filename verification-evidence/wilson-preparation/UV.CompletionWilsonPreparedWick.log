@@ -1,0 +1,3 @@
+Prepared Wilson Wick roots passed: 7
+Prepared Wilson Wick namespace audit passed: 8555
+Prepared Wilson Wick transitive axioms: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,3 @@
+Actual spatial Landau-transform public roots: 11
+Actual spatial Landau-transform compiled declarations: 49
+Actual spatial Landau-transform transitive axioms: [propext, Classical.choice, Quot.sound]

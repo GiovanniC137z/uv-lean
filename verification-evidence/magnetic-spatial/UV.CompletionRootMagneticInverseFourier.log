@@ -1,0 +1,3 @@
+Normalized inverse Fourier public roots: 7
+Normalized inverse Fourier compiled declarations: 31
+Normalized inverse Fourier transitive axioms: [propext, Classical.choice, Quot.sound]

@@ -1832,3 +1832,6 @@ import UV.RecoveredCurvatureDiracEndpoint
 import UV.CompletionCurvaturePreparedSource
 import UV.CompletionRootMagneticGraphCoreCriterion
 import UV.CompletionRootMagneticMomentumSplit
+import UV.CompletionWilsonPreparedSource
+import UV.CompletionWilsonPreparedWick
+import UV.CompletionRootMagneticDifferentialClosure

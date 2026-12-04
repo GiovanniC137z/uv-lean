@@ -1,0 +1,3 @@
+Schwartz Plancherel public roots: 5
+Schwartz Plancherel compiled declarations: 8
+Schwartz Plancherel transitive axioms: [propext, Classical.choice, Quot.sound]

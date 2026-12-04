@@ -1,0 +1,3 @@
+Compact-smooth Landau graph-core public roots: 12
+Compact-smooth Landau graph-core compiled declarations: 43
+Compact-smooth Landau graph-core transitive axioms: [propext, Classical.choice, Quot.sound]

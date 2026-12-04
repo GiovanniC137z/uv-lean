@@ -1,0 +1,3 @@
+Compact-momentum differentiation public roots: 2
+Compact-momentum differentiation compiled declarations: 3
+Compact-momentum differentiation transitive axioms: [propext, Classical.choice, Quot.sound]

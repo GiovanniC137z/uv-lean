@@ -1,0 +1,3 @@
+Product L2 transport public roots: 17
+Product L2 transport compiled declarations: 30
+Product L2 transport transitive axioms: [propext, Classical.choice, Quot.sound]

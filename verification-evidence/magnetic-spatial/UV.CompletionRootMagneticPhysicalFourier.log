@@ -1,0 +1,3 @@
+Physical Fourier normalization public roots: 8
+Physical Fourier normalization compiled declarations: 44
+Physical Fourier normalization transitive axioms: [propext, Classical.choice, Quot.sound]
