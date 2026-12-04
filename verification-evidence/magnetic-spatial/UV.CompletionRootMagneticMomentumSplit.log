@@ -1,0 +1,3 @@
+Magnetic physical momentum split public roots: 8
+Magnetic physical momentum split compiled declarations: 12
+Magnetic physical momentum split transitive axioms: [propext, Classical.choice, Quot.sound]

@@ -1830,3 +1830,5 @@ import UV.CompletionDiracArrowGaussian
 import UV.CompletionWeightedRadialMoments
 import UV.RecoveredCurvatureDiracEndpoint
 import UV.CompletionCurvaturePreparedSource
+import UV.CompletionRootMagneticGraphCoreCriterion
+import UV.CompletionRootMagneticMomentumSplit

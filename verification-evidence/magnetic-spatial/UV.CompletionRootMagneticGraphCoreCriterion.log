@@ -1,0 +1,3 @@
+Real-multiplier graph-core public roots: 3
+Real-multiplier graph-core compiled declarations: 12
+Real-multiplier graph-core transitive axioms: [propext, Classical.choice, Quot.sound]

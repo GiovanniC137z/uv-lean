@@ -1,0 +1,83 @@
+{
+  "checkpoint_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "lean": "leanprover/lean4:v4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false"
+  ],
+  "roots": [
+    "UV.CompletionRootMagneticGraphCoreCriterion",
+    "UV.CompletionRootMagneticMomentumSplit"
+  ],
+  "modules": {
+    "UV.CompletionRootMagneticProductL2": {
+      "source_sha256": "8c582ccc690d129c6a8c13518f7f4663fd60a4ea307855e873a965876fb769ad",
+      "output_sha256": "b6c97e6c72cae41ec2ffcfd3d37446bd52226c3da69eef80dd24f6078256ed7f",
+      "imports": {
+        "UV.ContinueOpeningGramTransport": "4990f09a66ed553256a09112e70d3d197ab7dffe2dfad5b4bb7689922beacd2d"
+      },
+      "checkpoint_source_sha256": "ba788e5d2c63d7e3a99ac1c77f48b325043c513f7af2a617cbbd9c39bfddb82f"
+    },
+    "UV.CompletionRootMagneticPlancherel": {
+      "source_sha256": "96495521bbe83b3578cc2a056d05347ce46503836a75ae6a39012975b47c0afe",
+      "output_sha256": "f7f12964dbf15c1dab68ee0f0b3c8c7bdbc9b5fb0d937eb3332801241323180d",
+      "imports": {},
+      "checkpoint_source_sha256": "0316bf9d2ad48616281e7d89cbc068418550a98422f3827a2c76ebe64a6c4460"
+    },
+    "UV.CompletionRootMagneticL2Fourier": {
+      "source_sha256": "163355affa2a0f81dbfb437d57aa90597246201c975276ae34d8e76a03a76312",
+      "output_sha256": "baa18361dd051d7e7430bfe3d6d315836c646db69b1bcf65b27ce5b728945c8e",
+      "imports": {
+        "UV.CompletionRootMagneticPlancherel": "f7f12964dbf15c1dab68ee0f0b3c8c7bdbc9b5fb0d937eb3332801241323180d",
+        "UV.ContinueOpeningGramTransport": "4990f09a66ed553256a09112e70d3d197ab7dffe2dfad5b4bb7689922beacd2d"
+      },
+      "checkpoint_source_sha256": "cbdb6508748af80c17dc3082379338a5a1f13c8be02c1338e624380daaf128a0"
+    },
+    "UV.CompletionRootMagneticPhysicalFourier": {
+      "source_sha256": "4b06933de474ca6249f35167913bfa2082970cd5f5cbd7162e0192be4b824d56",
+      "output_sha256": "c1f094a41bdadf430c7e065e7e676cac1098c1c7698e60fa69ddbb09d0b3dbca",
+      "imports": {
+        "UV.CompletionRootMagneticL2Fourier": "baa18361dd051d7e7430bfe3d6d315836c646db69b1bcf65b27ce5b728945c8e"
+      },
+      "checkpoint_source_sha256": "a102aff3a83747030809829d5092138e67318f164b4e6fb2dec905ff16cf5619"
+    },
+    "UV.CompletionRootMagneticLandauTransform": {
+      "source_sha256": "a6baeee2aa0590dffe709d1ae222d2458c66984b7ce469f07083e82c1dcb208b",
+      "output_sha256": "5308a6d867715fcf162ad09f4c921098651b82b143e8ed7ae755a24ed1068a88",
+      "imports": {
+        "UV.CompletionRootMagneticProductL2": "b6c97e6c72cae41ec2ffcfd3d37446bd52226c3da69eef80dd24f6078256ed7f",
+        "UV.CompletionRootMagneticPhysicalFourier": "c1f094a41bdadf430c7e065e7e676cac1098c1c7698e60fa69ddbb09d0b3dbca",
+        "UV.ContinueGaugeRootDiagonal": "db93f2a03db15f75ebde8b57de931dd0f6cbc5c044ddd4955c93510cdeebe60e"
+      },
+      "checkpoint_source_sha256": "cdf2b70692a56fee9d200c8f18968f0e46dfcfbf371214fed7eb82dd5f3ea06c"
+    },
+    "UV.CompletionRootMagneticSpatialGraph": {
+      "source_sha256": "952edf47e88ed7fa99e20c3afc73f338b0b1f5ff2560ae5039319f9dbd9a20f7",
+      "output_sha256": "60317c82c408c4b42be174eae1dd055202eead803253a5bbe702dbab2f25aecb",
+      "imports": {
+        "UV.CompletionRootMagneticLandauTransform": "5308a6d867715fcf162ad09f4c921098651b82b143e8ed7ae755a24ed1068a88",
+        "UV.UnboundedSourceTransport": "0546655d59d4c905af5430527f0f94ada366d3aa3517e04f1e8d831bb22d9fa1"
+      },
+      "checkpoint_source_sha256": "ce2e9f658bd6e8cb1cc5a7136fc0215e60d498aeca9568f18a9ecfacd65faa7d"
+    },
+    "UV.CompletionRootMagneticGraphCoreCriterion": {
+      "source_sha256": "08113ad515db34348684f1fe9983c7e47972d37642e47f8906db1fef56ecf8e1",
+      "output_sha256": "33437e0a2d2fa89abede0723ead56f3adb7bfaad77894e961737771b5703a047",
+      "imports": {
+        "UV.CompletionRootMagneticSpatialGraph": "60317c82c408c4b42be174eae1dd055202eead803253a5bbe702dbab2f25aecb"
+      },
+      "checkpoint_source_sha256": "8f8c19b314dacc74bc871dd16f5817cce34ba37daff0e21230b07aab6e4ff738"
+    },
+    "UV.CompletionRootMagneticMomentumSplit": {
+      "source_sha256": "9e4f883b311016d0c195f8885d9628c938f292e1f73d7b7ab215079302ede550",
+      "output_sha256": "462d8b3ab955aa4849c8a9b9cdd7f8f7a1cb729f02de0f8600259aec87b385bf",
+      "imports": {
+        "UV.CompletionRootMagneticPhysicalFourier": "c1f094a41bdadf430c7e065e7e676cac1098c1c7698e60fa69ddbb09d0b3dbca",
+        "UV.CompletionRootMagneticLandauTransform": "5308a6d867715fcf162ad09f4c921098651b82b143e8ed7ae755a24ed1068a88",
+        "UV.ContinueGaugeRootTrace": "00f179fe6db66abb6fac813f1616af84d248d2aa8dcee9235c2ab06544113d01"
+      },
+      "checkpoint_source_sha256": "e12c31cb2b925bd9c463e34e06f9686040eff8bd28bf3706cf8da9727d0e7766"
+    }
+  }
+}
