@@ -46,7 +46,7 @@ theorem frobenius_cycle_le {n : ℕ} (A : Fin (n+2) → Matrix ι ι ℝ) :
       rw [List.ofFn_succ (f := fun i : Fin (n+1) => A i.succ), Fin.prod_univ_succ]
       simpa [List.map_ofFn, List.prod_ofFn] using h
 
-private def edgePath {n : ℕ} (x : ι) (k : Fin n → ι) (y : ι) : Fin (n+2) → ι :=
+def edgePath {n : ℕ} (x : ι) (k : Fin n → ι) (y : ι) : Fin (n+2) → ι :=
   Fin.cons x (Fin.snoc k y)
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -55,7 +55,7 @@ private theorem edgePath_cons {n : ℕ} (x z : ι) (k : Fin n → ι) (y : ι) :
   unfold edgePath
   rw [← Fin.cons_snoc_eq_snoc_cons]
 
-private theorem matrix_path_formula {R : Type*} [CommSemiring R] {n : ℕ} (A : Fin (n+1) → Matrix ι ι R) (x y : ι) :
+theorem matrix_path_formula {R : Type*} [CommSemiring R] {n : ℕ} (A : Fin (n+1) → Matrix ι ι R) (x y : ι) :
     (List.ofFn A).prod x y =
       ∑ k : Fin n → ι, ∏ i : Fin (n+1), A i (edgePath x k y i.castSucc) (edgePath x k y i.succ) := by
   induction n generalizing x with

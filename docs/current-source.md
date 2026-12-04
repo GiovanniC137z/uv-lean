@@ -16,8 +16,8 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:g5I-mixed](../paper/current/UV.tex#L2013) | verified |
 | [prop:g5I-isospectral](../paper/current/UV.tex#L2035) | verified |
 | [prop:phys-uv-boundary-overlap](../paper/current/UV.tex#L2168) | verified |
-| [prop:final-collar-uv](../paper/current/UV.tex#L2459) | partial |
-| [cor:final-collar-joint-uv](../paper/current/UV.tex#L2589) | partial |
+| [prop:final-collar-uv](../paper/current/UV.tex#L2459) | verified |
+| [cor:final-collar-joint-uv](../paper/current/UV.tex#L2589) | verified |
 | [prop:normal-spin-gap-uv](../paper/current/UV.tex#L2667) | partial |
 | [prop:normal-spin-average-uv](../paper/current/UV.tex#L2794) | verified |
 | [thm:uvpeN-directional-power](../paper/current/UV.tex#L3312) | verified |
@@ -51,8 +51,8 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | partial |
-| [cor:s6-depth](../paper/current/UV.tex#L8964) | partial |
-| [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | partial |
+| [cor:s6-depth](../paper/current/UV.tex#L8964) | verified |
+| [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | verified |
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | partial |
 | [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | partial |
 | [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | pending |

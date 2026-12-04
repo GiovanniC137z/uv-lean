@@ -8,19 +8,22 @@ namespace UV.WilsonCharge
 open Classical Finset UV.FurtherCurvatureShell
 open scoped ENNReal
 
-def routedChain {n : ℕ} (δ : Fin n→TorusMode) (base : TorusMode) (i : Fin (n+1)) :=
+section Routes
+variable {M : Type*} [AddCommGroup M]
+
+def routedChain {n : ℕ} (δ : Fin n→M) (base : M) (i : Fin (n+1)) :=
   base-Fin.partialSum δ i
 
-def chainTransfers {n : ℕ} (δ : Fin n→TorusMode) (k : Fin (n+1)→TorusMode) : Prop :=
+def chainTransfers {n : ℕ} (δ : Fin n→M) (k : Fin (n+1)→M) : Prop :=
   ∀ i,k i.castSucc-k i.succ=δ i
 
-private theorem chain_read {n : ℕ} (δ : Fin n→TorusMode) (base : TorusMode) :
+private theorem chain_read {n : ℕ} (δ : Fin n→M) (base : M) :
     chainTransfers δ (routedChain δ base) := by
   intro i
   simp only [routedChain,Fin.partialSum_succ]
   abel
 
-private theorem chain_unique {n : ℕ} {δ : Fin n→TorusMode} {k : Fin (n+1)→TorusMode}
+theorem chain_unique {n : ℕ} {δ : Fin n→M} {k : Fin (n+1)→M}
     (h : chainTransfers δ k) : k=routedChain δ (k 0) := by
   funext i
   induction i using Fin.induction with
@@ -31,20 +34,20 @@ private theorem chain_unique {n : ℕ} {δ : Fin n→TorusMode} {k : Fin (n+1)�
     change k i.succ=k 0-Fin.partialSum δ i.succ
     rw [Fin.partialSum_succ,←z,ih]; abel
 
-private theorem prefix_last {n : ℕ} (δ : Fin n→TorusMode) : Fin.partialSum δ (Fin.last n)=∑ i,δ i := by
+private theorem prefix_last {n : ℕ} (δ : Fin n→M) : Fin.partialSum δ (Fin.last n)=∑ i,δ i := by
   simp [Fin.partialSum,List.take_of_length_le,List.sum_ofFn]
 
-def chainRoutingEquiv {n : ℕ} (δ : Fin n→TorusMode) :
-    TorusMode ≃ {k : Fin (n+1)→TorusMode // chainTransfers δ k} where
+def chainRoutingEquiv {n : ℕ} (δ : Fin n→M) :
+    M ≃ {k : Fin (n+1)→M // chainTransfers δ k} where
   toFun base := ⟨routedChain δ base,chain_read δ base⟩
   invFun k := k.val 0
   left_inv _ := by simp [routedChain]
   right_inv k := Subtype.ext (chain_unique k.2).symm
 
-def cycleTransfers {n : ℕ} (δ : Fin (n+1)→TorusMode) (k : Fin (n+1)→TorusMode) : Prop :=
+def cycleTransfers {n : ℕ} (δ : Fin (n+1)→M) (k : Fin (n+1)→M) : Prop :=
   ∀ i,k i-k (i+1)=δ i
 
-theorem cycle_transfer_iff {n : ℕ} (δ : Fin (n+1)→TorusMode) (k : Fin (n+1)→TorusMode) :
+theorem cycle_transfer_iff {n : ℕ} (δ : Fin (n+1)→M) (k : Fin (n+1)→M) :
     cycleTransfers δ k ↔ (∑ i,δ i)=0 ∧ k=routedChain (Fin.init δ) (k 0) := by
   have init (h : cycleTransfers δ k) : chainTransfers (Fin.init δ) k := by
     intro i
@@ -70,8 +73,8 @@ theorem cycle_transfer_iff {n : ℕ} (δ : Fin (n+1)→TorusMode) (k : Fin (n+1)
     · rw [Fin.coeSucc_eq_succ,congrFun eq a.castSucc,congrFun eq a.succ]
       exact chain_read (Fin.init δ) (k 0) a
 
-def cycleRoutingEquiv {n : ℕ} (δ : Fin (n+1)→TorusMode) (total : (∑ i,δ i)=0) :
-    TorusMode ≃ {k : Fin (n+1)→TorusMode // cycleTransfers δ k} where
+def cycleRoutingEquiv {n : ℕ} (δ : Fin (n+1)→M) (total : (∑ i,δ i)=0) :
+    M ≃ {k : Fin (n+1)→M // cycleTransfers δ k} where
   toFun base := ⟨routedChain (Fin.init δ) base,(cycle_transfer_iff ..).mpr ⟨total,by simp [routedChain]⟩⟩
   invFun k := k.val 0
   left_inv _ := by simp [routedChain]
@@ -80,7 +83,7 @@ def cycleRoutingEquiv {n : ℕ} (δ : Fin (n+1)→TorusMode) (total : (∑ i,δ 
 /-- Positive sums over all charged labels with the transfer constraints
 reduce to precisely one independent momentum on a closed component.
 If its total transfer is nonzero, its coefficient vanishes. -/
-theorem sum_cycle_transfers {n : ℕ} (δ : Fin (n+1)→TorusMode) (F : (Fin (n+1)→TorusMode)→ℝ≥0∞) :
+theorem sum_cycle_transfers {n : ℕ} (δ : Fin (n+1)→M) (F : (Fin (n+1)→M)→ℝ≥0∞) :
     (∑' k,if cycleTransfers δ k then F k else 0)=
       if (∑ i,δ i)=0 then ∑' base,F (routedChain (Fin.init δ) base) else 0 := by
   classical
@@ -91,12 +94,14 @@ theorem sum_cycle_transfers {n : ℕ} (δ : Fin (n+1)→TorusMode) (F : (Fin (n+
   · have void (k) : ¬cycleTransfers δ k := fun z => total ((cycle_transfer_iff δ k).mp z).1
     simp only [if_neg total,if_neg (void _),tsum_zero]
 
-theorem sum_chain_transfers {n : ℕ} (δ : Fin n→TorusMode) (F : (Fin (n+1)→TorusMode)→ℝ≥0∞) :
+theorem sum_chain_transfers {n : ℕ} (δ : Fin n→M) (F : (Fin (n+1)→M)→ℝ≥0∞) :
     (∑' k,if chainTransfers δ k then F k else 0)=∑' base,F (routedChain δ base) := by
   classical
   exact (tsum_subtype {k | chainTransfers δ k} F).symm.trans
     ((chainRoutingEquiv δ).tsum_eq (fun k => F k.val)).symm
 
+
+end Routes
 
 theorem edgeFlow_total {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
     (src dst : E→V) (q : E→TorusMode) : (∑ v,edgeFlow src dst q v)=0 := by
