@@ -102,6 +102,32 @@ def review_blocks(source, claims):
     return blocks
 
 
+def equation_section_hashes(source):
+    """Identify a display together with all text up to the next manuscript heading."""
+    sections = re.split(r"(?=^\\(?:subsubsection|subsection|section|subparagraph|paragraph)\*?\{)",
+                        source, flags=re.M)
+    hashes = {}
+    for section in sections:
+        digest = hashlib.sha256(section.strip().encode()).hexdigest()
+        for label in re.findall(r"\\label\{(eq:[^}]+)\}", section):
+            if label in hashes:
+                raise SystemExit(f"Duplicate equation label: {label}")
+            hashes[label] = digest
+    return hashes
+
+
+def reviewed_archive_equation(label, digest, sections, archived):
+    if not isinstance(digest, str) or any(section.get(label) != digest for section in sections):
+        raise SystemExit(f"Review the changed manuscript section before reusing its proof: {label}")
+    row = archived[label]
+    status = {"covered": "verified", "definition_or_hypothesis": "definition_or_hypothesis"}
+    if row["classification"] not in status or row.get("external_dependency"):
+        raise SystemExit(f"Archived equation has an open proof obligation: {label}")
+    return {"status": status[row["classification"]], "scope": row["justification"],
+            "lean": row["lean_references"], "proof_project": row.get("proof_project", "root"),
+            "archive_section_sha256": digest}
+
+
 def equation_checks(source, names):
     """Track checked mathematical statements anchored at exact source equations."""
     notes = json.loads((ROOT / "verification-equations.json").read_text())
@@ -112,7 +138,18 @@ def equation_checks(source, names):
             raise SystemExit(f"Duplicate equation label: {label}")
         positions[label] = source.count("\n", 0, match.start()) + 1
     checks = []
+    if any("archive_section_sha256" in note for note in notes.values()):
+        from equations import check as check_archived
+        archived = {row["label"]: row for row in check_archived()["equations"]}
+        sections = [equation_section_hashes(text) for text in
+                    ((ROOT / "paper/UV.tex").read_text(), source, (ROOT / "paper/current/UV.tex").read_text())]
     for label, note in notes.items():
+        if set(note) == {"archive_section_sha256"}:
+            if label not in positions or label not in archived:
+                raise SystemExit(f"Missing equation in the reviewed editions: {label}")
+            row = reviewed_archive_equation(label, note["archive_section_sha256"], sections, archived)
+            checks.append({"label": label, "source_line": positions[label], **row})
+            continue
         if label not in positions or set(note) != {"status", "scope", "lean"}:
             raise SystemExit(f"Invalid expanded equation mapping: {label}")
         if note["status"] not in {"verified", "partial"} or not note["scope"].strip():
@@ -268,6 +305,9 @@ def equations_markdown(data):
     for c in data["equation_checks"]:
         location = f"[{c['label']}](../{data['source']}#L{c['source_line']})"
         scope = c["scope"].replace("|", "\\|")
+        if "archive_section_sha256" in c:
+            anchor = c["label"].replace(":", "-")
+            scope += f" [Reviewed {c['proof_project']} references](equation-coverage.md#{anchor})."
         lines.append(f"| {location} | {c['status']} | {scope} |")
     return "\n".join(lines) + "\n"
 
@@ -335,7 +375,10 @@ def current_index(expanded):
     shared = {row["label"] for row in archived_ledger["equations"]} & equations
     matching = {label for label in shared if archived[label][1] == current[label][1]}
     lines += ["", "## Labeled equations", "",
-              f"{len(checks)} of {len(equations)} displays have an individual proof entry. "
+              f"{len(checks)} of {len(equations)} displays have an individual mapping, including "
+              f"{sum(c['status'] == 'verified' for c in checks)} verified, "
+              f"{sum(c['status'] == 'partial' for c in checks)} partial, and "
+              f"{sum(c['status'] == 'definition_or_hypothesis' for c in checks)} definitions or hypotheses. "
               "The remaining displays include definitions, hypotheses and consequences that may "
               "also appear in a named result. Each row links to the original display.", "",
               f"The archived equation ledger shares {len(shared)} labels with this edition. "
