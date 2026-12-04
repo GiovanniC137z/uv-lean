@@ -1803,3 +1803,5 @@ import UV.WeightedQuadraticCompletion
 import UV.WeightedRoutingSpectralBound
 import UV.WidthExponentialFubini
 import UV.ExpandedNormalWordOneInterval
+import UV.RecoveredRoughCurvatureReadout
+import UV.RoughCurvatureRadialReadout
