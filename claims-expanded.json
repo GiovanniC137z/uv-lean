@@ -1358,7 +1358,7 @@
       "title_tex": "All electromagnetic orders after the charged elimination",
       "source_line": 5463,
       "statement_tex": "For \\eqref{eq:g5M-parent}, at each fixed order in $e$, every bare\ninteracting vacuum or fixed-external-mode graph with internal charged\nand Maxwell lines is absolutely UV finite after the specified normal\npushforward. With one fluctuating $L>0$ common to the entire source,\nthe same holds if its normalized free law has all inverse moments\nnear zero and the constraint normalization above is retained.\nFor fixed $L>0$ the relative zero-source partition has an entire\nextension in $e$ and is strictly positive for real $e$.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ChargedDirichlet.hidden_inverse",
         "UV.ChargedDirichlet.hidden_determinant",
@@ -1382,10 +1382,20 @@
         "UV.ExpandedFredholm.maxwell_dirac_partition_taylor_eq_closed_graphs",
         "UV.ExpandedFredholm.maxwell_closed_graph_tuple_norm_summable",
         "UV.ExpandedFredholm.maxwell_closed_graph_tuple_shared_depth",
-        "UV.ExpandedFredholm.maxwell_graph_shared_depth"
+        "UV.ExpandedFredholm.maxwell_graph_shared_depth",
+        "UV.ExpandedFredholm.dirac_parent_fixed_order_uv",
+        "UV.ExpandedFredholm.dirac_parent_common_depth_uv",
+        "UV.ExpandedFredholm.maxwell_normal_parent_pushforward",
+        "UV.ExpandedFredholm.maxwell_parent_open_photon_compatible_graph_identity",
+        "UV.ExpandedFredholm.maxwell_parent_fixed_open_photon_polynomial_coefficient",
+        "UV.ExpandedFredholm.maxwell_parent_open_photon_coefficient_routing",
+        "UV.ExpandedFredholm.maxwell_open_indexed_graph_summable",
+        "UV.ExpandedFredholm.maxwell_parent_open_photon_coefficient_order_depth_tendsto",
+        "UV.ExpandedFredholm.maxwell_closed_coefficient_cutoff_depth_tendsto",
+        "UV.ExpandedFredholm.maxwell_graph_momentum_tail_tendsto_zero"
       ],
       "lean_projects": {},
-      "scope": "At finite carrier and normal cutoff, the hidden matrix has zero upper-left inverse block and determinant (−1)^dim H |det H|² for every visited background. Its Schur complement is D₀+P†VP with P=CH⁻¹J, and the full determinant factors even when the reduced determinant vanishes. Convergence of the prescribed readout implies convergence of this reduced operator at fixed carrier cutoff. For the diagonal Poisson readout the exact matrix entry has both exponential end factors. On the full charged lattice the sum of the dressed Dirac line norms is bounded by Cₘ(1+L⁻³), and the two-ended shifted majorant gains exp(−L|p|/2) for each photon transfer. Momentum balance at a vector vertex makes a routing injective in its matter momenta, including external ports. For I internal lines, the product majorant integrates against one finite positive-depth law with a finite inverse moment of order 3I near zero. The finite Berezin parent and its bordered endpoint source use the same free denominator. For positive mass and fixed positive depth the relative zero-source partition for the constructed transverse Gaussian Maxwell field is entire in the complex coupling and strictly positive on the real axis. The compatible cutoffs converge with their coupling derivatives, including derivatives normalized by the partition at real coupling. Every finite word of transverse Fourier readouts obeys the positional Wick formula with its actual transverse covariance, including repeated labels. At every fixed positive depth and every nonnegative order the Taylor coefficient of the actual partition is the signed sum of closed Wick graphs, with its determinant factorial. Each pairing amplitude is absolutely summable over the charged momenta. Its mass also integrates under one shared depth with the required near-zero inverse moment. The finite bordered parent has the normal pushforward identity, and the majorant applies to graphs with fixed external ports. Identification of all fixed-external-mode source coefficients, including probes and the common fluctuating-depth normalization, remains open.",
+      "scope": "For the stated massive charged parent on the transverse four-torus chart, the finite Berezin elimination uses the same free denominator with or without charged and photon probes. At fixed carrier cutoff the normal readout limit gives the two Poisson factors of the manuscript, also for the bordered source. At every electromagnetic order k, the coefficient of the expected fixed-mode source polynomial is identified with its signed Wick graphs, including zero-length charged paths, repeated photon modes and same-field contractions. Removing the cutoff gives an absolute momentum sum for each graph. The relative vacuum partition at fixed positive depth is entire in the complex coupling, strictly positive and real on the real axis, and has the signed closed-graph Taylor coefficients with their determinant factorial. Integrating every line in a graph with one common positive depth against its finite normalized free law preserves absolute summability and coefficient cutoff convergence: the single near-zero inverse moment of order 3k suffices at order k. The checked statement concerns the specified parent and its fixed-mode probes; the manuscript assumes positive mass, the prescribed normal pushforward and free normalization. No sum over infinitely many coupling orders is used in the graph claim.",
       "statement_change": "new"
     },
     {

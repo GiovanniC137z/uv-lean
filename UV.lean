@@ -1813,3 +1813,10 @@ import UV.RecoveredSpinGreenContinuity
 import UV.RecoveredSpinResolventEndpoint
 import UV.CompletionNormalSpinPreparationHolonomy
 import UV.RecoveredSpinVacuumEndpoint
+import UV.CompletionDiracMaxwellOpenCoefficients
+import UV.CompletionDiracMaxwellClosedDepth
+import UV.CompletionDiracMaxwellWeightedBounds
+import UV.CompletionDiracMaxwellOpenPhotonCoefficients
+import UV.RecoveredDiracGraphEndpoint
+import UV.CompletionDiracMaxwellOpenOrderMoments
+import UV.CompletionDiracMaxwellOpenRouting

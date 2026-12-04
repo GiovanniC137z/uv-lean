@@ -1,0 +1,3 @@
+Mixed open photon coefficient roots passed: 3
+Mixed open photon coefficient namespace audit passed: 10176
+Mixed open photon coefficient transitive axioms: [propext, Quot.sound, Classical.choice]

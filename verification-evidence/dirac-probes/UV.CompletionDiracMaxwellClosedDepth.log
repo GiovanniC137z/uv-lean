@@ -1,0 +1,3 @@
+Closed Maxwell depth roots passed: 9
+Closed Maxwell depth namespace audit passed: 9819
+Closed Maxwell depth transitive axioms: [propext, Classical.choice, Quot.sound]
