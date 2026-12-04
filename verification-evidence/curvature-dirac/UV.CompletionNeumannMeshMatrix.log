@@ -1,0 +1,3 @@
+Neumann mesh matrix roots passed: 9
+Neumann mesh matrix namespace audit passed: 31
+Neumann mesh matrix transitive axioms: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,3 @@
+Charged radial heat comparison roots passed: 7
+Charged radial heat comparison namespace audit passed: 865
+Charged radial heat comparison transitive axioms: [propext, Classical.choice, Quot.sound]

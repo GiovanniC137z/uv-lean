@@ -1,0 +1,3 @@
+AC null-image roots: 4
+AC null-image namespace declarations: 12
+AC null-image transitive axioms: [propext, Classical.choice, Quot.sound]

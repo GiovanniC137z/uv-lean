@@ -1,0 +1,3 @@
+Normal spin localization roots passed: 3
+Normal spin localization namespace audit passed: 694
+Normal spin localization transitive axioms: [propext, Classical.choice, Quot.sound]

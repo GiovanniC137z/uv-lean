@@ -1,0 +1,3 @@
+Weighted radial Green roots passed: 25
+Weighted radial Green namespace audit passed: 435
+Weighted radial Green transitive axioms: [propext, Classical.choice, Quot.sound]

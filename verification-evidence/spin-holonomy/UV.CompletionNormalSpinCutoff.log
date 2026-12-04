@@ -1,0 +1,3 @@
+Normal spin cutoff energy roots passed: 5
+Normal spin cutoff energy namespace audit passed: 947
+Normal spin cutoff energy transitive axioms: [propext, Classical.choice, Quot.sound]

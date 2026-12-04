@@ -1,0 +1,3 @@
+Actual spin lower-bound roots passed: 6
+Actual spin lower-bound namespace audit passed: 1454
+Actual spin lower-bound transitive axioms: [propext, Classical.choice, Quot.sound]

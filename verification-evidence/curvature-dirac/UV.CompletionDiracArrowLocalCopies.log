@@ -1,0 +1,3 @@
+Local Dirac curvature roots passed: 19
+Local Dirac curvature namespace audit passed: 1805
+Local Dirac curvature transitive axioms: [propext, Quot.sound, Classical.choice]

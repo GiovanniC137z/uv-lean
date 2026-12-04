@@ -1,0 +1,3 @@
+Physical open coefficient roots passed: 7
+Physical open coefficient namespace audit passed: 9971
+Physical open coefficient transitive axioms: [propext, Classical.choice, Quot.sound]

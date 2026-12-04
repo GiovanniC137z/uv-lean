@@ -1,0 +1,3 @@
+Neumann mesh adapter roots passed: 14
+Neumann mesh adapter namespace audit passed: 5414
+Neumann mesh adapter transitive axioms: [propext, Quot.sound, Classical.choice]

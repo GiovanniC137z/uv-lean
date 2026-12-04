@@ -1,0 +1,3 @@
+Finite AC interval roots: 5
+Finite AC interval namespace declarations: 6
+Finite AC interval transitive axioms: [propext, Classical.choice, Quot.sound]

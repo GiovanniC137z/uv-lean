@@ -1,0 +1,3 @@
+Weighted moment regularization roots passed: 11
+Weighted moment regularization namespace audit passed: 1056
+Weighted moment regularization transitive axioms: [propext, Classical.choice, Quot.sound]

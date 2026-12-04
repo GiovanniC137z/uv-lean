@@ -1,0 +1,3 @@
+Weighted Friedrichs form core roots passed: 8
+Weighted Friedrichs form core namespace audit passed: 866
+Weighted Friedrichs form core transitive axioms: [propext, Classical.choice, Quot.sound]

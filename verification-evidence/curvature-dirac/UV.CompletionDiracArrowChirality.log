@@ -1,0 +1,3 @@
+Arrow-chirality roots passed: 7
+Arrow-chirality namespace audit passed: 178
+Arrow-chirality transitive axioms: [propext, Quot.sound, Classical.choice]

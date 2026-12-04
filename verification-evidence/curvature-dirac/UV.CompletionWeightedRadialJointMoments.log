@@ -1,0 +1,3 @@
+Weighted joint moments roots passed: 10
+Weighted joint moments namespace audit passed: 179
+Weighted joint moments transitive axioms: [propext, Classical.choice, Quot.sound]

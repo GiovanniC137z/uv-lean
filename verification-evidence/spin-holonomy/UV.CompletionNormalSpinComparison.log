@@ -1,0 +1,3 @@
+Normal spin scalar domination roots passed: 6
+Normal spin scalar domination namespace audit passed: 1343
+Normal spin scalar domination transitive axioms: [Classical.choice, propext, Quot.sound]

@@ -1,0 +1,3 @@
+Normal spin fundamental roots passed: 27
+Normal spin fundamental namespace audit passed: 45
+Normal spin fundamental transitive axioms: [Classical.choice, propext, Quot.sound]

@@ -1,0 +1,3 @@
+Weighted radial energy roots passed: 7
+Weighted radial energy namespace audit passed: 744
+Weighted radial energy transitive axioms: [propext, Classical.choice, Quot.sound]

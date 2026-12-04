@@ -1,0 +1,3 @@
+External photon-mark roots passed: 12
+External photon-mark namespace audit passed: 9689
+External photon-mark transitive axioms: [propext, Quot.sound, Classical.choice]

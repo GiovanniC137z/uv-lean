@@ -1,0 +1,3 @@
+Neumann curvature pushforward roots passed: 2
+Neumann curvature pushforward namespace audit passed: 5446
+Neumann curvature pushforward transitive axioms: [propext, Classical.choice, Quot.sound]

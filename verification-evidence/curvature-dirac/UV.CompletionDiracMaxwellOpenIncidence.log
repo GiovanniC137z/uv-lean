@@ -1,0 +1,3 @@
+Open incidence roots passed: 20
+Open incidence namespace audit passed: 9863
+Open incidence transitive axioms: [Quot.sound, propext, Classical.choice]

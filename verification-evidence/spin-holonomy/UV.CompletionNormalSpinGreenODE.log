@@ -1,0 +1,3 @@
+Normal spin Green ODE roots passed: 3
+Normal spin Green ODE namespace audit passed: 481
+Normal spin Green ODE transitive axioms: [propext, Classical.choice, Quot.sound]

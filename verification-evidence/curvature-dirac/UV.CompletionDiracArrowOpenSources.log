@@ -1,0 +1,3 @@
+Local curvature endpoint source roots passed: 6
+Local curvature endpoint source namespace audit passed: 5360
+Local curvature endpoint source transitive axioms: [propext, Quot.sound, Classical.choice]

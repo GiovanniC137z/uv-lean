@@ -1,0 +1,3 @@
+Maxwell graph-bound roots passed: 23
+Maxwell graph-bound namespace audit passed: 9624
+Maxwell graph-bound transitive axioms: [Quot.sound, propext, Classical.choice]

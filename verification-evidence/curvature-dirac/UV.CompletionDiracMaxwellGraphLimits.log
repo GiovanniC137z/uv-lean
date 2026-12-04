@@ -1,0 +1,3 @@
+Marked Maxwell graph-limit roots passed: 16
+Marked Maxwell graph-limit namespace audit passed: 10007
+Marked Maxwell graph-limit transitive axioms: [propext, Classical.choice, Quot.sound]

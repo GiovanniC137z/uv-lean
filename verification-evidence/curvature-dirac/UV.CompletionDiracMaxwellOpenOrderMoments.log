@@ -1,0 +1,3 @@
+Open source order-moment roots passed: 11
+Open source order-moment namespace audit passed: 10289
+Open source order-moment transitive axioms: [propext, Quot.sound, Classical.choice]

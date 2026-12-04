@@ -1,0 +1,3 @@
+Weighted mollifier limits roots passed: 5
+Weighted mollifier limits namespace audit passed: 852
+Weighted mollifier limits transitive axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+Weighted radial smoothing roots passed: 11
+Weighted radial smoothing namespace audit passed: 707
+Weighted radial smoothing transitive axioms: [propext, Classical.choice, Quot.sound]

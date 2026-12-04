@@ -1,0 +1,3 @@
+Neumann regulator roots passed: 14
+Neumann regulator namespace audit passed: 5441
+Neumann regulator transitive axioms: [propext, Quot.sound, Classical.choice]

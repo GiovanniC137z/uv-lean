@@ -1,0 +1,3 @@
+Fixed external endpoint roots passed: 10
+Fixed external endpoint namespace audit passed: 10132
+Fixed external endpoint transitive axioms: [propext, Quot.sound, Classical.choice]

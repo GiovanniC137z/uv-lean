@@ -1,0 +1,3 @@
+Exterior endpoint insertion roots passed: 8
+Exterior endpoint insertion namespace audit passed: 5249
+Exterior endpoint insertion transitive axioms: [propext, Quot.sound, Classical.choice]

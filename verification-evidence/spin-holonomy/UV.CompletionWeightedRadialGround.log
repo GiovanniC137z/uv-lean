@@ -1,0 +1,3 @@
+Weighted radial ground-state roots passed: 3
+Weighted radial ground-state namespace audit passed: 726
+Weighted radial ground-state transitive axioms: [propext, Classical.choice, Quot.sound]

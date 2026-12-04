@@ -1,0 +1,3 @@
+Weighted joint preparation roots passed: 14
+Weighted joint preparation namespace audit passed: 168
+Weighted joint preparation transitive axioms: [propext, Classical.choice, Quot.sound]

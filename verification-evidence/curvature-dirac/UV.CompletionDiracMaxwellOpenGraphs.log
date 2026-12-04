@@ -1,0 +1,3 @@
+Open Maxwell graph roots passed: 14
+Open Maxwell graph namespace audit passed: 9811
+Open Maxwell graph transitive axioms: [propext, Quot.sound, Classical.choice]

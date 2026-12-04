@@ -1,0 +1,3 @@
+Literal torus-product roots passed: 55 declarations
+Literal torus-product namespace audit passed: 100 declarations
+Literal torus-product transitive axioms: [propext, Classical.choice, Quot.sound]

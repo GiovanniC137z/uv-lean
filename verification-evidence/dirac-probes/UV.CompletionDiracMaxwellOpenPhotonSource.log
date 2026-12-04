@@ -1,0 +1,3 @@
+Open photon source roots passed: 4
+Open photon source namespace audit passed: 9881
+Open photon source transitive axioms: [propext, Quot.sound, Classical.choice]

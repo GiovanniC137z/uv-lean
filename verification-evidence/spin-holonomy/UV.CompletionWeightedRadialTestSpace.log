@@ -1,0 +1,3 @@
+Weighted radial test-space roots passed: 5
+Weighted radial test-space namespace audit passed: 610
+Weighted radial test-space transitive axioms: [propext, Classical.choice, Quot.sound]

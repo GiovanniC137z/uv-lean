@@ -1,0 +1,3 @@
+Joint Maxwell cutoff roots passed: 13
+Joint Maxwell cutoff namespace audit passed: 4889
+Joint Maxwell cutoff transitive axioms: [propext, Quot.sound, Classical.choice]

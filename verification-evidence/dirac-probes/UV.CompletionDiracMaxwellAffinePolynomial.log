@@ -1,0 +1,3 @@
+Gaussian affine coefficient roots passed: 7
+Gaussian affine coefficient namespace audit passed: 9705
+Gaussian affine coefficient transitive axioms: [propext, Quot.sound, Classical.choice]

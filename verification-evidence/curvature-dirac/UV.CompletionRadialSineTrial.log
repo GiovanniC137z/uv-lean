@@ -1,0 +1,3 @@
+Radial sine-trial roots passed: 17
+Radial sine-trial namespace audit passed: 39
+Radial sine-trial transitive axioms: [propext, Classical.choice, Quot.sound]

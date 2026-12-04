@@ -1,0 +1,3 @@
+Determinant ordering roots passed: 4
+Determinant ordering namespace audit passed: 15
+Determinant ordering transitive axioms: [propext, Quot.sound, Classical.choice]

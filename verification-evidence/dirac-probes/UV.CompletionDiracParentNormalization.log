@@ -1,0 +1,3 @@
+Parent-source roots passed: 8
+Parent-source namespace audit passed: 36
+Parent-source transitive axioms: [propext, Quot.sound, Classical.choice]

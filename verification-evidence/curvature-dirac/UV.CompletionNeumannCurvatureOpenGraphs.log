@@ -1,0 +1,3 @@
+Actual curvature open graphs roots passed: 9
+Actual curvature open graphs namespace audit passed: 10895
+Actual curvature open graphs transitive axioms: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,3 @@
+Weighted mode energy roots passed: 2
+Weighted mode energy namespace audit passed: 795
+Weighted mode energy transitive axioms: [propext, Classical.choice, Quot.sound]

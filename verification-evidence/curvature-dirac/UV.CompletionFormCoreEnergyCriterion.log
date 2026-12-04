@@ -1,0 +1,3 @@
+Form core energy criterion roots passed: 2
+Form core energy criterion namespace audit passed: 769
+Form core energy criterion transitive axioms: [propext, Classical.choice, Quot.sound]

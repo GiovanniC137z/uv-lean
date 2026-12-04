@@ -1,0 +1,3 @@
+Weighted radial test-data roots passed: 12
+Weighted radial test-data namespace audit passed: 660
+Weighted radial test-data transitive axioms: [propext, Classical.choice, Quot.sound]

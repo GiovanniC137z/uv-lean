@@ -1,0 +1,3 @@
+Weighted radial moment bounds roots passed: 7
+Weighted radial moment bounds namespace audit passed: 125
+Weighted radial moment bounds transitive axioms: [propext, Classical.choice, Quot.sound]

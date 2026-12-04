@@ -1,0 +1,3 @@
+Photon coefficient roots passed: 17
+Photon coefficient namespace audit passed: 10163
+Photon coefficient transitive axioms: [propext, Quot.sound, Classical.choice]

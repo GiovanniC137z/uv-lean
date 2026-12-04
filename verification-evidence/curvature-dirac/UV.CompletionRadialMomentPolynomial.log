@@ -1,0 +1,3 @@
+Radial moment polynomial roots passed: 4
+Radial moment polynomial namespace audit passed: 27
+Radial moment polynomial transitive axioms: [propext, Classical.choice, Quot.sound]

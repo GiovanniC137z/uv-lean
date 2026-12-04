@@ -1,0 +1,3 @@
+Formal bordered-series roots passed: 13
+Formal bordered-series namespace audit passed: 44
+Formal bordered-series transitive axioms: [propext, Quot.sound, Classical.choice]

@@ -1,0 +1,3 @@
+Maxwell parent roots passed: 11
+Maxwell parent namespace audit passed: 1490
+Maxwell parent transitive axioms: [propext, Classical.choice, Quot.sound]

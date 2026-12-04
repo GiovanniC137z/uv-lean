@@ -1,0 +1,3 @@
+Radial heat order roots passed: 5
+Radial heat order namespace audit passed: 857
+Radial heat order transitive axioms: [propext, Classical.choice, Quot.sound]

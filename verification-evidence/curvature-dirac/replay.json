@@ -23,7 +23,9 @@
       "source_sha256": "99b360c163e057b42b6a5ac1e2e7da51a352532955c34f27b889cba0ece8af4d",
       "output_sha256": "7b4a6707fd755e341837bd0c294f5f18b1ff453bfa7f3899d977860c08b131e2",
       "imports": {},
-      "checkpoint_source_sha256": "e5ae3a18c1a03ba5b9114b055c5446a91c1ec862a03bb7e20f8a38a71cc32be0"
+      "checkpoint_source_sha256": "e5ae3a18c1a03ba5b9114b055c5446a91c1ec862a03bb7e20f8a38a71cc32be0",
+      "exit_code": 0,
+      "compiler_log_sha256": "bf02298318770385bc12945601ffe76ce39949610f8475db3c9484e5895fc8d2"
     },
     "UV.CompletionNeumannMeshTransfer": {
       "source_sha256": "955bcaa956dc544f6a2ace9cc7d7314055e54c4a43ff96845c37ad9936acf8c8",
@@ -31,7 +33,9 @@
       "imports": {
         "UV.CompletionNeumannMeshMatrix": "7b4a6707fd755e341837bd0c294f5f18b1ff453bfa7f3899d977860c08b131e2"
       },
-      "checkpoint_source_sha256": "9ab001bb96af4f2505a512e3464fe4a31d2c6e1a22232e2a73c9ee21414a36a1"
+      "checkpoint_source_sha256": "9ab001bb96af4f2505a512e3464fe4a31d2c6e1a22232e2a73c9ee21414a36a1",
+      "exit_code": 0,
+      "compiler_log_sha256": "f3435cdde27730aa3b8d4e2bcb3612d56ade12230ed36dc336173441f7bd1337"
     },
     "UV.CompletionNeumannMeshLimits": {
       "source_sha256": "c9ef862fbb8ed92d77f9da68e4d46e77b8851503cd2cd3811ddaae3bef7aa606",
@@ -39,19 +43,25 @@
       "imports": {
         "UV.CompletionNeumannMeshTransfer": "37e978cc277fd47d94542e2bfcdadc7a4b889b464895c3ae015bd0a55b4d8ee4"
       },
-      "checkpoint_source_sha256": "5c921051dbb68a3a5b3135234ae62b68e028129392a2ca1120b1aeace0427060"
+      "checkpoint_source_sha256": "5c921051dbb68a3a5b3135234ae62b68e028129392a2ca1120b1aeace0427060",
+      "exit_code": 0,
+      "compiler_log_sha256": "81375535d78e1c670f7e3f5f34a1b0a31845eb10c7ba23ce70e4db2933b75f18"
     },
     "UV.CompletionDiracArrowCurvature": {
       "source_sha256": "2625fbac782028fff9fe12e3a4223c5efc4d3549b5e3821feb6992c7bd0c41d6",
       "output_sha256": "b01939cc959abd66908adbe8d8d3291fa60f763d4045f01525185917350510e9",
       "imports": {},
-      "checkpoint_source_sha256": "23fd3b925fee44710d172e7ad19cbc11f0c01b2f4cccac3c536c59a0368bb5a7"
+      "checkpoint_source_sha256": "23fd3b925fee44710d172e7ad19cbc11f0c01b2f4cccac3c536c59a0368bb5a7",
+      "exit_code": 0,
+      "compiler_log_sha256": "978f521702937cef1410468f2909fd8464caee8c5a6fa958611a360892c7a6f0"
     },
     "UV.ExpandedFredholmAnalyticSeries": {
       "source_sha256": "682cd8e7af6006044690690470533c8034fed8f010e2207e7fb3b218fc6d7b5c",
       "output_sha256": "e4ea7128a3bf60356ec729dc1555f56d856f30fd2b7ce3d6f3fe1130e5b6775c",
       "imports": {},
-      "checkpoint_source_sha256": "682cd8e7af6006044690690470533c8034fed8f010e2207e7fb3b218fc6d7b5c"
+      "checkpoint_source_sha256": "682cd8e7af6006044690690470533c8034fed8f010e2207e7fb3b218fc6d7b5c",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticFoundations": {
       "source_sha256": "87e3a073c92ed5f2d0dc28d848b07182806d9fa84aab75da8d9bd3c6a5ca08c4",
@@ -59,7 +69,9 @@
       "imports": {
         "UV.ContinueTwoBandFredholmLimit": "3b5a2ec2021c28aadd07f9525a13f3402794672ec9de61bb6338529ff5f4eb3d"
       },
-      "checkpoint_source_sha256": "42a7a526be8e4f4cf0ae5753717cff1be9aa7e5ed09d8d3aa7913d4018f66eea"
+      "checkpoint_source_sha256": "42a7a526be8e4f4cf0ae5753717cff1be9aa7e5ed09d8d3aa7913d4018f66eea",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticDeterminant": {
       "source_sha256": "df5867da4e3914ed9ba19d797e73759619f6a55a39f82e780a936a3df26dfb07",
@@ -68,7 +80,9 @@
         "UV.ExpandedFredholmAnalyticSeries": "e4ea7128a3bf60356ec729dc1555f56d856f30fd2b7ce3d6f3fe1130e5b6775c",
         "UV.ExpandedFredholmAnalyticFoundations": "3c3a917476dc8d3033b5f80229a1f7c66986d90744c7abffbfd62159d6a55300"
       },
-      "checkpoint_source_sha256": "df5867da4e3914ed9ba19d797e73759619f6a55a39f82e780a936a3df26dfb07"
+      "checkpoint_source_sha256": "df5867da4e3914ed9ba19d797e73759619f6a55a39f82e780a936a3df26dfb07",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticOperator": {
       "source_sha256": "4395ba298dfee1a231baaa494483a89fd8a642daad3c55dca3df10b23ec369c1",
@@ -76,7 +90,9 @@
       "imports": {
         "UV.ExpandedFredholmAnalyticDeterminant": "106291befaaabd8d4ec1fa5192f89676b8c19594e728d3c8b2644cc5ac6f79a9"
       },
-      "checkpoint_source_sha256": "4395ba298dfee1a231baaa494483a89fd8a642daad3c55dca3df10b23ec369c1"
+      "checkpoint_source_sha256": "4395ba298dfee1a231baaa494483a89fd8a642daad3c55dca3df10b23ec369c1",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticNonvanishing": {
       "source_sha256": "32c0d6dc62f88bbf88461ed74de1c6b357168ddec201da36ecf5d6433a81d619",
@@ -84,7 +100,9 @@
       "imports": {
         "UV.ExpandedFredholmAnalyticOperator": "4b7a6da8d61c96743edaf6885515ca5f7dd30eb69fa88b4b1ac86188c7b9d722"
       },
-      "checkpoint_source_sha256": "32c0d6dc62f88bbf88461ed74de1c6b357168ddec201da36ecf5d6433a81d619"
+      "checkpoint_source_sha256": "32c0d6dc62f88bbf88461ed74de1c6b357168ddec201da36ecf5d6433a81d619",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticInjective": {
       "source_sha256": "1b8d6faf246e9d95f3a8d647bab6a45ffdf7dff13b42cfb160391716062545ea",
@@ -92,7 +110,9 @@
       "imports": {
         "UV.ExpandedFredholmAnalyticNonvanishing": "bc0e19fcdc266104bc33f8d3105bba1334b183e1b311c56baff1430961f20df0"
       },
-      "checkpoint_source_sha256": "1b8d6faf246e9d95f3a8d647bab6a45ffdf7dff13b42cfb160391716062545ea"
+      "checkpoint_source_sha256": "1b8d6faf246e9d95f3a8d647bab6a45ffdf7dff13b42cfb160391716062545ea",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticDiracDomain": {
       "source_sha256": "65fcc6a91ac7945b3279d3a20119e947480ed30a3ac144a60b789585c07ef8cc",
@@ -101,7 +121,9 @@
         "UV.CliffordWard": "1425c94080757032e3f625e7b3248d32f87f95a814d48254967f423d3d5d00d9",
         "UV.ExpandedFredholmAnalyticInjective": "9a4a2630d523e5ac87cc383ed83aa5fb7948f2591c3f08dcc35a529bb045a7d4"
       },
-      "checkpoint_source_sha256": "65fcc6a91ac7945b3279d3a20119e947480ed30a3ac144a60b789585c07ef8cc"
+      "checkpoint_source_sha256": "65fcc6a91ac7945b3279d3a20119e947480ed30a3ac144a60b789585c07ef8cc",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticGaussian": {
       "source_sha256": "21cef1ee539c9f882d2b30766a9e7991c4c8eef261f0aedb1561b293d3feae6e",
@@ -109,7 +131,9 @@
       "imports": {
         "UV.ExpandedFredholmAnalyticDeterminant": "106291befaaabd8d4ec1fa5192f89676b8c19594e728d3c8b2644cc5ac6f79a9"
       },
-      "checkpoint_source_sha256": "21cef1ee539c9f882d2b30766a9e7991c4c8eef261f0aedb1561b293d3feae6e"
+      "checkpoint_source_sha256": "21cef1ee539c9f882d2b30766a9e7991c4c8eef261f0aedb1561b293d3feae6e",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticMaxwellFamily": {
       "source_sha256": "6c4f8ba2dc6fab818696106b34ff65974000244deb94cdc9fd578fe1f6236f0e",
@@ -118,7 +142,9 @@
         "UV.ExpandedFredholmAnalyticDiracDomain": "d63abeab0896453b51d7af201326e2e837c71ea62a0045b128734553ed757f2e",
         "UV.ExpandedFredholmAnalyticGaussian": "a3e1c8fbd49a949875129219b38f56d858f025affd554dff091612bd8f6ae66e"
       },
-      "checkpoint_source_sha256": "6c4f8ba2dc6fab818696106b34ff65974000244deb94cdc9fd578fe1f6236f0e"
+      "checkpoint_source_sha256": "6c4f8ba2dc6fab818696106b34ff65974000244deb94cdc9fd578fe1f6236f0e",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.CompletionDiracMaxwellField": {
       "source_sha256": "728d4b2a26cb23bd8dceff2710618861fd7ce96f79e9a8c2b18303f792b1b8e3",
@@ -126,7 +152,9 @@
       "imports": {
         "UV.ExpandedFredholmAnalyticMaxwellFamily": "9c87bc15d861f74ba263c0f9da1442c3adb28a8f7702e68b7d2b0b36d840d67a"
       },
-      "checkpoint_source_sha256": "728d4b2a26cb23bd8dceff2710618861fd7ce96f79e9a8c2b18303f792b1b8e3"
+      "checkpoint_source_sha256": "728d4b2a26cb23bd8dceff2710618861fd7ce96f79e9a8c2b18303f792b1b8e3",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.CompletionDiracMaxwellLaw": {
       "source_sha256": "11abdf133bac445335b97b42cc4f521e22341e4b86eb9f6e526ab3fabc35dd8f",
@@ -134,7 +162,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellField": "a22ed63e8a98ad949fd45ff40935ff2fbe3f71df97aa86e3fbc8fce62af40c15"
       },
-      "checkpoint_source_sha256": "11abdf133bac445335b97b42cc4f521e22341e4b86eb9f6e526ab3fabc35dd8f"
+      "checkpoint_source_sha256": "11abdf133bac445335b97b42cc4f521e22341e4b86eb9f6e526ab3fabc35dd8f",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.FiniteGaussianWick": {
       "source_sha256": "0041ac9cea5516e5e4b356c97eb4dcae0ae921489b88d59d96b5dc3d31dd9bd2",
@@ -149,7 +179,9 @@
         "UV.VerifyCurvatureProductMoments": "9b2ca6f06914540c5e4bc4f938e255a5ead9758d4876c466c50bfeb04eb70772",
         "UV.MarkedPhotonMonomial": "e7d9c3a4427be5b21086a15dbecdcf2dd22776448a4799c07f50fd1316783255"
       },
-      "checkpoint_source_sha256": "f172febd28a5284c904c2a75b18f9e85a6c1dbff83e6e7905371ae889200ba04"
+      "checkpoint_source_sha256": "f172febd28a5284c904c2a75b18f9e85a6c1dbff83e6e7905371ae889200ba04",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.CompletionDiracMaxwellWick": {
       "source_sha256": "8e0c92cc6fdb2f7fa544e739624e7ba40cecdde0080717aa2f066744c6901143",
@@ -158,7 +190,9 @@
         "UV.CompletionDiracMaxwellLaw": "2da045a420767f37c6b456fb6b1149cd423e35a91476f95209a568c1394dafce",
         "UV.FiniteGaussianWick": "2e584da72edae8621cf9f60c2d54c3a9dca79c9bad0a7732caf12f93a4caf148"
       },
-      "checkpoint_source_sha256": "f178ab8d4026654de6b2266f606154cf82ec35f172ab8ee680808c5dfb64303d"
+      "checkpoint_source_sha256": "f178ab8d4026654de6b2266f606154cf82ec35f172ab8ee680808c5dfb64303d",
+      "exit_code": 0,
+      "compiler_log_sha256": "ecacf0de08d1f2dd833482c4a19979498f434a303f713b7a89eb991135b7de71"
     },
     "UV.ExpandedFredholmAnalyticAdjoint": {
       "source_sha256": "644561adf3920b7fa7ef10af00fc5044ffbbc42336d8a1b1316acdfc0e1e86d4",
@@ -166,7 +200,9 @@
       "imports": {
         "UV.ExpandedFredholmAnalyticDeterminant": "106291befaaabd8d4ec1fa5192f89676b8c19594e728d3c8b2644cc5ac6f79a9"
       },
-      "checkpoint_source_sha256": "644561adf3920b7fa7ef10af00fc5044ffbbc42336d8a1b1316acdfc0e1e86d4"
+      "checkpoint_source_sha256": "644561adf3920b7fa7ef10af00fc5044ffbbc42336d8a1b1316acdfc0e1e86d4",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.ExpandedFredholmAnalyticDiracCompletion": {
       "source_sha256": "e5345f3c5e08010ad8fe9a0f7a8c6d4b28e728660c4e016d0512de811d93f50b",
@@ -176,7 +212,9 @@
         "UV.ExpandedFredholmAnalyticDiracDomain": "d63abeab0896453b51d7af201326e2e837c71ea62a0045b128734553ed757f2e",
         "UV.ExpandedFredholmAnalyticAdjoint": "b8aa680648be76a646240d21aa9442dca0376fe2c77da259431f4b2ae993e6c9"
       },
-      "checkpoint_source_sha256": "e5345f3c5e08010ad8fe9a0f7a8c6d4b28e728660c4e016d0512de811d93f50b"
+      "checkpoint_source_sha256": "e5345f3c5e08010ad8fe9a0f7a8c6d4b28e728660c4e016d0512de811d93f50b",
+      "exit_code": 0,
+      "compiler_log_sha256": "a4ac3b6e499d2d198b073d2d8018439bed7c841975580d90d362a13fd1146656"
     },
     "UV.CompletionDiracMaxwellSymmetry": {
       "source_sha256": "47bf9ccf81805a37217095a66fea831ad2311cbc9759c6456713e6889855ac6b",
@@ -185,7 +223,9 @@
         "UV.CompletionDiracMaxwellField": "a22ed63e8a98ad949fd45ff40935ff2fbe3f71df97aa86e3fbc8fce62af40c15",
         "UV.ExpandedFredholmAnalyticDiracCompletion": "7a5fcca69cb680a9b79f0cb8b428b352e438d9ec81ccace13afb9f2e7dd4766d"
       },
-      "checkpoint_source_sha256": "47bf9ccf81805a37217095a66fea831ad2311cbc9759c6456713e6889855ac6b"
+      "checkpoint_source_sha256": "47bf9ccf81805a37217095a66fea831ad2311cbc9759c6456713e6889855ac6b",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.CompletionDiracMaxwellAverage": {
       "source_sha256": "b80465c8b705566123050648936c4bd09a860f90ae08861fea8a4500e71c3ffc",
@@ -193,7 +233,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellSymmetry": "bf2ad93db3881ad1448eb6fa261e68aee74b6d9aedcf7a7958e7f02f846888d0"
       },
-      "checkpoint_source_sha256": "b80465c8b705566123050648936c4bd09a860f90ae08861fea8a4500e71c3ffc"
+      "checkpoint_source_sha256": "b80465c8b705566123050648936c4bd09a860f90ae08861fea8a4500e71c3ffc",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.CompletionDiracMaxwellCutoff": {
       "source_sha256": "b4414ed8d50980e50b7769edd8a5d87a3e40957af80933128838311e76293ce5",
@@ -202,13 +244,17 @@
         "UV.CompletionDiracMaxwellAverage": "2d9ab61ce6b82a1a170ab9073c7944b8cfdff199a2f9919788defc31df2c7021",
         "UV.CompletionDiracMaxwellLaw": "2da045a420767f37c6b456fb6b1149cd423e35a91476f95209a568c1394dafce"
       },
-      "checkpoint_source_sha256": "b4414ed8d50980e50b7769edd8a5d87a3e40957af80933128838311e76293ce5"
+      "checkpoint_source_sha256": "b4414ed8d50980e50b7769edd8a5d87a3e40957af80933128838311e76293ce5",
+      "exit_code": 0,
+      "compiler_log_sha256": "028e1df41d4d3379f96a9bb8a8f188cf2231d7472b5f201f0457ee378677ea55"
     },
     "UV.CompletionDeterminantOrderings": {
       "source_sha256": "c6fce6c5b797904215d8f69194b569c8067304529c297c7077c4356e4a8a432b",
       "output_sha256": "cb1edaeff2a312a451b1f876e87fc13d970d9c31cea6c0ef073974899dc47902",
       "imports": {},
-      "checkpoint_source_sha256": "59acde94eb386594f1feda5b9ff591dc7a8d9e6fca8d3a6b0c9d41734bb04eeb"
+      "checkpoint_source_sha256": "59acde94eb386594f1feda5b9ff591dc7a8d9e6fca8d3a6b0c9d41734bb04eeb",
+      "exit_code": 0,
+      "compiler_log_sha256": "e54e20f0ee6c2d9518b3206d1f17ec8e4474d3b972d78438f5dfb4f83c4e1668"
     },
     "UV.CompletionDiracMaxwellFiniteGraphs": {
       "source_sha256": "ee1b7b76918a34a2dd94e00691a3515ccf8312bf578d2fefaab510e983927a15",
@@ -218,7 +264,9 @@
         "UV.CompletionDiracMaxwellCutoff": "0a17db7251bfc5de11914606df42bbaeea0cf13952398f146589a32f93581822",
         "UV.CompletionDeterminantOrderings": "cb1edaeff2a312a451b1f876e87fc13d970d9c31cea6c0ef073974899dc47902"
       },
-      "checkpoint_source_sha256": "3798e4feefa44c5b243bf7b72197cac1862e82120f8c99c8c32c7d50d4a90a14"
+      "checkpoint_source_sha256": "3798e4feefa44c5b243bf7b72197cac1862e82120f8c99c8c32c7d50d4a90a14",
+      "exit_code": 0,
+      "compiler_log_sha256": "769ed0b4e17e4f92e3720d1b37e7e4293f139bfd035267c14b7b7df103595d96"
     },
     "UV.ChargedDirichletRoutingCore": {
       "source_sha256": "9952aa6f4b473b373de0e5d7f4d377df262fa9601a4deb751399168ba6aa16f9",
@@ -226,7 +274,9 @@
       "imports": {
         "UV.ChargedDirichletRouting": "95cde8454e5ef1641bfc61eb9ab0c882e8a095eb7249bdc4a653211130084669"
       },
-      "checkpoint_source_sha256": "e2f523e146ac4891aa648385fc54df263a7762477158112108b674721afbb1e1"
+      "checkpoint_source_sha256": "e2f523e146ac4891aa648385fc54df263a7762477158112108b674721afbb1e1",
+      "exit_code": 0,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "UV.CompletionDiracMaxwellGraphBounds": {
       "source_sha256": "c7e781e32fa5ba495b348b6955748f4d69bfa382f4cff63e3648f6b6361663b8",
@@ -235,7 +285,9 @@
         "UV.CompletionDiracMaxwellFiniteGraphs": "01eba3d447d1cd7d29f14b3a53d8bbfaf9c3581284e63a5fb0c6e2c944a0129b",
         "UV.ChargedDirichletRoutingCore": "97c6f333fb1efa9ac94b64f8512b9cd6c2830ff77057ce5ee7005cab25720425"
       },
-      "checkpoint_source_sha256": "fe65aa6710193d865a1fe0d916835d87c7d7acd65a0bdbe3de2e188d1ddf56a4"
+      "checkpoint_source_sha256": "fe65aa6710193d865a1fe0d916835d87c7d7acd65a0bdbe3de2e188d1ddf56a4",
+      "exit_code": 0,
+      "compiler_log_sha256": "69878e85bfbcbbdc9f9c6bd13da47749fd66c4458933db3e317a2553f2aabae7"
     },
     "UV.CompletionDiracMaxwellJointCutoff": {
       "source_sha256": "1a4ef69249262da66088741687a914a1913fad95d70c58300587322e21ec1994",
@@ -243,7 +295,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellCutoff": "0a17db7251bfc5de11914606df42bbaeea0cf13952398f146589a32f93581822"
       },
-      "checkpoint_source_sha256": "a4dd531dfab4ec46a8c379cf5457dc82f91e8da7a4f64f75496bc28967e91db7"
+      "checkpoint_source_sha256": "a4dd531dfab4ec46a8c379cf5457dc82f91e8da7a4f64f75496bc28967e91db7",
+      "exit_code": 0,
+      "compiler_log_sha256": "0e0a30e298898300990f300af748c69463e89b990fda3acb832b3b3e1ee7a606"
     },
     "UV.CompletionDiracMaxwellPhotonMarks": {
       "source_sha256": "ed502dde4675827f88ccd7dce35e26da298ad1e23a258db2c91697d43858af4d",
@@ -252,7 +306,9 @@
         "UV.CompletionDiracMaxwellGraphBounds": "284668803a88d8bff68d37c5e9baf2b5355a5c6ad037147f9b789085513a1800",
         "UV.CompletionDiracMaxwellJointCutoff": "ab8e547af953e33a91a2fc0b3b9cedc5e5f1183aaab016c09ae80357f10d2cd2"
       },
-      "checkpoint_source_sha256": "349261a2105474978d3764a153caf23aceceeebf1f0c5526748ddc86e2927ed1"
+      "checkpoint_source_sha256": "349261a2105474978d3764a153caf23aceceeebf1f0c5526748ddc86e2927ed1",
+      "exit_code": 0,
+      "compiler_log_sha256": "f6b8504c960167159387ad8c9797a998372ba46b4d585b066ef0a99dda2e0b33"
     },
     "UV.CompletionDiracMaxwellDerivatives": {
       "source_sha256": "8976a166d6e413b271d3e806480c917a2e306ac490373e90a88d99cb91925112",
@@ -260,7 +316,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellJointCutoff": "ab8e547af953e33a91a2fc0b3b9cedc5e5f1183aaab016c09ae80357f10d2cd2"
       },
-      "checkpoint_source_sha256": "1a563d7cb0a4f4b089965ee0bdf92609819aa04845789630c934c6a3453d775c"
+      "checkpoint_source_sha256": "1a563d7cb0a4f4b089965ee0bdf92609819aa04845789630c934c6a3453d775c",
+      "exit_code": 0,
+      "compiler_log_sha256": "0c2dbf529278828fcc16a115192b55160ad27ed65e117b0478b4d3b6ac5895d1"
     },
     "UV.CompletionDiracMaxwellPhotonAverage": {
       "source_sha256": "e8607f232bfa98bf1d07ab1ec621f8c189ebb9143e53e54ab259a9f43f92b8a3",
@@ -269,7 +327,9 @@
         "UV.CompletionDiracMaxwellPhotonMarks": "232dee74ed3d9648d54ae5e6da2267adb4f90fc2039c6bdf9d87a438474f8751",
         "UV.CompletionDiracMaxwellDerivatives": "9fc06f2436e00e4f43d6fb40214376251280967f7980e2c5ba2b97118d33d543"
       },
-      "checkpoint_source_sha256": "e4b5988652f73e08466b75731f6082d89ef4ec21ddd47b997ed255c36ae0957a"
+      "checkpoint_source_sha256": "e4b5988652f73e08466b75731f6082d89ef4ec21ddd47b997ed255c36ae0957a",
+      "exit_code": 0,
+      "compiler_log_sha256": "9eebea5489ad409fc88bfe8ffc347b8d1c1b6920cd8f72470eb0a088b1d3b12c"
     },
     "UV.CompletionDiracParentNormalization": {
       "source_sha256": "2f5b9cd71af9ef9837299f884064669c3839004708692e8a1ab9a63df44e9648",
@@ -278,7 +338,9 @@
         "UV.ChargedDirichletElimination": "49a3e96d0d5934eeeab0fffdef966dbe417d5665ce546b6320b04f8ff8c1ded8",
         "UV.ContinueOrderedTorusBerezin": "63257a7ef938e48a24b99714ae7f4b679849f2c52b799b86ac39d57524b5107a"
       },
-      "checkpoint_source_sha256": "c6b22f1a98cd216a4319968bccdeadf15fa726e12ba0cd6461ef5bf0ace3726f"
+      "checkpoint_source_sha256": "c6b22f1a98cd216a4319968bccdeadf15fa726e12ba0cd6461ef5bf0ace3726f",
+      "exit_code": 0,
+      "compiler_log_sha256": "447b6d31bc2fd438a193c6460ef70c32dfd53e2d2cca946f0717e8f5e60d58ad"
     },
     "UV.CompletionDiracMaxwellParent": {
       "source_sha256": "218eb2062bf5be1fe9ae49551cc111488305d8dff3349cd8184b03af0336f70e",
@@ -287,13 +349,17 @@
         "UV.CompletionDiracParentNormalization": "7996aa4a203d7963e528b7062327b86482647a29cb71a5029b0fb6c424009c7b",
         "UV.CompletionDiracMaxwellCutoff": "0a17db7251bfc5de11914606df42bbaeea0cf13952398f146589a32f93581822"
       },
-      "checkpoint_source_sha256": "895db49eca21298a3a1abe1dfd1a29f4da3967a72622b49aeb7e874d7a1d2c33"
+      "checkpoint_source_sha256": "895db49eca21298a3a1abe1dfd1a29f4da3967a72622b49aeb7e874d7a1d2c33",
+      "exit_code": 0,
+      "compiler_log_sha256": "54f9258175ac32f9bc3c078bad0c9fa06fafa89b334ca73f5e0cab35e08155f9"
     },
     "UV.CompletionBorderedFormalSeries": {
       "source_sha256": "8f2c4ee658feef15387da4a6b0ab77ae302e09b717185e2a28847fbc7957289a",
       "output_sha256": "0ddc3f20c19aab3dd5f187b79e59819efb785449b25ae8dc1a11e80e4ac995f0",
       "imports": {},
-      "checkpoint_source_sha256": "3b47895880e2eb76f6d260bd2073e48783dc71bfc59b6678d11b180b2c54aa7c"
+      "checkpoint_source_sha256": "3b47895880e2eb76f6d260bd2073e48783dc71bfc59b6678d11b180b2c54aa7c",
+      "exit_code": 0,
+      "compiler_log_sha256": "65aaf21486516b3262257c69a818a53c27bdfd4c1ffe8a7ede8394b21120e606"
     },
     "UV.CompletionDiracMaxwellOpenGraphs": {
       "source_sha256": "dff381122e7b1aded099b94cf2736616edcdb01add6b5ef4d2f1cc69dff66241",
@@ -304,7 +370,9 @@
         "UV.CompletionDiracMaxwellGraphBounds": "284668803a88d8bff68d37c5e9baf2b5355a5c6ad037147f9b789085513a1800",
         "UV.CompletionBorderedFormalSeries": "0ddc3f20c19aab3dd5f187b79e59819efb785449b25ae8dc1a11e80e4ac995f0"
       },
-      "checkpoint_source_sha256": "b2a5b85da181e76f9b16f1a5879d9f5f7ebbbf181c26341aed0e8e75157ec003"
+      "checkpoint_source_sha256": "b2a5b85da181e76f9b16f1a5879d9f5f7ebbbf181c26341aed0e8e75157ec003",
+      "exit_code": 0,
+      "compiler_log_sha256": "ca1b793d28dfa8b7f487f46bae8842fe37a6f8918efe3a4e501d1d6f44b5f080"
     },
     "UV.CompletionDiracMaxwellOpenIncidence": {
       "source_sha256": "a51bd019e7952acc9846a07e173b2b3d8c025d1acfecb31da07ceac608162ac0",
@@ -312,7 +380,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellOpenGraphs": "010448ed25917017caba15d5ad81aabc2268d113628af98375eac48914c0ae18"
       },
-      "checkpoint_source_sha256": "b9cd0662170e014b08bb2fc1e67d549006e19110547d9ac706a9f100b0da1cf1"
+      "checkpoint_source_sha256": "b9cd0662170e014b08bb2fc1e67d549006e19110547d9ac706a9f100b0da1cf1",
+      "exit_code": 0,
+      "compiler_log_sha256": "6ea968e81e10003944471e1fec81f7200dc638793e6da2a5baf8ff36347a3718"
     },
     "UV.CompletionDiracMaxwellWeightedBounds": {
       "source_sha256": "cc12efbec191a986804f78db5b64d702fab961ac3c2be55638f91b6ff0029e0a",
@@ -320,7 +390,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellGraphBounds": "284668803a88d8bff68d37c5e9baf2b5355a5c6ad037147f9b789085513a1800"
       },
-      "checkpoint_source_sha256": "28a8971cd44451c9499e1f306cd0abccf5bba3d4e74267c83802e4490294edb0"
+      "checkpoint_source_sha256": "28a8971cd44451c9499e1f306cd0abccf5bba3d4e74267c83802e4490294edb0",
+      "exit_code": 0,
+      "compiler_log_sha256": "f6e4c5a5c503f54eee4b7eb73f2313f64a92f17cedc25786f9ba27518338fa3b"
     },
     "UV.CompletionDiracMaxwellPhotonGraphBounds": {
       "source_sha256": "f4fcd5d5b2db1e5853123da6da867a1971948dbdfe5d793d5e25ebe1ae9d92f3",
@@ -330,7 +402,9 @@
         "UV.CompletionDiracMaxwellOpenIncidence": "e95150758354a167740ac662af408e9b3d034f0c07bf0efcf48c800e223569b0",
         "UV.CompletionDiracMaxwellWeightedBounds": "67c3f5b94e373c47e322df4fda58897ed159581624222b6eb7e470426c1a906d"
       },
-      "checkpoint_source_sha256": "db209dda7afb0731e045ef80e569c6d6c4fbc26e4e29af00e0f187a199dd129e"
+      "checkpoint_source_sha256": "db209dda7afb0731e045ef80e569c6d6c4fbc26e4e29af00e0f187a199dd129e",
+      "exit_code": 0,
+      "compiler_log_sha256": "06c2d304146465719ec9ee5085ea341f9ac34d2a20f190785865c1c112f2a58b"
     },
     "UV.CompletionDiracMaxwellGraphLimits": {
       "source_sha256": "5422ac8772eb026c4555114306815fc6a48307ee00bc9bcee19bf8493128e905",
@@ -338,7 +412,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellPhotonGraphBounds": "1e5fafb65c61849cc7c2b6aef71721955b96635ea379ed71d06ce28eab5142a9"
       },
-      "checkpoint_source_sha256": "806f816e6cb813180bde7b571a459f9119facca96b4cd72da8ca0c63ee6273b7"
+      "checkpoint_source_sha256": "806f816e6cb813180bde7b571a459f9119facca96b4cd72da8ca0c63ee6273b7",
+      "exit_code": 0,
+      "compiler_log_sha256": "619e16d80a39ec1887017930485b9da288b46fc7a4bb744bfbbcb33663cf2e2d"
     },
     "UV.CompletionDiracMaxwellClosedCoefficients": {
       "source_sha256": "94f44f2afd6c1083b0b9a462e436d54273cafde44e0d886d113a4a09bca1a2dd",
@@ -348,7 +424,9 @@
         "UV.CompletionDiracMaxwellGraphBounds": "284668803a88d8bff68d37c5e9baf2b5355a5c6ad037147f9b789085513a1800",
         "UV.CompletionDiracMaxwellParent": "f0efdb6083a4cae68ac32ecf30442576de0be3f44cacc4184bc4801647135265"
       },
-      "checkpoint_source_sha256": "d3e12893662513ae49247c0b376cc61f0349fec35b45c237efc82420f1223e95"
+      "checkpoint_source_sha256": "d3e12893662513ae49247c0b376cc61f0349fec35b45c237efc82420f1223e95",
+      "exit_code": 0,
+      "compiler_log_sha256": "1193bf4c2ec73e862aae2d73d7a03eba6df5283a30a58cab6bd93282454a3739"
     },
     "UV.CompletionDiracMaxwellPhotonCoefficients": {
       "source_sha256": "61df4ddeff4716eab9cd58e4b5ac875bff39eef4fcbe700091cfdd8784f0ed74",
@@ -358,7 +436,9 @@
         "UV.CompletionDiracMaxwellGraphLimits": "bc0d47f3054aa75e7dfa45ee5e4f59ca9d0d7cff53cb0acd080db9353a889aa8",
         "UV.CompletionDiracMaxwellClosedCoefficients": "8b995dcaec712d3144fbb1ead7b878a2fda6b0354debf8c416002b7d6b952d20"
       },
-      "checkpoint_source_sha256": "4799c498c16aefd8e1dfaa041b0d9a12e72ef1e91caf03889b5e6844ef026288"
+      "checkpoint_source_sha256": "4799c498c16aefd8e1dfaa041b0d9a12e72ef1e91caf03889b5e6844ef026288",
+      "exit_code": 0,
+      "compiler_log_sha256": "ebce8087f712f3ce3fb5072cd213913baf85bca572f595449d4a1adbc589db59"
     },
     "UV.CompletionDiracMaxwellPhotonDepth": {
       "source_sha256": "6d8aea873767ad3bd5461bc06c7a5bffd96099c7bb176d0a269146d9dd5a4f73",
@@ -366,13 +446,17 @@
       "imports": {
         "UV.CompletionDiracMaxwellPhotonCoefficients": "c06fcf3fda224b99e008ca8b4a7b4cff58171b5f3633a32044fb421d2a4b9957"
       },
-      "checkpoint_source_sha256": "e8bae84bd5c6488b597ca0354cf124765a5f578aa56c0d4080fed3f44bb9f1a4"
+      "checkpoint_source_sha256": "e8bae84bd5c6488b597ca0354cf124765a5f578aa56c0d4080fed3f44bb9f1a4",
+      "exit_code": 0,
+      "compiler_log_sha256": "a07b0af36a535e8bb7af44d5a638f67ccedea4899eeaed80c52c67d8814337d3"
     },
     "UV.CompletionAbsoluteContinuityIntervals": {
       "source_sha256": "219bba97e3a0cb0951b30c39910d6199e614757036226e2de7facb99477b7d83",
       "output_sha256": "070afd72b9bbedc835b06defacd86d78cdb92cde1978efd9102749f0ecd1bcee",
       "imports": {},
-      "checkpoint_source_sha256": "02df40a5324e715c539ea6c6e9e524e3155bb0cf78bd1ce2cb8c776c19c2c99d"
+      "checkpoint_source_sha256": "02df40a5324e715c539ea6c6e9e524e3155bb0cf78bd1ce2cb8c776c19c2c99d",
+      "exit_code": 0,
+      "compiler_log_sha256": "fd265f808533119c17df5e80d5dc85c690d095d8b684b39de91eadd8ca7280e4"
     },
     "UV.CompletionAbsoluteContinuityNullImage": {
       "source_sha256": "3b2974525942380578be125f0620066b1fd56c8c8e7bfd0787809ec3883a8bba",
@@ -380,7 +464,9 @@
       "imports": {
         "UV.CompletionAbsoluteContinuityIntervals": "070afd72b9bbedc835b06defacd86d78cdb92cde1978efd9102749f0ecd1bcee"
       },
-      "checkpoint_source_sha256": "0485420281a0c470c8ee17a0cc87da44a1cc809909521f1ce096ebb2018ee4b9"
+      "checkpoint_source_sha256": "0485420281a0c470c8ee17a0cc87da44a1cc809909521f1ce096ebb2018ee4b9",
+      "exit_code": 0,
+      "compiler_log_sha256": "db42f37a101d4f684228be862919188633122797a5cb751157d4c85b44dae5dc"
     },
     "UV.CompletionAbsoluteContinuityPrimitive": {
       "source_sha256": "4c7fc32fae11e05228b11cf472d2d842ca4412b2f72b685348f5c60b5b3de89f",
@@ -388,13 +474,17 @@
       "imports": {
         "UV.CompletionAbsoluteContinuityNullImage": "fc66914d763d1124150c498b6656c8676e0bb781f89457a5cda8ed34cd90579e"
       },
-      "checkpoint_source_sha256": "2c06882a8909c9efc136a11fab45a5aab3a3d62a12e9dc08964bec8ac7979fcb"
+      "checkpoint_source_sha256": "2c06882a8909c9efc136a11fab45a5aab3a3d62a12e9dc08964bec8ac7979fcb",
+      "exit_code": 0,
+      "compiler_log_sha256": "6f284920e5fea036a6f225fa627475450e99ee8fb191c86b5324c89d88d0e657"
     },
     "UV.CompletionWeightedRadialCurvatureEstimate": {
       "source_sha256": "75e9efc5462d280af0174a4432e4d041378e09e2ee44c27fa25ba4d2a3ec7339",
       "output_sha256": "521f632a4d016f3c26c90f235e5ecce7a52ededd16af298baa11f66980723f03",
       "imports": {},
-      "checkpoint_source_sha256": "0bc82a36291f90fe59d050b015959f9741b87979db895875a29dcdb67df18779"
+      "checkpoint_source_sha256": "0bc82a36291f90fe59d050b015959f9741b87979db895875a29dcdb67df18779",
+      "exit_code": 0,
+      "compiler_log_sha256": "f3bc0185207e5a88cbcc58ce8531a9c1821c7c171f36f4a2bebb20805a75da47"
     },
     "UV.CompletionWeightedRadialCurvatureAC": {
       "source_sha256": "9155e419d9b20a2beb2609912ab5affeda46c11ee0445bf274349cc821d2d177",
@@ -403,7 +493,9 @@
         "UV.CompletionAbsoluteContinuityPrimitive": "03afd799d17609728e8750b3469c3c17283e42a60ff1f4dd6831ec6e5b96b1aa",
         "UV.CompletionWeightedRadialCurvatureEstimate": "521f632a4d016f3c26c90f235e5ecce7a52ededd16af298baa11f66980723f03"
       },
-      "checkpoint_source_sha256": "b8bec9d17d303fd3b0b6bb3062eb343cf33dece028dcc107a38635472ee7ad3c"
+      "checkpoint_source_sha256": "b8bec9d17d303fd3b0b6bb3062eb343cf33dece028dcc107a38635472ee7ad3c",
+      "exit_code": 0,
+      "compiler_log_sha256": "134036bdda9ee6444cd73f4b9a7488e2d473fcace206a711d0fe59224d25f47f"
     },
     "UV.CompletionDiracArrowChirality": {
       "source_sha256": "de19e1ef9a2bb360d0e00c3a6853b41f52966b512f419e0995a2c33454c6db8f",
@@ -414,7 +506,9 @@
         "UV.CompletionDiracParentNormalization": "7996aa4a203d7963e528b7062327b86482647a29cb71a5029b0fb6c424009c7b",
         "UV.GrassmannBerezinIntegral": "6f4cace42cd1c35e12f36d3dd289867e0fa09710ef7a7cc3eb478a5c9668d6fd"
       },
-      "checkpoint_source_sha256": "51cbf28d6e29a67d6943a6eaf54726a2ba03232735b048b5203fb7bfb89f8704"
+      "checkpoint_source_sha256": "51cbf28d6e29a67d6943a6eaf54726a2ba03232735b048b5203fb7bfb89f8704",
+      "exit_code": 0,
+      "compiler_log_sha256": "7e95fcf5c0dd7208626dfa02db16568773b9607254b87cced99213182a071936"
     },
     "UV.CompletionDiracArrowParentSymmetry": {
       "source_sha256": "570ad24bbd1b4d54c86a219b62c99167931e7ec01d33843b5806c1c95e7e3b8f",
@@ -423,7 +517,9 @@
         "UV.CompletionDiracMaxwellParent": "f0efdb6083a4cae68ac32ecf30442576de0be3f44cacc4184bc4801647135265",
         "UV.CompletionDiracArrowChirality": "34ccbc87be5893f7bca71e5a347bc9ce8cb91c4ab3baa3f0d12f1c0974de4d4e"
       },
-      "checkpoint_source_sha256": "f3ea94a6000c8fdfe42df342bb950b13d12bf826bbbb4d9afe1714a296a19afa"
+      "checkpoint_source_sha256": "f3ea94a6000c8fdfe42df342bb950b13d12bf826bbbb4d9afe1714a296a19afa",
+      "exit_code": 0,
+      "compiler_log_sha256": "95f1c4f2c66aa0c7e8d24675aaa3152cd25f05ec98ed6671580797dba1e472b2"
     },
     "UV.CompletionBoundedRadialKernel": {
       "source_sha256": "506dbfd5f7cc1b593a7c941a639b45f16896fbcd9e20212742dcdb83d0ffae8e",
@@ -432,7 +528,9 @@
         "UV.ContinueCollarGreenOperator": "9cbb8734046b1619d6854b6ddcfcc9908bc2ff4df6ab94b9fe1ecf69df28de97",
         "UV.ContinueCollarHilbertSchmidtCompact": "c895d17941f5a3d8f388052275f350d3706acd50a44ad311fe09fc93194ede27"
       },
-      "checkpoint_source_sha256": "506dbfd5f7cc1b593a7c941a639b45f16896fbcd9e20212742dcdb83d0ffae8e"
+      "checkpoint_source_sha256": "506dbfd5f7cc1b593a7c941a639b45f16896fbcd9e20212742dcdb83d0ffae8e",
+      "exit_code": 0,
+      "compiler_log_sha256": "1b5df31de2e242dba88a3db8831dff3b06faa55e2d76927bb00becc2efc93be3"
     },
     "UV.CompletionWeightedRadialGreen": {
       "source_sha256": "d3a44776dda254eafb3b25daf0a0132f8920f5334b65411ef0902916fe88fed7",
@@ -440,7 +538,9 @@
       "imports": {
         "UV.CompletionBoundedRadialKernel": "d0f27ad31ae8610b152d18db0a6d1c7fcd54e66bccf3ded698d00287bb16016b"
       },
-      "checkpoint_source_sha256": "e03b388f1363a82936cdf99fc3bb477297425520e8f02a899aafbadec4079fd3"
+      "checkpoint_source_sha256": "e03b388f1363a82936cdf99fc3bb477297425520e8f02a899aafbadec4079fd3",
+      "exit_code": 0,
+      "compiler_log_sha256": "e87c8fb1fb96e7899991674f0103ce9b52097240f0c5b6b3faf03d92b43f366b"
     },
     "UV.CompletionWeightedRadialFundamental": {
       "source_sha256": "ca843d7a6d730282e76fd1742c06b46070bcaac841e96436f18f853a09cfd7af",
@@ -448,7 +548,9 @@
       "imports": {
         "UV.CompletionWeightedRadialGreen": "835f20d1372654a84fcc6068447f1e08d7bbdf48618b2d6b1a7e70677765f476"
       },
-      "checkpoint_source_sha256": "0c33682d08a35c57f215b63f2680175a637be52031e6cf5685cbc3cebeda12f7"
+      "checkpoint_source_sha256": "0c33682d08a35c57f215b63f2680175a637be52031e6cf5685cbc3cebeda12f7",
+      "exit_code": 0,
+      "compiler_log_sha256": "fc85def93d5734228ce39400bb1276f91602f2e19e2d86696f3c76f656294a78"
     },
     "UV.CompletionWeightedRadialGreenIdentity": {
       "source_sha256": "eeb6c252b748ad72b367e8edcc687a6e0718d9b647b02e202f3b6987740ee1be",
@@ -456,7 +558,9 @@
       "imports": {
         "UV.CompletionWeightedRadialFundamental": "e601b38b66dd06299610c7e68ddf7bdbd1fc78b1521ac27c6eb6fca294ab357e"
       },
-      "checkpoint_source_sha256": "a4fdda4c3c015af140915e9734521853431203ddaa44e3f11f83db6ee4d5de78"
+      "checkpoint_source_sha256": "a4fdda4c3c015af140915e9734521853431203ddaa44e3f11f83db6ee4d5de78",
+      "exit_code": 0,
+      "compiler_log_sha256": "ffa6fbe035c3e6e26ca3ac1a44fb1012cf420fba1809b98a86d90319e3c6e11d"
     },
     "UV.CompletionWeightedRadialTestSpace": {
       "source_sha256": "f6aa2c2a71ff832b137c146a69a9e9b37c14c892dd7a957e7b825e1cc851e555",
@@ -465,7 +569,9 @@
         "UV.CompletionWeightedRadialGreen": "835f20d1372654a84fcc6068447f1e08d7bbdf48618b2d6b1a7e70677765f476",
         "UV.ExpandedRadialOperatorTestSpace": "aa4abc7c1c2da53d1a1dbb62c9b07db35dda58b1fe408cd3d4dd8d9c72a9a419"
       },
-      "checkpoint_source_sha256": "224b24c8a2725bf84e3058af6aaebc9f276f65a88c0a999f49faac27d638d079"
+      "checkpoint_source_sha256": "224b24c8a2725bf84e3058af6aaebc9f276f65a88c0a999f49faac27d638d079",
+      "exit_code": 0,
+      "compiler_log_sha256": "8c94da6038467148849e75da816fc5ed1a8686d9c4df49d9710dd45b817a9b99"
     },
     "UV.CompletionWeightedRadialTestData": {
       "source_sha256": "6697a182a352f31f5b67cb2e7080293f6d0c9d0dd582d7142677496ffa010673",
@@ -474,7 +580,9 @@
         "UV.CompletionWeightedRadialGreenIdentity": "11b6529270bf2a328d2a2acdd39b14b62d7d14b00b5c4c3df98cc2e38318fb96",
         "UV.CompletionWeightedRadialTestSpace": "56cbcf7ed6ce6e5d1d672d2e51b9a1dd57638dfbdf0c92693ced065e98c91b53"
       },
-      "checkpoint_source_sha256": "acabdc93577aedcfb80d6e33a7823fca101e7b55ff71e814ea7959348e8cbea8"
+      "checkpoint_source_sha256": "acabdc93577aedcfb80d6e33a7823fca101e7b55ff71e814ea7959348e8cbea8",
+      "exit_code": 0,
+      "compiler_log_sha256": "95aa90db70ee356e839cef6a51735d9baf8a38b896a15c61b3643f7c67b076cb"
     },
     "UV.CompletionWeightedRadialInverse": {
       "source_sha256": "dbc407eeb50382e8d5114c963546d336e7700f059a4c65c4aeed4fbde9b4f47f",
@@ -483,7 +591,9 @@
         "UV.CompletionWeightedRadialTestData": "2bbb1cdbb5ddfc901491d6b29f1a66659c614d9e64a844e9974082165e4d95b7",
         "UV.ExpandedRadialOperatorInverse": "d4efd82e5016c5f433f82df07c739f25f736f54f52cc090a258df62b53eb0e03"
       },
-      "checkpoint_source_sha256": "fac97e77f1ab2fe5108ecb255278469b505d609d785f255a384875ff097c3498"
+      "checkpoint_source_sha256": "fac97e77f1ab2fe5108ecb255278469b505d609d785f255a384875ff097c3498",
+      "exit_code": 0,
+      "compiler_log_sha256": "52acfc7b0be2bfeaf3d30009924dd8e0fc4c1a2133475b9c4c29ebcfb970b769"
     },
     "UV.CompletionWeightedRadialTip": {
       "source_sha256": "bbe51189b622d59d8cbf52b03fd4c5e9f86f3b027cbfb9af8ffc816fb2908aee",
@@ -491,7 +601,9 @@
       "imports": {
         "UV.CompletionWeightedRadialFundamental": "e601b38b66dd06299610c7e68ddf7bdbd1fc78b1521ac27c6eb6fca294ab357e"
       },
-      "checkpoint_source_sha256": "2183109527cf8e658a45d6a2dc1427c6d7261443a7806de7145aea23edb7efcf"
+      "checkpoint_source_sha256": "2183109527cf8e658a45d6a2dc1427c6d7261443a7806de7145aea23edb7efcf",
+      "exit_code": 0,
+      "compiler_log_sha256": "4c20e4080e307e9bfbc0fef3723b46c9ff89911890fe76b5c0e0456ba18be350"
     },
     "UV.CompletionWeightedRadialSmoothing": {
       "source_sha256": "e527154a2e74dc3b56cc659c58cd0d8f3090601fe4edb6c1b6150d5c601a9d04",
@@ -500,7 +612,9 @@
         "UV.CompletionWeightedRadialInverse": "2262635f3375ca0e75751a2df8b5cca6ff2859d7b440871a2e6b8ecf04abd27f",
         "UV.CompletionWeightedRadialTip": "7ffd5e2c04bd31265edb2bcc52dc80aad530c03189ee2a71fa0b41c8899714df"
       },
-      "checkpoint_source_sha256": "fffadc8a00907a277c8dbc63a51646ade78fbc49c0eadbafd3c0484c852f2281"
+      "checkpoint_source_sha256": "fffadc8a00907a277c8dbc63a51646ade78fbc49c0eadbafd3c0484c852f2281",
+      "exit_code": 0,
+      "compiler_log_sha256": "7bfcf6ee93691d33990758d757513898210b0f77afab184e63d8028539b6f617"
     },
     "UV.CompletionWeightedRadialClassical": {
       "source_sha256": "7e1793cc4456a80f8033bbdf7659d543e158bd3f81a5ce49c42964543a5717d8",
@@ -508,7 +622,9 @@
       "imports": {
         "UV.CompletionWeightedRadialSmoothing": "68aa6e482cae6ed36a0b9e26f314d3eda70edf39d868ff09357fbed07c9d3a25"
       },
-      "checkpoint_source_sha256": "665464df38cbb293c89ce3aa138eda3598bdfc2487928374a86c4c892c74fd84"
+      "checkpoint_source_sha256": "665464df38cbb293c89ce3aa138eda3598bdfc2487928374a86c4c892c74fd84",
+      "exit_code": 0,
+      "compiler_log_sha256": "e4d46fa6d98bd0bd27cd8689b41a9c6144bbabd42281f9f0390043a90e6b33e5"
     },
     "UV.CompletionWeightedRadialPositive": {
       "source_sha256": "e5e953f8dbda54b3c68996bba8f597ee6391534c15bdcf2bc9d6d192662c4065",
@@ -516,7 +632,9 @@
       "imports": {
         "UV.CompletionWeightedRadialClassical": "13c035c9a35c20bb73cf6a3efdf86dc45f4b0f23ea7e944ac9608937a4489afa"
       },
-      "checkpoint_source_sha256": "e5e953f8dbda54b3c68996bba8f597ee6391534c15bdcf2bc9d6d192662c4065"
+      "checkpoint_source_sha256": "e5e953f8dbda54b3c68996bba8f597ee6391534c15bdcf2bc9d6d192662c4065",
+      "exit_code": 0,
+      "compiler_log_sha256": "e42f82160089e0d7b3ba8862511435ffb2b5f92edf1f2b93694f95cacedfa684"
     },
     "UV.CompletionWeightedRadialGround": {
       "source_sha256": "52a2a2ae94f30199fb00c15bc65aa9c8978c92c4f81a980af914e1c42b8b5611",
@@ -524,7 +642,9 @@
       "imports": {
         "UV.CompletionWeightedRadialPositive": "c8b6287873216db7a1681fda773743d1db439d7806275cf73ab93c126f144890"
       },
-      "checkpoint_source_sha256": "7d61650cc1f79af0e55970f9b74928ec979ccca027d7804a775c93c48e813687"
+      "checkpoint_source_sha256": "7d61650cc1f79af0e55970f9b74928ec979ccca027d7804a775c93c48e813687",
+      "exit_code": 0,
+      "compiler_log_sha256": "716aefbec5523cd42d0e61b25a2e3d05d286c7629d64e455f1beb02af4a72d48"
     },
     "UV.CompletionWeightedRadialEnergy": {
       "source_sha256": "f853026e1e2eb2e28fd2370a8ded5fa54f4d1003df9e31be295a8fb0d214d29b",
@@ -532,7 +652,9 @@
       "imports": {
         "UV.CompletionWeightedRadialGround": "aefb95eb2081601cbfcda17c87c95b377ea2316bfbbb575fad5ad31779a7708f"
       },
-      "checkpoint_source_sha256": "3692a50d28ac28d7fb73635c60138f60f48f58d310939d62f33cb392cd119d7f"
+      "checkpoint_source_sha256": "3692a50d28ac28d7fb73635c60138f60f48f58d310939d62f33cb392cd119d7f",
+      "exit_code": 0,
+      "compiler_log_sha256": "e8758c36125dd2095e840c39b31fb95f92f4b7a7a42028d67bc7b80d92ae4ce7"
     },
     "UV.CompletionPositiveInverseForm": {
       "source_sha256": "3df3c2c668b1f3aae8ba0f81b7f6cb8c4af6e47b2f85d998ca70f8d7cce64efd",
@@ -540,7 +662,9 @@
       "imports": {
         "UV.CompletionWeightedRadialEnergy": "3542e2710e7ff7ed633890dce28cdc0a31665cb67b1a92d73b03f9444c3dbd35"
       },
-      "checkpoint_source_sha256": "7567e98c4e9c9d35b513813269dff80faa1b116f846342dcdb21a378c4ad88fc"
+      "checkpoint_source_sha256": "7567e98c4e9c9d35b513813269dff80faa1b116f846342dcdb21a378c4ad88fc",
+      "exit_code": 0,
+      "compiler_log_sha256": "f8ae24997939f525f2cb0b6c75fe6ed0728337a34e9212ecc774c3af1f570507"
     },
     "UV.CompletionWeightedRadialFluxEnergy": {
       "source_sha256": "ac370f906bf8175cd7a45baf2e82a5b543ac14beeab6370e6cd9276d86a521cd",
@@ -548,7 +672,9 @@
       "imports": {
         "UV.CompletionPositiveInverseForm": "87561b8a9f45acf2137913b343c39391bf3b5f718c0dc597e86337083a6a15e1"
       },
-      "checkpoint_source_sha256": "e889610d14f925315efcea676e4d8aaf871165392a8fffb76e9f312ba67ddfb2"
+      "checkpoint_source_sha256": "e889610d14f925315efcea676e4d8aaf871165392a8fffb76e9f312ba67ddfb2",
+      "exit_code": 0,
+      "compiler_log_sha256": "0fe0a9b3a2114ad39880ef09cf56605b1608b52cf182accee584e8e5c201ca96"
     },
     "UV.CompletionWeightedRadialModeEnergy": {
       "source_sha256": "1aa05bf3fde8a711ed17902719c31372796a3ede9b0a1ef2146dcd50409f1f74",
@@ -556,7 +682,9 @@
       "imports": {
         "UV.CompletionWeightedRadialFluxEnergy": "d4c0f66f1e29c62b9413a75434a1d5caec011a967cf2d2e0acca6aa5564efb60"
       },
-      "checkpoint_source_sha256": "f626402e78eadfe1527550d572a847913443f72fae837f8a9993972c694e6f3d"
+      "checkpoint_source_sha256": "f626402e78eadfe1527550d572a847913443f72fae837f8a9993972c694e6f3d",
+      "exit_code": 0,
+      "compiler_log_sha256": "e2e09dac76e0220e6898c8d88feeb0d3a44d5999e2ffd1c05cf5d34f93c44d6b"
     },
     "UV.CompletionWeightedRadialCutoff": {
       "source_sha256": "50151905d18b0311d1c03535d316f80d72a0c582e5a997e90e474fd1c0ff90c5",
@@ -565,7 +693,9 @@
         "UV.CompletionWeightedRadialModeEnergy": "f4c3703d2cfd0778370237461a28d8338cb3f16dfe085fe666ccc9598ea5d470",
         "UV.ExpandedRadialOperatorCutoffEnergy": "14bfd22e965921bb85f4a59ae7b7e421a74141cddcd27a36693af6bb220ee021"
       },
-      "checkpoint_source_sha256": "2e20255cd5feb5447550fde92bd434628022cd9cf9e4d336378b11c2245bfbd1"
+      "checkpoint_source_sha256": "2e20255cd5feb5447550fde92bd434628022cd9cf9e4d336378b11c2245bfbd1",
+      "exit_code": 0,
+      "compiler_log_sha256": "fc101779942e1bb1cadc10acc16f590948703d1915f427d57349ea6029e21429"
     },
     "UV.CompletionWeightedRadialMollifier": {
       "source_sha256": "017191336ad46d3ef4bcbe56491e6dff7cd5d381df54dd04565fa396c7fac353",
@@ -573,7 +703,9 @@
       "imports": {
         "UV.CompletionWeightedRadialCutoff": "542d68973c6bcbd118137c70f082f3e229b1875a79ff80f258e6d3ec52f0128b"
       },
-      "checkpoint_source_sha256": "4edc35bcf7a3951d7d8698ca0d3ad9d647b06f5725ff630b2fed623a5e601960"
+      "checkpoint_source_sha256": "4edc35bcf7a3951d7d8698ca0d3ad9d647b06f5725ff630b2fed623a5e601960",
+      "exit_code": 0,
+      "compiler_log_sha256": "003ee60f7bc128dd322740e58d0b55e3bba9e13350490e77a34515d0392d4dff"
     },
     "UV.CompletionWeightedRadialMollifierLimits": {
       "source_sha256": "e35e7b83ba0d8d3aa0f86c12951d810acaebb39ba26fa836a30b8de8dd0b8ed3",
@@ -581,7 +713,9 @@
       "imports": {
         "UV.CompletionWeightedRadialMollifier": "f1ba59b32ce58409123c299ae4a0d910c1087bdd1e625f8854549d29c1559cc3"
       },
-      "checkpoint_source_sha256": "85e0b59ea4338c9eb0fc057374e6e2758798ad7aaf3d4181b7aa7d8adaca399b"
+      "checkpoint_source_sha256": "85e0b59ea4338c9eb0fc057374e6e2758798ad7aaf3d4181b7aa7d8adaca399b",
+      "exit_code": 0,
+      "compiler_log_sha256": "f900ca3a24b99d041f68f1d4bdb268e5bfcdccb4b4887051dd7897e9bd73286a"
     },
     "UV.CompletionFormCoreEnergyCriterion": {
       "source_sha256": "fe1272838e7d6df8012fd091489077917adb0c8e616ef57c1531fa2b6f695b22",
@@ -589,7 +723,9 @@
       "imports": {
         "UV.CompletionPositiveInverseForm": "87561b8a9f45acf2137913b343c39391bf3b5f718c0dc597e86337083a6a15e1"
       },
-      "checkpoint_source_sha256": "bef247d9a36351ee046ce9f502f2d2738c5bd2745cd3a659d8b2a9e03ad74cf3"
+      "checkpoint_source_sha256": "bef247d9a36351ee046ce9f502f2d2738c5bd2745cd3a659d8b2a9e03ad74cf3",
+      "exit_code": 0,
+      "compiler_log_sha256": "cd29ffa24c35c26b9ef023d634f1dabd13aee3f398a16a6fb5c7e1c51c64111d"
     },
     "UV.CompletionWeightedRadialFormCore": {
       "source_sha256": "301742f44f39e19b376a7f6e44ba7e18ccc767029bade9cbbcf35c841c9f4743",
@@ -598,7 +734,9 @@
         "UV.CompletionWeightedRadialMollifierLimits": "0f75d5a90cf72b852e8053a85c2e14bf1147714653194cede6b4fc0950ca3837",
         "UV.CompletionFormCoreEnergyCriterion": "12f253537e930adacec9bfd8616cd1da31e26819fdd82375346b49e5bbd184a0"
       },
-      "checkpoint_source_sha256": "bec48d16d5595318a75cb134b443bd01cb29c17cc6ad112cecfc554e11c88379"
+      "checkpoint_source_sha256": "bec48d16d5595318a75cb134b443bd01cb29c17cc6ad112cecfc554e11c88379",
+      "exit_code": 0,
+      "compiler_log_sha256": "3b228cc4326103f98c730e7b887375816d235cb1dd9703de10e410bc1adccca3"
     },
     "UV.CompletionWeightedRadialSource": {
       "source_sha256": "c98ffb3fc5d55ada5ebecd31be05dc10c17468f1d3124720c3608785de7a2e2a",
@@ -607,7 +745,9 @@
         "UV.CompletionWeightedRadialFormCore": "8c268a6a07ee491d0d3291990ee430acbf3fed58fa69979da4aceee34cb33a1d",
         "UV.CompletionWeightedRadialCurvatureAC": "042a4bb93f6ae909ee7f0a13fe18267454fff32e7fa844a07b1355a9adb0e00c"
       },
-      "checkpoint_source_sha256": "3abad5da4524ea8e93a777c0d3c846b60367681e75039b6ca45c425bf1634f6a"
+      "checkpoint_source_sha256": "3abad5da4524ea8e93a777c0d3c846b60367681e75039b6ca45c425bf1634f6a",
+      "exit_code": 0,
+      "compiler_log_sha256": "dd4c3fb37e0e088ab1769e91103616d8433b18161fec75fd25b075957248fb8e"
     },
     "UV.CompletionWeightedRadialPreparedState": {
       "source_sha256": "76c4507cac9bb73afb59ddd7c083cf02cccc4a927adb19d5a87e6d5159cc9198",
@@ -615,7 +755,9 @@
       "imports": {
         "UV.CompletionWeightedRadialSource": "d2cf5b900cb255883f16a99b7939626f4e6a83ed0c279266f3aeeab53b09d41a"
       },
-      "checkpoint_source_sha256": "97cca8aaeb2f2e7d5adc8f9c2280a997f3ebf2ddbb4b814afce904facd36b5bc"
+      "checkpoint_source_sha256": "97cca8aaeb2f2e7d5adc8f9c2280a997f3ebf2ddbb4b814afce904facd36b5bc",
+      "exit_code": 0,
+      "compiler_log_sha256": "a69727d93b83420f8b377c4fcb7cfbbdf0d0389da5a85b8b81d14dbeb238e7b9"
     },
     "UV.CompletionWeightedRadialMultiplier": {
       "source_sha256": "8c92bc5d22df504b2fdef08c0b671f01982ae42720b8d6979fb20c78c032d0c6",
@@ -623,7 +765,9 @@
       "imports": {
         "UV.CompletionWeightedRadialPreparedState": "d253602695b06fed955a0f4119bc181f7810303f8fa805c83cd320d8a26d9df2"
       },
-      "checkpoint_source_sha256": "157adf5f3f056dc7a27ae8357dc6ee4fb704652f007c94c6006f54bf6c282c67"
+      "checkpoint_source_sha256": "157adf5f3f056dc7a27ae8357dc6ee4fb704652f007c94c6006f54bf6c282c67",
+      "exit_code": 0,
+      "compiler_log_sha256": "da951a0a0c6066fe414a1a52d06dd04bce83c2f517ca828656665a6116fa4bb7"
     },
     "UV.CompletionDiracArrowGaussian": {
       "source_sha256": "72d60976dcc59c3606fb5baa984f36ee1801afefede7ae6c3dff7be601bb3dbb",
@@ -631,13 +775,17 @@
       "imports": {
         "UV.CompletionDiracArrowParentSymmetry": "2fb7788a1b3ed97bd62f2ba8a3ffd7501964dde0bc58f3e87c4020c87a8441f4"
       },
-      "checkpoint_source_sha256": "8a431cce64544605df99b8f5da30b6018fe9605c0811f0a166741b013dc250f3"
+      "checkpoint_source_sha256": "8a431cce64544605df99b8f5da30b6018fe9605c0811f0a166741b013dc250f3",
+      "exit_code": 0,
+      "compiler_log_sha256": "123d86fc73297cbed7da5e5b0513bafef1877a8c754381fc357e93eacadebc01"
     },
     "UV.CompletionNonnegativeFatou": {
       "source_sha256": "efa2eb1b2bff1b5db41e377f21ba4cf1f016b2feddb5a5dd9e452d3c7ff5fe3e",
       "output_sha256": "0c1892e780f77cc1b88c179436af5acd6c3eb272ce648d073a1b505acbb9aa31",
       "imports": {},
-      "checkpoint_source_sha256": "efa2eb1b2bff1b5db41e377f21ba4cf1f016b2feddb5a5dd9e452d3c7ff5fe3e"
+      "checkpoint_source_sha256": "efa2eb1b2bff1b5db41e377f21ba4cf1f016b2feddb5a5dd9e452d3c7ff5fe3e",
+      "exit_code": 0,
+      "compiler_log_sha256": "4ff84d126ca6aeb5dffe1532ce472ac353133e40b09e3700db297fda419771d5"
     },
     "UV.CompletionWeightedRadialMomentStep": {
       "source_sha256": "a09652972f1162b3ee5749d56e669d95962b0779de503821ece6b0543ce26ccd",
@@ -646,7 +794,9 @@
         "UV.CompletionWeightedRadialMultiplier": "37ba3ea3a927e425f37d419a7cef50bc320e6d6d895854ecb111b242d400a4f0",
         "UV.CompletionNonnegativeFatou": "0c1892e780f77cc1b88c179436af5acd6c3eb272ce648d073a1b505acbb9aa31"
       },
-      "checkpoint_source_sha256": "f9f09b207b73b254bece0626e0647c897a6b1f75033f37907c4fd417866fdfc4"
+      "checkpoint_source_sha256": "f9f09b207b73b254bece0626e0647c897a6b1f75033f37907c4fd417866fdfc4",
+      "exit_code": 0,
+      "compiler_log_sha256": "e5add0105b0701d77a049d27ffddb297c3f663e1b388c9030a2b20697b33c9bf"
     },
     "UV.CompletionWeightedRadialMomentWeights": {
       "source_sha256": "ab6df8d7a9c0e9ed47ed4dbbde0c8f481e36b4b8792f7b714791f87e14a7c100",
@@ -654,7 +804,9 @@
       "imports": {
         "UV.CompletionWeightedRadialMomentStep": "0d2e4a6d3ee4192d677c6ae4102dc653b1fbb550f8a409c8fdeb34ef88970bc9"
       },
-      "checkpoint_source_sha256": "06c63ed9a4b729d912c549fbc1bf7fd4ddab979bed6a4a6a4bc63fb151360a20"
+      "checkpoint_source_sha256": "06c63ed9a4b729d912c549fbc1bf7fd4ddab979bed6a4a6a4bc63fb151360a20",
+      "exit_code": 0,
+      "compiler_log_sha256": "45ba7c0f799aa43ee8e35ecea77e607f9b2158d8f6558dcc3128f2bb70c1f27d"
     },
     "UV.CompletionWeightedRadialMoments": {
       "source_sha256": "0ddbf48619c2664f91a36cbccc58d3fbb1c3d775dd1aa2f8e928fe824b733d82",
@@ -662,7 +814,9 @@
       "imports": {
         "UV.CompletionWeightedRadialMomentWeights": "6fd5aae4a2f4ad5c0be3181c247becd4e8345b37377eaed4c54f4f751ac65e7c"
       },
-      "checkpoint_source_sha256": "de4b87350ee60be05e5819963759e347cd0551bc2292d87db65b2fddaf5af9ec"
+      "checkpoint_source_sha256": "de4b87350ee60be05e5819963759e347cd0551bc2292d87db65b2fddaf5af9ec",
+      "exit_code": 0,
+      "compiler_log_sha256": "a3df9d33cf58a08a0d279f3f96646bd072cd85c15bffdd997bf0ead7e3d37b1b"
     },
     "UV.CompletionDiracArrowLocalCopies": {
       "source_sha256": "38d4f8f2b69aed0e615a79d3ef922797efcd0634147d53a66b69d10a8910f469",
@@ -670,7 +824,9 @@
       "imports": {
         "UV.CompletionDiracArrowGaussian": "3cd0d17cc2e6c0934428f35a78b4ac504242a8223308dc999f16a9221b3707e7"
       },
-      "checkpoint_source_sha256": "f9e568b907a6d7766f23fb79ae02fb855125529efb38c143329c7967333ae800"
+      "checkpoint_source_sha256": "f9e568b907a6d7766f23fb79ae02fb855125529efb38c143329c7967333ae800",
+      "exit_code": 0,
+      "compiler_log_sha256": "d2f068a8d08ef62288a1d2bfb88d653bde34c2441e2eab9d08d45f0e62e5c106"
     },
     "UV.CompletionNeumannMeshAdapter": {
       "source_sha256": "e8fa80dc94ca25ca818db17b7b85f20b1ff32f6b1406010f5db7c008bbbd7aa5",
@@ -679,7 +835,9 @@
         "UV.CompletionNeumannMeshLimits": "b6efce35561dda7d838edc49cd5fad5090b872317cf666e7dc12dd8ed84b366d",
         "UV.CompletionDiracArrowLocalCopies": "6c95c97fcb385daceded570f75274973697364c0c6b7e41eb5d9ee26867e151c"
       },
-      "checkpoint_source_sha256": "2829cb1ec026577514fb8f256f1dd2abe4bf26b25e98e2f47cbbae1dc4cd60de"
+      "checkpoint_source_sha256": "2829cb1ec026577514fb8f256f1dd2abe4bf26b25e98e2f47cbbae1dc4cd60de",
+      "exit_code": 0,
+      "compiler_log_sha256": "84eda90d889573b97256ce2638919d0df3ee005200f9705fc8a205bf81119ae6"
     },
     "UV.CompletionNeumannMeshRegulator": {
       "source_sha256": "a0f03ae081cc619d9d4cf722f299be007d87929b8f7dd9b619d71abb95fd1dc6",
@@ -687,7 +845,9 @@
       "imports": {
         "UV.CompletionNeumannMeshAdapter": "403d553ef5a5f931f5e03ffaadba0dde1c8b01f38adc4d2ebeec437c3ce1e434"
       },
-      "checkpoint_source_sha256": "a0f03ae081cc619d9d4cf722f299be007d87929b8f7dd9b619d71abb95fd1dc6"
+      "checkpoint_source_sha256": "a0f03ae081cc619d9d4cf722f299be007d87929b8f7dd9b619d71abb95fd1dc6",
+      "exit_code": 0,
+      "compiler_log_sha256": "de88a0ff14b5e133ff7ecf68cf559d4dbf5a5885fcc93e3602ab0b9ac6820cc1"
     },
     "UV.CompletionNeumannCurvaturePushforward": {
       "source_sha256": "86efc5e73133044fa08fc54375c84b20a69bf40aec12ca1007bff5081bf694d2",
@@ -695,7 +855,9 @@
       "imports": {
         "UV.CompletionNeumannMeshRegulator": "faa793395516b1442c32ad931cddf35ee13adfc2449903d998d0dc79bc4b034e"
       },
-      "checkpoint_source_sha256": "86efc5e73133044fa08fc54375c84b20a69bf40aec12ca1007bff5081bf694d2"
+      "checkpoint_source_sha256": "86efc5e73133044fa08fc54375c84b20a69bf40aec12ca1007bff5081bf694d2",
+      "exit_code": 0,
+      "compiler_log_sha256": "6d8afe408427847fa7cbd97b6968bc8a44accf61db2dc2c6405e22735e27e6a7"
     },
     "UV.CompletionDiracArrowSources": {
       "source_sha256": "e41d8613043a2c3a8dbfd5f3174e4dbc1c626914f5b9cca9736c15dc3c73f685",
@@ -703,7 +865,9 @@
       "imports": {
         "UV.CompletionDiracArrowGaussian": "3cd0d17cc2e6c0934428f35a78b4ac504242a8223308dc999f16a9221b3707e7"
       },
-      "checkpoint_source_sha256": "8f6d2d57b8f67bcb68f9bb19cfcbd54d0e18c04a3cdbb105f325ed635c164d8b"
+      "checkpoint_source_sha256": "8f6d2d57b8f67bcb68f9bb19cfcbd54d0e18c04a3cdbb105f325ed635c164d8b",
+      "exit_code": 0,
+      "compiler_log_sha256": "f55c1fe3f8cb1893548b3e272ca6ae886ea2b3e95f13d643b8c6c2c0f4b2716b"
     },
     "UV.CompletionDiracArrowOpenSources": {
       "source_sha256": "30750c3e4d93c7451206a6b8620def7f7738e9c109792c2836d428ff2681d1bb",
@@ -712,7 +876,9 @@
         "UV.CompletionDiracArrowSources": "3fdcfb36d089f7b54731b33b7c6202820c3cf34d552a009e5a9d0f1027fd0ad5",
         "UV.CompletionDiracArrowLocalCopies": "6c95c97fcb385daceded570f75274973697364c0c6b7e41eb5d9ee26867e151c"
       },
-      "checkpoint_source_sha256": "002d68b5939d9e61ab905faf8d02fe2c3ef2aa43c02e83306ca94520e0148628"
+      "checkpoint_source_sha256": "002d68b5939d9e61ab905faf8d02fe2c3ef2aa43c02e83306ca94520e0148628",
+      "exit_code": 0,
+      "compiler_log_sha256": "b001f7dee93c935f73158c817043c0da9cb6f706c5d11333925e39f9f38fdaac"
     },
     "UV.CompletionNeumannCurvatureOpenPushforward": {
       "source_sha256": "53c4cb5e482ffadec70211830a98d7cd5036f17f4fe7d412f5a6dc0d0ca10903",
@@ -721,7 +887,9 @@
         "UV.CompletionNeumannCurvaturePushforward": "42fe535b5c49ded140b0482869d5c887be8219e0fbb277155273711fa889ff8f",
         "UV.CompletionDiracArrowOpenSources": "afa1ff59b933cf512f4e5490e268f7687631c4de611b16ef258cd87a50cb4c82"
       },
-      "checkpoint_source_sha256": "e700d4bbc835be6f05e97e7329e8590f467882298575614dc5aa762cef1cce80"
+      "checkpoint_source_sha256": "e700d4bbc835be6f05e97e7329e8590f467882298575614dc5aa762cef1cce80",
+      "exit_code": 0,
+      "compiler_log_sha256": "d964b45bfd05511f24b29f88e7118582f3d63b20d67878f005cca14820547d80"
     },
     "UV.CompletionDiracMaxwellClosedDepth": {
       "source_sha256": "832c5b484be707d5503629a9b549b44932ae10bbe425376ddd1153e63ef8a89d",
@@ -729,7 +897,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellClosedCoefficients": "8b995dcaec712d3144fbb1ead7b878a2fda6b0354debf8c416002b7d6b952d20"
       },
-      "checkpoint_source_sha256": "7e853dd79a7a7d88045dd4c82eb9322a2675dd811c47a177485ad5a036e5ffff"
+      "checkpoint_source_sha256": "7e853dd79a7a7d88045dd4c82eb9322a2675dd811c47a177485ad5a036e5ffff",
+      "exit_code": 0,
+      "compiler_log_sha256": "8fe63c4b0e39064312fb278c71592bb9979cdb769af74b7ffe397170f2b76fdd"
     },
     "UV.CompletionNeumannCurvatureSource": {
       "source_sha256": "49ec8d133945c4a445cdb720df744d67120b92f42b99cbeb5af04f3963d68616",
@@ -738,7 +908,9 @@
         "UV.CompletionNeumannCurvaturePushforward": "42fe535b5c49ded140b0482869d5c887be8219e0fbb277155273711fa889ff8f",
         "UV.CompletionDiracMaxwellClosedDepth": "97ebae0317fb967dd2a7eafdcb2e2f38dc31721ba972f00656e30a3146a7ea81"
       },
-      "checkpoint_source_sha256": "6e5277a019230a425449ae2046eec0d62f3860b568c36dabe257d79845859e78"
+      "checkpoint_source_sha256": "6e5277a019230a425449ae2046eec0d62f3860b568c36dabe257d79845859e78",
+      "exit_code": 0,
+      "compiler_log_sha256": "d3641e874412b635ae57b35c0ba20aa50e3da489bec34de640f4cc4c98b443b6"
     },
     "UV.CompletionBorderedOrderedCoefficients": {
       "source_sha256": "6cb3358c57e1db36238953efc6fe47e3f14cea1de92a753cfa4e7d67aaf618c1",
@@ -748,7 +920,9 @@
         "UV.CompletionDeterminantOrderings": "cb1edaeff2a312a451b1f876e87fc13d970d9c31cea6c0ef073974899dc47902",
         "UV.ExpandedFredholmAnalyticFoundations": "3c3a917476dc8d3033b5f80229a1f7c66986d90744c7abffbfd62159d6a55300"
       },
-      "checkpoint_source_sha256": "99d26b6a233fce9a3f28ac0cb80468ce1f122b0ec6f8c465217d0ef9fd34a53e"
+      "checkpoint_source_sha256": "99d26b6a233fce9a3f28ac0cb80468ce1f122b0ec6f8c465217d0ef9fd34a53e",
+      "exit_code": 0,
+      "compiler_log_sha256": "9e507499eee7a5afc02ce9c76bb68111796b184c14ae9bc44920c67c845b0fd9"
     },
     "UV.CompletionDiracMaxwellOpenCoefficients": {
       "source_sha256": "29972619b27367cf7bbab4d96f5b3bfac3c805c21dbbc63a7ff1ad0d63ea6c7f",
@@ -757,7 +931,9 @@
         "UV.CompletionDiracMaxwellOpenIncidence": "e95150758354a167740ac662af408e9b3d034f0c07bf0efcf48c800e223569b0",
         "UV.CompletionBorderedOrderedCoefficients": "80c3543342be3e863e8d8747478c40c5463ba438cda12472248e682912cc3ac0"
       },
-      "checkpoint_source_sha256": "1b4706949499ae780fa8eee6906b3fa813a38b73b31ec9f21816e337f536de5d"
+      "checkpoint_source_sha256": "1b4706949499ae780fa8eee6906b3fa813a38b73b31ec9f21816e337f536de5d",
+      "exit_code": 0,
+      "compiler_log_sha256": "a1d58bde4e7750764817e1a30b61bed1dce9b06cf9f0baa66467fef7cef38f36"
     },
     "UV.CompletionDiracMaxwellExternalEndpoints": {
       "source_sha256": "d87182b1b0a775a6ad82d57f89fcfed50d23b2ff82662246e9511508e06ee313",
@@ -766,7 +942,9 @@
         "UV.CompletionDiracMaxwellOpenCoefficients": "39add6cb2950da8256feda0edc88589c2dfaca0541377e9f853fb826b36a5998",
         "UV.CompletionDiracMaxwellGraphLimits": "bc0d47f3054aa75e7dfa45ee5e4f59ca9d0d7cff53cb0acd080db9353a889aa8"
       },
-      "checkpoint_source_sha256": "3832fb103793b3f878261556a3fa48be9bb146cc0e6467edfd15ec6cbc24d7dc"
+      "checkpoint_source_sha256": "3832fb103793b3f878261556a3fa48be9bb146cc0e6467edfd15ec6cbc24d7dc",
+      "exit_code": 0,
+      "compiler_log_sha256": "2e881820742b4a789ed7001b0a3755f37b7dfc5760f85c8de5fd4753af887243"
     },
     "UV.CompletionDiracMaxwellAffinePolynomial": {
       "source_sha256": "f4ee28319df1430e552b58dbc75aef5f770d81f7b3c7ff3ef19bea158aa371cf",
@@ -774,7 +952,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellPhotonMarks": "232dee74ed3d9648d54ae5e6da2267adb4f90fc2039c6bdf9d87a438474f8751"
       },
-      "checkpoint_source_sha256": "e569fda095794d8fa1b86c8a38a4e66ba0f27717b4e4f150971b2412e23a3d38"
+      "checkpoint_source_sha256": "e569fda095794d8fa1b86c8a38a4e66ba0f27717b4e4f150971b2412e23a3d38",
+      "exit_code": 0,
+      "compiler_log_sha256": "1e8914671385d32b5560c898b5751ebb53584497edd398f9dcb9570ba1731bb5"
     },
     "UV.CompletionDiracMaxwellOpenPhotonSource": {
       "source_sha256": "8e012dc8cce29c91967e2891f05060769e395c6121719a6f6d8b3cee6808d9b5",
@@ -783,7 +963,9 @@
         "UV.CompletionDiracMaxwellOpenGraphs": "010448ed25917017caba15d5ad81aabc2268d113628af98375eac48914c0ae18",
         "UV.CompletionDiracMaxwellPhotonMarks": "232dee74ed3d9648d54ae5e6da2267adb4f90fc2039c6bdf9d87a438474f8751"
       },
-      "checkpoint_source_sha256": "2d245ef1bf9b0961cbc4e062b378998d89eef82f027bff601cf41ca47d3a5139"
+      "checkpoint_source_sha256": "2d245ef1bf9b0961cbc4e062b378998d89eef82f027bff601cf41ca47d3a5139",
+      "exit_code": 0,
+      "compiler_log_sha256": "fc4a4a82fd8bb1098ee54f39878a8602bc392ca6e466db8e293c82b1b3c3d811"
     },
     "UV.CompletionDiracMaxwellOpenPolynomial": {
       "source_sha256": "d5c092a6647d2773357328be39d9396a708ee0ee9afc06731e593ed4bec24fa4",
@@ -793,7 +975,9 @@
         "UV.CompletionDiracMaxwellOpenPhotonSource": "af340b6cfd39dd82be50431bb4751d9a72e6fd250742151f3a49ced0514fe985",
         "UV.CompletionDiracMaxwellClosedCoefficients": "8b995dcaec712d3144fbb1ead7b878a2fda6b0354debf8c416002b7d6b952d20"
       },
-      "checkpoint_source_sha256": "d5c092a6647d2773357328be39d9396a708ee0ee9afc06731e593ed4bec24fa4"
+      "checkpoint_source_sha256": "d5c092a6647d2773357328be39d9396a708ee0ee9afc06731e593ed4bec24fa4",
+      "exit_code": 0,
+      "compiler_log_sha256": "757fdcade6867ab2cbaafad9d1519869b94731e3688e8b0de0706bce60d59f25"
     },
     "UV.CompletionDiracMaxwellOpenPhotonCoefficients": {
       "source_sha256": "8886f1544a55788cccfa87d8615d7e986875f7d8dd00310ebe0331740c8ed5b1",
@@ -803,7 +987,9 @@
         "UV.CompletionDiracMaxwellOpenPolynomial": "734ad0705140b595ebe2ce8a2b511f07c333ff53930a83b6073ec3cda4e13eb0",
         "UV.CompletionDiracMaxwellPhotonGraphBounds": "1e5fafb65c61849cc7c2b6aef71721955b96635ea379ed71d06ce28eab5142a9"
       },
-      "checkpoint_source_sha256": "5985a3e932e9db6d9241a8a49cc9760d090f2da6c88eb9569c221452d09892ff"
+      "checkpoint_source_sha256": "5985a3e932e9db6d9241a8a49cc9760d090f2da6c88eb9569c221452d09892ff",
+      "exit_code": 0,
+      "compiler_log_sha256": "3861d5619faa5633814a62123d70954ba71a74e8b4451482cf77a47b59c355a3"
     },
     "UV.CompletionDiracMaxwellOpenRouting": {
       "source_sha256": "a664bb3d32757176cf4d8b04503a3f40e479d608554c0bdb1ee76892300b11fd",
@@ -812,7 +998,9 @@
         "UV.CompletionDiracMaxwellExternalEndpoints": "789e56fc558451ff0963a2a03968976dd6e1b25b88cc5f60c4e98be0d92dbe2f",
         "UV.CompletionDiracMaxwellOpenPhotonCoefficients": "d14c8a6fbacf248aa28a0468b9b0ed0609ac1ed1720e07378edaf3c0cf8fd38f"
       },
-      "checkpoint_source_sha256": "6cb155a051393f90765991c78807a7aa2276b61f2af7fd1119b96350893ce599"
+      "checkpoint_source_sha256": "6cb155a051393f90765991c78807a7aa2276b61f2af7fd1119b96350893ce599",
+      "exit_code": 0,
+      "compiler_log_sha256": "06393916e9288c10f04a3c25217bf675ad5b50bfc4d3f5fc21e42f50b5c68479"
     },
     "UV.CompletionDiracMaxwellOpenLimits": {
       "source_sha256": "1084ec2b765c63fb69466d56e77a8b7e14bbd8e7be73a98622043ed70bf50bdb",
@@ -820,7 +1008,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellOpenRouting": "80a4b306ac2475cd996e3e5462422e8ac7a9ec2cabd2dc891f9e23dece50957f"
       },
-      "checkpoint_source_sha256": "d7591bc94f2513eb35682c3b6e37a84a6e3a5351e12dade4f398a4bd4811cf78"
+      "checkpoint_source_sha256": "d7591bc94f2513eb35682c3b6e37a84a6e3a5351e12dade4f398a4bd4811cf78",
+      "exit_code": 0,
+      "compiler_log_sha256": "765fe02afc2740c39ad288906b953c3d96d6fd91ecf01105e9499d41f527c260"
     },
     "UV.CompletionDiracMaxwellOpenOrderMoments": {
       "source_sha256": "f4677ad5629865524fe8931038e646baf13eaba6c25126a563bcddf66aa98356",
@@ -828,7 +1018,9 @@
       "imports": {
         "UV.CompletionDiracMaxwellOpenLimits": "2f49e1fca37d1b5437839a9f14d7e09992c59030f18d6c3715ceaa2d8644e5a1"
       },
-      "checkpoint_source_sha256": "f4677ad5629865524fe8931038e646baf13eaba6c25126a563bcddf66aa98356"
+      "checkpoint_source_sha256": "f4677ad5629865524fe8931038e646baf13eaba6c25126a563bcddf66aa98356",
+      "exit_code": 0,
+      "compiler_log_sha256": "4ed0890f0b27c6953be570d140644adff4cab03dee986f2772798ab8cac7400f"
     },
     "UV.CompletionNeumannCurvatureOpenGraphs": {
       "source_sha256": "7577ad275495b25bf2f65eddc5ba634f5dd77d00e4a3ac2bbe3f1c65907390ff",
@@ -838,7 +1030,9 @@
         "UV.CompletionNeumannCurvatureSource": "7df3ea4ca6c0f8890dc4b6bb7288bab1ab554789411412806300e5d94e34d830",
         "UV.CompletionDiracMaxwellOpenOrderMoments": "d7c12cdabb348732b91aaca617dc4f719dd624772f580e4cd8d249eec4e903af"
       },
-      "checkpoint_source_sha256": "3a8b95860cc5fce593904c0f464392e918ec2c862a767223bf0ce8b39373c223"
+      "checkpoint_source_sha256": "3a8b95860cc5fce593904c0f464392e918ec2c862a767223bf0ce8b39373c223",
+      "exit_code": 0,
+      "compiler_log_sha256": "38798773bfa7425c1ec1fe6000eef2cb6c851f960a36b1053c2a6b9c468dcd98"
     },
     "UV.RecoveredCurvatureDiracEndpoint": {
       "source_sha256": "6a9720d98c27a093f35a9524a92c2e04f4b5384cfa58e3ba4cfc901cc0d1c4fe",
@@ -846,7 +1040,9 @@
       "imports": {
         "UV.CompletionNeumannCurvatureOpenGraphs": "9a6e381afa88fd5631fa3d4c1b96955e579dbd978f26dfeb224628f4afa3c2a6"
       },
-      "checkpoint_source_sha256": null
+      "checkpoint_source_sha256": null,
+      "exit_code": 0,
+      "compiler_log_sha256": "a25345a0320f09d407b638a611148552c73eeb79bcf009050393f10516264b4b"
     },
     "UV.CompletionRadialSineTrial": {
       "source_sha256": "4d8249cd779eca328ef8b97790ba2d36b040eb7c0f0673954553e3bdf1aff6fa",
@@ -854,7 +1050,9 @@
       "imports": {
         "UV.CompletionWeightedRadialCutoff": "542d68973c6bcbd118137c70f082f3e229b1875a79ff80f258e6d3ec52f0128b"
       },
-      "checkpoint_source_sha256": "68e69c3797100f2a0af134d1470fa39d5ae11263ea3f1ec32751af0540f1a320"
+      "checkpoint_source_sha256": "68e69c3797100f2a0af134d1470fa39d5ae11263ea3f1ec32751af0540f1a320",
+      "exit_code": 0,
+      "compiler_log_sha256": "702e2a208465cd88ff72c56a5476f502346cc7604cee86783d64d809f6582ae4"
     },
     "UV.CompletionWeightedRadialTrialBound": {
       "source_sha256": "67030f93d9fd7e36ffaeb99032ed40ea6b101a1c19eb7105ca564d7fd2b62a46",
@@ -863,13 +1061,17 @@
         "UV.CompletionWeightedRadialPreparedState": "d253602695b06fed955a0f4119bc181f7810303f8fa805c83cd320d8a26d9df2",
         "UV.CompletionRadialSineTrial": "1e1dfccb584feab98c0161748b903f7e8f829b6dc31d53e58caafd70f1b630df"
       },
-      "checkpoint_source_sha256": "d9d4705afa242a991f7cd8ef4697c742782b3de8280b87b954192983118b7ecb"
+      "checkpoint_source_sha256": "d9d4705afa242a991f7cd8ef4697c742782b3de8280b87b954192983118b7ecb",
+      "exit_code": 0,
+      "compiler_log_sha256": "6e728a4c63c252a8ead00cd55789e7da8b84a1a9f071998de34108f45c439c10"
     },
     "UV.CompletionRadialMomentPolynomial": {
       "source_sha256": "50f8943f28a7f5d54175e4e7efcfad1e228d4a8c1d2d1d0064f1bccbbd8e00d2",
       "output_sha256": "cab0e15590e4ee9d19be5aa493426c688108da19f2081bf2d66f2cb853595d95",
       "imports": {},
-      "checkpoint_source_sha256": "e26c26686d51b2c34a5377da480506bda34ee8b5612ed5af300e8e26d0ba0d82"
+      "checkpoint_source_sha256": "e26c26686d51b2c34a5377da480506bda34ee8b5612ed5af300e8e26d0ba0d82",
+      "exit_code": 0,
+      "compiler_log_sha256": "4bd89e449ec7b7f9fc8d02f4f12ee0d4b677fb3c32ddfbedabaea6cc0552d6ad"
     },
     "UV.CompletionWeightedRadialMomentBounds": {
       "source_sha256": "f5a888748efaf9d722a12a4d9a29cd3f4e3f487f48529da24334a113016347c8",
@@ -879,13 +1081,17 @@
         "UV.CompletionWeightedRadialTrialBound": "8eb40d6a505e69174626603ee02d757d4b299db2ffbc47a0c380e8599b2b0c9e",
         "UV.CompletionRadialMomentPolynomial": "cab0e15590e4ee9d19be5aa493426c688108da19f2081bf2d66f2cb853595d95"
       },
-      "checkpoint_source_sha256": "e7540b76b01cb570de0785b85b287c6f74ddbdcb73f427e55d0d945fc8a81ae4"
+      "checkpoint_source_sha256": "e7540b76b01cb570de0785b85b287c6f74ddbdcb73f427e55d0d945fc8a81ae4",
+      "exit_code": 0,
+      "compiler_log_sha256": "2cf72c5600cf7f186532f0e871526d19af69e66dbe86e64a6f62502dac88a437"
     },
     "UV.CompletionGibbsPolynomialEnvelope": {
       "source_sha256": "c40c51f599f3218c094f363d6008fda7220ae8c0bcf6f6f97e70aaacc8c7611f",
       "output_sha256": "78b186d3c83c9e1fd2e8c1c04d28d8de4822f695548055ce70c9da2722afa65b",
       "imports": {},
-      "checkpoint_source_sha256": "b64eceebd7f5ab6d4dec541b1ae8a366ea0072fbe86facc1dd3e3df58da49f87"
+      "checkpoint_source_sha256": "b64eceebd7f5ab6d4dec541b1ae8a366ea0072fbe86facc1dd3e3df58da49f87",
+      "exit_code": 0,
+      "compiler_log_sha256": "0d4fbe7e5a75c54c5da3a53057c5929d27430f22c23c98044c04bc5dde54a28a"
     },
     "UV.CompletionWeightedRadialJointMeasure": {
       "source_sha256": "b31454d68d22e58c9611d399325bcd1eee75ca29e33ed554a3057f859b2e3ed0",
@@ -894,7 +1100,9 @@
         "UV.CompletionWeightedRadialMomentBounds": "89a07857b7b7fffaa3db9a4dc469cbfea9015b20d8d7b40ff19d0dd3336e2bf1",
         "UV.CompletionGibbsPolynomialEnvelope": "78b186d3c83c9e1fd2e8c1c04d28d8de4822f695548055ce70c9da2722afa65b"
       },
-      "checkpoint_source_sha256": "f2258b564717207afcf8e75b7a9485618e8274ec396822203b6fb38c0ba18f0b"
+      "checkpoint_source_sha256": "f2258b564717207afcf8e75b7a9485618e8274ec396822203b6fb38c0ba18f0b",
+      "exit_code": 0,
+      "compiler_log_sha256": "d8f1ccca9388f9121ecefdf4daf98209e3e5063054b91700ef75ca19961711cb"
     },
     "UV.CompletionWeightedRadialJointMoments": {
       "source_sha256": "8fc956a1b350c1722288627314d85d8c1ba072cb57ef5d9367193a352b0e0dc1",
@@ -902,7 +1110,9 @@
       "imports": {
         "UV.CompletionWeightedRadialJointMeasure": "08968643051a4fe3bd2a037f3a9b6ac1119a385b64f885a873773dc9f8e4f932"
       },
-      "checkpoint_source_sha256": "b9a47e8ad1c80f6438ab7c4c23fe6de923af844797fb6445b27f07ecb17e6bc2"
+      "checkpoint_source_sha256": "b9a47e8ad1c80f6438ab7c4c23fe6de923af844797fb6445b27f07ecb17e6bc2",
+      "exit_code": 0,
+      "compiler_log_sha256": "383a52c19c0b183e237c2856db0e5a91bf60e80ed77f4aa690b0cd95e93194d7"
     },
     "UV.CompletionWeightedRadialRadiusLaw": {
       "source_sha256": "554d33c670b084179d88bcb73a9bcd4b94e5daf2e2813e50cb161c67978a7d93",
@@ -910,7 +1120,9 @@
       "imports": {
         "UV.CompletionWeightedRadialJointMoments": "27d007ef5115ae5816b8c588f2fee8a25d68ec7abcf8f972ca1ae058c49718ac"
       },
-      "checkpoint_source_sha256": "88f98e8282c299a9d35307622fc2a711153cd7031f123cbf246a96df714979cf"
+      "checkpoint_source_sha256": "88f98e8282c299a9d35307622fc2a711153cd7031f123cbf246a96df714979cf",
+      "exit_code": 0,
+      "compiler_log_sha256": "fc0f5688861d11cc064ed48be500beeecf516fe77e94e63d8b1c203b0a52cb72"
     },
     "UV.CompletionCurvaturePreparedGraphs": {
       "source_sha256": "12602fea32b3232776b24caf82f9935702d123b1baaa349abfaf06d46da81574",
@@ -921,7 +1133,9 @@
         "UV.CompletionDiracMaxwellPhotonDepth": "0a4acaee467c39e676d0914cb7802ee638e793df677ab864c2e490adc38ab927",
         "UV.CompletionDiracMaxwellOpenLimits": "2f49e1fca37d1b5437839a9f14d7e09992c59030f18d6c3715ceaa2d8644e5a1"
       },
-      "checkpoint_source_sha256": "272cd782563c40351f933d84ad63d30bb804a9c3b05de6d1012de42a6dbebb99"
+      "checkpoint_source_sha256": "272cd782563c40351f933d84ad63d30bb804a9c3b05de6d1012de42a6dbebb99",
+      "exit_code": 0,
+      "compiler_log_sha256": "050ec863952fa9ead49a6690dca21d8206637c7158b5f5eebc63f69f48aa74aa"
     },
     "UV.CompletionCurvaturePreparedSource": {
       "source_sha256": "e2cef2e87fa3d7a10c487333d792801cb9a7a296ff17c3a8da26d915623ffa60",
@@ -930,7 +1144,9 @@
         "UV.CompletionCurvaturePreparedGraphs": "54caccca0dbb6945e9e3c8abb3024eadb949e12c36b4a69ed4c5122e45cce88f",
         "UV.CompletionNeumannCurvatureOpenGraphs": "9a6e381afa88fd5631fa3d4c1b96955e579dbd978f26dfeb224628f4afa3c2a6"
       },
-      "checkpoint_source_sha256": "46981377f2b0548cddc2801b36b21c3a195749a2e2a56027063df70cbafb6e3a"
+      "checkpoint_source_sha256": "46981377f2b0548cddc2801b36b21c3a195749a2e2a56027063df70cbafb6e3a",
+      "exit_code": 0,
+      "compiler_log_sha256": "4fb8905149fcd9d837f21f7eb0567ed3fd7116c9aab2ecef34c7139f8343de66"
     }
   }
 }

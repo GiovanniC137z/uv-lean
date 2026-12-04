@@ -1,0 +1,3 @@
+Prepared weighted ground state roots passed: 1
+Prepared weighted ground state namespace audit passed: 1002
+Prepared weighted ground state transitive axioms: [propext, Classical.choice, Quot.sound]

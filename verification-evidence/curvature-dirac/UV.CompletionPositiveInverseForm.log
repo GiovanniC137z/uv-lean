@@ -1,0 +1,3 @@
+Positive inverse form roots passed: 13
+Positive inverse form namespace audit passed: 766
+Positive inverse form transitive axioms: [propext, Classical.choice, Quot.sound]

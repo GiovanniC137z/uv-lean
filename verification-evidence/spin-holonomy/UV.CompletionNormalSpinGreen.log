@@ -1,0 +1,3 @@
+Normal spin Green roots passed: 19
+Normal spin Green namespace audit passed: 469
+Normal spin Green transitive axioms: [propext, Classical.choice, Quot.sound]

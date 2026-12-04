@@ -1,0 +1,2 @@
+Fredholm Dirac root inventory passed: 61 declarations
+Fredholm actual Dirac completion audit passed: 1136 declarations; axioms [propext, Classical.choice, Quot.sound]

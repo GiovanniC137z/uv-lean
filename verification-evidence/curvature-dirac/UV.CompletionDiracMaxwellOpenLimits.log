@@ -1,0 +1,3 @@
+Open source limit roots passed: 10
+Open source limit namespace audit passed: 10277
+Open source limit transitive axioms: [propext, Quot.sound, Classical.choice]

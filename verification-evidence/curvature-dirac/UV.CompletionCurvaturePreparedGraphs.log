@@ -1,0 +1,3 @@
+Curvature-prepared graph roots passed: 10
+Curvature-prepared graph namespace audit passed: 196
+Curvature-prepared graph transitive axioms: [propext, Classical.choice, Quot.sound]

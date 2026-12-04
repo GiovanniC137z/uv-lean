@@ -1,0 +1,3 @@
+Actual spin preparation roots passed: 14
+Actual spin preparation namespace audit passed: 1442
+Actual spin preparation transitive axioms: [propext, Classical.choice, Quot.sound]

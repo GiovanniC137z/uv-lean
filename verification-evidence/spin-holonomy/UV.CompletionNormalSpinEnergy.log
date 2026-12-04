@@ -1,0 +1,3 @@
+Normal spin test energy roots passed: 4
+Normal spin test energy namespace audit passed: 679
+Normal spin test energy transitive axioms: [propext, Classical.choice, Quot.sound]

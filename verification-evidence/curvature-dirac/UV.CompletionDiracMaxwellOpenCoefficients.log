@@ -1,0 +1,3 @@
+Open coefficient allocation roots passed: 19
+Open coefficient allocation namespace audit passed: 9952
+Open coefficient allocation transitive axioms: [propext, Quot.sound, Classical.choice]

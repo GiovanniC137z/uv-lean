@@ -1,0 +1,3 @@
+Nonnegative Fatou roots passed: 1
+Nonnegative Fatou namespace audit passed: 1
+Nonnegative Fatou transitive axioms: [propext, Classical.choice, Quot.sound]

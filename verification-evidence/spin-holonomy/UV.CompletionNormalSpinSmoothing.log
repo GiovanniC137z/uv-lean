@@ -1,0 +1,3 @@
+Normal spin smoothing roots passed: 5
+Normal spin smoothing namespace audit passed: 496
+Normal spin smoothing transitive axioms: [propext, Classical.choice, Quot.sound]

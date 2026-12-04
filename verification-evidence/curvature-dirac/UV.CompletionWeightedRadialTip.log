@@ -1,0 +1,3 @@
+Weighted radial tip roots passed: 5
+Weighted radial tip namespace audit passed: 465
+Weighted radial tip transitive axioms: [propext, Classical.choice, Quot.sound]

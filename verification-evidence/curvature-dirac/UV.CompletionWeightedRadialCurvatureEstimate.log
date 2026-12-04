@@ -1,0 +1,3 @@
+Curvature-action estimate roots passed: 19
+Curvature-action estimate namespace audit passed: 39
+Curvature-action estimate transitive axioms: [propext, Classical.choice, Quot.sound]

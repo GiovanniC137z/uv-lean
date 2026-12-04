@@ -1,0 +1,3 @@
+Closed Maxwell coefficient roots passed: 11
+Closed Maxwell coefficient namespace audit passed: 9805
+Closed Maxwell coefficient transitive axioms: [propext, Quot.sound, Classical.choice]

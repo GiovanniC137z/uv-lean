@@ -1,0 +1,3 @@
+Weighted radial inverse roots passed: 10
+Weighted radial inverse namespace audit passed: 681
+Weighted radial inverse transitive axioms: [propext, Classical.choice, Quot.sound]

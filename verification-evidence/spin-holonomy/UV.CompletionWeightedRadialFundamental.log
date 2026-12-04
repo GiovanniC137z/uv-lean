@@ -1,0 +1,3 @@
+Weighted radial fundamental roots passed: 14
+Weighted radial fundamental namespace audit passed: 458
+Weighted radial fundamental transitive axioms: [propext, Classical.choice, Quot.sound]

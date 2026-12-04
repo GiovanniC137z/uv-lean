@@ -1,0 +1,3 @@
+Weighted Maxwell bound roots passed: 21
+Weighted Maxwell bound namespace audit passed: 9664
+Weighted Maxwell bound transitive axioms: [propext, Classical.choice, Quot.sound]

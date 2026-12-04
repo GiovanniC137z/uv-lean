@@ -1,0 +1,3 @@
+Normal spin Friedrichs roots passed: 4
+Normal spin Friedrichs namespace audit passed: 1308
+Normal spin Friedrichs transitive axioms: [propext, Classical.choice, Quot.sound]

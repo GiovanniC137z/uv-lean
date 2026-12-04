@@ -1,0 +1,3 @@
+Weighted cutoff roots passed: 4
+Weighted cutoff namespace audit passed: 821
+Weighted cutoff transitive axioms: [propext, Classical.choice, Quot.sound]

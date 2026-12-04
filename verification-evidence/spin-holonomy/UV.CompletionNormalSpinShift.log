@@ -1,0 +1,3 @@
+Normal spin shifted heat roots passed: 7
+Normal spin shifted heat namespace audit passed: 1334
+Normal spin shifted heat transitive axioms: [propext, Classical.choice, Quot.sound]

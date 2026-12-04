@@ -1,0 +1,3 @@
+Prepared radius law roots passed: 6
+Prepared radius law namespace audit passed: 186
+Prepared radius law transitive axioms: [propext, Classical.choice, Quot.sound]

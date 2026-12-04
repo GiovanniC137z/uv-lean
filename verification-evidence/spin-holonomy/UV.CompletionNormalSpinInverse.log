@@ -1,0 +1,3 @@
+Normal spin inverse roots passed: 12
+Normal spin inverse namespace audit passed: 672
+Normal spin inverse transitive axioms: [propext, Classical.choice, Quot.sound]

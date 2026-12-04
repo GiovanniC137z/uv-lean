@@ -1,0 +1,3 @@
+Neumann curvature source roots passed: 14
+Neumann curvature source namespace audit passed: 10323
+Neumann curvature source transitive axioms: [propext, Classical.choice, Quot.sound]

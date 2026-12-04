@@ -1,0 +1,3 @@
+Photon-marked analytic roots passed: 18
+Photon-marked analytic namespace audit passed: 9780
+Photon-marked analytic transitive axioms: [propext, Quot.sound, Classical.choice]

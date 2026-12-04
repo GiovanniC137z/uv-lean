@@ -1,0 +1,3 @@
+Weighted radial positivity roots passed: 7
+Weighted radial positivity namespace audit passed: 721
+Weighted radial positivity transitive axioms: [propext, Classical.choice, Quot.sound]

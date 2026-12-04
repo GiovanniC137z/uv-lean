@@ -1,0 +1,3 @@
+Normal spin endpoint roots passed: 8
+Normal spin endpoint namespace audit passed: 706
+Normal spin endpoint transitive axioms: [propext, Classical.choice, Quot.sound]

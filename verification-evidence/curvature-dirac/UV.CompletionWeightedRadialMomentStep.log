@@ -1,0 +1,3 @@
+Weighted moment step roots passed: 7
+Weighted moment step namespace audit passed: 1039
+Weighted moment step transitive axioms: [propext, Classical.choice, Quot.sound]

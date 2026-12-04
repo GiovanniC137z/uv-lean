@@ -1,0 +1,3 @@
+Original weighted radial source roots passed: 15
+Original weighted radial source namespace audit passed: 970
+Original weighted radial source transitive axioms: [propext, Classical.choice, Quot.sound]
