@@ -4,6 +4,8 @@
 Every mutation is made in a temporary inventory copy. The actual manuscript,
 proof sources and delivered ledgers are never changed by these checks.
 """
+from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
 import shutil
@@ -12,6 +14,7 @@ import unittest
 from unittest.mock import patch
 
 import claims
+import completeness
 import displays
 import equations
 
@@ -56,6 +59,35 @@ class CoverageGuards(unittest.TestCase):
         self.mutate("verification.json", lambda d: d[target].update(status="verified"))
         with self.assertRaisesRegex(SystemExit, "input cannot be counted as a proved result"):
             claims.extract()
+
+    def test_disproved_status_requires_a_cited_counterexample(self):
+        target = next(c["label"] for c in claims.extract()["claims"] if c["kind"] == "theorem")
+        self.mutate("verification.json", lambda d: d[target].update(status="disproved"))
+        with self.assertRaisesRegex(SystemExit, "requires a cited counterexample"):
+            claims.extract()
+
+    def test_counterexample_is_a_verdict_and_blocks_affirmative_completion(self):
+        original = {"label": "prop:example", "kind": "proposition", "status": "disproved"}
+        given = {"label": "ass:given", "kind": "assumption", "status": "assumption"}
+        out = io.StringIO()
+        with (patch("sys.argv", ["completeness.py"]),
+              patch.object(completeness, "extract", side_effect=[
+                  {"claims": [given]}, {"claims": [original, given], "equation_checks": []}]),
+              patch.object(completeness, "current_index"),
+              patch.object(completeness, "current_anchors", return_value={}),
+              patch.object(completeness, "check_equations", return_value={"equations": [], "adjacent_findings": []}),
+              patch.object(completeness, "check_displays", return_value={"displays": []}),
+              redirect_stdout(out), self.assertRaisesRegex(SystemExit, "INCOMPLETE")):
+            completeness.main()
+        report = json.loads(out.getvalue())
+        self.assertFalse(report["tracked_scope_complete"])
+        verdicts = report["named_verdicts"]["expanded"]
+        self.assertEqual(verdicts["total"], 1)
+        self.assertEqual(verdicts["verified"], 0)
+        self.assertTrue(verdicts["all_have_verdict"])
+        self.assertFalse(verdicts["all_proved_as_stated"])
+        self.assertEqual(verdicts["disproved"], ["prop:example"])
+        self.assertEqual(report["unresolved"]["expanded_named_results"], ["prop:example"])
 
     def test_notes_cannot_override_original_environment_kind(self):
         target = next(c["label"] for c in claims.extract()["claims"] if c["kind"] == "theorem")

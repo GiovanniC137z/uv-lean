@@ -13,6 +13,20 @@ from equations import check as check_equations
 from displays import check as check_displays
 
 
+def named_verdicts(rows):
+    results = [r for r in rows if r["kind"] not in {"assumption", "definition"}]
+    awaiting = [r["label"] for r in results if r["status"] not in {"verified", "disproved"}]
+    disproved = [r["label"] for r in results if r["status"] == "disproved"]
+    return {
+        "total": len(results),
+        "verified": sum(r["status"] == "verified" for r in results),
+        "awaiting_verdict": awaiting,
+        "disproved": disproved,
+        "all_have_verdict": not awaiting,
+        "all_proved_as_stated": not awaiting and not disproved,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", choices=["archived", "both"], default="both")
@@ -21,10 +35,10 @@ def main():
     equations = check_equations()
     displays = check_displays()
     finished = {"covered", "definition_or_hypothesis"}
+    archived = named_verdicts(named["claims"])
+    verdicts = {"archived": archived}
     open_items = {
-        "named_results": [r["label"] for r in named["claims"]
-                          if (r["status"] != r["kind"] if r["kind"] in {"assumption", "definition"}
-                              else r["status"] != "verified")],
+        "named_results": archived["awaiting_verdict"] + archived["disproved"],
         "labeled_equations": [r["label"] for r in equations["equations"]
                               if r["classification"] not in finished or r.get("external_dependency")],
         "adjacent_findings": [{"id": r["id"], "classification": r["classification"]}
@@ -37,8 +51,9 @@ def main():
         expanded = extract("paper/expanded/UV.tex", EXPANDED_SHA, "verification-expanded.json",
                            baseline={row["label"]: row for row in named["claims"]})
         current_index(expanded)  # Check the current upload against the pinned expanded statements.
-        open_items["expanded_named_results"] = [
-            row["label"] for row in expanded["claims"] if row["status"] in {"partial", "pending"}]
+        current_results = named_verdicts(expanded["claims"])
+        verdicts["expanded"] = current_results
+        open_items["expanded_named_results"] = current_results["awaiting_verdict"] + current_results["disproved"]
         checked = {row["label"]: row["status"] for row in expanded["equation_checks"]}
         open_items["expanded_partial_equations"] = [key for key, status in checked.items() if status == "partial"]
         current = current_anchors((ROOT / "paper/current/UV.tex").read_text())
@@ -47,9 +62,9 @@ def main():
     complete = not any(open_items.values())
     print(json.dumps({"editions_checked": edition, "tracked_scope_complete": complete,
                       "overlapping_records_are_not_independent_counts": True,
-                      "unresolved": open_items}, indent=2))
+                      "named_verdicts": verdicts, "unresolved": open_items}, indent=2))
     if not complete:
-        raise SystemExit("INCOMPLETE: unresolved source findings remain; a green proof build is not an all-manuscript certificate")
+        raise SystemExit("INCOMPLETE: the tracked source contains open or disproved findings; a green proof build is not an all-manuscript certificate")
     print("PASS: every explicitly inventoried finding is covered or an input/definition")
 
 

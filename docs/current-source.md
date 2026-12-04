@@ -11,7 +11,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | Current manuscript | Inventory status |
 | --- | --- |
 | [ass:uvpe-source](../paper/current/UV.tex#L861) | assumption |
-| [prop:visit-cycle-uv](../paper/current/UV.tex#L1686) | partial |
+| [prop:visit-cycle-uv](../paper/current/UV.tex#L1686) | disproved |
 | [prop:uvpeP-Dirac-Hardy](../paper/current/UV.tex#L1942) | verified |
 | [prop:g5I-mixed](../paper/current/UV.tex#L2013) | verified |
 | [prop:g5I-isospectral](../paper/current/UV.tex#L2035) | verified |

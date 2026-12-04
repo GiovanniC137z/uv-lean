@@ -151,7 +151,7 @@ def extract(source_name="paper/UV.tex", source_sha=SOURCE_SHA,
             "scope": "Not yet formalized.",
         }
         entry = notes.get(label, {})
-        if not isinstance(entry, dict) or set(entry) - {"status", "scope", "lean", "lean_projects"}:
+        if not isinstance(entry, dict) or set(entry) - {"status", "scope", "lean", "lean_projects", "counterexample"}:
             raise SystemExit(f"Verification fields may not override source provenance in {notes_name}: {label}")
         record.update(entry)
         if baseline is not None:
@@ -179,7 +179,7 @@ def extract(source_name="paper/UV.tex", source_sha=SOURCE_SHA,
     names = set(theorem_names())
     project_names, project_pins = {}, {}
     for c in claims:
-        if c["status"] not in {"partial", "pending", "assumption", "definition", "verified"}:
+        if c["status"] not in {"partial", "pending", "assumption", "definition", "verified", "disproved"}:
             raise SystemExit(f"Unknown status for {c['label']}")
         if c["kind"] in {"assumption", "definition"}:
             if c["status"] != c["kind"]:
@@ -198,6 +198,14 @@ def extract(source_name="paper/UV.tex", source_sha=SOURCE_SHA,
                 raise SystemExit(f"Empty proof-project evidence in {c['label']}: {project}")
             if theorem_references(refs, f"{c['label']} / {project}") - project_names[project]:
                 raise SystemExit(f"Unknown Lean theorem in {c['label']} / {project}")
+        if c["status"] == "disproved":
+            witness = c.get("counterexample")
+            if not isinstance(witness, str) or not (
+                witness in c["lean"] or any(witness in refs for refs in projects.values())
+            ):
+                raise SystemExit(f"Disproved result requires a cited counterexample theorem: {c['label']}")
+        elif "counterexample" in c:
+            raise SystemExit(f"Counterexample verdict requires disproved status: {c['label']}")
         if c["status"] in {"verified", "partial"} and not (c["lean"] or projects):
             raise SystemExit(f"Unsupported proof status for {c['label']}")
     result = {"source": source_name, "sha256": source_sha,
@@ -231,6 +239,8 @@ def markdown(data):
     for c in data["claims"]:
         title = c["title_tex"].replace("|", "\\|")
         scope = c["scope"].replace("|", "\\|")
+        if c["status"] == "disproved":
+            scope = f"Counterexample: `{c['counterexample']}`. {scope}"
         if c["lean_projects"]:
             links = ", ".join(f"[{name}](../{name}/)" for name in sorted(c["lean_projects"]))
             scope += f" Independent proof project: {links}."
