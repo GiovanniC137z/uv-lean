@@ -1,0 +1,376 @@
+{
+  "checkpoint_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "lean": "leanprover/lean4:v4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false"
+  ],
+  "roots": [
+    "UV.RecoveredSpinGreenContinuity",
+    "UV.RecoveredSpinResolventEndpoint",
+    "UV.CompletionNormalSpinPreparationHolonomy",
+    "UV.RecoveredSpinVacuumEndpoint"
+  ],
+  "modules": {
+    "UV.CompletionNormalSpinFundamental": {
+      "source_sha256": "27d9d1d5f09ddd2476362eacc1ce3a4a19a5b917930d39bc99c8aa279608b071",
+      "output_sha256": "648102880149120cf687d163b738915bdd6bfd78963a750be343c299c1bb1308",
+      "imports": {},
+      "checkpoint_source_sha256": "6a6a0d4ac44b7165e74c534eceacb4f28ea843184de2f5bb788492e2b50215d4"
+    },
+    "UV.CompletionBoundedRadialKernel": {
+      "source_sha256": "506dbfd5f7cc1b593a7c941a639b45f16896fbcd9e20212742dcdb83d0ffae8e",
+      "output_sha256": "d0f27ad31ae8610b152d18db0a6d1c7fcd54e66bccf3ded698d00287bb16016b",
+      "imports": {
+        "UV.ContinueCollarGreenOperator": "9cbb8734046b1619d6854b6ddcfcc9908bc2ff4df6ab94b9fe1ecf69df28de97",
+        "UV.ContinueCollarHilbertSchmidtCompact": "c895d17941f5a3d8f388052275f350d3706acd50a44ad311fe09fc93194ede27"
+      },
+      "checkpoint_source_sha256": "506dbfd5f7cc1b593a7c941a639b45f16896fbcd9e20212742dcdb83d0ffae8e"
+    },
+    "UV.CompletionNormalSpinGreen": {
+      "source_sha256": "0e865cf9eedb4b6966756ab33b98fb925afb5520d31a28928280b3aa6260a51a",
+      "output_sha256": "c23889bb3535c97c47ef39ad9b5c1e5e3c4a4ec0938f6d49bdd9e2982705dc6a",
+      "imports": {
+        "UV.CompletionNormalSpinFundamental": "648102880149120cf687d163b738915bdd6bfd78963a750be343c299c1bb1308",
+        "UV.CompletionBoundedRadialKernel": "d0f27ad31ae8610b152d18db0a6d1c7fcd54e66bccf3ded698d00287bb16016b"
+      },
+      "checkpoint_source_sha256": "5aebecafbfc278f7476b26de43cb05e3781bd0f8a1e1349f4e5eeb28acb4dc4e"
+    },
+    "UV.RecoveredSpinGreenContinuity": {
+      "source_sha256": "888156f9f9fb280bb05f2b05fa871fea6ff54ee4a0191620925487c09f2f1f11",
+      "output_sha256": "4029b6bcb0564f390aebc35de0d59b6194f1a311f3bdec17cfe85a6ab37d7852",
+      "imports": {
+        "UV.CompletionNormalSpinGreen": "c23889bb3535c97c47ef39ad9b5c1e5e3c4a4ec0938f6d49bdd9e2982705dc6a"
+      },
+      "checkpoint_source_sha256": null
+    },
+    "UV.CompletionNormalSpinGreenODE": {
+      "source_sha256": "a6148e0d741404ad843d48aa1059e719d023bb51db881da25d6aeecf542f5b45",
+      "output_sha256": "ea870178fc05a6efd764da84a29ac5d3a9ebdebe10731c2058014245098e0ab9",
+      "imports": {
+        "UV.CompletionNormalSpinGreen": "c23889bb3535c97c47ef39ad9b5c1e5e3c4a4ec0938f6d49bdd9e2982705dc6a"
+      },
+      "checkpoint_source_sha256": "a6148e0d741404ad843d48aa1059e719d023bb51db881da25d6aeecf542f5b45"
+    },
+    "UV.CompletionNormalSpinSmoothing": {
+      "source_sha256": "41182d8df2ea72fc9846a86984054f501e8c8322c5cfb89b3e330d7f312e56b2",
+      "output_sha256": "dd7521ff4ba738fbe9ab114e7bed991ce5775702863d30309554ed13e53fd0af",
+      "imports": {
+        "UV.CompletionNormalSpinGreenODE": "ea870178fc05a6efd764da84a29ac5d3a9ebdebe10731c2058014245098e0ab9"
+      },
+      "checkpoint_source_sha256": "f33c05addd52de19802217cbb88e09a7ade5ad3f50775f567fa3b9f2d4580cb5"
+    },
+    "UV.CompletionNormalSpinInverse": {
+      "source_sha256": "f9328dd903053b6dd901cab67a1273177fd8d94e44fd3860a4066eac7ab4457c",
+      "output_sha256": "1feb0f9beebe0f5263dbcbced60f64ffbd3d49855dcc201303f2d69d236271a1",
+      "imports": {
+        "UV.CompletionNormalSpinSmoothing": "dd7521ff4ba738fbe9ab114e7bed991ce5775702863d30309554ed13e53fd0af",
+        "UV.ExpandedRadialOperatorPositive": "6c6affbe8272bba09e439d6ae7c9461251871a260da2f353cf6dc98f10054c0a",
+        "UV.ExpandedRadialOperatorTestSpace": "aa4abc7c1c2da53d1a1dbb62c9b07db35dda58b1fe408cd3d4dd8d9c72a9a419"
+      },
+      "checkpoint_source_sha256": "082e79bc0f01f39652bafa7456795a0222f64df91df3554e793e0344853c830f"
+    },
+    "UV.CompletionNormalSpinEnergy": {
+      "source_sha256": "2851800ecb45b4da9a0d62a4e8da18f4b9ea8c35171dda44bbdb82d920340141",
+      "output_sha256": "dbdddcc9a69a31abbbee2bd721768e8e6f3190976d916aba100fd5a5b401ba3f",
+      "imports": {
+        "UV.CompletionNormalSpinInverse": "1feb0f9beebe0f5263dbcbced60f64ffbd3d49855dcc201303f2d69d236271a1"
+      },
+      "checkpoint_source_sha256": "2851800ecb45b4da9a0d62a4e8da18f4b9ea8c35171dda44bbdb82d920340141"
+    },
+    "UV.CompletionNormalSpinLocalization": {
+      "source_sha256": "31bf35725870c9abf6b18264ac2fc42f5759de2c477fefa53ee5c473cd4ff9a8",
+      "output_sha256": "33b57b620ddbe5cb6adc06f76dc3c936ab526c25b9bd4b3bb12c529be9416d1f",
+      "imports": {
+        "UV.CompletionNormalSpinEnergy": "dbdddcc9a69a31abbbee2bd721768e8e6f3190976d916aba100fd5a5b401ba3f"
+      },
+      "checkpoint_source_sha256": "31bf35725870c9abf6b18264ac2fc42f5759de2c477fefa53ee5c473cd4ff9a8"
+    },
+    "UV.CompletionNormalSpinEndpoint": {
+      "source_sha256": "5fc5788d92599c1fd29675bd4e4d02ccd74ba1b05bfc49b15a9cd56ee278327a",
+      "output_sha256": "71d04d0ba06755b37245b030f9c83475fc9645baec096bc65a2accf96bffb4a0",
+      "imports": {
+        "UV.CompletionNormalSpinSmoothing": "dd7521ff4ba738fbe9ab114e7bed991ce5775702863d30309554ed13e53fd0af",
+        "UV.CompletionNormalSpinLocalization": "33b57b620ddbe5cb6adc06f76dc3c936ab526c25b9bd4b3bb12c529be9416d1f"
+      },
+      "checkpoint_source_sha256": "feeaed0d277442a9b61395ca16662dcc881e9dc607b18bb33523f1b9073036ee"
+    },
+    "UV.CompletionWeightedRadialGreen": {
+      "source_sha256": "d3a44776dda254eafb3b25daf0a0132f8920f5334b65411ef0902916fe88fed7",
+      "output_sha256": "835f20d1372654a84fcc6068447f1e08d7bbdf48618b2d6b1a7e70677765f476",
+      "imports": {
+        "UV.CompletionBoundedRadialKernel": "d0f27ad31ae8610b152d18db0a6d1c7fcd54e66bccf3ded698d00287bb16016b"
+      },
+      "checkpoint_source_sha256": "e03b388f1363a82936cdf99fc3bb477297425520e8f02a899aafbadec4079fd3"
+    },
+    "UV.CompletionWeightedRadialFundamental": {
+      "source_sha256": "ca843d7a6d730282e76fd1742c06b46070bcaac841e96436f18f853a09cfd7af",
+      "output_sha256": "e601b38b66dd06299610c7e68ddf7bdbd1fc78b1521ac27c6eb6fca294ab357e",
+      "imports": {
+        "UV.CompletionWeightedRadialGreen": "835f20d1372654a84fcc6068447f1e08d7bbdf48618b2d6b1a7e70677765f476"
+      },
+      "checkpoint_source_sha256": "0c33682d08a35c57f215b63f2680175a637be52031e6cf5685cbc3cebeda12f7"
+    },
+    "UV.CompletionWeightedRadialGreenIdentity": {
+      "source_sha256": "eeb6c252b748ad72b367e8edcc687a6e0718d9b647b02e202f3b6987740ee1be",
+      "output_sha256": "11b6529270bf2a328d2a2acdd39b14b62d7d14b00b5c4c3df98cc2e38318fb96",
+      "imports": {
+        "UV.CompletionWeightedRadialFundamental": "e601b38b66dd06299610c7e68ddf7bdbd1fc78b1521ac27c6eb6fca294ab357e"
+      },
+      "checkpoint_source_sha256": "a4fdda4c3c015af140915e9734521853431203ddaa44e3f11f83db6ee4d5de78"
+    },
+    "UV.CompletionWeightedRadialTestSpace": {
+      "source_sha256": "f6aa2c2a71ff832b137c146a69a9e9b37c14c892dd7a957e7b825e1cc851e555",
+      "output_sha256": "56cbcf7ed6ce6e5d1d672d2e51b9a1dd57638dfbdf0c92693ced065e98c91b53",
+      "imports": {
+        "UV.CompletionWeightedRadialGreen": "835f20d1372654a84fcc6068447f1e08d7bbdf48618b2d6b1a7e70677765f476",
+        "UV.ExpandedRadialOperatorTestSpace": "aa4abc7c1c2da53d1a1dbb62c9b07db35dda58b1fe408cd3d4dd8d9c72a9a419"
+      },
+      "checkpoint_source_sha256": "224b24c8a2725bf84e3058af6aaebc9f276f65a88c0a999f49faac27d638d079"
+    },
+    "UV.CompletionWeightedRadialTestData": {
+      "source_sha256": "6697a182a352f31f5b67cb2e7080293f6d0c9d0dd582d7142677496ffa010673",
+      "output_sha256": "2bbb1cdbb5ddfc901491d6b29f1a66659c614d9e64a844e9974082165e4d95b7",
+      "imports": {
+        "UV.CompletionWeightedRadialGreenIdentity": "11b6529270bf2a328d2a2acdd39b14b62d7d14b00b5c4c3df98cc2e38318fb96",
+        "UV.CompletionWeightedRadialTestSpace": "56cbcf7ed6ce6e5d1d672d2e51b9a1dd57638dfbdf0c92693ced065e98c91b53"
+      },
+      "checkpoint_source_sha256": "acabdc93577aedcfb80d6e33a7823fca101e7b55ff71e814ea7959348e8cbea8"
+    },
+    "UV.CompletionWeightedRadialInverse": {
+      "source_sha256": "dbc407eeb50382e8d5114c963546d336e7700f059a4c65c4aeed4fbde9b4f47f",
+      "output_sha256": "2262635f3375ca0e75751a2df8b5cca6ff2859d7b440871a2e6b8ecf04abd27f",
+      "imports": {
+        "UV.CompletionWeightedRadialTestData": "2bbb1cdbb5ddfc901491d6b29f1a66659c614d9e64a844e9974082165e4d95b7",
+        "UV.ExpandedRadialOperatorInverse": "d4efd82e5016c5f433f82df07c739f25f736f54f52cc090a258df62b53eb0e03"
+      },
+      "checkpoint_source_sha256": "fac97e77f1ab2fe5108ecb255278469b505d609d785f255a384875ff097c3498"
+    },
+    "UV.CompletionWeightedRadialTip": {
+      "source_sha256": "bbe51189b622d59d8cbf52b03fd4c5e9f86f3b027cbfb9af8ffc816fb2908aee",
+      "output_sha256": "7ffd5e2c04bd31265edb2bcc52dc80aad530c03189ee2a71fa0b41c8899714df",
+      "imports": {
+        "UV.CompletionWeightedRadialFundamental": "e601b38b66dd06299610c7e68ddf7bdbd1fc78b1521ac27c6eb6fca294ab357e"
+      },
+      "checkpoint_source_sha256": "2183109527cf8e658a45d6a2dc1427c6d7261443a7806de7145aea23edb7efcf"
+    },
+    "UV.CompletionWeightedRadialSmoothing": {
+      "source_sha256": "e527154a2e74dc3b56cc659c58cd0d8f3090601fe4edb6c1b6150d5c601a9d04",
+      "output_sha256": "68aa6e482cae6ed36a0b9e26f314d3eda70edf39d868ff09357fbed07c9d3a25",
+      "imports": {
+        "UV.CompletionWeightedRadialInverse": "2262635f3375ca0e75751a2df8b5cca6ff2859d7b440871a2e6b8ecf04abd27f",
+        "UV.CompletionWeightedRadialTip": "7ffd5e2c04bd31265edb2bcc52dc80aad530c03189ee2a71fa0b41c8899714df"
+      },
+      "checkpoint_source_sha256": "fffadc8a00907a277c8dbc63a51646ade78fbc49c0eadbafd3c0484c852f2281"
+    },
+    "UV.CompletionWeightedRadialClassical": {
+      "source_sha256": "7e1793cc4456a80f8033bbdf7659d543e158bd3f81a5ce49c42964543a5717d8",
+      "output_sha256": "13c035c9a35c20bb73cf6a3efdf86dc45f4b0f23ea7e944ac9608937a4489afa",
+      "imports": {
+        "UV.CompletionWeightedRadialSmoothing": "68aa6e482cae6ed36a0b9e26f314d3eda70edf39d868ff09357fbed07c9d3a25"
+      },
+      "checkpoint_source_sha256": "665464df38cbb293c89ce3aa138eda3598bdfc2487928374a86c4c892c74fd84"
+    },
+    "UV.CompletionWeightedRadialPositive": {
+      "source_sha256": "e5e953f8dbda54b3c68996bba8f597ee6391534c15bdcf2bc9d6d192662c4065",
+      "output_sha256": "c8b6287873216db7a1681fda773743d1db439d7806275cf73ab93c126f144890",
+      "imports": {
+        "UV.CompletionWeightedRadialClassical": "13c035c9a35c20bb73cf6a3efdf86dc45f4b0f23ea7e944ac9608937a4489afa"
+      },
+      "checkpoint_source_sha256": "e5e953f8dbda54b3c68996bba8f597ee6391534c15bdcf2bc9d6d192662c4065"
+    },
+    "UV.CompletionWeightedRadialGround": {
+      "source_sha256": "52a2a2ae94f30199fb00c15bc65aa9c8978c92c4f81a980af914e1c42b8b5611",
+      "output_sha256": "aefb95eb2081601cbfcda17c87c95b377ea2316bfbbb575fad5ad31779a7708f",
+      "imports": {
+        "UV.CompletionWeightedRadialPositive": "c8b6287873216db7a1681fda773743d1db439d7806275cf73ab93c126f144890"
+      },
+      "checkpoint_source_sha256": "7d61650cc1f79af0e55970f9b74928ec979ccca027d7804a775c93c48e813687"
+    },
+    "UV.CompletionWeightedRadialEnergy": {
+      "source_sha256": "f853026e1e2eb2e28fd2370a8ded5fa54f4d1003df9e31be295a8fb0d214d29b",
+      "output_sha256": "3542e2710e7ff7ed633890dce28cdc0a31665cb67b1a92d73b03f9444c3dbd35",
+      "imports": {
+        "UV.CompletionWeightedRadialGround": "aefb95eb2081601cbfcda17c87c95b377ea2316bfbbb575fad5ad31779a7708f"
+      },
+      "checkpoint_source_sha256": "3692a50d28ac28d7fb73635c60138f60f48f58d310939d62f33cb392cd119d7f"
+    },
+    "UV.CompletionPositiveInverseForm": {
+      "source_sha256": "3df3c2c668b1f3aae8ba0f81b7f6cb8c4af6e47b2f85d998ca70f8d7cce64efd",
+      "output_sha256": "87561b8a9f45acf2137913b343c39391bf3b5f718c0dc597e86337083a6a15e1",
+      "imports": {
+        "UV.CompletionWeightedRadialEnergy": "3542e2710e7ff7ed633890dce28cdc0a31665cb67b1a92d73b03f9444c3dbd35"
+      },
+      "checkpoint_source_sha256": "7567e98c4e9c9d35b513813269dff80faa1b116f846342dcdb21a378c4ad88fc"
+    },
+    "UV.CompletionFormCoreEnergyCriterion": {
+      "source_sha256": "fe1272838e7d6df8012fd091489077917adb0c8e616ef57c1531fa2b6f695b22",
+      "output_sha256": "12f253537e930adacec9bfd8616cd1da31e26819fdd82375346b49e5bbd184a0",
+      "imports": {
+        "UV.CompletionPositiveInverseForm": "87561b8a9f45acf2137913b343c39391bf3b5f718c0dc597e86337083a6a15e1"
+      },
+      "checkpoint_source_sha256": "bef247d9a36351ee046ce9f502f2d2738c5bd2745cd3a659d8b2a9e03ad74cf3"
+    },
+    "UV.CompletionNormalSpinCutoff": {
+      "source_sha256": "db534a772619ada5e929346edf3bb724bd45cf960f037b9d68b72eddc7d84d90",
+      "output_sha256": "c25da086e81de78d80dde124f4f923162b25043b9ddd537a5507118c85040c1d",
+      "imports": {
+        "UV.CompletionNormalSpinEndpoint": "71d04d0ba06755b37245b030f9c83475fc9645baec096bc65a2accf96bffb4a0",
+        "UV.ExpandedRadialOperatorCutoffEnergy": "14bfd22e965921bb85f4a59ae7b7e421a74141cddcd27a36693af6bb220ee021",
+        "UV.CompletionFormCoreEnergyCriterion": "12f253537e930adacec9bfd8616cd1da31e26819fdd82375346b49e5bbd184a0"
+      },
+      "checkpoint_source_sha256": "f0a8d399eb0a035ebbfec7a10d61721b26ef1b0c7a4861cc9c6c8037e2760e0d"
+    },
+    "UV.CompletionRadialHeatOrder": {
+      "source_sha256": "5bad052ec61823f9bfa43cd3eb56a9e8b2adf9e09326576c03560f7101f839dd",
+      "output_sha256": "ff73329d51425ada646325d663c4a957b04c9b07b75ad8dcdfb771f54eab2504",
+      "imports": {
+        "UV.ExpandedRadialOperatorHeatPreparation": "3be43e67f68b0bc6e42d12a77ead3b0c13957e1ccf8388ccf9a9852028582e19"
+      },
+      "checkpoint_source_sha256": "5bad052ec61823f9bfa43cd3eb56a9e8b2adf9e09326576c03560f7101f839dd"
+    },
+    "UV.CompletionNormalSpinHeat": {
+      "source_sha256": "513e1f89c9b980432e48a9d757530bfc267ce8367c423dce367f2d5a836f9bfa",
+      "output_sha256": "ac407ceca0d17e848ac113050a5f418f72b7f650903b130ffac765f5eae3e2d8",
+      "imports": {
+        "UV.CompletionNormalSpinInverse": "1feb0f9beebe0f5263dbcbced60f64ffbd3d49855dcc201303f2d69d236271a1",
+        "UV.CompletionRadialHeatOrder": "ff73329d51425ada646325d663c4a957b04c9b07b75ad8dcdfb771f54eab2504"
+      },
+      "checkpoint_source_sha256": "130cd368f3638feb0c4cb7fd1eb376173cf8c1f811bd612d543e54d524b42336"
+    },
+    "UV.CompletionNormalSpinFriedrichs": {
+      "source_sha256": "f8eba73acaff724bd77326d6ecf8de499cf3c56b9f1999e0f6553f1729e46830",
+      "output_sha256": "204c8b0c8e1e0d1b00b31780ba108524ef46c1d73740129209d642a50c3fc9fe",
+      "imports": {
+        "UV.CompletionNormalSpinCutoff": "c25da086e81de78d80dde124f4f923162b25043b9ddd537a5507118c85040c1d",
+        "UV.CompletionNormalSpinHeat": "ac407ceca0d17e848ac113050a5f418f72b7f650903b130ffac765f5eae3e2d8"
+      },
+      "checkpoint_source_sha256": "f8eba73acaff724bd77326d6ecf8de499cf3c56b9f1999e0f6553f1729e46830"
+    },
+    "UV.CompletionNormalSpinPreparation": {
+      "source_sha256": "8ee21251af95f59d35b2fd0e4cf4c558c202b0199281244adcbc9b04d14dd9f4",
+      "output_sha256": "755ae20239c449ca41fc6117c8c41c2adf1a40737d4bb658fe0b8f2c518ed2ca",
+      "imports": {
+        "UV.CompletionNormalSpinFriedrichs": "204c8b0c8e1e0d1b00b31780ba108524ef46c1d73740129209d642a50c3fc9fe",
+        "UV.ContinueCollarBumpSpectral": "3f44866c70eabc42ee81833f284bd9c442203bed49799566abbd7a2c0d4a3b54"
+      },
+      "checkpoint_source_sha256": "8ee21251af95f59d35b2fd0e4cf4c558c202b0199281244adcbc9b04d14dd9f4"
+    },
+    "UV.CompletionNormalSpinPreparationLower": {
+      "source_sha256": "882051dba1b69999228ce23e4c30d39c142abf56b7c23ec8acb5e347331aa70a",
+      "output_sha256": "9b46835a5ebc8abd8f3175e0374d0775ed0e0596342162b907685142a10f3693",
+      "imports": {
+        "UV.CompletionNormalSpinPreparation": "755ae20239c449ca41fc6117c8c41c2adf1a40737d4bb658fe0b8f2c518ed2ca",
+        "UV.AdvanceCollarResonanceHeat": "1e4c18c4c8711d67086cf7eb4f50ad1d268ad20658e78d5e353cfad476783a1e"
+      },
+      "checkpoint_source_sha256": "85dd63b2b0ef3e6ce0e9dd5d6853aa87eb9fe3a2f8fd0cb1b2065e8bfef42bea"
+    },
+    "UV.RecoveredSpinResolventEndpoint": {
+      "source_sha256": "f191772b125aa2eb76e0429418bbf76aaf33393035ec11e24153c6df9d59735d",
+      "output_sha256": "53d673608d7ccc09321c586d8d12c8a86eee8834da6a0c4f98876c4e5800135f",
+      "imports": {
+        "UV.CompletionNormalSpinPreparationLower": "9b46835a5ebc8abd8f3175e0374d0775ed0e0596342162b907685142a10f3693",
+        "UV.RecoveredSpinGreenContinuity": "4029b6bcb0564f390aebc35de0d59b6194f1a311f3bdec17cfe85a6ab37d7852"
+      },
+      "checkpoint_source_sha256": null
+    },
+    "UV.CompletionRadialChargedHeatComparison": {
+      "source_sha256": "50a474bbb2913eab4cbafc787ebf6bc27944965d3c2a0bbd40affafff2be6927",
+      "output_sha256": "fb345544078ad5b0080d8540993e95fe0340f5105201df044ac4a4318588d41a",
+      "imports": {
+        "UV.CompletionRadialHeatOrder": "ff73329d51425ada646325d663c4a957b04c9b07b75ad8dcdfb771f54eab2504",
+        "UV.ExpandedRadialOperatorHeatPreparation": "3be43e67f68b0bc6e42d12a77ead3b0c13957e1ccf8388ccf9a9852028582e19"
+      },
+      "checkpoint_source_sha256": "d4589fa4cc9dd79ba930b099dcd7c46198f61741f05d1368c12e1abf0a1ea5d1"
+    },
+    "UV.CompletionNormalSpinShift": {
+      "source_sha256": "c3fe20c788257155eb65d11e8ad4e1614e9ed861fa0730d34e56f70ae951911e",
+      "output_sha256": "deb4b16b963346c3798ee2f6b7fd7dfa71cd06a3d336cf44609a026818e43a99",
+      "imports": {
+        "UV.CompletionNormalSpinFriedrichs": "204c8b0c8e1e0d1b00b31780ba108524ef46c1d73740129209d642a50c3fc9fe",
+        "UV.CompletionRadialChargedHeatComparison": "fb345544078ad5b0080d8540993e95fe0340f5105201df044ac4a4318588d41a"
+      },
+      "checkpoint_source_sha256": "bccee9be13c1ef562773cd089fe7b53a14ec4e1b149eea11c1158555024468aa"
+    },
+    "UV.CompletionNormalSpinComparison": {
+      "source_sha256": "b2adf9dd80c21a508bb941b505eb9933ba08ce880a84e73e0fd346ba67502c8e",
+      "output_sha256": "7e848dcdd245765a38cd7abe6cf940b3abdbf8443e80fa8df0cceafd584ab2d1",
+      "imports": {
+        "UV.CompletionNormalSpinShift": "deb4b16b963346c3798ee2f6b7fd7dfa71cd06a3d336cf44609a026818e43a99"
+      },
+      "checkpoint_source_sha256": "0923a0f34549a2bcac8ab0533a48f503039f5290484f5cc73b003310693cdad0"
+    },
+    "UV.ExpandedRadialOperatorBumpEnergy": {
+      "source_sha256": "d9ac6fb854b15a074eef1faf6636e6bd346f64a39248ed5bd8baa639f577995b",
+      "output_sha256": "38d0fe65e167551156f470671a7869311ac97d83a31f33f65251ee620a089e7f",
+      "imports": {
+        "UV.ExpandedRadialOperatorForcingEnergy": "ac25929c43a5f5119823bb5486bb2864370fc54f6dd71d04749affbf3161aa56",
+        "UV.ExpandedRadialOperatorHeatSemigroup": "205f88dacc382d36851c9827c5f9c5d14cd698797dd33fe0b7ecc9ce265c5ffc",
+        "UV.ExpandedRadialOperatorHeatConstruction": "307574f89250dd32104a57008828f20b1c9822c4c93da93c58265c4503cdfe21",
+        "UV.ContinueCollarBumpOperator": "61e58d6a337e84e824feec3778c94f5dad97eed0e0d90828456727285524bc36"
+      },
+      "checkpoint_source_sha256": "ebfcfea5512fa0f1ae7b6d0fac8b79bf92e1f40f4bed9c493834200d7717a659"
+    },
+    "UV.ExpandedTorusDeterminantEnvelope": {
+      "source_sha256": "c1899c6a5b37eea8d2ee91252b1ad67b2b45fb10236afd7c125d9a3537a7f1da",
+      "output_sha256": "0a630048923cc86ebcb18ee5d463346821e5d9c413845ac62552c4d580ff72f8",
+      "imports": {
+        "UV.ContinueOmegaResultContactTheta": "64074b91c03c9a2b7088bd55b0813e46e166233b6467f026754566dd1551184f",
+        "UV.ExpandedRadialOperatorHeatPreparation": "3be43e67f68b0bc6e42d12a77ead3b0c13957e1ccf8388ccf9a9852028582e19",
+        "UV.ExpandedRadialOperatorBumpEnergy": "38d0fe65e167551156f470671a7869311ac97d83a31f33f65251ee620a089e7f"
+      },
+      "checkpoint_source_sha256": "66a1f21982be3427e31f5c4d83b8acdec176644f7bc52c714763f39f1c0676e6"
+    },
+    "UV.CompletionNormalSpinWeighted": {
+      "source_sha256": "6d728d7467f08218eefff4e22289810aec3e4be05c21efade667f52ad021a4c1",
+      "output_sha256": "7b6cd7b4e7f9bca76df11d80ad8616e96b9319fed48652bc410e0d715b577f21",
+      "imports": {
+        "UV.CompletionNormalSpinComparison": "7e848dcdd245765a38cd7abe6cf940b3abdbf8443e80fa8df0cceafd584ab2d1",
+        "UV.ExpandedTorusDeterminantEnvelope": "0a630048923cc86ebcb18ee5d463346821e5d9c413845ac62552c4d580ff72f8"
+      },
+      "checkpoint_source_sha256": "9786fd2253b71e1d00227f029304854a37cf000624bfc5fdc0d48afe284c1342"
+    },
+    "UV.CompletionNormalSpinPreparationTorus": {
+      "source_sha256": "6a7da5245e47c25b22152ee8e15c94d8c4dcf9b8428cd5dd7e093bd9dfef98dc",
+      "output_sha256": "003f0ec972bbe04e23c1dfec91a17b1c7aafb52838f0e57364036c18a8cd4ddb",
+      "imports": {
+        "UV.CompletionNormalSpinPreparationLower": "9b46835a5ebc8abd8f3175e0374d0775ed0e0596342162b907685142a10f3693",
+        "UV.CompletionNormalSpinWeighted": "7b6cd7b4e7f9bca76df11d80ad8616e96b9319fed48652bc410e0d715b577f21"
+      },
+      "checkpoint_source_sha256": "40aea9dea33eda15e9b110f5a6a7ff857564ee2bb798d9e1dc42a747a6ddcc4b"
+    },
+    "UV.CompletionNormalSpinPreparationHolonomy": {
+      "source_sha256": "08e4816c985bcc295ab279845682303246ac1020f6cfd7fa6c46d6b7d6c02a17",
+      "output_sha256": "d4a7c4c597ad3bea7dcdae138f37d82b9c794a05821987876e7534dfcfdea3c7",
+      "imports": {
+        "UV.CompletionNormalSpinPreparationTorus": "003f0ec972bbe04e23c1dfec91a17b1c7aafb52838f0e57364036c18a8cd4ddb",
+        "UV.AdvanceCollarHolonomy": "552d7c5676433d90632ba6fb5cd35597c8d0fb1b2fb3356ade923912d59484f4"
+      },
+      "checkpoint_source_sha256": "50890f07e3b44785cd5b01ec96dec43c44c14999f1e5c1933980d096da52db87"
+    },
+    "UV.RecoveredSpinWeightedVacuum": {
+      "source_sha256": "1cdcf7dbd43f6d8edff72ed8982817c46b81c27261cf2d417e9cfd60a33145bf",
+      "output_sha256": "67eb5f0fb227bcdf0528f13fef40906069104a89ae412788d41769080714cf22",
+      "imports": {
+        "UV.RecoveredSpinResolventEndpoint": "53d673608d7ccc09321c586d8d12c8a86eee8834da6a0c4f98876c4e5800135f"
+      },
+      "checkpoint_source_sha256": null
+    },
+    "UV.RecoveredSpinVacuumEndpoint": {
+      "source_sha256": "4ba6758812584e4b53de90dd4118b4a4c70866aef3aa01fab33213b3d324735b",
+      "output_sha256": "012f1b647efa401e8adfb9799744bf337f7e7dba0b971f5e68eefff190b14255",
+      "imports": {
+        "UV.CompletionNormalSpinPreparationHolonomy": "d4a7c4c597ad3bea7dcdae138f37d82b9c794a05821987876e7534dfcfdea3c7",
+        "UV.RecoveredSpinWeightedVacuum": "67eb5f0fb227bcdf0528f13fef40906069104a89ae412788d41769080714cf22"
+      },
+      "checkpoint_source_sha256": null
+    }
+  },
+  "claim": "prop:normal-spin-average-uv",
+  "manuscripts": {
+    "paper/current/UV.tex": "cc9e923a68c5a8cd497f50ff6942dde43711d7027e760402bb4c3934003c1e18",
+    "paper/expanded/UV.tex": "7fbb35caa918db933d18415bcaf706a97574122dcdb4402223f5abad6eeda011"
+  },
+  "statement_root": "UV.Continuation.SpinVacuum.prepared_normal_spin_average"
+}

@@ -19,7 +19,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:final-collar-uv](../paper/current/UV.tex#L2459) | partial |
 | [cor:final-collar-joint-uv](../paper/current/UV.tex#L2589) | partial |
 | [prop:normal-spin-gap-uv](../paper/current/UV.tex#L2667) | partial |
-| [prop:normal-spin-average-uv](../paper/current/UV.tex#L2794) | partial |
+| [prop:normal-spin-average-uv](../paper/current/UV.tex#L2794) | verified |
 | [thm:uvpeN-directional-power](../paper/current/UV.tex#L3312) | verified |
 | [prop:physical-uv-retained-minors](../paper/current/UV.tex#L3541) | verified |
 | [prop:uv-network-phase](../paper/current/UV.tex#L3709) | verified |
