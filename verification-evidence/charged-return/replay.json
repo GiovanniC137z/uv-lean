@@ -7,7 +7,8 @@
     "-DautoImplicit=false"
   ],
   "roots": [
-    "UV.CompletionChargedReturnMoments"
+    "UV.CompletionChargedReturnMoments",
+    "UV.ChargedPreparationMagnetic"
   ],
   "modules": {
     "UV.CompletionChargedReturnJoint": {
@@ -29,6 +30,18 @@
       "checkpoint_source_sha256": "f302d949a4e3365318a11e1f2e0ab43d9b098091126248319cca99d77ea0bdd0",
       "exit_code": 0,
       "compiler_log_sha256": "a5dbbeb01f9049226771e792acb2debabfbc977fa8ea989ce898a8924741cfd1"
+    },
+    "UV.ChargedPreparationMagnetic": {
+      "source_sha256": "d3789479455486059a6f9108baff68611a06097ad3cd4c82390adede8dc34a4b",
+      "output_sha256": "8a1d803813ab866c52d420259bbed178369211eb19b927dd10fb11a347ebd6f2",
+      "imports": {
+        "UV.CompletionChargedReturnMoments": "7d250d19184e03bdae02ab1ff87c0481b5469e687a48fb1566d0b5be66849528",
+        "UV.ChargedHeatPreparation": "dbd0c08933046c685ff29435b8d3a4f3aed3a9d612061508106655348184d445",
+        "UV.RevisionBoundaryHeat": "80e522b7f7b204b0efe526d5f6bab569304faf01d29692878527046b77d366f9"
+      },
+      "checkpoint_source_sha256": null,
+      "exit_code": 0,
+      "compiler_log_sha256": "a7f91a85ae734e1c170fede9ca0ff4ea4775a7ae3d61105c8cc70b3a06a2c619"
     }
   }
 }
