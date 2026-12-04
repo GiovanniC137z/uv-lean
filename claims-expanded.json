@@ -862,7 +862,7 @@
       "title_tex": "Exact photon condition for the Wilson comparison",
       "source_line": 4552,
       "statement_tex": "Every individual interacting graph at every fixed order in $g,e$\nhas an absolutely convergent carrier momentum sum after the stated\nnormal integrations, with finitely many external Fourier probes,\nprecisely when\n\\begin{equation}\n B(D)=\\sum_{j=1}^4\\sum_{p\\ne0}\\frac{d_j(p)}{1+p_j^2}<\\infty .\n \\label{eq:uvpeW-budget}\n\\end{equation}\nFailure is already detected by the order-$ge^2$ vacuum graph with\ntwo photon marks contracted on a single charged visit. Vacuum\nnormalization here removes the free source-independent factor only.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.wilson_segment_formula",
         "UV.wilson_segment_opposite",
@@ -883,10 +883,24 @@
         "UV.wilson_photon_budget_exact",
         "UV.wilson_source_photon_sewing_iff",
         "UV.WilsonCharacterRouting.joint_budget",
-        "UV.WilsonCharacterRouting.finite_of_source_photon"
+        "UV.WilsonCharacterRouting.finite_of_source_photon",
+        "UV.WilsonCharge.finite_wilson_visit_coefficient",
+        "UV.WilsonCharge.finite_wilson_word_marks",
+        "UV.WilsonCharge.finite_wilson_word_positions",
+        "UV.WilsonCharge.ClosedVisitPermutation.closed_product",
+        "UV.WilsonCharge.SourceGraph.closed_labels",
+        "UV.WilsonCharge.finite_fourier_wick",
+        "UV.WilsonCharge.covariance_of_fourier_lines",
+        "UV.WilsonCharge.VisitGraph.raw_modes_iff",
+        "UV.WilsonCharge.VisitGraph.source_graph_identity",
+        "UV.WilsonCharge.VisitGraph.full_amplitude_expansion",
+        "UV.WilsonCharge.VisitGraph.graph_budget",
+        "UV.WilsonCharge.VisitGraph.remove_cutoff",
+        "UV.WilsonCharge.source_photon_criterion",
+        "UV.WilsonCharge.spin_contact_exact_test"
       ],
       "lean_projects": {},
-      "scope": "For a nonnegative integrable charged length density supported on [1,2] with positive mass M, pairs of opposite Wilson marks give the squared norm of the same signed segment integral. Its response J(m) is positive for every axial frequency, including zero. Lean proves m²J(m) → 2M as the integer frequency leaves finite sets and uniform two-sided bounds by constants times (1+m²)⁻¹. Hence the reduced one-visit diagonal contraction is finite exactly when the four-axis budget B(D) is finite, for arbitrary nonnegative diagonal weights. The full four-dimensional proper-time Fourier trace of the displaced charged inverse gives a bounded, strictly positive kernel K(h) on [1,2] and the length weight u(h)K(h). For positive-semidefinite Fourier covariances the absolute sum of n mixed-direction photon lines with arbitrary allowed endpoint lengths is at most (8B(D))ⁿ. Lean now bounds every charged loop with multiple visits uniformly in its shifts. At one visit the perpendicular sum is at most 106/(1+|m|), and the shared signed axial convolution is uniformly bounded at all offsets. The actual common length integral of any finite list of directed marks expands into the required smooth-window Fourier coefficients, including zero marks. Every constructed routed character term, including open lines, arbitrary restrictions on momenta, and mixed photon pairs, has full joint sum at most C(8B(D))ⁿ. The one-visit contraction with the computed weight uK is finite exactly when this B(D) is finite. Matching every term of the interacting functional’s graph expansion, with its spin and combinatorial factors, to these routings is still open.",
+      "scope": "For the specified periodic Wilson comparison at each fixed order in visits g and photon marks e, the actual bordered determinant coefficient splits into its signed closed permutation and ordered open paths. Labelled Wick pairings use the full stationary Fourier covariance and opposite transfers. The bare graph is identified with the original spin entries and projected intervals for every placement of internal marks and finitely many external Fourier probes, including repeated marks. The four shared smooth length integrals precede the norm. The complete charged and photon momentum sum is bounded by a graph-dependent constant times (8B(D))ⁿ for n internal photons under positive-semidefinite nonzero-mode covariances. Bounded Fourier cutoffs tending to one give the same sum. Necessity uses the actual order-ge² single-visit vacuum graph: both orientations of its spin trace give a common nonzero factor for m,w > 0, and its displaced, length-integrated contraction is finite exactly when B(D) is finite. Only the free source-independent factor is divided out.",
       "statement_change": "new"
     },
     {
@@ -895,7 +909,7 @@
       "title_tex": "Sharp inverse moment from a connected current response",
       "source_line": 4677,
       "statement_tex": "Replace the depth preparation by a finite positive law $\\mu$ on\n$[0,\\infty)$, keeping the $h_j$ independent and using\n$D_0(p)=\\Pi(p)/(2|p|^2)$ at zero interval. For $n\\ge1$, the absolute UV test holds for every graph with exactly\n$n$ internal photons, over all finite visit orders, precisely when\n\\[\n \\mu(\\{0\\})=0,\\qquad\n \\int_{(0,1]}L^{-n/2}\\,\\mu(\\dd L)<\\infty .\n\\]",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.wilson_visit_axis_projector",
         "UV.wilson_visit_budget_comparison",
@@ -928,10 +942,18 @@
         "UV.WilsonWiener.sewn_contact_slice_lower",
         "UV.WilsonWiener.sewn_contact_depth_iff",
         "UV.WilsonWiener.sewn_contact_power_iff",
-        "UV.WilsonWiener.normalized_contact_finite"
+        "UV.WilsonWiener.normalized_contact_finite",
+        "UV.WilsonCharge.finite_wilson_visit_coefficient",
+        "UV.WilsonCharge.VisitGraph.source_graph_identity",
+        "UV.WilsonCharge.VisitGraph.graph_budget",
+        "UV.WilsonCharge.VisitGraph.averaged_coefficients",
+        "UV.WilsonCharge.heat_trace_pair_contact",
+        "UV.WilsonCharge.repeated_contact_identification",
+        "UV.WilsonCharge.depth_contact_exact_test",
+        "UV.WilsonCharge.source_depth_criterion"
       ],
       "lean_projects": {},
-      "scope": "For the specified four-dimensional visited photon covariance the actual diagonal transverse projector on unit axes gives B(D_L) comparable to L⁻¹ᐟ² at 0<L≤1, a uniform upper bound for L≥1 and infinite sum at L=0. For every finite positive depth law and n≥1, the integral of the nth power of the full budget is finite exactly when there is no zero-depth atom and the L⁻ⁿᐟ² moment on (0,1] is finite. The same equivalence holds for the explicit one-visit two-external-photon response after the positive charged length trace, with n internal photon momenta on the same hop and a finite nonzero length measure on [1,2]. The normal marked-return measure satisfies the test at every finite n. The charged inverse supplies the finite positive length law u(h)K(h)dh. Boundary probes on the same external mode acquire a squared single harmonic transfer; its unit limit at the depth tip gives the same necessary and sufficient condition. The actual matrix on the four unit axes is positive semidefinite and has exactly this budget. Every constructed routed character term is finite under the stated moment condition and for the derived marked-return law. Finiteness of the single-visit witness implies finiteness of all these terms at the same photon order. Identification of the complete diagram expansion of the interacting action remains open. The current manuscript’s power-law example has a normalized common draw, inverse moment β/(β−n/2) when β > n/2 and infinite moment otherwise. The resulting routed budget has the exact same threshold, including the uniform law at n = 1 and 2. At the physical visit coefficient g=1 Lean additionally proves this equivalence for a single oriented contact using the complete zero-photon inverse, spin trace and four-length determinant. The upper bound allows every nonzero internal momentum. The lower bound keeps charged k=0 and the nonzero transverse slice, with a strictly positive length moment of the same determinant. This gives the exact power-law threshold for this contact itself, under nonnegative nonzero smooth length densities and positive Wilson parameter.",
+      "scope": "For each fixed n ≥ 1 and a finite positive law on [0,∞), every bare Wilson graph with exactly n internal photons, at arbitrary finite visit order, has absolutely summable coefficients after the four independent history lengths and the common duration are integrated. The sufficient and necessary test is zero mass at L = 0 and a finite integral of L^(−n/2) on (0,1]. The same duration enters every internal covariance and bounded external transfer. For necessity, a single original hop carrying n opposite contracted pairs and two transverse external marks has the stated proper-time trace. Including both external boundary transfers gives exactly the same threshold. At L = 0 the visited covariance uses the stipulated half-Maxwell value on nonzero modes. The exact power-law and separately checked single-contact g = 1 cases remain available in the listed declarations.",
       "statement_change": "new"
     },
     {
@@ -1351,7 +1373,7 @@
       "title_tex": "A finite nonvanishing transverse term in the Wilson comparison",
       "source_line": 5066,
       "statement_tex": "Fix $w>0$. Uniformly in $R\\ge1$, $q$ as above and all allowed $h$,\nas $m\\to\\infty$,\n\\begin{equation}\n \\begin{aligned}\n H_{R,h}(q)&=-\\frac{4e^2 w h_j^2}{M}K_R(h_j e_j)+O_w(e^2 M^{-2}),\\\\\n K_R(x)&=\\int_0^\\infty t e^{-t}\n    \\sum_{n\\in\\mathbb Z^4}\n    \\frac{e^{-|x+2\\pi R n|^2/(4t)}}{(4\\pi t)^2}\\,\\dd t .\n \\end{aligned}\n \\label{eq:s6Wilson-soft}\n\\end{equation}\nFor sufficiently large $m$ and $e\\ne0$, the order-$e^2$ transverse\nboundary correction per unit volume stays strictly negative and\nbounded away from zero along $q=1/R\\to0$, including the stipulated\ncommon history integration.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.WilsonSoft.transverse_spin_contact",
         "UV.WilsonSoft.boxKernel_physical_trace",
@@ -1404,10 +1426,17 @@
         "UV.WilsonSoft.soft_physical_second_coefficients_independent",
         "UV.WilsonSoft.soft_physical_coordinate_spatial",
         "UV.WilsonSoft.soft_prepared_connected_transfer",
-        "UV.WilsonSoft.soft_prepared_connected_contact"
+        "UV.WilsonSoft.soft_prepared_connected_contact",
+        "UV.WilsonSoft.soft_radius_interval_field",
+        "UV.WilsonSoft.soft_radius_full_source_connected_second",
+        "UV.WilsonSoft.soft_radius_normalized_centered_second",
+        "UV.WilsonSoft.soft_radius_actual_matrix_precision_second",
+        "UV.WilsonSoft.soft_radius_actual_boundary_response",
+        "UV.WilsonSoft.soft_radius_constructed_boundary_soft_sign",
+        "UV.WilsonSoft.soft_radius_physical_enlargement_coefficient"
       ],
       "lean_projects": {},
-      "scope": "Proves the fixed-length asymptotic for the full complex mixed derivative of the negative logarithm of the actual trace-restored relative determinant at g = 1. For w ≥ 0, R ≥ 1, M = m + 4w ≥ 8(1+w), real e, lengths hᵢ in [1,2], and transverse reciprocal-lattice transfer q with qⱼ = 0 (physical momentum q/R), there is a constant depending only on w. After division by the physical volume (2πR)⁴ the modulus of the difference from −4e²whⱼ²K_R(hⱼeⱼ)/M is at most C(w)e²/M². Lean proves the absolutely summable complex remainder identity, equality with the four-dimensional Gaussian image formula at the actual displacement, and positivity and integrability of the displaced kernel. The zero-source determinant is real and positive, and a local logarithm near that value allows the mixed derivative to pass through the full-spin Fourier exhaustion. The estimate is uniform over the box radius, lengths, charge and transverse mode in the stated ranges. For w > 0 and large enough M the real part is bounded above by −c(w)e²/M, uniformly in transverse momentum, including along 1/R at fixed nonzero charge and fixed large mass. Finite and infinite determinant weights are uniformly bounded on each fixed complex bidisc over all allowed lengths, directions and modes. For any common probability law supported on the allowed length vectors, the cutoff and complex-source limit passes through the history integral. The real mixed log Hessian at nonzero transverse momentum is the average of the actual fixed-history responses under the positive normalized zero-source determinant weight. Both first source derivatives vanish at each history. For fixed sufficiently large M and nonzero e the history response times the independently averaged squared return transfer is eventually at most −c(w)e²/M along physical momentum 1/R → 0. In the joint Gaussian interval and boundary field the vacuum pairing cancels under centering, the two mixed pairings survive, and equal-energy modes supply a squared transfer. For measurable interval fields with every required L² moment, the finite-section second electric derivative of the measured Wilson determinant contains the two first marks and the contact mark and converges to its infinite-section derivative. At each finite carrier the second electric derivative is a finite sum of products of explicit torus integrals for its first and second marks, with field-independent coefficients at zero source. For a jointly measurable Gaussian interval field on the reference torus and a bounded measurable weight on prepared geometries with the specified return law, the vacuum-subtracted pair and contact are integrable over the joint law. The transfer factors survive this integration, including coincident insertions. The outstanding implication identifies the normalized order-e² boundary correction of the full varying-radius photon and charged action with the factored history response per unit volume, for the manuscript’s boundary modes and normalization.",
+      "scope": "At physical visit coefficient g = 1, the mixed derivative of the negative logarithm of the trace-restored charged determinant has the displayed periodized heat-kernel term and an absolute remainder bounded by C(w)e²/M² uniformly for R ≥ 1, lengths in [1,2], and the specified transverse reciprocal-lattice modes. M = m + 4w. Lean constructs the jointly measurable Gaussian interval field at each physical radius and includes the positive common-history vacuum partition. The centered source Hessian survives the Fourier cutoff limit. Inverting the ordinary joint covariance of the two unit transverse quadratures gives the same order-e² coefficient per volume as the history Hessian times the mean squared boundary transfer. For w > 0, fixed nonzero e, positive return parameter and sufficiently large fixed m, the coefficient is eventually at most −c(w)e²/M along q = 1/R → 0. The selected coefficient agrees in every independent finite enlargement by physical Fourier probes.",
       "statement_change": "new"
     },
     {
@@ -1506,7 +1535,7 @@
       "title_tex": "A charged normal preparation at all photon orders",
       "source_line": 6056,
       "statement_tex": "On this minimizing chart use the positive scalar kinetic form of the\nmetric, initially on smooth compactly supported radial data with its\nFriedrichs closure. Let $j\\ne0$ be an integer Fourier charge of the\nangle. Take the radial probability in the lowest state of this\ncharge as $\\mu$ in \\eqref{eq:g5N-bridge}. The resulting probability\non $L$ has inverse moments of every finite order. The same conclusion\nholds with the normalized heat state at any fixed $b>0$, in the\nsector $j$ or the direct sum of all $j\\ne0$ sectors. With either\npreparation all fixed-order Wilson graphs in\nCorollary~\\ref{cor:uvpeW-sharp-depth} are absolutely UV finite.\nThe marked Dirac magnetic test is finite when the zero-visit\ncoefficient vanishes.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ChargedBridge.charged_mode_inverse_integrable",
         "UV.ChargedBridge.midpoint_probability",
@@ -1538,10 +1567,16 @@
         "UV.ChargedPreparationMagnetic.marked_return_of_duration",
         "UV.ChargedPreparationMagnetic.ground_marked_return",
         "UV.ChargedPreparationMagnetic.heat_sector_marked_return",
-        "UV.ChargedPreparationMagnetic.all_charges_heat_marked_return"
+        "UV.ChargedPreparationMagnetic.all_charges_heat_marked_return",
+        "UV.WilsonCharge.VisitGraph.source_graph_identity",
+        "UV.WilsonCharge.averaged_source_of_cost",
+        "UV.ChargedBridge.ground_fibre_graphs",
+        "UV.ChargedBridge.sector_heat_fibre_graphs",
+        "UV.ChargedBridge.all_heat_fibre_graphs",
+        "UV.ChargedBridge.charged_fibre_source_preparations"
       ],
       "lean_projects": {},
-      "scope": "For the quartic Dirichlet equation the compact integral Green operator supplies a lowest normalized classical mode for every signed nonzero charge. It minimizes energy among all normalized classical Dirichlet modes on the interval. The Green kernel is positivity improving, so a normalized bottom mode is strictly positive at every interior radius. Its return law has no zero atom and every positive inverse duration moment. Lean also constructs a complete radial eigenbasis for each charge. The sum of squared Green eigenvalues at charge j is at most 1/(4j²). This bound and a uniform heat estimate prove finiteness and strict positivity of the Gibbs normalization at each β > 0, both in one charge and over all nonzero charges together. Both normalized heat preparations give one common return law with all positive inverse moments and every finite Wilson visit budget. For the real radial components the quartic metric form is conjugate on the full smooth test core to the singular Schrödinger form. The actual closure of this test graph is the spectral square-root graph, and its weak solution operator is the explicit Green inverse. The real modes lift to a complete complex Hilbert basis in each signed angular sector with the same pointwise radial densities almost everywhere. For a probability preparation supported at positive radius ≤ 1 with all inverse radial moments, the two Gaussian transitions define one normalized joint law on the preparation variable and duration. Its duration marginal agrees with the source return law, and every inverse duration moment is finite before the preparation variable is integrated out. The first inverse duration moment controls the inverse square of the midpoint radius by Tonelli and the two-transition return formula. With zero unvisited weight the marked Dirac magnetic test is finite in the charged ground state, in a fixed signed thermal sector, and in the thermal sum over all nonzero charges. The remaining Wilson obligation is to identify the complete bare graph expansion of the interacting source with the routed terms covered by the finite visit budgets.",
+      "scope": "On the specified minimizing quartic radial chart, the Friedrichs form and its Green operator give the charged ground state and complete signed-sector spectral bases. The same normalized two-transition law has no zero-duration atom and has every positive inverse duration moment. Lean applies the fixed-order Wilson graph bound to this actual law in the lowest state of each nonzero integer charge, the normalized heat state of that sector, and the heat state summed over all nonzero charges at every positive heat parameter. Each preparation also has finite marked Dirac magnetic cost at zero unvisited weight, using the midpoint marginal of that preparation.",
       "statement_change": "new"
     },
     {

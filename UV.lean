@@ -1853,3 +1853,6 @@ import UV.PhotonRingCriterion
 import UV.DetectedMarkSectorFrame
 import UV.DetectedMarkDepthLaw
 import UV.NormalBridgePhase
+import UV.WilsonFiniteSourceProjection
+import UV.WilsonFiniteChargedFibre
+import UV.CompletionWilsonSoftRadiusFourierEnlargement
