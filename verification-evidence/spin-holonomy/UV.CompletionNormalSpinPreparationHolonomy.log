@@ -1,0 +1,3 @@
+Actual spin holonomy preparation roots passed: 5
+Actual spin holonomy preparation namespace audit passed: 1954
+Actual spin holonomy preparation transitive axioms: [propext, Quot.sound, Classical.choice]

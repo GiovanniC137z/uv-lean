@@ -260,7 +260,7 @@
       "title_tex": "A finite collar with averaged normal holonomy",
       "source_line": 2757,
       "statement_tex": "For every fixed $t>0$ there is $c_t>0$ such that at sufficiently\nsmall $\\nu>0$ the prepared vacuum satisfies\n\\[\n \\big\\|Z_0^{1/2} e^{-tH_\\nu}v\\big\\|_2^2\n \\ge \\exp\\!\\left[c_t\\nu^{-2/3}(1+|\\log\\nu|)^4\\right].\n\\]\nIt is finite at each $\\nu>0$. A boundary law with a density bounded\nbelow by a positive multiple of $\\nu^a$ near zero, $a>-1$, gives\nan infinite joint vacuum. The normalized Haar law on a nontrivially\ncharged circle of flat holonomies has this property.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.FurtherBoundaryCollar.averaged_spin_vacuum_not_integrableOn",
         "UV.AdvanceCollarResonanceBump.resonance_incoming_normalized",
@@ -284,10 +284,17 @@
         "UV.AdvanceCollarHolonomy.charged_holonomy_gap_measure",
         "UV.AdvanceCollarHolonomy.charged_holonomy_gap_interval_mass",
         "UV.AdvanceCollarHolonomy.charged_holonomy_vacuum_not_integrable",
-        "UV.AdvanceCollarHolonomy.charged_holonomy_vacuum_lintegral_eq_top"
+        "UV.AdvanceCollarHolonomy.charged_holonomy_vacuum_lintegral_eq_top",
+        "UV.NormalSpin.actual_prepared_torus_norm",
+        "UV.Continuation.GreenContinuity.green_difference_norm_le",
+        "UV.Continuation.SpinEndpoint.preparedVector_measurable",
+        "UV.Continuation.SpinVacuum.torus_vacuum_measurable",
+        "UV.NormalSpin.actual_prepared_density_measure_vacuum_infinite",
+        "UV.NormalSpin.actual_prepared_haar_vacuum_infinite",
+        "UV.Continuation.SpinVacuum.prepared_normal_spin_average"
       ],
       "lean_projects": {},
-      "scope": "Checks the exact normalized incoming vector sqrt(495) r^4 (1−r) and its quartic radial form energy 220/7 + 165ν² + 33ν. Constructs the actual smooth nonnegative unit bump, rescaled with h^(-1/2) and supported strictly between h and 2h. The incoming vector dominates the bump with coefficient proportional to h^4 sqrt(h), giving h^9 after squaring. Checks the three energy costs h^(-2), ν² h^(-8), and ν h^(-5), and the fixed-gap pointwise potential comparison with the quartic spinless barrier up to a finite shift. At fixed duration, spectral Jensen and localized Cauchy–Schwarz yield the exact exp(c_t ν^(-2/3) (1+|log ν|)^4) lower bound for the extended weighted vacuum under explicit positive propagation and its normalized bump spectral law. The bound uses h = K ν^(1/3) (1+|log ν|)^(-1/2) and includes the overlap penalty. Power-law-density averaging forces divergence given this lower bound. For every nonzero integer charge the affine normal-holonomy readout of normalized circle Haar measure pushes to Lebesgue measure on (0,1], yielding infinite extended averaged vacuum for a measurable vacuum with the stated growth. Construction of the singular Friedrichs heat operator with these properties and finiteness of its weighted vacuum at each positive gap remain open.",
+      "scope": "For the repulsive normal-spin Friedrichs operator with potential ν²/r⁸ + 4ν/r⁵, the normalized incoming vector sqrt(495) r⁴(1−r), positive mass, positive determinant scale, any full-rank torus and each fixed duration t>0, Lean constructs the heat preparation on the common radial L² space. Its literal determinant-weighted squared norm is finite at each positive gap ν. For all sufficiently small positive ν it is at least exp(c_t ν^(−2/3)(1+|log ν|)^4) for some c_t>0. The prepared vacuum is Borel measurable in ν, proved through Green and resolvent norm continuity, the strong Euler limit, and bounded radial truncations. The average is infinite whenever a measurable boundary density is bounded below by d ν^a near zero for d>0 and a>−1. Normalized Haar measure at every nonzero integer charge and every phase shift gives the same divergence.",
       "statement_change": "new"
     },
     {
