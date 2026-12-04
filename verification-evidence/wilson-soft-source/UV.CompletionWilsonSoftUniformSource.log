@@ -1,0 +1,3 @@
+Uniform Wilson source roots passed: 8
+Uniform Wilson source namespace audit passed: 8040
+Uniform Wilson source transitive axioms: [propext, Classical.choice, Quot.sound]

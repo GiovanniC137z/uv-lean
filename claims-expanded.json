@@ -1368,10 +1368,21 @@
         "UV.WilsonSoft.corrected_fredholm_log",
         "UV.WilsonSoft.varying_regularized_sections",
         "UV.WilsonSoft.locally_uniform_regularized_sections",
-        "UV.WilsonSoft.mixed_derivative_sections"
+        "UV.WilsonSoft.mixed_derivative_sections",
+        "UV.WilsonSoft.soft_restored_trace_mixed",
+        "UV.WilsonSoft.soft_nonlinear_hs_contDiff",
+        "UV.WilsonSoft.soft_nonlinear_restored_sections",
+        "UV.WilsonSoft.soft_nonlinear_mixed_mode_sections",
+        "UV.WilsonSoft.soft_nonlinear_hs_contact",
+        "UV.WilsonSoft.soft_actual_finite_log_hessian",
+        "UV.WilsonSoft.soft_actual_zero_unit",
+        "UV.WilsonSoft.soft_actual_dressed_mark",
+        "UV.WilsonSoft.soft_actual_finite_physical_hessian",
+        "UV.WilsonSoft.soft_actual_matrix_response_limit",
+        "UV.WilsonSoft.soft_nonlinear_weight_bidisc_bound"
       ],
       "lean_projects": {},
-      "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. The concrete nonlinear Wilson source still needs the operator-family bounds, matching of its derivatives and linear correction, and differentiation of the history integral.",
+      "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. For the actual two-source Wilson exponentials Lean proves Hilbert–Schmidt smoothness of the hopping operator, locally uniform convergence of the trace-restored determinant sections, and convergence of their mixed weight derivatives. Under R ≥ 1, w ≥ 0, M ≥ 8(1+w), all link lengths in [1,2] and transverse transfer, the finite four-spin matrix is invertible at zero source. Its negative log relative determinant has exactly the routed exchange trace minus the contact trace. After the prescribed first-trace correction these finite Hessians converge to the routed response. On each fixed complex source bidisc there is one finite bound for the limiting weight and all cutoff weights, uniform over the allowed lengths, polarization and reciprocal mode at fixed R, M, w and e. Identification with the logarithmic derivative of the limiting determinant and with the stipulated common-history response requires additional steps.",
       "statement_change": "new"
     },
     {
@@ -1547,7 +1558,7 @@
       "title_tex": "Curvature sampled by a general angular profile",
       "source_line": 6619,
       "statement_tex": "At vertex $i$ insert $r^{-2}b_i(r,\\theta)$, where at almost every\nradius $b_i$ has zero angular mean and\n$M_i=\\mathop{\\rm ess\\,sup}_r\\|b_i(r,\\cdot)\\|_{L^2(\\dd\\theta/2\\pi)}\n<\\infty$. For $n\\ge2$ the sum of the absolute angular contributions\nto the scalar cyclic word, integrated over all positive independent\ndurations with measure $\\prod_i\\dd u_i$, is bounded by\n\\[\n \\left(\\tfrac23\\sqrt{1+\\pi^2/12}\\right)^n\\prod_i M_i .\n\\]\nThe one-insertion diagonal vanishes at positive duration. A fixed\nmultiple of Gaussian curvature is included by absorbing $-12$ into\n$b_i$. The formula controls the coefficients individually for the\nstated readout.",
-      "status": "partial",
+      "status": "disproved",
       "lean": [
         "UV.RoughCurvature.angularWeight_square_sum",
         "UV.RoughCurvature.angularMatrix_parseval",
@@ -1567,10 +1578,15 @@
         "UV.RoughCurvatureAE.rough_radial_signed_trace_cost_congr_ae",
         "UV.Continuation.RoughCurvatureReadout.actual_duration_bound_measured_profiles",
         "UV.RoughCurvature.exists_nonmeasurable_collar_radii",
-        "UV.RoughCurvature.angular_bounds_do_not_imply_radial_measurability"
+        "UV.RoughCurvature.angular_bounds_do_not_imply_radial_measurability",
+        "UV.RoughCurvature.rough_duration_marginal_eq_green_ae",
+        "UV.RoughCurvature.rough_two_vertex_green_nonmeasurable",
+        "UV.RoughCurvature.rough_two_vertex_signed_heat_not_integrable",
+        "UV.RoughCurvature.rough_two_vertex_absolute_heat_nonmeasurable"
       ],
       "lean_projects": {},
-      "scope": "Proves the exact all-order bound for the full absolute angular sum of the Green word with genuine L² circle profiles, countably many routes and essential radial bounds. The sharp Hilbert–Schmidt constant follows from Parseval and the integer weight sum. Both the charged and neutral Green factors have the source normalization after the weighted radial change of variables. With the stated positive duration kernels and their exact Green integrals, Tonelli makes every independent-duration cycle equal to that Green word. The one-insertion diagonal vanishes by zero angular mean. For the canonical Friedrichs kernels, the independent-duration integral, full signed trace bound, and almost-everywhere invariance now use the actual radius and heat family. The explicit coefficient bound is ((2/3) sqrt(1+π²/12))ⁿ times the product of the angular bounds. This conclusion requires almost-everywhere measurable radial Fourier coefficients, which follow from a Borel almost-everywhere measurable L²-valued profile. The general angular assumptions as printed leave that premise open. A pair of real trigonometric profiles with identical angular norm and zero mean can have a first absolute Fourier coefficient that is not Lebesgue measurable even after completion of the collar measure. At the same r⁻² radial power a zeroth Fourier coefficient bounded away from zero in magnitude at every vertex near the tip forces infinite absolute Green cost at every positive cyclic order. This includes insertion of bare Gaussian curvature with constant angular multiplier −12. A probe of that curvature with a zero-mean angular factor retains the corollary’s upper bound.",
+      "scope": "The printed angular assumptions alone fail to imply the asserted ordinary absolute integrability. On the open collar the first real trigonometric profile selects frequency one or two according to membership in a Lebesgue-nonmeasurable set. The second profile has frequency one. Both have zero mean and squared angular norm two at every radius. With the actual Friedrichs heat and independent positive durations the full nonnegative two-vertex angular sum fails joint almost-everywhere measurability, and a single signed route is not Bochner integrable. This is a failure of existence of the ordinary integral. No divergence to infinity is asserted. Under the added hypothesis that each radial Fourier coefficient is almost-everywhere measurable, Lean proves absolute integrability for every route, the one-insertion cancellation and the stated bound ((2/3) sqrt(1+π²/12))ⁿ times the product of the angular bounds for n ≥ 2. An almost-everywhere measurable L²-valued profile suffices. The unconditional radius-first lower integral still satisfies the numerical majorant. A separate result gives infinite absolute Green cost if the magnitude of the zeroth Fourier coefficient at every vertex is bounded below near the tip, including bare Gaussian curvature.",
+      "counterexample": "UV.RoughCurvature.rough_two_vertex_absolute_heat_nonmeasurable",
       "statement_change": "new"
     },
     {
@@ -12018,7 +12034,7 @@
       "label": "eq:s6Wilson-soft",
       "source_line": 5077,
       "status": "partial",
-      "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. The concrete nonlinear Wilson source still needs the operator-family bounds, matching of its derivatives and linear correction, and differentiation of the history integral.",
+      "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. For the actual two-source Wilson exponentials Lean proves Hilbert–Schmidt smoothness of the hopping operator, locally uniform convergence of the trace-restored determinant sections, and convergence of their mixed weight derivatives. Under R ≥ 1, w ≥ 0, M ≥ 8(1+w), all link lengths in [1,2] and transverse transfer, the finite four-spin matrix is invertible at zero source. Its negative log relative determinant has exactly the routed exchange trace minus the contact trace. After the prescribed first-trace correction these finite Hessians converge to the routed response. On each fixed complex source bidisc there is one finite bound for the limiting weight and all cutoff weights, uniform over the allowed lengths, polarization and reciprocal mode at fixed R, M, w and e. Identification with the logarithmic derivative of the limiting determinant and with the stipulated common-history response requires additional steps.",
       "lean": [
         "UV.WilsonSoft.transverse_spin_contact",
         "UV.WilsonSoft.boxKernel_physical_trace",
@@ -12035,7 +12051,18 @@
         "UV.WilsonSoft.corrected_fredholm_log",
         "UV.WilsonSoft.varying_regularized_sections",
         "UV.WilsonSoft.locally_uniform_regularized_sections",
-        "UV.WilsonSoft.mixed_derivative_sections"
+        "UV.WilsonSoft.mixed_derivative_sections",
+        "UV.WilsonSoft.soft_restored_trace_mixed",
+        "UV.WilsonSoft.soft_nonlinear_hs_contDiff",
+        "UV.WilsonSoft.soft_nonlinear_restored_sections",
+        "UV.WilsonSoft.soft_nonlinear_mixed_mode_sections",
+        "UV.WilsonSoft.soft_nonlinear_hs_contact",
+        "UV.WilsonSoft.soft_actual_finite_log_hessian",
+        "UV.WilsonSoft.soft_actual_zero_unit",
+        "UV.WilsonSoft.soft_actual_dressed_mark",
+        "UV.WilsonSoft.soft_actual_finite_physical_hessian",
+        "UV.WilsonSoft.soft_actual_matrix_response_limit",
+        "UV.WilsonSoft.soft_nonlinear_weight_bidisc_bound"
       ]
     },
     {

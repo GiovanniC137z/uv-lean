@@ -1,0 +1,77 @@
+{
+  "checkpoint_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "lean": "leanprover/lean4:v4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false"
+  ],
+  "roots": [
+    "UV.CompletionWilsonSoftUniformSource"
+  ],
+  "modules": {
+    "UV.CompletionWilsonSoftNonlinearPhase": {
+      "source_sha256": "a8bec56786b9dec197a6347670786de95e92ea482070e11f4549ee16dcc27434",
+      "output_sha256": "31048727a5c43d7bdc0b91d2b701fe9405aacb25a09b7c8bfd143503ab40e256",
+      "imports": {
+        "UV.WilsonChargeFourierMarks": "ad98f372e24cbf207674c24d1b0067e198d0efa8fc5cb495af260e8edf45c942",
+        "UV.WilsonSoftClosure": "2c5059aa21a6f1ad21bb90a64718ed8c91eba54b70213e3b2c7a4be05e65c586"
+      },
+      "checkpoint_source_sha256": "bb2aa4e7c9a9533cf5e9eadcf8b64a32d1b50db623dd2cf3940d516fb47b4d12",
+      "exit_code": 0,
+      "compiler_log_sha256": "db9fc0e665a2e403fc20af61e64b5c296962f7878ac346b8d93f4ddcaea0bb1b"
+    },
+    "UV.CompletionWilsonSoftNonlinearFamily": {
+      "source_sha256": "57a25f5cdd0a26e2f15a36937960b16f24daf8f51ba057ba2111b17726396057",
+      "output_sha256": "64dce3ea7cdf1d313785e085525f82377bee0c6a7b9e0b1ee376ff6d21a8f0f6",
+      "imports": {
+        "UV.CompletionWilsonSoftNonlinearPhase": "31048727a5c43d7bdc0b91d2b701fe9405aacb25a09b7c8bfd143503ab40e256"
+      },
+      "checkpoint_source_sha256": "cf04d2b9185e1fe3d5b03575172f17099a7b5a593a6caa076e32d3968fcf7b03",
+      "exit_code": 0,
+      "compiler_log_sha256": "a3876e3a338e6c07641d45a59544758ede08e2993b02cc3296c5cdbd793775d6"
+    },
+    "UV.CompletionWilsonSoftRestoredSource": {
+      "source_sha256": "03f97b582aad182958d3d671698dcb11a4da03b5fa906b6a5abd58d2797cc9f7",
+      "output_sha256": "baa24d211fb38bbcd49d055d47c7b7f2bfd0df1059c6bc38a7a2727f0978d9a6",
+      "imports": {
+        "UV.CompletionWilsonSoftNonlinearFamily": "64dce3ea7cdf1d313785e085525f82377bee0c6a7b9e0b1ee376ff6d21a8f0f6",
+        "UV.WilsonChargeSmoothFredholm": "fe0179833d2d137f628e4c94f4bade9bd18ed323334e98296d8f79a2a5ee8e89"
+      },
+      "checkpoint_source_sha256": "92ac113db7774ee0356869070d9d7f059ec8c045bb2699fb78e7ef7816ee9b39",
+      "exit_code": 0,
+      "compiler_log_sha256": "18cccaac069460a4dac8867286980b59e9bd5d5b8149e1983ddbe84d630d2dcb"
+    },
+    "UV.CompletionWilsonSoftSourceJets": {
+      "source_sha256": "97d3c1c1a4fa7d4c69d89153967b5376b3e3eca0d2f61c91d90c5abe7bf0b337",
+      "output_sha256": "0e49312914d5b9b79fca44c7eb5929644c5c685e8c73f5f51675c8704d55f53f",
+      "imports": {
+        "UV.CompletionWilsonSoftRestoredSource": "baa24d211fb38bbcd49d055d47c7b7f2bfd0df1059c6bc38a7a2727f0978d9a6"
+      },
+      "checkpoint_source_sha256": "b9778924af02782eaf7d422da615e59a0eaa08d420cd1c5d9b77301e7e85104f",
+      "exit_code": 0,
+      "compiler_log_sha256": "6befe5c189f56a251a45586c9a5b1af3439436a1c3ae673bc915ae2ea42eeda9"
+    },
+    "UV.CompletionWilsonSoftFourierJets": {
+      "source_sha256": "9ef05cbf4f2b5b732e138d787d02916744e70dd28d2b06a2c711c82888e55bfb",
+      "output_sha256": "22911f17694de755f72557c226f7d12d525f7f9a08e53cc3736d7375616c1a7d",
+      "imports": {
+        "UV.CompletionWilsonSoftSourceJets": "0e49312914d5b9b79fca44c7eb5929644c5c685e8c73f5f51675c8704d55f53f",
+        "UV.WilsonSoftDeterminant": "c7140ccebc4e404c05d6e0493fe4c0ea6d6370061c76fd928c57c5ea70562637"
+      },
+      "checkpoint_source_sha256": "3de430c1a48fb2c8592aa939ffa693bd3c4a03c4727ee3f0e8aaa35c08f0e14b",
+      "exit_code": 0,
+      "compiler_log_sha256": "7cb94e968b60342673c0e4054f703f912c07c383f4f5b9a3d41a0483dd2adaed"
+    },
+    "UV.CompletionWilsonSoftUniformSource": {
+      "source_sha256": "6c97d32a53753f8f5bbb3b9ec87d957f4142b8520ecf57ae5561246c5dbf91fd",
+      "output_sha256": "57b2d5919f07ba37951d372345d11ee1fecf6369b7475981242ed5f62330d43b",
+      "imports": {
+        "UV.CompletionWilsonSoftFourierJets": "22911f17694de755f72557c226f7d12d525f7f9a08e53cc3736d7375616c1a7d"
+      },
+      "checkpoint_source_sha256": "e48b45c2a7d6ef8d91d769dcf47639740f171c0cf8e73edba2da833e9b4d83b2",
+      "exit_code": 0,
+      "compiler_log_sha256": "c31dbbb3202ed6970eab9ffdec6f187287af414aba05dcf33fdd01cffc7dd46b"
+    }
+  }
+}

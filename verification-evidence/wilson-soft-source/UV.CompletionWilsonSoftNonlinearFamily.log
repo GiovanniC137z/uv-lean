@@ -1,0 +1,3 @@
+Nonlinear Wilson HS family roots passed: 10
+Nonlinear Wilson HS family namespace audit passed: 7127
+Nonlinear Wilson HS family transitive axioms: [propext, Quot.sound, Classical.choice]

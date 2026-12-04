@@ -1,0 +1,3 @@
+Nonlinear Wilson phase roots passed: 15
+Nonlinear Wilson phase namespace audit passed: 7085
+Nonlinear Wilson phase transitive axioms: [propext, Classical.choice, Quot.sound]

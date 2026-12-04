@@ -1,0 +1,3 @@
+Physical Wilson Fourier-jet roots passed: 12
+Physical Wilson Fourier-jet namespace audit passed: 8026
+Physical Wilson Fourier-jet transitive axioms: [propext, Classical.choice, Quot.sound]

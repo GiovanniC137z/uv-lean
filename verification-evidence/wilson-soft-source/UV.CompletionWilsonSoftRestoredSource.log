@@ -1,0 +1,3 @@
+Restored nonlinear Wilson source roots passed: 6
+Restored nonlinear Wilson source namespace audit passed: 7957
+Restored nonlinear Wilson source transitive axioms: [propext, Classical.choice, Quot.sound]
