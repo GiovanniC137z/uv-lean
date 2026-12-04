@@ -8,7 +8,8 @@
   ],
   "roots": [
     "UV.CompletionWilsonPreparedSource",
-    "UV.CompletionWilsonPreparedWick"
+    "UV.CompletionWilsonPreparedWick",
+    "UV.WilsonPreparedBoundaryTaylor"
   ],
   "modules": {
     "UV.CompletionWilsonPreparedMoments": {
@@ -42,6 +43,16 @@
       "checkpoint_source_sha256": "0c2abb31a627b50e803ac6047740128b8c0c57b65136f5e795e3557e70cb8628",
       "exit_code": 0,
       "compiler_log_sha256": "54a7fd97761890b6a8c22887e6eb8de6e78a6d7386ad71f13ab58f0ea2e7b52a"
+    },
+    "UV.WilsonPreparedBoundaryTaylor": {
+      "source_sha256": "88d4d30c09e77fefa43fb7069dae17a1471c7baba2c84a30787c018c8e053826",
+      "output_sha256": "9780b48285b1d48f2f5656c0c2f839c86981ea9fa85909eaa004b72e1092b41a",
+      "imports": {
+        "UV.WilsonChargeBoundaryElectricOrders": "11d5280e6678520df9028dd06a66a78eebdad9a201ed5958394d07ada775a0cd"
+      },
+      "checkpoint_source_sha256": null,
+      "exit_code": 0,
+      "compiler_log_sha256": "ad801e0527f2a8c3a92d6cb7646761c8d538ef1b1e25aa503eeb95b1f36dd5de"
     }
   }
 }
