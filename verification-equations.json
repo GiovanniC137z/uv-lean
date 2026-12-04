@@ -2412,5 +2412,71 @@
       "UV.loop_radial_gaussian_integral",
       "UV.finite_dimensional_radial_gaussian_integral"
     ]
+  },
+  "eq:real-parameter-majorant": {
+    "archive_section_sha256": "00a54350c85be40fdef1b02645950f06a6c3e64c86e414dbf67e477977b4b029"
+  },
+  "eq:dressed-WTI": {
+    "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
+  },
+  "eq:completed-action": {
+    "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
+  },
+  "eq:quadratic-vertex-hierarchy": {
+    "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
+  },
+  "eq:longitudinal-vertex": {
+    "archive_section_sha256": "6832510ea45c5ae84b19810d8413caab7a7011684777f4ec6e68bb885a45fc1f"
+  },
+  "eq:Ward-vertex-exact-norm": {
+    "archive_section_sha256": "6832510ea45c5ae84b19810d8413caab7a7011684777f4ec6e68bb885a45fc1f"
+  },
+  "eq:Ward-vertex-growth-lower": {
+    "archive_section_sha256": "6832510ea45c5ae84b19810d8413caab7a7011684777f4ec6e68bb885a45fc1f"
+  },
+  "eq:soft-Ward-vertex": {
+    "archive_section_sha256": "0c91cc0e005b02fb4c2d5a62e434f002a95dc2bcd322902e33ba21c947abef0b"
+  },
+  "eq:soft-Ward-norms": {
+    "archive_section_sha256": "0c91cc0e005b02fb4c2d5a62e434f002a95dc2bcd322902e33ba21c947abef0b"
+  },
+  "eq:stable-half-vertex-origin-limit": {
+    "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+  },
+  "eq:QED-character-reconstruction": {
+    "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+  },
+  "eq:QED-character-Ward-identities": {
+    "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+  },
+  "eq:Pi-complete": {
+    "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+  },
+  "eq:Pi-transverse": {
+    "archive_section_sha256": "7a832a9259d4851f078027a2c0974bf6f172c3e3d94c463d40c9fa55c55cf776"
+  },
+  "eq:QED-reference-spectrum": {
+    "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+  },
+  "eq:QED-directed-spectrum-interface": {
+    "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+  },
+  "eq:QED-directed-reference-jump": {
+    "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+  },
+  "eq:OQED-readout-resolvent": {
+    "archive_section_sha256": "12c9dea2256ff81a4dc53c34feeb6f2c202d88bcef5a8feeb5a37ca8e54415a8"
+  },
+  "eq:OQED-observable-pole-residue": {
+    "archive_section_sha256": "12c9dea2256ff81a4dc53c34feeb6f2c202d88bcef5a8feeb5a37ca8e54415a8"
+  },
+  "eq:OQED-observable-residue-error": {
+    "archive_section_sha256": "12c9dea2256ff81a4dc53c34feeb6f2c202d88bcef5a8feeb5a37ca8e54415a8"
+  },
+  "eq:J-endpoint-expansion": {
+    "archive_section_sha256": "5188a5ece4b39f4e0c85b6df5225ea68f5e0eb014af97619f868b05d44f37ee6"
+  },
+  "eq:J-truncation-bound": {
+    "archive_section_sha256": "5188a5ece4b39f4e0c85b6df5225ea68f5e0eb014af97619f868b05d44f37ee6"
   }
 }

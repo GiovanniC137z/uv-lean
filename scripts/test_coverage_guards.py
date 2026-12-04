@@ -176,6 +176,22 @@ class CoverageGuards(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "External display obligation cannot be counted"):
             displays.check()
 
+    def test_archive_equation_requires_same_local_premises_in_all_editions(self):
+        label = "eq:result"
+        source = r"\section{Test}" + "\n" + r"For unit vectors, \begin{equation} x=1 \label{eq:result}\end{equation}"
+        original = claims.equation_section_hashes(source)
+        changed = claims.equation_section_hashes(source.replace("unit", "arbitrary"))
+        row = {"classification": "covered", "lean_references": ["UV.example"],
+               "justification": "Identity on a unit vector."}
+        with self.assertRaisesRegex(SystemExit, "changed manuscript section"):
+            claims.reviewed_archive_equation(label, original[label], [original, original, changed], {label: row})
+        row["classification"] = "definition_or_hypothesis"
+        result = claims.reviewed_archive_equation(label, original[label], [original] * 3, {label: row})
+        self.assertEqual(result["status"], "definition_or_hypothesis")
+        row["external_dependency"] = True
+        with self.assertRaisesRegex(SystemExit, "open proof obligation"):
+            claims.reviewed_archive_equation(label, original[label], [original] * 3, {label: row})
+
     def test_omitted_display_is_rejected(self):
         self.mutate("display-coverage.json", lambda d: d["displays"].pop())
         with self.assertRaisesRegex(SystemExit, "every unnumbered display exactly once"):
