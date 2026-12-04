@@ -1,0 +1,3 @@
+Wilson actual quadratic-jet roots passed: 7
+Wilson actual quadratic-jet namespace audit passed: 8385
+Wilson actual quadratic-jet transitive axioms: [propext, Classical.choice, Quot.sound]

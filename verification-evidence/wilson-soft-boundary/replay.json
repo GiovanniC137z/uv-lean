@@ -1,0 +1,35 @@
+{
+  "checkpoint_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "lean": "leanprover/lean4:v4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "flags": [
+    "-DwarningAsError=true",
+    "-DautoImplicit=false"
+  ],
+  "roots": [
+    "UV.CompletionWilsonSoftQuadraticJet"
+  ],
+  "modules": {
+    "UV.CompletionWilsonSoftBulkPairing": {
+      "source_sha256": "e5fc6e9ad976a9d45772494477a6042f31ace7036216a026da26c3a3931d2149",
+      "output_sha256": "be22af3635dd093a86c91cce1e9e34597944ac3a68aa258b5dc71ac7dab555b5",
+      "imports": {
+        "UV.WilsonPhotonBoundaryWick": "fc0e84968276acd81b94a5debbbba79d4982493389480f4ad28f6828827b1f15"
+      },
+      "checkpoint_source_sha256": "290afc06af24fea8946371b6f09b79910917cdcd1434282eb4fa1fdafa87950f",
+      "exit_code": 0,
+      "compiler_log_sha256": "fe0bd5962d6715e625e36eb0bf2e517188ada671bbff8577847602875e2f807e"
+    },
+    "UV.CompletionWilsonSoftQuadraticJet": {
+      "source_sha256": "c46acf4886e3aa3dd1cd275fc7455991491b446aa63c448332efb7d7f8ed01d8",
+      "output_sha256": "e47fccdafada076168c30f9ce84cb849d46a0b285eb48ac2acaca8b56f0dc05b",
+      "imports": {
+        "UV.CompletionWilsonSoftBulkPairing": "be22af3635dd093a86c91cce1e9e34597944ac3a68aa258b5dc71ac7dab555b5",
+        "UV.WilsonChargeVacuumOrders": "4df1432303527b2a5b5f595550ed92dc01191542dd549d19b1a9d29eb0491d21"
+      },
+      "checkpoint_source_sha256": "49b40b8eea553a9bc7f92c91c4fadc54b3762df612924985d53cd69eef3bf789",
+      "exit_code": 0,
+      "compiler_log_sha256": "76585c3b7431fea50a9842d7af7fab3606a7f3565e73c1f79b971fcf0b33e843"
+    }
+  }
+}

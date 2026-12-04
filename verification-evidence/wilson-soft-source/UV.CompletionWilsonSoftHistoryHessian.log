@@ -1,0 +1,3 @@
+Wilson actual history-Hessian roots passed: 6
+Wilson actual history-Hessian namespace audit passed: 8172
+Wilson actual history-Hessian transitive axioms: [propext, Classical.choice, Quot.sound]

@@ -1844,3 +1844,5 @@ import UV.ChargedPreparationMagnetic
 import UV.WilsonPreparedBoundaryTaylor
 import UV.RoughCurvatureTwoVertexObstruction
 import UV.WilsonSoftComplexResponse
+import UV.CompletionWilsonSoftHistoryHessian
+import UV.CompletionWilsonSoftQuadraticJet

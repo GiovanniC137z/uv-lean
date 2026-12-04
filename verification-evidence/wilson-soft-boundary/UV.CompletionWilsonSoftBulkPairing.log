@@ -1,0 +1,3 @@
+Wilson conditional bulk-pairing roots passed: 9
+Wilson conditional bulk-pairing namespace audit passed: 8369
+Wilson conditional bulk-pairing transitive axioms: [propext, Classical.choice, Quot.sound]

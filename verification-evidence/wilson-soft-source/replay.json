@@ -7,7 +7,7 @@
     "-DautoImplicit=false"
   ],
   "roots": [
-    "UV.CompletionWilsonSoftLogLimit"
+    "UV.CompletionWilsonSoftHistoryHessian"
   ],
   "modules": {
     "UV.CompletionWilsonSoftNonlinearPhase": {
@@ -103,6 +103,47 @@
       "checkpoint_source_sha256": "221ba5eb0bbdb19a2f2598d3c401dd1127610671412d561380bbcb94081c0d2f",
       "exit_code": 0,
       "compiler_log_sha256": "e7f83d10578cb8a3f25a58336940fc48013cccf1f82bf6587ac426a3e8dfe91f"
+    },
+    "UV.CompletionWilsonSoftHistoryMeasure": {
+      "source_sha256": "2100d38a6688f84e2430965c4885ab838e98dbf5f588821b9f0b1f6c804e563c",
+      "output_sha256": "d4e20b0e85b3098f9fba4637eecbfc3ad2e27fe097335debc5062453854a646e",
+      "imports": {
+        "UV.CompletionWilsonSoftLogLimit": "0d8943242cc870dce50f647ff861ee63803eeec1fa0e28e0d7dee6f3146af3be",
+        "UV.WilsonChargeMeasured": "9405bb88015312116e663b239e2b67426b4d4088bb7239367188ceeac63b033a"
+      },
+      "checkpoint_source_sha256": "5c051a8fca40bfa4b059cf60cf7b6eec0d96a6edcb0beab9de397a477d44f163",
+      "exit_code": 0,
+      "compiler_log_sha256": "ba8a193287e17cee472d5789d84d5169835047d4f80cb118f2741237e4a2e00b"
+    },
+    "UV.CompletionWilsonSoftZeroJets": {
+      "source_sha256": "c02b64fa937270c969bf7cfe84c4f85ad20fb0e4c0befe757b3fb1b3efc61dfc",
+      "output_sha256": "03d55712a0c7beae3c86c2dd432072523caf666b8c3fb658c75b629cec450c2f",
+      "imports": {
+        "UV.CompletionWilsonSoftHistoryMeasure": "d4e20b0e85b3098f9fba4637eecbfc3ad2e27fe097335debc5062453854a646e"
+      },
+      "checkpoint_source_sha256": "e98eba79c39663eaabc1e5a50f7d1afa0a18d2b595b251beb3d714d8f568d71b",
+      "exit_code": 0,
+      "compiler_log_sha256": "09359fdb323fddd4c7005e905f599a6fe5e3a618298982731139df1019a42a2c"
+    },
+    "UV.CompletionWilsonSoftHistoryJets": {
+      "source_sha256": "a07e957d7dc1bd3fb73b5474dbe605d589708579ef9e68d05ed22d96aa8ab908",
+      "output_sha256": "d0e9c80be28f774dfbc8e8d0e5e05dc6593d199b641a002e2c19c25a189a4cb6",
+      "imports": {
+        "UV.CompletionWilsonSoftZeroJets": "03d55712a0c7beae3c86c2dd432072523caf666b8c3fb658c75b629cec450c2f"
+      },
+      "checkpoint_source_sha256": "538248de70d1ee692c0c57893ed74fb199c9cb6864dc289cd3619f13095c4ecb",
+      "exit_code": 0,
+      "compiler_log_sha256": "efa65ea79cd42f34d349f8562456d118a4c51b155a37f5ec81fafd0759b41af1"
+    },
+    "UV.CompletionWilsonSoftHistoryHessian": {
+      "source_sha256": "1d70d2d6b5fcf564ebfdc1bf05242ea9254e9e7f1ea1457749e938f6107f88f8",
+      "output_sha256": "de96517708efa4ea3d69178bf47b1d8a448532bacdd27bb21c48820f567749c2",
+      "imports": {
+        "UV.CompletionWilsonSoftHistoryJets": "d0e9c80be28f774dfbc8e8d0e5e05dc6593d199b641a002e2c19c25a189a4cb6"
+      },
+      "checkpoint_source_sha256": "f2efd9e9cbf00d4e89f96ddab88bdd0f54bf7b9b3fdabf3278103748363c44fc",
+      "exit_code": 0,
+      "compiler_log_sha256": "3ab499dc9b40fd9c6e67ad586524c9043b63cd2fd47292f5bdf6bff62e9b9940"
     }
   }
 }

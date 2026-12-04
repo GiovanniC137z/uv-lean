@@ -1,0 +1,3 @@
+Wilson history-derivative roots passed: 9
+Wilson history-derivative namespace audit passed: 8155
+Wilson history-derivative transitive axioms: [propext, Classical.choice, Quot.sound]

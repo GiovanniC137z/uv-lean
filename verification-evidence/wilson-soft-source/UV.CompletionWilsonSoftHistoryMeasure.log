@@ -1,0 +1,3 @@
+Wilson common-history measure roots passed: 12
+Wilson common-history measure namespace audit passed: 8128
+Wilson common-history measure transitive axioms: [propext, Classical.choice, Quot.sound]
