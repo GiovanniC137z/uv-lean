@@ -1,0 +1,3 @@
+Actual Maxwell Wick roots passed: 4
+Actual Maxwell Wick namespace audit passed: 8914
+Actual Maxwell Wick transitive axioms: [propext, Quot.sound, Classical.choice]

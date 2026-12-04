@@ -1805,3 +1805,6 @@ import UV.WidthExponentialFubini
 import UV.ExpandedNormalWordOneInterval
 import UV.RecoveredRoughCurvatureReadout
 import UV.RoughCurvatureRadialReadout
+import UV.CompletionDiracParentNormalization
+import UV.CompletionDiracMaxwellDerivatives
+import UV.CompletionDiracMaxwellWick

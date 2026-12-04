@@ -3298,7 +3298,7 @@
   },
   "thm:g5M-Dirac": {
     "status": "partial",
-    "scope": "At finite carrier and normal cutoff, the hidden matrix has zero upper-left inverse block and determinant (−1)^dim H |det H|² for every visited background. Its Schur complement is D₀+P†VP with P=CH⁻¹J, and the full determinant factors even when the reduced determinant vanishes. Convergence of the prescribed readout implies convergence of this reduced operator at fixed carrier cutoff. For the diagonal Poisson readout the exact matrix entry has both exponential end factors. On the full charged lattice the sum of the dressed Dirac line norms is bounded by Cₘ(1+L⁻³), and the two-ended shifted majorant gains exp(−L|p|/2) for each photon transfer. Momentum balance at a vector vertex makes a routing injective in its matter momenta, including external ports. For I internal lines, the product majorant integrates against one finite positive-depth law with a finite inverse moment of order 3I near zero. Full Wick graph identification and construction, analyticity and strict real-charge positivity of the random continuum Fredholm determinant remain open.",
+    "scope": "At finite carrier and normal cutoff, the hidden matrix has zero upper-left inverse block and determinant (−1)^dim H |det H|² for every visited background. Its Schur complement is D₀+P†VP with P=CH⁻¹J, and the full determinant factors even when the reduced determinant vanishes. Convergence of the prescribed readout implies convergence of this reduced operator at fixed carrier cutoff. For the diagonal Poisson readout the exact matrix entry has both exponential end factors. On the full charged lattice the sum of the dressed Dirac line norms is bounded by Cₘ(1+L⁻³), and the two-ended shifted majorant gains exp(−L|p|/2) for each photon transfer. Momentum balance at a vector vertex makes a routing injective in its matter momenta, including external ports. For I internal lines, the product majorant integrates against one finite positive-depth law with a finite inverse moment of order 3I near zero. The finite Berezin parent and its bordered endpoint source use the same free denominator. For positive mass and fixed positive depth the relative zero-source partition for the constructed transverse Gaussian Maxwell field is entire in the complex coupling and strictly positive on the real axis. The compatible cutoffs converge with their coupling derivatives, including derivatives normalized by the partition at real coupling. Every finite word of transverse Fourier readouts obeys the positional Wick formula with its actual transverse covariance, including repeated labels. Identification of all vacuum and fixed-external-mode graph coefficients with the once-normalized parent source, including under one fluctuating depth, remains open.",
     "lean": [
       "UV.ChargedDirichlet.hidden_inverse",
       "UV.ChargedDirichlet.hidden_determinant",
@@ -3311,7 +3311,13 @@
       "UV.ChargedDirichlet.shifted_line_sum",
       "UV.ChargedDirichlet.matter_injective",
       "UV.ChargedDirichlet.routing_sum",
-      "UV.ChargedDirichlet.routing_shared_depth"
+      "UV.ChargedDirichlet.routing_shared_depth",
+      "UV.ChargedDirichlet.normal_parent_relative_pencil",
+      "UV.ChargedDirichlet.normal_bordered_parent_endpoints",
+      "UV.ExpandedFredholm.maxwell_transverse_partition_entire",
+      "UV.ExpandedFredholm.maxwell_transverse_partition_re_pos",
+      "UV.ExpandedFredholm.maxwell_dirac_compatible_normalized_derivatives_tendsto",
+      "UV.ExpandedFredholm.maxwell_transverse_coordinate_word_wick"
     ]
   },
   "prop:pairferm-uv": {
