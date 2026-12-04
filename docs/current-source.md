@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-183 of 758 displays have an individual mapping, including 151 verified, 27 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+183 of 758 displays have an individual mapping, including 152 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -288,7 +288,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:g5W-exact-free](../paper/current/UV.tex#L4967) | verified |
 | [eq:polish3-wilson-factor](../paper/current/UV.tex#L4999) | verified |
 | [eq:g5W-Wiener](../paper/current/UV.tex#L5023) | verified |
-| [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | partial |
+| [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | verified |
 | [eq:g5-arrow-product](../paper/current/UV.tex#L5317) | No separate equation mapping |
 | [eq:g5M-parent](../paper/current/UV.tex#L5554) | No separate equation mapping |
 | [eq:g5M-induced](../paper/current/UV.tex#L5580) | partial |

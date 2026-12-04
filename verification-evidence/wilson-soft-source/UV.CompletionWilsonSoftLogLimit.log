@@ -1,0 +1,3 @@
+Wilson infinite-source logarithm roots passed: 6
+Wilson infinite-source logarithm namespace audit passed: 8107
+Wilson infinite-source logarithm transitive axioms: [propext, Classical.choice, Quot.sound]

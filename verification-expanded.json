@@ -4038,7 +4038,7 @@
   },
   "prop:s6Wilson-soft": {
     "status": "partial",
-    "scope": "For both signed Wilson hops Lean differentiates their phases and the four-spin trace, identifies the displaced heat kernel on physical boxes and obtains a uniform strictly positive lower bound on it. The exchange and contact remainder sums of the actual matrices per physical volume are bounded by C_w e²/M² uniformly in the allowed lengths, box and reciprocal shift. For the prescribed transverse shift the resulting routed response has a strictly negative large-mass bound, including after averaging over the shared history. Mixed derivatives of the ordinary finite matrix log determinant separate the two terms. The exhausting Wilson sections converge after restoring the displaced first trace and controlling the lost shifted modes. For a Hilbert–Schmidt perturbation of norm strictly below one, the linearly corrected finite determinants and the higher trace series have a common limit. For continuous two-source operator families with a common contraction bound, Hilbert–Schmidt control and a summable Fourier majorant, finite sections converge locally uniformly. With the stated separate holomorphy, the mixed derivative passes through the limit. For the actual two-source Wilson exponentials Lean proves Hilbert–Schmidt smoothness of the hopping operator, locally uniform convergence of the trace-restored determinant sections, and convergence of their mixed weight derivatives. Under R ≥ 1, w ≥ 0, M ≥ 8(1+w), all link lengths in [1,2] and transverse transfer, the finite four-spin matrix is invertible at zero source. Its negative log relative determinant has exactly the routed exchange trace minus the contact trace. After the prescribed first-trace correction these finite Hessians converge to the routed response. On each fixed complex source bidisc there is one finite bound for the limiting weight and all cutoff weights, uniform over the allowed lengths, polarization and reciprocal mode at fixed R, M, w and e. Identification with the logarithmic derivative of the limiting determinant and with the stipulated common-history response requires additional steps.",
+    "scope": "Proves the fixed-length asymptotic for the full complex mixed derivative of the negative logarithm of the actual trace-restored relative determinant at g = 1. For w ≥ 0, R ≥ 1, M = m + 4w ≥ 8(1+w), real e, lengths hᵢ in [1,2], and transverse reciprocal-lattice transfer q with qⱼ = 0 (physical momentum q/R), there is a constant depending only on w. After division by the physical volume (2πR)⁴ the modulus of the difference from −4e²whⱼ²K_R(hⱼeⱼ)/M is at most C(w)e²/M². Lean proves the absolutely summable complex remainder identity, equality with the four-dimensional Gaussian image formula at the actual displacement, and positivity and integrability of the displaced kernel. The zero-source determinant is real and positive, and a local logarithm near that value allows the mixed derivative to pass through the full-spin Fourier exhaustion. The estimate is uniform over the box radius, lengths, charge and transverse mode in the stated ranges. For w > 0 and large enough M the real part is bounded above by −c(w)e²/M, uniformly in transverse momentum, including along 1/R at fixed nonzero charge and fixed large mass. Finite and infinite determinant weights are uniformly bounded on each fixed complex bidisc over all allowed lengths, directions and modes. A routed average has a sign bound. Identification of the manuscript’s derivative of the logarithm after the common-history integral, including its boundary coupling, remains open in this inventory.",
     "lean": [
       "UV.WilsonSoft.transverse_spin_contact",
       "UV.WilsonSoft.boxKernel_physical_trace",
@@ -4066,7 +4066,15 @@
       "UV.WilsonSoft.soft_actual_dressed_mark",
       "UV.WilsonSoft.soft_actual_finite_physical_hessian",
       "UV.WilsonSoft.soft_actual_matrix_response_limit",
-      "UV.WilsonSoft.soft_nonlinear_weight_bidisc_bound"
+      "UV.WilsonSoft.soft_nonlinear_weight_bidisc_bound",
+      "UV.WilsonSoft.soft_zero_weight_positive",
+      "UV.WilsonSoft.soft_restored_cut_log_hessian",
+      "UV.WilsonSoft.soft_nonlinear_log_mixed_sections",
+      "UV.WilsonSoft.soft_nonlinear_response_sign",
+      "UV.WilsonSoft.soft_complex_hessian_series",
+      "UV.WilsonSoft.box_images_four",
+      "UV.WilsonSoft.boxKernel_axis_images",
+      "UV.WilsonSoft.soft_periodized_response_estimate"
     ]
   },
   "cor:constitutive-bulk-uv": {

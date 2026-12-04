@@ -1,0 +1,3 @@
+Wilson logarithmic source roots passed: 7
+Wilson logarithmic source namespace audit passed: 8098
+Wilson logarithmic source transitive axioms: [propext, Classical.choice, Quot.sound]

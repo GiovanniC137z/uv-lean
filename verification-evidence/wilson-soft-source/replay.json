@@ -7,7 +7,7 @@
     "-DautoImplicit=false"
   ],
   "roots": [
-    "UV.CompletionWilsonSoftUniformSource"
+    "UV.CompletionWilsonSoftLogLimit"
   ],
   "modules": {
     "UV.CompletionWilsonSoftNonlinearPhase": {
@@ -72,6 +72,37 @@
       "checkpoint_source_sha256": "e48b45c2a7d6ef8d91d769dcf47639740f171c0cf8e73edba2da833e9b4d83b2",
       "exit_code": 0,
       "compiler_log_sha256": "c31dbbb3202ed6970eab9ffdec6f187287af414aba05dcf33fdd01cffc7dd46b"
+    },
+    "UV.CompletionWilsonSoftZeroWeight": {
+      "source_sha256": "ff314a37b16b1331dcb330ed5b326447cbe8e5c48c75f203b077a68b35ec14f7",
+      "output_sha256": "0787d19ffe0339352841421324428501013acfe6b9e2a18ab1e95fb8bdb4e23a",
+      "imports": {
+        "UV.CompletionWilsonSoftUniformSource": "57b2d5919f07ba37951d372345d11ee1fecf6369b7475981242ed5f62330d43b",
+        "UV.WilsonChargeDetLower": "0a4300365bc4ca84d183c58796e6e115dcef20dba5c94180f3184124284d03d1"
+      },
+      "checkpoint_source_sha256": "f8b564e0b8f79012dc5413dc0eeb9691f20f557a6e42ffcd94a9a4ab0673f3e3",
+      "exit_code": 0,
+      "compiler_log_sha256": "633af9c869aefbf72491cf29e758d5a87b9595ae6bcf532da039490a7dd23f37"
+    },
+    "UV.CompletionWilsonSoftLogCalculus": {
+      "source_sha256": "7f68ae3abb5b79c895747eb5a3e20605d66e0b1930376ea11196ed87583e170a",
+      "output_sha256": "408206ab694860a78f4b6f1e6fea960ec4bcb44389cf03bb786426e858c5f396",
+      "imports": {
+        "UV.CompletionWilsonSoftZeroWeight": "0787d19ffe0339352841421324428501013acfe6b9e2a18ab1e95fb8bdb4e23a"
+      },
+      "checkpoint_source_sha256": "c3518e070a4f86479033940ebf440d680bf60d533e2abf585bfc8cc5b3adf04f",
+      "exit_code": 0,
+      "compiler_log_sha256": "4b03f91b20e06c9219d83ffe9876b0d82a1b454e2cdf25b944b919428bb1c21f"
+    },
+    "UV.CompletionWilsonSoftLogLimit": {
+      "source_sha256": "3a5212c64e61f340e24bd64fdc121adb43f459de1f669f428e31f248adb30ec2",
+      "output_sha256": "0d8943242cc870dce50f647ff861ee63803eeec1fa0e28e0d7dee6f3146af3be",
+      "imports": {
+        "UV.CompletionWilsonSoftLogCalculus": "408206ab694860a78f4b6f1e6fea960ec4bcb44389cf03bb786426e858c5f396"
+      },
+      "checkpoint_source_sha256": "221ba5eb0bbdb19a2f2598d3c401dd1127610671412d561380bbcb94081c0d2f",
+      "exit_code": 0,
+      "compiler_log_sha256": "e7f83d10578cb8a3f25a58336940fc48013cccf1f82bf6587ac426a3e8dfe91f"
     }
   }
 }
