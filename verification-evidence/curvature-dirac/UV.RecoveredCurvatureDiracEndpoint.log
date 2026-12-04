@@ -1,0 +1,2 @@
+'UV.ExpandedFredholm.induced_curvature_fixed_order_uv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UV.ExpandedFredholm.induced_curvature_common_depth_uv' depends on axioms: [propext, Classical.choice, Quot.sound]

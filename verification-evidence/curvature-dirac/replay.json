@@ -14,7 +14,9 @@
     "UV.CompletionDiracArrowParentSymmetry",
     "UV.CompletionWeightedRadialMultiplier",
     "UV.CompletionDiracArrowGaussian",
-    "UV.CompletionWeightedRadialMoments"
+    "UV.CompletionWeightedRadialMoments",
+    "UV.RecoveredCurvatureDiracEndpoint",
+    "UV.CompletionCurvaturePreparedSource"
   ],
   "modules": {
     "UV.CompletionNeumannMeshMatrix": {
@@ -661,6 +663,274 @@
         "UV.CompletionWeightedRadialMomentWeights": "6fd5aae4a2f4ad5c0be3181c247becd4e8345b37377eaed4c54f4f751ac65e7c"
       },
       "checkpoint_source_sha256": "de4b87350ee60be05e5819963759e347cd0551bc2292d87db65b2fddaf5af9ec"
+    },
+    "UV.CompletionDiracArrowLocalCopies": {
+      "source_sha256": "38d4f8f2b69aed0e615a79d3ef922797efcd0634147d53a66b69d10a8910f469",
+      "output_sha256": "6c95c97fcb385daceded570f75274973697364c0c6b7e41eb5d9ee26867e151c",
+      "imports": {
+        "UV.CompletionDiracArrowGaussian": "3cd0d17cc2e6c0934428f35a78b4ac504242a8223308dc999f16a9221b3707e7"
+      },
+      "checkpoint_source_sha256": "f9e568b907a6d7766f23fb79ae02fb855125529efb38c143329c7967333ae800"
+    },
+    "UV.CompletionNeumannMeshAdapter": {
+      "source_sha256": "e8fa80dc94ca25ca818db17b7b85f20b1ff32f6b1406010f5db7c008bbbd7aa5",
+      "output_sha256": "403d553ef5a5f931f5e03ffaadba0dde1c8b01f38adc4d2ebeec437c3ce1e434",
+      "imports": {
+        "UV.CompletionNeumannMeshLimits": "b6efce35561dda7d838edc49cd5fad5090b872317cf666e7dc12dd8ed84b366d",
+        "UV.CompletionDiracArrowLocalCopies": "6c95c97fcb385daceded570f75274973697364c0c6b7e41eb5d9ee26867e151c"
+      },
+      "checkpoint_source_sha256": "2829cb1ec026577514fb8f256f1dd2abe4bf26b25e98e2f47cbbae1dc4cd60de"
+    },
+    "UV.CompletionNeumannMeshRegulator": {
+      "source_sha256": "a0f03ae081cc619d9d4cf722f299be007d87929b8f7dd9b619d71abb95fd1dc6",
+      "output_sha256": "faa793395516b1442c32ad931cddf35ee13adfc2449903d998d0dc79bc4b034e",
+      "imports": {
+        "UV.CompletionNeumannMeshAdapter": "403d553ef5a5f931f5e03ffaadba0dde1c8b01f38adc4d2ebeec437c3ce1e434"
+      },
+      "checkpoint_source_sha256": "a0f03ae081cc619d9d4cf722f299be007d87929b8f7dd9b619d71abb95fd1dc6"
+    },
+    "UV.CompletionNeumannCurvaturePushforward": {
+      "source_sha256": "86efc5e73133044fa08fc54375c84b20a69bf40aec12ca1007bff5081bf694d2",
+      "output_sha256": "42fe535b5c49ded140b0482869d5c887be8219e0fbb277155273711fa889ff8f",
+      "imports": {
+        "UV.CompletionNeumannMeshRegulator": "faa793395516b1442c32ad931cddf35ee13adfc2449903d998d0dc79bc4b034e"
+      },
+      "checkpoint_source_sha256": "86efc5e73133044fa08fc54375c84b20a69bf40aec12ca1007bff5081bf694d2"
+    },
+    "UV.CompletionDiracArrowSources": {
+      "source_sha256": "e41d8613043a2c3a8dbfd5f3174e4dbc1c626914f5b9cca9736c15dc3c73f685",
+      "output_sha256": "3fdcfb36d089f7b54731b33b7c6202820c3cf34d552a009e5a9d0f1027fd0ad5",
+      "imports": {
+        "UV.CompletionDiracArrowGaussian": "3cd0d17cc2e6c0934428f35a78b4ac504242a8223308dc999f16a9221b3707e7"
+      },
+      "checkpoint_source_sha256": "8f6d2d57b8f67bcb68f9bb19cfcbd54d0e18c04a3cdbb105f325ed635c164d8b"
+    },
+    "UV.CompletionDiracArrowOpenSources": {
+      "source_sha256": "30750c3e4d93c7451206a6b8620def7f7738e9c109792c2836d428ff2681d1bb",
+      "output_sha256": "afa1ff59b933cf512f4e5490e268f7687631c4de611b16ef258cd87a50cb4c82",
+      "imports": {
+        "UV.CompletionDiracArrowSources": "3fdcfb36d089f7b54731b33b7c6202820c3cf34d552a009e5a9d0f1027fd0ad5",
+        "UV.CompletionDiracArrowLocalCopies": "6c95c97fcb385daceded570f75274973697364c0c6b7e41eb5d9ee26867e151c"
+      },
+      "checkpoint_source_sha256": "002d68b5939d9e61ab905faf8d02fe2c3ef2aa43c02e83306ca94520e0148628"
+    },
+    "UV.CompletionNeumannCurvatureOpenPushforward": {
+      "source_sha256": "53c4cb5e482ffadec70211830a98d7cd5036f17f4fe7d412f5a6dc0d0ca10903",
+      "output_sha256": "2500f73e541d8a84f89d4744a24f6e09b21f63291f157f0cbfefd4e43c89ee02",
+      "imports": {
+        "UV.CompletionNeumannCurvaturePushforward": "42fe535b5c49ded140b0482869d5c887be8219e0fbb277155273711fa889ff8f",
+        "UV.CompletionDiracArrowOpenSources": "afa1ff59b933cf512f4e5490e268f7687631c4de611b16ef258cd87a50cb4c82"
+      },
+      "checkpoint_source_sha256": "e700d4bbc835be6f05e97e7329e8590f467882298575614dc5aa762cef1cce80"
+    },
+    "UV.CompletionDiracMaxwellClosedDepth": {
+      "source_sha256": "832c5b484be707d5503629a9b549b44932ae10bbe425376ddd1153e63ef8a89d",
+      "output_sha256": "97ebae0317fb967dd2a7eafdcb2e2f38dc31721ba972f00656e30a3146a7ea81",
+      "imports": {
+        "UV.CompletionDiracMaxwellClosedCoefficients": "8b995dcaec712d3144fbb1ead7b878a2fda6b0354debf8c416002b7d6b952d20"
+      },
+      "checkpoint_source_sha256": "7e853dd79a7a7d88045dd4c82eb9322a2675dd811c47a177485ad5a036e5ffff"
+    },
+    "UV.CompletionNeumannCurvatureSource": {
+      "source_sha256": "49ec8d133945c4a445cdb720df744d67120b92f42b99cbeb5af04f3963d68616",
+      "output_sha256": "7df3ea4ca6c0f8890dc4b6bb7288bab1ab554789411412806300e5d94e34d830",
+      "imports": {
+        "UV.CompletionNeumannCurvaturePushforward": "42fe535b5c49ded140b0482869d5c887be8219e0fbb277155273711fa889ff8f",
+        "UV.CompletionDiracMaxwellClosedDepth": "97ebae0317fb967dd2a7eafdcb2e2f38dc31721ba972f00656e30a3146a7ea81"
+      },
+      "checkpoint_source_sha256": "6e5277a019230a425449ae2046eec0d62f3860b568c36dabe257d79845859e78"
+    },
+    "UV.CompletionBorderedOrderedCoefficients": {
+      "source_sha256": "6cb3358c57e1db36238953efc6fe47e3f14cea1de92a753cfa4e7d67aaf618c1",
+      "output_sha256": "80c3543342be3e863e8d8747478c40c5463ba438cda12472248e682912cc3ac0",
+      "imports": {
+        "UV.CompletionBorderedFormalSeries": "0ddc3f20c19aab3dd5f187b79e59819efb785449b25ae8dc1a11e80e4ac995f0",
+        "UV.CompletionDeterminantOrderings": "cb1edaeff2a312a451b1f876e87fc13d970d9c31cea6c0ef073974899dc47902",
+        "UV.ExpandedFredholmAnalyticFoundations": "3c3a917476dc8d3033b5f80229a1f7c66986d90744c7abffbfd62159d6a55300"
+      },
+      "checkpoint_source_sha256": "99d26b6a233fce9a3f28ac0cb80468ce1f122b0ec6f8c465217d0ef9fd34a53e"
+    },
+    "UV.CompletionDiracMaxwellOpenCoefficients": {
+      "source_sha256": "29972619b27367cf7bbab4d96f5b3bfac3c805c21dbbc63a7ff1ad0d63ea6c7f",
+      "output_sha256": "39add6cb2950da8256feda0edc88589c2dfaca0541377e9f853fb826b36a5998",
+      "imports": {
+        "UV.CompletionDiracMaxwellOpenIncidence": "e95150758354a167740ac662af408e9b3d034f0c07bf0efcf48c800e223569b0",
+        "UV.CompletionBorderedOrderedCoefficients": "80c3543342be3e863e8d8747478c40c5463ba438cda12472248e682912cc3ac0"
+      },
+      "checkpoint_source_sha256": "1b4706949499ae780fa8eee6906b3fa813a38b73b31ec9f21816e337f536de5d"
+    },
+    "UV.CompletionDiracMaxwellExternalEndpoints": {
+      "source_sha256": "d87182b1b0a775a6ad82d57f89fcfed50d23b2ff82662246e9511508e06ee313",
+      "output_sha256": "789e56fc558451ff0963a2a03968976dd6e1b25b88cc5f60c4e98be0d92dbe2f",
+      "imports": {
+        "UV.CompletionDiracMaxwellOpenCoefficients": "39add6cb2950da8256feda0edc88589c2dfaca0541377e9f853fb826b36a5998",
+        "UV.CompletionDiracMaxwellGraphLimits": "bc0d47f3054aa75e7dfa45ee5e4f59ca9d0d7cff53cb0acd080db9353a889aa8"
+      },
+      "checkpoint_source_sha256": "3832fb103793b3f878261556a3fa48be9bb146cc0e6467edfd15ec6cbc24d7dc"
+    },
+    "UV.CompletionDiracMaxwellAffinePolynomial": {
+      "source_sha256": "f4ee28319df1430e552b58dbc75aef5f770d81f7b3c7ff3ef19bea158aa371cf",
+      "output_sha256": "10898fb3d8391d679f1d5a58006d6aae19b6a5f59badb447ac2bfed84ae0bcfe",
+      "imports": {
+        "UV.CompletionDiracMaxwellPhotonMarks": "232dee74ed3d9648d54ae5e6da2267adb4f90fc2039c6bdf9d87a438474f8751"
+      },
+      "checkpoint_source_sha256": "e569fda095794d8fa1b86c8a38a4e66ba0f27717b4e4f150971b2412e23a3d38"
+    },
+    "UV.CompletionDiracMaxwellOpenPhotonSource": {
+      "source_sha256": "8e012dc8cce29c91967e2891f05060769e395c6121719a6f6d8b3cee6808d9b5",
+      "output_sha256": "af340b6cfd39dd82be50431bb4751d9a72e6fd250742151f3a49ced0514fe985",
+      "imports": {
+        "UV.CompletionDiracMaxwellOpenGraphs": "010448ed25917017caba15d5ad81aabc2268d113628af98375eac48914c0ae18",
+        "UV.CompletionDiracMaxwellPhotonMarks": "232dee74ed3d9648d54ae5e6da2267adb4f90fc2039c6bdf9d87a438474f8751"
+      },
+      "checkpoint_source_sha256": "2d245ef1bf9b0961cbc4e062b378998d89eef82f027bff601cf41ca47d3a5139"
+    },
+    "UV.CompletionDiracMaxwellOpenPolynomial": {
+      "source_sha256": "d5c092a6647d2773357328be39d9396a708ee0ee9afc06731e593ed4bec24fa4",
+      "output_sha256": "734ad0705140b595ebe2ce8a2b511f07c333ff53930a83b6073ec3cda4e13eb0",
+      "imports": {
+        "UV.CompletionDiracMaxwellAffinePolynomial": "10898fb3d8391d679f1d5a58006d6aae19b6a5f59badb447ac2bfed84ae0bcfe",
+        "UV.CompletionDiracMaxwellOpenPhotonSource": "af340b6cfd39dd82be50431bb4751d9a72e6fd250742151f3a49ced0514fe985",
+        "UV.CompletionDiracMaxwellClosedCoefficients": "8b995dcaec712d3144fbb1ead7b878a2fda6b0354debf8c416002b7d6b952d20"
+      },
+      "checkpoint_source_sha256": "d5c092a6647d2773357328be39d9396a708ee0ee9afc06731e593ed4bec24fa4"
+    },
+    "UV.CompletionDiracMaxwellOpenPhotonCoefficients": {
+      "source_sha256": "8886f1544a55788cccfa87d8615d7e986875f7d8dd00310ebe0331740c8ed5b1",
+      "output_sha256": "d14c8a6fbacf248aa28a0468b9b0ed0609ac1ed1720e07378edaf3c0cf8fd38f",
+      "imports": {
+        "UV.CompletionDiracMaxwellOpenCoefficients": "39add6cb2950da8256feda0edc88589c2dfaca0541377e9f853fb826b36a5998",
+        "UV.CompletionDiracMaxwellOpenPolynomial": "734ad0705140b595ebe2ce8a2b511f07c333ff53930a83b6073ec3cda4e13eb0",
+        "UV.CompletionDiracMaxwellPhotonGraphBounds": "1e5fafb65c61849cc7c2b6aef71721955b96635ea379ed71d06ce28eab5142a9"
+      },
+      "checkpoint_source_sha256": "5985a3e932e9db6d9241a8a49cc9760d090f2da6c88eb9569c221452d09892ff"
+    },
+    "UV.CompletionDiracMaxwellOpenRouting": {
+      "source_sha256": "a664bb3d32757176cf4d8b04503a3f40e479d608554c0bdb1ee76892300b11fd",
+      "output_sha256": "80a4b306ac2475cd996e3e5462422e8ac7a9ec2cabd2dc891f9e23dece50957f",
+      "imports": {
+        "UV.CompletionDiracMaxwellExternalEndpoints": "789e56fc558451ff0963a2a03968976dd6e1b25b88cc5f60c4e98be0d92dbe2f",
+        "UV.CompletionDiracMaxwellOpenPhotonCoefficients": "d14c8a6fbacf248aa28a0468b9b0ed0609ac1ed1720e07378edaf3c0cf8fd38f"
+      },
+      "checkpoint_source_sha256": "6cb155a051393f90765991c78807a7aa2276b61f2af7fd1119b96350893ce599"
+    },
+    "UV.CompletionDiracMaxwellOpenLimits": {
+      "source_sha256": "1084ec2b765c63fb69466d56e77a8b7e14bbd8e7be73a98622043ed70bf50bdb",
+      "output_sha256": "2f49e1fca37d1b5437839a9f14d7e09992c59030f18d6c3715ceaa2d8644e5a1",
+      "imports": {
+        "UV.CompletionDiracMaxwellOpenRouting": "80a4b306ac2475cd996e3e5462422e8ac7a9ec2cabd2dc891f9e23dece50957f"
+      },
+      "checkpoint_source_sha256": "d7591bc94f2513eb35682c3b6e37a84a6e3a5351e12dade4f398a4bd4811cf78"
+    },
+    "UV.CompletionDiracMaxwellOpenOrderMoments": {
+      "source_sha256": "f4677ad5629865524fe8931038e646baf13eaba6c25126a563bcddf66aa98356",
+      "output_sha256": "d7c12cdabb348732b91aaca617dc4f719dd624772f580e4cd8d249eec4e903af",
+      "imports": {
+        "UV.CompletionDiracMaxwellOpenLimits": "2f49e1fca37d1b5437839a9f14d7e09992c59030f18d6c3715ceaa2d8644e5a1"
+      },
+      "checkpoint_source_sha256": "f4677ad5629865524fe8931038e646baf13eaba6c25126a563bcddf66aa98356"
+    },
+    "UV.CompletionNeumannCurvatureOpenGraphs": {
+      "source_sha256": "7577ad275495b25bf2f65eddc5ba634f5dd77d00e4a3ac2bbe3f1c65907390ff",
+      "output_sha256": "9a6e381afa88fd5631fa3d4c1b96955e579dbd978f26dfeb224628f4afa3c2a6",
+      "imports": {
+        "UV.CompletionNeumannCurvatureOpenPushforward": "2500f73e541d8a84f89d4744a24f6e09b21f63291f157f0cbfefd4e43c89ee02",
+        "UV.CompletionNeumannCurvatureSource": "7df3ea4ca6c0f8890dc4b6bb7288bab1ab554789411412806300e5d94e34d830",
+        "UV.CompletionDiracMaxwellOpenOrderMoments": "d7c12cdabb348732b91aaca617dc4f719dd624772f580e4cd8d249eec4e903af"
+      },
+      "checkpoint_source_sha256": "3a8b95860cc5fce593904c0f464392e918ec2c862a767223bf0ce8b39373c223"
+    },
+    "UV.RecoveredCurvatureDiracEndpoint": {
+      "source_sha256": "6a9720d98c27a093f35a9524a92c2e04f4b5384cfa58e3ba4cfc901cc0d1c4fe",
+      "output_sha256": "517fdc4678ab761052ba3d7d6f8cb8538e5e4c42a34aed0dd84d4cb6be06dec6",
+      "imports": {
+        "UV.CompletionNeumannCurvatureOpenGraphs": "9a6e381afa88fd5631fa3d4c1b96955e579dbd978f26dfeb224628f4afa3c2a6"
+      },
+      "checkpoint_source_sha256": null
+    },
+    "UV.CompletionRadialSineTrial": {
+      "source_sha256": "4d8249cd779eca328ef8b97790ba2d36b040eb7c0f0673954553e3bdf1aff6fa",
+      "output_sha256": "1e1dfccb584feab98c0161748b903f7e8f829b6dc31d53e58caafd70f1b630df",
+      "imports": {
+        "UV.CompletionWeightedRadialCutoff": "542d68973c6bcbd118137c70f082f3e229b1875a79ff80f258e6d3ec52f0128b"
+      },
+      "checkpoint_source_sha256": "68e69c3797100f2a0af134d1470fa39d5ae11263ea3f1ec32751af0540f1a320"
+    },
+    "UV.CompletionWeightedRadialTrialBound": {
+      "source_sha256": "67030f93d9fd7e36ffaeb99032ed40ea6b101a1c19eb7105ca564d7fd2b62a46",
+      "output_sha256": "8eb40d6a505e69174626603ee02d757d4b299db2ffbc47a0c380e8599b2b0c9e",
+      "imports": {
+        "UV.CompletionWeightedRadialPreparedState": "d253602695b06fed955a0f4119bc181f7810303f8fa805c83cd320d8a26d9df2",
+        "UV.CompletionRadialSineTrial": "1e1dfccb584feab98c0161748b903f7e8f829b6dc31d53e58caafd70f1b630df"
+      },
+      "checkpoint_source_sha256": "d9d4705afa242a991f7cd8ef4697c742782b3de8280b87b954192983118b7ecb"
+    },
+    "UV.CompletionRadialMomentPolynomial": {
+      "source_sha256": "50f8943f28a7f5d54175e4e7efcfad1e228d4a8c1d2d1d0064f1bccbbd8e00d2",
+      "output_sha256": "cab0e15590e4ee9d19be5aa493426c688108da19f2081bf2d66f2cb853595d95",
+      "imports": {},
+      "checkpoint_source_sha256": "e26c26686d51b2c34a5377da480506bda34ee8b5612ed5af300e8e26d0ba0d82"
+    },
+    "UV.CompletionWeightedRadialMomentBounds": {
+      "source_sha256": "f5a888748efaf9d722a12a4d9a29cd3f4e3f487f48529da24334a113016347c8",
+      "output_sha256": "89a07857b7b7fffaa3db9a4dc469cbfea9015b20d8d7b40ff19d0dd3336e2bf1",
+      "imports": {
+        "UV.CompletionWeightedRadialMoments": "1be263f66664c1162b87c3115c9c9b4c0f31a4e0aa09a705a1ba20c5a1792951",
+        "UV.CompletionWeightedRadialTrialBound": "8eb40d6a505e69174626603ee02d757d4b299db2ffbc47a0c380e8599b2b0c9e",
+        "UV.CompletionRadialMomentPolynomial": "cab0e15590e4ee9d19be5aa493426c688108da19f2081bf2d66f2cb853595d95"
+      },
+      "checkpoint_source_sha256": "e7540b76b01cb570de0785b85b287c6f74ddbdcb73f427e55d0d945fc8a81ae4"
+    },
+    "UV.CompletionGibbsPolynomialEnvelope": {
+      "source_sha256": "c40c51f599f3218c094f363d6008fda7220ae8c0bcf6f6f97e70aaacc8c7611f",
+      "output_sha256": "78b186d3c83c9e1fd2e8c1c04d28d8de4822f695548055ce70c9da2722afa65b",
+      "imports": {},
+      "checkpoint_source_sha256": "b64eceebd7f5ab6d4dec541b1ae8a366ea0072fbe86facc1dd3e3df58da49f87"
+    },
+    "UV.CompletionWeightedRadialJointMeasure": {
+      "source_sha256": "b31454d68d22e58c9611d399325bcd1eee75ca29e33ed554a3057f859b2e3ed0",
+      "output_sha256": "08968643051a4fe3bd2a037f3a9b6ac1119a385b64f885a873773dc9f8e4f932",
+      "imports": {
+        "UV.CompletionWeightedRadialMomentBounds": "89a07857b7b7fffaa3db9a4dc469cbfea9015b20d8d7b40ff19d0dd3336e2bf1",
+        "UV.CompletionGibbsPolynomialEnvelope": "78b186d3c83c9e1fd2e8c1c04d28d8de4822f695548055ce70c9da2722afa65b"
+      },
+      "checkpoint_source_sha256": "f2258b564717207afcf8e75b7a9485618e8274ec396822203b6fb38c0ba18f0b"
+    },
+    "UV.CompletionWeightedRadialJointMoments": {
+      "source_sha256": "8fc956a1b350c1722288627314d85d8c1ba072cb57ef5d9367193a352b0e0dc1",
+      "output_sha256": "27d007ef5115ae5816b8c588f2fee8a25d68ec7abcf8f972ca1ae058c49718ac",
+      "imports": {
+        "UV.CompletionWeightedRadialJointMeasure": "08968643051a4fe3bd2a037f3a9b6ac1119a385b64f885a873773dc9f8e4f932"
+      },
+      "checkpoint_source_sha256": "b9a47e8ad1c80f6438ab7c4c23fe6de923af844797fb6445b27f07ecb17e6bc2"
+    },
+    "UV.CompletionWeightedRadialRadiusLaw": {
+      "source_sha256": "554d33c670b084179d88bcb73a9bcd4b94e5daf2e2813e50cb161c67978a7d93",
+      "output_sha256": "6e380d5bc7e7a2d9280c73a8eb58a0b81774f5b227e2f946d9b2d776780041ba",
+      "imports": {
+        "UV.CompletionWeightedRadialJointMoments": "27d007ef5115ae5816b8c588f2fee8a25d68ec7abcf8f972ca1ae058c49718ac"
+      },
+      "checkpoint_source_sha256": "88f98e8282c299a9d35307622fc2a711153cd7031f123cbf246a96df714979cf"
+    },
+    "UV.CompletionCurvaturePreparedGraphs": {
+      "source_sha256": "12602fea32b3232776b24caf82f9935702d123b1baaa349abfaf06d46da81574",
+      "output_sha256": "54caccca0dbb6945e9e3c8abb3024eadb949e12c36b4a69ed4c5122e45cce88f",
+      "imports": {
+        "UV.CompletionWeightedRadialRadiusLaw": "6e380d5bc7e7a2d9280c73a8eb58a0b81774f5b227e2f946d9b2d776780041ba",
+        "UV.CompletionDiracMaxwellClosedDepth": "97ebae0317fb967dd2a7eafdcb2e2f38dc31721ba972f00656e30a3146a7ea81",
+        "UV.CompletionDiracMaxwellPhotonDepth": "0a4acaee467c39e676d0914cb7802ee638e793df677ab864c2e490adc38ab927",
+        "UV.CompletionDiracMaxwellOpenLimits": "2f49e1fca37d1b5437839a9f14d7e09992c59030f18d6c3715ceaa2d8644e5a1"
+      },
+      "checkpoint_source_sha256": "272cd782563c40351f933d84ad63d30bb804a9c3b05de6d1012de42a6dbebb99"
+    },
+    "UV.CompletionCurvaturePreparedSource": {
+      "source_sha256": "e2cef2e87fa3d7a10c487333d792801cb9a7a296ff17c3a8da26d915623ffa60",
+      "output_sha256": "cbd1abcf1d000c08cd74f5d9c5d4b7ff982a8775c8a33c10d5686a8674d6f2a4",
+      "imports": {
+        "UV.CompletionCurvaturePreparedGraphs": "54caccca0dbb6945e9e3c8abb3024eadb949e12c36b4a69ed4c5122e45cce88f",
+        "UV.CompletionNeumannCurvatureOpenGraphs": "9a6e381afa88fd5631fa3d4c1b96955e579dbd978f26dfeb224628f4afa3c2a6"
+      },
+      "checkpoint_source_sha256": "46981377f2b0548cddc2801b36b21c3a195749a2e2a56027063df70cbafb6e3a"
     }
   }
 }

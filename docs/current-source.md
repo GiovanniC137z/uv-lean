@@ -35,13 +35,13 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | partial |
 | [thm:g5-curv-induced](../paper/current/UV.tex#L5455) | pending |
 | [thm:g5M-Dirac](../paper/current/UV.tex#L5594) | verified |
-| [cor:g5R-induced-Dirac](../paper/current/UV.tex#L5897) | partial |
+| [cor:g5R-induced-Dirac](../paper/current/UV.tex#L5897) | verified |
 | [prop:g5N-fibre](../paper/current/UV.tex#L6187) | partial |
 | [thm:uv-normal-word](../paper/current/UV.tex#L6612) | verified |
 | [cor:rough-curvature-uv](../paper/current/UV.tex#L6750) | partial |
 | [prop:quartic-holonomy-uv](../paper/current/UV.tex#L6961) | partial |
 | [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |
-| [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | partial |
+| [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | verified |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | partial |

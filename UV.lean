@@ -1828,3 +1828,5 @@ import UV.CompletionDiracArrowParentSymmetry
 import UV.CompletionWeightedRadialMultiplier
 import UV.CompletionDiracArrowGaussian
 import UV.CompletionWeightedRadialMoments
+import UV.RecoveredCurvatureDiracEndpoint
+import UV.CompletionCurvaturePreparedSource

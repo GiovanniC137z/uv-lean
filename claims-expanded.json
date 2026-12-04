@@ -1404,7 +1404,7 @@
       "title_tex": "Bare all-orders finiteness of an explicitly induced electromagnetic sector",
       "source_line": 5766,
       "statement_tex": "For the represented curvature, independent field measure, relative\nfree ($e=0$) normalization and normal pushforward just specified, at\nfixed $L>0$ every interacting graph at every finite electromagnetic\norder is absolutely UV finite, including closed charged loops, open\ncharged lines with fixed Fourier probes and dynamical Maxwell sewings.\nNo UV counterterm is needed. The conclusion also holds graphwise\nfor a shared normalized positive-depth law having all inverse\nmoments near zero. At fixed $L$ the relative partition is finite\nand strictly positive for real $e$.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ExpandedFredholm.maxwell_arrow_curvature_eq_weighted_parent",
         "UV.ExpandedFredholm.maxwell_arrow_curvature_row_change",
@@ -1416,10 +1416,18 @@
         "UV.ExpandedFredholm.dirac_parent_fixed_order_uv",
         "UV.ExpandedFredholm.dirac_parent_common_depth_uv",
         "UV.ExpandedFredholm.maxwell_arrow_curvature_gaussian",
-        "UV.ExpandedFredholm.maxwell_arrow_relative_cutoff"
+        "UV.ExpandedFredholm.maxwell_arrow_relative_cutoff",
+        "UV.ExpandedFredholm.maxwell_local_arrow_sum_eq_weighted_parent",
+        "UV.ExpandedFredholm.maxwell_geometric_normal_copies",
+        "UV.ExpandedFredholm.maxwell_local_arrow_source_gaussian",
+        "UV.ExpandedFredholm.maxwell_neumann_curvature_pushforward",
+        "UV.ExpandedFredholm.maxwell_neumann_curvature_open_pushforward",
+        "UV.ExpandedFredholm.maxwell_curvature_open_photon_graph_identity",
+        "UV.ExpandedFredholm.induced_curvature_fixed_order_uv",
+        "UV.ExpandedFredholm.induced_curvature_common_depth_uv"
       ],
       "lean_projects": {},
-      "scope": "The chosen independent exterior generators and real form give the quadratic curvature action of the charged Maxwell parent after the chiral row substitution, whose Berezin determinant is one. The finite Grassmann integral of the actual action exponential equals the parent determinant, with its sign and common vacuum normalization. The centered reflected Neumann mesh converges first to the cosh readout at fixed far boundary and then to the Poisson factor at fixed momentum, including the zero mode. The massive parent graph theorem covers fixed probes, photon sewings and a common depth law. Relating all local derivative, normal-neighbor, and boundary copies and their probe insertions to the common normalized open and closed parent source through this regulator remains a separate obligation.",
+      "scope": "For the specified independent field measure and mixed curvature pairing on the massive transverse four-torus, the local mass, derivative, normal-neighbor, boundary and sampled-photon terms give the finite parent. Integrating the actual Grassmann exponential gives its determinant with the same free denominator for closed and bordered sources. The reflected Neumann mesh gives the Poisson readout in the ordered normal limits. At every finite electromagnetic order the actual source coefficients have the signed graph expansion, absolute Fourier summability and cutoff convergence, also with charged and photon probes. The relative partition at fixed positive depth is real and strictly positive for real coupling. A single finite normalized positive-depth law with a finite inverse moment of order 3k near zero suffices at order k. The result is for the curvature representation specified in the manuscript.",
       "statement_change": "new"
     },
     {
@@ -1566,7 +1574,7 @@
       "title_tex": "Charged curvature preparation with no fixed minimum separation",
       "source_line": 7188,
       "statement_tex": "In the first-order curvature representation of\nCorollary~\\ref{cor:g5R-induced-Dirac}, take the distance of the\ncharged readout to be the radial position $r$ of one normalized\nground state with $j\\ne0$ on the finite-action surface just described.\nLet the surface itself have the common normalized law proportional to\n$e^{-{\\cal E}[f]}\\pi(\\dd f)$ for the fixed finite reference measure\nabove. Integrate this surface and state once for the entire\nelectromagnetic source. Every fixed-order interacting bare graph,\nincluding the vacuum and photon sewings, is absolutely UV finite\nwithout counterterms.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.WeightedRadialCurvatureSource.source_finite_action_bounds",
         "UV.WeightedRadialSource.source_friedrichs_realization",
@@ -1574,10 +1582,18 @@
         "UV.WeightedRadialSource.source_ground_state_exists",
         "UV.WeightedRadialSource.weighted_ground_multiplier_identity",
         "UV.ExpandedFredholm.dirac_parent_common_depth_uv",
-        "UV.WeightedRadialSource.source_inverse_moment_boost"
+        "UV.WeightedRadialSource.source_inverse_moment_boost",
+        "UV.WeightedRadialSource.source_ground_energy_uniform",
+        "UV.WeightedRadialSource.source_inverse_moment_polynomial",
+        "UV.WeightedRadialSource.MeasurableGroundFamily.jointLaw_probability",
+        "UV.WeightedRadialSource.MeasurableGroundFamily.radiusLaw_inverse_finite",
+        "UV.WeightedRadialSource.MeasurableGroundFamily.prepared_curvature_closed_joint_integral",
+        "UV.WeightedRadialSource.MeasurableGroundFamily.prepared_curvature_source_graph_absolute",
+        "UV.WeightedRadialSource.MeasurableGroundFamily.prepared_curvature_source_graph_expansion",
+        "UV.WeightedRadialSource.MeasurableGroundFamily.prepared_curvature_open_joint_cutoff_limit"
       ],
       "lean_projects": {},
-      "scope": "For each admitted finite-action profile and nonzero charge magnitude the source radial form has a self-adjoint Friedrichs realization and a normalized ground state. Lean derives the tip bounds from finite action and proves the weighted ground-state identity, including integrability of the energy of the multiplied state, for bounded-interval continuously differentiable multipliers. Fatou’s lemma removes the bounded regularization and gives the quantitative boost from a finite inverse moment of order t to one of order t + 6 for every t ≥ 0. The graph conclusion additionally needs inverse radius moments for the single normalized joint preparation and the identification of its charged readout with the full represented-curvature source.",
+      "scope": "For a fixed nonzero finite reference measure on the admitted finite-action profiles, a fixed nonzero charge magnitude, a normalized radial ground state in each profile, and the stated measurable action and density assignments, Lean constructs the common Gibbs and ground-state law. Its normalization is strictly positive and its radial marginal has every inverse moment. The energy comparison uses smooth tests tending to the transported sine, and the multiplier recurrence yields a profile-independent polynomial bound integrable against the Gibbs weight. Evaluating the distinct harmonic readout at that same radius and integrating the electromagnetic source once gives absolute UV summability and Fourier cutoff removal for each fixed-order graph, including closed loops, charged probes and photon sewings. There is no fixed positive lower bound on the radius in the proof.",
       "statement_change": "new"
     },
     {
