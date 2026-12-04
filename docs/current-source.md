@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-188 of 758 displays have an individual mapping, including 157 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+192 of 758 displays have an individual mapping, including 161 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -258,14 +258,14 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeN-signed](../paper/current/UV.tex#L3245) | No separate equation mapping |
 | [eq:uvpeN-absolute-model](../paper/current/UV.tex#L3291) | verified |
 | [eq:uvpeN-directional-count](../paper/current/UV.tex#L3325) | verified |
-| [eq:uvpeN-mark-cost](../paper/current/UV.tex#L3423) | No separate equation mapping |
-| [eq:uvpeN-mark-threshold](../paper/current/UV.tex#L3433) | No separate equation mapping |
-| [eq:uv-joint-bridge-bubble](../paper/current/UV.tex#L3482) | No separate equation mapping |
+| [eq:uvpeN-mark-cost](../paper/current/UV.tex#L3423) | verified |
+| [eq:uvpeN-mark-threshold](../paper/current/UV.tex#L3433) | verified |
+| [eq:uv-joint-bridge-bubble](../paper/current/UV.tex#L3482) | verified |
 | [eq:physical-uv-retained-delta](../paper/current/UV.tex#L3546) | verified |
 | [eq:physical-uv-retained-faces](../paper/current/UV.tex#L3564) | verified |
 | [eq:physical-uv-moving-seam](../paper/current/UV.tex#L3659) | No separate equation mapping |
 | [eq:uvpeN-many-mark-budget](../paper/current/UV.tex#L3809) | No separate equation mapping |
-| [eq:uvpeC-phase](../paper/current/UV.tex#L3926) | No separate equation mapping |
+| [eq:uvpeC-phase](../paper/current/UV.tex#L3926) | verified |
 | [eq:uvpeC-sector-action](../paper/current/UV.tex#L3946) | verified |
 | [eq:uvpeC-determinant](../paper/current/UV.tex#L3989) | verified |
 | [eq:uvpeC-line-estimate](../paper/current/UV.tex#L4005) | verified |

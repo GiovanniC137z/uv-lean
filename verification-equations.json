@@ -2538,5 +2538,46 @@
       "UV.PhotonRings.covariance_ring_criterion",
       "UV.PhotonRings.all_rings_iff"
     ]
+  },
+  "eq:uvpeN-mark-cost": {
+    "status": "verified",
+    "scope": "On one Euclidean sector-plane, integrate the three transverse coordinates of the original positive four-dimensional envelope. Every integer detected mark m≥0 is absolutely integrable at τ>0. The fiber has mass π²/√(1+u²), including u=0. An orthonormal change of frame preserves the integral with its unit detected axis. For a carrier mark, reversing the sector chart preserves its absolute weight.",
+    "lean": [
+      "UV.DetectedMark.transverse_integral",
+      "UV.DetectedMark.envelope_integrable",
+      "UV.DetectedMark.cost_eq_line",
+      "UV.DetectedMark.orthonormal_frame_cost",
+      "UV.DetectedMark.carrier_envelope_oriented"
+    ]
+  },
+  "eq:uvpeN-mark-threshold": {
+    "status": "verified",
+    "scope": "For the same four-dimensional cost at positive depth tending to zero, the unmarked logarithm has coefficient π² and a uniform absolute remainder on (0,1]. At each positive integer order m, the ratio to π²Γ(m/2)τ^(−m/2) tends to one. For a finite history law supported on (0,1], joint absolute integrability is equivalent to the logarithmic or inverse m/2 depth moment, respectively. A positive-mass set of collapsed depths obstructs joint absolute integrability for every m.",
+    "lean": [
+      "UV.DetectedMark.zero_order_error_bound",
+      "UV.DetectedMark.zero_order_logarithmic",
+      "UV.DetectedMark.positive_order_limit",
+      "UV.DetectedMark.positive_order_equivalent",
+      "UV.DetectedMark.zero_order_law_iff",
+      "UV.DetectedMark.positive_order_law_iff",
+      "UV.DetectedMark.collapsed_not_integrable",
+      "UV.DetectedMark.zero_atom_obstructs"
+    ]
+  },
+  "eq:uv-joint-bridge-bubble": {
+    "status": "verified",
+    "scope": "Evaluates the four-dimensional massive scalar bubble at zero external momentum with its relative-displacement Gaussian and d⁴q/(2π)⁴ normalization. For D,T,m>0 and a mark fraction 0<v<1, the momentum integral is absolutely convergent and equals ((1+b)exp(b)E₁(b)−1)/(16π²), with b=m²DTv(1−v). The relative-displacement covariance is the input to this conditional calculation.",
+    "lean": [
+      "UV.jointBridgeBubble_exact",
+      "UV.jointBridgeBubble_at_separation"
+    ]
+  },
+  "eq:uvpeC-phase": {
+    "status": "verified",
+    "scope": "At each positive separation ℓ and every integer mode on the period-2π four-torus, the stated first-passage density times the heat multiplier is integrable and has integral exp(−ℓ|k|). The lattice norm is Euclidean. The zero-frequency specialization gives mass one.",
+    "lean": [
+      "UV.normalFirstPassage_integral",
+      "UV.torusPhase_firstPassage"
+    ]
   }
 }

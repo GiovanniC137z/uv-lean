@@ -1850,3 +1850,6 @@ import UV.ChargedBlockReduction
 import UV.RootVisitIntegrals
 import UV.CompletionWilsonSoftIntegratedPairing
 import UV.PhotonRingCriterion
+import UV.DetectedMarkSectorFrame
+import UV.DetectedMarkDepthLaw
+import UV.NormalBridgePhase
