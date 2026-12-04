@@ -1,0 +1,94 @@
+ℹ [3254/3289] Replayed UV.KernelMeasure
+info: UV/KernelMeasure.lean:91:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: UV/KernelMeasure.lean:215:6: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3269/3289] Built UV.ContinueNeutralGreenDefinition (1.6s)
+✔ [3270/3289] Built UV.ExpandedRadialOperatorInverse (4.6s)
+✔ [3271/3326] Built UV.ExpandedNormalWordGreenEstimates (5.0s)
+✔ [3345/3364] Built UV.ExpandedNormalWordDyadic (6.6s)
+✔ [3347/3367] Built UV.ContinueRoughCurvatureCoordinateFoundation (5.8s)
+✔ [3348/3367] Built UV.ExpandedRadialOperatorHeatMultiplier (7.0s)
+✔ [3349/3425] Built UV.ExpandedNormalWordNeutralGreen (4.7s)
+✔ [3400/3426] Built UV.ExpandedRadialOperator (5.3s)
+✔ [3402/3438] Built UV.ExpandedNormalWordExponentialSums (4.3s)
+✔ [3409/3440] Built UV.ExpandedNormalWordIntegralBoxes (3.5s)
+ℹ [3410/3441] Built UV.ExpandedNormalWordIntegralRadial (4.7s)
+info: UV/ExpandedNormalWordIntegralRadial.lean:51:2: Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3411/3441] Built UV.ExpandedNormalWordIntegralBounds (3.0s)
+✔ [3412/3445] Built UV.ExpandedRadialOperatorPositive (5.0s)
+✔ [3413/3445] Built UV.ExpandedBoundedRadialKernel (8.3s)
+✔ [3414/3445] Built UV.ExpandedNormalWordIntegralRadialMeasure (5.3s)
+✔ [3415/3448] Built UV.ExpandedNormalWordIntegral (4.2s)
+✔ [3416/3451] Built UV.ExpandedRadialOperatorHeatModes (5.9s)
+✔ [3418/3453] Built UV.ExpandedRadialOperatorEnergy (5.6s)
+✔ [3419/3453] Built UV.ExpandedNormalWordIntegralShift (4.7s)
+✔ [3420/3453] Built UV.ExpandedNeutralRadialKernel (6.0s)
+✔ [3421/3453] Built UV.ExpandedRadialTipBarrier (9.3s)
+✔ [3422/3453] Built UV.ExpandedRadialOperatorRegularity (6.8s)
+✔ [3423/3453] Built UV.ExpandedRadialOperatorCutoff (6.0s)
+✔ [3424/3453] Built UV.ExpandedRadialOperatorHeatSeries (8.1s)
+✔ [3425/3453] Built UV.ExpandedNormalWordUnitBoxes (3.8s)
+✔ [3426/3453] Built UV.ExpandedNormalWordIntegralNeutral (4.1s)
+✔ [3427/3453] Built UV.ExpandedNeutralRadialOperator (6.9s)
+✔ [3428/3453] Built UV.ExpandedRadialOperatorForcing (4.2s)
+✔ [3429/3453] Built UV.ExpandedRadialInhomogeneousEnergy (5.9s)
+✔ [3430/3453] Built UV.ExpandedHilbertSchmidtPreparation (30s)
+✔ [3431/3453] Built UV.ExpandedRadialOperatorComplex (11s)
+✔ [3432/3453] Built UV.ExpandedRadialOperatorCutoffEnergy (5.9s)
+✔ [3433/3453] Built UV.ExpandedNormalWordNeutralRadial (3.7s)
+✔ [3434/3453] Built UV.ExpandedNormalWordMixedKernel (5.9s)
+✔ [3435/3453] Built UV.ExpandedRadialOperatorForcingEnergy (3.6s)
+✔ [3436/3453] Built UV.ExpandedRadialOperatorComplexKernel (4.7s)
+✔ [3437/3453] Built UV.ExpandedNormalWordChargePaths (2.1s)
+✔ [3438/3453] Built UV.ExpandedRadialOperatorTestSpace (4.3s)
+✔ [3439/3453] Built UV.ExpandedRadialOperatorForm (11s)
+✔ [3440/3453] Built UV.ExpandedRadialOperatorFormConvergence (3.9s)
+✔ [3441/3453] Built UV.ExpandedRadialOperatorFormCore (4.0s)
+ℹ [3442/3453] Built UV.ExpandedNormalWordCompletion (15s)
+info: UV/ExpandedNormalWordCompletion.lean:1286:0: Normal-word current support presence: 194 theorems
+info: UV/ExpandedNormalWordCompletion.lean:1286:0: Normal-word current Green/transfer namespace audited: 358 declarations
+info: UV/ExpandedNormalWordCompletion.lean:1286:0: Coordinate foundation audited: 9 declarations
+info: UV/ExpandedNormalWordCompletion.lean:1286:0: Normal-word current Green/transfer transitive axioms: [propext, Quot.sound, Classical.choice]
+✔ [3443/3453] Built UV.ExpandedRadialSpectralBasis (5.1s)
+✔ [3444/3453] Built UV.ExpandedRadialFriedrichs (5.5s)
+✔ [3445/3453] Built UV.ExpandedRadialOperatorHeatSemigroup (4.9s)
+✔ [3446/3453] Built UV.ExpandedRadialOperatorHeatRows (3.7s)
+✔ [3447/3453] Built UV.ExpandedNeutralRadialConstruction (18s)
+✔ [3448/3453] Built UV.ExpandedRadialOperatorHeatConstruction (18s)
+ℹ [3449/3453] Built UV.ExpandedRadialOperatorHeatPreparation (15s)
+info: UV/ExpandedRadialOperatorHeatPreparation.lean:879:0: Heat root inventory passed: 131 declarations
+info: UV/ExpandedRadialOperatorHeatPreparation.lean:879:0: Heat namespace audit passed: 433 declarations
+info: UV/ExpandedRadialOperatorHeatPreparation.lean:879:0: Heat transitive axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3450/3453] Built UV.ExpandedRadialHeatKernel (18s)
+info: UV/ExpandedRadialHeatKernel.lean:1861:0: Radial heat/neutral/preparation public roots: 210
+info: UV/ExpandedRadialHeatKernel.lean:1861:0: Radial heat/neutral/preparation compiled declarations: 912
+info: UV/ExpandedRadialHeatKernel.lean:1861:0: Radial heat/neutral/preparation transitive axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3451/3453] Built UV.ExpandedRadialOperatorHeatTrace (11s)
+info: UV/ExpandedRadialOperatorHeatTrace.lean:309:0: Heat trace/generator roots passed: 12 declarations
+info: UV/ExpandedRadialOperatorHeatTrace.lean:309:0: Heat trace/generator namespace audit passed: 473 declarations
+info: UV/ExpandedRadialOperatorHeatTrace.lean:309:0: Heat trace/generator transitive axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3452/3453] Built UV.ExpandedNormalWordHeatAssembly (13s)
+info: UV/ExpandedNormalWordHeatAssembly.lean:1455:0: Normal-word heat assembly support presence: 270 theorems
+info: UV/ExpandedNormalWordHeatAssembly.lean:1455:0: Normal-word heat assembly namespace audited: 541 declarations
+info: UV/ExpandedNormalWordHeatAssembly.lean:1455:0: Heat assembly coordinate roots: 9 declarations
+info: UV/ExpandedNormalWordHeatAssembly.lean:1455:0: Heat assembly relocated neutral roots: 3 declarations
+info: UV/ExpandedNormalWordHeatAssembly.lean:1455:0: Normal-word heat assembly transitive axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3453/3453] Built UV.ExpandedNormalWordOneInterval (22s)
+info: UV/ExpandedNormalWordOneInterval.lean:905:0: One-interval normal-word support presence: 320 theorems
+info: UV/ExpandedNormalWordOneInterval.lean:905:0: One-interval normal-word namespace audited: 642 declarations
+info: UV/ExpandedNormalWordOneInterval.lean:905:0: One-interval normal-word transitive axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3453 jobs).

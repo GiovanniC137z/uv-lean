@@ -1802,3 +1802,4 @@ import UV.WeightedParameterMajorant
 import UV.WeightedQuadraticCompletion
 import UV.WeightedRoutingSpectralBound
 import UV.WidthExponentialFubini
+import UV.ExpandedNormalWordOneInterval

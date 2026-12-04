@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from audit import code_only, theorem_names
+from audit import source_declaration_names, theorem_names
 from claims import SOURCE_SHA, companion_project, extract
 
 
@@ -30,15 +30,10 @@ CLASSES = {
 def declarations(directory):
     result = set()
     for path in sorted((directory / "UV").glob("*.lean")):
-        source = code_only(path.read_text())
-        namespaces = re.findall(r"^namespace\s+(\S+)", source, re.M)
-        if len(namespaces) != 1:
-            raise SystemExit(f"Ambiguous declaration namespace: {path}")
-        for match in re.finditer(r"\b(?:theorem|lemma|def|abbrev|structure|inductive|class|instance)\s+([\w'.]+)", source):
-            prefix = source[:match.start()].rsplit("\n", 1)[-1]
-            if re.search(r"\bprivate\s+$", prefix):
-                continue  # Lean gives private declarations a mangled compiled name.
-            result.add(namespaces[0] + "." + match.group(1))
+        result.update(source_declaration_names(
+            path.read_text(), str(path),
+            kinds=("theorem", "lemma", "def", "abbrev", "structure", "inductive", "class", "instance"),
+        ))
     return result
 
 

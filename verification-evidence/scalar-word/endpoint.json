@@ -1,0 +1,382 @@
+{
+  "claim": "thm:uv-normal-word",
+  "source": "paper/current/UV.tex",
+  "source_sha256": "cc9e923a68c5a8cd497f50ff6942dde43711d7027e760402bb4c3934003c1e18",
+  "tex_environment_sha256": "18a730d2d1f0aac417ad6ec74bee0d8b9e82c6e5883bb84f9bf264f515e8f3ee",
+  "checkpoint_zip_sha256": "65aee4dd97d4e174b77ff96e537a68e1b79b5838ceeb1dd00543094665c889e5",
+  "integration_base": "8d15dcf01bd5ab87cebd092149f8a5402d90e4ff",
+  "lean_toolchain": "leanprover/lean4:v4.24.0",
+  "lake_manifest_sha256": "2bcb9b06362d701080f20b9055a8b2c6ff08ee579394e49532d2ca90dcf31e23",
+  "command": "lake build UV.ExpandedNormalWordOneInterval",
+  "exit_code": 0,
+  "log": "endpoint-build.log",
+  "log_sha256": "5042445efcd8120ea6fd02a06c26a0e95b5ba1551c6a7605e2c3f35b638c5378",
+  "final_theorem": "UV.ExpandedNormalWord.canonical_closed_scalar_word_criterion",
+  "support_roots": 320,
+  "audited_declarations_at_endpoint": 642,
+  "transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "uv_import_closure": {
+    "UV.ExpandedNormalWordDyadic": {
+      "source_sha256": "ee234eff4a69c3d97e8eee6b2788bc631926d89349896265bddabf22cf1af2c1",
+      "object_sha256": "131f2a24ed3f8d8d7a028c5bc0919733850be289310c121860bced7bacf78619"
+    },
+    "UV.ExpandedNormalWordIntegralBoxes": {
+      "source_sha256": "3f0f1ca9f83e02b15e54c3be1f8c2b3e3fa733db759132a8427e4459c7557426",
+      "object_sha256": "312bdb1dcb4bab27014b4770001d9253cc477494c75d2d832bf8adba2dcd6e32"
+    },
+    "UV.ExpandedNormalWordIntegralBounds": {
+      "source_sha256": "e066178ebe93b76094ac1a98d643dbc8ce786164dc242531441a50628b589abd",
+      "object_sha256": "fc9ee848ee4791f748a719a5c7ed93cc260495aa04ecfcaedf37d4136dd9ad23"
+    },
+    "UV.ExpandedNormalWordIntegral": {
+      "source_sha256": "34f6e1903cad05c7e97b30e18e16569c01fd14fedbe556c66e34a6049648c18b",
+      "object_sha256": "98ee242bfd5f15fdfcb957627cf5623173a0aa453781deaabb8507e97483ddfb"
+    },
+    "UV.ExpandedNormalWordIntegralShift": {
+      "source_sha256": "9bfad652303aa7ddd86b9bda8d627b13a393511caffa0c31da4773fd7b828842",
+      "object_sha256": "4672590c762bde55be63af0099ca4eec0ecbca72603432d64936981f85bf6f23"
+    },
+    "UV.ExpandedNormalWordUnitBoxes": {
+      "source_sha256": "ea8ae16f9799449fc83208c5c7c54cd17fe6628f9a2b367f2728b23cbe17ec9f",
+      "object_sha256": "223ff901d59834f703f3070744d9764e14907f2c0db7684a10c2a0461387641b"
+    },
+    "UV.ExpandedNormalWordMixedKernel": {
+      "source_sha256": "ebdbd29ba7214c49193c8144e0447166af7289794cf506be6609459e97c617ef",
+      "object_sha256": "8a0c71c6493aabf816788f04a166c5011abb703dde3ea5d8cd1de3536228b14c"
+    },
+    "UV.ExpandedNormalWordIntegralNeutral": {
+      "source_sha256": "3fba5732676aa04522415ee76a8c37d74cec8301e5a973aeb118759c72accc33",
+      "object_sha256": "fff834bd48276706694021c34e7320b5fcdbf52b041d68ffcbd46fd5a13041d8"
+    },
+    "UV.ExpandedNormalWordChargePaths": {
+      "source_sha256": "ec35d4858bfafee55331d5d3bd6c0212d20b84c70a4441d6fe0467fe8898f169",
+      "object_sha256": "e5c6cfedb90fecf0139cb2e0a6f0a15d2480e0d0f428f5eec180282ee02ea3de"
+    },
+    "UV.ExpandedNormalWordExponentialSums": {
+      "source_sha256": "9dcf62ed1735b808f1a65c86a73a3175b0f6afd85907d560aec9d41d35345565",
+      "object_sha256": "5c46a3e09e77a8f0e17e0a7a08bc5f997c425c60bd2e54ea22a20c2f6911e6d0"
+    },
+    "UV.ExponentialIntegral": {
+      "source_sha256": "81009fa37686ad6d7f9c8fe869d73271eb05b5b329d0ef328ebbf9e86044cbd2",
+      "object_sha256": "1321501124b35f159db817682bdcb8534fd07e6d40534f401b9648941e959858"
+    },
+    "UV.RevisionBoundaryHeat": {
+      "source_sha256": "973aaf2889b4ba5c662410eb9eac6ee82a110e4132781b7a06930bcebd60448b",
+      "object_sha256": "80e522b7f7b204b0efe526d5f6bab569304faf01d29692878527046b77d366f9"
+    },
+    "UV.FurtherBoundaryCollar": {
+      "source_sha256": "3bc103c652d86addf331d7292800dcd40d390655bd02e4d9d6db24fcabacefb8",
+      "object_sha256": "f01fab2d470faa32a34656796f9e3231154d3634522127c8dd6575761baa808d"
+    },
+    "UV.FurtherBoundaryEnvelope": {
+      "source_sha256": "f0b2804224b961b9bb1bb5150d32193fc28afc4571e9183ae0efdeb57d867c57",
+      "object_sha256": "6277d1f49efab0d719794e413b61604f632f8982a250705a3ed341e0b661f1ea"
+    },
+    "UV.ResumeCollarSpectral": {
+      "source_sha256": "35abd07d97f5651f764c28da3ec29e0c8401f4577f26c13cd0feb1e5e54c0a65",
+      "object_sha256": "3dcb22f3854cd4afe1702f496d1a8cb950879707c162dfc990f7201cf9d4ab7d"
+    },
+    "UV.ContinueTemporalRay": {
+      "source_sha256": "2ae93d37d4a511d1624b5aaa2a48e240d2d8be3888b3e924e65d2d90d58914b3",
+      "object_sha256": "e6effd48fc662492f0f562f3d710f4f1f9401fddd242ec1be29185233d8348d1"
+    },
+    "UV.ContinueTemporalFlux": {
+      "source_sha256": "b0c048d0b22ae43be5368185328a0b24b0c3df86d4de630b290efe4f20222e49",
+      "object_sha256": "e9131daffe27e414fd133fca671dbab88e8883a966a7810f943e4b16c871fcc3"
+    },
+    "UV.ContinueTemporalDerivative": {
+      "source_sha256": "608f62aab09562f58f13c0a99e183adb7d9c54621276b18c3a0c3f603bce73d5",
+      "object_sha256": "259031223cf60eedf4015d13e4fe0d3dda8d21fb4e0ba3262728eb976307eb45"
+    },
+    "UV.ContinueTemporalWronskian": {
+      "source_sha256": "9763e8e19a3f69e8812cbec979a0967d267cc0dc2ea8780a9d9237083d948218",
+      "object_sha256": "3fece60c88e96a05dfc1c1a1964e76c8edb107427eb7ab206e1c631bacbf5032"
+    },
+    "UV.ContinueTemporalMaximum": {
+      "source_sha256": "2a3c335bbdf4de8e2e544f61d82ea6918f6ca2a6db9cb54621a22f1e14fe1247",
+      "object_sha256": "a252003ecec1811a91f14c4a85d5e54c3bc075d7a2cac1433b3cb1ef8cc79d08"
+    },
+    "UV.ContinueCollarEigenmode": {
+      "source_sha256": "f5fee84a0f18bd5bea47a1928c0dcbe7e53ff0ad9e2ef4e9656f80a1c4772737",
+      "object_sha256": "e3c1ff545b671261b2e6bf0203d9f79413ef7e485d1ec14dd7f4c907bbd62c2d"
+    },
+    "UV.ContinueCollarGreen": {
+      "source_sha256": "bf2ae2ef6f83d14c2dfd319b4fead88d5bb360255b09be7d6ea12275242282f9",
+      "object_sha256": "2fe3fca2150ccc7c51cb57a2460245f3998fae463fc7c4b7e1f1b4f26269ba18"
+    },
+    "UV.ContinueRoughCurvatureAngular": {
+      "source_sha256": "e93c4d3dda15b930fa23abb42ebafa8d789881d7a97e4e74be7f5e5adb23e384",
+      "object_sha256": "d90965bc113a997dc672a9328557402bbbc8fb65d82191d540717e68303739b1"
+    },
+    "UV.ContinueRoughCurvatureCycles": {
+      "source_sha256": "b13392a891b56bddded68bfe8da07849362a3e6480cb2d9c63f386cc1115c0a9",
+      "object_sha256": "2eeb8c7ce6ee802677ba53dc32339ee29c513bcf65bbeabdab5a79ec6e9a2243"
+    },
+    "UV.ContinueRoughCurvatureGreen": {
+      "source_sha256": "880e1ba52eb88a58ccdf7f3b4416e677c75dd9a11657dd8b13c1b328a93b5e83",
+      "object_sha256": "bd8b165c9e56b7d4dcf720142d40447538fcd43aeb7d460718f27279142cf41e"
+    },
+    "UV.ExpandedNormalWordGreenEstimates": {
+      "source_sha256": "5b66edea2a9aad41d4089b22f8fb96854defa1338d85aea0e15b589bc8d700ff",
+      "object_sha256": "a1485149cc8da7fb9fb302d92f7a8531a686fa5a75d6e98704d117e044e23b63"
+    },
+    "UV.ContinueNeutralGreenDefinition": {
+      "source_sha256": "85fe169a2e49820df99402bb1a1af8030b506ae8bdfaa9c2d7ea623942a363b9",
+      "object_sha256": "5c0fe4110633c721f4835ec7d86f8faddc9a206ab0727be378d2e7be7943f5e2"
+    },
+    "UV.ContinueRoughCurvatureCoordinateFoundation": {
+      "source_sha256": "9782606d62074b20f0f2da3d2e95441c1f95b4f7f20d1c6648d5b192158ad81e",
+      "object_sha256": "da73ef6a253322d30d89959ed4afd0e1076d60f7d2b03c3121f645d1c9a72bde"
+    },
+    "UV.ExpandedNormalWordIntegralRadial": {
+      "source_sha256": "0b466bc70822ae86a75ffc153b4ea8a3554450fb6814f6fc2e63182b7b8d09a8",
+      "object_sha256": "53f7de883074fe29bfb922e76fc3afb6d736f8b4dd0ab34bfadbaf121725ae21"
+    },
+    "UV.Kernel": {
+      "source_sha256": "fee4f6d798d0eb3efa27cff677a2e6a46facffa8acacbb722299ef4c77896c55",
+      "object_sha256": "60ff842c2fa8f699cb04450e4327b4ce4ffb2be8330a9aebb197b7499f1cbe67"
+    },
+    "UV.KernelMeasure": {
+      "source_sha256": "1b5f62f6c77a0df3374a525a8f39f728f1dd11b363177450ff8644f9461b0f25",
+      "object_sha256": "0d0d5ba2b899e7164847a88253841e844453af174c702bc7cbb41fce8bb69a08"
+    },
+    "UV.SubordinationChange": {
+      "source_sha256": "b25ed20bc84c4603936f1106988a2dae7829ce62515ae7bb9cf7efbd499accf4",
+      "object_sha256": "6559fb1ff9635910a7b81a1f94822c308ce81d2938ae2e97b555c8f5c9638480"
+    },
+    "UV.SubordinationTilt": {
+      "source_sha256": "26d69498b2a5d884449d75e8af21144283d6c75ab8c604ab3a5d18e67385d5e8",
+      "object_sha256": "37ae74fd21f5d84c8e047929a41739c2dbc91ecf9f721a874138d950d5e11341"
+    },
+    "UV.Subordination": {
+      "source_sha256": "a706620a6c8329bbee716a727f6ebeaf6eaa9cd38446c791bdb2baf75f48d5aa",
+      "object_sha256": "3072ed37b8f8e617f88d2b6baaaef55ae6319a258f447b9686eb2d42a7938b66"
+    },
+    "UV.MomentRecurrence": {
+      "source_sha256": "ee7812456d206ca040949ea9d149b2ae75679bd344ca94055c6b58254a548b24",
+      "object_sha256": "66c8f1b349ce654fe4bf7758cf4d410a2129f68b092c11ec911ba763e66c4118"
+    },
+    "UV.ResumeConvergenceNetwork": {
+      "source_sha256": "801b15552881568093af415ea50b9f50c723fed46f145c6a06c6804a8406d2cc",
+      "object_sha256": "85a4faae37b92a765b1181c76fbdedee9a3bf52d29bbc45bbd81c8fb34fa0157"
+    },
+    "UV.ContinueNetworkTonelli": {
+      "source_sha256": "fc44119fc575923a39002b113d5ae3447a3427f074341bfb5deac3153e152b3f",
+      "object_sha256": "03f0f3dc52a3b463a0a56748bb7affd5c376dc1ef0971a0bca2563f7615fdf84"
+    },
+    "UV.ExpandedNormalWordIntegralRadialMeasure": {
+      "source_sha256": "d1db33b94c48cca403b2632acc196cc5282c7777c9a7cb8875b68de697854134",
+      "object_sha256": "0f03fc25e14bf1f6a50d4ebd49e356f545132d962756175a2bfb9dc630559879"
+    },
+    "UV.ExpandedNormalWordNeutralRadial": {
+      "source_sha256": "3c623b0eb7704fa5af74220eb29e7c87917e6fb25f087904e2dbc54a06b3d34f",
+      "object_sha256": "1af83216638200ade7270ed9080746d5cfac6b3d7f6fe8747a2971f513635e7e"
+    },
+    "UV.ExpandedNormalWordNeutralGreen": {
+      "source_sha256": "ccafdbd87d633cab6e99e0e72bfb6501156dd5dd8ccb9d4b47e018111b90fa24",
+      "object_sha256": "c70058fff9db23007bd2a4e7da1cc341be45d31581827f4b0e93f01bd64d65b4"
+    },
+    "UV.ExpandedNormalWordCompletion": {
+      "source_sha256": "4ba76d0b32e558799b07a73b03097fc32c12ac8e15476f040cf7cd61a1df4f91",
+      "object_sha256": "d3027f866549199554a5c42909e9b2beca0505889d8261b1970fad3ac4001cd8"
+    },
+    "UV.ExpandedRadialOperatorHeatMultiplier": {
+      "source_sha256": "9993e48a6779521ff52aa3da5af7bce772b50d6df9b186be5028b54c248fda43",
+      "object_sha256": "5e71512a408c43dde1bf9daa98855da5782cdd9936c190a1982324d55cad52ea"
+    },
+    "UV.ExpandedRadialOperatorInverse": {
+      "source_sha256": "be596170d69713a2fc1dd103ce8a794271342a4ef206c6b6e530b3b6e8ec3d14",
+      "object_sha256": "d4efd82e5016c5f433f82df07c739f25f736f54f52cc090a258df62b53eb0e03"
+    },
+    "UV.ContinueCollarCompactSpectrum": {
+      "source_sha256": "aceb49f98a817afb757d08e9396706e10a99b340aac5330c2d615cd27a454314",
+      "object_sha256": "1d3a0fe79703f80f5cf8d2e07625121f41d511b3bb8359eaabff04c7be833c8f"
+    },
+    "UV.ContinueCollarCompactBasis": {
+      "source_sha256": "866cf7954bfb108f4aa9683701b1589275d51168fd822981bded9bcf70bd06ae",
+      "object_sha256": "0ceac58f8b1fdb01ee64d05bedea693ba3a7664c4296dc5d01dc6e2818eb37a2"
+    },
+    "UV.ResumeCollarHeat": {
+      "source_sha256": "186577ffbbb26ca9908e2e84b31fd66cb7982e772c1361dbe88e9613830d55b2",
+      "object_sha256": "70741f3c24b25715361ff11cfbe82977671847531e566a87a826a69a8b7ab8ed"
+    },
+    "UV.ContinueCollarHSIdentity": {
+      "source_sha256": "d5ec89626c54b8a10a8ad1797381ac0859cec849a97ec71415b10b7925800fd2",
+      "object_sha256": "ed78a779805e4d71470b88f280592da514517407599f20d519b7c659294f976d"
+    },
+    "UV.ContinueCollarGreenOperator": {
+      "source_sha256": "82390ddd1a8928f5473ad7cc133698515cadf423824d3e33524c80edcd257a31",
+      "object_sha256": "9cbb8734046b1619d6854b6ddcfcc9908bc2ff4df6ab94b9fe1ecf69df28de97"
+    },
+    "UV.ContinueCollarGreenSmoothing": {
+      "source_sha256": "d5561284185fb5efb061a3ed38b6dd206187fe41e99007101d4e892e78ec8f58",
+      "object_sha256": "c8ebe9c6bc99a50cb74a0c8326f6309fcbe4d1748e3506ade803a2c8d2e8cec7"
+    },
+    "UV.ContinueCollarGreenInverse": {
+      "source_sha256": "b935fa09bcd02688c074968b77208b13b3618abd3926ac3a845c7f3baf485599",
+      "object_sha256": "3a48512e31533f73ee40f765ccfdc1b61d31830198a6bd05a7fffb959cc5b9cd"
+    },
+    "UV.ContinueCollarHilbertSchmidtCompact": {
+      "source_sha256": "4c1a0c9269aac97c3d3781a53a7209f2fb7380405d371b96e0d41e15d29601e8",
+      "object_sha256": "c895d17941f5a3d8f388052275f350d3706acd50a44ad311fe09fc93194ede27"
+    },
+    "UV.ContinueCollarGreenBasis": {
+      "source_sha256": "caa727ac942320fa2a1bf34cd523ae2fc51920fffb48e1835699a28a83967360",
+      "object_sha256": "f6da4791416c66c7574c3317c065f0f89dd0712a10718dc82c2167de95f98ab8"
+    },
+    "UV.ExpandedRadialOperator": {
+      "source_sha256": "a2c4dae40ab43283ccff4787fdda0b67ec231efd11efc62c03d7f60ed97b253e",
+      "object_sha256": "8d01cdc0a941edfe9f4a003f7cf50f8f84e557152399b0a620611fd1b4cbbad6"
+    },
+    "UV.ExpandedRadialOperatorPositive": {
+      "source_sha256": "9cf34a85e7630dd800a026092a766728522a48a6dbe84685fa32e1198d546dd2",
+      "object_sha256": "6c6affbe8272bba09e439d6ae7c9461251871a260da2f353cf6dc98f10054c0a"
+    },
+    "UV.ExpandedRadialOperatorEnergy": {
+      "source_sha256": "88ce3684e24ab885979e7f983d50f7c147ac4170b1d8e6b7eb836a8cd7420c2e",
+      "object_sha256": "6b4f860d543a786764267504aed8be7ccadad37722fde4b2f253d5bc41a197e5"
+    },
+    "UV.ExpandedRadialOperatorComplex": {
+      "source_sha256": "f136f4746c5713100a50497e325091c6239a1ea18ce585e4cf210e7752a5d38a",
+      "object_sha256": "2e14dd12707e3dc292b475a8b5dfb3285e8e4cc332e2d0b799c3f19a84067fa4"
+    },
+    "UV.ExpandedRadialOperatorComplexKernel": {
+      "source_sha256": "0d7fd2f9b2951a4cf4aca19cf113b462bd08037abd590fa8dc4c4ef9cf0cd87f",
+      "object_sha256": "06201608cad1745f37c654a00e66e4ee6aaee81bf4c3a7c0a8f2325c1933a2f4"
+    },
+    "UV.ExpandedRadialOperatorForm": {
+      "source_sha256": "3bfcb638234e1d08e5e2c9605522046c04bfd00459017c0e16cc5bccbc319ced",
+      "object_sha256": "c38af10e62194d31a8e826088e38de3a80cb2cf673b66baba6006c90dc82cae9"
+    },
+    "UV.ExpandedRadialSpectralBasis": {
+      "source_sha256": "86a5be0a6b8e1836104d3c5d44651d485c0d4f0c040e2a954904b040f0513658",
+      "object_sha256": "4c3355aab86b4241cb51bc6ea61925d9ef40a39ceab0c5978baff2de9e98c7f5"
+    },
+    "UV.ExpandedRadialOperatorHeatSemigroup": {
+      "source_sha256": "4d86a6fca860a06f435e8190589126de57dc4d67fdeadfa0ed10630bb7fb467d",
+      "object_sha256": "205f88dacc382d36851c9827c5f9c5d14cd698797dd33fe0b7ecc9ce265c5ffc"
+    },
+    "UV.ExpandedBoundedRadialKernel": {
+      "source_sha256": "4f4ae00fb45f99e45ef64fb3c88d99aee313bbc047ed400ec6f07567767b33d7",
+      "object_sha256": "22614a812bb6a7238da743d8c2ae4ec5ea100c476aa2f0dedd2d27ab8de33541"
+    },
+    "UV.ExpandedRadialOperatorTestSpace": {
+      "source_sha256": "57cbb9eb277fd1179d306d1b790e9670f400b0773550ab9d7e17b0dad13dd67d",
+      "object_sha256": "aa4abc7c1c2da53d1a1dbb62c9b07db35dda58b1fe408cd3d4dd8d9c72a9a419"
+    },
+    "UV.ExpandedRadialOperatorRegularity": {
+      "source_sha256": "2c3ef70c84582de9016f7bc14aaef852fdc149df93d075c6385606dbcf5d3760",
+      "object_sha256": "d7a9c5e447e056d5782a47ee4a009aa37db8b97212219e3c3742c1ae2b20360a"
+    },
+    "UV.ExpandedRadialOperatorForcing": {
+      "source_sha256": "9ff76746bcb4c4f88f0ce0a68d6b37ae8600f647904e7b98f99d9523800603d6",
+      "object_sha256": "47b8cd37f434874f2274a78be522cd303a6138ac9ca3a3142c2dd146d1b3db89"
+    },
+    "UV.ExpandedRadialOperatorHeatModes": {
+      "source_sha256": "6b4edee4c8a2c7a1c92bf67cf44618e69624997ae0b9df189f7cd27164ebb9b8",
+      "object_sha256": "ff325f67a302d8c0cb50c817dc8ed243971799dfc13cffbda2f2cf8312dd6804"
+    },
+    "UV.ExpandedRadialOperatorHeatSeries": {
+      "source_sha256": "9c2bc8c24669feebe7ab0fa857b823e0efea186963ab5d195ded57b470bcfe9b",
+      "object_sha256": "958ee0b3d29e69c4c35669fdfb2157fb645400f4a82dab00d45c3d93d00acb2b"
+    },
+    "UV.ContinueCollarEigenWeight": {
+      "source_sha256": "6fb0c64c7ad340b1c42cdf15ce587b23727142dd2677dd5a03b2ca106bb56116",
+      "object_sha256": "6e77fb044794f2bee5892ce1add0f6898ba1e37d5d83e980a4caea787f70e86b"
+    },
+    "UV.ContinueCollarEigenSpectrum": {
+      "source_sha256": "caa62a83258fe606f0a84bad1b45c69baeba67faa632ec961940eb6a2e062f69",
+      "object_sha256": "fee0c93a3982ef557749aa92cf5b30907080b134005611008134a105cd0c7785"
+    },
+    "UV.ContinueCollarEigenTrace": {
+      "source_sha256": "b4263ab5b767451ef3f8a1b8eb8de9d268d054761040cd35417e51e7e15c8c1e",
+      "object_sha256": "dafc7142218d2fad3d1f94ad8ea39112094ab7ded7fe740fbe67456b2a51ff07"
+    },
+    "UV.ContinueCollarWeightedOperator": {
+      "source_sha256": "e9e35c384aeb8d2f72be5b2969659b9ba447ba4e6758057155f26af104783fbf",
+      "object_sha256": "1d273d96380042fb96449fc58f30217dc9252fad3a334919caff180565464dae"
+    },
+    "UV.ExpandedRadialOperatorHeatRows": {
+      "source_sha256": "93a8709dd607621ead60080ad18928381712889562d05223d029ec2589c54dbe",
+      "object_sha256": "3c9edd972faa1d6419e05660050391f4899d6e1e36dea5553c993073e1b0db8c"
+    },
+    "UV.ExpandedRadialOperatorHeatConstruction": {
+      "source_sha256": "c2c9b7cf6909caa9194f360dc6eb1031bd40f176b84dfb9330e8d505b3435ac6",
+      "object_sha256": "307574f89250dd32104a57008828f20b1c9822c4c93da93c58265c4503cdfe21"
+    },
+    "UV.ExpandedHilbertSchmidtPreparation": {
+      "source_sha256": "20df1c61a304ee2c775c92dd9ebaae6b7e812db2f193cc053091c1e56ddfdaff",
+      "object_sha256": "3c7635b14636cc68a8b173f85a69853444c2646df1adf33d8c084e758825dcee"
+    },
+    "UV.ExpandedRadialOperatorHeatPreparation": {
+      "source_sha256": "981354ec889f5e9157f14afdda467af4d66c34690588d6d89d679dd56b2d3db3",
+      "object_sha256": "3be43e67f68b0bc6e42d12a77ead3b0c13957e1ccf8388ccf9a9852028582e19"
+    },
+    "UV.ExpandedNeutralRadialKernel": {
+      "source_sha256": "2f7c76da867e21724de827940b47d09cf018e61274838a4684b3a93b9313b944",
+      "object_sha256": "b760595497482e2736f9336058c5096cfec37283a35d37159fb1b7174140bbdc"
+    },
+    "UV.ExpandedNeutralRadialOperator": {
+      "source_sha256": "35295c0c86bb5c78e3a7bf33b80e7ac54d2beb0f488666fece05a2fa50ce281a",
+      "object_sha256": "49e0dbebfd28f9811ab30abf7b9e1e9762297411f1404f9e23411e864d6a5e79"
+    },
+    "UV.ExpandedRadialOperatorFormCore": {
+      "source_sha256": "f91eebf33fcad078e449a86a9876067d9060a7ee7b1364202deac5c2775096ef",
+      "object_sha256": "6d2814213d1d8edbe4783d0438d50980235d653a8fe3986e3a3300b65ef17ed9"
+    },
+    "UV.ExpandedRadialOperatorCutoff": {
+      "source_sha256": "9d476d8e74ef8fb6e4937ce7f9e1a4da5eba6d6875c540eae6d32998ebb4b175",
+      "object_sha256": "fbb54e4a0a6cc8b5d345397838466ba5b8e15508c859cd4b51b0bea13fc3768f"
+    },
+    "UV.ExpandedRadialOperatorCutoffEnergy": {
+      "source_sha256": "2b4733a0e5fa0f9c298e390c47c5bbf27347e8c8b7d3c1beac2717045a4cce84",
+      "object_sha256": "14bfd22e965921bb85f4a59ae7b7e421a74141cddcd27a36693af6bb220ee021"
+    },
+    "UV.ExpandedNeutralRadialConstruction": {
+      "source_sha256": "3beee48a51a2c6ae81bcc60847db670af3a3fc0e8a29faacee2d1371999e6d93",
+      "object_sha256": "4aa0f43e0070cb9088fdfb484fa729aa1d11b450bbc6a99aa98d07485415e860"
+    },
+    "UV.ExpandedRadialHeatKernel": {
+      "source_sha256": "56f2da2eebd660d019346afe62d09aec4e944338937ea4373e786f941e782d0e",
+      "object_sha256": "859e0e9ea25c0bf1553ea67f8c6206ab9ad429473c177d00952f2e8ea71f57bd"
+    },
+    "UV.ExpandedRadialTipBarrier": {
+      "source_sha256": "fbd809acfe7f84e4f60f7d5fc7cda5e6b5d276dc9ea076c3699573b6fc0de11a",
+      "object_sha256": "579f09a74e8738e9d82c5f5582dd470fb75c3dbcca141f5110d760b8605f60d2"
+    },
+    "UV.ExpandedRadialInhomogeneousEnergy": {
+      "source_sha256": "a63ff2b2a4332435bb1bbb6ac18fadb60f1d4257198fc1c55a952c72a1f409bf",
+      "object_sha256": "583e27c223588915a9e6e62a5e0a0f64da05ca8daa46fa6ab7c6ef84467f74d1"
+    },
+    "UV.ExpandedRadialOperatorForcingEnergy": {
+      "source_sha256": "4a5a9cb07784102d1173a6adda97e11ca91709f53fada8fb9dc6dc75e71cc0ba",
+      "object_sha256": "ac25929c43a5f5119823bb5486bb2864370fc54f6dd71d04749affbf3161aa56"
+    },
+    "UV.ExpandedRadialOperatorFormConvergence": {
+      "source_sha256": "b3237e8634debd301d29f3d2be0e136679beffda75b40f322cf3f46982a2d789",
+      "object_sha256": "bf40a377eaad3cb3b2f6f200936fdaa74df04e3a1cecbe71c3a66a69350b8ee4"
+    },
+    "UV.ExpandedRadialFriedrichs": {
+      "source_sha256": "807d9810312e86c6b027dc9344a19e9abad7878e6d96a107613ed89c2c5aadb7",
+      "object_sha256": "a8ad105c81505d2cc4becb776dbbccbf8529eb31a7334fa309f98c1575973402"
+    },
+    "UV.ExpandedNormalWordHeatAssembly": {
+      "source_sha256": "e9d6340a478b0c3bf6639af2be3ef0a2ec5e6e833e68918b62f488ee2074a8c8",
+      "object_sha256": "cab84e9e68b8f4abc6f3a1e09ac7ae4cee1a6bdb840c182bc1068f700f4d5849"
+    },
+    "UV.ExpandedRadialOperatorHeatTrace": {
+      "source_sha256": "a02c2add9e55274601afd33b301bae9eff36c2e777a4a0e32007c804d2975e61",
+      "object_sha256": "b935156c2bd9377cdd2dc34443301b4d889b70bdfb70e6c158db03b93580370d"
+    },
+    "UV.ExpandedNormalWordOneInterval": {
+      "source_sha256": "f54fac2305985a8dc4b7064823cec13201ca1c090a9da62b9f0b4a2dcd935c30",
+      "object_sha256": "128e782bdfbdba76ab042f7b01a0e6224f77c2915fe1b200255f831a23c14b1c"
+    }
+  },
+  "raw_log_sha256": "b6a9a04e78fbd86649e953bb87e7b5339c9097927dd39bb596afcce18e75bf83",
+  "log_format": "Compiler output with trailing whitespace stripped for Git."
+}

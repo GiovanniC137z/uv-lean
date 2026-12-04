@@ -44,20 +44,82 @@ def code_only(text):
     return "".join(result)
 
 
+def source_declaration_names(text, location="Lean source", kinds=("theorem", "lemma")):
+    """Track lexical namespaces and sections; compilation remains authoritative.
+
+    A single-prefix regex misidentifies declarations in nested namespaces and
+    rejects valid consolidated files. This collector follows the actual scope
+    stack, rejects public proof declarations outside UV, and keeps the separate
+    compiled-environment traversal of *all* UV declarations unchanged.
+    """
+    source = code_only(text)
+    if re.search(r"\b(sorry|admit|axiom)\b|debug\.skipKernelTC", source):
+        raise SystemExit(f"Forbidden proof placeholder or custom axiom in {location}")
+    ident = r"[\w'.]+"
+    kind_pattern = "|".join(re.escape(kind) for kind in kinds)
+    events = re.compile(
+        rf"^[ \t]*(?P<namespace>namespace)[ \t]+(?P<namespace_name>{ident})[ \t]*$"
+        rf"|^[ \t]*(?P<section>(?:noncomputable[ \t]+)?section)"
+        rf"(?:[ \t]+(?P<section_name>{ident}))?[ \t]*$"
+        rf"|^[ \t]*(?P<end>end)(?:[ \t]+(?P<end_name>{ident}))?[ \t]*$"
+        rf"|\b(?P<declaration>{kind_pattern})[ \t\n]+(?P<declaration_name>{ident})",
+        re.M,
+    )
+    parsed_events = list(events.finditer(source))
+    parsed_positions = {match.start() for match in parsed_events}
+    commands = re.compile(
+        r"^[ \t]*(?:namespace|(?:noncomputable[ \t]+)?section|end)\b"
+        r"|\b(?:theorem|lemma)\b", re.M)
+    for command in commands.finditer(source):
+        if command.start() not in parsed_positions:
+            line = source.count("\n", 0, command.start()) + 1
+            raise SystemExit(f"Unsupported inventory syntax at {location}:{line}")
+    stack, names, namespace = [], [], ""
+    seen_namespace = False
+    for match in parsed_events:
+        if match.group("namespace"):
+            raw = match.group("namespace_name")
+            previous = namespace
+            namespace = raw.removeprefix("_root_.") if raw.startswith("_root_.") else \
+                ".".join(part for part in (namespace, raw) if part)
+            stack.append(("namespace", raw, previous))
+            seen_namespace = True
+        elif match.group("section"):
+            stack.append(("section", match.group("section_name"), namespace))
+        elif match.group("end"):
+            if not stack:
+                raise SystemExit(f"Unmatched scope end in {location}")
+            kind, opened, previous = stack.pop()
+            closing = match.group("end_name")
+            if closing is not None and closing != opened:
+                raise SystemExit(f"Mismatched scope end {closing!r}; expected {opened!r} in {location}")
+            if kind == "namespace":
+                namespace = previous
+        else:
+            prefix = source[:match.start()].rsplit("\n", 1)[-1]
+            if re.search(r"\bprivate(?:\s+noncomputable)?\s+$", prefix):
+                continue  # Mangled private names are covered by the compiled namespace audit.
+            raw = match.group("declaration_name")
+            name = raw.removeprefix("_root_.") if raw.startswith("_root_.") else \
+                ".".join(part for part in (namespace, raw) if part)
+            if not name.startswith("UV."):
+                raise SystemExit(f"Public proof declaration outside UV: {name} in {location}")
+            names.append(name)
+    if not seen_namespace:
+        raise SystemExit(f"Missing explicit namespace in {location}")
+    if len(set(names)) != len(names):
+        raise SystemExit(f"Duplicate source theorem names in {location}")
+    return names
+
+
+def source_theorem_names(text, location="Lean source"):
+    return source_declaration_names(text, location)
+
+
 def theorem_names():
     names = []
     for path in sorted((ROOT / "UV").glob("*.lean")):
-        source = code_only(path.read_text())
-        if re.search(r"\b(sorry|admit|axiom)\b|debug\.skipKernelTC", source):
-            raise SystemExit(f"Forbidden proof placeholder or custom axiom in {path.name}")
-        namespaces = re.findall(r"^namespace\s+(\S+)", source, re.M)
-        if len(namespaces) != 1 or not (namespaces[0] == "UV" or namespaces[0].startswith("UV.")):
-            raise SystemExit(f"Expected one explicit UV namespace in {path.name}")
-        for match in re.finditer(r"\b(?:theorem|lemma)\s+([\w'.]+)", source):
-            prefix = source[:match.start()].rsplit("\n", 1)[-1]
-            if re.search(r"\bprivate\s+$", prefix):
-                continue  # Its mangled compiled name is included by the namespace audit.
-            names.append(namespaces[0] + "." + match.group(1))
+        names.extend(source_theorem_names(path.read_text(), path.name))
     if not names or len(set(names)) != len(names):
         raise SystemExit("Missing or duplicate theorem names")
     return names

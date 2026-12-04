@@ -3570,8 +3570,8 @@
     ]
   },
   "thm:uv-normal-word": {
-    "status": "partial",
-    "scope": "For the exceptional angular modes Lean proves an exact if-and-only-if test for the reduced positive block integral, over all block coordinates 1+y ≥ 1. It has one factor with exponent d_B−1 per block and one minimum per neutral edge. Self-loops and repeated edges count separately. A finite dyadic layer adds exactly the cut exponent, and a subset at equality or above already gives a nonsummable ray. The two-shift condition is P < 10 and the four-alternating-shift conditions are P₀ < 13, P₁ < 13 and P₀+P₁ < 20. The reduction of the original ordered Friedrichs heat trace to this block integral, the localized short-time lower estimates and the sum of sectors without neutral intervals remain open.",
+    "status": "verified",
+    "scope": "Lean proves the complete if-and-only-if criterion for every nonempty closed scalar word with nonnegative radial powers and integer shifts of sum zero, using the canonical actual Friedrichs radial heat kernels. The final endpoint integrates the positive radial cycle and its full angular starting-mode sum inside the independent ordinary-duration integral, exactly as defined in the source. Its conclusion holds for every positive finite duration cutoff. The one-insertion case diverges; for n > 1 the all-nonzero sectors are finite exactly when the sum of radial powers is less than 8n-3. For every exceptional mode, the proof contracts precisely the nonzero-mode edges and retains all indexed neutral edges, including self-loops and repeated edges; the exact block exponent and every nonempty-block-set strict inequality are equivalent to finiteness of the actual ordered heat word. Charged and neutral form-core/operator identifications, finite-duration kernel comparisons, Tonelli exchanges and angular prefix routing are proved rather than assumed. This verifies the named scalar criterion; identifying a separate physical electromagnetic source with these scalar words is outside this theorem.",
     "lean": [
       "UV.NormalWord.layer_step",
       "UV.NormalWord.box_ray",
@@ -3579,7 +3579,20 @@
       "UV.NormalWord.cell_weight",
       "UV.NormalWord.block_integral_iff",
       "UV.NormalWord.two_shift_block_integral",
-      "UV.NormalWord.four_shift_block_integral"
+      "UV.NormalWord.four_shift_block_integral",
+      "UV.ExpandedNormalWord.canonical_closed_scalar_word_criterion",
+      "UV.ExpandedNormalWord.closedAngularOffsets_eq_partialSum",
+      "UV.ExpandedNormalWord.totalRadialHeatCost_eq_durationFirst",
+      "UV.ExpandedNormalWord.normal_word_one_interval_diverges",
+      "UV.ExpandedNormalWord.canonical_normal_word_all_lengths_iff",
+      "UV.ExpandedNormalWord.cyclicBlockExponent_eq",
+      "UV.ExpandedNormalWord.radialHeatWordCost_finite_iff",
+      "UV.ExpandedRadialOperator.radial_friedrichs_form_core",
+      "UV.ExpandedRadialOperator.radialForm_represents_operator",
+      "UV.ExpandedRadialOperator.radialForm_representation_converse",
+      "UV.ExpandedRadialOperator.complexRadialHeat_generator",
+      "UV.ExpandedRadialOperator.complexRadialHeat_complexEmbed",
+      "UV.ExpandedNeutralRadial.neutral_friedrichs_form_core"
     ]
   },
   "prop:dualrev-uvheat-depth": {

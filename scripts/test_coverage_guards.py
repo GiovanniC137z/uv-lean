@@ -13,12 +13,76 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import audit
 import claims
 import completeness
 import displays
 import equations
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class NamespaceAuditGuards(unittest.TestCase):
+    """Consolidated proof files must retain every public proof root."""
+
+    def test_reopened_and_nested_namespaces(self):
+        source = """
+noncomputable section First
+namespace UV.Radial
+theorem first : True := by trivial
+namespace Heat
+theorem second : True := by trivial
+end Heat
+private theorem helper : True := by trivial
+end UV.Radial
+end First
+namespace UV.Radial
+@[simp] theorem third : True := by trivial
+end UV.Radial
+"""
+        self.assertEqual(audit.source_theorem_names(source),
+                         ["UV.Radial.first", "UV.Radial.Heat.second", "UV.Radial.third"])
+
+    def test_comments_do_not_add_roots(self):
+        source = """/- namespace UV.Fake /- theorem nested -/ -/
+namespace UV.Real
+-- theorem absent : False := by sorry
+theorem present : True := by trivial
+end UV.Real
+"""
+        self.assertEqual(audit.source_theorem_names(source), ["UV.Real.present"])
+
+    def test_equation_definitions_use_the_same_scope_stack(self):
+        source = """namespace UV.First
+def value : Nat := 1
+end UV.First
+namespace UV.Second
+abbrev value := Nat
+private def hidden : Nat := 2
+end UV.Second
+"""
+        self.assertEqual(audit.source_declaration_names(source, kinds=("def", "abbrev")),
+                         ["UV.First.value", "UV.Second.value"])
+
+    def test_duplicate_reopened_name_rejected(self):
+        source = "namespace UV.Test\ntheorem a : True := by trivial\nend UV.Test\n"
+        with self.assertRaisesRegex(SystemExit, "Duplicate source theorem"):
+            audit.source_theorem_names(source + source)
+
+    def test_public_proof_outside_uv_rejected(self):
+        with self.assertRaisesRegex(SystemExit, "outside UV"):
+            audit.source_theorem_names("namespace Other\ntheorem a : True := by trivial\nend Other\n")
+
+    def test_mismatched_scope_rejected(self):
+        with self.assertRaisesRegex(SystemExit, "Mismatched scope"):
+            audit.source_theorem_names("namespace UV.One\nend UV.Two\n")
+
+    def test_placeholders_and_kernel_skipping_rejected(self):
+        for text in ["theorem a : False := by sorry", "axiom a : False",
+                     "set_option debug.skipKernelTC true"]:
+            with self.subTest(text=text):
+                with self.assertRaisesRegex(SystemExit, "Forbidden proof"):
+                    audit.source_theorem_names("namespace UV.Test\n" + text + "\nend UV.Test\n")
 
 
 class CoverageGuards(unittest.TestCase):
