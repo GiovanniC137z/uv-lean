@@ -1,0 +1,3 @@
+Physical parent symmetry roots passed: 11
+Physical parent symmetry namespace audit passed: 734
+Physical parent symmetry transitive axioms: [propext, Classical.choice, Quot.sound]

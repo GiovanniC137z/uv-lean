@@ -1,0 +1,3 @@
+Arrow Gaussian roots passed: 10
+Arrow Gaussian namespace audit passed: 1717
+Arrow Gaussian transitive axioms: [propext, Quot.sound, Classical.choice]

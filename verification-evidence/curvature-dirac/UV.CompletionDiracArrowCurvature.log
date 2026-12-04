@@ -1,0 +1,3 @@
+Arrow-curvature roots passed: 8
+Arrow-curvature namespace audit passed: 114
+Arrow-curvature transitive axioms: [Quot.sound, propext, Classical.choice]

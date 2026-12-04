@@ -1,0 +1,3 @@
+Original-profile curvature roots: 7
+Original-profile curvature namespace declarations: 22
+Original-profile curvature transitive axioms: [propext, Classical.choice, Quot.sound]

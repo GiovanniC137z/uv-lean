@@ -1,0 +1,3 @@
+Photon depth roots passed: 12
+Photon depth namespace audit passed: 10185
+Photon depth transitive axioms: [propext, Quot.sound, Classical.choice]

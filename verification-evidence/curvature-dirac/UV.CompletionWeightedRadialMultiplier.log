@@ -1,0 +1,3 @@
+Weighted ground multiplier roots passed: 4
+Weighted ground multiplier namespace audit passed: 1013
+Weighted ground multiplier transitive axioms: [propext, Classical.choice, Quot.sound]

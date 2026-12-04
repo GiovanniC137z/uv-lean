@@ -1820,3 +1820,11 @@ import UV.CompletionDiracMaxwellOpenPhotonCoefficients
 import UV.RecoveredDiracGraphEndpoint
 import UV.CompletionDiracMaxwellOpenOrderMoments
 import UV.CompletionDiracMaxwellOpenRouting
+import UV.CompletionNeumannMeshLimits
+import UV.CompletionDiracArrowCurvature
+import UV.CompletionDiracMaxwellPhotonDepth
+import UV.CompletionWeightedRadialCurvatureAC
+import UV.CompletionDiracArrowParentSymmetry
+import UV.CompletionWeightedRadialMultiplier
+import UV.CompletionDiracArrowGaussian
+import UV.CompletionWeightedRadialMoments

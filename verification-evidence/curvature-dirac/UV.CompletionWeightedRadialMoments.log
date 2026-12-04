@@ -1,0 +1,3 @@
+Weighted inverse moment roots passed: 2
+Weighted inverse moment namespace audit passed: 1058
+Weighted inverse moment transitive axioms: [propext, Classical.choice, Quot.sound]

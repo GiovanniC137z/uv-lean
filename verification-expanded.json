@@ -4649,5 +4649,35 @@
       "UV.NeutralTipPair.ground_prepared_wilson_memLp"
     ],
     "scope": "For the displayed periodized hopping kernel the squared spatial Hilbert–Schmidt norm is at most C/(sqrt r)^3 for 0<r≤1, uniformly over bounded measurable phases including the Wilson phase. The CAR hop from the onsite vacuum gives the heat-law integral with the transverse factor after projection onto the two normalized constant spatial modes and the photon vacuum. This projection is strictly positive for every real charge at every positive depth. The quartic neutral ground-prepared kernel has finite joint norm. Establishing the full many-body form sum, its ground-state perturbation and charged spectral measures, and the inverse moments in nonzero angular sectors remains open for this proposition."
+  },
+  "cor:g5R-induced-Dirac": {
+    "status": "partial",
+    "scope": "The chosen independent exterior generators and real form give the quadratic curvature action of the charged Maxwell parent after the chiral row substitution, whose Berezin determinant is one. The finite Grassmann integral of the actual action exponential equals the parent determinant, with its sign and common vacuum normalization. The centered reflected Neumann mesh converges first to the cosh readout at fixed far boundary and then to the Poisson factor at fixed momentum, including the zero mode. The massive parent graph theorem covers fixed probes, photon sewings and a common depth law. Relating all local derivative, normal-neighbor, and boundary copies and their probe insertions to the common normalized open and closed parent source through this regulator remains a separate obligation.",
+    "lean": [
+      "UV.ExpandedFredholm.maxwell_arrow_curvature_eq_weighted_parent",
+      "UV.ExpandedFredholm.maxwell_arrow_curvature_row_change",
+      "UV.ExpandedFredholm.maxwell_arrow_weighted_berezin_eq_parent",
+      "UV.DiracArrow.gamma5_bordered_berezin",
+      "UV.NeumannMesh.mesh_readout_tendsto",
+      "UV.NeumannMesh.continuumReadout_tendsto",
+      "UV.NeumannMesh.continuumReadout_zero",
+      "UV.ExpandedFredholm.dirac_parent_fixed_order_uv",
+      "UV.ExpandedFredholm.dirac_parent_common_depth_uv",
+      "UV.ExpandedFredholm.maxwell_arrow_curvature_gaussian",
+      "UV.ExpandedFredholm.maxwell_arrow_relative_cutoff"
+    ]
+  },
+  "cor:g5R-fluctuating-induced": {
+    "status": "partial",
+    "scope": "For each admitted finite-action profile and nonzero charge magnitude the source radial form has a self-adjoint Friedrichs realization and a normalized ground state. Lean derives the tip bounds from finite action and proves the weighted ground-state identity, including integrability of the energy of the multiplied state, for bounded-interval continuously differentiable multipliers. Fatou’s lemma removes the bounded regularization and gives the quantitative boost from a finite inverse moment of order t to one of order t + 6 for every t ≥ 0. The graph conclusion additionally needs inverse radius moments for the single normalized joint preparation and the identification of its charged readout with the full represented-curvature source.",
+    "lean": [
+      "UV.WeightedRadialCurvatureSource.source_finite_action_bounds",
+      "UV.WeightedRadialSource.source_friedrichs_realization",
+      "UV.WeightedRadialSource.source_operator_selfAdjoint",
+      "UV.WeightedRadialSource.source_ground_state_exists",
+      "UV.WeightedRadialSource.weighted_ground_multiplier_identity",
+      "UV.ExpandedFredholm.dirac_parent_common_depth_uv",
+      "UV.WeightedRadialSource.source_inverse_moment_boost"
+    ]
   }
 }
