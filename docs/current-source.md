@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-223 of 758 displays have an individual mapping, including 192 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+230 of 758 displays have an individual mapping, including 199 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -347,7 +347,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:polish-geomomentum-generator](../paper/current/UV.tex#L11402) | No separate equation mapping |
 | [eq:intrinsic-momentum](../paper/current/UV.tex#L11432) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-intrinsic-momentum) |
 | [eq:fw-physical-endpoints](../paper/current/UV.tex#L11460) | verified |
-| [eq:fw-signed-orderers](../paper/current/UV.tex#L11477) | No separate equation mapping |
+| [eq:fw-signed-orderers](../paper/current/UV.tex#L11477) | verified |
 | [eq:fw-dyson-direction](../paper/current/UV.tex#L11517) | No separate equation mapping |
 | [eq:fw-antiverse-adjoint](../paper/current/UV.tex#L11529) | No separate equation mapping |
 | [eq:fw-mixed-boundary-amplitudes](../paper/current/UV.tex#L11546) | No separate equation mapping |
@@ -556,13 +556,13 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:positive-pole-Gram-matrix](../paper/current/UV.tex#L16574) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-positive-pole-Gram-matrix) |
 | [eq:invertible-residue-normalization](../paper/current/UV.tex#L16605) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-invertible-residue-normalization) |
 | [eq:physical-field-source-duality](../paper/current/UV.tex#L16621) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-physical-field-source-duality) |
-| [eq:update-GT-contour-identity](../paper/current/UV.tex#L16679) | No separate equation mapping |
-| [eq:update-GT-ordering-correction](../paper/current/UV.tex#L16710) | No separate equation mapping |
-| [eq:fw-wightman-sheet](../paper/current/UV.tex#L16734) | No separate equation mapping |
+| [eq:update-GT-contour-identity](../paper/current/UV.tex#L16679) | verified |
+| [eq:update-GT-ordering-correction](../paper/current/UV.tex#L16710) | verified |
+| [eq:fw-wightman-sheet](../paper/current/UV.tex#L16734) | verified |
 | [eq:update-vectorial-canonical-split](../paper/current/UV.tex#L16753) | verified |
-| [eq:update-directed-virtual-orderers](../paper/current/UV.tex#L16769) | No separate equation mapping |
-| [eq:update-directed-contour-sum](../paper/current/UV.tex#L16780) | No separate equation mapping |
-| [eq:update-GT-contour-defect](../paper/current/UV.tex#L16788) | No separate equation mapping |
+| [eq:update-directed-virtual-orderers](../paper/current/UV.tex#L16769) | verified |
+| [eq:update-directed-contour-sum](../paper/current/UV.tex#L16780) | verified |
+| [eq:update-GT-contour-defect](../paper/current/UV.tex#L16788) | verified |
 | [eq:update-vectorial-inverse-variation](../paper/current/UV.tex#L16809) | verified |
 | [eq:update-vectorial-boundary-response](../paper/current/UV.tex#L16820) | verified |
 | [eq:physical-cut-map](../paper/current/UV.tex#L16891) | partial · [Archive, revised display](equation-coverage.md#eq-physical-cut-map) |

@@ -1874,3 +1874,7 @@ import UV.PauliCutPlane
 import UV.PauliCutDeficit
 import UV.HelicityMassCut
 import UV.HarmonicPairRatio
+import UV.SectorPlaneContourOrdering
+import UV.SectorPlaneContourSpectrum
+import UV.SectorPlaneVirtualContour
+import UV.SectorPlaneContourWitness

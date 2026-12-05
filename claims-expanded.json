@@ -12770,6 +12770,18 @@
       ]
     },
     {
+      "label": "eq:fw-signed-orderers",
+      "source_line": 11290,
+      "status": "verified",
+      "scope": "The case-defined ordered operator product on the affinely embedded unit carrier gives the two displayed Heaviside formulas in an arbitrary real algebra. Equal carrier coordinates give the symmetric half-weight. An exchange factor allows the odd-field sign. The same-plane physical GT order selects the appropriate carrier branch in each sector.",
+      "lean": [
+        "UV.SectorPlane.Plane.signed_carrier_orderers",
+        "UV.SectorPlane.carrier_ordered_step",
+        "UV.SectorPlane.contourStep_opposite",
+        "UV.SectorPlane.Plane.contour_order_eq_carrier"
+      ]
+    },
+    {
       "label": "eq:fw-positive-state-measure",
       "source_line": 11423,
       "status": "verified",
@@ -13333,6 +13345,41 @@
       ]
     },
     {
+      "label": "eq:update-GT-contour-identity",
+      "source_line": 16485,
+      "status": "verified",
+      "scope": "Evaluating the two actual bosonic operator orders in the same state gives both diagonal components, whose sum equals the greater and lesser Wightman functions, including equal GT. A common linear smearing preserves the sum. With a unitary equal source and a trace-one state, the adjacent finite-dimensional trace formula also gives one.",
+      "lean": [
+        "UV.SectorPlane.Plane.bosonic_contour_components",
+        "UV.SectorPlane.paired_contour_components",
+        "UV.SectorPlane.Plane.contour_order_eq_carrier",
+        "UV.SectorPlane.contour_equal_source_trace"
+      ]
+    },
+    {
+      "label": "eq:update-GT-ordering-correction",
+      "source_line": 16516,
+      "status": "verified",
+      "scope": "On the admitted two-endpoint pairing domain, subtracting the transfer of the ordered covariance from the ordering of the two transferred Wightman functions gives the real kernel product times the difference of GT step weights times the state commutator. For Bochner-integrable fields in a complete normed algebra, the product of separately smeared operators yields this Wightman pairing by Fubini. A real two-slice exchange kernel on Hermitian Pauli fields gives discrepancy 2i in the first vector state.",
+      "lean": [
+        "UV.SectorPlane.Plane.contour_transfer_commutator",
+        "UV.SectorPlane.smeared_wightman_product",
+        "UV.SectorPlane.two_slice_transfer_witness",
+        "UV.SectorPlane.reversed_slice_pauli_discrepancy"
+      ]
+    },
+    {
+      "label": "eq:fw-wightman-sheet",
+      "source_line": 16540,
+      "status": "verified",
+      "scope": "For a free scalar channel with unit residue in either sector, the selected coarea integral equals 2π times the full shell tested with the positive oriented-momentum selector. Reversing the full four-momentum gives the other sheet, using reflection invariance of spatial volume. Both are positive on nonnegative tests and their sum is the complete 2π shell pairing.",
+      "lean": [
+        "UV.SectorPlane.Plane.free_wightman_sheets",
+        "UV.SectorPlane.Plane.free_wightman_reflection",
+        "UV.SectorPlane.Plane.free_wightman_positive"
+      ]
+    },
+    {
       "label": "eq:update-vectorial-canonical-split",
       "source_line": 16559,
       "status": "verified",
@@ -13342,6 +13389,41 @@
         "UV.SectorPlane.Plane.inverse_pole_test_limits",
         "UV.SectorPlane.Plane.canonical_pole_split",
         "UV.SectorPlane.Plane.canonical_pole_test_limits"
+      ]
+    },
+    {
+      "label": "eq:update-directed-virtual-orderers",
+      "source_line": 16575,
+      "status": "verified",
+      "scope": "On either oriented GT branch at positive mass and stable-half depth, the limit exists separately on compact Lipschitz real four-momentum tests. Lean integrates the canonical signed pole unit, the literal same-height stable numerator and the vectorial inverse in the quotient carrier. The boundary is the on-shell phase times the bare PV/delta pairing plus the ordinary integral of the shell-subtracted phase. The affine sector determines the evolution label realizing each sign.",
+      "lean": [
+        "UV.SectorPlane.Plane.contour_branch_side",
+        "UV.SectorPlane.contour_numerator_unit",
+        "UV.SectorPlane.Plane.virtual_contour_pair_readout",
+        "UV.SectorPlane.Plane.virtual_contour_boundary"
+      ]
+    },
+    {
+      "label": "eq:update-directed-contour-sum",
+      "source_line": 16586,
+      "status": "verified",
+      "scope": "The sum of the two regulated canonical stable-half virtual lines tends, on compact Lipschitz real four-momentum tests at positive mass, to minus twice the sine-weighted principal value plus 2π cos(am) times the full two-sheet delta. On the manuscript’s timelike chart the sine weight is sin(a√w). The tested limit is an equality in the directed quotient carrier.",
+      "lean": [
+        "UV.SectorPlane.Plane.virtual_contour_sum",
+        "UV.SectorPlane.Plane.virtual_contour_pair_readout",
+        "UV.SectorPlane.stable_massive_sine_pv_cutoff_independent"
+      ]
+    },
+    {
+      "label": "eq:update-GT-contour-defect",
+      "source_line": 16594,
+      "status": "verified",
+      "scope": "At positive mass, subtracting the two canonical virtual lines from the undressed unit-residue physical sheet sum gives twice the sine-weighted PV plus 2π[1−cos(am)] times the full shell delta. At every positive depth a smooth compact four-momentum test annihilates the physical shell but yields a strictly positive defect, including when cos(am)=1. This comparison determines only the sum of the required corrections.",
+      "lean": [
+        "UV.SectorPlane.Plane.virtual_contour_defect",
+        "UV.SectorPlane.Plane.free_wightman_sheets",
+        "UV.SectorPlane.contour_defect_on_normal_test",
+        "UV.SectorPlane.Plane.virtual_contour_defect_witness"
       ]
     },
     {
