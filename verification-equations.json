@@ -2588,5 +2588,37 @@
       "UV.normalFirstPassage_integral",
       "UV.torusPhase_firstPassage"
     ]
+  },
+  "eq:g5I-rate": {
+    "status": "verified",
+    "scope": "For the two real position-space Schwartz waves from the relative-phase preparation, with the minus wave nodal and the plus wave nonzero at the mark, the cutoff response converges to the uncut nodal response exactly when sin²(θδ/2)=o(√δ) as δ decreases to zero. The proof evaluates the original squared Born amplitude after placing the phase on the second band, proves √δ Jδ(n₊) → n₊(0)/√π from the cutoff heat kernel, and removes the cutoff in the finite nodal return. The constructed normalized pair has the same momentum-space modulus for every relative phase at every momentum.",
+    "lean": [
+      "UV.RevisionBoundary.isospectral_normal_preparations",
+      "UV.VerifyVisitConnectedJet.visit_cutoff_exact",
+      "UV.BoundaryPhase.born_cutoff_leading",
+      "UV.BoundaryPhase.nodal_cutoff_limit",
+      "UV.BoundaryPhase.phase_cutoff_iff",
+      "UV.BoundaryPhase.isospectral_phase_test"
+    ]
+  },
+  "eq:g5N-rate": {
+    "status": "verified",
+    "scope": "On the fixed-slope surface f(r)=r⁴, take the normalized lowest state of the Friedrichs operator at signed integer charge j≠0. For the manuscript’s Gaussian midpoint return Nⱼ(L), the limit of L^(3/5) log[L Nⱼ(L)] as L decreases to zero is exactly −5|j|^(2/5)/3. The upper estimate controls the entire radius interval. The lower estimate integrates a positive window around the moving minimizing radius (|j|L)^(1/5).",
+    "lean": [
+      "UV.HeatLinkGround.ground_form",
+      "UV.HeatLinkGround.lowest_density",
+      "UV.QuarticReturn.scaled_rate",
+      "UV.QuarticReturn.ground_return_rate"
+    ]
+  },
+  "eq:geom-new-conformal-uv": {
+    "status": "verified",
+    "scope": "For every admitted finite-curvature profile and each nonzero signed angular charge, the normalized lowest radial density divided by f(r) exp[−2|j| ∫ᵣᵃ ds/f(s)] tends to a finite, strictly positive constant as r decreases to zero, for every fixed interior reference radius a. The proof constructs a representative of the lowest Friedrichs vector, matches two flux barriers across the singular endpoint, and proves a limit for the ratio.",
+    "lean": [
+      "UV.WeightedRadialSource.source_friedrichs_realization",
+      "UV.FreeSlopeTip.conformal_ratio_comparison",
+      "UV.FreeSlopeTip.optical_mode_limit",
+      "UV.FreeSlopeTip.conformal_ground_density"
+    ]
   }
 }

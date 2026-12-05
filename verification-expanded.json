@@ -4490,14 +4490,21 @@
     "scope": "On the nonzero charged quartic radial Dirichlet interval the actual spectral heat kernel has two-endpoint exponential tip bounds. Its density relative to the positive normalized ground-state law is in L^(5/2) at each positive duration. The ordinary and ground-state-transformed kernels obey the pointwise Chapman–Kolmogorov identity, with their respective radial measures. Given the spectral endpoint law and a sixth path moment, Hölder gives the graph bound for arbitrary L² radial boundary vectors. Positivity and identification of the required path measure and the sixth moment for the resummed graph remain open."
   },
   "cor:geo-free-slope-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.FreeSlopeTip.quadrature_change",
       "UV.FreeSlopeTip.outer_normalization",
       "UV.FreeSlopeTip.proper_radius_quartic_tip",
-      "UV.FreeSlopeTip.barrier_radial_residual"
+      "UV.FreeSlopeTip.barrier_radial_residual",
+      "UV.WeightedRadialSource.source_friedrichs_realization",
+      "UV.FreeSlopeTip.optical_mode_limit",
+      "UV.FreeSlopeTip.ground_density",
+      "UV.HeatLinkMarks.ElectricOrders.Pattern.original_contact",
+      "UV.HeatLinkMarks.ElectricOrders.Pattern.original_photons",
+      "UV.HeatLinkMarks.ElectricOrders.Pattern.full_sum",
+      "UV.FreeSlopeTip.minimizing_graphs"
     ],
-    "scope": "Starting from the variational quadrature with the stated normalization, computes the outer multiplier 3√C and proves f*(r)/r⁴ → √C/56 at the tip. Differentiates the variable-profile barrier in the radial eigenvalue equation. Identification and comparison of the singular ground state, and the induced interacting graph conclusion, remain open."
+    "scope": "For the positive finite-curvature profile selected by the free-outer-slope quadrature, the normalized lowest vector of the actual charged radial Friedrichs operator has a positive density in the interior. Its tip suppression absorbs the determinant and every fixed inverse power of proper radius. On a fixed full-rank flat four-torus, for any nonzero integer angular charge, positive mass and κ, with σ²=κr and the Maxwell zero mode fixed, the determinant-weighted free partition is finite and strictly positive. Division by this same partition gives a probability. Every fixed electromagnetic graph with fixed Fourier probes and unit polarizations has a finite integrated absolute sum over all its original charged and photon momenta. The radial draw is shared across that graph."
   },
   "prop:seam-uv-resummed": {
     "status": "partial",

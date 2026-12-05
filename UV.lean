@@ -1857,3 +1857,6 @@ import UV.WilsonFiniteSourceProjection
 import UV.WilsonFiniteChargedFibre
 import UV.CompletionWilsonSoftRadiusFourierEnlargement
 import UV.HeatLinkSourceIdentification
+import UV.BoundaryPhaseCriterion
+import UV.QuarticReturnRate
+import UV.FreeSlopeGraphs

@@ -50,7 +50,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
-| [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | partial |
+| [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | verified |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | verified |
 | [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | verified |
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | partial |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-192 of 758 displays have an individual mapping, including 161 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+195 of 758 displays have an individual mapping, including 164 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -246,7 +246,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeA-fermionic-schur](../paper/current/UV.tex#L1654) | verified |
 | [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | No separate equation mapping |
 | [eq:g5I-cost](../paper/current/UV.tex#L1998) | No separate equation mapping |
-| [eq:g5I-rate](../paper/current/UV.tex#L2080) | No separate equation mapping |
+| [eq:g5I-rate](../paper/current/UV.tex#L2080) | verified |
 | [eq:phys-uv-coherent-visit](../paper/current/UV.tex#L2328) | No separate equation mapping |
 | [eq:phys-uv-angular-selection](../paper/current/UV.tex#L2378) | No separate equation mapping |
 | [eq:physical-seam-uv](../paper/current/UV.tex#L2852) | No separate equation mapping |
@@ -300,9 +300,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:g5N-bridge](../paper/current/UV.tex#L6124) | verified |
 | [eq:g5N-moment](../paper/current/UV.tex#L6137) | verified |
 | [eq:g5N-normal-geometry](../paper/current/UV.tex#L6157) | No separate equation mapping |
-| [eq:g5N-rate](../paper/current/UV.tex#L6243) | No separate equation mapping |
+| [eq:g5N-rate](../paper/current/UV.tex#L6243) | verified |
 | [eq:g5N-boost](../paper/current/UV.tex#L7290) | No separate equation mapping |
-| [eq:geom-new-conformal-uv](../paper/current/UV.tex#L7376) | No separate equation mapping |
+| [eq:geom-new-conformal-uv](../paper/current/UV.tex#L7376) | verified |
 | [eq:g5F-budget](../paper/current/UV.tex#L7571) | No separate equation mapping |
 | [eq:g5F-normal-action](../paper/current/UV.tex#L7670) | No separate equation mapping |
 | [eq:s6-heatK](../paper/current/UV.tex#L7793) | partial |

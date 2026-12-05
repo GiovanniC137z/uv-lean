@@ -1920,15 +1920,22 @@
       "title_tex": "Bare electromagnetic graphs on the free-slope minimizing surface",
       "source_line": 8709,
       "statement_tex": "Use the positive rotational curvature block in \\eqref{eq:g5N-normal-geometry} with the\nproper interval and outer circumference fixed as there, and leave the\nouter slope free. Prepare its minimizing profile $f_*$ in the sense\nof that variational problem, then use the lowest radial state in an\nangular sector $j\\ne0$. Couple one draw of $r$ from this state to the\ncharged heat transfer of lapse $\\kappa\\,r$ and to the harmonic photon readout\nat distance $r$ throughout the represented curvature source. On a fixed\nflat Euclidean four-torus with positive charged mass and the Maxwell\nzero mode fixed, the determinant-weighted free normalization is finite.\nEvery fixed bare electromagnetic graph with fixed Fourier probes is\nabsolutely ultraviolet finite at every finite order in the electric\ncharge. These sums use the entire reciprocal lattice.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.FreeSlopeTip.quadrature_change",
         "UV.FreeSlopeTip.outer_normalization",
         "UV.FreeSlopeTip.proper_radius_quartic_tip",
-        "UV.FreeSlopeTip.barrier_radial_residual"
+        "UV.FreeSlopeTip.barrier_radial_residual",
+        "UV.WeightedRadialSource.source_friedrichs_realization",
+        "UV.FreeSlopeTip.optical_mode_limit",
+        "UV.FreeSlopeTip.ground_density",
+        "UV.HeatLinkMarks.ElectricOrders.Pattern.original_contact",
+        "UV.HeatLinkMarks.ElectricOrders.Pattern.original_photons",
+        "UV.HeatLinkMarks.ElectricOrders.Pattern.full_sum",
+        "UV.FreeSlopeTip.minimizing_graphs"
       ],
       "lean_projects": {},
-      "scope": "Starting from the variational quadrature with the stated normalization, computes the outer multiplier 3√C and proves f*(r)/r⁴ → √C/56 at the tip. Differentiates the variable-profile barrier in the radial eigenvalue equation. Identification and comparison of the singular ground state, and the induced interacting graph conclusion, remain open.",
+      "scope": "For the positive finite-curvature profile selected by the free-outer-slope quadrature, the normalized lowest vector of the actual charged radial Friedrichs operator has a positive density in the interior. Its tip suppression absorbs the determinant and every fixed inverse power of proper radius. On a fixed full-rank flat four-torus, for any nonzero integer angular charge, positive mass and κ, with σ²=κr and the Maxwell zero mode fixed, the determinant-weighted free partition is finite and strictly positive. Division by this same partition gives a probability. Every fixed electromagnetic graph with fixed Fourier probes and unit polarizations has a finite integrated absolute sum over all its original charged and photon momenta. The radial draw is shared across that graph.",
       "statement_change": "new"
     },
     {
@@ -11773,6 +11780,20 @@
       ]
     },
     {
+      "label": "eq:g5I-rate",
+      "source_line": 2044,
+      "status": "verified",
+      "scope": "For the two real position-space Schwartz waves from the relative-phase preparation, with the minus wave nodal and the plus wave nonzero at the mark, the cutoff response converges to the uncut nodal response exactly when sin²(θδ/2)=o(√δ) as δ decreases to zero. The proof evaluates the original squared Born amplitude after placing the phase on the second band, proves √δ Jδ(n₊) → n₊(0)/√π from the cutoff heat kernel, and removes the cutoff in the finite nodal return. The constructed normalized pair has the same momentum-space modulus for every relative phase at every momentum.",
+      "lean": [
+        "UV.RevisionBoundary.isospectral_normal_preparations",
+        "UV.VerifyVisitConnectedJet.visit_cutoff_exact",
+        "UV.BoundaryPhase.born_cutoff_leading",
+        "UV.BoundaryPhase.nodal_cutoff_limit",
+        "UV.BoundaryPhase.phase_cutoff_iff",
+        "UV.BoundaryPhase.isospectral_phase_test"
+      ]
+    },
+    {
       "label": "eq:g5I-codim",
       "source_line": 2855,
       "status": "verified",
@@ -12353,6 +12374,30 @@
         "UV.ChargedBridge.short_return_comparison",
         "UV.ChargedBridge.shared_midpoint_iff",
         "UV.ChargedBridge.duration_normalization_iff"
+      ]
+    },
+    {
+      "label": "eq:g5N-rate",
+      "source_line": 6113,
+      "status": "verified",
+      "scope": "On the fixed-slope surface f(r)=r⁴, take the normalized lowest state of the Friedrichs operator at signed integer charge j≠0. For the manuscript’s Gaussian midpoint return Nⱼ(L), the limit of L^(3/5) log[L Nⱼ(L)] as L decreases to zero is exactly −5|j|^(2/5)/3. The upper estimate controls the entire radius interval. The lower estimate integrates a positive window around the moving minimizing radius (|j|L)^(1/5).",
+      "lean": [
+        "UV.HeatLinkGround.ground_form",
+        "UV.HeatLinkGround.lowest_density",
+        "UV.QuarticReturn.scaled_rate",
+        "UV.QuarticReturn.ground_return_rate"
+      ]
+    },
+    {
+      "label": "eq:geom-new-conformal-uv",
+      "source_line": 7246,
+      "status": "verified",
+      "scope": "For every admitted finite-curvature profile and each nonzero signed angular charge, the normalized lowest radial density divided by f(r) exp[−2|j| ∫ᵣᵃ ds/f(s)] tends to a finite, strictly positive constant as r decreases to zero, for every fixed interior reference radius a. The proof constructs a representative of the lowest Friedrichs vector, matches two flux barriers across the singular endpoint, and proves a limit for the ratio.",
+      "lean": [
+        "UV.WeightedRadialSource.source_friedrichs_realization",
+        "UV.FreeSlopeTip.conformal_ratio_comparison",
+        "UV.FreeSlopeTip.optical_mode_limit",
+        "UV.FreeSlopeTip.conformal_ground_density"
       ]
     },
     {

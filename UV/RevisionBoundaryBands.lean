@@ -164,18 +164,17 @@ private theorem conj_real_wave_norm (f : 𝓢(ℝ, ℂ)) (c : ℝ) :
     sq_abs]
   exact integral_const_mul _ _
 
-/-- Proposition `prop:g5I-isospectral`: exact equal Fourier multiplier laws
-for normalized even real Schwartz preparations with opposite UV outcomes. -/
-theorem isospectral_normal_preparations {T : ℝ} (hT : 0 < T) :
+/-- A single pair of normalized real Schwartz waves with matching momentum
+densities at every momentum, a node in the minus branch, and a nonzero
+plus branch at the same physical position. -/
+theorem normal_phase_bands :
     ∃ φminus φplus : 𝓢(ℝ, ℂ),
       (∫ x : ℝ, ‖φminus x‖ ^ 2) = 1 ∧ (∫ x : ℝ, ‖φplus x‖ ^ 2) = 1 ∧
       (∀ x, φminus (-x) = φminus x) ∧ (∀ x, φplus (-x) = φplus x) ∧
       (∀ x, (φminus x).im = 0) ∧ (∀ x, (φplus x).im = 0) ∧
       MemLp (deriv (φminus : ℝ → ℂ)) 2 volume ∧
       MemLp (deriv (φplus : ℝ → ℂ)) 2 volume ∧
-      (∀ m : ℝ → ℂ, (∫ ξ, m ξ * (‖𝓕 φminus ξ‖ ^ 2 : ℝ)) =
-        ∫ ξ, m ξ * (‖𝓕 φplus ξ‖ ^ 2 : ℝ)) ∧
-      densityReturn T (bornDensity φminus) ≠ ∞ ∧ densityReturn T (bornDensity φplus) = ∞ := by
+      φminus 0 = 0 ∧ φplus 0 ≠ 0 ∧ ∀ ξ : ℝ, ‖𝓕 φminus ξ‖ = ‖𝓕 φplus ξ‖ := by
   rcases exists_even_bands with ⟨u, v, hue, hve, hur, hvr, hz, hui, hvi⟩
   let amin := u - v
   let aplus := u + v
@@ -233,8 +232,7 @@ theorem isospectral_normal_preparations {T : ℝ} (hT : 0 < T) :
     rw [hp, fourier_zero, hap]
     exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (inv_ne_zero (Real.sqrt_pos.2 hZ).ne'))
       (by norm_num)
-  refine ⟨φm, φp, hφm, hφp, ?_, ?_, ?_, ?_, ?_, ?_, ?_, zero_node_schwartz_finite φm hφm0 hT,
-    nonnodal_state_return_diverges hT φp.continuous hφp0⟩
+  refine ⟨φm, φp, hφm, hφp, ?_, ?_, ?_, ?_, ?_, ?_, hφm0, hφp0, ?_⟩
   · intro x
     rw [hm, hm, fourier_even_of_even hame]
   · intro x
@@ -247,15 +245,32 @@ theorem isospectral_normal_preparations {T : ℝ} (hT : 0 < T) :
     simp
   · exact (SchwartzMap.derivCLM ℂ φm).memLp 2
   · exact (SchwartzMap.derivCLM ℂ φp).memLp 2
-  · intro m
+  · intro x
     have hLm : L φm = (c : ℂ) • amin := by
       change L ((c : ℂ) • L.symm amin) = _
       rw [map_smul, L.apply_symm_apply]
     have hLp : L φp = (c : ℂ) • aplus := by
       change L ((c : ℂ) • L.symm aplus) = _
       rw [map_smul, L.apply_symm_apply]
-    change (∫ x, m x * (‖L φm x‖ ^ 2 : ℝ)) = ∫ x, m x * (‖L φp x‖ ^ 2 : ℝ)
-    simp_rw [hLm, hLp, SchwartzMap.smul_apply, smul_eq_mul, norm_mul, hnorm]
+    change ‖L φm x‖ = ‖L φp x‖
+    simp only [hLm, hLp, SchwartzMap.smul_apply, smul_eq_mul, norm_mul, hnorm]
 
+/-- Proposition `prop:g5I-isospectral`: exact equal Fourier multiplier laws
+for normalized even real Schwartz preparations with opposite UV outcomes. -/
+theorem isospectral_normal_preparations {T : ℝ} (hT : 0 < T) :
+    ∃ φminus φplus : 𝓢(ℝ, ℂ),
+      (∫ x : ℝ, ‖φminus x‖ ^ 2) = 1 ∧ (∫ x : ℝ, ‖φplus x‖ ^ 2) = 1 ∧
+      (∀ x, φminus (-x) = φminus x) ∧ (∀ x, φplus (-x) = φplus x) ∧
+      (∀ x, (φminus x).im = 0) ∧ (∀ x, (φplus x).im = 0) ∧
+      MemLp (deriv (φminus : ℝ → ℂ)) 2 volume ∧
+      MemLp (deriv (φplus : ℝ → ℂ)) 2 volume ∧
+      (∀ m : ℝ → ℂ, (∫ ξ, m ξ * (‖𝓕 φminus ξ‖ ^ 2 : ℝ)) =
+        ∫ ξ, m ξ * (‖𝓕 φplus ξ‖ ^ 2 : ℝ)) ∧
+      densityReturn T (bornDensity φminus) ≠ ∞ ∧ densityReturn T (bornDensity φplus) = ∞ := by
+  obtain ⟨m,p,nm,np,em,ep,rm,rp,dm,dp,zm,zp,fourier⟩ := normal_phase_bands
+  refine ⟨m,p,nm,np,em,ep,rm,rp,dm,dp,?_,zero_node_schwartz_finite m zm hT,
+    nonnodal_state_return_diverges hT p.continuous zp⟩
+  intro weight
+  simp_rw [fourier]
 
 end UV.RevisionBoundary
