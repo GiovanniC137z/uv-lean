@@ -2655,5 +2655,58 @@
       "UV.PhotonRings.log_depth_ring",
       "UV.PhotonRings.all_log_depth_rings"
     ]
+  },
+  "eq:sew-dressed-photon-ring-uv": {
+    "status": "verified",
+    "scope": "On a nonzero Euclidean momentum of the fixed reconstructed plane, X=‖q‖². For the same record at both insertions, Lean differentiates the normalized inverse on each complex Hilbert port space, forms the positive covariance square root and its unit-polarization readout, and bounds the squared averaged first variation by E‖w‖⁴ times the expected Hilbert–Schmidt square of B. The bound holds whenever the displayed moments are finite. Under the stated leading positive massive spectral law, every occupied compact band forces a divergent four-dimensional radial ring for any constant residue variation.",
+    "lean": [
+      "UV.PhotonSewing.inverse_variation",
+      "UV.PhotonSewing.opNorm_le_hs",
+      "UV.PhotonSewing.dressed_ring",
+      "UV.PhotonSewing.port_free",
+      "UV.PhotonSewing.physical_ring",
+      "UV.PhotonSewing.massive_band_obstruction",
+      "UV.PhotonSewing.no_finite_sewn_ring"
+    ]
+  },
+  "eq:joint2-intensity-bound-uv": {
+    "status": "verified",
+    "scope": "For every finite list of square-integrable real modal intensities and a square-integrable score under the joint probability law, the response dᵢ=−Cov(Zᵢ,V) lies in the range of the actual intensity covariance operator G. Its Moore–Penrose cost ⟨d,G⁺d⟩ is at most Var(V), and ‖d‖²≤‖G‖Var(V). The proof identifies every matrix entry, constructs the unique least-norm inverse on the range and gives the fixed-coordinate derivative when normalizing the source. Singular covariance and correlated modes are included.",
+    "lean": [
+      "UV.PhotonIntensities.normalized_first_variation",
+      "UV.PhotonIntensities.pseudo_spec",
+      "UV.PhotonIntensities.pseudo_unique",
+      "UV.PhotonIntensities.gram_bounds",
+      "UV.PhotonIntensities.intensity_bound"
+    ]
+  },
+  "eq:joint2-jacobi-full-uv": {
+    "status": "verified",
+    "scope": "For the two Jacobi modes coupled by λ=gb₁ to the unit tail vector, the relative operator (X+M_g)(X+M₀)⁻¹ differs from the identity only in the span of the two bond directions. Its finite-rank determinant on the full tail space is 1−λ²a(X)t(−X), including for an unbounded tail mass on its original domain. With a positive self-adjoint tail, X²a(X)t(−X) tends to one. For one real transverse component, the quadratic vacuum coefficient has leading radial density −λ²/(32π²X) and its absolute integral diverges at nonzero bond strength.",
+    "lean": [
+      "UV.PhotonJacobi.free_inverse",
+      "UV.PhotonJacobi.ports_coordinates",
+      "UV.PhotonJacobi.relative_factorization",
+      "UV.PhotonJacobi.resolved_det",
+      "UV.PhotonJacobi.resolved_det_extension",
+      "UV.PhotonJacobi.real_determinant",
+      "UV.PhotonJacobi.tail_entry_limit",
+      "UV.PhotonJacobi.hard_coefficient",
+      "UV.PhotonJacobi.gaussian_radial_leading",
+      "UV.PhotonJacobi.bare_logarithm"
+    ]
+  },
+  "eq:joint2-jacobi-identity-uv": {
+    "status": "verified",
+    "scope": "Eliminating the tail in the actual inverse column at the photon source gives the displayed identity for λ=gb₁f(X), including the full interacting denominator. Finite absolute resolved logarithmic cost forces finite ∫|f(X)|²dX/X on the UV tail. On the resulting hard sequence, positivity and the exact identity recover the candidate spectrum’s moments from orders zero through four. Its massive measure is supported on the two original Jacobi nodes with the original atomic weights. This excludes any new positive continuum from this single attenuated bond under the manuscript’s assumptions.",
+    "lean": [
+      "UV.PhotonJacobi.photon_identity",
+      "UV.PhotonJacobi.attenuation_necessary",
+      "UV.PhotonJacobi.free_nodes",
+      "UV.PhotonJacobi.two_node_moments",
+      "UV.PhotonJacobi.only_two_nodes",
+      "UV.PhotonJacobi.node_weight",
+      "UV.PhotonJacobi.no_new_band"
+    ]
   }
 }

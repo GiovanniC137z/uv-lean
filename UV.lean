@@ -1862,3 +1862,6 @@ import UV.QuarticReturnRate
 import UV.FreeSlopeGraphs
 import UV.PhotonReservoirRings
 import UV.PhotonLogDepthRings
+import UV.PhotonSewingPorts
+import UV.PhotonIntensityCovariance
+import UV.PhotonJacobiReadout

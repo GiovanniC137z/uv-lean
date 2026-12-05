@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-199 of 758 displays have an individual mapping, including 168 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+203 of 758 displays have an individual mapping, including 172 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -690,7 +690,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:next-outer-ratio-uv](../paper/current/UV.tex#L33137) | No separate equation mapping |
 | [eq:next-outer-moment-uv](../paper/current/UV.tex#L33162) | No separate equation mapping |
 | [eq:next-outer-repair-uv](../paper/current/UV.tex#L33218) | No separate equation mapping |
-| [eq:sew-dressed-photon-ring-uv](../paper/current/UV.tex#L33379) | No separate equation mapping |
+| [eq:sew-dressed-photon-ring-uv](../paper/current/UV.tex#L33379) | verified |
 | [eq:sew-log-depth-rings-uv](../paper/current/UV.tex#L33493) | verified |
 | [eq:joint2-zero-disp-uv](../paper/current/UV.tex#L33606) | No separate equation mapping |
 | [eq:joint2-open-soft-uv](../paper/current/UV.tex#L33697) | No separate equation mapping |
@@ -715,9 +715,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:joint2-radau-error-uv](../paper/current/UV.tex#L35085) | verified |
 | [eq:joint2-rotated-ring-uv](../paper/current/UV.tex#L35185) | No separate equation mapping |
 | [eq:joint2-jacobi-photon-uv](../paper/current/UV.tex#L35261) | No separate equation mapping |
-| [eq:joint2-jacobi-full-uv](../paper/current/UV.tex#L35329) | No separate equation mapping |
-| [eq:joint2-jacobi-identity-uv](../paper/current/UV.tex#L35350) | No separate equation mapping |
-| [eq:joint2-intensity-bound-uv](../paper/current/UV.tex#L35393) | No separate equation mapping |
+| [eq:joint2-jacobi-full-uv](../paper/current/UV.tex#L35329) | verified |
+| [eq:joint2-jacobi-identity-uv](../paper/current/UV.tex#L35350) | verified |
+| [eq:joint2-intensity-bound-uv](../paper/current/UV.tex#L35393) | verified |
 | [eq:next3-car-det-uv](../paper/current/UV.tex#L35479) | No separate equation mapping |
 | [eq:next3-joint-record-uv](../paper/current/UV.tex#L35513) | No separate equation mapping |
 | [eq:next3-car-quartet-uv](../paper/current/UV.tex#L35614) | No separate equation mapping |
