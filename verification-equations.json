@@ -2825,5 +2825,78 @@
       "UV.RestShell.no_invariant_timelike_law",
       "UV.RestShell.spacelike_displacement"
     ]
+  },
+  "eq:next-moment-sachs-uv": {
+    "status": "verified",
+    "scope": "Above the pair threshold S=4m², the spin rows measured by two orthonormal transverse beam polarizations give the Sachs magnetic and electric angular weights. Their integrals have ratio 2τ to 1 for τ=S/(4m²). For either choice of complex rim amplitudes, adding a nonnegative spectral weight from other final states and normalizing by the unit Dirac density gives 2τ|G_M|²+|G_E|²≤(2τ+1)R. With F₁=1 the sharp minimum over complex F₂ occurs at −3/(τ+2), and equals 169/189 at τ=40.",
+    "lean": [
+      "UV.PauliCut.spin_coordinates",
+      "UV.PauliCut.on_shell_frames",
+      "UV.PauliCut.resolved_current",
+      "UV.PauliCut.spectral_normalization",
+      "UV.PauliCut.unit_polarization",
+      "UV.PauliCut.sachs_angular",
+      "UV.PauliCut.angular_weights",
+      "UV.PauliCut.unshifted_optical",
+      "UV.PauliCut.sachs_bound",
+      "UV.PauliCut.pauli_minimum",
+      "UV.PauliCut.unit_dirac_at_forty"
+    ]
+  },
+  "eq:next-pauli-twist-uv": {
+    "status": "verified",
+    "scope": "For m>0, E=√S/2>0 and v≥0 with m²+v<E², a unitary chiral rotation gives mass M=√(m²+v) and fixes the Dirac insertion. Contracting the rotated magnetic insertion with on-shell spinors retains the longitudinal singlet. With invariant two-body phase space this yields 12π²ρ_v=(3/2)|f+k|²β_v+(1/2)(τ|k|²−|f|²)β_v³ for arbitrary complex f and k, where β_v=√(1−M²/E²). The reference density is zero at and above the closing shift.",
+    "lean": [
+      "UV.PauliCut.spin_coordinates",
+      "UV.PauliCut.gamma_five",
+      "UV.PauliCut.on_shell_frames",
+      "UV.PauliCut.mass_rotation",
+      "UV.PauliCut.polarized_rows",
+      "UV.PauliCut.spectral_normalization",
+      "UV.PauliCut.spin_sum_formula",
+      "UV.PauliCut.rotated_insertion",
+      "UV.PauliCut.rotated_spectral_density",
+      "UV.PauliCut.twisted_cut",
+      "UV.PauliCut.twisted_closed"
+    ]
+  },
+  "eq:next-pauli-mass-derivative-uv": {
+    "status": "verified",
+    "scope": "Differentiating this spinor density at fixed E,f,k gives the displayed Hermitian quadratic form, including the right derivative at zero. Its determinant is β_v²v/m², so the density decreases strictly for 0<v<E²−m² and (f,k)≠(0,0). The loss is integrable up to threshold. Weighting it by the squared characteristic of the positive-depth two-record A4 ball gives strictly less weight than the unshifted open pair. The latter comparison uses the manuscript’s weighted-cut expression.",
+    "lean": [
+      "UV.PauliCut.shifted_density_derivative",
+      "UV.PauliCut.shifted_mass_identity",
+      "UV.PauliCut.mass_determinant",
+      "UV.PauliCut.massForm_square",
+      "UV.PauliCut.shifted_strict_loss",
+      "UV.PauliCut.strict_ball_mark",
+      "UV.PauliCut.paired_weight_continuous",
+      "UV.PauliCut.paired_cut_deficit"
+    ]
+  },
+  "eq:rect-pair-rest-uv": {
+    "status": "verified",
+    "scope": "Along the continued equal-mass line with S=4E² and P²=E²−m², integrating the Hessian of the entire radial function gives M₄₄=−2f′(−m²), the two equal transverse entries and the axial correction −4P² times the average of f″. Every mixed entry vanishes, including at threshold. Unit spatial directions give the physical pair invariant. For the normalized A4 mark both characters of the vectorial pole displacement have the same scalar limits through second derivative.",
+    "lean": [
+      "UV.PauliCut.rest_pair_plane",
+      "UV.PauliCut.radial_gradient",
+      "UV.PauliCut.radial_hessian",
+      "UV.PauliCut.rectangle_rest",
+      "UV.PauliCut.rectangular_pole_jets"
+    ]
+  },
+  "eq:rect-pair-optical-uv": {
+    "status": "verified",
+    "scope": "For the ordinary unit Dirac pole plus the specified rectangular magnetic insertion, the gamma commutator contracted with the two integrated A4 Hessian columns yields κ_T and κ_L with their common clock factor. The normalized pair phase space and three spin channels then give 12π²ρ_pole=β(|1+κ_T|²+|1+τκ_L|²/(2τ)) for every m>0 and E≥m, with the common photon readout and e² stripped.",
+    "lean": [
+      "UV.PauliCut.on_shell_frames",
+      "UV.PauliCut.spectral_normalization",
+      "UV.PauliCut.resolved_current",
+      "UV.PauliCut.rectangle_rest",
+      "UV.PauliCut.tensor_clock",
+      "UV.PauliCut.rectangle_row",
+      "UV.PauliCut.unshifted_optical",
+      "UV.PauliCut.rectangular_pair_optical"
+    ]
   }
 }

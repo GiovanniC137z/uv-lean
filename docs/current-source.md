@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-212 of 758 displays have an individual mapping, including 181 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+217 of 758 displays have an individual mapping, including 186 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -621,18 +621,18 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:ward-bw-deriv-uv](../paper/current/UV.tex#L27932) | No separate equation mapping |
 | [eq:ward-bw-signed-uv](../paper/current/UV.tex#L27942) | No separate equation mapping |
 | [eq:ward-bw-sign-uv](../paper/current/UV.tex#L27959) | No separate equation mapping |
-| [eq:next-moment-sachs-uv](../paper/current/UV.tex#L28062) | No separate equation mapping |
+| [eq:next-moment-sachs-uv](../paper/current/UV.tex#L28062) | verified |
 | [eq:next-moment-mean-uv](../paper/current/UV.tex#L28100) | No separate equation mapping |
 | [eq:next-pauli-heat-uv](../paper/current/UV.tex#L28214) | No separate equation mapping |
-| [eq:next-pauli-twist-uv](../paper/current/UV.tex#L28260) | No separate equation mapping |
-| [eq:next-pauli-mass-derivative-uv](../paper/current/UV.tex#L28273) | No separate equation mapping |
+| [eq:next-pauli-twist-uv](../paper/current/UV.tex#L28260) | verified |
+| [eq:next-pauli-mass-derivative-uv](../paper/current/UV.tex#L28273) | verified |
 | [eq:positive-gauss-comparison-uv](../paper/current/UV.tex#L28541) | No separate equation mapping |
 | [eq:positive-gauss-speed-uv](../paper/current/UV.tex#L28657) | No separate equation mapping |
 | [eq:normal-physical-ring-uv](../paper/current/UV.tex#L28833) | No separate equation mapping |
 | [eq:null-positive-port-uv](../paper/current/UV.tex#L29023) | No separate equation mapping |
 | [eq:rect-pair-mark-uv](../paper/current/UV.tex#L29225) | No separate equation mapping |
-| [eq:rect-pair-rest-uv](../paper/current/UV.tex#L29253) | No separate equation mapping |
-| [eq:rect-pair-optical-uv](../paper/current/UV.tex#L29297) | No separate equation mapping |
+| [eq:rect-pair-rest-uv](../paper/current/UV.tex#L29253) | verified |
+| [eq:rect-pair-optical-uv](../paper/current/UV.tex#L29297) | verified |
 | [eq:rect-polar-uv](../paper/current/UV.tex#L29360) | No separate equation mapping |
 | [eq:rect-threshold-uv](../paper/current/UV.tex#L29524) | No separate equation mapping |
 | [eq:fix-threshold-sphere-uv](../paper/current/UV.tex#L29565) | No separate equation mapping |

@@ -1870,3 +1870,5 @@ import UV.ProcaUltraviolet
 import UV.RestShellFrames
 import UV.RestShellPhysicalCurrent
 import UV.RestShellSpacelike
+import UV.PauliCutPlane
+import UV.PauliCutDeficit
