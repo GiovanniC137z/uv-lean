@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-203 of 758 displays have an individual mapping, including 172 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+207 of 758 displays have an individual mapping, including 176 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -724,11 +724,11 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:next3-dipole-uv](../paper/current/UV.tex#L35670) | No separate equation mapping |
 | [eq:next3-dipole-ham-uv](../paper/current/UV.tex#L35693) | No separate equation mapping |
 | [eq:next3-dipole-energy-uv](../paper/current/UV.tex#L35787) | No separate equation mapping |
-| [eq:next3-charged-algebra-uv](../paper/current/UV.tex#L35972) | No separate equation mapping |
+| [eq:next3-charged-algebra-uv](../paper/current/UV.tex#L35972) | verified |
 | [eq:next3-charged-connection-uv](../paper/current/UV.tex#L36000) | No separate equation mapping |
-| [eq:next3-projector-pole-uv](../paper/current/UV.tex#L36038) | No separate equation mapping |
+| [eq:next3-projector-pole-uv](../paper/current/UV.tex#L36038) | verified |
 | [eq:next3-subthreshold-uv](../paper/current/UV.tex#L36053) | No separate equation mapping |
-| [eq:next3-proca-cost-uv](../paper/current/UV.tex#L36098) | No separate equation mapping |
+| [eq:next3-proca-cost-uv](../paper/current/UV.tex#L36098) | verified |
 | [eq:next3-null-k-uv](../paper/current/UV.tex#L36156) | No separate equation mapping |
 | [eq:next3-null-h-uv](../paper/current/UV.tex#L36191) | No separate equation mapping |
 | [eq:next3-os-marks-uv](../paper/current/UV.tex#L36282) | No separate equation mapping |
@@ -770,7 +770,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:six-joint-cross-uv](../paper/current/UV.tex#L40370) | No separate equation mapping |
 | [eq:six-joint-fourth-uv](../paper/current/UV.tex#L40448) | No separate equation mapping |
 | [eq:six-dirac-block-uv](../paper/current/UV.tex#L40708) | No separate equation mapping |
-| [eq:six-dirac-crossmark-uv](../paper/current/UV.tex#L40729) | No separate equation mapping |
+| [eq:six-dirac-crossmark-uv](../paper/current/UV.tex#L40729) | verified |
 | [eq:six-dirac-block-limit-uv](../paper/current/UV.tex#L40749) | No separate equation mapping |
 | [eq:six-open-rest-mass-uv](../paper/current/UV.tex#L40797) | verified |
 | [eq:six-open-radiative-uv](../paper/current/UV.tex#L40828) | verified |

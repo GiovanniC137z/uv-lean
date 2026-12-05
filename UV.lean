@@ -1865,3 +1865,5 @@ import UV.PhotonLogDepthRings
 import UV.PhotonSewingPorts
 import UV.PhotonIntensityCovariance
 import UV.PhotonJacobiReadout
+import UV.DiracDensityBoost
+import UV.ProcaUltraviolet

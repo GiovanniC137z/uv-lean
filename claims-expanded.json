@@ -14087,6 +14087,57 @@
       ]
     },
     {
+      "label": "eq:next3-charged-algebra-uv",
+      "source_line": 35756,
+      "status": "verified",
+      "scope": "On the selected plane, the four Dirac band blocks retain the ordinary elastic density and multiply only pair transitions by the real A4 mark. For m>0 and any p,k the positive-energy compression of the commutator of opposite transfers is [d(p−k,p)−d(p+k,p)]P₊(p). The return and its adjoint are derived from the concrete Clifford matrices. The zero-transfer density is the identity. The commutator coefficient vanishes for a particle at rest and tends to +1/2 along k=p=t n for every spatial unit direction n and L>0, with the common spatial mark stripped as in the display.",
+      "lean": [
+        "UV.DiracTransfer.negative_sandwich",
+        "UV.DiracTransfer.zero_transfer",
+        "UV.DiracTransfer.slot_adjoint",
+        "UV.DiracTransfer.compressed_return",
+        "UV.DiracTransfer.charged_algebra",
+        "UV.DiracTransfer.rest_commutator",
+        "UV.DiracTransfer.boost_half"
+      ]
+    },
+    {
+      "label": "eq:next3-projector-pole-uv",
+      "source_line": 35822,
+      "status": "verified",
+      "scope": "For s>0 and nonzero q on the four-dimensional Euclidean sector plane, the transverse covariance built from the unit direction q/‖q‖ is the inverse of the local Proca kinetic tensor minus qqᵀ/(s‖q‖²). The proof identifies the two-sided Proca inverse and shows that the second tensor annihilates every conserved unit polarization. The rank-one composition formula retains the inner product of the two internal directions.",
+      "lean": [
+        "UV.ProcaPlane.proca_inverse",
+        "UV.ProcaPlane.projector_pole",
+        "UV.ProcaPlane.conserved_readout",
+        "UV.ProcaPlane.dyad_mul"
+      ]
+    },
+    {
+      "label": "eq:next3-proca-cost-uv",
+      "source_line": 35882,
+      "status": "verified",
+      "scope": "For each fixed pair of positive squared masses s,r, the full Proca trace tr[C_s(q)(C_r(q)−C_r(q+p))] gives both terms of the displayed contraction for every q,p. The same-momentum resolvent identity identifies the contact. For p≠0 the angularly integrated density per dX, X=‖q‖², including the factor 1/4 and d⁴q/(2π)⁴, tends to 3‖p‖²/(256π²sr). The four-dimensional trace is not absolutely integrable at nonzero transfer and cancels pointwise at p=0. The radial limit and integrability test are for each fixed mass pair.",
+      "lean": [
+        "UV.ProcaPlane.same_momentum_resolvent",
+        "UV.ProcaPlane.proca_cost",
+        "UV.ProcaPlane.aligned_chart",
+        "UV.ProcaPlane.radial_leading",
+        "UV.ProcaPlane.contact_divergence"
+      ]
+    },
+    {
+      "label": "eq:six-dirac-crossmark-uv",
+      "source_line": 40513,
+      "status": "verified",
+      "scope": "On the two physical invariant rays of the common A4 mark, let m>0, η≥0 and t=cosh η−1. Substitution into X(1+X/(4m²)) gives (m sinh η)² on both rays, so F(2m²t) and F(−2m²(t+2)) are exactly the same normalized 248-dimensional ball characteristic at Lm sinh η. The characteristic is real and equals one at threshold. The identity holds for every relative rapidity including zero.",
+      "lean": [
+        "UV.DiracTransfer.crossed_mark",
+        "UV.normal_shell_characteristic_real",
+        "UV.DiracTransfer.ballMark_zero"
+      ]
+    },
+    {
       "label": "eq:six-open-rest-mass-uv",
       "source_line": 40581,
       "status": "verified",
