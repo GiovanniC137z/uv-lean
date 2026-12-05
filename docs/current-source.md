@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-242 of 758 displays have an individual mapping, including 211 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+255 of 758 displays have an individual mapping, including 224 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -240,9 +240,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:physical-scalar-bernstein-uv](../paper/current/UV.tex#L1244) | No separate equation mapping |
 | [eq:physical-scalar-magnetic-uv](../paper/current/UV.tex#L1255) | No separate equation mapping |
 | [eq:physical-spinor-magnetic-uv](../paper/current/UV.tex#L1394) | No separate equation mapping |
-| [eq:uvpeA-induced](../paper/current/UV.tex#L1452) | No separate equation mapping |
+| [eq:uvpeA-induced](../paper/current/UV.tex#L1452) | verified |
 | [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | verified |
-| [eq:uvpeA-hessian](../paper/current/UV.tex#L1521) | No separate equation mapping |
+| [eq:uvpeA-hessian](../paper/current/UV.tex#L1521) | verified |
 | [eq:uvpeA-fermionic-schur](../paper/current/UV.tex#L1654) | verified |
 | [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | No separate equation mapping |
 | [eq:g5I-cost](../paper/current/UV.tex#L1998) | No separate equation mapping |
@@ -269,8 +269,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeC-sector-action](../paper/current/UV.tex#L3946) | verified |
 | [eq:uvpeC-determinant](../paper/current/UV.tex#L3989) | verified |
 | [eq:uvpeC-line-estimate](../paper/current/UV.tex#L4005) | verified |
-| [eq:uvpeC-small-depth](../paper/current/UV.tex#L4056) | No separate equation mapping |
-| [eq:uvpeC-tadpole](../paper/current/UV.tex#L4065) | No separate equation mapping |
+| [eq:uvpeC-small-depth](../paper/current/UV.tex#L4056) | verified |
+| [eq:uvpeC-tadpole](../paper/current/UV.tex#L4065) | verified |
 | [eq:uvpeC-vacuum](../paper/current/UV.tex#L4079) | verified |
 | [eq:uvpeC-root-response](../paper/current/UV.tex#L4169) | verified |
 | [eq:uvpeC-gauge-heat](../paper/current/UV.tex#L4194) | verified |
@@ -452,10 +452,10 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-shifted-conditional-moment](../paper/current/UV.tex#L13929) | No separate equation mapping |
 | [eq:update-shifted-moment-bound](../paper/current/UV.tex#L13934) | No separate equation mapping |
 | [eq:update-selector-law](../paper/current/UV.tex#L13956) | No separate equation mapping |
-| [eq:update-selector-transform](../paper/current/UV.tex#L13982) | No separate equation mapping |
+| [eq:update-selector-transform](../paper/current/UV.tex#L13982) | verified |
 | [eq:update-depth-transform-tail](../paper/current/UV.tex#L14021) | No separate equation mapping |
-| [eq:update-selector-uv-tail](../paper/current/UV.tex#L14031) | No separate equation mapping |
-| [eq:update-joint-line-transform](../paper/current/UV.tex#L14053) | No separate equation mapping |
+| [eq:update-selector-uv-tail](../paper/current/UV.tex#L14031) | verified |
+| [eq:update-joint-line-transform](../paper/current/UV.tex#L14053) | verified |
 | [eq:vertex-quadratic-budget](../paper/current/UV.tex#L14100) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-vertex-quadratic-budget) |
 | [eq:residual-Gram-matrix](../paper/current/UV.tex#L14105) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-residual-Gram-matrix) |
 | [eq:signed-linear-coercivity](../paper/current/UV.tex#L14119) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-signed-linear-coercivity) |
@@ -534,25 +534,25 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-cross-cost-tail](../paper/current/UV.tex#L16072) | verified |
 | [eq:update-completed-bubble](../paper/current/UV.tex#L16134) | verified |
 | [eq:update-positive-bulk](../paper/current/UV.tex#L16163) | No separate equation mapping |
-| [eq:update-positive-bulk-blocks](../paper/current/UV.tex#L16180) | No separate equation mapping |
+| [eq:update-positive-bulk-blocks](../paper/current/UV.tex#L16180) | verified |
 | [eq:update-positive-spectrum-data](../paper/current/UV.tex#L16216) | No separate equation mapping |
 | [eq:update-positive-spectrum](../paper/current/UV.tex#L16226) | verified |
 | [eq:update-positive-spectral-orderers](../paper/current/UV.tex#L16260) | verified |
 | [eq:update-positive-retarded](../paper/current/UV.tex#L16279) | verified |
 | [eq:update-positive-noise](../paper/current/UV.tex#L16290) | verified |
-| [eq:fw-lsz-surface](../paper/current/UV.tex#L16330) | No separate equation mapping |
-| [eq:fw-lsz-limits](../paper/current/UV.tex#L16345) | No separate equation mapping |
+| [eq:fw-lsz-surface](../paper/current/UV.tex#L16330) | verified |
+| [eq:fw-lsz-limits](../paper/current/UV.tex#L16345) | verified |
 | [eq:full-pole](../paper/current/UV.tex#L16372) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-full-pole) |
 | [eq:LSZ-explicit-coefficient-extraction](../paper/current/UV.tex#L16387) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-LSZ-explicit-coefficient-extraction) |
 | [eq:LSZ-physical-directed-kernel](../paper/current/UV.tex#L16402) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-LSZ-physical-directed-kernel) |
 | [eq:LSZ-two-character-reconstruction](../paper/current/UV.tex#L16431) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-LSZ-two-character-reconstruction) |
 | [eq:LSZ-character-reflection](../paper/current/UV.tex#L16442) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-LSZ-character-reflection) |
 | [eq:LSZ-general-source-matrix](../paper/current/UV.tex#L16454) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-LSZ-general-source-matrix) |
-| [eq:local-Laurent-inverse](../paper/current/UV.tex#L16476) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-local-Laurent-inverse) |
+| [eq:local-Laurent-inverse](../paper/current/UV.tex#L16476) | verified · [Archive, same display](equation-coverage.md#eq-local-Laurent-inverse) |
 | [eq:Dyson-directed-inverse-function](../paper/current/UV.tex#L16489) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Dyson-directed-inverse-function) |
 | [eq:tree-versus-loop-inverse](../paper/current/UV.tex#L16507) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-tree-versus-loop-inverse) |
-| [eq:finite-pole-matching](../paper/current/UV.tex#L16524) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-finite-pole-matching) |
-| [eq:general-tree-pole-matching](../paper/current/UV.tex#L16533) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-general-tree-pole-matching) |
+| [eq:finite-pole-matching](../paper/current/UV.tex#L16524) | verified · [Archive, revised display](equation-coverage.md#eq-finite-pole-matching) |
+| [eq:general-tree-pole-matching](../paper/current/UV.tex#L16533) | verified · [Archive, same display](equation-coverage.md#eq-general-tree-pole-matching) |
 | [eq:positive-pole-Gram-matrix](../paper/current/UV.tex#L16574) | verified · [Archive, same display](equation-coverage.md#eq-positive-pole-Gram-matrix) |
 | [eq:invertible-residue-normalization](../paper/current/UV.tex#L16605) | verified · [Archive, same display](equation-coverage.md#eq-invertible-residue-normalization) |
 | [eq:physical-field-source-duality](../paper/current/UV.tex#L16621) | verified · [Archive, same display](equation-coverage.md#eq-physical-field-source-duality) |

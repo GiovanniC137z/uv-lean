@@ -11771,6 +11771,16 @@
       ]
     },
     {
+      "label": "eq:uvpeA-induced",
+      "source_line": 1416,
+      "status": "verified",
+      "scope": "A fixed continuous linear coefficient pairing commutes with the iterated pushforward when the stated sections and outer integral exist. One invertible vacuum value normalizes every source and gives the vacuum value one. Joint absolute integrability also identifies the answer with the full product integral.",
+      "lean": [
+        "UV.Pushforward.induced_iterated_source",
+        "UV.Pushforward.induced_common_vacuum"
+      ]
+    },
+    {
       "label": "eq:uvpeA-schur",
       "source_line": 1447,
       "status": "verified",
@@ -11779,6 +11789,21 @@
         "UV.StationaryAction.exists_reduced_action_schur",
         "UV.StationaryAction.implicit_stationary_tangent",
         "UV.StationaryAction.reduced_action_schur"
+      ]
+    },
+    {
+      "label": "eq:uvpeA-hessian",
+      "source_line": 1485,
+      "status": "verified",
+      "scope": "On a local logarithm chart for the integrated weight, commuting variations with the manuscript’s integrable derivative bounds give the grouped Hessian. For a nonzero complex body plus an even nilpotent part the proof constructs this chart using a scalar logarithm and a finite polynomial. Almost-everywhere microscopic log germs and separate integrability of the direct and paired scores then give the displayed mean and connected-pair formula.",
+      "lean": [
+        "UV.Pushforward.mixed_pushforward_variation",
+        "UV.Pushforward.exists_negative_log_chart",
+        "UV.Pushforward.grouped_log_pushforward",
+        "UV.Pushforward.exponential_weight_scores",
+        "UV.Pushforward.source_score_hessian",
+        "UV.Pushforward.complex_body_exp_preimage",
+        "UV.Pushforward.complex_body_negative_log_chart"
       ]
     },
     {
@@ -12037,10 +12062,34 @@
       ]
     },
     {
+      "label": "eq:uvpeC-small-depth",
+      "source_line": 4020,
+      "status": "verified",
+      "scope": "On the mean-zero period-2π four-torus, through positive common depths, ℓ⁴ times the negative log of the unrestricted n-channel determinant tends to (45π²/64)nζ(5). The proof converts the rescaled lattice sum to the radial integral and justifies interchanging the logarithm series with that integral.",
+      "lean": [
+        "UV.CurvatureDepthLattice.radial_mesh_limit",
+        "UV.CurvatureDepthLattice.determinant_radial_limit",
+        "UV.CurvatureDepthLattice.determinant_small_depth",
+        "UV.curvature_fermi_log_radial"
+      ]
+    },
+    {
+      "label": "eq:uvpeC-tadpole",
+      "source_line": 4029,
+      "status": "verified",
+      "scope": "For the actual curvature line on the same torus, ℓ² times its sum over nonzero momenta tends to π⁴/24. A single integrable majorant controls the inverse-square singularity in the sampled cells for every positive mesh. The radial integral is evaluated by an absolutely integrable series.",
+      "lean": [
+        "UV.CurvatureDepthLattice.radial_mesh_limit",
+        "UV.CurvatureDepthLattice.edge_radial_limit",
+        "UV.CurvatureDepthLattice.tadpole_small_depth",
+        "UV.curvature_fermi_edge_radial"
+      ]
+    },
+    {
       "label": "eq:uvpeC-vacuum",
       "source_line": 4043,
       "status": "verified",
-      "scope": "Evaluates the expectation of the actual transported squared bracket in the kinetic Gaussian law at each fixed positive depth. On the normalized period-2π torus, the signed Haar sine/cosine modes give a constant local sum and independent field colors give the exact half-color norm and the square of the full two-endpoint curvature line sum. The exact spherical formula holds at every real cutoff. With one common determinant, this coefficient equals the spherical and continuum two-line graph and converges after integration against the finite nonnegative-depth law.",
+      "scope": "Evaluates the expectation of the actual transported squared bracket in the kinetic Gaussian law at each fixed positive depth. On the normalized period-2π torus, the signed Haar sine/cosine modes give a constant local sum and independent field colors give the exact half-color norm and the square of the full two-endpoint curvature line sum. The exact spherical formula holds at every real cutoff. With one common determinant, this coefficient equals the spherical and continuum two-line graph and converges after integration against the finite nonnegative-depth law. In the actual depth-dependent Gaussian, multiplying the vacuum expectation by ℓ⁴ gives the short-depth limit equal to one half the color factor times (π⁴/24)².",
       "lean": [
         "UV.AdvanceCurvatureLines.signedMode_sq_pair",
         "UV.AdvanceCurvatureLines.transferWeight_sq_half",
@@ -12060,7 +12109,8 @@
         "UV.AdvanceCurvatureVacuum.continuum_vacuum_depthGaussian",
         "UV.AdvanceCurvatureVacuum.spherical_vacuum_graph",
         "UV.AdvanceCurvatureVacuum.continuum_vacuum_graph",
-        "UV.AdvanceCurvatureVacuum.integrated_vacuum_coefficient_limit"
+        "UV.AdvanceCurvatureVacuum.integrated_vacuum_coefficient_limit",
+        "UV.CurvatureDepthLattice.vacuum_small_depth"
       ]
     },
     {
@@ -13240,6 +13290,42 @@
       ]
     },
     {
+      "label": "eq:update-selector-transform",
+      "source_line": 13795,
+      "status": "verified",
+      "scope": "With positive selector coefficients A and B, the normalization, every real moment and the Laplace transform at every nonnegative argument have the stated Bessel-K values. Under common scaling of A and B all real moments concentrate at the corresponding powers of √(B/A), with convergence in mean square of the depth.",
+      "lean": [
+        "UV.RevisionJointHeat.selectorZ_bessel",
+        "UV.RevisionJointHeat.selectorLaw_moment_Z",
+        "UV.RevisionJointHeat.selectorLaw_moment_bessel",
+        "UV.RevisionJointHeat.selectorTransform_bessel",
+        "UV.SelectorDepth.moment_concentration",
+        "UV.SelectorDepth.mean_square_concentration",
+        "UV.SelectorDepth.transform_concentration"
+      ]
+    },
+    {
+      "label": "eq:update-selector-uv-tail",
+      "source_line": 13844,
+      "status": "verified",
+      "scope": "At fixed mass M≥0, A,B>0 and real selector index, the internal transform has the displayed asymptotic equivalent including its prefactor and power. Its negative logarithm divided by x^(1/4) tends to 2√(2B). The linear frequency rate distinguishes a finite selector scale from its concentration limit.",
+      "lean": [
+        "UV.RevisionJointHeat.selectorInternal_asymptotic",
+        "UV.SelectorDepth.internal_log_rate",
+        "UV.SelectorDepth.rate_order_of_limits"
+      ]
+    },
+    {
+      "label": "eq:update-joint-line-transform",
+      "source_line": 13866,
+      "status": "verified",
+      "scope": "For a finite family of transferred uncut lines on a locked unit sector plane, averaging their product at one common depth gives the selector transform at twice the sum of their profiles. For two equal positive spectral arguments and A,B>0, the single common average is strictly larger than the product of the two separate averages.",
+      "lean": [
+        "UV.SelectorDepth.joint_line_transform",
+        "UV.SelectorDepth.shared_transform_strict"
+      ]
+    },
+    {
       "label": "eq:signed-linear-basis-certificate",
       "source_line": 13976,
       "status": "verified",
@@ -13402,6 +13488,27 @@
       ]
     },
     {
+      "label": "eq:update-positive-bulk-blocks",
+      "source_line": 15986,
+      "status": "verified",
+      "scope": "For the stated flat positive normal action, β>0, nonnegative squared masses and positive κ, the square-completed energy gives the weak Green representative and all three boundary/layer blocks. At κ=0 the image term extends as min(r,r′)/β when the boundary is anchored. With zero boundary stiffness evaluation is unbounded in the gradient energy. For fixed positive layer depth the diagonal falls as 1/(2β√x), while the boundary falls as 1/x.",
+      "lean": [
+        "UV.RevisionSpectrum.positive_bulk_action_square",
+        "UV.RevisionSpectrum.positive_bulk_trace_riesz",
+        "UV.RevisionSpectrum.positive_bulk_green_blocks",
+        "UV.RevisionSpectrum.positive_bulk_green_weak",
+        "UV.RevisionSpectrum.positive_bulk_zero_normal_blocks",
+        "UV.RevisionSpectrum.positive_bulk_zero_stiffness_unbounded",
+        "UV.RevisionSpectrum.bulk_image_zero_frequency",
+        "UV.RevisionSpectrum.bulk_layer_zero_frequency",
+        "UV.RevisionSpectrum.bulk_massless_boundary_zero_mode",
+        "UV.RevisionSpectrum.bulk_positive_depth_noise",
+        "UV.RevisionSpectrum.bulk_boundary_large_momentum",
+        "UV.RevisionSpectrum.bulk_layer_large_momentum",
+        "UV.RevisionSpectrum.bulk_stiff_limit"
+      ]
+    },
+    {
       "label": "eq:update-positive-spectrum",
       "source_line": 16032,
       "status": "verified",
@@ -13453,6 +13560,64 @@
         "UV.BoundaryNoise.bound_mode_noise_witness",
         "UV.RevisionSpectrum.retarded_continuum_rim",
         "UV.RevisionSpectrum.retarded_noise_density"
+      ]
+    },
+    {
+      "label": "eq:fw-lsz-surface",
+      "source_line": 16136,
+      "status": "verified",
+      "scope": "The signed GT normal on the locked plane has norm one. Reparametrizing the Klein–Gordon surface pairing differentiates both fields and leaves the spatial measure fixed. For admitted square-integrable Cauchy data in the covariant packet normalization, the Fourier isometry yields the phase-space weight 1/(2κ) against dp/(2π)³.",
+      "lean": [
+        "UV.SectorPlane.Plane.lsz_surface_normal",
+        "UV.SectorPlane.Plane.lsz_ambient_normal_derivative",
+        "UV.SectorPlane.Plane.lsz_kg_surface",
+        "UV.SectorPlane.kg_surface_cauchy_inner",
+        "UV.SectorPlane.lsz_covariant_packet_pairing"
+      ]
+    },
+    {
+      "label": "eq:fw-lsz-limits",
+      "source_line": 16151,
+      "status": "verified",
+      "scope": "Given the incoming and outgoing scattering limits on a scalar physical channel with positive residue Z, the limits with Z⁻¹ᐟ² normalization are attained at the two signed carrier endpoints prescribed by the sector. The corresponding matrix-element statement holds on the domains of admitted adjoints.",
+      "lean": [
+        "UV.SectorPlane.Plane.lsz_endpoint_transport",
+        "UV.SectorPlane.Plane.lsz_annihilation_limits",
+        "UV.SectorPlane.Plane.lsz_adjoint_packet_limit"
+      ]
+    },
+    {
+      "label": "eq:local-Laurent-inverse",
+      "source_line": 16282,
+      "status": "verified",
+      "scope": "For a nonzero residue and holomorphic regular part, the displayed reciprocal extends across the pole with a simple zero and derivative equal to the inverse residue. It inverts the given covariance throughout a punctured neighborhood. On a common real shell the two local character reciprocals invert together along the original vectorial pole prescription.",
+      "lean": [
+        "UV.local_laurent_inverse",
+        "UV.laurent_covariance_reciprocal",
+        "UV.reciprocal_simple_zero_iff_laurent_germ",
+        "UV.SectorPlane.Plane.two_character_laurent_inverse"
+      ]
+    },
+    {
+      "label": "eq:finite-pole-matching",
+      "source_line": 16330,
+      "status": "verified",
+      "scope": "In the selected scalar channel, a covariance with the stated punctured Laurent expansion gives the mass and derivative conditions for the reference inverse z−m₀². Conversely, for a holomorphic correction and actual local reciprocal, these two conditions suffice for that Laurent pole. Along the prescribed common height both character residues are recovered independently.",
+      "lean": [
+        "UV.local_laurent_dyson_matching",
+        "UV.finite_dyson_matching_iff_laurent_germ",
+        "UV.SectorPlane.Plane.two_character_laurent_residues"
+      ]
+    },
+    {
+      "label": "eq:general-tree-pole-matching",
+      "source_line": 16339,
+      "status": "verified",
+      "scope": "The value and derivative equations for the general tree inverse and its loop subtraction follow on the same pole neighborhood. When the two coefficients are analytic and their difference is the local reciprocal of the given covariance, the conditions characterize its Laurent pole with the specified nonzero residue.",
+      "lean": [
+        "UV.local_laurent_tree_matching",
+        "UV.tree_matching_iff_laurent_germ",
+        "UV.reciprocal_simple_zero_iff_laurent_germ"
       ]
     },
     {
