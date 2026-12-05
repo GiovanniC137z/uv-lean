@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-217 of 758 displays have an individual mapping, including 186 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+223 of 758 displays have an individual mapping, including 192 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -618,8 +618,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:upgrade-shell-pair-cut-uv](../paper/current/UV.tex#L27546) | No separate equation mapping |
 | [eq:upgrade-paired-root-bound-uv](../paper/current/UV.tex#L27669) | No separate equation mapping |
 | [eq:ward-bw-angular-uv](../paper/current/UV.tex#L27919) | No separate equation mapping |
-| [eq:ward-bw-deriv-uv](../paper/current/UV.tex#L27932) | No separate equation mapping |
-| [eq:ward-bw-signed-uv](../paper/current/UV.tex#L27942) | No separate equation mapping |
+| [eq:ward-bw-deriv-uv](../paper/current/UV.tex#L27932) | verified |
+| [eq:ward-bw-signed-uv](../paper/current/UV.tex#L27942) | verified |
 | [eq:ward-bw-sign-uv](../paper/current/UV.tex#L27959) | No separate equation mapping |
 | [eq:next-moment-sachs-uv](../paper/current/UV.tex#L28062) | verified |
 | [eq:next-moment-mean-uv](../paper/current/UV.tex#L28100) | No separate equation mapping |
@@ -636,9 +636,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:rect-polar-uv](../paper/current/UV.tex#L29360) | No separate equation mapping |
 | [eq:rect-threshold-uv](../paper/current/UV.tex#L29524) | No separate equation mapping |
 | [eq:fix-threshold-sphere-uv](../paper/current/UV.tex#L29565) | No separate equation mapping |
-| [eq:fix-threshold-log-uv](../paper/current/UV.tex#L29604) | No separate equation mapping |
-| [eq:fix-threshold-cuts-uv](../paper/current/UV.tex#L29632) | No separate equation mapping |
-| [eq:fix-relative-spectrum-uv](../paper/current/UV.tex#L29653) | No separate equation mapping |
+| [eq:fix-threshold-log-uv](../paper/current/UV.tex#L29604) | verified |
+| [eq:fix-threshold-cuts-uv](../paper/current/UV.tex#L29632) | verified |
+| [eq:fix-relative-spectrum-uv](../paper/current/UV.tex#L29653) | verified |
 | [eq:charged-rest-readout-uv](../paper/current/UV.tex#L29810) | verified |
 | [eq:rest-vertex-symbol-uv](../paper/current/UV.tex#L29900) | verified |
 | [eq:rest-ward-vertex-uv](../paper/current/UV.tex#L29908) | verified |
@@ -687,7 +687,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:nextsoft-cut-uv](../paper/current/UV.tex#L32924) | No separate equation mapping |
 | [eq:nextsoft-product-uv](../paper/current/UV.tex#L32969) | No separate equation mapping |
 | [eq:nextsoft-positive-uv](../paper/current/UV.tex#L33001) | No separate equation mapping |
-| [eq:next-outer-ratio-uv](../paper/current/UV.tex#L33137) | No separate equation mapping |
+| [eq:next-outer-ratio-uv](../paper/current/UV.tex#L33137) | verified |
 | [eq:next-outer-moment-uv](../paper/current/UV.tex#L33162) | No separate equation mapping |
 | [eq:next-outer-repair-uv](../paper/current/UV.tex#L33218) | No separate equation mapping |
 | [eq:sew-dressed-photon-ring-uv](../paper/current/UV.tex#L33379) | verified |

@@ -1872,3 +1872,5 @@ import UV.RestShellPhysicalCurrent
 import UV.RestShellSpacelike
 import UV.PauliCutPlane
 import UV.PauliCutDeficit
+import UV.HelicityMassCut
+import UV.HarmonicPairRatio

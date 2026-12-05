@@ -13983,6 +13983,32 @@
       ]
     },
     {
+      "label": "eq:ward-bw-deriv-uv",
+      "source_line": 27716,
+      "status": "verified",
+      "scope": "Integrating the stated equal-helicity Born differential cross section over the full angular interval gives F(δ) with the original normalization. For 0<δ<1 Lean differentiates that angular integral in its closed form, retaining the inverse-speed term. The Born differential cross section is the manuscript’s cited physical input.",
+      "lean": [
+        "UV.HelicityCut.angular_integral",
+        "UV.HelicityCut.shape_derivative",
+        "UV.HelicityCut.positive_shape",
+        "UV.HarmonicExit.born_integral",
+        "UV.PauliCut.rest_pair_plane"
+      ]
+    },
+    {
+      "label": "eq:ward-bw-signed-uv",
+      "source_line": 27726,
+      "status": "verified",
+      "scope": "At fixed S=4E²>4m², using the common Feynman boundary value in the stated mass-derivative representation, the integral of the squared shell characteristic times the negative shifted-mass derivative of the angularly integrated Born cross section is the signed formula with coefficient −16πα²/S². Lean establishes interval integrability up to the closing mass and uses the actual normalized ball characteristic in arbitrary positive dimension. The representation and cited angular Born law are the input to this cut calculation.",
+      "lean": [
+        "UV.HarmonicExit.born_integral",
+        "UV.HelicityCut.shape_derivative",
+        "UV.HarmonicExit.photon_on",
+        "UV.HarmonicExit.mark_continuous",
+        "UV.HarmonicExit.signed_forward_cut"
+      ]
+    },
+    {
       "label": "eq:next-moment-sachs-uv",
       "source_line": 27846,
       "status": "verified",
@@ -14066,6 +14092,43 @@
       ]
     },
     {
+      "label": "eq:fix-threshold-log-uv",
+      "source_line": 29388,
+      "status": "verified",
+      "scope": "For the manuscript’s piecewise harmonic squared boundary transform, equal to 1 up to a=R² and a²/v² above it, the integral of b_R(v)/(z+v) from 0 to infinity has the stated logarithmic closed form for every a,z>0. The tail is integrable and the split includes its boundary at a.",
+      "lean": [
+        "UV.HarmonicExit.harmonic_log",
+        "UV.HarmonicExit.weight_continuous"
+      ]
+    },
+    {
+      "label": "eq:fix-threshold-cuts-uv",
+      "source_line": 29416,
+      "status": "verified",
+      "scope": "For the stated one-loop mass-derivative representation, integration by parts with the coherent harmonic weight yields the unshifted cut minus the truncated heavy probability average. The shifted Dirac two-current and equal-helicity two-photon cuts both satisfy the continuity, endpoint, derivative integrability and strict interior positivity needed by this implication. With R=m both normalized channels equal their open light-pair contribution for 4m²<S≤8m² and fall strictly below it for every S>8m². The two-photon channel uses the stated Born law with its common positive normalization stripped.",
+      "lean": [
+        "UV.HarmonicExit.cut_identity",
+        "UV.HarmonicExit.strict_heavy_loss",
+        "UV.HarmonicExit.dirac_from_pole",
+        "UV.HarmonicExit.dirac_on",
+        "UV.HarmonicExit.born_integral",
+        "UV.HarmonicExit.photon_on",
+        "UV.HarmonicExit.channel_cut",
+        "UV.HarmonicExit.harmonic_optical_window"
+      ]
+    },
+    {
+      "label": "eq:fix-relative-spectrum-uv",
+      "source_line": 29437,
+      "status": "verified",
+      "scope": "For every a,z>0, integrating log((z+v)/z) against the heavy density 2a²/v³ on v>a gives the same scalar resolvent integral 2Φ_R(z). Above t≥a this density has mass a²/t² and hence unit total mass. The logarithmic boundary term at infinity vanishes. This identity precedes the application of operator functional calculus or a trace.",
+      "lean": [
+        "UV.HarmonicExit.exit_probability",
+        "UV.HarmonicExit.harmonic_log",
+        "UV.HarmonicExit.relative_spectrum"
+      ]
+    },
+    {
       "label": "eq:charged-rest-readout-uv",
       "source_line": 29594,
       "status": "verified",
@@ -14132,6 +14195,20 @@
         "UV.RestShell.five_coordinate_decay",
         "UV.RestShell.continued_entire",
         "UV.RestShell.directed_shell_limit"
+      ]
+    },
+    {
+      "label": "eq:next-outer-ratio-uv",
+      "source_line": 32921,
+      "status": "verified",
+      "scope": "For the minimally gauged harmonic preparation a=m² at m>0, E>m, start with the spinor two-current density and normalize the actual weighted mass-derivative integral by the light Dirac density at that energy. Scaling v=m²x gives the displayed piecewise expression in τ=E²/m². Its value is one for 1<τ≤2. For τ>2 it lies between the closed heavy probability (τ−1)⁻² and one, strictly below one.",
+      "lean": [
+        "UV.HarmonicExit.dirac_from_pole",
+        "UV.HarmonicExit.dirac_factor",
+        "UV.HarmonicExit.shifted_ratio",
+        "UV.HarmonicExit.exit_probability",
+        "UV.HarmonicExit.optical_ratio",
+        "UV.HarmonicExit.optical_ratio_bounds"
       ]
     },
     {
