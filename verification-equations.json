@@ -2620,5 +2620,40 @@
       "UV.FreeSlopeTip.optical_mode_limit",
       "UV.FreeSlopeTip.conformal_ground_density"
     ]
+  },
+  "eq:joint2-radau-moments-uv": {
+    "status": "verified",
+    "scope": "For a finite positive continuum measure on nonnegative squared masses, with finite first two moments and k₁>0, the unique matching pole has squared mass b=k₂/k₁ and residue c_b=k₁²/k₂. The remaining massless residue c₀=k₀−c_b is nonnegative. Every positive massive reservoir matching k₁ and k₂ has total residue at least c_b, with equality exactly when concentrated at b.",
+    "lean": [
+      "UV.PhotonReservoir.unique_reservoir",
+      "UV.PhotonReservoir.minimum_residue"
+    ]
+  },
+  "eq:joint2-radau-photon-uv": {
+    "status": "verified",
+    "scope": "For X>0 and 0≤g≤1, integrating the resolvent against the explicit positive measure with a permanent unit massless atom, the matched neutral atoms and g times the continuum gives exactly the displayed transverse covariance. The proof gives its affine derivative at zero and bounds D_g/D₀=1+gh below by 1/(1+k₀) throughout the transfer.",
+    "lean": [
+      "UV.PhotonReservoir.photon_spectrum",
+      "UV.PhotonReservoir.transfer_ratio"
+    ]
+  },
+  "eq:joint2-radau-error-uv": {
+    "status": "verified",
+    "scope": "For the same finite nonnegative spectrum and each X>0, the continuum minus the matched atomic covariance equals the signed integral remainder, and the relative insertion h is nonpositive. With finite third moment, |h|≤1 and |h|≤C/X³ with C=∫s(s−b)² dκ. The full radial integrals with weight X dX converge absolutely at every positive integer power for both h and the inverse-action change (1+gh)⁻¹−1.",
+    "lean": [
+      "UV.PhotonReservoir.exact_remainder",
+      "UV.PhotonReservoir.projected_rings",
+      "UV.PhotonReservoir.inverse_action_rings"
+    ]
+  },
+  "eq:sew-log-depth-rings-uv": {
+    "status": "verified",
+    "scope": "The uniform squared-projection law on (0,1] pushes forward under −log to the normalized exponential depth law. Under this single shared depth, the expectation of [(r²/2) exp(−ru)]ᵖ is (2p)!/[2ᵖ(1+pu)^(2p+1)] for u≥0. At u=L²X, L>0, the absolute four-dimensional radial integral with measure X dX is finite for every positive integer p, including p=1.",
+    "lean": [
+      "UV.PhotonRings.depth_probability",
+      "UV.PhotonRings.uniform_to_log_depth",
+      "UV.PhotonRings.log_depth_ring",
+      "UV.PhotonRings.all_log_depth_rings"
+    ]
   }
 }

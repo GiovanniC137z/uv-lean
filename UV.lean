@@ -1860,3 +1860,5 @@ import UV.HeatLinkSourceIdentification
 import UV.BoundaryPhaseCriterion
 import UV.QuarticReturnRate
 import UV.FreeSlopeGraphs
+import UV.PhotonReservoirRings
+import UV.PhotonLogDepthRings
