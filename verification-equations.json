@@ -1129,35 +1129,49 @@
     "scope": "For the explicit positive-GT compact bump, f is its actual massive differential derivative. The reflected diagonal of C₀ vanishes exactly. The complex mixed block equals the displayed real convolution integral and that integral is strictly positive. The two statements use the same f, mass, and positive depth and are transported together by the sector chart."
   },
   "eq:update-quartic-OS-slope": {
-    "status": "partial",
+    "status": "verified",
+    "scope": "For the unsubtracted switched quartic at fixed positive mass and depth, the constructed Gaussian supplies the measurable point field and normalized tilt for all g≥0. For every admitted nonnegative nonzero smooth positive-time test the boundary null form has the exact right derivative −vᵣ/2 times the stated integral of two Poisson transfers. Its strict negativity gives the reflection witness at sufficiently small positive coupling.",
     "lean": [
       "UV.osCoincidence_radial",
       "UV.osCoincidence_bound",
       "UV.osPointSource_four_pairings",
       "UV.osRawQuarticSlope_neg",
-      "UV.osRawQuartic_realization"
-    ],
-    "scope": "The actual fixed-depth kernels give the coefficient v_r/2 and a strictly negative switched integral. It equals the right derivative of the normalized expectation when the jointly measurable field realizes the stated massive Gaussian Wick law. Constructing that realization remains open."
+      "UV.osRawQuartic_realization",
+      "UV.osIndependentProbe_null",
+      "UV.osIndependentTransfer_positive",
+      "UV.osIndependentRaw_continuum"
+    ]
   },
   "eq:polish-wick-measure-bound": {
-    "status": "partial",
+    "status": "verified",
+    "scope": "On the massive Gaussian boundary law with its measurable Poisson-transferred field at fixed positive depth, the switched Wick quartic is spatially absolutely integrable almost surely, has zero mean and the stated lower bound. The same law gives both partition bounds, normalization for every g≥0 and finite polynomial moments of the admitted boundary smearings. The right derivative of the partition at zero is zero.",
     "lean": [
       "UV.osWick_quartic_density_lower",
       "UV.osSpatialPotential_lower",
       "UV.osWickQuartic_square_mean",
-      "UV.osWickQuartic_realization"
-    ],
-    "scope": "The pointwise quartic square yields the stated lower energy bound. In a jointly measurable Wick realization the potential is integrable and centered; its normalized Gibbs law exists and its partition function lies between one and the displayed exponential for every nonnegative coupling. The continuum realization is an input."
+      "UV.osWickQuartic_realization",
+      "UV.osContinuumWick_energy",
+      "UV.osContinuumWick_partition"
+    ]
   },
   "eq:polish-wick-negative-slope": {
-    "status": "partial",
+    "status": "verified",
+    "scope": "For independently chosen smooth, compactly supported, nonnegative and nonzero positive-time tests u and h, the three null contractions follow on the same massive boundary Gaussian. The normalized Wick-tilted reflected expectation there has the displayed negative four-factor right derivative, hence is strictly negative for sufficiently small positive coupling at fixed positive depth. Reflection preserves the centering constant, and transport to the locked sector plane preserves the four-factor slope.",
     "lean": [
       "UV.osGreenPoissonTransfer_fourier",
       "UV.osPointSource_four_pairings",
       "UV.osWickQuarticSlope_neg",
-      "UV.osWickQuartic_realization"
-    ],
-    "scope": "The four factors are the exact point contractions for the compact choice h=u. The two transferred local probes and two transferred Green probes are strictly positive. The claimed derivative follows with all product integrability proved for a jointly measurable fixed-depth Wick realization. Its continuum construction remains open."
+      "UV.osWickQuartic_realization",
+      "UV.osIndependentProbe_null",
+      "UV.osIndependentProbe_point",
+      "UV.osIndependentTransfer_positive",
+      "UV.osIndependentWickSlope_neg",
+      "UV.osIndependentWick_continuum",
+      "UV.osBoundaryProbeVector_reflect_both",
+      "UV.osIndependentWickObservable_oneCenter",
+      "UV.osPositiveTimeTest_nonempty",
+      "UV.SectorPlane.Plane.osIndependentWickSlope_chart"
+    ]
   },
   "eq:constitutive-volume-uv": {
     "status": "verified",
@@ -3292,6 +3306,151 @@
       "UV.RevisionSpectrum.bulk_boundary_large_momentum",
       "UV.RevisionSpectrum.bulk_layer_large_momentum",
       "UV.RevisionSpectrum.bulk_stiff_limit"
+    ]
+  },
+  "eq:uvpeA-dirac-heat": {
+    "status": "verified",
+    "scope": "For the local charged four-spinor in a constant Euclidean magnetic field, the covariant Dirac square on Schwartz spinors gives two copies of each opposite spin shift. The corresponding four localized scalar heat blocks and the zero-field blocks use the same region of finite positive volume. Their relative trace with the fermion factor 1/2, integrated over a common positive proper-time interval, gives the displayed density, including its removable zero-field value.",
+    "lean": [
+      "UV.RawDirac.curvature_spin",
+      "UV.RawDirac.massive_square",
+      "UV.RawDirac.dirac_adjoint_pairing",
+      "UV.RawDirac.adjoint_square",
+      "UV.RawDirac.adjoint_square_chart",
+      "UV.RawDirac.spin_block_generator_iff",
+      "UV.RawDirac.spin_block_literal_graph",
+      "UV.RawDirac.spin_block_localization",
+      "UV.RawDirac.magneticSpinTrace_value",
+      "UV.RawDirac.relativeHeat_value",
+      "UV.RawDirac.dirac_heat"
+    ]
+  },
+  "eq:uvpeA-raw-log": {
+    "status": "verified",
+    "scope": "At fixed 0<δ<T the actual localized heat-trace action divided by B² tends to e²/(24π²) times the integral of exp(−tm²)/t. For the local F² coefficient, the difference from e² log(T/δ)/(48π²) is bounded as the lower cutoff tends to zero. The field-independent term alone was removed.",
+    "lean": [
+      "UV.RawDirac.bracket_quadratic",
+      "UV.RawDirac.dirac_heat_raw_log",
+      "UV.RawDirac.local_log_error",
+      "UV.RawDirac.local_log_diverges"
+    ]
+  },
+  "eq:uvpeN-full-Gaussian": {
+    "status": "verified",
+    "scope": "For any finite Gaussian normal block with the stated mean and positive semidefinite covariance, the complex exponential is integrable and its expectation has the bilinear-transpose exponent. Characteristic-function uniqueness identifies the square-root construction with every Gaussian law having those moments, including degenerate sewn blocks.",
+    "lean": [
+      "UV.SewnGaussianScores.full_gaussian",
+      "UV.SewnGaussianScores.law_eq_of_gaussian_moments"
+    ]
+  },
+  "eq:uvpeN-signed": {
+    "status": "verified",
+    "scope": "Taking the modulus of the complex Gaussian expectation for arbitrary affine real and phase scores yields the signed quadratic difference VᵀΣV−UᵀΣU and the stated linear shift h. Both oriented routings may involve the same normal variables.",
+    "lean": [
+      "UV.SewnGaussianScores.full_gaussian",
+      "UV.SewnGaussianScores.signed_affine_modulus",
+      "UV.SewnGaussianScores.law_eq_of_gaussian_moments"
+    ]
+  },
+  "eq:g5N-normal-geometry": {
+    "status": "verified",
+    "scope": "In the rotational metric with positive interior profile, solving the two torsion-free Cartan equations determines the connection in its oriented orthonormal frame. Its curvature evaluated on a unit frame gives the squared density. Integrating the normalized angular measure yields the stated radial action, which evaluates to 144 on the reference quartic.",
+    "lean": [
+      "UV.RotationalNormal.torsion_zero_iff",
+      "UV.RotationalNormal.spin_curvature",
+      "UV.RotationalNormal.unit_normal_frame",
+      "UV.RotationalNormal.curvature_density",
+      "UV.RotationalNormal.radial_curvature_action",
+      "UV.RotationalNormal.quartic_curvature_action"
+    ]
+  },
+  "eq:g5F-normal-action": {
+    "status": "verified",
+    "scope": "The quadratic form of the specified normal precision is evaluated on its finite torus Fourier and normal Schwartz test fields. The physical normal Fourier transform takes each mixed derivative to its coordinate multiplier. The torus Laplacian and Haar orthogonality give the sum of squared local terms with the exact product symbol. For d=3 all eight terms and the factor 1/2 are present.",
+    "lean": [
+      "UV.NormalPrecision.mixed_derivative_symbol",
+      "UV.NormalPrecision.local_term_spectral_square",
+      "UV.NormalPrecision.laplacian_character",
+      "UV.NormalPrecision.torus_normal_quadratic_action",
+      "UV.NormalPrecision.finite_torus_normal_quadratic_action"
+    ]
+  },
+  "eq:update-joint-inverse-lapse": {
+    "status": "verified",
+    "scope": "For any subset of the finite uncut edge set under the full joint law, marginalization gives the product of Gamma constants times the extended inverse moment of the common positive depth. Equality includes infinite values. For the normalized cubic density the two first inverse-lapse marginals are finite, while the expected product is infinite.",
+    "lean": [
+      "UV.SharedDepthPowerBudget.selected_measurePreserving",
+      "UV.SharedDepthPowerBudget.selected_joint_inverse_lapse",
+      "UV.SharedDepthPowerBudget.joint_moment",
+      "UV.SharedDepthPowerBudget.cubic_law_density",
+      "UV.SharedDepthPowerBudget.cubic_depth_second_moment",
+      "UV.SharedDepthPowerBudget.two_loop_counterexample"
+    ]
+  },
+  "eq:update-depth-budget": {
+    "status": "verified",
+    "scope": "For a positive-depth probability law, a uniform complete envelope and a finite numerator family, the truncated depth moment of order 2L plus the actual maximum selected degree suffices for integrability of the graph budget. Every positive reference depth is allowed. The normalized power laws give sharp thresholds for their joint moments.",
+    "lean": [
+      "UV.SharedDepthPowerBudget.selected_depth_budget",
+      "UV.SharedDepthPowerBudget.joint_moment",
+      "UV.RevisionJointHeat.joint_heat_selected_lines"
+    ]
+  },
+  "eq:LSZ-two-character-reconstruction": {
+    "status": "verified",
+    "scope": "At nonzero oriented carrier momentum and positive shared pole height, the true shell square and normalized running vector give the two projector coefficients of the numerator-factorized directed ansatz. The proof characterizes when the two coefficients combine into a single directed sheet. A reflected Laurent germ forces conjugate residues. Ray reduction assumes the specified physical direction.",
+    "lean": [
+      "UV.SectorPlane.Plane.running_source_numerator",
+      "UV.SectorPlane.Plane.oriented_source_projectors",
+      "UV.SectorPlane.Plane.oriented_source_reflection_iff",
+      "UV.SectorPlane.Plane.physical_ray_source_covariance",
+      "UV.SectorPlane.Plane.physical_ray_source_boundary",
+      "UV.SectorPlane.Plane.reflected_source_pole_part",
+      "UV.reflected_laurent_germ_data"
+    ]
+  },
+  "eq:LSZ-general-source-matrix": {
+    "status": "verified",
+    "scope": "The full channel matrix is reconstructed from its two projector coefficients with independent numerators. The graded reversal law of the assembled matrix holds exactly when it holds in both characters. Translation invariance and the graded Hessian relation give the required exchange of endpoints and reversal of four-momentum.",
+    "lean": [
+      "UV.completed_source_matrix_projectors",
+      "UV.quotient_source_matrix_exchange_iff",
+      "UV.source_hessian_projector_matrix"
+    ]
+  },
+  "eq:uvpeC-mixed-heat": {
+    "status": "partial",
+    "scope": "The covariant Fourier derivative yields both orbital vertices and the quadratic contact. Tracing the five polarizations and subtracting the scalar ghosts gives the exact coefficients 6 and 8 for the time-ordered Duhamel expression on the transverse unit probe. For any one probability law on finite normal backgrounds the averaged heat coefficient tends to 7|Q|²/(4π)², giving that same leading logarithm in the positive proper-time integral. Identifying the ordered coefficient with a derivative of a separately constructed background-dependent heat semigroup remains open.",
+    "lean": [
+      "UV.RootMagnetic.transverse_covariant_kinetic",
+      "UV.RootMagnetic.transverse_vertex_trace",
+      "UV.RootMagnetic.transverse_contact_trace",
+      "UV.RootMagnetic.mixed_root_heat_formula",
+      "UV.RootMagnetic.averaged_mixed_heat_limit",
+      "UV.RootMagnetic.averaged_mixed_response_diverges",
+      "UV.RootMagnetic.averaged_mixed_log_coefficient"
+    ]
+  },
+  "eq:uvpeN-seam": {
+    "status": "verified",
+    "scope": "For a finite positive definite starting covariance and independent real constraint rows, the joint law of (DY,Y) is the mixture over the actual seam marginal with the stated conditional Gaussian mean and Schur covariance. The disintegration holds for every nonnegative measurable joint observable. At every prescribed a the conditional Gaussian is concentrated on Dy=a. The outer seam marginal has the stated determinant-normalized Gaussian Lebesgue density.",
+    "lean": [
+      "UV.SewnGaussianScores.seam_joint_law",
+      "UV.SewnGaussianScores.seam_disintegration",
+      "UV.SewnGaussianScores.law_withDensity",
+      "UV.SewnGaussianScores.seam_disintegration_lebesgue",
+      "UV.SewnGaussianScores.seam_fiber_support"
+    ]
+  },
+  "eq:physical-uv-moving-seam": {
+    "status": "verified",
+    "scope": "For both orientations of the specified rotating seam, the conditioned two-loop covariance has eigenvalues t sin²θ and 3t. For 0<t≤1, positive sin θ and nonnegative real mark order h, the actual unnormalized four-dimensional Gaussian cost lies between positive constant multiples of the displayed power. Under the stated power comparisons for the angle and remaining density, the width integral is finite exactly for β>6+h+(4+2h)δ, including divergence at equality.",
+    "lean": [
+      "UV.MovingGaussianSeam.seam_variance",
+      "UV.MovingGaussianSeam.loop_covariance_matrix",
+      "UV.MovingGaussianSeam.loop_covariance_eigenvectors",
+      "UV.MovingGaussianSeam.weighted_cost",
+      "UV.MovingGaussianSeam.width_endpoint"
     ]
   }
 }
