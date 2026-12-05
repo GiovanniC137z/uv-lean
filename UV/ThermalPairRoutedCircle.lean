@@ -22,6 +22,17 @@ def ChargedRoute.circle {β : ℝ} [Fact (0<β)] (l : ChargedRoute) (d u m : ℝ
   CARTrace.chargedCircle d u m (circleShift l) (l.spin,l.relabel.space p)
     (if l.reverse then z else -z)
 
+theorem routed_circle_control {β : ℝ} [Fact (0<β)] (l : ChargedRoute) (d u m : ℝ)
+    (p : OrderedHopWinding) : Measurable (l.circle (β:=β) d u m p) ∧
+      ∀ z, ‖l.circle (β:=β) d u m p z‖ ≤ ‖heat d u (l.relabel.space p)‖ := by
+  have h := CARTrace.charged_circle_control (β:=β) d u m (circleShift l) (l.spin,l.relabel.space p)
+  let f := CARTrace.chargedCircle (β:=β) d u m (circleShift l) (l.spin,l.relabel.space p)
+  change Measurable (fun z => f (if l.reverse then z else -z)) ∧
+    ∀ z, ‖f (if l.reverse then z else -z)‖ ≤ _
+  cases e : l.reverse
+  · exact ⟨h.1.comp measurable_neg,fun z => h.2 (-z)⟩
+  · exact h
+
 theorem routed_circle_memLp {β : ℝ} [Fact (0<β)] (l : ChargedRoute) (d u m : ℝ) (p : OrderedHopWinding) :
     MemLp (l.circle (β := β) d u m p) 2 haarAddCircle := by
   let f := CARTrace.chargedCircle (β := β) d u m (circleShift l) (l.spin,l.relabel.space p)

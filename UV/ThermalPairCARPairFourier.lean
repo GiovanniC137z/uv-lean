@@ -28,14 +28,13 @@ private def twistedFunction (β d m : ℝ) (q : ℤ) (i : PairFermionMode) (τ :
 private def twistedCircle (β d m : ℝ) [Fact (0<β)] (q : ℤ) (i : PairFermionMode) :
     AddCircle β → ℂ := AddCircle.liftIoc β 0 (twistedFunction β d m q i)
 
-private theorem twisted_memLp {β : ℝ} [hβ : Fact (0<β)] (d m : ℝ) (q : ℤ) (i : PairFermionMode) :
-    MemLp (twistedCircle β d m q i) 2 (haarAddCircle (T:=β)) := by
+private theorem twisted_control {β : ℝ} [hβ : Fact (0<β)] (d m : ℝ) (q : ℤ) (i : PairFermionMode) :
+    Measurable (twistedCircle β d m q i) ∧ ∀ z, ‖twistedCircle β d m q i z‖ ≤ 1 := by
   let e := AddCircle.measurableEquivIoc β (0:ℝ)
   have real : Continuous (twistedFunction β d m q i) := by unfold twistedFunction kernel; fun_prop
   have meas : Measurable (twistedCircle β d m q i) :=
     real.measurable.comp (measurable_subtype_coe.comp e.measurable)
-  apply MemLp.of_bound meas.aestronglyMeasurable 1
-  apply ae_of_all
+  refine ⟨meas,?_⟩
   intro z
   let τ := (e z).val
   have hτ : 0≤τ := (e z).property.1.le
@@ -48,6 +47,11 @@ private theorem twisted_memLp {β : ℝ} [hβ : Fact (0<β)] (d m : ℝ) (q : �
   apply (div_le_one (by positivity)).mpr
   exact (exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hτ) hE)).trans
     (le_add_of_nonneg_right (exp_pos _).le)
+
+private theorem twisted_memLp {β : ℝ} [Fact (0<β)] (d m : ℝ) (q : ℤ) (i : PairFermionMode) :
+    MemLp (twistedCircle β d m q i) 2 (haarAddCircle (T:=β)) :=
+  MemLp.of_bound (twisted_control d m q i).1.aestronglyMeasurable 1
+    (.of_forall (twisted_control d m q i).2)
 
 private theorem twisted_circle_coe {β : ℝ} [Fact (0<β)] (d m : ℝ) (q : ℤ)
     (i : PairFermionMode) {τ : ℝ} (hτ : τ∈Ioc 0 β) :
@@ -222,6 +226,14 @@ twist implements the signed external frequency shift before periodization. -/
 def chargedCircle {β : ℝ} [Fact (0<β)] (d u m : ℝ) (q : ℤ) (i : PairFermionMode)
     (z : AddCircle β) : ℂ :=
   (Graph.heat d u i.2 : ℂ) * twistedCircle β d m q i z
+
+theorem charged_circle_control {β : ℝ} [Fact (0<β)] (d u m : ℝ) (q : ℤ) (i : PairFermionMode) :
+    Measurable (chargedCircle (β:=β) d u m q i) ∧
+      ∀ z, ‖chargedCircle (β:=β) d u m q i z‖ ≤ ‖Graph.heat d u i.2‖ := by
+  obtain ⟨hm,h⟩ := twisted_control (β:=β) d m q i
+  refine ⟨measurable_const.mul hm,fun z => ?_⟩
+  rw [chargedCircle,norm_mul,Complex.norm_real]
+  exact mul_le_of_le_one_right (norm_nonneg _) (h z)
 
 theorem charged_circle_memLp {β : ℝ} [Fact (0<β)] (d u m : ℝ) (q : ℤ) (i : PairFermionMode) :
     MemLp (chargedCircle (β := β) d u m q i) 2 haarAddCircle :=

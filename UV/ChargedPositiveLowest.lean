@@ -98,9 +98,11 @@ private theorem top_absolute {c : ℝ} (hc : 0<c) {f : RealRadialL2}
   change (radius • w) r^2=(T w r)^2 at hr
   nlinarith [h.1,h.2]
 
-theorem lowest_positive_mode {c : ℝ} (hc : 0<c) :
+theorem lowest_positive_green_mode {c : ℝ} (hc : 0<c) :
     let E := ‖greenOperator hc‖⁻¹
-    ∃ u g : ℝ → ℝ, NormalizedDirichletMode (3*c) E u g ∧ ∀ r∈Ioo (0:ℝ) 1, 0<u r := by
+    ∃ (w : RealRadialL2) (u g : ℝ → ℝ), ‖w‖ = 1 ∧ greenOperator hc w = ‖greenOperator hc‖ • w ∧
+      (∀ᵐ r ∂radialMeasure, w r = u r) ∧ Continuous u ∧
+      NormalizedDirichletMode (3*c) E u g ∧ ∀ r∈Ioo (0:ℝ) 1, 0<u r := by
   obtain ⟨f,hf,hTop,he⟩ := lowest_green_vector hc
   obtain ⟨w,hw,habs,hew⟩ := top_absolute hc hTop he
   have hn := hw.trans hf
@@ -111,10 +113,16 @@ theorem lowest_positive_mode {c : ℝ} (hc : 0<c) :
     rw [hew,hs,Pi.smul_apply,smul_eq_mul,hr] at hw'
     exact hw'
   have hpoint := Measure.eqOn_Ioc_of_ae_eq volume hrep (continuous_const.mul hC).continuousOn (greenResponse_continuous hc w).continuousOn
-  refine ⟨u,g,⟨hC.continuousOn,h0,h1,hu,hg,by rw [radial_norm w u hco,hn,one_pow]⟩,?_⟩
+  refine ⟨w,u,g,hn,hew,hco,hC,⟨hC.continuousOn,h0,h1,hu,hg,by rw [radial_norm w u hco,hn,one_pow]⟩,?_⟩
   intro r hr
   have hp := green_response_strict hc hne (habs.mono fun r h => h.symm ▸ norm_nonneg _) hr
   rw [←hpoint ⟨hr.1,hr.2.le⟩] at hp
   exact (mul_pos_iff_of_pos_left hTop).mp hp
+
+theorem lowest_positive_mode {c : ℝ} (hc : 0<c) :
+    let E := ‖greenOperator hc‖⁻¹
+    ∃ u g : ℝ → ℝ, NormalizedDirichletMode (3*c) E u g ∧ ∀ r∈Ioo (0:ℝ) 1, 0<u r := by
+  obtain ⟨_,u,g,_,_,_,_,hm,hp⟩ := lowest_positive_green_mode hc
+  exact ⟨u,g,hm,hp⟩
 
 end UV.CollarEigenmode

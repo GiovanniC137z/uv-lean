@@ -26,7 +26,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:uvpeC-curvature](../paper/current/UV.tex#L3961) | verified |
 | [cor:uvpeC-coupling](../paper/current/UV.tex#L4090) | verified |
 | [prop:uvpeC-root](../paper/current/UV.tex#L4161) | verified |
-| [prop:geometry-marked-root-sewing](../paper/current/UV.tex#L4431) | partial |
+| [prop:geometry-marked-root-sewing](../paper/current/UV.tex#L4431) | verified |
 | [thm:uvpeW-sewing](../paper/current/UV.tex#L4597) | verified |
 | [cor:uvpeW-sharp-depth](../paper/current/UV.tex#L4722) | verified |
 | [prop:uvpeW-finite-coupling](../paper/current/UV.tex#L4887) | verified |
@@ -131,7 +131,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:seam-calibrated-joint-uv](../paper/current/UV.tex#L21237) | pending |
 | [cor:seam-optical-shifts-uv](../paper/current/UV.tex#L21387) | pending |
 | [prop:constitutive-source-uv](../paper/current/UV.tex#L21596) | partial |
-| [prop:constitutive-gauss-uv](../paper/current/UV.tex#L21688) | pending |
+| [prop:constitutive-gauss-uv](../paper/current/UV.tex#L21688) | verified |
 | [prop:omega-chiral-uv](../paper/current/UV.tex#L21836) | partial |
 | [thm:omega-quotient-uv](../paper/current/UV.tex#L21931) | partial |
 | [cor:constitutive-holonomy-uv](../paper/current/UV.tex#L21985) | partial |
@@ -140,7 +140,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | partial |
 | [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | pending |
 | [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | partial |
-| [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | partial |
+| [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | verified |
 | [prop:omega-locality-uv](../paper/current/UV.tex#L23090) | verified |
 | [prop:carrier-flight-uv](../paper/current/UV.tex#L23206) | pending |
 | [prop:carrier-blocked-uv](../paper/current/UV.tex#L23326) | partial |
@@ -166,7 +166,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:nativefull-compressed-all-uv](../paper/current/UV.tex#L26838) | verified |
 | [cor:nativefull-open-uv](../paper/current/UV.tex#L26951) | verified |
 | [prop:nativefull-alllegs-uv](../paper/current/UV.tex#L27043) | verified |
-| [prop:covhop-photon-uv](../paper/current/UV.tex#L27217) | partial |
+| [prop:covhop-photon-uv](../paper/current/UV.tex#L27217) | verified |
 | [prop:upgrade-charged-poles-uv](../paper/current/UV.tex#L27328) | verified |
 | [prop:ward-normal-graphs-uv](../paper/current/UV.tex#L27596) | pending |
 | [prop:parity-optical-log-uv](../paper/current/UV.tex#L28355) | partial |

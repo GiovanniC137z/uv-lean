@@ -1919,3 +1919,16 @@ import UV.ShiftedJointLapses
 import UV.ShiftedSelectorGraph
 import UV.ShiftedGraphBudget
 import UV.MagneticMidpointReturn
+import UV.WilsonTraceSourceJets
+import UV.MovingGaussReductionTheorem
+import UV.OpticalConnectedCurrent
+import UV.WilsonInternalTaylor
+import UV.MarkedRootDuhamelFullSource
+import UV.MarkedRootFamilyCutoff
+import UV.MarkedRootPairedAssignments
+import UV.NextThermalPairOrderBudget
+import UV.NextThermalPairSourceGraphs
+import UV.NextThermalPairCyclicChart
+import UV.NextThermalPairPhotonGrouping
+import UV.ThermalPairSharpPhotonAssignments
+import UV.ThermalPairSourceCircleEdge

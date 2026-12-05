@@ -16,15 +16,14 @@ private theorem box_cost {t T : ℝ} (ht : 0<t) (hT : 0<T) :
     show T/(2*π)*(π/(t/2))=(t/T)⁻¹ by field_simp [pi_ne_zero,ht.ne',hT.ne'],
     inv_rpow h.le,show (3:ℝ)/2=(1/2:ℝ)*(3:ℕ) by norm_num,rpow_mul_natCast h.le,←sqrt_eq_rpow,inv_pow]
 
-/-- Each positive finite radial overlap with the heat-volume moment
-has an absolutely summable spin weight on the complete matter lattice.
-The estimate is uniform in the position of the straight Wilson mark. -/
-theorem projected_box (μ : Measure ℝ) [IsFiniteMeasure μ] {T : ℝ} (hT : 0<T)
-    {a τ : ℝ→ℝ} (ha : Measurable a) (hτ : Measurable τ) (apos : ∀ r,0≤a r)
-    (tpos : ∀ r,0<τ r) (upper : ∀ r,τ r≤T)
+/-- Corresponding joint budget on the complete reciprocal lattice at any
+positive spacings, with the shift varying along the Wilson chord. -/
+theorem box_gaussian_budget (μ : Measure ℝ) [IsFiniteMeasure μ] {τ : ℝ → ℝ} {T : ℝ} (hT : 0<T)
+    (hτ : Measurable τ) (tpos : ∀ r, 0<τ r) (upper : ∀ r, τ r≤T)
     (moment : Integrable (fun r => orderedHopGaussianMass (τ r/2)) μ)
-    (δ : Fin 3→ℝ) (hd : ∀ i,0<δ i) (v : ℝ) (u : UnitVector Three) (P : Three) :
-    Summable (fun n => transitionSquare (projected μ a τ v u P (orderedTorusMomentum δ n))) := by
+    (δ : Fin 3→ℝ) (hd : ∀ i,0<δ i) (P : Three) :
+    Integrable (fun w : (ℝ×ℝ)×OrderedHopWinding => exp (-(τ w.1.1/2)*‖orderedTorusMomentum δ w.2+w.1.2 • P‖^2))
+      ((μ.prod chord).prod Measure.count) := by
   let M := μ.prod chord
   let G := fun (w : (ℝ×ℝ)×OrderedHopWinding) => exp (-(τ w.1.1/2)*‖orderedTorusMomentum δ w.2+w.1.2 • P‖^2)
   have mapMeas : Measurable (orderedTorusMomentum δ) := measurable_of_countable _
@@ -47,14 +46,24 @@ theorem projected_box (μ : Measure ℝ) [IsFiniteMeasure μ] {T : ℝ} (hT : 0<
     change (∑' n,exp (-(t/2)*‖orderedTorusMomentum δ n+z.2 • P‖^2))≤_
     rw [box_cost ht hT,←mul_assoc] at bound
     exact bound
-  have joint : Integrable G (M.prod Measure.count) := by
-    apply (integrable_prod_iff mg.aestronglyMeasurable).mpr
-    refine ⟨.of_forall (fun z => (row z).1),?_⟩
-    apply ((moment.comp_fst chord).const_mul D).mono' mg.stronglyMeasurable.norm.integral_prod_right'.aestronglyMeasurable
-    filter_upwards with z
-    simp only [G, Real.norm_of_nonneg (exp_pos _).le,Real.norm_of_nonneg (integral_nonneg fun _ => (exp_pos _).le)]
-    exact (row z).2
-  have I := projected_integrable_of_gaussian Measure.count _ mapMeas μ ha hτ apos tpos v u P joint
+  change Integrable G (M.prod Measure.count)
+  apply (integrable_prod_iff mg.aestronglyMeasurable).mpr
+  refine ⟨.of_forall (fun z => (row z).1),?_⟩
+  apply ((moment.comp_fst chord).const_mul D).mono' mg.stronglyMeasurable.norm.integral_prod_right'.aestronglyMeasurable
+  filter_upwards with z
+  simp only [G, Real.norm_of_nonneg (exp_pos _).le,Real.norm_of_nonneg (integral_nonneg fun _ => (exp_pos _).le)]
+  exact (row z).2
+
+/-- Each positive finite radial overlap with the heat-volume moment
+has an absolutely summable spin weight on the complete matter lattice.
+The estimate is uniform in the position of the straight Wilson mark. -/
+theorem projected_box (μ : Measure ℝ) [IsFiniteMeasure μ] {T : ℝ} (hT : 0<T)
+    {a τ : ℝ→ℝ} (ha : Measurable a) (hτ : Measurable τ) (apos : ∀ r,0≤a r)
+    (tpos : ∀ r,0<τ r) (upper : ∀ r,τ r≤T)
+    (moment : Integrable (fun r => orderedHopGaussianMass (τ r/2)) μ)
+    (δ : Fin 3→ℝ) (hd : ∀ i,0<δ i) (v : ℝ) (u : UnitVector Three) (P : Three) :
+    Summable (fun n => transitionSquare (projected μ a τ v u P (orderedTorusMomentum δ n))) := by
+  have I := projected_integrable_of_gaussian Measure.count _ (measurable_of_countable _) μ ha hτ apos tpos v u P (box_gaussian_budget μ hT hτ tpos upper moment δ hd P)
   apply (integrable_count_iff.mp I).congr
   intro n
   exact Real.norm_of_nonneg (by rw [transition_square]; positivity)

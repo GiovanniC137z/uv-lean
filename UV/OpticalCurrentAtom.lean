@@ -79,24 +79,32 @@ theorem projected_integrable_of_gaussian {X : Type*} [MeasurableSpace X] (η : M
     dsimp only [H] at *
     linarith only [h]
 
+/-- The shifted Gaussian controlling the unprojected current is jointly
+integrable over the incoming radial law, Wilson chord and relative momentum. -/
+theorem continuum_gaussian_budget (μ : Measure ℝ) [IsFiniteMeasure μ] {τ : ℝ → ℝ}
+    (hτ : Measurable τ) (tpos : ∀ r, 0 < τ r)
+    (moment : Integrable (fun r => orderedHopGaussianMass (τ r/2)) μ) (P : Three) :
+    Integrable (fun w : (ℝ×ℝ)×Three => exp (-(τ w.1.1/2)*‖w.2+w.1.2 • P‖^2))
+      ((μ.prod chord).prod volume) := by
+  let M := μ.prod chord
+  let G := fun (w : (ℝ×ℝ)×Three) => exp (-(τ w.1.1/2)*‖w.2+w.1.2 • P‖^2)
+  change Integrable G (M.prod volume)
+  apply (integrable_prod_iff (by exact (show Measurable G by dsimp [G]; fun_prop).aestronglyMeasurable)).mpr
+  constructor
+  · filter_upwards with z
+    exact (measurePreserving_add_right volume (z.2 • P)).integrable_comp_of_integrable (gaussian_integrable (show 0<τ z.1/2 from half_pos (tpos _)))
+  · apply (moment.comp_fst chord).congr
+    filter_upwards with z
+    have eq := integral_add_right_eq_self (μ:=volume) (fun k : Three => exp (-(τ z.1/2)*‖k‖^2)) (z.2 • P)
+    simpa only [G,Real.norm_of_nonneg (exp_pos _).le] using ((orderedHop_gaussian_mass (half_pos (tpos z.1))).symm.trans eq.symm)
+
 /-- A finite heat-volume moment of the physical radial overlap integrates
 the entire spin-summed atom in three spatial dimensions. -/
 theorem continuum_atom_integrable (μ : Measure ℝ) [IsFiniteMeasure μ]
     {a τ : ℝ→ℝ} (ha : Measurable a) (hτ : Measurable τ) (apos : ∀ r,0≤a r) (tpos : ∀ r,0<τ r)
     (moment : Integrable (fun r => orderedHopGaussianMass (τ r/2)) μ)
     (v : ℝ) (u : UnitVector Three) (P : Three) : Integrable (fun k => transitionSquare (projected μ a τ v u P k)) := by
-  let M := μ.prod chord
-  let G := fun (w : (ℝ×ℝ)×Three) => exp (-(τ w.1.1/2)*‖w.2+w.1.2 • P‖^2)
-  have joint : Integrable G (M.prod volume) := by
-    apply (integrable_prod_iff (by exact (show Measurable G by dsimp [G]; fun_prop).aestronglyMeasurable)).mpr
-    constructor
-    · filter_upwards with z
-      exact (measurePreserving_add_right volume (z.2 • P)).integrable_comp_of_integrable (gaussian_integrable (show 0<τ z.1/2 from half_pos (tpos _)))
-    · apply (moment.comp_fst chord).congr
-      filter_upwards with z
-      have eq := integral_add_right_eq_self (μ:=volume) (fun k : Three => exp (-(τ z.1/2)*‖k‖^2)) (z.2 • P)
-      simpa only [G,Real.norm_of_nonneg (exp_pos _).le] using ((orderedHop_gaussian_mass (half_pos (tpos z.1))).symm.trans eq.symm)
-  exact projected_integrable_of_gaussian volume id measurable_id μ ha hτ apos tpos v u P joint
+  exact projected_integrable_of_gaussian volume id measurable_id μ ha hτ apos tpos v u P (continuum_gaussian_budget μ hτ tpos moment P)
 
 /-- The projected band with its onsite energy has a strictly positive
 finite atom, hence tests positive on the complement of the forward cone
