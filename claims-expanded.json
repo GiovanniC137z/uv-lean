@@ -11771,6 +11771,17 @@
       ]
     },
     {
+      "label": "eq:uvpeA-schur",
+      "source_line": 1447,
+      "status": "verified",
+      "scope": "For a C² real action on a gauge-reduced Banach chart, stationarity at one point and an invertible eliminated Hessian yield a local C¹ stationary branch through that point. Lean obtains its tangent by the implicit function theorem and computes the actual reduced Hessian on all pairs of retained directions, including the mixed-block correction. The same formula applies to any continuous local stationary branch through the point. The statement concerns classical bosonic stationarity.",
+      "lean": [
+        "UV.StationaryAction.exists_reduced_action_schur",
+        "UV.StationaryAction.implicit_stationary_tangent",
+        "UV.StationaryAction.reduced_action_schur"
+      ]
+    },
+    {
       "label": "eq:uvpeA-fermionic-schur",
       "source_line": 1618,
       "status": "verified",
@@ -12760,6 +12771,22 @@
       ]
     },
     {
+      "label": "eq:polish-geomomentum-generator",
+      "source_line": 11215,
+      "status": "verified",
+      "scope": "Changing from signed-carrier to oriented GT coordinates leaves the translation exponent identical on the same operator domain. In the admitted spectral resolution the two exponentials agree and form a strongly continuous unitary group, including for unbounded real spectral coordinates. The bounded case agrees with the operator exponential. The calibrated scalar energy is obtained by contraction with the plane drift and the fixed unit carrier.",
+      "lean": [
+        "UV.SectorPlane.Plane.geo_momentum_readout",
+        "UV.SectorPlane.Plane.geo_translation_exponent",
+        "UV.SectorPlane.Plane.geo_translation_spectral",
+        "UV.SectorPlane.geo_translation_bounded_exp",
+        "UV.SectorPlane.geo_translation_unitary",
+        "UV.SectorPlane.geo_translation_zero",
+        "UV.SectorPlane.geo_translation_add",
+        "UV.SectorPlane.continuous_geo_translation"
+      ]
+    },
+    {
       "label": "eq:fw-physical-endpoints",
       "source_line": 11273,
       "status": "verified",
@@ -12811,6 +12838,17 @@
         "UV.SectorPlane.Plane.cut_routing",
         "UV.SectorPlane.cut_arrow_jacobian_abs",
         "UV.SectorPlane.Plane.cut_positive_weight_independent"
+      ]
+    },
+    {
+      "label": "eq:fourier-locking",
+      "source_line": 11464,
+      "status": "verified",
+      "scope": "For any positive number of raw coordinate slots, the product of transverse Dirac measures with all component labels fixed yields the 2π delta on the sum of Fourier coordinates as an identity on ambient Schwartz tests. Every zero-sum momentum translation preserves this distribution. At a given total coefficient all remaining tail coordinates are free.",
+      "lean": [
+        "UV.SectorPlane.raw_component_fourier_delta",
+        "UV.SectorPlane.momentum_sum_delta_translation",
+        "UV.SectorPlane.unrestricted_fourier_fibres"
       ]
     },
     {
@@ -12912,6 +12950,39 @@
         "UV.osJointCovariance_positive"
       ],
       "scope": "For the flat, massive, commuting scalar block on Schwartz tests, the Euclidean covariance density is the square of the sum of the two transferred sources divided by the massive symbol. Expanding it gives the exact zero-, one- and two-transfer matrix entries and its integral is finite and nonnegative. The general Gaussian generating-functional equality for arbitrary operator blocks is outside this equation check."
+    },
+    {
+      "label": "eq:update-flat-geometric-covariance",
+      "source_line": 12258,
+      "status": "verified",
+      "scope": "For the commuting flat massive reference block on a fixed unit sector plane, the two transfers of depth r and the Euclidean inverse give the displayed multiplier at depth 2r. The packet pairing is its integral in the squared-momentum law. It is strictly decreasing in depth for a finite packet with positive mass away from zero momentum.",
+      "lean": [
+        "UV.SharedDepthSource.flat_plane_multiplier",
+        "UV.SharedDepthSource.flat_packet_transfer",
+        "UV.SharedDepthSource.flat_packet_strict_decrease"
+      ]
+    },
+    {
+      "label": "eq:update-depth-fourth-cumulant",
+      "source_line": 12277,
+      "status": "verified",
+      "scope": "For centered conditionally Gaussian smeared fields with a common random depth and square-integrable conditional variance v, Lean integrates the conditional moments over the joint law and obtains fourth cumulant 3 Var(v). Positive variance excludes a centered Gaussian marginal. A nondegenerate shared depth and a flat massive packet with positive spectral mass off zero yield a strictly positive variance.",
+      "lean": [
+        "UV.SharedDepthSource.fourth_cumulant",
+        "UV.SharedDepthSource.marginal_not_gaussian",
+        "UV.SharedDepthSource.flat_packet_cluster_residue_pos"
+      ]
+    },
+    {
+      "label": "eq:update-depth-cluster",
+      "source_line": 12285,
+      "status": "verified",
+      "scope": "For the conditionally centered joint Gaussian pair at fixed depth, the squared-field covariance at separation R is 2 E[c(R)²]+Var(v). Conditional translation invariance gives both local variances v. Square integrability of v and almost-everywhere decay of the conditional correlation give the limit Var(v). Its strict positivity is proved for a nondegenerate shared depth and flat packets with spectral mass off zero.",
+      "lean": [
+        "UV.SharedDepthSource.square_covariance",
+        "UV.SharedDepthSource.cluster_limit",
+        "UV.SharedDepthSource.flat_packet_cluster_residue_pos"
+      ]
     },
     {
       "label": "eq:signs",
@@ -13342,6 +13413,82 @@
         "UV.RevisionSpectrum.continueLayerFormMeasure_locallyFinite",
         "UV.RevisionSpectrum.continue_positive_bulk_spectrum",
         "UV.RevisionSpectrum.continue_layer_pair_measure_nonnegative"
+      ]
+    },
+    {
+      "label": "eq:update-positive-spectral-orderers",
+      "source_line": 16066,
+      "status": "verified",
+      "scope": "For two nonnegative sampled depths in the positive comparison with β>0 and 0<m_b²<M², Lean proves the two spectral-first quotient-carrier integrals and their individual boundary values on compact Lipschitz tests. The directed PV terms cancel in the sum, leaving 2π times the same tested spectral entry. Its atom and continuum both appear, with the integrability estimates derived for point layers.",
+      "lean": [
+        "UV.SectorPlane.Plane.positive_layer_contour_orderers",
+        "UV.SectorPlane.positive_layer_contour_source",
+        "UV.SectorPlane.Plane.stieltjes_contour_boundary",
+        "UV.SectorPlane.Plane.spectral_contour_fubini",
+        "UV.SectorPlane.Plane.spectral_contour_coefficient_lift"
+      ]
+    },
+    {
+      "label": "eq:update-positive-retarded",
+      "source_line": 16085,
+      "status": "verified",
+      "scope": "At every real spatial momentum and every complex GT frequency with positive imaginary part, the Stieltjes transform of the actual positive gap-branch boundary law equals the displayed retarded inverse. The integrand is absolutely integrable, the normal square root has strictly positive real part, and the inverse is pole-free and holomorphic there. The physical oriented frequency is displaced along the plane unit before it is squared.",
+      "lean": [
+        "UV.RevisionSpectrum.boundary_spectral_resolvent",
+        "UV.RevisionSpectrum.positive_boundary_retarded",
+        "UV.RevisionSpectrum.bulk_frequency_in_slit",
+        "UV.RevisionSpectrum.shifted_frequency_in_plane",
+        "UV.RevisionSpectrum.retarded_frequency_displacement"
+      ]
+    },
+    {
+      "label": "eq:update-positive-noise",
+      "source_line": 16096,
+      "status": "verified",
+      "scope": "For β>0 and 0<m_b²<M² the symmetrized boundary law at fixed spatial momentum equals the bound-state shell plus the retarded modulus squared times β√(w−M²) above threshold. The two frequency rims are derived from the same quadratic displacement before taking the limit. Both frequency roots carry their exact shell Jacobians. A smooth nonnegative frequency packet has zero continuum response and strictly positive total noise.",
+      "lean": [
+        "UV.BoundaryNoise.frequency_shell_delta_limit",
+        "UV.BoundaryNoise.frequency_shell_coarea",
+        "UV.BoundaryNoise.positive_boundary_vacuum_noise",
+        "UV.BoundaryNoise.bound_mode_noise_witness",
+        "UV.RevisionSpectrum.retarded_continuum_rim",
+        "UV.RevisionSpectrum.retarded_noise_density"
+      ]
+    },
+    {
+      "label": "eq:positive-pole-Gram-matrix",
+      "source_line": 16380,
+      "status": "verified",
+      "scope": "In a positive physical one-particle Hilbert space, the overlap series in an orthonormal basis gives the entries and the positive semidefinite residue of a finite field multiplet. Its quadratic form is the convergent sum of all squared channel overlaps. A field combination is in its kernel exactly when each overlap vanishes. Constant field changes give the stated congruence.",
+      "lean": [
+        "UV.physicalResidueGram_overlap_sum",
+        "UV.physicalResidueGram_posSemidef",
+        "UV.physicalResidueGram_field_map",
+        "UV.physical_residue_quadratic_overlap",
+        "UV.physical_residue_null_iff_overlaps"
+      ]
+    },
+    {
+      "label": "eq:invertible-residue-normalization",
+      "source_line": 16411,
+      "status": "verified",
+      "scope": "For a finite positive semidefinite residue, the inverse-square-root sum over positive eigenspaces and its extension by the kernel projector both normalize the residue to I−P₀. Lean identifies P₀ with the kernel and constructs a two-sided inverse for the extended normalizer. Degeneracies and zero modes are included. An invertible field change cannot turn a singular residue into the full identity.",
+      "lean": [
+        "UV.residue_positive_spectral_sum",
+        "UV.residue_eigenprojector_fixes_iff",
+        "UV.physical_residue_exact_normalizers",
+        "UV.singular_residue_cannot_normalize_identity"
+      ]
+    },
+    {
+      "label": "eq:physical-field-source-duality",
+      "source_line": 16427,
+      "status": "verified",
+      "scope": "For an invertible field change the inverse adjoint is the unique source transformation preserving the Hermitian pairing for every field. The proof gives both endpoint terms in finite coordinates and the inverse transpose for the real pairing, on the admitted physical channel.",
+      "lean": [
+        "UV.physical_source_dual_iff",
+        "UV.physical_source_matrix_endpoints",
+        "UV.physical_source_real_transpose"
       ]
     },
     {

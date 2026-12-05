@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-230 of 758 displays have an individual mapping, including 199 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+242 of 758 displays have an individual mapping, including 211 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -241,7 +241,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:physical-scalar-magnetic-uv](../paper/current/UV.tex#L1255) | No separate equation mapping |
 | [eq:physical-spinor-magnetic-uv](../paper/current/UV.tex#L1394) | No separate equation mapping |
 | [eq:uvpeA-induced](../paper/current/UV.tex#L1452) | No separate equation mapping |
-| [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | No separate equation mapping |
+| [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | verified |
 | [eq:uvpeA-hessian](../paper/current/UV.tex#L1521) | No separate equation mapping |
 | [eq:uvpeA-fermionic-schur](../paper/current/UV.tex#L1654) | verified |
 | [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | No separate equation mapping |
@@ -344,7 +344,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:locking](../paper/current/UV.tex#L11330) | verified · [Archive, revised display](equation-coverage.md#eq-locking) |
 | [eq:pullback-metric](../paper/current/UV.tex#L11348) | verified · [Archive, revised display](equation-coverage.md#eq-pullback-metric) |
 | [eq:polish-representation-map](../paper/current/UV.tex#L11388) | verified |
-| [eq:polish-geomomentum-generator](../paper/current/UV.tex#L11402) | No separate equation mapping |
+| [eq:polish-geomomentum-generator](../paper/current/UV.tex#L11402) | verified |
 | [eq:intrinsic-momentum](../paper/current/UV.tex#L11432) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-intrinsic-momentum) |
 | [eq:fw-physical-endpoints](../paper/current/UV.tex#L11460) | verified |
 | [eq:fw-signed-orderers](../paper/current/UV.tex#L11477) | verified |
@@ -355,7 +355,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fw-creation-balance](../paper/current/UV.tex#L11584) | No separate equation mapping |
 | [eq:fw-positive-state-measure](../paper/current/UV.tex#L11610) | verified |
 | [eq:fw-cut-routing](../paper/current/UV.tex#L11627) | verified |
-| [eq:fourier-locking](../paper/current/UV.tex#L11651) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-fourier-locking) |
+| [eq:fourier-locking](../paper/current/UV.tex#L11651) | verified · [Archive, revised display](equation-coverage.md#eq-fourier-locking) |
 | [eq:independent-momentum-binder](../paper/current/UV.tex#L11672) | verified · [Archive, same display](equation-coverage.md#eq-independent-momentum-binder) |
 | [eq:plane-projector](../paper/current/UV.tex#L11692) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-plane-projector) |
 | [eq:action-branch-unit](../paper/current/UV.tex#L11719) | verified · [Archive, same display](equation-coverage.md#eq-action-branch-unit) |
@@ -384,9 +384,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-mixed-functional](../paper/current/UV.tex#L12373) | No separate equation mapping |
 | [eq:update-three-source-blocks](../paper/current/UV.tex#L12410) | partial |
 | [eq:update-commuting-transfer](../paper/current/UV.tex#L12427) | No separate equation mapping |
-| [eq:update-flat-geometric-covariance](../paper/current/UV.tex#L12445) | No separate equation mapping |
-| [eq:update-depth-fourth-cumulant](../paper/current/UV.tex#L12464) | No separate equation mapping |
-| [eq:update-depth-cluster](../paper/current/UV.tex#L12472) | No separate equation mapping |
+| [eq:update-flat-geometric-covariance](../paper/current/UV.tex#L12445) | verified |
+| [eq:update-depth-fourth-cumulant](../paper/current/UV.tex#L12464) | verified |
+| [eq:update-depth-cluster](../paper/current/UV.tex#L12472) | verified |
 | [eq:carrier-algebra](../paper/current/UV.tex#L12521) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-algebra) |
 | [eq:directed-embedding](../paper/current/UV.tex#L12533) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-directed-embedding) |
 | [eq:carrier-characters](../paper/current/UV.tex#L12546) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-characters) |
@@ -537,9 +537,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-positive-bulk-blocks](../paper/current/UV.tex#L16180) | No separate equation mapping |
 | [eq:update-positive-spectrum-data](../paper/current/UV.tex#L16216) | No separate equation mapping |
 | [eq:update-positive-spectrum](../paper/current/UV.tex#L16226) | verified |
-| [eq:update-positive-spectral-orderers](../paper/current/UV.tex#L16260) | No separate equation mapping |
-| [eq:update-positive-retarded](../paper/current/UV.tex#L16279) | No separate equation mapping |
-| [eq:update-positive-noise](../paper/current/UV.tex#L16290) | No separate equation mapping |
+| [eq:update-positive-spectral-orderers](../paper/current/UV.tex#L16260) | verified |
+| [eq:update-positive-retarded](../paper/current/UV.tex#L16279) | verified |
+| [eq:update-positive-noise](../paper/current/UV.tex#L16290) | verified |
 | [eq:fw-lsz-surface](../paper/current/UV.tex#L16330) | No separate equation mapping |
 | [eq:fw-lsz-limits](../paper/current/UV.tex#L16345) | No separate equation mapping |
 | [eq:full-pole](../paper/current/UV.tex#L16372) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-full-pole) |
@@ -553,9 +553,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:tree-versus-loop-inverse](../paper/current/UV.tex#L16507) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-tree-versus-loop-inverse) |
 | [eq:finite-pole-matching](../paper/current/UV.tex#L16524) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-finite-pole-matching) |
 | [eq:general-tree-pole-matching](../paper/current/UV.tex#L16533) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-general-tree-pole-matching) |
-| [eq:positive-pole-Gram-matrix](../paper/current/UV.tex#L16574) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-positive-pole-Gram-matrix) |
-| [eq:invertible-residue-normalization](../paper/current/UV.tex#L16605) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-invertible-residue-normalization) |
-| [eq:physical-field-source-duality](../paper/current/UV.tex#L16621) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-physical-field-source-duality) |
+| [eq:positive-pole-Gram-matrix](../paper/current/UV.tex#L16574) | verified · [Archive, same display](equation-coverage.md#eq-positive-pole-Gram-matrix) |
+| [eq:invertible-residue-normalization](../paper/current/UV.tex#L16605) | verified · [Archive, same display](equation-coverage.md#eq-invertible-residue-normalization) |
+| [eq:physical-field-source-duality](../paper/current/UV.tex#L16621) | verified · [Archive, same display](equation-coverage.md#eq-physical-field-source-duality) |
 | [eq:update-GT-contour-identity](../paper/current/UV.tex#L16679) | verified |
 | [eq:update-GT-ordering-correction](../paper/current/UV.tex#L16710) | verified |
 | [eq:fw-wightman-sheet](../paper/current/UV.tex#L16734) | verified |
