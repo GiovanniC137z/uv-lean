@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-268 of 758 displays have an individual mapping, including 239 verified, 24 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+277 of 758 displays have an individual mapping, including 248 verified, 24 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -244,8 +244,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | verified |
 | [eq:uvpeA-hessian](../paper/current/UV.tex#L1521) | verified |
 | [eq:uvpeA-fermionic-schur](../paper/current/UV.tex#L1654) | verified |
-| [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | No separate equation mapping |
-| [eq:g5I-cost](../paper/current/UV.tex#L1998) | No separate equation mapping |
+| [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | verified |
+| [eq:g5I-cost](../paper/current/UV.tex#L1998) | verified |
 | [eq:g5I-rate](../paper/current/UV.tex#L2080) | verified |
 | [eq:phys-uv-coherent-visit](../paper/current/UV.tex#L2328) | No separate equation mapping |
 | [eq:phys-uv-angular-selection](../paper/current/UV.tex#L2378) | No separate equation mapping |
@@ -442,18 +442,18 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:two-loop-real-second-order](../paper/current/UV.tex#L13672) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-two-loop-real-second-order) |
 | [eq:update-joint-graph-integral](../paper/current/UV.tex#L13772) | No separate equation mapping |
 | [eq:update-joint-moment-budget](../paper/current/UV.tex#L13788) | No separate equation mapping |
-| [eq:update-joint-graph-bound](../paper/current/UV.tex#L13795) | No separate equation mapping |
+| [eq:update-joint-graph-bound](../paper/current/UV.tex#L13795) | verified |
 | [eq:uvpeB-joint-holder](../paper/current/UV.tex#L13824) | verified |
-| [eq:update-shared-half-law](../paper/current/UV.tex#L13849) | No separate equation mapping |
-| [eq:update-joint-lapse-law](../paper/current/UV.tex#L13857) | No separate equation mapping |
+| [eq:update-shared-half-law](../paper/current/UV.tex#L13849) | verified |
+| [eq:update-joint-lapse-law](../paper/current/UV.tex#L13857) | verified |
 | [eq:update-joint-inverse-lapse](../paper/current/UV.tex#L13872) | verified |
 | [eq:update-depth-budget](../paper/current/UV.tex#L13884) | verified |
-| [eq:update-shifted-conditional-law](../paper/current/UV.tex#L13923) | No separate equation mapping |
-| [eq:update-shifted-conditional-moment](../paper/current/UV.tex#L13929) | No separate equation mapping |
-| [eq:update-shifted-moment-bound](../paper/current/UV.tex#L13934) | No separate equation mapping |
+| [eq:update-shifted-conditional-law](../paper/current/UV.tex#L13923) | verified |
+| [eq:update-shifted-conditional-moment](../paper/current/UV.tex#L13929) | verified |
+| [eq:update-shifted-moment-bound](../paper/current/UV.tex#L13934) | verified |
 | [eq:update-selector-law](../paper/current/UV.tex#L13956) | No separate equation mapping |
 | [eq:update-selector-transform](../paper/current/UV.tex#L13982) | verified |
-| [eq:update-depth-transform-tail](../paper/current/UV.tex#L14021) | No separate equation mapping |
+| [eq:update-depth-transform-tail](../paper/current/UV.tex#L14021) | verified |
 | [eq:update-selector-uv-tail](../paper/current/UV.tex#L14031) | verified |
 | [eq:update-joint-line-transform](../paper/current/UV.tex#L14053) | verified |
 | [eq:vertex-quadratic-budget](../paper/current/UV.tex#L14100) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-vertex-quadratic-budget) |

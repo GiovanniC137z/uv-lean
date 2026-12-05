@@ -1914,3 +1914,8 @@ import UV.RawDiracMagneticSquare
 import UV.RawDiracProperTime
 import UV.RawDiracMagneticTrace
 import UV.TransverseRootHeat
+import UV.ShiftedConditionalHeat
+import UV.ShiftedJointLapses
+import UV.ShiftedSelectorGraph
+import UV.ShiftedGraphBudget
+import UV.MagneticMidpointReturn

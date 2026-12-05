@@ -3452,5 +3452,95 @@
       "UV.MovingGaussianSeam.weighted_cost",
       "UV.MovingGaussianSeam.width_endpoint"
     ]
+  },
+  "eq:uvpeP-Dirac-mark": {
+    "status": "verified",
+    "scope": "Multiplication of the two normal Gaussian transition densities at half time gives the displayed normalization for a finite positive midpoint measure. In a common finite spatial localization the four-spinor relative heat trace has the stated quadratic coefficient, including the independent nonnegative zero-visit weight and mass. For nonzero charge its ultraviolet cost is finite exactly when the zero-visit weight vanishes, the measure has no atom at zero and its local inverse-square moment is finite.",
+    "lean": [
+      "UV.RevisionBoundary.half_time_heat_character",
+      "UV.RevisionBoundary.midpoint_return_value",
+      "UV.RevisionBoundary.midpoint_dirac_response",
+      "UV.RevisionBoundary.midpoint_magnetic_criterion"
+    ]
+  },
+  "eq:g5I-cost": {
+    "status": "verified",
+    "scope": "The two actual normal heat legs give the same positive midpoint cost in the local four-spinor trace and in the even charged gauge-root and ghost trace. The inverse constant parallel transports cancel at each displacement. At positive proper-time cutoffs the spinor calculation retains the mass weight, and the free tangential gauge-root factor gives the signed coefficient −7/[2(4π)²]. Tonelli identifies the cutoff time integral with the explicit cost integrated against the original preparation measure.",
+    "lean": [
+      "UV.RevisionBoundary.midpoint_return_value",
+      "UV.RevisionBoundary.transported_leg_product",
+      "UV.RevisionBoundary.midpoint_cutoff_cost",
+      "UV.RevisionBoundary.midpoint_dirac_response",
+      "UV.RevisionBoundary.midpoint_gauge_root_response"
+    ]
+  },
+  "eq:update-joint-graph-bound": {
+    "status": "verified",
+    "scope": "For a finite positive law with almost surely positive selected lapses, invertible selected routing and an integrable joint budget, the supremum of the absolute Fourier-normalized graph integral over the external set satisfies the displayed determinant bound. The entire remainder must obey its uniform polynomial envelope. Fubini holds for the graph. For the fixed-mass common-depth law the specified inverse depth moments supply the budget for every monomial.",
+    "lean": [
+      "UV.RevisionJointHeat.joint_heat_selected_lines",
+      "UV.ContinuationGraph.jointHeatGraph_budget",
+      "UV.ContinuationGraph.jointHeatGraph_sup",
+      "UV.RevisionJointHeat.shifted_gaussian_budget",
+      "UV.RevisionJointHeat.shifted_graph_bound"
+    ]
+  },
+  "eq:update-shared-half-law": {
+    "status": "verified",
+    "scope": "At each positive depth the actual dimensional, massless two-ended heat measure equals the stated density on the positive lapse axis. Its Laplace transform at every nonnegative kinetic argument is exp(−2r√x).",
+    "lean": [
+      "UV.RevisionJointHeat.massless_lapse_law",
+      "UV.oqedHeatMeasure_probability"
+    ]
+  },
+  "eq:update-joint-lapse-law": {
+    "status": "verified",
+    "scope": "For finitely many virtual edges the mixed density on the depth and all lapses disintegrates against the product of conditional dimensional heat measures for every nonnegative measurable test. Setting all auxiliary masses to zero yields equality with the canonical shared-depth law. For the manuscript’s cubic two-edge depth distribution this measure differs from the product of its own marginals.",
+    "lean": [
+      "UV.RevisionJointHeat.shifted_joint_disintegration",
+      "UV.RevisionJointHeat.shifted_joint_massless",
+      "UV.RevisionJointHeat.shifted_joint_probability",
+      "UV.RevisionJointHeat.cubic_joint_ne_product"
+    ]
+  },
+  "eq:update-shifted-conditional-law": {
+    "status": "verified",
+    "scope": "Rescaling the O-QED heat measure by the square of its two-ended depth gives the displayed positive-lapse density, including exp(2rM) and the dimensional Jacobian. For r>0 and M≥0 this is a probability with transform exp[−2r(√(M²+x)−M)] at x≥0.",
+    "lean": [
+      "UV.RevisionJointHeat.shifted_lapse_law",
+      "UV.oqedHeatMeasure_probability",
+      "UV.oqedHeatMeasure_laplace"
+    ]
+  },
+  "eq:update-shifted-conditional-moment": {
+    "status": "verified",
+    "scope": "For r,M,u>0 the nonnegative inverse moment of the dimensional heat measure equals the displayed Bessel expression with argument 2rM. For fixed M≥0 its leading small-depth coefficient is Γ(u+1/2)/√π multiplying r^(−2u). For fixed M>0 its large-depth equivalent is (M/r)^u.",
+    "lean": [
+      "UV.RevisionJointHeat.shifted_lapse_bessel",
+      "UV.RevisionJointHeat.shifted_lapse_small_depth",
+      "UV.RevisionJointHeat.shifted_lapse_large_depth"
+    ]
+  },
+  "eq:update-shifted-moment-bound": {
+    "status": "verified",
+    "scope": "A single positive constant depending only on u>0 gives the displayed bound at all r>0 and M≥0. For fixed nonnegative auxiliary masses on a finite edge set with uⱼ>0, the resulting joint inverse-lapse moment is finite exactly when the common positive-depth law has a finite inverse moment of order 2∑uⱼ. The positive selector supplies all finite orders without an extra cutoff or an inequality between its large-depth rate and the masses. Its gamma endpoint gives the strict threshold 2∑uⱼ<ϑ.",
+    "lean": [
+      "UV.RevisionJointHeat.shifted_lapse_bound",
+      "UV.RevisionJointHeat.inverse_lapse_mono_mass",
+      "UV.RevisionJointHeat.shifted_joint_inverse",
+      "UV.RevisionJointHeat.shifted_joint_finite_iff",
+      "UV.RevisionJointHeat.shifted_selector_moments",
+      "UV.RevisionJointHeat.gamma_selector_joint_threshold"
+    ]
+  },
+  "eq:update-depth-transform-tail": {
+    "status": "verified",
+    "scope": "For positive selector coefficients and any real shape the normalized scalar transform has the stated asymptotic equivalent, including the constant, power and exponential. The exact Laplace transform of the mixed finite-edge heat law evaluates the selector at twice the sum of the edge profiles. Along any family on which this frequency tends to infinity the same equivalent holds for the actual joint transform.",
+    "lean": [
+      "UV.RevisionJointHeat.selectorTransform_asymptotic",
+      "UV.RevisionJointHeat.shifted_joint_laplace",
+      "UV.RevisionJointHeat.shifted_selector_transform",
+      "UV.RevisionJointHeat.shifted_selector_transform_tail"
+    ]
   }
 }

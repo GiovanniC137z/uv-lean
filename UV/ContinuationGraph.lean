@@ -143,17 +143,15 @@ def jointHeatIntegrand {P X : Type} [MeasurableSpace X] (g : JointHeatGraphData 
 
 /-- The absolute product integral is obtained by applying the conditional
 bound to the actual graph and integrating the joint budget. -/
-theorem jointHeatGraph_bounded {P X : Type} [MeasurableSpace X] (g : JointHeatGraphData P X) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ p,
-      Integrable (jointHeatIntegrand g p) (jointHeatMeasure g) ∧
-      (∫ z, ‖jointHeatIntegrand g p z‖ ∂jointHeatMeasure g) ≤ B := by
+theorem jointHeatGraph_budget {P X : Type} [MeasurableSpace X] (g : JointHeatGraphData P X) (p : P) :
+    Integrable (jointHeatIntegrand g p) (jointHeatMeasure g) ∧
+      (∫ z, ‖jointHeatIntegrand g p z‖ ∂jointHeatMeasure g) ≤
+        (|Matrix.det g.C| ^ (-4 : ℝ) / fourierLoopFactor g.loops) *
+          ∫ x, RevisionJointHeat.jointBudget g.lapse g.degree g.coeff x ∂g.law := by
   letI := g.finite
-  let B := (|Matrix.det g.C| ^ (-4 : ℝ) / fourierLoopFactor g.loops) *
-    ∫ x, RevisionJointHeat.jointBudget g.lapse g.degree g.coeff x ∂g.law
   have hi := RevisionJointHeat.joint_heat_selected_lines g.law g.lapse g.mass g.degree g.coeff
     g.lapse_pos g.lapse_measurable g.degree_nonneg g.coeff_nonneg g.C (route g.C g.det_ne_zero)
     (route_matrix g.C g.det_ne_zero) g.shift g.remainder g.remainder_measurable g.remainder_bound g.budget
-  refine ⟨max 0 B, le_max_left _ _, fun p => ?_⟩
   have hi' : Integrable (jointHeatIntegrand g p) (jointHeatMeasure g) := (hi p).1.smul _
   refine ⟨hi', ?_⟩
   unfold jointHeatMeasure
@@ -165,7 +163,38 @@ theorem jointHeatGraph_bounded {P X : Type} [MeasurableSpace X] (g : JointHeatGr
     rw [jointHeatIntegrand, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (fourierLoopFactor_pos _).le)]
     simp only [fourierLoopFactor, Fintype.card_fin, div_eq_inv_mul]
   simp_rw [h]
-  exact (by simpa only [B, fourierLoopFactor, Fintype.card_fin] using (hi p).2.1 : _ ≤ B).trans
-    (le_max_right _ _)
+  simpa only [fourierLoopFactor, Fintype.card_fin] using (hi p).2.1
+
+/-- The uniform bound over the external data, with the normalized Lebesgue
+measure in the loop variables and the determinant of the selected routing. -/
+theorem jointHeatGraph_sup {P X : Type} [MeasurableSpace X] (g : JointHeatGraphData P X)
+    (K : Set P) :
+    sSup ((fun p => ∫ z, ‖jointHeatIntegrand g p z‖ ∂jointHeatMeasure g) '' K) ≤
+      (|Matrix.det g.C| ^ (-4 : ℝ) / fourierLoopFactor g.loops) *
+        ∫ x, RevisionJointHeat.jointBudget g.lapse g.degree g.coeff x ∂g.law := by
+  rcases K.eq_empty_or_nonempty with hK | hK
+  · subst K
+    rw [Set.image_empty, Real.sSup_empty]
+    apply mul_nonneg (div_nonneg (rpow_nonneg (abs_nonneg _) _) (fourierLoopFactor_pos _).le)
+    apply integral_nonneg_of_ae
+    filter_upwards [g.lapse_pos] with x hx
+    apply Finset.sum_nonneg
+    intro a _
+    apply mul_nonneg (g.coeff_nonneg _ _) (Finset.prod_nonneg fun j _ => ?_)
+    have hb (d : ℝ) (hd : 0 ≤ d) : 0 ≤ RevisionJointHeat.gaussianBudget d (g.lapse j x) :=
+      mul_nonneg (mul_nonneg (sq_nonneg π) (Gamma_pos_of_pos (by linarith : 0 < 1+d/2)).le)
+        (rpow_nonneg (hx j).le _)
+    exact add_nonneg (hb 0 le_rfl) (hb _ (g.degree_nonneg _ _))
+  · apply csSup_le (hK.image _)
+    rintro _ ⟨p, _, rfl⟩
+    exact (jointHeatGraph_budget g p).2
+
+theorem jointHeatGraph_bounded {P X : Type} [MeasurableSpace X] (g : JointHeatGraphData P X) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ p,
+      Integrable (jointHeatIntegrand g p) (jointHeatMeasure g) ∧
+      (∫ z, ‖jointHeatIntegrand g p z‖ ∂jointHeatMeasure g) ≤ B := by
+  exact ⟨max 0 _, le_max_left _ _, fun p => ⟨(jointHeatGraph_budget g p).1,
+    (jointHeatGraph_budget g p).2.trans (le_max_right _ _)⟩⟩
+
 
 end UV.ContinuationGraph
