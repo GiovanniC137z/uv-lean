@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-207 of 758 displays have an individual mapping, including 176 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+212 of 758 displays have an individual mapping, including 181 verified, 26 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -639,15 +639,15 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fix-threshold-log-uv](../paper/current/UV.tex#L29604) | No separate equation mapping |
 | [eq:fix-threshold-cuts-uv](../paper/current/UV.tex#L29632) | No separate equation mapping |
 | [eq:fix-relative-spectrum-uv](../paper/current/UV.tex#L29653) | No separate equation mapping |
-| [eq:charged-rest-readout-uv](../paper/current/UV.tex#L29810) | No separate equation mapping |
-| [eq:rest-vertex-symbol-uv](../paper/current/UV.tex#L29900) | No separate equation mapping |
-| [eq:rest-ward-vertex-uv](../paper/current/UV.tex#L29908) | No separate equation mapping |
+| [eq:charged-rest-readout-uv](../paper/current/UV.tex#L29810) | verified |
+| [eq:rest-vertex-symbol-uv](../paper/current/UV.tex#L29900) | verified |
+| [eq:rest-ward-vertex-uv](../paper/current/UV.tex#L29908) | verified |
 | [eq:virtmark-smallq-uv](../paper/current/UV.tex#L30021) | No separate equation mapping |
 | [eq:virial-contact-uv](../paper/current/UV.tex#L30094) | No separate equation mapping |
 | [eq:virial-maxwell-uv](../paper/current/UV.tex#L30150) | No separate equation mapping |
 | [eq:virial-soft-cusp-uv](../paper/current/UV.tex#L30181) | No separate equation mapping |
 | [eq:fix-entire-contact-uv](../paper/current/UV.tex#L30229) | No separate equation mapping |
-| [eq:rest-five-coordinates-uv](../paper/current/UV.tex#L30263) | No separate equation mapping |
+| [eq:rest-five-coordinates-uv](../paper/current/UV.tex#L30263) | verified |
 | [eq:fix-fock-current-uv](../paper/current/UV.tex#L30298) | No separate equation mapping |
 | [eq:fix-fock-HS-uv](../paper/current/UV.tex#L30335) | No separate equation mapping |
 | [eq:fix-fock-square-uv](../paper/current/UV.tex#L30396) | No separate equation mapping |
@@ -733,7 +733,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:next3-null-h-uv](../paper/current/UV.tex#L36191) | No separate equation mapping |
 | [eq:next3-os-marks-uv](../paper/current/UV.tex#L36282) | No separate equation mapping |
 | [eq:next3-os-tilt-uv](../paper/current/UV.tex#L36347) | No separate equation mapping |
-| [eq:next3-rest-gram-uv](../paper/current/UV.tex#L36460) | No separate equation mapping |
+| [eq:next3-rest-gram-uv](../paper/current/UV.tex#L36460) | verified |
 | [eq:next3-gram-soft-uv](../paper/current/UV.tex#L36606) | No separate equation mapping |
 | [eq:next3-flight-uv](../paper/current/UV.tex#L36692) | No separate equation mapping |
 | [eq:next3-spin-spectrum-uv](../paper/current/UV.tex#L36862) | No separate equation mapping |

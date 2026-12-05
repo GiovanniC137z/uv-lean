@@ -2751,5 +2751,79 @@
       "UV.normal_shell_characteristic_real",
       "UV.DiracTransfer.ballMark_zero"
     ]
+  },
+  "eq:charged-rest-readout-uv": {
+    "status": "verified",
+    "scope": "On the fixed sector plane with its mostly-minus pullback metric, the three-axis projection of the normalized 248-dimensional A4 ball into the rest space of either massive charged leg gives H(τ) for both equal-mass routings. The unit four-velocity is p/m. The projected integral is triad independent and covariant with the velocity. H(0)=H(1)=1 and its magnitude is at most one on both physical rays. For positive L and m the decay exponent in |τ| is 249/2. The free spinor equations give a conserved marked Dirac current with zero Pauli coefficient.",
+    "lean": [
+      "UV.RestShell.sector_square",
+      "UV.RestShell.spatialPart_norm",
+      "UV.RestShell.charged_readout",
+      "UV.RestShell.either_charged_leg",
+      "UV.RestShell.transported_readout",
+      "UV.RestShell.charged_normalizations",
+      "UV.RestShell.charged_factor_decay",
+      "UV.RestShell.spinor_ward",
+      "UV.RestShell.on_shell_vertex",
+      "UV.RestShell.massive_routing",
+      "UV.RestShell.massive_spinor_readout"
+    ]
+  },
+  "eq:rest-vertex-symbol-uv": {
+    "status": "verified",
+    "scope": "For all real Euclidean sector-plane momenta P and Q the specified vector b has Q·b=X+X²/(4m²)+(P·Q)²/m²≥0. The normalized A4 cosine characteristic descends to an entire function f of the squared radius. The entire divided difference d has d(0)=f′(0) and Zd(Z)=f(Z)−1 at every complex Z.",
+    "lean": [
+      "UV.RestShell.vertex_symbol",
+      "UV.RestShell.cosineLaw_real",
+      "UV.RestShell.cosineLaw_entire",
+      "UV.RestShell.squaredMark_real",
+      "UV.RestShell.squaredMark_entire",
+      "UV.RestShell.wardQuotient_entire",
+      "UV.RestShell.wardQuotient_spec"
+    ]
+  },
+  "eq:rest-ward-vertex-uv": {
+    "status": "verified",
+    "scope": "The displayed Dirac-matrix vertex contracted with Q equals the free inverse difference with the stripped factor i restored. It is continuous at zero transfer, reduces there to the bare vertex and is symmetric under charged-leg interchange. On both physical rays its matrix element between the free spinors is exactly H times the Dirac element. For small transfer and small |P·Q|, a transverse unit polarization has vertex norm at least one half even at arbitrarily large loop momentum. This bound concerns one vertex.",
+    "lean": [
+      "UV.RestShell.vertex_ward",
+      "UV.RestShell.free_inverse_difference",
+      "UV.RestShell.vertex_origin",
+      "UV.RestShell.vertex_symmetric",
+      "UV.RestShell.vertex_continuous",
+      "UV.RestShell.on_shell_vertex",
+      "UV.RestShell.transverse_vertex",
+      "UV.RestShell.hard_slab",
+      "UV.RestShell.hard_ray_witness",
+      "UV.RestShell.massive_routing",
+      "UV.RestShell.massive_spinor_readout"
+    ]
+  },
+  "eq:rest-five-coordinates-uv": {
+    "status": "verified",
+    "scope": "In every ball dimension n≥5 a four-frame of the Euclidean sector plane and a mutually orthogonal fifth unit vector exist. Sampling all five coordinates from one normalized ball law gives exactly the radial characteristic at L√(X+X²/(4m²)), including X=0. At positive length and mass the Euclidean decay is O(|Q|⁻⁽ⁿ⁺¹⁾). For the physical n=248 model the continued mark equals the charged rest-space mark on the elastic and pair rays. Both characters of the carrier’s vectorial pole displacement give the same scalar boundary value as the positive height tends to zero.",
+    "lean": [
+      "UV.RestShell.five_axes_exist",
+      "UV.RestShell.five_coordinate_axis",
+      "UV.RestShell.axis_virtuality_decay",
+      "UV.RestShell.five_coordinates",
+      "UV.RestShell.five_coordinate_continuation",
+      "UV.RestShell.five_coordinate_decay",
+      "UV.RestShell.continued_entire",
+      "UV.RestShell.directed_shell_limit"
+    ]
+  },
+  "eq:next3-rest-gram-uv": {
+    "status": "verified",
+    "scope": "Two equal-mass future-directed legs give a timelike total Q with S=Q²≥4m², a future unit normal Q/√S, P·Q=0 and G=S(S/4−m²). The normalized spatial projection with scale L√S/m has the signed characteristic χ₂₄₈((L/m)√G), exactly the charged-leg amplitude. As an adjacent obstruction, invariance under boosts fixing a spacelike transfer rules out a probability on future timelike normals and forces an orthogonal displacement to vanish almost surely.",
+    "lean": [
+      "UV.RestShell.transported_readout",
+      "UV.RestShell.pair_rest_readout",
+      "UV.RestShell.boost_metric",
+      "UV.RestShell.boost_fixed",
+      "UV.RestShell.invariant_null_coordinate",
+      "UV.RestShell.no_invariant_timelike_law",
+      "UV.RestShell.spacelike_displacement"
+    ]
   }
 }
