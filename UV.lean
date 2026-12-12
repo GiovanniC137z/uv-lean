@@ -1951,3 +1951,9 @@ import UV.SoftTorusPhotonLimit
 import UV.LockedCarrierLines
 import UV.LockedKernelDomains
 import UV.RelativeOrbitExtraction
+import UV.CertifiedRateDecision
+import UV.JointGaussianNormalization
+import UV.LockedBubbleDepth
+import UV.LockedInterpolation
+import UV.LockedTwoLoop
+import UV.WardUniformRay

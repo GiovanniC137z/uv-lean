@@ -13680,16 +13680,34 @@
       ]
     },
     {
+      "label": "eq:update-mixed-functional",
+      "source_line": 12186,
+      "status": "verified",
+      "scope": "For the manuscript’s bounded real covariance example, a contractive transpose and a jointly measurable realization of the shared-depth pairing give an integrable numerator with the printed exponential bound. A nonnegative finite measurable interaction gives a single normalizer in (0,1]. These estimates validate the defined quotient in this domain. They do not extend it to arbitrary unbounded interactions.",
+      "lean": [
+        "UV.JointGaussian.normalizer",
+        "UV.JointGaussian.joint_bound",
+        "UV.JointGaussian.exponential"
+      ]
+    },
+    {
       "label": "eq:update-three-source-blocks",
       "source_line": 12223,
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.osTransferSymbol_add",
         "UV.osJointDensity_blocks",
         "UV.osJointDensity_integrable",
-        "UV.osJointCovariance_positive"
+        "UV.osJointCovariance_positive",
+        "UV.osPositiveGaussianProcess",
+        "UV.osPositiveProcess_wick",
+        "UV.JointGaussian.second",
+        "UV.JointGaussian.exponential",
+        "UV.JointGaussian.add_eval",
+        "UV.JointGaussian.free_functional",
+        "UV.JointGaussian.joint_blocks"
       ],
-      "scope": "For the flat, massive, commuting scalar block on Schwartz tests, the Euclidean covariance density is the square of the sum of the two transferred sources divided by the massive symbol. Expanding it gives the exact zero-, one- and two-transfer matrix entries and its integral is finite and nonnegative. The general Gaussian generating-functional equality for arbitrary operator blocks is outside this equation check."
+      "scope": "For a positive real covariance on the declared test domain, Lean constructs the Gaussian cylinder law, derives its exponential moment and proves almost-sure addition of the two evaluations. For any transfer with the stated transpose pairing, the single-field functional gives C, CT, PC and PCT in the four slots, with T=P*. No commutation, inverse transfer or independence of the slots is assumed."
     },
     {
       "label": "eq:update-flat-geometric-covariance",
@@ -14104,6 +14122,147 @@
       ]
     },
     {
+      "label": "eq:extended-inverse-moment",
+      "source_line": 12944,
+      "status": "verified",
+      "scope": "Splitting off the origin proves the equivalence with the extended convention. The positive-axis inverse moment alone does not exclude a zero atom.",
+      "lean": [
+        "UV.extendedInverseMoment_split",
+        "UV.extendedInverseMoment_lt_top_iff",
+        "UV.inverseMoment_does_not_exclude_atom"
+      ]
+    },
+    {
+      "label": "eq:complete-square",
+      "source_line": 13000,
+      "status": "verified",
+      "scope": "For strictly positive widths and full column rank the actual routed line squares on a locked plane give the four-component completed square with nonnegative residual.",
+      "lean": [
+        "UV.weightedRouting_complete_square_components",
+        "UV.weightedRouting_components_residual_nonneg",
+        "UV.weightedRoutingGram_posDef",
+        "UV.SectorPlane.Plane.locked_completion",
+        "UV.SectorPlane.Plane.locked_phase",
+        "UV.SectorPlane.Plane.lineSquare_norm"
+      ]
+    },
+    {
+      "label": "eq:shift-mixture",
+      "source_line": 13017,
+      "status": "verified",
+      "scope": "The exact inverse-defined shift is the average over invertible row sets alone. Squared minors and width products give nonnegative weights with sum one, including for unequal widths.",
+      "lean": [
+        "UV.weightedRoutingShift_convex_mixture",
+        "UV.routingBasisProbability_nonneg",
+        "UV.routingBasisProbability_sum",
+        "UV.routingBasisProbability_singular",
+        "UV.weightedRoutingShift_width_independent_bound",
+        "UV.weightedRoutingShift_convex_norm_bound",
+        "UV.weightedFourShift_convex_mixture",
+        "UV.weightedFourShift_uniform_compact_bound",
+        "UV.SectorPlane.invertible_shift_mixture"
+      ]
+    },
+    {
+      "label": "eq:gaussian-bound",
+      "source_line": 13034,
+      "status": "verified",
+      "scope": "The four-dimensional Gaussian estimate on the routed plane is uniform over compact external data with continuous shifts. It includes the constant term and the determinant square.",
+      "lean": [
+        "UV.positive_real_matrix_factor",
+        "UV.positive_real_matrix_polynomial_gaussian_bound",
+        "UV.euclidean_matrix_kronecker_one_inverse_norm_le",
+        "UV.four_component_matrix_sqrt_det",
+        "UV.weightedFour_complete_square",
+        "UV.weightedFour_gaussian_norm_bound",
+        "UV.routingFourBasisSolution_compact_bound",
+        "UV.weightedFour_gaussian_uniform_compact",
+        "UV.SectorPlane.Plane.locked_phase"
+      ]
+    },
+    {
+      "label": "eq:chord-bounds",
+      "source_line": 13048,
+      "status": "verified",
+      "scope": "For a nonempty invertible choice of rows the determinant lower bound and Euclidean operator norm bound use the actual minimum selected width and smallest singular value.",
+      "lean": [
+        "UV.weightedRoutingGram_selected_determinant_lower",
+        "UV.weightedRoutingGram_chord_inverse_bound",
+        "UV.routingSmallestSingularValue_attained",
+        "UV.routingSmallestSingularValue_pos",
+        "UV.weightedRoutingGram_selected_quadratic"
+      ]
+    },
+    {
+      "label": "eq:parameter-majorant",
+      "source_line": 13063,
+      "status": "verified",
+      "scope": "One constant controls the loop integral for every positive width vector and every locked plane in the specified coordinates. The proof keeps all line envelopes, including nonselected ones, and the complete polynomial growth hypothesis.",
+      "lean": [
+        "UV.weightedRoutingGram_parameter_majorant",
+        "UV.weightedRoutingGram_full_parameter_majorant",
+        "UV.weightedFour_full_parameter_majorant",
+        "UV.weightedFour_parameter_uniform_compact",
+        "UV.SectorPlane.locked_parameter_bound"
+      ]
+    },
+    {
+      "label": "eq:alpha-envelope-bound",
+      "source_line": 13077,
+      "status": "verified",
+      "scope": "A local bound near zero and full integrability of the nonnegative Schwinger envelope give the two terms for γ>1 and κ>0.",
+      "lean": [
+        "UV.shifted_rpow_Ioi_integral",
+        "UV.schwinger_alpha_envelope_bound"
+      ]
+    },
+    {
+      "label": "eq:final-tau-majorant",
+      "source_line": 13093,
+      "status": "verified",
+      "scope": "Finite-product integration gives the product of first-order envelopes plus the terms with one order 1+D/2 factor. The proof retains the nonselected proper-time integrals and the separate support and no-atom hypotheses.",
+      "lean": [
+        "UV.schwinger_alpha_hpower_bound",
+        "UV.selectedSchwingerParameter_expansion",
+        "UV.selectedSchwingerParameter_integrable",
+        "UV.selectedSchwingerParameter_integral",
+        "UV.selectedSchwingerParameter_tau_bound",
+        "UV.fullSchwingerParameter_tau_bound",
+        "UV.selectedTauEnvelope_integrable",
+        "UV.selectedTauEnvelope_integrable_of_gap",
+        "UV.inversePower_integral_eq_inverseMoment"
+      ]
+    },
+    {
+      "label": "eq:endpoint-measure-example",
+      "source_line": 13121,
+      "status": "verified",
+      "scope": "The logarithmic density defines a nonzero finite law with no atom, no strictly positive support gap, and entire Laplace transform. At r=1+D/2 it realizes an exact line-integrability endpoint.",
+      "lean": [
+        "UV.endpointLogMeasure_finite",
+        "UV.endpointLogMeasure_ne_zero",
+        "UV.endpointLogMeasure_ae_support",
+        "UV.endpointLogMeasure_no_atom",
+        "UV.endpointLogMeasure_no_positive_gap",
+        "UV.endpointLogMeasure_exponential_integrable",
+        "UV.endpointLogMeasure_laplace_entire",
+        "UV.SectorPlane.Plane.endpoint_exact"
+      ]
+    },
+    {
+      "label": "eq:endpoint-measure-moments",
+      "source_line": 13132,
+      "status": "verified",
+      "scope": "The endpoint moment is one and every strictly higher moment is infinite. The selected line with this law is integrable exactly at degrees 0≤d≤D, including nonzero masses.",
+      "lean": [
+        "UV.endpointLogMeasure_moment_change",
+        "UV.endpoint_inverse_square_integral",
+        "UV.endpointLogMeasure_endpoint_moment",
+        "UV.endpointLogMeasure_higher_moment",
+        "UV.SectorPlane.Plane.endpoint_exact"
+      ]
+    },
+    {
       "label": "eq:real-parameter-majorant",
       "source_line": 13222,
       "status": "verified",
@@ -14116,6 +14275,110 @@
       ],
       "proof_project": "root",
       "archive_section_sha256": "00a54350c85be40fdef1b02645950f06a6c3e64c86e414dbf67e477977b4b029"
+    },
+    {
+      "label": "eq:optimized-one-line-moment",
+      "source_line": 13290,
+      "status": "verified",
+      "scope": "The four-dimensional integral obeys the Gamma bound at positive depth. For each real mass, including zero, finiteness is equivalent to the indicated inverse moment under the support and no-atom premises. This is a single-line criterion.",
+      "lean": [
+        "UV.actual_selected_line_integral_le",
+        "UV.actual_massless_selected_line_lintegral",
+        "UV.actual_massless_selected_line_integrable_iff",
+        "UV.SectorPlane.Plane.moment_iff",
+        "UV.SectorPlane.massive_line_threshold"
+      ]
+    },
+    {
+      "label": "eq:anisotropic-integrated-bound",
+      "source_line": 13331,
+      "status": "verified",
+      "scope": "Given the complete anisotropic envelope, the affine routing change of variables retains the fourth power of the inverse determinant and the Fourier normalization. Each selected factor is the actual massive Q₀+Q_d.",
+      "lean": [
+        "UV.selectedWeight_integral_eq_actual_moments",
+        "UV.anisotropic_actual_moment_bound",
+        "UV.optimized_complete_actual_moment_bound",
+        "UV.exists_optimized_complete_actual_moment_bound"
+      ]
+    },
+    {
+      "label": "eq:optimized-tail-bound",
+      "source_line": 13359,
+      "status": "verified",
+      "scope": "The extra δ/2 inverse moment controls the selected-line tail by R^(−δ) with the indicated scale and Gamma factor. The product estimate uses the union of the selected tails.",
+      "lean": [
+        "UV.actual_selected_line_tail_le",
+        "UV.selected_product_union_tail",
+        "UV.optimized_selected_graph_tail"
+      ]
+    },
+    {
+      "label": "eq:two-loop-selected-example",
+      "source_line": 13406,
+      "status": "verified",
+      "scope": "The literal two-loop comparison with its eight-dimensional Fourier factor is integrable on the product measure and equals the represented real amplitude on every fixed copy.",
+      "lean": [
+        "UV.twoLoopSelectedWeight_literal",
+        "UV.SectorPlane.Plane.twoLoop_density_eq",
+        "UV.SectorPlane.Plane.twoLoop_integral"
+      ]
+    },
+    {
+      "label": "eq:two-loop-selected-certificate",
+      "source_line": 13418,
+      "status": "verified",
+      "scope": "The four massless integrals yield 1/(768π⁴) for the selected weight. The actual amplitude is strictly positive and strictly below it at each finite external momentum because the exceptional affine sets have measure zero.",
+      "lean": [
+        "UV.twoLoopSelectedWeight_integral",
+        "UV.twoLoopComplexAmplitude_norm_bound",
+        "UV.twoLoopComplexAmplitude_real",
+        "UV.SectorPlane.twoLoop_strict",
+        "UV.SectorPlane.Plane.twoLoop_integral",
+        "UV.powerSelectedLine_30_integral",
+        "UV.powerSelectedLine_40_integral",
+        "UV.powerSelectedLine_32_integral",
+        "UV.powerSelectedLine_44_integral"
+      ]
+    },
+    {
+      "label": "eq:two-loop-complex-bound",
+      "source_line": 13453,
+      "status": "verified",
+      "scope": "The holomorphic comparison on the tube ‖Im P‖<1 obeys the printed bound with loss 1/(1−‖Im P‖²).",
+      "lean": [
+        "UV.twoLoopComplexAmplitude_norm_bound",
+        "UV.twoLoopComplexAmplitude_differentiableOn"
+      ]
+    },
+    {
+      "label": "eq:two-loop-complex-derivative",
+      "source_line": 13461,
+      "status": "verified",
+      "scope": "For every four-component multi-index and 0<r<1/2 the ordered mixed derivative obeys the stated factorial bound with loss 1/(1−4r²).",
+      "lean": [
+        "UV.twoLoopComplexAmplitude_mixed_derivative_bound"
+      ]
+    },
+    {
+      "label": "eq:two-loop-real-Lipschitz",
+      "source_line": 13472,
+      "status": "verified",
+      "scope": "The derivative under the integral yields the real gradient and the global difference estimate with the printed constants.",
+      "lean": [
+        "UV.twoLoopRealAmplitude_hasGradientAt",
+        "UV.twoLoopRealAmplitude_gradient_bound",
+        "UV.twoLoopRealAmplitude_lipschitz"
+      ]
+    },
+    {
+      "label": "eq:two-loop-real-second-order",
+      "source_line": 13485,
+      "status": "verified",
+      "scope": "The actual real gradient has Lipschitz constant 1/(384π⁴). The quadratic Taylor error is at most ‖h‖²/(768π⁴).",
+      "lean": [
+        "UV.twoLoopRealAmplitude_gradient_lipschitz",
+        "UV.twoLoopRealAmplitude_taylor_error"
+      ]
     },
     {
       "label": "eq:update-joint-graph-bound",
@@ -14271,6 +14534,26 @@
       ]
     },
     {
+      "label": "eq:residual-coercive-bound",
+      "source_line": 13955,
+      "status": "verified",
+      "scope": "Positive definiteness of the signed residual Gram matrix gives the affine coercivity bound, uniformly for bounded external shifts.",
+      "lean": [
+        "UV.matrix_residual_affine_coercivity",
+        "UV.signed_quadratic_affine_coercivity"
+      ]
+    },
+    {
+      "label": "eq:signed-linear-affine-bound",
+      "source_line": 13968,
+      "status": "verified",
+      "scope": "The sphere margin controls the signed sum of affine line norms with the absolute shift penalty, including coefficients of either sign.",
+      "lean": [
+        "UV.signed_affine_coercivity",
+        "UV.signed_linear_affine_from_sphere"
+      ]
+    },
+    {
       "label": "eq:signed-linear-basis-certificate",
       "source_line": 13976,
       "status": "verified",
@@ -14278,6 +14561,19 @@
       "lean": [
         "UV.signed_linear_basis_certificate_exact",
         "UV.signed_linear_affine_basis_certificate"
+      ]
+    },
+    {
+      "label": "eq:moment-power-bound",
+      "source_line": 14091,
+      "status": "verified",
+      "scope": "The sharp positive-depth Laplace estimate applies to the locked squared momentum at every nonzero q and positive scale with no atom at zero. The scale contributes a^(−2β).",
+      "lean": [
+        "UV.rpow_mul_exp_neg_sharp",
+        "UV.rpow_mul_exp_neg_sharp_equality",
+        "UV.positiveLaplace_moment_power_bound",
+        "UV.laplace_moment_power_bound",
+        "UV.SectorPlane.Plane.line_moment_bound"
       ]
     },
     {
@@ -16502,6 +16798,231 @@
       "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
     },
     {
+      "label": "eq:OQED-normalized-kernel",
+      "source_line": 46245,
+      "status": "verified",
+      "scope": "On each locked copy the pushforward heat transform, the dimensionless transform at a²q² and the physical kernel agree. Normalization at zero uses M≥0.",
+      "lean": [
+        "UV.kernel_zero",
+        "UV.oqedHeatMeasure_laplace",
+        "UV.SectorPlane.Plane.oqed_scaling"
+      ]
+    },
+    {
+      "label": "eq:OQED-dimensionless-measure",
+      "source_line": 46258,
+      "status": "verified",
+      "scope": "For μ≥0 the stated density on positive depths has total mass one, the required Laplace transform, no atom at zero and no positive support gap.",
+      "lean": [
+        "UV.oqedMeasure_probability",
+        "UV.oqedLaplace",
+        "UV.oqedMeasure_no_atom",
+        "UV.oqedMeasure_no_positive_gap",
+        "UV.SectorPlane.Plane.oqed_scaling"
+      ]
+    },
+    {
+      "label": "eq:OQED-inverse-moments",
+      "source_line": 46269,
+      "status": "verified",
+      "scope": "All positive inverse moments exist. The strictly positive mass branch uses the Schläfli representation of K and the zero branch has the indicated Gamma value.",
+      "lean": [
+        "UV.oqedInverseMoment_bessel",
+        "UV.modifiedBesselK_schlafli",
+        "UV.oqedInverseMoment_zero",
+        "UV.oqedInverseMoment_finite"
+      ]
+    },
+    {
+      "label": "eq:OQED-first-moments",
+      "source_line": 46279,
+      "status": "verified",
+      "scope": "The first three inverse moments have exactly the printed polynomial values, including μ=0.",
+      "lean": [
+        "UV.oqedInverseMoment_one",
+        "UV.oqedInverseMoment_two",
+        "UV.oqedInverseMoment_three"
+      ]
+    },
+    {
+      "label": "eq:OQED-exponential-moment",
+      "source_line": 46286,
+      "status": "verified",
+      "scope": "The exponential moment for b≤μ² includes the endpoint. It is infinite for b>μ².",
+      "lean": [
+        "UV.oqedExponentialMoment_exact",
+        "UV.oqedExponentialMoment_finite_iff",
+        "UV.oqedExponentialMoment_infinite"
+      ]
+    },
+    {
+      "label": "eq:OQED-dimensional-moment",
+      "source_line": 46321,
+      "status": "verified",
+      "scope": "Pushing the dimensionless law forward by τ↦a²τ gives the factor a^(−2r) for positive a.",
+      "lean": [
+        "UV.oqedHeatMeasure_inverseMoment",
+        "UV.oqedHeatMeasure_inverseMoment_finite",
+        "UV.oqedInverseMoment_bound"
+      ]
+    },
+    {
+      "label": "eq:OQED-linear-exponential-bounds",
+      "source_line": 46336,
+      "status": "verified",
+      "scope": "The normalized kernel lies between the exponential lower bound and both upper bounds on the nonnegative Euclidean axis.",
+      "lean": [
+        "UV.kernel_lower",
+        "UV.kernel_upper",
+        "UV.kernel_le_one",
+        "UV.kernel_strict_monotone_mass",
+        "UV.SectorPlane.Plane.oqed_scaling"
+      ]
+    },
+    {
+      "label": "eq:OQED-depth-derivatives",
+      "source_line": 46359,
+      "status": "verified",
+      "scope": "At every integer order the depth derivative is the same kernel multiplied by the signed profile power. The absolute derivative sample is controlled on the locked copy.",
+      "lean": [
+        "UV.kernel_iteratedDeriv_depth",
+        "UV.SectorPlane.Plane.depthSample_bound"
+      ]
+    },
+    {
+      "label": "eq:OQED-depth-uniform-envelope",
+      "source_line": 46365,
+      "status": "verified",
+      "scope": "The stated envelope holds on the given parameter rectangle. Monotonicity also allows the lower depth in the prefactor when a≥a₋>0 and M is bounded above.",
+      "lean": [
+        "UV.kernel_depth_derivative_bound",
+        "UV.kernel_deriv_auxMass_pos",
+        "UV.SectorPlane.Plane.depthSample_bound"
+      ]
+    },
+    {
+      "label": "eq:OQED-one-line-depth",
+      "source_line": 46378,
+      "status": "verified",
+      "scope": "The dimensionless law yields the stated normalized four-dimensional integral and absolute integrability for each positive depth and nonnegative real degree.",
+      "lean": [
+        "UV.oqed_oneLine_depth_asymptotics",
+        "UV.SectorPlane.Plane.oqed_line"
+      ]
+    },
+    {
+      "label": "eq:OQED-zero-depth-one-line",
+      "source_line": 46384,
+      "status": "verified",
+      "scope": "The rescaled integral tends to Γ(d+2)/(8π²), uniformly on bounded nonnegative mass ranges.",
+      "lean": [
+        "UV.oqed_oneLine_depth_asymptotics",
+        "UV.SectorPlane.Plane.oqed_line",
+        "UV.oneLineComparison_zero_depth_uniform_bounded"
+      ]
+    },
+    {
+      "label": "eq:OQED-strong-depth-one-line",
+      "source_line": 46396,
+      "status": "verified",
+      "scope": "For fixed positive denominator mass the limits use separate powers a^(d+4) at M=0 and a^((d+4)/2) at fixed M>0, with the printed constants.",
+      "lean": [
+        "UV.oqed_oneLine_depth_asymptotics",
+        "UV.SectorPlane.Plane.oqed_line"
+      ]
+    },
+    {
+      "label": "eq:OQED-exponential-line-tail",
+      "source_line": 46446,
+      "status": "verified",
+      "scope": "The original incomplete Gamma bound holds for R>0. The positive-depth tail of the absolute nth kernel derivative also obeys the corresponding bound with degree d+n, uniformly above a positive depth floor for bounded M.",
+      "lean": [
+        "UV.oqed_exponential_line_tail",
+        "UV.upperIncompleteGamma_exponential_bound",
+        "UV.SectorPlane.Plane.depthSample_tail",
+        "UV.SectorPlane.Plane.oqed_line"
+      ]
+    },
+    {
+      "label": "eq:OQED-literal-depth-bubble",
+      "source_line": 46472,
+      "status": "verified",
+      "scope": "At positive depth and scalar mass the order-zero sample is the product of the two shifted lines from the same fixed plane and depth law. Its Fourier-normalized integral exists.",
+      "lean": [
+        "UV.scalarBubbleIntegrand_integrable",
+        "UV.SectorPlane.Plane.bubble_product",
+        "UV.SectorPlane.Plane.bubble_depth"
+      ]
+    },
+    {
+      "label": "eq:OQED-bubble-depth-derivatives",
+      "source_line": 46490,
+      "status": "verified",
+      "scope": "At each integer order the signed depth derivative equals the printed Hⁿ exp(−aH) integral and is strictly positive. This is the Euclidean scalar bubble.",
+      "lean": [
+        "UV.scalarBubble_iteratedDeriv",
+        "UV.scalarBubble_strict_complete_monotonicity",
+        "UV.SectorPlane.Plane.bubble_sample_eq",
+        "UV.SectorPlane.Plane.bubble_depth",
+        "UV.scalarDepthWeighted_integrable"
+      ]
+    },
+    {
+      "label": "eq:OQED-bubble-depth-uniform",
+      "source_line": 46497,
+      "status": "verified",
+      "scope": "The derivative estimate holds uniformly in real external momentum for a≥a₋>0 and 0≤M≤M₊ with positive scalar mass.",
+      "lean": [
+        "UV.scalarBubble_derivative_sharp_uniform_bound",
+        "UV.complexScalarBubble_analyticOnNhd_rightHalfPlane",
+        "UV.scalarBubble_strictMonoOn_mass"
+      ]
+    },
+    {
+      "label": "eq:OQED-crossover-H",
+      "source_line": 46533,
+      "status": "verified",
+      "scope": "The crossover integral exists for every stated degree. Its zero-parameter value is Γ(d+4), and at degree zero it equals 6+6μ+2μ².",
+      "lean": [
+        "UV.oqed_strong_depth_crossover",
+        "UV.crossoverH_integrable",
+        "UV.crossoverH_zero",
+        "UV.crossoverH_zero_degree"
+      ]
+    },
+    {
+      "label": "eq:OQED-strong-depth-crossover",
+      "source_line": 46543,
+      "status": "verified",
+      "scope": "At fixed m>0 both rescaled limits for M=μ/a hold uniformly over compact nonnegative μ ranges.",
+      "lean": [
+        "UV.oqed_strong_depth_crossover",
+        "UV.oneLineComparison_controlled_crossover_uniform",
+        "UV.scalarBubble_controlled_crossover_uniform"
+      ]
+    },
+    {
+      "label": "eq:OQED-large-mu-crossover",
+      "source_line": 46551,
+      "status": "verified",
+      "scope": "The ratio of the crossover coefficient to the given Gamma expression tends to one as μ grows. This concerns the coefficient alone.",
+      "lean": [
+        "UV.oqed_strong_depth_crossover",
+        "UV.largeMass_crossover_ratio_limit"
+      ]
+    },
+    {
+      "label": "eq:OQED-kernel-Lp",
+      "source_line": 46742,
+      "status": "verified",
+      "scope": "For every real p>0 and a>0 the kernel power is integrable on the positive squared-momentum axis with the printed integral.",
+      "lean": [
+        "UV.oqed_kernel_rpow_lintegral",
+        "UV.oqed_kernel_rpow_integrable",
+        "UV.oqed_kernel_rpow_integral"
+      ]
+    },
+    {
       "label": "eq:OQED-explicit-Ward-obstruction",
       "source_line": 46756,
       "status": "verified",
@@ -16513,6 +17034,83 @@
         "UV.oqed_qedKappa_lt_massive",
         "UV.oqed_qedKappa_pos",
         "UV.oqedWard_printed_benchmarks"
+      ]
+    },
+    {
+      "label": "eq:OQED-inverse-derivative",
+      "source_line": 46793,
+      "status": "verified",
+      "scope": "The inverse multiplier has the indicated derivative in the squared momentum variable for M>0.",
+      "lean": [
+        "UV.inverseKernel_invariant_hasDerivAt",
+        "UV.inverseKernel_invariant_derivative"
+      ]
+    },
+    {
+      "label": "eq:OQED-Ward-bubble-trace",
+      "source_line": 46826,
+      "status": "verified",
+      "scope": "For a compatible vertex continuous at nonzero diagonal momenta, the exact trace has limit −4e²a². This is the two-vertex term alone.",
+      "lean": [
+        "UV.dressedWardBubbleTrace_eq",
+        "UV.dressedWardBubbleTrace_tendsto"
+      ]
+    },
+    {
+      "label": "eq:OQED-Ward-line-cancellation",
+      "source_line": 46839,
+      "status": "verified",
+      "scope": "The Ward identity and diagonal continuity away from zero give the soft vertex. Its product with the dressed line leaves the bare term and the scalar identity term.",
+      "lean": [
+        "UV.softWard_line_cancellation",
+        "UV.continuous_dressed_ward_diagonal"
+      ]
+    },
+    {
+      "label": "eq:OQED-Ward-bubble-exhaustion",
+      "source_line": 46858,
+      "status": "verified",
+      "scope": "For the real diagonal trace the normalized integral over the four-ball has leading term −e²a²R⁴/(8π²) with O(R³) remainder.",
+      "lean": [
+        "UV.wardRadialError_bound",
+        "UV.wardRadialError_intervalIntegrable",
+        "UV.wardTraceBall_exact_remainder",
+        "UV.wardTraceBall_remainder_bound",
+        "UV.wardTraceBall_remainder_isBigO",
+        "UV.dressedWardBubbleTrace_ball_exhaustion",
+        "UV.dressedWardBubbleTrace_eq"
+      ]
+    },
+    {
+      "label": "eq:OQED-double-Ward-contraction",
+      "source_line": 46886,
+      "status": "verified",
+      "scope": "Both vertex orientations give the same contracted difference. The ordered inverse identities imply the exact double contraction without diagonal continuity.",
+      "lean": [
+        "UV.doubleWardBubble_identity",
+        "UV.dressedWard_transfer_contractions"
+      ]
+    },
+    {
+      "label": "eq:OQED-fixed-transfer-obstruction",
+      "source_line": 46892,
+      "status": "verified",
+      "scope": "At fixed nonzero transfer the cosh limit holds with one O(1/r) constant for all unit directions once r≥4‖P‖. Nonzero charge and positive depth yield a negative angular region and at least one nonintegrable component. No contact term is included.",
+      "lean": [
+        "UV.doubleWardBubble_unit_ray_limit",
+        "UV.fixedTransferScalar_joint_limit",
+        "UV.fixedTransferBubble_exists_nonintegrable_component",
+        "UV.SectorPlane.WardRay.uniform_remainder",
+        "UV.doubleWardBubble_uniform_negative_region"
+      ]
+    },
+    {
+      "label": "eq:OQED-double-Ward-finite-trace",
+      "source_line": 46912,
+      "status": "verified",
+      "scope": "Clifford traces retain the two reciprocal exponential ratios and both massive denominators in the exact real contraction.",
+      "lean": [
+        "UV.doubleWardBubble_scalar"
       ]
     },
     {
@@ -16551,6 +17149,25 @@
       "scope": "The normalized integral of the contracted constant-background contact coefficient over a four-ball equals the two stated boundary terms.",
       "lean": [
         "UV.rawContactTrace_ball_exhaustion"
+      ]
+    },
+    {
+      "label": "eq:OQED-general-contact-difference",
+      "source_line": 47250,
+      "status": "verified",
+      "scope": "For the specified radial logarithmic determinant the two background derivatives give the radial Hessian difference on the positive C² domain.",
+      "lean": [
+        "UV.radialLogdetContactDifference_eq",
+        "UV.radialLogdetContactDifference_eq_iterated_background"
+      ]
+    },
+    {
+      "label": "eq:OQED-general-contact-flux",
+      "source_line": 47261,
+      "status": "verified",
+      "scope": "For positive scalar profile on the exterior C² domain the normalized annular trace integral equals the difference of the two R⁴h′ fluxes.",
+      "lean": [
+        "UV.radialLogdetContactDifference_flux"
       ]
     },
     {
@@ -16606,6 +17223,30 @@
       ]
     },
     {
+      "label": "eq:OQED-bubble-first-coefficients",
+      "source_line": 47430,
+      "status": "verified",
+      "scope": "For a,M,m>0 the actual Taylor coefficients b₀ and b₁ have the radial integral representations, with the stated derivative formula and b₁<0.",
+      "lean": [
+        "UV.scalarRadialLine_hasDerivAt",
+        "UV.scalarRadialLine_derivative",
+        "UV.scalarLineWidthMeasure_finite",
+        "UV.scalarLineWidthMeasure_positive",
+        "UV.scalarRadialLine_eq_laplace",
+        "UV.scalarRadialLine_iteratedDeriv",
+        "UV.scalarLaplace_moment_as_width_pair",
+        "UV.positive_laplace_first_square_integrable",
+        "UV.positive_laplace_first_square_integral",
+        "UV.scalarRadialLine_zero_square_integrable",
+        "UV.scalarRadialLine_first_square_integrable",
+        "UV.scalarLaplace_zero_coefficient_radial",
+        "UV.scalarLaplace_first_coefficient_radial",
+        "UV.scalarInvariant_zero_coefficient_radial",
+        "UV.scalarInvariant_first_coefficient_radial",
+        "UV.scalar_first_coefficient_negative"
+      ]
+    },
+    {
       "label": "eq:OQED-scalar-positive-measure",
       "source_line": 47463,
       "status": "verified",
@@ -16623,6 +17264,25 @@
       "scope": "For every real w ≥ 0 and every truncation order the signed Laplace Taylor remainder is nonnegative and bounded by the first omitted coefficient times its power of w.",
       "lean": [
         "UV.scalarLaplace_signed_taylor"
+      ]
+    },
+    {
+      "label": "eq:OQED-scalar-second-coefficient",
+      "source_line": 47524,
+      "status": "verified",
+      "scope": "For a,M,m>0 the second coefficient equals the weighted square integral and is strictly positive. Cauchy–Schwarz for the bubble measure gives b₁²≤2b₀b₂.",
+      "lean": [
+        "UV.scalarRadialLine_second_derivative_moment",
+        "UV.widthLaguerrePair_joint_integrable",
+        "UV.widthLaguerrePair_fiber_integral",
+        "UV.positive_laplace_laguerre_square_integrable",
+        "UV.positive_laplace_laguerre_square_integral",
+        "UV.scalarRadialLine_second_square_integrable",
+        "UV.scalarLaplace_second_coefficient_radial",
+        "UV.scalarInvariant_second_coefficient_radial",
+        "UV.scalar_second_coefficient_positive",
+        "UV.positive_measure_first_moment_square_le",
+        "UV.scalarLaplace_coefficient_CauchySchwarz"
       ]
     },
     {
@@ -16687,6 +17347,127 @@
       ]
     },
     {
+      "label": "eq:OQED-unsubtracted-finitepart-error",
+      "source_line": 47689,
+      "status": "verified",
+      "scope": "The M=0 finite-part error is bounded by the stated linear function of s=2am. Together with the mass bounds this yields a two-sided estimate at M≥0.",
+      "lean": [
+        "UV.scalarBubble_zero_mass_finite_part",
+        "UV.SectorPlane.bubble_finite_part_interval"
+      ]
+    },
+    {
+      "label": "eq:OQED-kernel-mass-finitepart-error",
+      "source_line": 47695,
+      "status": "verified",
+      "scope": "The nonnegative difference is controlled by the massless-kernel comparison times exp(2aM)−1. The full interval can be computed from the leading expression and parameters.",
+      "lean": [
+        "UV.scalarBubble_kernel_mass_sandwich",
+        "UV.SectorPlane.bubble_finite_part_interval"
+      ]
+    },
+    {
+      "label": "eq:OQED-massless-kernel-log-integrals",
+      "source_line": 47711,
+      "status": "verified",
+      "scope": "For a>0, m>0 and M=0 the rescaled integral equals the stated difference I(s)−K(s).",
+      "lean": [
+        "UV.scalarBubble_zero_mass_scaled",
+        "UV.scalarBubble_zero_mass_decomposition"
+      ]
+    },
+    {
+      "label": "eq:OQED-interpolation-atom",
+      "source_line": 47776,
+      "status": "verified",
+      "scope": "For 0≤t≤1 the dimensionless mixture gives exactly the affine kernel on the locked plane. Its zero atom is 1−t and each positive extended inverse moment is finite exactly at t=1.",
+      "lean": [
+        "UV.affineKernelMeasure_atom",
+        "UV.affineKernelMeasure_probability",
+        "UV.affineKernelMeasure_laplace",
+        "UV.oqed_affineInterpolation_atom",
+        "UV.oqed_affineInterpolation_ultraviolet",
+        "UV.oqed_interpolation_tensor_not_all_integrable",
+        "UV.SectorPlane.Plane.interpolated_line"
+      ]
+    },
+    {
+      "label": "eq:OQED-interpolation-derivatives",
+      "source_line": 47785,
+      "status": "verified",
+      "scope": "The first and second variations of the squared affine factor and their ultraviolet limits give the stated obstruction for the bare tensor prototype.",
+      "lean": [
+        "UV.affineKernelInterpolation_first_derivative",
+        "UV.affineKernelInterpolation_second_derivative",
+        "UV.oqed_affineInterpolation_first_limit",
+        "UV.oqed_affineInterpolation_second_limit",
+        "UV.scalarFactorQEDTensor_not_all_integrable",
+        "UV.oqed_interpolation_first_tensor_not_all_integrable",
+        "UV.oqed_interpolation_second_tensor_not_all_integrable",
+        "UV.oqed_kernel_off_tensor_not_all_integrable"
+      ]
+    },
+    {
+      "label": "eq:OQED-Schur-error-bound",
+      "source_line": 48022,
+      "status": "verified",
+      "scope": "The ordered resolvent identity and two independent Neumann margins give the exact Schur difference and norm bound on the stated operator domain.",
+      "lean": [
+        "UV.response_original_inverse_bound",
+        "UV.response_original_resolvent_identity",
+        "UV.response_original_resolvent_bound",
+        "UV.response_original_schur_error"
+      ]
+    },
+    {
+      "label": "eq:OQED-pole-error-bound",
+      "source_line": 48068,
+      "status": "verified",
+      "scope": "For a simple matrix root, or an admitted differentiable operator root and null vector, the common baseline gives the first-order derivative quotient and corresponding rate bound.",
+      "lean": [
+        "UV.affine_pencil_root_null_derivative",
+        "UV.matrixPoleRoot_null_derivative",
+        "UV.affine_pencil_root_response_derivative",
+        "UV.affine_pencil_actual_rate_error",
+        "UV.admitted_operator_pole_derivative",
+        "UV.admitted_operator_actual_rate_error"
+      ]
+    },
+    {
+      "label": "eq:OQED-aposteriori-Schur",
+      "source_line": 48095,
+      "status": "verified",
+      "scope": "The approximate inverse bound and Bε<1 imply invertibility of the exact response, the stated Schur error and the first-order rate estimate on the common complex domain.",
+      "lean": [
+        "UV.graph_domain_inverse_certification",
+        "UV.graph_domain_actual_pole_rate_error",
+        "UV.graph_domain_admitted_actual_pole_rate_error"
+      ]
+    },
+    {
+      "label": "eq:OQED-finite-pole-rate-enclosure",
+      "source_line": 48149,
+      "status": "verified",
+      "scope": "The certified endpoint disk implies a strict 2r bound on the difference of rates measured from a common baseline. Decay requires crossing the threshold 2 Im z_*.",
+      "lean": [
+        "UV.finite_pole_rate_enclosure",
+        "UV.oqed_finite_pole_enclosure",
+        "UV.finite_pole_decay_iff"
+      ]
+    },
+    {
+      "label": "eq:OQED-pole-remainder-certificate",
+      "source_line": 48254,
+      "status": "verified",
+      "scope": "A strict complex contour margin gives the Taylor coefficient, finite tail and rate bounds for the constructed simple matrix root. The additional decision test combines a certified first-order error with this tail and compares both endpoints to the decay threshold.",
+      "lean": [
+        "UV.oqed_pole_taylor_remainder",
+        "UV.approximate_contour_margin",
+        "UV.finite_rate_decision",
+        "UV.matrix_pole_holomorphic_family"
+      ]
+    },
+    {
       "label": "eq:OQED-pole-contour-moment",
       "source_line": 48271,
       "status": "verified",
@@ -16701,11 +17482,13 @@
       "label": "eq:OQED-combined-finite-rate-error",
       "source_line": 48299,
       "status": "verified",
-      "scope": "On the same simple finite-matrix root branch the actual first-derivative rate error and holomorphic Taylor remainder yield the printed sum, with positive complex contour margin parameter below one.",
+      "scope": "On the same simple finite-matrix root branch the actual first-derivative rate error and holomorphic Taylor remainder yield the printed sum, with positive complex contour margin parameter below one. An approximate boundary estimate certifies the exact complex margin. If the resulting interval lies strictly above or below twice the baseline imaginary part, Lean proves decay or growth, respectively.",
       "lean": [
         "UV.pole_combined_finite_rate_error",
         "UV.oqed_pole_taylor_remainder",
-        "UV.graph_domain_actual_pole_rate_error"
+        "UV.graph_domain_actual_pole_rate_error",
+        "UV.approximate_contour_margin",
+        "UV.finite_rate_decision"
       ]
     },
     {
@@ -16816,6 +17599,24 @@
         "UV.general_radial_gaussian_integral",
         "UV.loop_radial_gaussian_integral",
         "UV.finite_dimensional_radial_gaussian_integral"
+      ]
+    },
+    {
+      "label": "eq:one-line-moment",
+      "source_line": 49460,
+      "status": "verified",
+      "scope": "Under the specified local and global Schwinger bounds and inverse moment, the full damped four-dimensional moment equals the double parameter integral with factor π²Γ(2+d/2).",
+      "lean": [
+        "UV.actualSchwingerLineMoment_parameter_identity"
+      ]
+    },
+    {
+      "label": "eq:one-line-moment-bound",
+      "source_line": 49471,
+      "status": "verified",
+      "scope": "The Schwinger moment estimate retains the near-zero bound and the far-tail term proportional to the total mass of the depth law.",
+      "lean": [
+        "UV.schwinger_damped_line_integral_le"
       ]
     },
     {

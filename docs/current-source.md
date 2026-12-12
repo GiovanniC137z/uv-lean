@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-302 of 758 displays have an individual mapping, including 276 verified, 21 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+368 of 758 displays have an individual mapping, including 343 verified, 20 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -381,8 +381,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-forward-transfer](../paper/current/UV.tex#L12295) | No separate equation mapping |
 | [eq:update-normal-equation](../paper/current/UV.tex#L12306) | No separate equation mapping |
 | [eq:update-normal-constraint](../paper/current/UV.tex#L12344) | No separate equation mapping |
-| [eq:update-mixed-functional](../paper/current/UV.tex#L12373) | No separate equation mapping |
-| [eq:update-three-source-blocks](../paper/current/UV.tex#L12410) | partial |
+| [eq:update-mixed-functional](../paper/current/UV.tex#L12373) | verified |
+| [eq:update-three-source-blocks](../paper/current/UV.tex#L12410) | verified |
 | [eq:update-commuting-transfer](../paper/current/UV.tex#L12427) | No separate equation mapping |
 | [eq:update-flat-geometric-covariance](../paper/current/UV.tex#L12445) | verified |
 | [eq:update-depth-fourth-cumulant](../paper/current/UV.tex#L12464) | verified |
@@ -415,31 +415,31 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:IR-conditions](../paper/current/UV.tex#L13072) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-IR-conditions) |
 | [eq:graph-majorant](../paper/current/UV.tex#L13095) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-graph-majorant) |
 | [eq:inverse-moment](../paper/current/UV.tex#L13110) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-inverse-moment) |
-| [eq:extended-inverse-moment](../paper/current/UV.tex#L13131) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-extended-inverse-moment) |
+| [eq:extended-inverse-moment](../paper/current/UV.tex#L13131) | verified · [Archive, revised display](equation-coverage.md#eq-extended-inverse-moment) |
 | [eq:conservative-moment](../paper/current/UV.tex#L13162) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-conservative-moment) |
 | [eq:width-matrix](../paper/current/UV.tex#L13174) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-width-matrix) |
-| [eq:complete-square](../paper/current/UV.tex#L13187) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-complete-square) |
-| [eq:shift-mixture](../paper/current/UV.tex#L13204) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-shift-mixture) |
-| [eq:gaussian-bound](../paper/current/UV.tex#L13221) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-gaussian-bound) |
-| [eq:chord-bounds](../paper/current/UV.tex#L13235) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-chord-bounds) |
-| [eq:parameter-majorant](../paper/current/UV.tex#L13250) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-parameter-majorant) |
-| [eq:alpha-envelope-bound](../paper/current/UV.tex#L13264) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-alpha-envelope-bound) |
-| [eq:final-tau-majorant](../paper/current/UV.tex#L13280) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-final-tau-majorant) |
-| [eq:endpoint-measure-example](../paper/current/UV.tex#L13308) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-endpoint-measure-example) |
-| [eq:endpoint-measure-moments](../paper/current/UV.tex#L13319) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-endpoint-measure-moments) |
+| [eq:complete-square](../paper/current/UV.tex#L13187) | verified · [Archive, same display](equation-coverage.md#eq-complete-square) |
+| [eq:shift-mixture](../paper/current/UV.tex#L13204) | verified · [Archive, same display](equation-coverage.md#eq-shift-mixture) |
+| [eq:gaussian-bound](../paper/current/UV.tex#L13221) | verified · [Archive, revised display](equation-coverage.md#eq-gaussian-bound) |
+| [eq:chord-bounds](../paper/current/UV.tex#L13235) | verified · [Archive, same display](equation-coverage.md#eq-chord-bounds) |
+| [eq:parameter-majorant](../paper/current/UV.tex#L13250) | verified · [Archive, same display](equation-coverage.md#eq-parameter-majorant) |
+| [eq:alpha-envelope-bound](../paper/current/UV.tex#L13264) | verified · [Archive, same display](equation-coverage.md#eq-alpha-envelope-bound) |
+| [eq:final-tau-majorant](../paper/current/UV.tex#L13280) | verified · [Archive, same display](equation-coverage.md#eq-final-tau-majorant) |
+| [eq:endpoint-measure-example](../paper/current/UV.tex#L13308) | verified · [Archive, revised display](equation-coverage.md#eq-endpoint-measure-example) |
+| [eq:endpoint-measure-moments](../paper/current/UV.tex#L13319) | verified · [Archive, revised display](equation-coverage.md#eq-endpoint-measure-moments) |
 | [eq:real-parameter-majorant](../paper/current/UV.tex#L13409) | verified · [Archive, same display](equation-coverage.md#eq-real-parameter-majorant) |
 | [eq:optimized-selected-factor](../paper/current/UV.tex#L13444) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-optimized-selected-factor) |
 | [eq:anisotropic-complete-envelope](../paper/current/UV.tex#L13453) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-anisotropic-complete-envelope) |
 | [eq:optimized-moment-budget](../paper/current/UV.tex#L13463) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-optimized-moment-budget) |
-| [eq:optimized-one-line-moment](../paper/current/UV.tex#L13477) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-optimized-one-line-moment) |
-| [eq:anisotropic-integrated-bound](../paper/current/UV.tex#L13518) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-anisotropic-integrated-bound) |
-| [eq:optimized-tail-bound](../paper/current/UV.tex#L13546) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-optimized-tail-bound) |
-| [eq:two-loop-selected-example](../paper/current/UV.tex#L13593) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-two-loop-selected-example) |
-| [eq:two-loop-selected-certificate](../paper/current/UV.tex#L13605) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-two-loop-selected-certificate) |
-| [eq:two-loop-complex-bound](../paper/current/UV.tex#L13640) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-two-loop-complex-bound) |
-| [eq:two-loop-complex-derivative](../paper/current/UV.tex#L13648) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-two-loop-complex-derivative) |
-| [eq:two-loop-real-Lipschitz](../paper/current/UV.tex#L13659) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-two-loop-real-Lipschitz) |
-| [eq:two-loop-real-second-order](../paper/current/UV.tex#L13672) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-two-loop-real-second-order) |
+| [eq:optimized-one-line-moment](../paper/current/UV.tex#L13477) | verified · [Archive, revised display](equation-coverage.md#eq-optimized-one-line-moment) |
+| [eq:anisotropic-integrated-bound](../paper/current/UV.tex#L13518) | verified · [Archive, same display](equation-coverage.md#eq-anisotropic-integrated-bound) |
+| [eq:optimized-tail-bound](../paper/current/UV.tex#L13546) | verified · [Archive, revised display](equation-coverage.md#eq-optimized-tail-bound) |
+| [eq:two-loop-selected-example](../paper/current/UV.tex#L13593) | verified · [Archive, revised display](equation-coverage.md#eq-two-loop-selected-example) |
+| [eq:two-loop-selected-certificate](../paper/current/UV.tex#L13605) | verified · [Archive, same display](equation-coverage.md#eq-two-loop-selected-certificate) |
+| [eq:two-loop-complex-bound](../paper/current/UV.tex#L13640) | verified · [Archive, same display](equation-coverage.md#eq-two-loop-complex-bound) |
+| [eq:two-loop-complex-derivative](../paper/current/UV.tex#L13648) | verified · [Archive, same display](equation-coverage.md#eq-two-loop-complex-derivative) |
+| [eq:two-loop-real-Lipschitz](../paper/current/UV.tex#L13659) | verified · [Archive, same display](equation-coverage.md#eq-two-loop-real-Lipschitz) |
+| [eq:two-loop-real-second-order](../paper/current/UV.tex#L13672) | verified · [Archive, same display](equation-coverage.md#eq-two-loop-real-second-order) |
 | [eq:update-joint-graph-integral](../paper/current/UV.tex#L13772) | No separate equation mapping |
 | [eq:update-joint-moment-budget](../paper/current/UV.tex#L13788) | No separate equation mapping |
 | [eq:update-joint-graph-bound](../paper/current/UV.tex#L13795) | verified |
@@ -459,11 +459,11 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:vertex-quadratic-budget](../paper/current/UV.tex#L14100) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-vertex-quadratic-budget) |
 | [eq:residual-Gram-matrix](../paper/current/UV.tex#L14105) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-residual-Gram-matrix) |
 | [eq:signed-linear-coercivity](../paper/current/UV.tex#L14119) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-signed-linear-coercivity) |
-| [eq:residual-coercive-bound](../paper/current/UV.tex#L14142) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-residual-coercive-bound) |
-| [eq:signed-linear-affine-bound](../paper/current/UV.tex#L14155) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-signed-linear-affine-bound) |
+| [eq:residual-coercive-bound](../paper/current/UV.tex#L14142) | verified · [Archive, same display](equation-coverage.md#eq-residual-coercive-bound) |
+| [eq:signed-linear-affine-bound](../paper/current/UV.tex#L14155) | verified · [Archive, same display](equation-coverage.md#eq-signed-linear-affine-bound) |
 | [eq:signed-linear-basis-certificate](../paper/current/UV.tex#L14163) | verified · [Archive, same display](equation-coverage.md#eq-signed-linear-basis-certificate) |
 | [eq:sector-envelope](../paper/current/UV.tex#L14260) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-sector-envelope) |
-| [eq:moment-power-bound](../paper/current/UV.tex#L14278) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-moment-power-bound) |
+| [eq:moment-power-bound](../paper/current/UV.tex#L14278) | verified · [Archive, same display](equation-coverage.md#eq-moment-power-bound) |
 | [eq:simultaneous-routing](../paper/current/UV.tex#L14288) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-simultaneous-routing) |
 | [eq:forest-degree](../paper/current/UV.tex#L14296) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-forest-degree) |
 | [eq:gap-coercivity](../paper/current/UV.tex#L14312) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-gap-coercivity) |
@@ -879,38 +879,38 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:polish-trial-vertex](../paper/current/UV.tex#L46394) | No separate equation mapping |
 | [eq:polish-trial-second-variation](../paper/current/UV.tex#L46422) | No separate equation mapping |
 | [eq:polish-trial-contact](../paper/current/UV.tex#L46433) | No separate equation mapping |
-| [eq:OQED-normalized-kernel](../paper/current/UV.tex#L46476) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-normalized-kernel) |
-| [eq:OQED-dimensionless-measure](../paper/current/UV.tex#L46489) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-dimensionless-measure) |
-| [eq:OQED-inverse-moments](../paper/current/UV.tex#L46500) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-inverse-moments) |
-| [eq:OQED-first-moments](../paper/current/UV.tex#L46510) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-first-moments) |
-| [eq:OQED-exponential-moment](../paper/current/UV.tex#L46517) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-exponential-moment) |
-| [eq:OQED-dimensional-moment](../paper/current/UV.tex#L46552) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-dimensional-moment) |
-| [eq:OQED-linear-exponential-bounds](../paper/current/UV.tex#L46567) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-linear-exponential-bounds) |
-| [eq:OQED-depth-derivatives](../paper/current/UV.tex#L46590) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-depth-derivatives) |
-| [eq:OQED-depth-uniform-envelope](../paper/current/UV.tex#L46596) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-depth-uniform-envelope) |
-| [eq:OQED-one-line-depth](../paper/current/UV.tex#L46609) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-one-line-depth) |
-| [eq:OQED-zero-depth-one-line](../paper/current/UV.tex#L46615) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-zero-depth-one-line) |
-| [eq:OQED-strong-depth-one-line](../paper/current/UV.tex#L46627) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-strong-depth-one-line) |
-| [eq:OQED-exponential-line-tail](../paper/current/UV.tex#L46677) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-exponential-line-tail) |
-| [eq:OQED-literal-depth-bubble](../paper/current/UV.tex#L46703) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-literal-depth-bubble) |
-| [eq:OQED-bubble-depth-derivatives](../paper/current/UV.tex#L46721) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-bubble-depth-derivatives) |
-| [eq:OQED-bubble-depth-uniform](../paper/current/UV.tex#L46728) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-bubble-depth-uniform) |
-| [eq:OQED-crossover-H](../paper/current/UV.tex#L46764) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-crossover-H) |
-| [eq:OQED-strong-depth-crossover](../paper/current/UV.tex#L46774) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-strong-depth-crossover) |
-| [eq:OQED-large-mu-crossover](../paper/current/UV.tex#L46782) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-large-mu-crossover) |
+| [eq:OQED-normalized-kernel](../paper/current/UV.tex#L46476) | verified · [Archive, same display](equation-coverage.md#eq-OQED-normalized-kernel) |
+| [eq:OQED-dimensionless-measure](../paper/current/UV.tex#L46489) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-dimensionless-measure) |
+| [eq:OQED-inverse-moments](../paper/current/UV.tex#L46500) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-inverse-moments) |
+| [eq:OQED-first-moments](../paper/current/UV.tex#L46510) | verified · [Archive, same display](equation-coverage.md#eq-OQED-first-moments) |
+| [eq:OQED-exponential-moment](../paper/current/UV.tex#L46517) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-exponential-moment) |
+| [eq:OQED-dimensional-moment](../paper/current/UV.tex#L46552) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-dimensional-moment) |
+| [eq:OQED-linear-exponential-bounds](../paper/current/UV.tex#L46567) | verified · [Archive, same display](equation-coverage.md#eq-OQED-linear-exponential-bounds) |
+| [eq:OQED-depth-derivatives](../paper/current/UV.tex#L46590) | verified · [Archive, same display](equation-coverage.md#eq-OQED-depth-derivatives) |
+| [eq:OQED-depth-uniform-envelope](../paper/current/UV.tex#L46596) | verified · [Archive, same display](equation-coverage.md#eq-OQED-depth-uniform-envelope) |
+| [eq:OQED-one-line-depth](../paper/current/UV.tex#L46609) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-one-line-depth) |
+| [eq:OQED-zero-depth-one-line](../paper/current/UV.tex#L46615) | verified · [Archive, same display](equation-coverage.md#eq-OQED-zero-depth-one-line) |
+| [eq:OQED-strong-depth-one-line](../paper/current/UV.tex#L46627) | verified · [Archive, same display](equation-coverage.md#eq-OQED-strong-depth-one-line) |
+| [eq:OQED-exponential-line-tail](../paper/current/UV.tex#L46677) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-exponential-line-tail) |
+| [eq:OQED-literal-depth-bubble](../paper/current/UV.tex#L46703) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-literal-depth-bubble) |
+| [eq:OQED-bubble-depth-derivatives](../paper/current/UV.tex#L46721) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-bubble-depth-derivatives) |
+| [eq:OQED-bubble-depth-uniform](../paper/current/UV.tex#L46728) | verified · [Archive, same display](equation-coverage.md#eq-OQED-bubble-depth-uniform) |
+| [eq:OQED-crossover-H](../paper/current/UV.tex#L46764) | verified · [Archive, same display](equation-coverage.md#eq-OQED-crossover-H) |
+| [eq:OQED-strong-depth-crossover](../paper/current/UV.tex#L46774) | verified · [Archive, same display](equation-coverage.md#eq-OQED-strong-depth-crossover) |
+| [eq:OQED-large-mu-crossover](../paper/current/UV.tex#L46782) | verified · [Archive, same display](equation-coverage.md#eq-OQED-large-mu-crossover) |
 | [eq:OQED-Euclidean-lines](../paper/current/UV.tex#L46822) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Euclidean-lines) |
 | [eq:OQED-directed-lines](../paper/current/UV.tex#L46843) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-directed-lines) |
 | [eq:OQED-vertex-budget](../paper/current/UV.tex#L46872) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-vertex-budget) |
 | [eq:OQED-spectral-volume-certificate](../paper/current/UV.tex#L46949) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-spectral-volume-certificate) |
-| [eq:OQED-kernel-Lp](../paper/current/UV.tex#L46973) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-kernel-Lp) |
+| [eq:OQED-kernel-Lp](../paper/current/UV.tex#L46973) | verified · [Archive, same display](equation-coverage.md#eq-OQED-kernel-Lp) |
 | [eq:OQED-explicit-Ward-obstruction](../paper/current/UV.tex#L46987) | verified · [Archive, same display](equation-coverage.md#eq-OQED-explicit-Ward-obstruction) |
-| [eq:OQED-inverse-derivative](../paper/current/UV.tex#L47024) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-inverse-derivative) |
-| [eq:OQED-Ward-bubble-trace](../paper/current/UV.tex#L47057) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Ward-bubble-trace) |
-| [eq:OQED-Ward-line-cancellation](../paper/current/UV.tex#L47070) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Ward-line-cancellation) |
-| [eq:OQED-Ward-bubble-exhaustion](../paper/current/UV.tex#L47089) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-Ward-bubble-exhaustion) |
-| [eq:OQED-double-Ward-contraction](../paper/current/UV.tex#L47117) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-double-Ward-contraction) |
-| [eq:OQED-fixed-transfer-obstruction](../paper/current/UV.tex#L47123) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-fixed-transfer-obstruction) |
-| [eq:OQED-double-Ward-finite-trace](../paper/current/UV.tex#L47143) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-double-Ward-finite-trace) |
+| [eq:OQED-inverse-derivative](../paper/current/UV.tex#L47024) | verified · [Archive, same display](equation-coverage.md#eq-OQED-inverse-derivative) |
+| [eq:OQED-Ward-bubble-trace](../paper/current/UV.tex#L47057) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Ward-bubble-trace) |
+| [eq:OQED-Ward-line-cancellation](../paper/current/UV.tex#L47070) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Ward-line-cancellation) |
+| [eq:OQED-Ward-bubble-exhaustion](../paper/current/UV.tex#L47089) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-Ward-bubble-exhaustion) |
+| [eq:OQED-double-Ward-contraction](../paper/current/UV.tex#L47117) | verified · [Archive, same display](equation-coverage.md#eq-OQED-double-Ward-contraction) |
+| [eq:OQED-fixed-transfer-obstruction](../paper/current/UV.tex#L47123) | verified · [Archive, same display](equation-coverage.md#eq-OQED-fixed-transfer-obstruction) |
+| [eq:OQED-double-Ward-finite-trace](../paper/current/UV.tex#L47143) | verified · [Archive, same display](equation-coverage.md#eq-OQED-double-Ward-finite-trace) |
 | [eq:uvpeB-ward-tangential](../paper/current/UV.tex#L47198) | No separate equation mapping |
 | [eq:uvpeB-ward-cosine](../paper/current/UV.tex#L47219) | No separate equation mapping |
 | [eq:OQED-contact-Hessian](../paper/current/UV.tex#L47344) | verified · [Archive, same display](equation-coverage.md#eq-OQED-contact-Hessian) |
@@ -918,17 +918,17 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-contact-trace](../paper/current/UV.tex#L47366) | verified · [Archive, same display](equation-coverage.md#eq-OQED-contact-trace) |
 | [eq:OQED-contact-exhaustion](../paper/current/UV.tex#L47374) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-contact-exhaustion) |
 | [eq:finaluv-finite-transfer-contact](../paper/current/UV.tex#L47432) | No separate equation mapping |
-| [eq:OQED-general-contact-difference](../paper/current/UV.tex#L47481) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-general-contact-difference) |
-| [eq:OQED-general-contact-flux](../paper/current/UV.tex#L47492) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-general-contact-flux) |
+| [eq:OQED-general-contact-difference](../paper/current/UV.tex#L47481) | verified · [Archive, same display](equation-coverage.md#eq-OQED-general-contact-difference) |
+| [eq:OQED-general-contact-flux](../paper/current/UV.tex#L47492) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-general-contact-flux) |
 | [eq:OQED-contact-norm-test](../paper/current/UV.tex#L47517) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-contact-norm-test) |
 | [eq:OQED-bubble-tube](../paper/current/UV.tex#L47568) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-bubble-tube) |
 | [eq:OQED-bubble-tube-majorant](../paper/current/UV.tex#L47575) | verified · [Archive, same display](equation-coverage.md#eq-OQED-bubble-tube-majorant) |
 | [eq:OQED-bubble-Taylor-bound](../paper/current/UV.tex#L47589) | verified · [Archive, same display](equation-coverage.md#eq-OQED-bubble-Taylor-bound) |
 | [eq:OQED-bubble-radial-tail](../paper/current/UV.tex#L47643) | verified · [Archive, same display](equation-coverage.md#eq-OQED-bubble-radial-tail) |
-| [eq:OQED-bubble-first-coefficients](../paper/current/UV.tex#L47661) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-bubble-first-coefficients) |
+| [eq:OQED-bubble-first-coefficients](../paper/current/UV.tex#L47661) | verified · [Archive, same display](equation-coverage.md#eq-OQED-bubble-first-coefficients) |
 | [eq:OQED-scalar-positive-measure](../paper/current/UV.tex#L47694) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-scalar-positive-measure) |
 | [eq:OQED-scalar-signed-enclosure](../paper/current/UV.tex#L47703) | verified · [Archive, same display](equation-coverage.md#eq-OQED-scalar-signed-enclosure) |
-| [eq:OQED-scalar-second-coefficient](../paper/current/UV.tex#L47755) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-scalar-second-coefficient) |
+| [eq:OQED-scalar-second-coefficient](../paper/current/UV.tex#L47755) | verified · [Archive, same display](equation-coverage.md#eq-OQED-scalar-second-coefficient) |
 | [eq:OQED-electron-shell-weight](../paper/current/UV.tex#L47771) | verified · [Archive, same display](equation-coverage.md#eq-OQED-electron-shell-weight) |
 | [eq:OQED-subtracted-bubble-def](../paper/current/UV.tex#L47807) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-subtracted-bubble-def) |
 | [eq:OQED-subtraction-uniform-bound](../paper/current/UV.tex#L47813) | verified · [Archive, same display](equation-coverage.md#eq-OQED-subtraction-uniform-bound) |
@@ -936,12 +936,12 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-subtraction-slope-limit](../paper/current/UV.tex#L47829) | verified · [Archive, same display](equation-coverage.md#eq-OQED-subtraction-slope-limit) |
 | [eq:OQED-unsubtracted-log-depth](../paper/current/UV.tex#L47837) | verified · [Archive, same display](equation-coverage.md#eq-OQED-unsubtracted-log-depth) |
 | [eq:OQED-subtraction-difference-square](../paper/current/UV.tex#L47853) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-subtraction-difference-square) |
-| [eq:OQED-unsubtracted-finitepart-error](../paper/current/UV.tex#L47920) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-unsubtracted-finitepart-error) |
-| [eq:OQED-kernel-mass-finitepart-error](../paper/current/UV.tex#L47926) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-kernel-mass-finitepart-error) |
-| [eq:OQED-massless-kernel-log-integrals](../paper/current/UV.tex#L47942) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-massless-kernel-log-integrals) |
+| [eq:OQED-unsubtracted-finitepart-error](../paper/current/UV.tex#L47920) | verified · [Archive, same display](equation-coverage.md#eq-OQED-unsubtracted-finitepart-error) |
+| [eq:OQED-kernel-mass-finitepart-error](../paper/current/UV.tex#L47926) | verified · [Archive, same display](equation-coverage.md#eq-OQED-kernel-mass-finitepart-error) |
+| [eq:OQED-massless-kernel-log-integrals](../paper/current/UV.tex#L47942) | verified · [Archive, same display](equation-coverage.md#eq-OQED-massless-kernel-log-integrals) |
 | [eq:OQED-matched-increment](../paper/current/UV.tex#L47988) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-matched-increment) |
-| [eq:OQED-interpolation-atom](../paper/current/UV.tex#L48007) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-interpolation-atom) |
-| [eq:OQED-interpolation-derivatives](../paper/current/UV.tex#L48016) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-interpolation-derivatives) |
+| [eq:OQED-interpolation-atom](../paper/current/UV.tex#L48007) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-interpolation-atom) |
+| [eq:OQED-interpolation-derivatives](../paper/current/UV.tex#L48016) | verified · [Archive, same display](equation-coverage.md#eq-OQED-interpolation-derivatives) |
 | [eq:fw-photon-only-action](../paper/current/UV.tex#L48067) | No separate equation mapping |
 | [eq:fw-photon-hessian](../paper/current/UV.tex#L48075) | No separate equation mapping |
 | [eq:fw-tagged-canonical-pairing](../paper/current/UV.tex#L48102) | No separate equation mapping |
@@ -950,15 +950,15 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-medium-line](../paper/current/UV.tex#L48190) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-medium-line) |
 | [eq:OQED-completed-skeleton](../paper/current/UV.tex#L48206) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-completed-skeleton) |
 | [eq:OQED-Schur-increment](../paper/current/UV.tex#L48242) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Schur-increment) |
-| [eq:OQED-Schur-error-bound](../paper/current/UV.tex#L48253) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Schur-error-bound) |
+| [eq:OQED-Schur-error-bound](../paper/current/UV.tex#L48253) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Schur-error-bound) |
 | [eq:OQED-pole-bookkeeping-family](../paper/current/UV.tex#L48280) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-pole-bookkeeping-family) |
-| [eq:OQED-pole-error-bound](../paper/current/UV.tex#L48299) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-pole-error-bound) |
-| [eq:OQED-aposteriori-Schur](../paper/current/UV.tex#L48326) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-aposteriori-Schur) |
+| [eq:OQED-pole-error-bound](../paper/current/UV.tex#L48299) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-error-bound) |
+| [eq:OQED-aposteriori-Schur](../paper/current/UV.tex#L48326) | verified · [Archive, same display](equation-coverage.md#eq-OQED-aposteriori-Schur) |
 | [eq:OQED-finite-pole-contour-test](../paper/current/UV.tex#L48369) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-contour-test) |
-| [eq:OQED-finite-pole-rate-enclosure](../paper/current/UV.tex#L48380) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-rate-enclosure) |
+| [eq:OQED-finite-pole-rate-enclosure](../paper/current/UV.tex#L48380) | verified · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-rate-enclosure) |
 | [eq:OQED-common-baseline-contour](../paper/current/UV.tex#L48447) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-common-baseline-contour) |
 | [eq:OQED-complex-pole-margin](../paper/current/UV.tex#L48468) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-complex-pole-margin) |
-| [eq:OQED-pole-remainder-certificate](../paper/current/UV.tex#L48485) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-pole-remainder-certificate) |
+| [eq:OQED-pole-remainder-certificate](../paper/current/UV.tex#L48485) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-remainder-certificate) |
 | [eq:OQED-pole-contour-moment](../paper/current/UV.tex#L48502) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-contour-moment) |
 | [eq:OQED-combined-finite-rate-error](../paper/current/UV.tex#L48530) | verified · [Archive, same display](equation-coverage.md#eq-OQED-combined-finite-rate-error) |
 | [eq:OQED-readout-resolvent](../paper/current/UV.tex#L48549) | verified · [Archive, same display](equation-coverage.md#eq-OQED-readout-resolvent) |
@@ -971,8 +971,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:CB-appendix](../paper/current/UV.tex#L49645) | verified · [Archive, same display](equation-coverage.md#eq-CB-appendix) |
 | [eq:Cramer-shift](../paper/current/UV.tex#L49659) | verified · [Archive, same display](equation-coverage.md#eq-Cramer-shift) |
 | [eq:Gaussian-moment-exact](../paper/current/UV.tex#L49690) | verified · [Archive, revised display](equation-coverage.md#eq-Gaussian-moment-exact) |
-| [eq:one-line-moment](../paper/current/UV.tex#L49724) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-one-line-moment) |
-| [eq:one-line-moment-bound](../paper/current/UV.tex#L49735) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-one-line-moment-bound) |
+| [eq:one-line-moment](../paper/current/UV.tex#L49724) | verified · [Archive, revised display](equation-coverage.md#eq-one-line-moment) |
+| [eq:one-line-moment-bound](../paper/current/UV.tex#L49735) | verified · [Archive, revised display](equation-coverage.md#eq-one-line-moment-bound) |
 | [eq:J-endpoint-expansion](../paper/current/UV.tex#L49818) | verified · [Archive, same display](equation-coverage.md#eq-J-endpoint-expansion) |
 | [eq:J-truncation-bound](../paper/current/UV.tex#L49835) | verified · [Archive, same display](equation-coverage.md#eq-J-truncation-bound) |
 | [eq:Ward-radial-tail](../paper/current/UV.tex#L49906) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-radial-tail) |
