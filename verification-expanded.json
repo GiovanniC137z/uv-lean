@@ -5834,7 +5834,7 @@
       "UV.ClosedReturn.switched_sign",
       "UV.ClosedReturn.seam_switched_pair_uv"
     ],
-    "scope": "On the fixed spatial torus and finite slab, with the given neutral preparation, nonzero integer angular transfer, positive mass and width, the switched Friedrichs transfer admits the full charged eigenbasis. Increment bounds and angular killing control every power of the sewn cost and all finite mixed probe marks on the joint radial and return law. This includes contractible and winding lifts, simultaneous short dwell and depth, and both orientations. The order-two hopping jet of the vacuum logarithm and the connected transverse responses admit every finite real electric derivative. The conclusion concerns the g² coefficient only."
+    "scope": "On the fixed cubic spatial torus of any positive side and finite slab, with the given neutral preparation, nonzero integer angular transfer, positive mass and width, the switched Friedrichs transfer admits the full charged eigenbasis. Increment bounds and angular killing control every power of the sewn cost and all finite mixed probe marks on the joint radial and return law. This includes contractible and winding lifts, simultaneous short dwell and depth, and both orientations. The order-two hopping jet of the vacuum logarithm and the connected transverse responses admit every finite real electric derivative. The conclusion concerns the prescribed ordered g² coefficient. It asserts neither an unexpanded coupled Hamiltonian nor an extension to general skew lattices."
   },
   "prop:seam-uv-two-pair": {
     "status": "partial",
@@ -6144,7 +6144,7 @@
   },
   "thm:seam-uv-open": {
     "status": "verified",
-    "scope": "At fixed finite electric order and finite gapped hopping, combine charged rooted components, open lines, contact marks and the actual transverse and instantaneous photon coefficients on one Euclidean sector plane. The contracted graph is a connected oriented multigraph in independent incidence coordinates. The grounded vertex is marked and source-free bridges are excluded by harmonic omission as in the statement. Two adapted spanning trees control hard spatial cuts and frequency integrals, uniformly on compact nonexceptional transfer sets. Auxiliary edges and the volume-preserving shear give joint absolute integrability of Schwartz packets in all independent external momenta, including exceptional transfers. No box-limit conclusion is used.",
+    "scope": "At fixed finite electric order and finite gapped hopping, combine charged rooted components, open lines, contact marks and the actual transverse and instantaneous photon coefficients on one Euclidean sector plane. The contracted graph is a connected oriented multigraph in independent incidence coordinates. The grounded vertex is marked and source-free bridges are excluded by harmonic omission as in the statement. Two adapted spanning trees control hard spatial cuts and frequency integrals, uniformly on compact nonexceptional spatial transfer sets with unrestricted carrier frequencies. Each internal photon occurs at exactly two marked ends. Extracting the measured factors from the open and closed derivatives gives a pointwise identity with the original bare transverse and Coulomb denominators, including self-edges and zero-mode omission. Auxiliary edges and the volume-preserving shear give joint absolute integrability of Schwartz packets in all independent external momenta, including exceptional transfers. No box-limit conclusion is used.",
     "lean": [
       "UV.SectorPlane.CTPhoton.endpoint_bound",
       "UV.SectorPlane.CTPhoton.raw_bound",
@@ -6161,7 +6161,17 @@
       "UV.SectorPlane.CTPacketGraph.shear_preserving",
       "UV.SectorPlane.CTPacketGraph.packet",
       "UV.SectorPlane.CTPacketGraph.fixed_charged",
-      "UV.SectorPlane.CTPacketGraph.packet_charged"
+      "UV.SectorPlane.CTPacketGraph.packet_charged",
+      "UV.SectorPlane.CTPhoton.value_eq",
+      "UV.SectorPlane.CTSew.open_scaled",
+      "UV.SectorPlane.CTSew.closed_scaled",
+      "UV.SectorPlane.CTSew.end_product",
+      "UV.SectorPlane.CTPacketGraph.spatial_photons",
+      "UV.SectorPlane.CTPacketGraph.spatial_uniform",
+      "UV.SectorPlane.CTPacketGraph.edge_product",
+      "UV.SectorPlane.CTPacketGraph.bare_eq",
+      "UV.SectorPlane.CTPacketGraph.bare_spatial",
+      "UV.SectorPlane.CTPacketGraph.bare_packet"
     ]
   }
 }

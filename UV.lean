@@ -2372,3 +2372,7 @@ import UV.NormalConstraint
 import UV.RoutedDensity
 import UV.SymmetricExchange
 import UV.TemporalHardTrace
+import UV.CTContinuumEdge
+import UV.CTContinuumMarks
+import UV.CTContinuumSew
+import UV.CTContinuumSpatial
