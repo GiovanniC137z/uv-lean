@@ -139,7 +139,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:omega-singlet-uv](../paper/current/UV.tex#L22233) | pending |
 | [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | partial |
 | [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | pending |
-| [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | partial |
+| [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | verified |
 | [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | verified |
 | [prop:omega-locality-uv](../paper/current/UV.tex#L23090) | verified |
 | [prop:carrier-flight-uv](../paper/current/UV.tex#L23206) | pending |
@@ -152,7 +152,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:carrier-invariant-current-uv](../paper/current/UV.tex#L24327) | verified |
 | [prop:carrier-sewn-uv](../paper/current/UV.tex#L24471) | verified |
 | [prop:carrier-portal-uv](../paper/current/UV.tex#L24713) | verified |
-| [prop:repair-pair-curvature-uv](../paper/current/UV.tex#L24858) | partial |
+| [prop:repair-pair-curvature-uv](../paper/current/UV.tex#L24858) | verified |
 | [prop:repair-pair-sewing-uv](../paper/current/UV.tex#L24941) | verified |
 | [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | pending |
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | pending |

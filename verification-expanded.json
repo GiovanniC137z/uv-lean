@@ -2630,9 +2630,34 @@
       "UV.omega_component_pairing_iff",
       "UV.omega_covariant_row_grading",
       "UV.omega_heat_transfer",
-      "UV.omega_bounded_transfer_exp"
+      "UV.omega_bounded_transfer_exp",
+      "UV.OmegaPolarization.inverse_lift",
+      "UV.OmegaPolarization.vacuum_lift",
+      "UV.OmegaPolarization.contract_lift",
+      "UV.OmegaPolarization.car_lift",
+      "UV.OmegaPolarization.polarized_riesz",
+      "UV.OmegaPolarization.action_lift",
+      "UV.OmegaPolarization.bare_amplitude",
+      "UV.OmegaPolarization.prepared_eq",
+      "UV.OmegaPolarization.transfer_limit_iff",
+      "UV.OmegaPolarization.source_derivatives",
+      "UV.OmegaPolarization.graph_eq",
+      "UV.OmegaPolarization.graph_bound_iff",
+      "UV.OmegaPolarization.move_surjective",
+      "UV.OmegaPolarization.move_adj",
+      "UV.OmegaPolarization.move_core",
+      "UV.OmegaPolarization.polynomial_vacuum",
+      "UV.OmegaPolarization.fock_unitary",
+      "UV.OmegaPolarization.projector_transport",
+      "UV.OmegaPolarization.angular_link",
+      "UV.OmegaPolarization.charged_transport",
+      "UV.OmegaPolarization.arrow_and_square",
+      "UV.OmegaPolarization.time_derivative",
+      "UV.OmegaPolarization.hole_phase",
+      "UV.OmegaPolarization.slab_eq",
+      "UV.OmegaPolarization.normalized_slab_sources"
     ],
-    "scope": "Identifies the physical chiral eigenspace, the massive occupied slots, electric charge, Weyl spatial block and occupations by explicit unitaries. Proves invariance of a finite determinant conjugated by the identifying unitary. A groupoid proof characterizes compatible pairings by the isotropy representation. The graph estimate requires control of the underlying optical transfer. The opposite row grading and explicit free heat Hamiltonian and its bounded transfer exponentials also intertwine."
+    "scope": "The fixed charge-equivariant pairing identifies the physical Weyl block, its graded adjoints, heat symbol, charge and filled mass projections. On the particle and contragredient hole slots Lean transports creation, contraction, the vacuum and the two angular orientations. The canonical polynomial vacuum inner products yield a unitary on the Hilbert completions. Ordered insertions and exponentials have equal matrix elements. With the same normal preparation, existence of the reference transfer limit with nonzero vacuum gives the same normalized source and every defined derivative. Each signed Wick weight is unchanged, so the absolute graph bound transfers with exactly the same constant in both directions. The final application of the bound on the stated optical domains still depends on thm:seam-calibrated-joint-uv and cor:seam-optical-shifts-uv. Neither underlying estimate follows from the unitary identification."
   },
   "thm:omega-quotient-uv": {
     "status": "partial",
@@ -2806,7 +2831,7 @@
     "scope": "For any bounded measurable signed phase with the spectral gap and stated positive cut bounds, proves the proper-time representation, cutoff comparison, rank-r logarithmic lower coefficient and divergence. The phase and crossed physical contributions of the general matrix Herglotz determinant and nonzero exterior test at the chosen transfer remain inputs."
   },
   "prop:repair-pair-curvature-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.PairCurvature.wedge_transform",
       "UV.PairCurvature.free_current_ward",
@@ -2840,9 +2865,24 @@
       "UV.PairCurvature.Dressing.same_connection_packet_variations",
       "UV.PairCurvature.Dressing.magnetic_kinetic_square",
       "UV.PairCurvature.Dressing.magnetic_square_root_vacuum",
-      "UV.PairCurvature.Dressing.simultaneous_cutoff_limit"
+      "UV.PairCurvature.Dressing.simultaneous_cutoff_limit",
+      "UV.PairCurvature.Continuum.ordered_block",
+      "UV.PairCurvature.Continuum.vacuum_form",
+      "UV.PairCurvature.Continuum.mixed_block",
+      "UV.PairCurvature.Continuum.continuum_element",
+      "UV.PairCurvature.Continuum.continuum_ordered",
+      "UV.PairCurvature.Continuum.two_quadratures",
+      "UV.PairCurvature.Continuum.derivative_at_insertion",
+      "UV.PairCurvature.Continuum.strength_formula",
+      "UV.PairCurvature.Continuum.mode_shift",
+      "UV.PairCurvature.Continuum.strength_product",
+      "UV.PairCurvature.Continuum.bare_photon_eq",
+      "UV.PairCurvature.Continuum.bare_photon_soft",
+      "UV.PairCurvature.Continuum.one_order_limit",
+      "UV.PairCurvature.Continuum.bare_photon_limit",
+      "UV.PairCurvature.Continuum.fourier_tests"
     ],
-    "scope": "For the original massive energy projectors, Lean proves the Ward contraction and signed curvature current. An exact axial substitution along the unit vector of an orthonormal spatial frame gives the moving-frame two-particle Lebesgue measure. Its invariant-mass pushforward against every nonnegative measurable test has the stated threshold and Fourier-normalized scalar density, derived from the Lorentzian contraction of the actual spin projectors. For positive mass and pair length the unsubtracted tail is finite. Every original spin-tensor entry is absolutely integrable uniformly on compact spatial-transfer balls, with both carrier-frequency orderings. Contracting the two original, undisintegrated terms with the two external field strengths gives the quadratic bound at zero. For every future-preserving linear Lorentz transformation the same invertible spin lift carries the two covariantly normalized energy projectors and the uncontracted polarized current; the energy-normalized maps are isometries between the corresponding spin fibers. In the fermionic exterior algebra, number-preserving transfer fixes the vacuum. Extracting the mixed coefficient of the two probes kills all higher Dyson words and leaves the two ordered curvature insertions. Their actual equal-time pair waves are square integrable and their free time transfer is absolutely integrable in the joint momentum and time variables. This proves the coefficient and its O(|Q|²) bound for the implemented background expansion. For two real Fourier photon probes, the field strength and Coulomb primitive come from the same gauge field with unit polarization. First and mixed derivatives of the Fourier-inverted pair kernel against integrable endpoint packets include its opposite endpoint phases. The positive magnetic square root on each finite orbital basis gives a vacuum-preserving kinetic transfer. Construction of the full continuum magnetic transfer and identification with the differentiable continuum background action remain open. The fixed-fiber probe calculation evaluates the field strength at the insertion origin. For the implemented bare response, the simultaneous cutoffs on both momenta and the relative propagation time can be removed."
+    "scope": "For positive mass and pair length the on-shell Ward contraction, normalized spin lift, moving-frame phase-space pushforward and spin sum give the conserved Lorentz-vector pair current, exact threshold 4m² and finite unsubtracted tail. The two source variations use opposite endpoint phases and the differentiated photon field. Normal ordering makes the number-preserving form vanish on either vacuum end. A single pair contact has zero vacuum expectation and higher Dyson words have zero mixed coefficient. The surviving pair waves propagate in the continuum L² space with energy E(k)+E(P−k). The ordered Hilbert matrix elements are absolutely integrable in time and agree with the joint momentum and time calculation. Both cutoffs on particle momenta and the time cutoff may be removed together. Translated Fourier probes have cancelling common phases. With Q=(ω,P), the same field strengths give the uniform O(‖Q‖²) bound on bounded spatial-transfer sets, also for arbitrary complex Fourier components at fixed transfer. This is the bare second-order vacuum response. Its derivation uses only the vacuum row and column of the kinetic variation. It makes no claim of differentiability of a resummed interacting continuum semigroup or of convergence at higher electric orders."
   },
   "prop:carrier-reflect-uv": {
     "status": "verified",
@@ -4286,7 +4326,7 @@
     "scope": "On any full Euclidean reciprocal four-lattice, including skew tori, derives the shifted heat trace and the free log 3V/(16π³r⁶)+O(1), with V=(2π)⁴ divided by the reciprocal cell volume. For a positive Dirichlet radial mode of the stated ODE, classifies the vacuum with every inverse-power insertion N, including N<d+1 at p=6 and A=b_V, and proves strict positivity of the finite free normalization. The common off-lattice holonomy gives a gap for both charged roots. Expands the covariant kinetic square in two probes, including quadratic contacts, and proves the simultaneous absolute integral of each explicitly routed signed vector or ghost component word under the strict radial conditions. All charged and transverse photon modes, one shared depth, proper times and closed-simplex fractions enter the integral, with unit polarizations throughout. At finite Fourier insertions the signed covariant kinetic square, the polarized contact, spin and ghost terms give the ordered heat coefficient with both charged roots. Its time simplex has volume tⁿ/n!, the vector trace carries 1/2, the ghost trace −1, and ordered collections have the exponential factor 1/k!. Normalization uses the same vacuum coefficient. Positional Wick pairings of the same coefficients include intra-contact and inter-loop contractions. On inversion-closed finite sets of nonzero reciprocal modes the opposite signs share the same real sine/cosine variables. Their exact conjugacy and covariance give the positional Wick expansion and the transverse sewn edge. In each Wick matching the two ends of every internal edge recover opposite momenta and the charged Fourier index follows the intervening signed incidences. For each assigned amplitude the simultaneous charged and photon cutoffs converge in L¹ with its full free weight and the stated radial hypotheses. The source expansion now derives the signed labelled paths of the actual closed Hessian including incoming vector and ghost slots, the ordered simplex and root statistics. The fixed-probe multidegree and the internal Wick pairs are extracted from the same finite Gaussian source polynomial. Every raw occurrence, including both ports of a quadratic contact, has a unique position, even when modes coincide. Nonzero covariance enforces opposite internal momenta and retains both transverse unit vectors. Summing the complete finite-mode assignments leaves one independent momentum and the two independently chosen Cartesian unit components on each internal photon. With the positive free normalization from the actual nonzero-angular Friedrichs ground state, each such graph is absolutely integrable jointly over radial position, proper times, independent charged momenta and internal photon momenta under p>6 or p=6 and 2|j|/p>3V/(16π³). Finite normalized graph families converge in L¹ under simultaneous Fourier cutoff exhaustion. The reference torus has the stipulated nonlattice holonomy and fixed external modes."
   },
   "prop:upgrade-common-volume-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.OpticalPairVolume.PairEvolution.positive_slot",
       "UV.OpticalPairVolume.PairEvolution.frozen_lower",
@@ -4315,9 +4355,38 @@
       "UV.OpticalPairVolume.gaussian_confinement",
       "UV.OpticalPairVolume.prepared_free_confinement",
       "UV.OpticalPairVolume.volume_law_from_gaussian_slices",
-      "UV.OpticalPairVolume.neutral_eigenmode_energy"
+      "UV.OpticalPairVolume.neutral_eigenmode_energy",
+      "UV.OpticalPairVolume.Annuli.annulus_trial",
+      "UV.OpticalPairVolume.Annuli.step_pair",
+      "UV.OpticalPairVolume.Annuli.reversible",
+      "UV.OpticalPairVolume.Annuli.repeated_lower",
+      "UV.OpticalPairVolume.Annuli.confined_meas",
+      "UV.OpticalPairVolume.Annuli.grid_lower",
+      "UV.OpticalPairVolume.Annuli.lower_from_trial",
+      "UV.OpticalPairVolume.Annuli.annulus_mass",
+      "UV.OpticalPairVolume.Annuli.prepared_volume_law",
+      "UV.OpticalPairVolume.Tensor.tensor_initial",
+      "UV.OpticalPairVolume.Tensor.tensor_evolution",
+      "UV.OpticalPairVolume.Tensor.hop_cont",
+      "UV.OpticalPairVolume.Tensor.cutoff_fock",
+      "UV.OpticalPairVolume.Tensor.copy_bound",
+      "UV.OpticalPairVolume.Tensor.slot_copies",
+      "UV.OpticalPairVolume.Tensor.no_hopping",
+      "UV.OpticalPairVolume.Tensor.cutoff_limit",
+      "UV.OpticalPairVolume.Tensor.spin_comparison",
+      "UV.OpticalPairVolume.Tensor.spin_integrable",
+      "UV.OpticalPairVolume.Tensor.integrated_cutoffs",
+      "UV.OpticalPairVolume.Tensor.common_volume",
+      "UV.OpticalPairVolume.Tensor.derivative_spin_volume",
+      "UV.OpticalPairVolume.neutral_continuous_radial_grid",
+      "UV.OpticalPairVolume.neutral_continuous_radial_wall",
+      "UV.SeamAngular.seam_neutral_hardy_exponential",
+      "UV.OpticalPairVolume.neutral_heat_remainder_norm",
+      "UV.NeutralTipCharge.actual_neutral_tip",
+      "UV.OpticalPairVolume.Tensor.unique_evolution",
+      "UV.OpticalPairVolume.Tensor.cutoff_identification"
     ],
-    "scope": "For the onsite vacuum and pair block with diagonal energies 0 and 2m, Lean constructs the time-ordered series for each continuous radial hop on the whole slab, proves absolute convergence and the coupled evolution, and compares its vacuum factor with the exact frozen hyperbolic solution and the exponential of the integrated hopping magnitude. The full cubic reciprocal sum of the slot magnitudes is at most C L³ r^(−(3+b)α/2) for 0<r≤1 and L≥1. On every continuous path bounded away from the tip the actual infinite product of vacuum slots converges to a positive number, with log at most C T L³ ε^(−(3+b)α/2) when r≥ε. On the annulus δ≤r≤2δ the logarithm of that same full product is at least c L³ K^(3+b), with K=δ^(−α/2)≥1, 2(2π/L)≤K and constants independent of L and δ. Distinct explicit reciprocal modes of norm between K/2 and 4K yield the lower bound, covering both b=0 and b=1. For the Borel measurable infinite mode product the two-sided log normalization grows between positive multiples of V^{2/(2−s)} and the probability of remaining above any fixed positive radius tends to zero, assuming the stated annular confinement and exponential inverse-square occupation estimates on the unweighted path measure. The quartic Hardy inequality and the annular Dirichlet trial norm, energy and spectral heat lower bound are checked in r⁴dr. For the neutral Schrödinger Feynman–Kac tilt, the 2/r² potential directly supplies the exponential occupation bound for 0<η≤2. The Dirichlet sine heat series and the explicit positive radial mode yield the required annular lower estimate once the confined free path measure has the corresponding interval heat content. For continuous paths with the specified finite Gaussian time slices, the annular confinement probability is bounded below by (2δ/π)exp(−π²T/δ²); preparing both endpoints supplies the δ⁵ weight. These imply the volume growth and concentration without assuming the heat content of the killed process. Identification with the prepared radial law and the action-defined Fock vacuum remains open."
+    "scope": "For T,m,κ,α positive, nonzero hop, s=(3+b)α/2<2 and any fixed positive finite spin multiplicity, the neutral prepared optical vacuum satisfies the two-sided log Z bound of order V^(2/(2−s)). The proof uses a smooth trial vector in the actual neutral Friedrichs domain, with squared norm proportional to δ⁵ and energy proportional to δ³. Reversibility and repeated doubling bound the probability of confinement on the stationary grids. The continuous path law then has annular mass at least b₀δ⁵ exp(−C/δ²) for small δ and the critical inverse-square exponential moment. The finite occupation tensor uniquely solves the Hamiltonian evolution with onsite energies 0,m,m,2m and the prescribed real even pair hop on a single common history. Zero hopping gives unit normalization. Removing the finite mode cutoff inside the prepared path integral recovers the positive full mode product, also on any measured event. The reciprocal shell lower bound and Hardy upper bound apply before normalization. The tilted probability of staying above any fixed positive radius tends to zero. For b=1 and α=2/3 the power of V is three."
   },
   "cor:pairferm-cusp-uv": {
     "status": "partial",
