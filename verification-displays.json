@@ -3893,27 +3893,42 @@
       "scope": "At a simple root the endpoint weight in the M−z convention is σL divided by λ times the derivative. A regular contact does not change this limit."
     },
     "unnumbered-605": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The short-time ratio W(t)/t tends to the integral of b, with both equal to n²/((n−1)L²). The proof uses the projected density, Gaussian rescaling, the two-record Fourier transform and integrable domination for positive L.",
       "lean": [
-        "UV.normal_shell_pair_sharp"
-      ],
-      "scope": "The characteristic-function square has the requisite integrable tail in the squared radial variable for dimension at least two. The small-time limit and exact Plancherel mass remain open."
+        "UV.PairPlane.density_sq",
+        "UV.PairPlane.W_limit",
+        "UV.PairPlane.W_laplace",
+        "UV.PairPlane.b_range",
+        "UV.PairPlane.b_zero",
+        "UV.PairPlane.b_int",
+        "UV.PairPlane.b_mass"
+      ]
     },
     "unnumbered-606": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For n = d+3, disintegrating normalized ball volume over its first two orthonormal coordinates and dilating by L > 0 gives the displayed density against every continuous real test, including its zero extension at and beyond the disk boundary.",
       "lean": [
-        "UV.normal_ball_slice",
-        "UV.normal_ball_join_norm"
-      ],
-      "scope": "The first coordinate slice and its residual radius are checked. The second slice, normalization and dilation to the displayed disk density remain open."
+        "UV.PairPlane.cut_volume",
+        "UV.PairPlane.projection",
+        "UV.PairPlane.ratio",
+        "UV.PairPlane.density_formula",
+        "UV.PairPlane.density_law",
+        "UV.PairPlane.density_sq"
+      ]
     },
     "unnumbered-607": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The derivative and infinite endpoint of the shifted principal argument give the exact half-line Poisson mass. For the same shell Stieltjes transform, 0 ≤ b ≤ 1 gives both bounds on −Im Φ in the open upper half-plane and the stated interval for arg F.",
       "lean": [
-        "UV.SectorPlane.pole_poisson_integral_pi",
-        "UV.SectorPlane.pole_poisson_nonneg"
-      ],
-      "scope": "The Poisson kernel is positive for positive height and has full-line mass π. Comparison with the imaginary part and the shifted half-line mass equal to the argument remain open."
+        "UV.PairPlane.arg_deriv",
+        "UV.PairPlane.arg_limit",
+        "UV.PairPlane.half_line_mass",
+        "UV.PairPlane.PhiC_real",
+        "UV.PairPlane.PhiC_im",
+        "UV.PairPlane.PhiC_bound",
+        "UV.PairPlane.arg_F"
+      ]
     },
     "unnumbered-608": {
       "status": "definition_or_hypothesis",
@@ -3950,11 +3965,16 @@
       "scope": "For the scalar pairing of the transfer and displacement, integrating the derivative of the complex plane wave on the unit interval gives the exact endpoint difference."
     },
     "unnumbered-613": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The operator norm of the order-n derivative has the exact u^((n−e)/2) factor and half-Gaussian envelope for u > 0 and e = 0 or 1. Evaluation on arbitrary marked directions includes the product of their norms, with a uniform constant independent of the unit polarization.",
       "lean": [
-        "UV.GaussianSymbol.gaussian_derivative_bound"
-      ],
-      "scope": "Polynomial-times-Gaussian control of iterated derivatives is available. The sharp dependence on u and the additional linear polarization factor remain open."
+        "UV.PairPlane.unit_bound",
+        "UV.PairPlane.scale_bound",
+        "UV.PairPlane.numerator_bound",
+        "UV.PairPlane.orbital_sqrt",
+        "UV.PairPlane.orbital_gaussian",
+        "UV.PairPlane.marked_gaussian"
+      ]
     },
     "unnumbered-614": {
       "status": "verified",
@@ -3965,11 +3985,19 @@
       "scope": "The centered remainder is nonnegative for all nonnegative durations of positive total t. Dropping it and translating the four-dimensional Gaussian gives exactly (2π)²/t²."
     },
     "unnumbered-615": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Differentiating the Stieltjes integral twice and passing to the scaled moment limits yields the exact leading tensor on every unit ray. A uniform lower bound on an angular region proves failure of absolute integrability for each diagonal component of this routing.",
       "lean": [
-        "UV.radialScalarHessian_eq"
-      ],
-      "scope": "The radial Hessian gives the delta and momentum-product tensors with their exact derivative factors. The asymptotic evaluation of the two scalar coefficients in terms of C_b remains open."
+        "UV.PairPlane.K0_Stieltjes",
+        "UV.PairPlane.moment_deriv",
+        "UV.PairPlane.moment_limit",
+        "UV.PairPlane.shifted_deriv",
+        "UV.PairPlane.shifted_second",
+        "UV.PairPlane.hessian_ray",
+        "UV.PairPlane.diagonal_cone",
+        "UV.PairPlane.patch_cone",
+        "UV.PairPlane.diagonal_not_integrable"
+      ]
     },
     "unnumbered-616": {
       "status": "partial",
@@ -6716,6 +6744,86 @@
       "lean": [
         "UV.wilson_budget_at_zero",
         "UV.wilson_budget_depth_iff"
+      ]
+    },
+    "unnumbered-628": {
+      "status": "verified",
+      "scope": "With M = max(A,u) and A > 0 the tail kernel is dominated by 1/(τ√(τ−M)). Its exact integral π/√M gives absolute integrability and the stated upper bound π/√A.",
+      "lean": [
+        "UV.PairPlane.reference_mass",
+        "UV.PairPlane.kernel_le",
+        "UV.PairPlane.tail_bound"
+      ]
+    },
+    "unnumbered-633": {
+      "status": "verified",
+      "scope": "For the explicit Euclidean Clifford matrices the sandwich sum annihilates every bivector, hence the full Pauli insertion. Cyclicity of trace gives the commutator-square identity with the stated sign and factor one quarter.",
+      "lean": [
+        "UV.PairPlane.gamma_sq",
+        "UV.PairPlane.gamma_swap",
+        "UV.PairPlane.clifford_pair",
+        "UV.PairPlane.bivector",
+        "UV.PairPlane.pauli_contraction",
+        "UV.PairPlane.trace_piece",
+        "UV.PairPlane.pauli_trace"
+      ]
+    },
+    "unnumbered-656": {
+      "status": "verified",
+      "scope": "For a probability law on the shared record, apply the stated port domination as a quadratic form twice using the positive covariance square root and Hermitian Hessian. The Hilbert–Schmidt bound and the mean response identity then give the displayed inequality for integrable expectations and any Hilbert basis. The proof needs no measurable choice of a preimage.",
+      "lean": [
+        "UV.PairPlane.port_estimate",
+        "UV.PairPlane.ring_estimate"
+      ]
+    },
+    "unnumbered-662": {
+      "status": "verified",
+      "scope": "Polarizing the Euclidean field-strength square, contracting the two antisymmetric tensors and evaluating at coordinate vectors gives exactly the displayed mixed momentum matrix. Both longitudinal contractions vanish.",
+      "lean": [
+        "UV.PairPlane.field_pair",
+        "UV.PairPlane.Maxwell_entry",
+        "UV.PairPlane.left_null",
+        "UV.PairPlane.right_null"
+      ]
+    },
+    "unnumbered-663": {
+      "status": "verified",
+      "scope": "The transverse projections leave the mixed matrix unchanged. Tracing the two insertions and three free denominators gives the displayed absolute density, with bracket between one and three at nonzero momenta.",
+      "lean": [
+        "UV.PairPlane.transpose_M",
+        "UV.PairPlane.projected",
+        "UV.PairPlane.HS",
+        "UV.PairPlane.density_eq",
+        "UV.PairPlane.bracket_bounds"
+      ]
+    },
+    "unnumbered-695": {
+      "status": "verified",
+      "scope": "For the normalized 248-ball characteristic, the cosine equation relates each derivative to a raised radial index. These identities give an integrable majorant and vanishing upper endpoint. The lower endpoint is fixed by χ(0) = 1. The actual integral of the second and third derivatives equals −1/9 with its displayed prefactor.",
+      "lean": [
+        "UV.PairPlane.next_index",
+        "UV.PairPlane.raised_deriv",
+        "UV.PairPlane.raised_decay",
+        "UV.PairPlane.chord_coefficient",
+        "UV.PairPlane.virial_248"
+      ]
+    },
+    "unnumbered-698": {
+      "status": "verified",
+      "scope": "Subtracting the original scalar contact and adding the prescribed replacement with the trace factor −16/12 gives exactly the displayed bracket, retaining both powers of w.",
+      "lean": [
+        "UV.PairPlane.replacement"
+      ]
+    },
+    "unnumbered-699": {
+      "status": "verified",
+      "scope": "For the repaired radial expression the change of variable y = (x+m²)/m² and dominated convergence at positive mass give the displayed constant. This uses the actual 248-ball mark. The weighted remainder is absolutely integrable, and the first term contributes −1/18. The numerical approximation is separate.",
+      "lean": [
+        "UV.PairPlane.radial_int",
+        "UV.PairPlane.rest_int",
+        "UV.PairPlane.scale_contact",
+        "UV.PairPlane.reduced_limit",
+        "UV.PairPlane.contact_constant"
       ]
     }
   }

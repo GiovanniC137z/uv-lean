@@ -170,7 +170,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:nativefull-alllegs-uv](../paper/current/UV.tex#L27043) | verified |
 | [prop:covhop-photon-uv](../paper/current/UV.tex#L27217) | verified |
 | [prop:upgrade-charged-poles-uv](../paper/current/UV.tex#L27328) | verified |
-| [prop:ward-normal-graphs-uv](../paper/current/UV.tex#L27596) | pending |
+| [prop:ward-normal-graphs-uv](../paper/current/UV.tex#L27596) | partial |
 | [prop:parity-optical-log-uv](../paper/current/UV.tex#L28355) | partial |
 | [prop:nativefull-sewn-flags-uv](../paper/current/UV.tex#L42220) | verified |
 | [prop:monomial-prefix-uv](../paper/current/UV.tex#L42390) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-698 of 758 labels have an individual mapping, including 530 verified, 41 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+704 of 758 labels have an individual mapping, including 532 verified, 45 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -615,17 +615,17 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:nativefull-compressed-operator-uv](../paper/current/UV.tex#L26818) | definition_or_hypothesis |
 | [eq:nativefull-three-compressions-uv](../paper/current/UV.tex#L27023) | definition_or_hypothesis |
 | [eq:covhop-source-uv](../paper/current/UV.tex#L27197) | verified |
-| [eq:upgrade-shell-pair-log-uv](../paper/current/UV.tex#L27436) | No separate equation mapping |
+| [eq:upgrade-shell-pair-log-uv](../paper/current/UV.tex#L27436) | verified |
 | [eq:upgrade-shell-pair-dirac-uv](../paper/current/UV.tex#L27463) | definition_or_hypothesis |
-| [eq:upgrade-shell-pair-cut-uv](../paper/current/UV.tex#L27546) | No separate equation mapping |
-| [eq:upgrade-paired-root-bound-uv](../paper/current/UV.tex#L27669) | No separate equation mapping |
+| [eq:upgrade-shell-pair-cut-uv](../paper/current/UV.tex#L27546) | verified |
+| [eq:upgrade-paired-root-bound-uv](../paper/current/UV.tex#L27669) | partial |
 | [eq:ward-bw-angular-uv](../paper/current/UV.tex#L27919) | No separate equation mapping |
 | [eq:ward-bw-deriv-uv](../paper/current/UV.tex#L27932) | verified |
 | [eq:ward-bw-signed-uv](../paper/current/UV.tex#L27942) | verified |
 | [eq:ward-bw-sign-uv](../paper/current/UV.tex#L27959) | No separate equation mapping |
 | [eq:next-moment-sachs-uv](../paper/current/UV.tex#L28062) | verified |
 | [eq:next-moment-mean-uv](../paper/current/UV.tex#L28100) | No separate equation mapping |
-| [eq:next-pauli-heat-uv](../paper/current/UV.tex#L28214) | No separate equation mapping |
+| [eq:next-pauli-heat-uv](../paper/current/UV.tex#L28214) | partial |
 | [eq:next-pauli-twist-uv](../paper/current/UV.tex#L28260) | verified |
 | [eq:next-pauli-mass-derivative-uv](../paper/current/UV.tex#L28273) | verified |
 | [eq:positive-gauss-comparison-uv](../paper/current/UV.tex#L28541) | definition_or_hypothesis |
@@ -646,9 +646,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:rest-ward-vertex-uv](../paper/current/UV.tex#L29908) | verified |
 | [eq:virtmark-smallq-uv](../paper/current/UV.tex#L30021) | No separate equation mapping |
 | [eq:virial-contact-uv](../paper/current/UV.tex#L30094) | definition_or_hypothesis |
-| [eq:virial-maxwell-uv](../paper/current/UV.tex#L30150) | No separate equation mapping |
+| [eq:virial-maxwell-uv](../paper/current/UV.tex#L30150) | partial |
 | [eq:virial-soft-cusp-uv](../paper/current/UV.tex#L30181) | No separate equation mapping |
-| [eq:fix-entire-contact-uv](../paper/current/UV.tex#L30229) | No separate equation mapping |
+| [eq:fix-entire-contact-uv](../paper/current/UV.tex#L30229) | partial |
 | [eq:rest-five-coordinates-uv](../paper/current/UV.tex#L30263) | verified |
 | [eq:fix-fock-current-uv](../paper/current/UV.tex#L30298) | definition_or_hypothesis |
 | [eq:fix-fock-HS-uv](../paper/current/UV.tex#L30335) | No separate equation mapping |

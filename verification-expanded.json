@@ -6217,5 +6217,20 @@
       "UV.PhotonBand.no_uniform_gap"
     ],
     "scope": "For a nonnegative squared-energy measure with the two Maxwell comparisons at every positive squared frequency, monotone convergence proves both total-weight bounds without assuming finite mass. The exceptional weight bound has the unnormalized factor 6δ/(1−δ²). At δ < 1/73 the spectral weight below 2k² is positive, excluding a uniform gap along soft modes. The stationary subsequences, reflection positivity, spectral representation and comparison estimates for the actual neutral slabs remain open."
+  },
+  "prop:ward-normal-graphs-uv": {
+    "status": "partial",
+    "scope": "Proves the sharp Gaussian bound for every marked interval and unit polarization, including differentiation of the orbital numerator. For each placement with j insertions, c contacts and the prescribed number of marks, bounds the absolute charged momentum and simplex integrals uniformly in translations by a constant times t^(j+c−2) times the mark norms. The interpolated proper-time cost is finite for j+c ≥ 2 with the two-record heat weight. After endpoint cancellation the actual rank-four shell square is integrable on all independent chords with arbitrary measurable tree routing. The covariant diagonal gauge replacement, production of all placements and spin factors from the action, open-chain source construction, and soft photon pole proof remain open.",
+    "lean": [
+      "UV.PairPlane.marked_gaussian",
+      "UV.PairPlane.weight_mass",
+      "UV.PairPlane.term_bound",
+      "UV.PairPlane.simplex_bound",
+      "UV.PairPlane.W_le",
+      "UV.PairPlane.root_time",
+      "UV.PairPlane.edge_cancel",
+      "UV.PairPlane.edge_int",
+      "UV.PairPlane.chord_tree_int"
+    ]
   }
 }

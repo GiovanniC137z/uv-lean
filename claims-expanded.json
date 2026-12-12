@@ -6218,10 +6218,20 @@
       "title_tex": "Convergence of complete normal heat vertices",
       "source_line": 27379,
       "statement_tex": "For the representation \\eqref{eq:upgrade-shell-pair-dirac-uv},\neach source-dependent Euclidean graph assembled from complete\ncharged heat vertices admits an absolutely integrable rooted\nrepresentation at every fixed electromagnetic order. The bound\ncovers simultaneous short durations and independent hard photon\nmomenta. The transverse photon has a massless perturbative pole.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.PairPlane.marked_gaussian",
+        "UV.PairPlane.weight_mass",
+        "UV.PairPlane.term_bound",
+        "UV.PairPlane.simplex_bound",
+        "UV.PairPlane.W_le",
+        "UV.PairPlane.root_time",
+        "UV.PairPlane.edge_cancel",
+        "UV.PairPlane.edge_int",
+        "UV.PairPlane.chord_tree_int"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "Proves the sharp Gaussian bound for every marked interval and unit polarization, including differentiation of the orbital numerator. For each placement with j insertions, c contacts and the prescribed number of marks, bounds the absolute charged momentum and simplex integrals uniformly in translations by a constant times t^(j+c−2) times the mark norms. The interpolated proper-time cost is finite for j+c ≥ 2 with the two-record heat weight. After endpoint cancellation the actual rank-four shell square is integrable on all independent chords with arbitrary measurable tree routing. The covariant diagonal gauge replacement, production of all placements and spin factors from the action, open-chain source construction, and soft photon pole proof remain open.",
       "statement_change": "new"
     },
     {
@@ -17922,12 +17932,65 @@
       ]
     },
     {
+      "label": "eq:upgrade-shell-pair-log-uv",
+      "source_line": 27220,
+      "status": "verified",
+      "scope": "For two independent projected normalized ball records, the angular J₀ average equals the squared radial characteristic, and the Gaussian Fourier transform gives W(t) for t > 0. The coincidence set is null. At x > 0 the Schläfli rescaling and two absolutely integrable product kernels identify the expected K₀ with both the proper-time integral and the Stieltjes integral. Coordinates use an orthonormal splitting with n = d+3 and any positive L.",
+      "lean": [
+        "UV.PairPlane.projection",
+        "UV.PairPlane.wave_pair",
+        "UV.PairPlane.directional_J0",
+        "UV.PairPlane.J0_pair",
+        "UV.PairPlane.W_laplace",
+        "UV.PairPlane.sep_pos_ae",
+        "UV.PairPlane.K0_rescale",
+        "UV.PairPlane.spectral_int",
+        "UV.PairPlane.green_int",
+        "UV.PairPlane.K0_int",
+        "UV.PairPlane.K0_pair",
+        "UV.PairPlane.proper_eq",
+        "UV.PairPlane.K0_Stieltjes"
+      ]
+    },
+    {
       "label": "eq:upgrade-shell-pair-dirac-uv",
       "source_line": 27247,
       "status": "definition_or_hypothesis",
       "scope": "The polar kinetic operator is the constitutive choice of the paired-record comparison.",
       "lean": [],
       "section_sha256": "588cb5e876da5504b937092581338159cf23d08ff984ec4c37c8a89635f7526d"
+    },
+    {
+      "label": "eq:upgrade-shell-pair-cut-uv",
+      "source_line": 27330,
+      "status": "verified",
+      "scope": "Starting with the stated scalar polarization before the common external shell factors, the upper Euclidean boundary at −S+iε gives the exact integral over the two threshold roots for m,L > 0 and S > 4m². The proof controls the parameter integral and excludes the two exceptional roots almost everywhere. The result lies strictly between zero and the unit Dirac density. No physical inclusive-channel identification is assumed.",
+      "lean": [
+        "UV.PairPlane.PhiC_real",
+        "UV.PairPlane.shift_eq",
+        "UV.PairPlane.current_int",
+        "UV.PairPlane.rim_limit",
+        "UV.PairPlane.absorption",
+        "UV.PairPlane.J0_lt_one",
+        "UV.PairPlane.b_lt_one",
+        "UV.PairPlane.rho_strict"
+      ]
+    },
+    {
+      "label": "eq:upgrade-paired-root-bound-uv",
+      "source_line": 27453,
+      "status": "partial",
+      "scope": "The sharp bound holds for each marked Gaussian placement on the full time simplex. The positive-time cost and interpolation integral are finite for N = j+c ≥ 2. A derivation and summation of these placements with the spin traces, shell multipliers and contact coefficients of the complete heat vertex are still required.",
+      "lean": [
+        "UV.PairPlane.marked_gaussian",
+        "UV.PairPlane.scale_simplex",
+        "UV.PairPlane.weight_mass",
+        "UV.PairPlane.term_bound",
+        "UV.PairPlane.momentum_bound",
+        "UV.PairPlane.simplex_bound",
+        "UV.PairPlane.cost_int",
+        "UV.PairPlane.root_time"
+      ]
     },
     {
       "label": "eq:ward-bw-deriv-uv",
@@ -17972,6 +18035,19 @@
         "UV.PauliCut.sachs_bound",
         "UV.PauliCut.pauli_minimum",
         "UV.PauliCut.unit_dirac_at_forty"
+      ]
+    },
+    {
+      "label": "eq:next-pauli-heat-uv",
+      "source_line": 27998,
+      "status": "partial",
+      "scope": "The spin trace of the completed quadratic expression equals tr(P²) for the stated Pauli coupling. The two-record limit gives the exact positive coefficient C_b in W(t)/t. The local operator heat expansion and its remainder for the specified background are still required to conclude the full response formula.",
+      "lean": [
+        "UV.PairPlane.bivector",
+        "UV.PairPlane.pauli_contraction",
+        "UV.PairPlane.pauli_trace",
+        "UV.PairPlane.W_limit",
+        "UV.PairPlane.mass_pos"
       ]
     },
     {
@@ -18218,6 +18294,29 @@
       "scope": "The quadratic midpoint contact with the displayed derivative corrections is introduced here by definition.",
       "lean": [],
       "section_sha256": "b30838438d895aef70b76c493b4d28123f7dc94fc72dc724207ebe80065dc2ba"
+    },
+    {
+      "label": "eq:virial-maxwell-uv",
+      "source_line": 29934,
+      "status": "partial",
+      "scope": "The scaled bubble integral gives 13/18, the moving-scale chord integral gives −1/9, and their combination has the stated normalization. Derivation of the two integrands from the shifted vertices and control of the Taylor remainders are still needed for the full limit.",
+      "lean": [
+        "UV.PairPlane.bubble_mass",
+        "UV.PairPlane.virial_248",
+        "UV.PairPlane.combination"
+      ]
+    },
+    {
+      "label": "eq:fix-entire-contact-uv",
+      "source_line": 30013,
+      "status": "partial",
+      "scope": "The contact substitution, its change of radial variables and the exact constant for the repaired radial expression are checked. The higher-order remainder and second-order expansion for the complete polarization have not been proved.",
+      "lean": [
+        "UV.PairPlane.replacement",
+        "UV.PairPlane.rest_int",
+        "UV.PairPlane.scale_contact",
+        "UV.PairPlane.contact_constant"
+      ]
     },
     {
       "label": "eq:rest-five-coordinates-uv",
