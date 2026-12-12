@@ -128,6 +128,22 @@ def reviewed_archive_equation(label, digest, sections, archived):
             "archive_section_sha256": digest}
 
 
+def input_rows(data, positions, sections, proofs, archived):
+    """Explicit inputs have no proof credit. Pin each to its own reviewed context."""
+    for label, note in data.items():
+        if label in proofs or label not in positions:
+            raise SystemExit(f"Unknown or already mapped input: {label}")
+        prior = archived.get(label)
+        if prior and (prior["classification"] != "definition_or_hypothesis"
+                      or prior.get("external_dependency")):
+            raise SystemExit(f"Cannot demote an archived finding to an input: {label}")
+        if (set(note) != {"section_sha256", "scope"} or not note["scope"].strip()
+                or not note["section_sha256"] or note["section_sha256"] != sections.get(label)):
+            raise SystemExit(f"Review the changed input and its section: {label}")
+        yield {"label": label, "source_line": positions[label], "status": "definition_or_hypothesis",
+               "scope": note["scope"], "lean": [], "section_sha256": note["section_sha256"]}
+
+
 def equation_checks(source, names):
     """Track checked mathematical statements anchored at exact source equations."""
     notes = json.loads((ROOT / "verification-equations.json").read_text())
@@ -158,6 +174,11 @@ def equation_checks(source, names):
         if not refs or refs - names:
             raise SystemExit(f"Missing or unknown Lean equation evidence: {label}")
         checks.append({"label": label, "source_line": positions[label], **note})
+    inputs = json.loads((ROOT / "verification-inputs.json").read_text())
+    original = json.loads((ROOT / "equation-coverage.json").read_text())
+    current = (ROOT / "paper/current/UV.tex").read_text()
+    checks.extend(input_rows(inputs, positions, equation_section_hashes(current), notes,
+                             {r["label"]: r for r in original["equations"]}))
     return sorted(checks, key=lambda c: c["source_line"])
 
 
@@ -359,13 +380,14 @@ def current_index(expanded):
     lines = [
         "# Current manuscript source index", "",
         f"The uploaded [UV.tex](../{filename}) has SHA-256 `{CURRENT_SHA}`.", "",
-        f"All {len(claims)} named environments and all {len(equations)} labeled equation displays "
+        f"All {len(claims)} named environments and all {len(equations)} equation labels "
         "match their complete TeX environments in the pinned expanded edition byte for byte. "
         "The links below locate the statements in the current upload. The proof inventories "
         "describe the precise Lean scope and hypotheses. The source comparison checks neither "
         "the surrounding prose nor changes in the meaning of external definitions.", "",
     ]
-    lines += ["## Named environments", "", "[Proofs, assumptions and open work](claims-expanded.md)", "",
+    lines += ["[Individual unnumbered displays and their review status](displays-expanded.md)", "",
+              "## Named environments", "", "[Proofs, assumptions and open work](claims-expanded.md)", "",
               "| Current manuscript | Inventory status |", "| --- | --- |"]
     for claim in claims:
         label = claim["label"]
@@ -375,11 +397,11 @@ def current_index(expanded):
     shared = {row["label"] for row in archived_ledger["equations"]} & equations
     matching = {label for label in shared if archived[label][1] == current[label][1]}
     lines += ["", "## Labeled equations", "",
-              f"{len(checks)} of {len(equations)} displays have an individual mapping, including "
+              f"{len(checks)} of {len(equations)} labels have an individual mapping, including "
               f"{sum(c['status'] == 'verified' for c in checks)} verified, "
               f"{sum(c['status'] == 'partial' for c in checks)} partial, and "
               f"{sum(c['status'] == 'definition_or_hypothesis' for c in checks)} definitions or hypotheses. "
-              "The remaining displays include definitions, hypotheses and consequences that may "
+              "Unmapped labels may denote definitions, hypotheses or consequences that "
               "also appear in a named result. Each row links to the original display.", "",
               f"The archived equation ledger shares {len(shared)} labels with this edition. "
               f"Of these, {len(matching)} complete display environments match byte for byte and "
@@ -406,7 +428,10 @@ def main():
     data = extract()
     expanded = extract("paper/expanded/UV.tex", EXPANDED_SHA, "verification-expanded.json",
                        baseline={c["label"]: c for c in data["claims"]})
+    import current_displays
+    display_index = current_displays.check(expanded)
     files = {
+        ROOT / "docs" / "displays-expanded.md": current_displays.markdown(display_index),
         ROOT / "docs" / "current-source.md": current_index(expanded),
         ROOT / "claims.json": json.dumps(data, indent=2, ensure_ascii=False) + "\n",
         ROOT / "docs" / "claims.md": markdown(data),

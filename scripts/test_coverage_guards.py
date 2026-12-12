@@ -16,6 +16,7 @@ from unittest.mock import patch
 import audit
 import claims
 import completeness
+import current_displays
 import displays
 import equations
 
@@ -138,6 +139,8 @@ class CoverageGuards(unittest.TestCase):
               patch.object(completeness, "extract", side_effect=[
                   {"claims": [given]}, {"claims": [original, given], "equation_checks": []}]),
               patch.object(completeness, "current_index"),
+              patch.object(completeness, "check_current_displays", return_value=[
+                  {"id": "unnumbered-001", "status": "unreviewed"}]),
               patch.object(completeness, "current_anchors", return_value={}),
               patch.object(completeness, "check_equations", return_value={"equations": [], "adjacent_findings": []}),
               patch.object(completeness, "check_displays", return_value={"displays": []}),
@@ -152,6 +155,26 @@ class CoverageGuards(unittest.TestCase):
         self.assertFalse(verdicts["all_proved_as_stated"])
         self.assertEqual(verdicts["disproved"], ["prop:example"])
         self.assertEqual(report["unresolved"]["expanded_named_results"], ["prop:example"])
+
+        self.assertEqual(report["unresolved"]["expanded_displays_unreviewed"], ["unnumbered-001"])
+
+    def test_input_is_context_bound_and_cannot_replace_proof(self):
+        item = {"eq:x": {"section_sha256": "hash", "scope": "Definition"}}
+        for digest, proofs, prior in [
+            ("other", {}, {}), ("hash", item, {}),
+            ("hash", {}, {"eq:x": {"classification": "covered"}})
+        ]:
+            with self.assertRaises(SystemExit):
+                list(claims.input_rows(item, {"eq:x": 1}, {"eq:x": digest}, proofs, prior))
+
+    def test_display_needs_individual_evidence(self):
+        row = {"id": "d", "tex": "x", "environment": "display", "line_range": [2, 4]}
+        self.assertEqual(current_displays.review(row, None, {}, {}, {}, set())["status"], "unreviewed")
+        for note in [{"archive_id": "p"}, {"conclusion_of": "t", "scope": "Conclusion"},
+                     {"status": "verified", "lean": [], "scope": "Empty"}]:
+            with self.assertRaises(SystemExit):
+                current_displays.review(row, note, {"p": {"tex": "y"}}, {"t": {"status": "partial"}},
+                                        {}, set())
 
     def test_notes_cannot_override_original_environment_kind(self):
         target = next(c["label"] for c in claims.extract()["claims"] if c["kind"] == "theorem")

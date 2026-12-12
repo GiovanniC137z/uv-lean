@@ -11,6 +11,7 @@ import json
 from claims import EXPANDED_SHA, current_anchors, current_index, extract, ROOT
 from equations import check as check_equations
 from displays import check as check_displays
+from current_displays import check as check_current_displays
 
 
 def named_verdicts(rows):
@@ -51,6 +52,15 @@ def main():
         expanded = extract("paper/expanded/UV.tex", EXPANDED_SHA, "verification-expanded.json",
                            baseline={row["label"]: row for row in named["claims"]})
         current_index(expanded)  # Check the current upload against the pinned expanded statements.
+        rows = check_current_displays(expanded, displays)
+        for status in ("unreviewed", "external_dependency", "partial", "gap", "false_or_needs_correction"):
+            pending = [r["id"] for r in rows if r["status"] == status]
+            if pending:
+                open_items["expanded_displays_" + status] = pending
+        if any(r["status"] not in {"verified", "definition_or_hypothesis", "unreviewed",
+                                   "external_dependency", "partial", "gap", "false_or_needs_correction"}
+               for r in rows):
+            raise SystemExit("Unrecognized expanded display verdict")
         current_results = named_verdicts(expanded["claims"])
         verdicts["expanded"] = current_results
         open_items["expanded_named_results"] = current_results["awaiting_verdict"] + current_results["disproved"]

@@ -1,0 +1,490 @@
+{
+  "eq:uvpeA-curvature": {
+    "scope": "Prescribed scalar curvature action on the sector-plane pullback and its curvature convention.",
+    "section_sha256": "78967f9c7cdf44fb29de12889b55068e3fbe7eefbf39cbfb529a4fb04b9e2dc5"
+  },
+  "eq:bernstein": {
+    "scope": "The finite positive representing measure and its Laplace representation are source assumptions. No existence theorem for a measure from an arbitrary prescribed profile is claimed.",
+    "section_sha256": "78967f9c7cdf44fb29de12889b55068e3fbe7eefbf39cbfb529a4fb04b9e2dc5"
+  },
+  "eq:covariance-intro": {
+    "scope": "Definition of the selected Euclidean covariance; the later line theorems additionally retain its no-atom and moment assumptions.",
+    "section_sha256": "990c985e867d28e08abb50cc0f1fef88fe4a5e01c525f00b6b8d05b2322a28c2"
+  },
+  "eq:uvpeP-word": {
+    "scope": "Strict weighted row contraction is a hypothesis on the word-by-word comparison at each geometry.",
+    "section_sha256": "f01aa21882668e36ecf0aa675bc86083b40ac217fc3807c774e2c6fc635a771d"
+  },
+  "eq:uvpeA-raw": {
+    "scope": "Defines the directed assembly of the locked reference action using its oriented unit carrier.",
+    "section_sha256": "21706eb38ad34b115a64a7da1f2212379fb7839400afe63bbaeba75649bb4d2f"
+  },
+  "eq:uvpeP-raw-euclidean": {
+    "scope": "Specifies the raw local Euclidean reference action in the chosen canonical normalization.",
+    "section_sha256": "21706eb38ad34b115a64a7da1f2212379fb7839400afe63bbaeba75649bb4d2f"
+  },
+  "eq:uvpeA-test": {
+    "scope": "Comparison rule prescribing the free internal-line covariance at positive width.",
+    "section_sha256": "21706eb38ad34b115a64a7da1f2212379fb7839400afe63bbaeba75649bb4d2f"
+  },
+  "eq:uvpeW-hops": {
+    "scope": "The oriented covariant translation and hopping difference are the definitions of this charged model.",
+    "section_sha256": "974b61c5b3de784305c00e71a522d84a144fb332c8bc4ca6de1d71fe49380f5b"
+  },
+  "eq:g5M-parent": {
+    "scope": "The auxiliary charged fields and their multipliers specify the parent action on the transverse chart.",
+    "section_sha256": "cb640bc51b77beb3659d3d85cac29bd5d3ff27c203c8ebaa61275aab66aa592f"
+  },
+  "eq:g5M-HSmarks": {
+    "scope": "Regulator-independent Hilbert–Schmidt and diagonal bounds are explicit assumptions for the marked expansion.",
+    "section_sha256": "d8d24340ba0268d978715f893ca9e844f35f287f8c010681b8fda46d32b6d310"
+  },
+  "eq:g5M-sewing": {
+    "scope": "The weighted transverse covariance summability condition is imposed for sewing.",
+    "section_sha256": "d8d24340ba0268d978715f893ca9e844f35f287f8c010681b8fda46d32b6d310"
+  },
+  "eq:g5F-budget": {
+    "scope": "Definition of the field-strength contraction budget on the transverse mode space.",
+    "section_sha256": "2412178b121a7af562d1274f33617e5fb5f426e55844cb8518f42f86c6c5d465"
+  },
+  "eq:uvfinal-offset-labels": {
+    "scope": "Component and offset conventions for a fixed sector label and its comparison graph.",
+    "section_sha256": "f41d4751b6806b489eb7756e0d568f60c9f069b513720bbbdea3f2e85658579c"
+  },
+  "eq:intrinsic-momentum": {
+    "scope": "Intrinsic four-momentum and slash conventions are definitions. The related pullback momentum phase is verified; no Clifford representation is derived from these conventions.",
+    "section_sha256": "4b55e93aeb81cfc72b27a6191d139eb6281b157e76623a996d825466f2c7765c"
+  },
+  "eq:fw-dyson-direction": {
+    "scope": "Prescription for the two ordered evolutions with their respective signed direction of integration.",
+    "section_sha256": "e57a0dadff829e45969cc84ef1c6fb2da02c39c7d5393a6e0f533f3f6316d0de"
+  },
+  "eq:fw-mixed-boundary-amplitudes": {
+    "scope": "Specifies the two boundary matrix elements with the stated assignments of initial and final slots.",
+    "section_sha256": "eb8b7805cb0954a92dff84791206d9f58e1537607874556788cdfe05be425fca"
+  },
+  "eq:fw-creation-slots": {
+    "scope": "The creation slots specialize the boundary assignments by setting the empty incoming slots to the vacuum.",
+    "section_sha256": "eb8b7805cb0954a92dff84791206d9f58e1537607874556788cdfe05be425fca"
+  },
+  "eq:plane-projector": {
+    "scope": "The discrete-label contraction rule and block-diagonal covariance are declared source conventions, not a consequence of coincident geometric images.",
+    "section_sha256": "4d57e620c8c096a3ea64d5852383497d37d07a765bb3c80141bf5eb7e30a2937"
+  },
+  "eq:ccr": {
+    "scope": "The equal-time distributional canonical commutator is imposed as a quantization convention. No Hilbert-space operator-valued distribution realization is supplied.",
+    "section_sha256": "4d57e620c8c096a3ea64d5852383497d37d07a765bb3c80141bf5eb7e30a2937"
+  },
+  "eq:vector-ccr": {
+    "scope": "The vector commutator is the declared fixed-carrier version of the canonical convention. The distributional commutator algebra has no separate Lean realization.",
+    "section_sha256": "4d57e620c8c096a3ea64d5852383497d37d07a765bb3c80141bf5eb7e30a2937"
+  },
+  "eq:final-integration-ledger": {
+    "scope": "Definitions of the integration densities, spatial surface and coefficient pairing on one Euclidean sector plane.",
+    "section_sha256": "da72c993aebca58151a0af0c3937034c716b71e7bd33c6e4b46d2821e5227828"
+  },
+  "eq:physical-source-carrier": {
+    "scope": "Representation and branch signs define the physical source unit. These are source normalization data.",
+    "section_sha256": "da72c993aebca58151a0af0c3937034c716b71e7bd33c6e4b46d2821e5227828"
+  },
+  "eq:external-binder": {
+    "scope": "The finite product of discrete support-label Kronecker factors is an imposed external-sector restriction.",
+    "section_sha256": "da72c993aebca58151a0af0c3937034c716b71e7bd33c6e4b46d2821e5227828"
+  },
+  "eq:virtual-edge-depths": {
+    "scope": "Positive line depths and their physical-unit conversion are model input data; graph convergence consumes them as positive parameters.",
+    "section_sha256": "7058c861b907b90b2bfd122ab0a3d75fc7bc8d4c19954f543e52038d62af7c66"
+  },
+  "eq:depth-isomorphism-covariance": {
+    "scope": "Depth invariance under specified graph isomorphisms is an assignment requirement, not an automatically proved property of arbitrary assignments.",
+    "section_sha256": "7058c861b907b90b2bfd122ab0a3d75fc7bc8d4c19954f543e52038d62af7c66"
+  },
+  "eq:depth-pairing-covariance": {
+    "scope": "Depth matching under the specified representation pairing is a source assumption.",
+    "section_sha256": "7058c861b907b90b2bfd122ab0a3d75fc7bc8d4c19954f543e52038d62af7c66"
+  },
+  "eq:positive-operator": {
+    "scope": "The nonnegative background operator and spectral-domain heat functional calculus are declared. The displayed differential operator is not constructed from an arbitrary background in Lean.",
+    "section_sha256": "b61393abe636f52f3f10a5e19328a5b75554eb863dc43e0e62e74c0079c5cb1a"
+  },
+  "eq:update-forward-transfer": {
+    "scope": "Definition by spectral calculus of the shifted square root and its forward transfer at fixed positive radius.",
+    "section_sha256": "60f97b76ed1ed4f543096805329d68ff981ac560a2a7e7e1c47c0022265f9aaf"
+  },
+  "eq:graded-carrier-source-algebra": {
+    "scope": "The completed graded coefficient algebra is a declared common setting. Concrete paired coefficient models and admissible completions are used later; no universal completed tensor product existence statement is claimed.",
+    "section_sha256": "9a234a3499b11acb896736bafe52579733736912fa4f5535a562b122bbfa2bb7"
+  },
+  "eq:routing": {
+    "scope": "Affine routing and full column rank are graph hypotheses. The needed invertible row selection is derived rather than assumed.",
+    "section_sha256": "17ccf160712faae5e35a5a6058715e9e5451eea5874ebcbd5512be85ed3f10b6"
+  },
+  "eq:numerator-bound": {
+    "scope": "The complete numerator polynomial envelope is assumed and transported through routing; it is not proved for unspecified completed-action vertices.",
+    "section_sha256": "17ccf160712faae5e35a5a6058715e9e5451eea5874ebcbd5512be85ed3f10b6"
+  },
+  "eq:IR-envelope": {
+    "scope": "The line Schwinger representation is input data. Later graph proofs integrate its actual envelope rather than supposing an arbitrary denominator has one.",
+    "section_sha256": "17ccf160712faae5e35a5a6058715e9e5451eea5874ebcbd5512be85ed3f10b6"
+  },
+  "eq:IR-conditions": {
+    "scope": "The finite mass and bounded small-alpha envelope are the source infrared hypotheses; no general infrared theorem is asserted.",
+    "section_sha256": "17ccf160712faae5e35a5a6058715e9e5451eea5874ebcbd5512be85ed3f10b6"
+  },
+  "eq:graph-majorant": {
+    "scope": "Definition of the complete Fourier-normalized absolute graph comparison. The equality with its joint Schwinger representation is separately proved.",
+    "section_sha256": "17ccf160712faae5e35a5a6058715e9e5451eea5874ebcbd5512be85ed3f10b6"
+  },
+  "eq:inverse-moment": {
+    "scope": "This exact positive-time moment is defined as an extended nonnegative integral, so divergence is not silently converted to zero.",
+    "section_sha256": "09b33e0aac4aa1af83c88f6fa089e0108c4f676d34c435a9b61ea7b62844175c"
+  },
+  "eq:conservative-moment": {
+    "scope": "This is the stronger traditional premise, not the hypothesis used by the endpoint theorem. The new literal logarithmic law proves that requiring any strictly higher moment loses valid endpoint examples. The truncated-moment-to-full-moment tail estimate is not separately packaged.",
+    "section_sha256": "09b33e0aac4aa1af83c88f6fa089e0108c4f676d34c435a9b61ea7b62844175c"
+  },
+  "eq:width-matrix": {
+    "scope": "The positive weights and weighted Gram matrix are definitions. The residual Gram infrastructure is related, but not a proof of the subsequent weighted least-squares formula.",
+    "section_sha256": "09b33e0aac4aa1af83c88f6fa089e0108c4f676d34c435a9b61ea7b62844175c"
+  },
+  "eq:optimized-selected-factor": {
+    "scope": "Definition of the selected massive or massless Laplace covariance, with positive line scale and nonnegative mass.",
+    "section_sha256": "92ab646a488e6f0352b9097f121ad49b04e0ae8fe076505dc93b7f19aceadabc"
+  },
+  "eq:anisotropic-complete-envelope": {
+    "scope": "The finite anisotropic bound on the complete integrand is the hypothesis consumed by the selected-line theorem. It is not derived for unspecified vertices or unselected factors.",
+    "section_sha256": "92ab646a488e6f0352b9097f121ad49b04e0ae8fe076505dc93b7f19aceadabc"
+  },
+  "eq:optimized-moment-budget": {
+    "scope": "The no-atom condition and highest line-specific moment are assumptions. Lower moments are proved finite from finite mass and this highest moment.",
+    "section_sha256": "92ab646a488e6f0352b9097f121ad49b04e0ae8fe076505dc93b7f19aceadabc"
+  },
+  "eq:update-joint-graph-integral": {
+    "scope": "Defines the joint integral of the common parameter law with the selected conditional graph integrand.",
+    "section_sha256": "7d34069829a4cf11c607b87ae83cb1f44e0b05a191e37a07f2a189baf8987310"
+  },
+  "eq:update-joint-moment-budget": {
+    "scope": "Defines the line budget and graph comparison cost. Its finiteness is the separate condition used in the theorem.",
+    "section_sha256": "7d34069829a4cf11c607b87ae83cb1f44e0b05a191e37a07f2a189baf8987310"
+  },
+  "eq:update-selector-law": {
+    "scope": "The positive selector coefficients define the depth law and its normalization.",
+    "section_sha256": "e67d3447aca498699897acfda3a9109a36a063316fe9451e355a5b0651978c46"
+  },
+  "eq:vertex-quadratic-budget": {
+    "scope": "The complete numerator quadratic-growth budget is an input hypothesis, never a property inferred for arbitrary completed vertices.",
+    "section_sha256": "a09a3eda26deaa3c8ed38aa87d9abc16f02809f187afc282da96e6cd72039d08"
+  },
+  "eq:signed-linear-coercivity": {
+    "scope": "Strict positivity of the signed unit-sphere residual is the linear-route premise. Its uniform positive margin and the neighboring explicit sufficient basis certificate are proved.",
+    "section_sha256": "a09a3eda26deaa3c8ed38aa87d9abc16f02809f187afc282da96e6cd72039d08"
+  },
+  "eq:sector-envelope": {
+    "scope": "An actual finite sector cover, Jacobian, simultaneous scale envelope and finite angular/infrared measure are the source hypotheses; the theorem does not construct them for an arbitrary graph.",
+    "section_sha256": "2cf02324c3a927fc44d00ed105f4e06a5ccbbc5125b9f50f751d4eecca1cd78f"
+  },
+  "eq:simultaneous-routing": {
+    "scope": "The lower routing bound is explicitly assumed simultaneously in all scales; it is not supplied by isolated scaling tests.",
+    "section_sha256": "2cf02324c3a927fc44d00ed105f4e06a5ccbbc5125b9f50f751d4eecca1cd78f"
+  },
+  "eq:forest-degree": {
+    "scope": "The residual degree is bookkeeping for the assumed simultaneous envelope. The required scale-power integrals and full measure-cover transfer are proved; the printed degree assignment alone constructs no sectorization.",
+    "section_sha256": "2cf02324c3a927fc44d00ed105f4e06a5ccbbc5125b9f50f751d4eecca1cd78f"
+  },
+  "eq:gap-coercivity": {
+    "scope": "The sectorwise uniform coercive inequality is a sufficient premise. Gaussian scale integrability and global full-rank signed-Gram coercivity are proved separately.",
+    "section_sha256": "2cf02324c3a927fc44d00ed105f4e06a5ccbbc5125b9f50f751d4eecca1cd78f"
+  },
+  "eq:brst-gauge": {
+    "scope": "These are the declared gauge-field and ghost transformations. The abstract ClosedBRST structure assumes nilpotence and does not verify the specific Lie/Grassmann formulas.",
+    "section_sha256": "1eb992de04d6dba615c840f0b14404c84bec0d7d14dc99aafbced139db97381d"
+  },
+  "eq:brst-doublet": {
+    "scope": "The nonminimal doublet and background inertness are transformation data. The new gauge-fermion expansion consumes these laws explicitly.",
+    "section_sha256": "1eb992de04d6dba615c840f0b14404c84bec0d7d14dc99aafbced139db97381d"
+  },
+  "eq:background-transform": {
+    "scope": "Background and fluctuation transformation laws are definitions. The adjacent conjugation covariance of the differential operator and its functional calculus is not constructed in this formalization.",
+    "section_sha256": "1eb992de04d6dba615c840f0b14404c84bec0d7d14dc99aafbced139db97381d"
+  },
+  "eq:covariant-H-action": {
+    "scope": "This source display explicitly defines an admitted formal action/source template, so it is not counted as a proved existence theorem. The actual unbounded-domain action is invariant under admitted unitary conjugation, with domains and integrability transported. Its flat curvature contraction, Hessian and two-sided transverse inverse are computed for arbitrary finite coordinates; the formal power-series coefficient proof shows only H at zero field enters the quadratic term. The source defines an admitted formal action and explicitly withholds automatic higher-vertex UV estimates; those are not inferred here. The quadratic formal coefficient theorem now permits any noncommutative coefficient semiring and keeps the left-curvature, kernel and right-curvature factors in their original order.",
+    "section_sha256": "2cae9d032aa671c40d4cc9e6386aa3f0fcaaf907d5d803c15f56760555abc2d5"
+  },
+  "eq:hyper-gauge-fermion": {
+    "scope": "Definition of the source gauge-fixing fermion with fixed real parameter and background-inert multiplier.",
+    "section_sha256": "2cae9d032aa671c40d4cc9e6386aa3f0fcaaf907d5d803c15f56760555abc2d5"
+  },
+  "eq:update-schur-data": {
+    "scope": "Defines the Schur complement and effective readout for the finite positive block.",
+    "section_sha256": "c86859bc46eb0dc9c5cb8e5be49ce6a4ef9192278b612772798ccc425aeb8f37"
+  },
+  "eq:antibracket": {
+    "scope": "The right/left derivative convention defines the canonical bracket, with a weak continuum integral realization used in the conditional ST proof.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:final-labelled-source-map": {
+    "scope": "Defines the field relabeling and the ordered dual source and antifield pullback with the same density.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:physical-L-source-functional": {
+    "scope": "This source display explicitly defines an admitted formal action/source template, so it is not counted as a proved existence theorem. This display defines an admitted Lorentzian functional and its nonzero-body/logarithm prescription, rather than claiming existence of a path measure. Actual compatible expectation of the exponential, source-first insertions, chosen branch logarithm and Legendre consequences are proved. Full physical conjugation is the source graded anti-involution with its Koszul sign, not an ordinary StarRing on arbitrary Grassmann elements. Measure/contour/normalization compatibility and analytic or formal completion remain precisely the declared physical input.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:physical-connected-source-rule": {
+    "scope": "Physical connected normalization and mean-field source convention are definitions. The branch-admitted logarithm and its central -i reality are separate from the Euclidean convention.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:physical-L-Legendre": {
+    "scope": "Definition of the Lorentzian physical-source Legendre transform. It must not be identified with the separately normalized Euclidean transform without proof.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:Z-functional": {
+    "scope": "The conditional functional construction uses an admitted expectation and convergent exponential on the source common domain. It does not construct a nonperturbative path-integral measure.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:Legendre": {
+    "scope": "Euclidean connected and Legendre conventions define the effective action. Its actual weak functional variations are derived under the admitted functional calculus assumptions.",
+    "section_sha256": "317e4a86dd328159386eaec73ae81fe67042d161f24920a85da6f9b505f79972"
+  },
+  "eq:Ward-generator": {
+    "scope": "This is the definition of the background variation generator, including background, quantum fields and dual antifields. A continuum realization of this specific generator remains absent.",
+    "section_sha256": "cc94a73bede7780ea75c2e9259c03e4134a4300781a47e23079485709732ddc3"
+  },
+  "eq:extended-ST": {
+    "scope": "The source explicitly assumes the extended completed-functional identity with the gauge-parameter doublet. It is not a conclusion of the ordinary ST theorem.",
+    "section_sha256": "0d35957eb778d5740e9b910907ba60cff4aa397490c86070a1975198b95269f3"
+  },
+  "eq:exponential-moment": {
+    "scope": "Explicit positive exponential-moment hypothesis. The local graph theorem uses this premise; it is not asserted for arbitrary completely monotone laws.",
+    "section_sha256": "5568966e18e9d2b9a0034680ec69a13e920a3d4f07eb7fe51d54fba71de4cd1f"
+  },
+  "eq:directed-kinetic-invariant": {
+    "scope": "Definition of the finite directed kinetic invariant and orientation signs.",
+    "section_sha256": "5568966e18e9d2b9a0034680ec69a13e920a3d4f07eb7fe51d54fba71de4cd1f"
+  },
+  "eq:complex-majorant": {
+    "scope": "Source common-null-set L1 majorant hypothesis; the actual holomorphy, integral exchange and derivative consequences are proved from it.",
+    "section_sha256": "0b59447cc3766c17e8eeb5d39e029c5a0268ac1b98612307bc6c1f786ae4c657"
+  },
+  "eq:analytic-function-directed-interface": {
+    "scope": "Definition of directed transport and of its boundary coefficient when a declared sheet limit exists. It makes no automatic physical boundary-existence assertion.",
+    "section_sha256": "0b59447cc3766c17e8eeb5d39e029c5a0268ac1b98612307bc6c1f786ae4c657"
+  },
+  "eq:OS": {
+    "scope": "Reflection positivity is the declared condition on a completed observable algebra; the heat counterexample is proved, not a reconstruction of a physical completion.",
+    "section_sha256": "98df69a1589fd1d6def8b058f649339695800d236a8a23aa8b8daa797f0600f7"
+  },
+  "eq:physical-spectral": {
+    "scope": "The unsubtracted positive spectral representation is a premise, with nonnegative support and nonzero law; no such representation is inferred from auxiliary damping.",
+    "section_sha256": "2376a9fe6d5d7b88ac567870c1135d56ab65ddc74b42ab750ea1f240390440d6"
+  },
+  "eq:OS-hierarchy-growth": {
+    "scope": "Explicit completed-hierarchy regularity assumption. Adjacent finite-matrix positive/truncation counterexample is now proved; OS reconstruction and existence of such completed hierarchy remain source assumptions.",
+    "section_sha256": "2376a9fe6d5d7b88ac567870c1135d56ab65ddc74b42ab750ea1f240390440d6"
+  },
+  "eq:update-bounded-quartic": {
+    "scope": "Specifies the regulated quartic functional and transferred field.",
+    "section_sha256": "2d155f473ebb02e8d01949f4a33dbe78a0f70fad10113dde13833c1deaf5316a"
+  },
+  "eq:polish-wick-potential": {
+    "scope": "Specifies the Wick subtraction convention at the chosen depth.",
+    "section_sha256": "d39f048aa24eea5de127855db46ceed5b3a1fe857fd31f44b51c053ef0f906ab"
+  },
+  "eq:update-matrix-spectral": {
+    "scope": "The positive matrix spectral representation is a premise of the cross-covariance comparison.",
+    "section_sha256": "5f7cc90f89827361d641a93366f078103bd4f584819e69f8ff10e5d996c90f67"
+  },
+  "eq:update-cross-family": {
+    "scope": "Definition of the scalar cross profile, including its massless boundary cases.",
+    "section_sha256": "5f7cc90f89827361d641a93366f078103bd4f584819e69f8ff10e5d996c90f67"
+  },
+  "eq:update-positive-bulk": {
+    "scope": "Definition of the positive bulk comparison channel and its boundary constraint.",
+    "section_sha256": "339a6dad4c29a45738690d9df31544dcd0eb94ce6f599c3d7af20dfccb14c340"
+  },
+  "eq:full-pole": {
+    "scope": "The isolated simple Laurent pole and nonzero residue are explicit hypotheses for an admitted physical source channel; they do not assert completion existence.",
+    "section_sha256": "bf7c7d53100288c9a96d4698aab1532add0c8b60f795f56b58efcf322e0460d1"
+  },
+  "eq:LSZ-explicit-coefficient-extraction": {
+    "scope": "Definition of transport and boundary extraction for the chosen completed sheet, conditional on its admitted boundary.",
+    "section_sha256": "bf7c7d53100288c9a96d4698aab1532add0c8b60f795f56b58efcf322e0460d1"
+  },
+  "eq:LSZ-physical-directed-kernel": {
+    "scope": "Conditional oriented source/endpoint template. The manuscript explicitly does not claim it is an identical-real-scalar covariance without a completed reciprocal source matrix.",
+    "section_sha256": "bf7c7d53100288c9a96d4698aab1532add0c8b60f795f56b58efcf322e0460d1"
+  },
+  "eq:LSZ-character-reflection": {
+    "scope": "Explicit relation between independently completed character coefficients; algebraic reflection compatibility is characterized, not assumed for arbitrary completions.",
+    "section_sha256": "bf7c7d53100288c9a96d4698aab1532add0c8b60f795f56b58efcf322e0460d1"
+  },
+  "eq:Dyson-directed-inverse-function": {
+    "scope": "Definition of the total correction relative to z-m0 squared, and its directed transport; it includes tree kinetic changes by definition.",
+    "section_sha256": "bf7c7d53100288c9a96d4698aab1532add0c8b60f795f56b58efcf322e0460d1"
+  },
+  "eq:tree-versus-loop-inverse": {
+    "scope": "Alternative bookkeeping definitions for the same inverse; the cancellation relation follows from substituting these definitions, without any claim that tree modifications vanish.",
+    "section_sha256": "bf7c7d53100288c9a96d4698aab1532add0c8b60f795f56b58efcf322e0460d1"
+  },
+  "eq:sp-uv-mobile-transfer": {
+    "scope": "Specifies the Pauli–Fierz momentum fiber and kinetic square for the mobile model.",
+    "section_sha256": "dc59d14a50139e638067f3db8ee8cd20e14c8b003662f63f25e5687362323dfa"
+  },
+  "eq:closure-uv-radial-light": {
+    "scope": "Specifies the nonnegative quadratic form coupling radial motion to the transverse field.",
+    "section_sha256": "e22f2f5fcf179b9fea53fc15668d3bb24481d7a8aaeb313aad5e4ac7f50248f8"
+  },
+  "eq:cl-gauss-charge-uv": {
+    "scope": "Defines the time-local form sum with both orientations of the pair creation kernel.",
+    "section_sha256": "49379a9c776a46f8551b802bc770651e1fbb70b59d1c2bd8f437003155093ee4"
+  },
+  "eq:constitutive-bulk-test-uv": {
+    "scope": "Defines the additional spatial bulk potential sampled by the charged link.",
+    "section_sha256": "47af4c5ae87f83e5918671ca1f11c1872128fc12f8a2b1731ac82a45a23c0665"
+  },
+  "eq:monomial-interval-uv": {
+    "scope": "This specifies the interval Maxwell action and its coefficient. The normalization check and mode equations following it are separate claims.",
+    "section_sha256": "9b1313895b4138808a2f837c3e16b7d8b272b88b097de266a8fdf590406ffe79"
+  },
+  "eq:nativefull-compressed-operator-uv": {
+    "scope": "The internally averaged transverse connection and the affine charged Dirac operator are specified as the model input.",
+    "section_sha256": "e3130a1ee4073d50c462972717f6d6e037b08ef5ac41a3b24e91680d6bf5749c"
+  },
+  "eq:nativefull-three-compressions-uv": {
+    "scope": "This display specifies the charged operator with a transverse compression and two separate charged compressions.",
+    "section_sha256": "f9e2065228709bc95a59a1d5ac52b2bdf534668174425f1c3dd257af8536c124"
+  },
+  "eq:upgrade-shell-pair-dirac-uv": {
+    "scope": "The polar kinetic operator is the constitutive choice of the paired-record comparison.",
+    "section_sha256": "588cb5e876da5504b937092581338159cf23d08ff984ec4c37c8a89635f7526d"
+  },
+  "eq:positive-gauss-comparison-uv": {
+    "scope": "This fixes the positive comparison Hamiltonian and the powers of the electric insertion marker in the interaction squares.",
+    "section_sha256": "acab1b195642e8807d7f493d6b204035f69b980c69a301cf7102e9be1d0ef902"
+  },
+  "eq:null-positive-port-uv": {
+    "scope": "The positive Hermitian matrix Stieltjes representation of the polarization is the explicit hypothesis of this comparison.",
+    "section_sha256": "5f7962f030ee5bc683f2ca04c0baec6658c1a67f5a01003dd635703c4dc3e536"
+  },
+  "eq:virial-contact-uv": {
+    "scope": "The quadratic midpoint contact with the displayed derivative corrections is introduced here by definition.",
+    "section_sha256": "b30838438d895aef70b76c493b4d28123f7dc94fc72dc724207ebe80065dc2ba"
+  },
+  "eq:fix-fock-current-uv": {
+    "scope": "This defines the weighted free current on actual energy differences. No analytic property of the current is inferred from the definition alone.",
+    "section_sha256": "2538e1c58f60f61494cc98fa169af5540aa50398a080654e2900cef130948acd"
+  },
+  "eq:fix-fock-square-uv": {
+    "scope": "This prescribes the Euclidean positive quadratic density for the continuum of vector fields.",
+    "section_sha256": "d0ebf7a35f82cc639aa1c6f5321b7fd8aac08f6272a40100cefbab5ec363c6f6"
+  },
+  "eq:gcmone-exit-chain-uv": {
+    "scope": "This is the chosen finite constraint action with the given averaged step maps, multiplier pairs and endpoint coupling. Its subsequent Berezin elimination is a distinct calculation.",
+    "section_sha256": "58135f57c18ec44228087c3a1a940c7d17fc4398c8fb0b72097afd9879026a4f"
+  },
+  "eq:nextsoft-mark-uv": {
+    "scope": "Specifies the virtuality Z, shell mark h and shifted virtuality Δ as the new vertex data. Analyticity and the loop and cut identities are separate claims.",
+    "section_sha256": "2ea3477d3bcda66a81ec16c0459424013577a1ef0b54fb56c2d3b73cc7018350"
+  },
+  "eq:nextsoft-product-uv": {
+    "scope": "Chooses the two independent ball factors and their arguments for a product vertex. The following cut and strict comparisons are separate.",
+    "section_sha256": "065885705dcd2790da928a5f330d7487cee702417b65fd547cf553de4fd3ff96"
+  },
+  "eq:next-outer-repair-uv": {
+    "scope": "Defines the modified ratio and coefficient β from the specified angular mean. This display does not evaluate that mean or establish realizability.",
+    "section_sha256": "29df98532cf46abf284b150a51a0a4b7fa63c2c1bff87448d25b1801508b630a"
+  },
+  "eq:joint2-cap-uv": {
+    "scope": "Replaces the charged mark by the stated product using the bounded heat increment 1−exp(−s). No convergence conclusion is included in this definition.",
+    "section_sha256": "134d67ada90f98776b953af38f3be631361e5995871b79dc96e437bc954f9465"
+  },
+  "eq:joint2-inverse-square-uv": {
+    "scope": "Defines the rank-one perturbation, row map and positive mass square for the specified inverse construction. The lower bound and spectrum are separate propositions.",
+    "section_sha256": "35a6922692a0422d4961b05955373f4f5e0840b014363ccf6cd4e319d2fa680c"
+  },
+  "eq:joint2-native-mark-uv": {
+    "scope": "Chooses the local hyperbolic-tangent coupling as a specific nonlinear function of the measured curvature.",
+    "section_sha256": "e0a8b32654972e43d7e8f6356744bdf200fd05be718808be9a1cd30eebc63242"
+  },
+  "eq:joint2-fixed-null-uv": {
+    "scope": "Specifies the observed null component, local curvature parameter, rotation and rotated mass square for the fixed-null model.",
+    "section_sha256": "6e8148e71dd9da435fc5c81109927ba4955c92238b01ace8d6da471864b8bfad"
+  },
+  "eq:joint2-jacobi-photon-uv": {
+    "scope": "Defines the Jacobi readout and massless-plus-massive photon with free normalization Z. The resolved determinant and interacting identity have their own entries.",
+    "section_sha256": "c5cb9c4f5d067dcdec8d3083105c4c5da50c9afd7601ac90f682c7a7bd029c49"
+  },
+  "eq:next3-car-quartet-uv": {
+    "scope": "Chooses the extra quartet potential and its u average. Boundedness and invisibility in the single-pair sector are separate.",
+    "section_sha256": "fb2c4c889f3e8caaac4e8e77e3b0868e9a4137ec0247eeb9ac54a2a90546fdbb"
+  },
+  "eq:next3-dipole-uv": {
+    "scope": "Defines the pair-creation part of electric polarization, retaining the constituent energy and spatial form factors.",
+    "section_sha256": "a7e3aa0747e2ab5208fc6a71e8d19d0239e2ff51bc9d95ad767bd8cd1be10ce8"
+  },
+  "eq:next3-os-marks-uv": {
+    "scope": "Specifies the measured magnetic and massive fields in terms of the shell average and its complement.",
+    "section_sha256": "15c6754995db531700a618f5ec90047e207595d42fd48e1d5dc7278b4828fa8a"
+  },
+  "eq:next3-flight-uv": {
+    "scope": "The mass, streaming derivative and refresh generator specify the chosen transport operator. No assertion about the inverse or charged loop is included.",
+    "section_sha256": "456f3aa26eeec8d7032d4ed9eb82a0b8cf80a915a30191236684e40efc0dc2c9"
+  },
+  "eq:next3-angular-flight-uv": {
+    "scope": "Defines the angular diffusion transport operator on the unit three-sphere. Smooth density and the diagonal estimate are separate analytic claims.",
+    "section_sha256": "f233b664a98a6daa10d1a979c216e095128c4f71d5d8b9481ffde56772d477b5"
+  },
+  "eq:fourspin-berry-action-uv": {
+    "scope": "Specifies the covariant spin transport operator using the projected angular connection.",
+    "section_sha256": "9de8998953632986f2ff1582d6f449f166630f2ba695967c45cd9aa03536e502"
+  },
+  "eq:four-circulation-uv": {
+    "scope": "Chooses the circulation insertion by integrating the oriented Clifford product with the loop integral. Its adjoint and threshold action are separate.",
+    "section_sha256": "4d27d01d07b62af84a4c4a0ac347b93510f4fd27b20e703b30f5ae431fd3ebfc"
+  },
+  "eq:four-boost-long-uv": {
+    "scope": "Defines the longitudinal kinetic multiplier as a shell average of the squared readout. Its asymptotics and positivity are separate assertions.",
+    "section_sha256": "17fd41fb7f8a40226140270ea611cad7d1f51ae1336f1f08adae709a0309bcc1"
+  },
+  "eq:four-excite-angle-uv": {
+    "scope": "Defines the row, normalization and rotation angle in terms of the measured current and Z. The implementation on Fock space is a separate assertion.",
+    "section_sha256": "10c6f70fc174cb7250be699179ba197427e7427648177bf01faa5dfc53936b24"
+  },
+  "eq:fifth-half-moment-uv": {
+    "scope": "States the finite half-moment assumption on the spectral measure.",
+    "section_sha256": "4ca66dd4e999648a8d2b64acd64d9fef3a2094a7af073d441a00390f725ff287"
+  },
+  "eq:fifth-elastic-square-uv": {
+    "scope": "Specifies the shifted photon annihilator, the reference positive square and the conjugated Hamiltonian. Spectrum and domain assertions are separate.",
+    "section_sha256": "51ee013467c36de1f4697651bdf5fd63c891962002f09021e41519d8d92b18d5"
+  },
+  "eq:sixth-seam-data-uv": {
+    "scope": "Defines the two transverse seam records by Laplace-weighted integration of the signed half-time currents.",
+    "section_sha256": "d5d51e11629ecb784a55d962e273bd4b540c8990a2187a4ce061891274ae43e8"
+  },
+  "eq:scalar-amplitude": {
+    "scope": "Specified phi-four comparison convention, including tree sign, symmetry factor and channel multiplicity. No perturbative physical phi-four construction or unitarity is inferred.",
+    "section_sha256": "55ff8802483653381f779de27c866afd51c4467bae81a368fe1850ff79271b2d"
+  },
+  "eq:OQED-source-action": {
+    "scope": "Prescribed locked-sector action assembly and gauge parameter. It is not an asserted interacting measure construction or a license to cancel divergent sector coefficients.",
+    "section_sha256": "eee59f73894f2dab64bc39fbb6d2b3c9d4eec043a9f2fdc3d46fc2af6dfac4ba"
+  },
+  "eq:OQED-matched-increment": {
+    "scope": "The matched increment is defined using separately supplied completed renormalized response tensors and matching conventions; these physical response objects are not constructed by the UV estimates.",
+    "section_sha256": "6575f799f895053e87b49e3532e245aae9934aca1787f7c0c5ce538380e981d5"
+  },
+  "eq:fw-photon-only-action": {
+    "scope": "Defines the photon-only Euclidean action, including gauge fixing and ghosts.",
+    "section_sha256": "edda4bf21ec4e58e6be20105a39f14de5c1d17c28ce5bfd857655e1501f77273"
+  },
+  "eq:OQED-medium-line": {
+    "scope": "The source explicitly specifies this scalar commuting spectral realization using supplied physical-state, kinetic, and reference-line data. It is a model definition, not a derived mathematical finding or a proof of a nonequilibrium/noncommuting realization; the subsequent ultraviolet estimates retain their stated hypotheses.",
+    "section_sha256": "36affc78314aac6393802c75f410fabd17840cbaaa7159609b34537d23d8f158"
+  },
+  "eq:OQED-completed-skeleton": {
+    "scope": "The source explicitly specifies this skeleton from supplied state measure, full vertices, lines, contact terms and transition kernels. It is a definition of the completed-model object, not an existence or convergence assertion for unspecified physical data. Its separately stated measure/moment ultraviolet criteria are verified at their own labels.",
+    "section_sha256": "36affc78314aac6393802c75f410fabd17840cbaaa7159609b34537d23d8f158"
+  }
+}

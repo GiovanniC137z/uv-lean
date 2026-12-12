@@ -921,8 +921,8 @@
     ]
   },
   "eq:uv-rigid-edge-constants": {
-    "status": "partial",
-    "scope": "The actual spatial solid angle projects to the exact normalized axial measure. The closed angular factors, actual Coulomb prefactor, positive angular exponent for nonzero e and v, and the scalar emitted-energy edge coefficient are checked. Identifying the threshold with the bottom of the charged Fock Hamiltonian remains open.",
+    "status": "verified",
+    "scope": "The polarization sum and angular average give the threshold and angular weight including the resting limit. The charged lower bound and approximate ground sequence establish the bottom. The same vacuum law determines the normalized edge constant.",
     "lean": [
       "UV.ContinueRigidThreshold.normalizedAxialMeasure_probability",
       "UV.ContinueRigidThreshold.axial_energy_symmetrization",
@@ -941,7 +941,14 @@
       "UV.ContinueRigidLaw.angular_energy_factor_closed",
       "UV.ContinueRigidLaw.angular_soft_exponent_closed",
       "UV.ContinueRigidLaw.coulombEnergy_eq",
-      "UV.ContinueRigidLaw.movingCharge_density_edge"
+      "UV.ContinueRigidLaw.movingCharge_density_edge",
+      "UV.RigidFinish.Polarization.threshold",
+      "UV.RigidFinish.Polarization.sum_sq",
+      "UV.RigidFinish.Charged.bottom",
+      "UV.RigidFinish.Charged.threshold_approximate",
+      "UV.RigidFinish.Charged.spectral_bottom",
+      "UV.RigidFinish.Polarization.charged_density",
+      "UV.RigidFinish.Polarization.charged_atom"
     ]
   },
   "eq:physical-uv-retained-delta": {
@@ -990,11 +997,17 @@
     ]
   },
   "eq:uv-rigid-exact-laplace": {
-    "status": "partial",
-    "scope": "For the literal weighted spatial unit-sphere law with positive angular mass, proves the full Laplace factor of the emitted energy via an explicit normalized gamma–compound-Poisson measure. Derivation of this factor from the charged vacuum and the Hamiltonian is open.",
+    "status": "verified",
+    "scope": "Direct evaluation on the charged heat orbit gives the angular logarithm at every nonnegative time. Orbit uniqueness and Laplace uniqueness identify the vacuum law for both moving and resting charges.",
     "lean": [
       "UV.ContinueRigidLaw.laplaceTransform_angularLaw",
-      "UV.ContinueRigidLaw.probability_emittedEnergyLaw"
+      "UV.ContinueRigidLaw.probability_emittedEnergyLaw",
+      "UV.RigidFinish.Polarization.rate_eq",
+      "UV.RigidFinish.Polarization.exponent_deriv",
+      "UV.RigidFinish.Polarization.vacuum_laplace",
+      "UV.RigidFinish.Polarization.charged_orbit_unique",
+      "UV.RigidFinish.Polarization.unique_law",
+      "UV.RigidFinish.laplace_unique"
     ]
   },
   "eq:uv-relative-spectral-law": {
@@ -1225,21 +1238,24 @@
     ]
   },
   "eq:nativefull-shell-mark-uv": {
-    "status": "partial",
-    "scope": "For the actual diagonal two-state phase, obtains the tensor transition probability |sin((f(y)−f(z))/2)|^(2j) and proves that the inclusive normalized sum through all internal channels is one. Construction and short-time estimates of the ball Neumann heat kernel remain open.",
+    "status": "verified",
+    "scope": "Sewing the selected tensor transition to its adjoint gives the displayed sine power in the double integral with the two kernels evaluated on the same pair of velocities. This identity is independent of any separate Neumann heat-kernel estimates.",
     "lean": [
       "UV.shell_mark_word_selected",
       "UV.shell_mark_word_inclusive",
-      "UV.shell_inclusive_basis"
+      "UV.shell_inclusive_basis",
+      "UV.shell_mark_flip_sq",
+      "UV.LocalLaws.shell_return"
     ]
   },
   "eq:nativefull-shell-power-uv": {
-    "status": "partial",
-    "scope": "Evaluates the radial sewing integral exactly for positive duration and every interior mark fraction. Proves the reduced integrability threshold from two-sided time bounds and the divergence already caused by the constant unmarked mode. The Neumann estimates needed for the selected marked trace remain separate.",
+    "status": "verified",
+    "scope": "Tonelli on the nonnegative sewn radial integral exchanges X with both duration variables. The radial integral produces exactly the t⁻³ and 1/[u(1−u)] factors. The shell return can be any measurable nonnegative weight, including a return depending jointly on both durations.",
     "lean": [
       "UV.shell_maxwell_radial_integral",
       "UV.shell_short_time_power_iff",
-      "UV.shell_constant_mode_diverges"
+      "UV.shell_constant_mode_diverges",
+      "UV.LocalLaws.shell_power"
     ]
   },
   "eq:monomial-circle-uv": {
@@ -2238,7 +2254,7 @@
   },
   "eq:phys-uv-relative-chord-bound": {
     "status": "partial",
-    "scope": "On the cubic period cell of side 2π/d, d>0, the normalized waves, including the zero mode, are orthonormal for the position-cell volume. The actual relative Fourier matrix Y has squared mass O(σ⁻²) in each incoming column and O(σ⁻⁶) in total. The squared Hilbert–Schmidt mass of X=YR₀ is O(σ⁻⁴) for m>0, 0<σ≤1, every continuous real background and every real charge. Each finite weighted trace is the position-space contraction with the filtered returning Dirac kernel. The normalized autocorrelation weights of any nonempty finite mode set give an ordinary determinant with modulus at most exp(C/σ⁴); the box weights tend to one at every fixed mode. At σ²=κr these finite determinants have a common integrable radial majorant, including any fixed inverse-power loss. The second regularized determinant converges over unrestricted finite Fourier-spin sections. If the spin-summed Fourier diagonal is absolutely summable, ordinary unweighted determinants converge over finite sets of complete momentum spin blocks and obey the same form of bound. For a constant external connection, unfolding the Wilson chord gives the exact difference of shifted and unshifted kinetic symbols. The four-spin blocks have summable norms and yield a nuclear operator with the actual Fourier entries. Along every unit-direction constant test the ordinary determinant is strictly positive at every real charge. Its logarithm is the absolutely convergent sum of the manuscript’s shifted densities. Each inversion-symmetric finite section has zero first variation at zero and the full second variation with its direct contact. The log per physical volume converges to the stated continuum integral as the reciprocal spacing decreases to zero at fixed positive mass and width. At m,σ>0 one may differentiate the full constant-field Fourier sum and continuum integral twice at every finite amplitude and take the physical volume limit in both derivatives. For every σ>0 the constant-connection Fourier coefficients from the physical double cell integral give a nuclear operator and a strictly positive ordinary determinant limit. They agree with the general square-kernel construction on 0<σ≤1. The full first variation vanishes at zero field. The integrated photon zero mode stays fixed. For general nonconstant harmonic readouts, trace-class control, the unfiltered operator-trace identification, strict positivity, and existence and charge smoothness after integration remain open.",
+    "scope": "The field-uniform bound for the strictly positive ordinary determinant holds for all real charges and smooth periodic fields on every cubic torus. Exact scaling allows any bounded positive width range. General skew period lattices remain open.",
     "lean": [
       "UV.RelativeSoft.relative_chord_endpoint_square",
       "UV.RelativeSoft.relative_chord_column_budget",
@@ -2306,12 +2322,25 @@
       "UV.RelativeSoft.relative_chord_constant_cell_section",
       "UV.RelativeSoft.relative_chord_all_widths_log_summable",
       "UV.RelativeSoft.relative_chord_constant_cell_positive_limit",
-      "UV.RelativeSoft.relative_chord_all_widths_volume_limit"
+      "UV.RelativeSoft.relative_chord_all_widths_volume_limit",
+      "UV.RelativeSoft.Chiral.adjoint",
+      "UV.RelativeSoft.Chiral.kinetic_chiral",
+      "UV.RelativeSoft.Chiral.interaction_chiral",
+      "UV.RelativeSoft.Chiral.factor",
+      "UV.RelativeSoft.Chiral.gap",
+      "UV.RelativeSoft.Chiral.positive",
+      "UV.RelativeSoft.Chiral.lower",
+      "UV.RelativeSoft.relative_chord_ordinary_positive",
+      "UV.RelativeSoft.relative_chord_smooth_diagonal",
+      "UV.RelativeSoft.relative_chord_smooth_nuclear",
+      "UV.RelativeSoft.relative_chord_smooth_bound",
+      "UV.RelativeSoft.relative_chord_scaled_matrix",
+      "UV.RelativeSoft.relative_chord_log"
     ]
   },
   "eq:phys-uv-relative-chord": {
     "status": "partial",
-    "scope": "The free massive Fourier symbol and inverse multiply to the identity. On each normalized incoming wave the literal difference of the phased and flat Wilson endpoints unfolds to its Euclidean chord integral. For every spatially constant real connection the interaction has exactly the shifted kinetic-symbol difference. For every positive heat width the corresponding Fourier operator has a nuclear decomposition and its ordinary finite sections give the determinant of the relative symbol. The closed interacting operator and domain for general harmonic readouts remain open. The one-loop contact and bubble with opposite external transfers have a joint soft and thermodynamic limit at fixed width. It equals the continuum Hessian in each actual unit direction. The continuum soft limit also commutes with a single common probability average for measurable positive heat width with finite inverse fourth moment and nonnegative harmonic readout width. For nonzero charge the same positive matching mass works for every unit polarization.",
+    "scope": "The charged symbol, relative Wilson endpoint and exact positive-order contacts give the complete absolute pattern sum on any period lattice. The unexpanded realization and scaled physical spin matrix have been checked on cubic tori. The general flat-lattice determinant realization is still open.",
     "lean": [
       "UV.freeDiracPropagator_mul_symbol",
       "UV.HeatLinkMarks.relative_chord_free_leg",
@@ -2340,7 +2369,26 @@
       "UV.RelativeSoft.relative_chord_all_widths_log_summable",
       "UV.RelativeSoft.relative_chord_constant_cell_positive_limit",
       "UV.RelativeSoft.relative_chord_all_widths_volume_limit",
-      "UV.RelativeSoft.relative_chord_nonzero_mode_response"
+      "UV.RelativeSoft.relative_chord_nonzero_mode_response",
+      "UV.HeatLinkMarks.ChordGraph.relative_vertex_read",
+      "UV.HeatLinkMarks.ChordGraph.relative_word_read",
+      "UV.HeatLinkMarks.ChordGraph.relative_eliminate",
+      "UV.HeatLinkMarks.ChordGraph.relative_full_sum",
+      "UV.HeatLinkMarks.ChordGraph.relative_integrated",
+      "UV.HeatLinkMarks.ElectricOrders.Pattern.relative_absolute",
+      "UV.RelativeSoft.Chiral.adjoint",
+      "UV.RelativeSoft.Chiral.kinetic_chiral",
+      "UV.RelativeSoft.Chiral.interaction_chiral",
+      "UV.RelativeSoft.Chiral.factor",
+      "UV.RelativeSoft.Chiral.gap",
+      "UV.RelativeSoft.Chiral.positive",
+      "UV.RelativeSoft.Chiral.lower",
+      "UV.RelativeSoft.relative_chord_ordinary_positive",
+      "UV.RelativeSoft.relative_chord_smooth_diagonal",
+      "UV.RelativeSoft.relative_chord_smooth_nuclear",
+      "UV.RelativeSoft.relative_chord_smooth_bound",
+      "UV.RelativeSoft.relative_chord_scaled_matrix",
+      "UV.RelativeSoft.relative_chord_log"
     ]
   },
   "eq:signed-linear-basis-certificate": {
@@ -5602,5 +5650,829 @@
       "UV.matrix_pole_holomorphic_family",
       "UV.admitted_operator_pole_derivative"
     ]
+  },
+  "eq:g5N-boost": {
+    "status": "verified",
+    "scope": "The normalized Friedrichs ground state of the given radial profile upgrades the t moment to the t+6 moment with the displayed energy and inverse-action constant, for t ≥ 0 whenever the input moment is finite.",
+    "lean": [
+      "UV.WeightedRadialSource.source_inverse_moment_boost"
+    ]
+  },
+  "eq:ct-uv-simple-residues": {
+    "status": "verified",
+    "scope": "The limiting rational contact coefficient vanishes away from the poles exactly when every equal-energy charge square vanishes and each simple residue cancels. Partial fractions and punctured limits use the distinct energies of the full eigenbasis, retaining degeneracies in the projections.",
+    "lean": [
+      "UV.TemporalResidues.block",
+      "UV.TemporalResidues.resolution",
+      "UV.TemporalResidues.fractions",
+      "UV.TemporalResidues.simple",
+      "UV.TemporalResidues.regular_near",
+      "UV.TemporalResidues.zero_iff",
+      "UV.temporal_contact_double_pole"
+    ]
+  },
+  "eq:uvpeB-covariant-lift": {
+    "status": "verified",
+    "scope": "Finite determinant multiplicativity gives the normalized lift with the square of the transfer ratio, without commuting the two factors. The reference determinants are nonzero for the ratio interpretation.",
+    "lean": [
+      "UV.SectorPlane.covariant_lift_ratio"
+    ]
+  },
+  "eq:update-commuting-transfer": {
+    "status": "verified",
+    "scope": "The remainder is the transfer times the commutator. An injective positive transfer cancels on the left. The spectral theorem version gives the corresponding projection criterion.",
+    "lean": [
+      "UV.transferred_covariance_remainder",
+      "UV.transferred_covariance_eq_iff_of_injective",
+      "UV.square_root_transfer_covariance_iff_projections",
+      "UV.normal_transfer_covariance_iff_projections"
+    ]
+  },
+  "eq:update-schur-covariances": {
+    "status": "verified",
+    "scope": "For a finite positive Hermitian quadratic block and positive D, multiplying its inverse by the original and adjoint readout matrices gives the three stated covariances including the independent fluctuation term.",
+    "lean": [
+      "UV.SectorPlane.schur_covariances"
+    ]
+  },
+  "eq:final-brst-gauge-expectation": {
+    "status": "verified",
+    "scope": "The admitted unnormalized insertion derivative and Ward identity on the common test domain give both terms of the normalized derivative and their vanishing by the graded product rule for a closed observable.",
+    "lean": [
+      "UV.normalized_gauge_expectation"
+    ]
+  },
+  "eq:seam-uv-open-envelope": {
+    "status": "verified",
+    "scope": "For zero through two open endpoints and any 0<c<2a, the nonharmonic transverse and instantaneous coefficients with endpoint costs admit the given envelope. The bound includes the uniform, square-integrable and integrable estimates used for the two-tree integration.",
+    "lean": [
+      "UV.SectorPlane.CTPhoton.endpoint_bound",
+      "UV.SectorPlane.CTPhoton.raw_bound",
+      "UV.SectorPlane.CTPhoton.open_envelope",
+      "UV.SectorPlane.ct_envelope_integrable",
+      "UV.SectorPlane.ct_envelope_moments",
+      "UV.SectorPlane.CTPhoton.packet_input",
+      "UV.SectorPlane.ct_charged_weight",
+      "UV.SectorPlane.CTPacketGraph.paired_integral",
+      "UV.SectorPlane.CTPacketGraph.fixed",
+      "UV.SectorPlane.CTPacketGraph.free"
+    ]
+  },
+  "eq:reference-spin-uv": {
+    "status": "verified",
+    "scope": "The fixed grading and Clifford symbol of the heat-weighted hopping give the stated scalar square for positive κ and r, with the stated uniform spectral gap.",
+    "lean": [
+      "UV.SectorPlane.spin_dispersion",
+      "UV.SectorPlane.spin_norm_square",
+      "UV.SectorPlane.spin_gap_bound"
+    ]
+  },
+  "eq:uv-rigid-sector-H": {
+    "status": "verified",
+    "scope": "In the transverse polarization frame the two-channel coupling and linear charged operator are realized on the exponential domain. Three-dimensional polar integration of the Coulomb term gives the stated energy at a>0.",
+    "lean": [
+      "UV.RigidFinish.Polarization.coupling_eq",
+      "UV.RigidFinish.Polarization.coupling_mem",
+      "UV.RigidFinish.Polarization.charged_equation",
+      "UV.RigidFinish.Polarization.threshold",
+      "UV.ContinueRigidLaw.spatial_coulombIntegral"
+    ]
+  },
+  "eq:fw-photon-hessian": {
+    "status": "verified",
+    "scope": "For nonzero Euclidean momentum and ζ>0 the complementary projections invert the given multiplier with reciprocal ghost coefficient. This is a mode identity with invertible positive profile.",
+    "lean": [
+      "UV.SectorPlane.photon_inverse",
+      "UV.SectorPlane.gauge_projector_sum_inverse",
+      "UV.SectorPlane.euclidean_gauge_and_ghost_inverse"
+    ]
+  },
+  "eq:fw-tagged-canonical-pairing": {
+    "status": "verified",
+    "scope": "At nonzero parallel momentum the unit-direction Maxwell contraction in Feynman gauge is the signed canonical vectorial kernel. The same sign in the dual attachment recovers the canonical kernel, with the fixed pole unit and height unchanged. The running unit is undefined at zero.",
+    "lean": [
+      "UV.SectorPlane.Plane.tagged_canonical",
+      "UV.SectorPlane.Plane.maxwell_kernel_vectorial",
+      "UV.SectorPlane.Plane.pole_denominator_literal",
+      "UV.SectorPlane.Plane.running_unit_from_aligned",
+      "UV.SectorPlane.Plane.no_continuous_running_unit"
+    ]
+  },
+  "eq:closing-uv-density-hard": {
+    "status": "verified",
+    "scope": "For arbitrary finite Hermitian symbols, spectral rotation of both resolvents independently gives the pointwise trace lower bound for either frequency sign. Integration on [2Λ,4Λ] and Fubini give the necessary spatial inverse-scale moment under joint absolute integrability, for Lebesgue or counting measure.",
+    "lean": [
+      "UV.TemporalHard.hsSq_entries",
+      "UV.TemporalHard.spectral_trace",
+      "UV.TemporalHard.hard_same_frequency",
+      "UV.TemporalHard.hard_slice",
+      "UV.TemporalHard.density_hard"
+    ]
+  },
+  "eq:final-uv-gauss-window": {
+    "status": "verified",
+    "scope": "At each reached vector, its positive spectral measure on [−u,u] is bounded by twice u times the absolute oriented resolvent. The joint condition follows for frequency-dependent finite spectral measures and nonnegative instantaneous weight. No first energy moment is required.",
+    "lean": [
+      "UV.RevisionGaussExchange.charge_resolvent_im",
+      "UV.RevisionGaussExchange.window_lower",
+      "UV.RevisionGaussExchange.gauss_window"
+    ]
+  },
+  "eq:ct-uv-complete-density": {
+    "status": "verified",
+    "scope": "The ordinary normalized determinant on the two routed slots has this mixed logarithmic derivative when the two free pencils are invertible. The first variations occupy opposite off-diagonal blocks, and the second variation in this routing is C on the initial slot. The trace contains both inverse factors and the contact with the displayed signs.",
+    "lean": [
+      "UV.WilsonSoft.finite_mixed_relative",
+      "UV.TemporalHard.routed_log"
+    ]
+  },
+  "eq:update-normal-constraint": {
+    "status": "verified",
+    "scope": "For finitely many real modes, the affine coordinate change gives the inverse absolute determinant with respect to Lebesgue measure. Multiplication by the stated normalizer cancels this factor in the pullback of the product of point masses. The shift b is the boundary forcing.",
+    "lean": [
+      "UV.NormalConstraint.jac_pos",
+      "UV.NormalConstraint.affine_volume",
+      "UV.NormalConstraint.product_delta",
+      "UV.NormalConstraint.constraint",
+      "UV.NormalConstraint.conditional_test"
+    ]
+  },
+  "eq:update-transfer-variation": {
+    "status": "partial",
+    "lean": [
+      "UV.VariationFinish.finite_variation",
+      "UV.VariationFinish.root_derivative",
+      "UV.VariationFinish.variation",
+      "UV.VariationFinish.weak_sylvester",
+      "UV.VariationFinish.weak_duhamel",
+      "UV.VariationFinish.gapless_path"
+    ],
+    "scope": "All three formulas and the 1/(2a₀) estimate hold in the positive-gap finite spectral setting. Lean derives differentiability of A from L using the unequal-generator Sylvester integral and dominated convergence. On the continuum common domain it proves the weak integrals from the time equations, tested Sylvester relation, integrability and endpoint limits. The unrestricted finite-matrix wording needs a qualification. With M = 0 the smooth nonnegative scalar path L(u) = u² gives A(u) = |u|, which has no derivative at zero. Require a gap at the evaluation point or explicitly impose the gapless differentiability and endpoint conditions."
+  },
+  "eq:update-transfer-divided-difference": {
+    "status": "partial",
+    "lean": [
+      "UV.VariationFinish.divided_difference",
+      "UV.VariationFinish.discrete_entry",
+      "UV.VariationFinish.transfer_derivative",
+      "UV.VariationFinish.zero_mode"
+    ],
+    "scope": "The finite matrix derivative and the common-domain spectral entry both give the exact quotient for distinct eigenvalues and the scalar derivative for coincident eigenvalues with x + M² > 0. Eigenvectors need only diagonalize the unperturbed operator. The nonnegative mass convention allows M = x = 0, where Lean proves that the transfer has no finite right derivative for r > 0. The coincident-eigenvalue clause needs to exclude that point."
+  },
+  "eq:update-full-field-brst-transfer": {
+    "status": "verified",
+    "lean": [
+      "UV.VariationFinish.spectral_brst",
+      "UV.VariationFinish.brst_derivative",
+      "UV.VariationFinish.transport_inverse",
+      "UV.VariationFinish.core_brst"
+    ],
+    "scope": "For the convention δL = Lc − cL and δχ = −cχ the spectral formula cancels the eigenvalue difference, including degeneracies. The bounded positive-gap proof derives the commutator independently by Sylvester uniqueness and an integrated intertwining identity. On the common spectral core the infinitesimally transported coordinate maps are inverse and implement the specified variation of L. Applying that same frame to the fixed transfer multiplier gives δP = Pc − cP and δ(Pχ) = −cPχ without a scalar derivative at zero."
+  },
+  "eq:update-transfer-second-variation": {
+    "status": "verified",
+    "lean": [
+      "UV.VariationFinish.square_mixed",
+      "UV.VariationFinish.square_on_core",
+      "UV.VariationFinish.mixed_sylvester_bound"
+    ],
+    "scope": "At fixed mass, differentiating the square identity twice gives both ordered products with minus signs on the right. The path proof uses actual derivatives in a normed algebra. The algebra of operator germs on the common differentiable domain only needs the additive Leibniz rules. A positive semigroup gap also gives the stated bound on the mixed square-root variation."
+  },
+  "eq:final-brst-transfer-contact-bound": {
+    "status": "verified",
+    "lean": [
+      "UV.VariationFinish.mixed_derivative",
+      "UV.VariationFinish.matrix_contact",
+      "UV.VariationFinish.transfer_contraction",
+      "UV.VariationFinish.single_bound",
+      "UV.VariationFinish.contact_bound"
+    ],
+    "scope": "The mixed derivative of the actual exponential follows by taking a difference quotient of Duhamel's first integral. Lean derives contraction in the finite spectral L² operator norm from x ≥ 0. For any contractive semigroup in the manuscript's bounded-variation setting with valid differentiated integral and product formulas, the two ordered contributions have respective time lengths r−v and v. Their sum gives r² times the two first-variation norms, plus r times the mixed-variation norm. This is an operator estimate at fixed routing."
+  },
+  "eq:monomial-mass-sew-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.frame_injective",
+      "UV.LocalLaws.mass_frame",
+      "UV.LocalLaws.mass_domain"
+    ],
+    "scope": "With d = Dh the free-subtracted square is the rank-two contact and exchange block. The two vectors (1,0) and (0,d) span a supporting space for the relative perturbation. Lean computes its restriction and the finite-rank Fredholm determinant there using the shifted resolvent identities on the domain of the symmetric D. This does not require D to be bounded."
+  },
+  "eq:monomial-wound-tail-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.wound_time",
+      "UV.LocalLaws.wound_fraction",
+      "UV.LocalLaws.wound_scaled",
+      "UV.LocalLaws.wound_tail"
+    ],
+    "scope": "Starting from the displayed proper-time coefficient with w the absolute nonzero winding number, square-root subordination evaluates the time integral. Reflection and rescaling give both endpoint layers. A Gamma-integrable majorant proves the stated limit, constant and strict positivity."
+  },
+  "eq:positive-gauss-speed-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.pair_speed"
+    ],
+    "scope": "Elimination of the pair component of the two coupled eigenvector equations gives the displayed photon Schur equation with M = T(D−z)⁻¹T*. The proof only uses inverse identities on the ranges where the resolvents appear. Existence and small-momentum estimates of the eigenvalues are separate questions."
+  },
+  "eq:paired-perimeter-closed-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.phase_square",
+      "UV.thinCurrent_transverse",
+      "UV.LocalLaws.closed_port"
+    ],
+    "scope": "The quadratic Taylor coefficient of the completed link square is the squared loop phase. In the Euclidean four-plane the Maxwell transverse projection drops out for every closed signed polygon with unit arclength tangents. Lean proves the resulting equality of nonnegative momentum integrals, allowing infinite cost."
+  },
+  "eq:paired-coherent-Wilson-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.coherent"
+    ],
+    "scope": "For measurable common-record phases at a Gaussian cutoff, the two centered sum and difference laws with variances 2(V±C) give the exact sine-square formula. The averaging order follows by bounded Fubini, and the cosine averages are evaluated by the Gaussian characteristic function."
+  },
+  "eq:paired-measured-gas-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.slot_det",
+      "UV.LocalLaws.measured_gas"
+    ],
+    "scope": "The two-slot determinant gives the cosine deficit. Lean integrates the product over independent normalized center and mark pairs at fixed count and sums the Poisson series with mean V/L⁴. Multiplication by V converts the normalized center expectation to the volume integral."
+  },
+  "eq:fix-inclusive-Markov-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.inclusive_port"
+    ],
+    "scope": "For the spectral probability measure of the unit modulated state with the stated first-moment bound L²CX, the tangent lower bound for the shifted inverse and the upper bound by 1/X give both constants. The proof starts at the spectral measure level."
+  },
+  "eq:path-g-area-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.lorentz_area"
+    ],
+    "scope": "Expanding the Lorentz Gram invariant for the two equal-time steps on the chosen plane gives the spatial squared displacement minus the squared cross product, in all three coordinates. The delta constraint is optional input."
+  },
+  "eq:path-g-joint-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.joint_area"
+    ],
+    "scope": "Positive Tonelli and the exact Gamma integrals yield the common-area identity for any finite number of positive powers, with the total negative moment interpreted in the extended nonnegative reals. The law may be arbitrary with U positive almost surely."
+  },
+  "eq:geo-clock-resolvent-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.clock_resolvent"
+    ],
+    "scope": "From the positive clock laws and their Laplace semigroup identity, Jensen at unit time gives ψ(x) ≤ x ψ(1) for x ≥ 1. Lean integrates the ordinary duration exactly and derives the stated lower bound."
+  },
+  "eq:gcmone-exit-error-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.survival",
+      "UV.LocalLaws.transport",
+      "UV.LocalLaws.step_bound",
+      "UV.LocalLaws.exit_error"
+    ],
+    "scope": "On the positive spectral gap the clipped logarithms give precisely the square-root transport. Jensen and a quadratic estimate control each log of a step average. The bounds telescope for any partition of bounded mesh. The exit survival a²/v² above a yields the omitted-tail bound a²/(4R²), giving both inequalities with the stated constants."
+  },
+  "eq:gcmone-stopping-law-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.survival",
+      "UV.LocalLaws.stopping_law"
+    ],
+    "scope": "For a positive shift law the strict survival layer-cake formula, including atoms, gives both logarithmic and exponential expectations by positive Tonelli and exact interval integration. The equalities even hold as extended nonnegative integrals before imposing a finite log moment."
+  },
+  "eq:rect-polar-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.area_commutator",
+      "UV.LocalLaws.rect_polar"
+    ],
+    "scope": "On tested vectors the two independent ordered path integrals with their antisymmetric area weight give twice the commutator of the strongly integrated translation moments. Substituting m = 1/L gives i/(4L³). The remaining K, H and polar kinetic coefficient are specified by the display."
+  },
+  "eq:path-g-annealed-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.Tested.first",
+      "UV.LocalLaws.Tested.hess",
+      "UV.LocalLaws.Tested.four",
+      "UV.LocalLaws.annealed"
+    ],
+    "scope": "Mixed directional Fréchet derivatives for the normalized source give the three distinct pairings. Under the stated differentiation of the tested unlogged moments and integrability of the fourth and Hessian-product moments, taking the logarithm introduces exactly the negative connected covariances. The preparation is a single common probability law."
+  },
+  "eq:monomial-wound-bubble-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.current_trace",
+      "UV.LocalLaws.wound_bubble",
+      "UV.LocalLaws.charged_trace",
+      "UV.LocalLaws.wound_from_vertices"
+    ],
+    "scope": "For every nonzero transverse four-momentum and unit polarization, the linear and direct Dirac vertices give the heat trace after removing the external mediator factors. The fraction derivative combines contact and orbital terms. Including the circle and proper-time weight gives the stated coefficient by positive Tonelli, including zero winding."
+  },
+  "eq:rect-pair-mark-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.interval_phase",
+      "UV.LocalLaws.line_difference",
+      "UV.LocalLaws.phase_mark",
+      "UV.LocalLaws.phase_hessian",
+      "UV.LocalLaws.rect_hessian",
+      "UV.LocalLaws.area_square",
+      "UV.LocalLaws.rect_spin",
+      "UV.LocalLaws.rect_vertex"
+    ],
+    "scope": "On the projected shell the ordered line difference is the product of the interval phases and the oriented area contraction. The Hessian of the displacement characteristic, differentiated under the integral in the two tested coordinates, gives the marked second moment after integration along the line. Independence, the antisymmetric spin contraction and the Wilson factors give exactly the coefficient and sign, entry by entry."
+  },
+  "eq:gcmone-combined-action-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.transport",
+      "UV.LocalLaws.exit_error",
+      "UV.LocalLaws.exit_limit",
+      "UV.LocalLaws.exit_bilinear"
+    ],
+    "scope": "On the stated finite test space in a spectral basis for H, the clipped square-root transports converge to exp(−Φ) for every positive spectral value. The charged bilinear with K, both tested source vectors and 1/L has the displayed limit. Φ is the half-integral of the survival weight over the shifted inverse. The chosen polar factor and exit law are inputs."
+  },
+  "eq:rect-threshold-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LocalLaws.threshold"
+    ],
+    "scope": "Weighted integration by parts with a continuous vanishing endpoint, differentiable interior and integrable derivatives gives the stated boundary term, even if the derivative is singular at threshold. The identification of the first integral with the physical two-current discontinuity remains open."
+  },
+  "eq:gcmone-combined-cuts-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LocalLaws.sphere_cut"
+    ],
+    "scope": "Splitting the exact sphere survival weight at a and integrating by parts gives both branches of the reference cut integral with coefficient 2a²/v³. The derivation of the input mass derivative from the complete analytic source and the two physical cut identifications remain open."
+  },
+  "eq:normal-physical-ring-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.dispersion_difference",
+      "UV.LocalLaws.reciprocal_band",
+      "UV.LocalLaws.ring_log",
+      "UV.LocalLaws.physical_ring"
+    ],
+    "scope": "On the reconstructed plane with real response up to either overall sign, a fixed-step difference kills the contact and the mass-dependent subtraction in the integrable dispersion. The resulting reciprocal difference has a uniform positive lower bound on the compact band. A recursive square estimate, integration over shifted radial windows and rescaling give the logarithmic lower bound including infinite cost."
+  },
+  "eq:gcmone-contact-Gram-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.contact_gram"
+    ],
+    "scope": "For arbitrary real marks and their extended divided derivatives, substituting the pole-free coefficient T+m²T² into the two-record kernel gives the exact symmetric scalar factor and its 3×3 bilinear form. The diagonal at a zero of h equals −xc/4. This does not assert positivity of the kernel."
+  },
+  "eq:join-congruence-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.stopping_integral",
+      "UV.MeasuredFinish.stopping_cancellation",
+      "UV.MeasuredFinish.join_congruence"
+    ],
+    "scope": "For a finite Hermitian γ₅K with no zero eigenvalue and the positive stopping probability with finite logarithmic moment, the logarithmic integral is finite on every spectral value. Evaluating the charged exit factor on the orthonormal eigenbasis gives D=KP⁻¹ and γ₅D=S(γ₅K)S with S=P⁻¹ᐟ². The formula uses the stopping law in its expectation representation."
+  },
+  "eq:nextmatrix-free-test-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.step_add",
+      "UV.MeasuredFinish.step_star",
+      "UV.MeasuredFinish.step_inverse",
+      "UV.MeasuredFinish.three_exits"
+    ],
+    "scope": "On z>0, for Hermitian P,Q, Lean constructs their matrix powers by the real spectral calculus and inverts the adjoint-paired product of the three constant-generator steps. The scalar normalization is √(z+a)/z, with the two P factors on the outside. This equality does not decide positivity of the subsequent boundary density."
+  },
+  "eq:next3-dipole-ham-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.dipole_reduction"
+    ],
+    "scope": "In the stated longitudinally dressed coordinates and on any common form-domain state, the Gauss variational energy with source e(ρf−div P) is attained at its inverse-square-root readout. The shifted transverse electric square, with the free electric term counted once, gives the mixed term and both contacts with the displayed factors. L is the linear inverse-square-root readout on the charge test space."
+  },
+  "eq:four-berry-circulation-match-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.circulation_unique",
+      "UV.MeasuredFinish.circulation_match"
+    ],
+    "scope": "For the two stated rest-transition matrices, a,b*,d*>0, the printed coefficient is the unique normalization of b*(1−2cd*) to a. In the actual Pauli basis the normalized slot is iσᵢ and the closed spin trace is 2a²δᵢⱼ. The numerical estimate is separate."
+  },
+  "eq:fourspin-soft-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.spin_order",
+      "UV.MeasuredFinish.spin_magnetic",
+      "UV.MeasuredFinish.spin_soft"
+    ],
+    "scope": "For the radial inverse forms in their variational characterization, a positive gap on nonzero trials and a positive trial value imply C₁>C₃>0 by testing the first maximum at the second maximizer. The Pauli projection, angular factor 1/3 and oriented momentum commutator give the magnetic and diagonal coefficients and the stated strict interval for their ratio. This is the ratio at the stated crossing, without numerical eigenvalue estimates."
+  },
+  "eq:joint2-duration-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.last_arrival_cdf"
+    ],
+    "scope": "On the stated independent uniform squared projection coordinates, the actual last arrival a maxᵢ√wᵢ has the displayed cumulative distribution. The product-box computation holds for any finite nonempty number of records, including j=1,2, and handles t=a and t>a. It starts at the manuscript’s uniform projection law."
+  },
+  "eq:joint2-normal-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.independent_shell_heat",
+      "UV.MeasuredFinish.heat_normal_record",
+      "UV.MeasuredFinish.spectral_heat_record",
+      "UV.MeasuredFinish.heat_weight_integrable",
+      "UV.MeasuredFinish.last_arrival_cdf"
+    ],
+    "scope": "For each spectral energy z>0 the normal diagonal is exp(−tz)/(4πt) from the planar heat kernel, with lower time τ from the two prepared ends. Its actual integral with the 2π factor, averaged on the independent shell coordinates, gives both displayed scalar expressions. The proof includes positivity of the recorded times, absolute Fubini and the E₁ change of variable. The first line specifies the measured functional calculus."
+  },
+  "eq:next3-angular-spin-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.angular_spin"
+    ],
+    "scope": "At positive X, integrating the angular resolvent against the constant function gives the vector coefficient (1−mF)/X. For the stated probability law with zero kernel, Lean shows this equals ∫(X+c⁻²)⁻¹dμ using the displayed scalar moment for mF. The exceptional point c=0 is removed almost everywhere. The unit-direction Clifford multiplier is common to the two sides."
+  },
+  "eq:four-endpoint-spectral-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.endpoint_spectrum",
+      "UV.MeasuredFinish.endpoint_block",
+      "UV.MeasuredFinish.spin_spectrum",
+      "UV.MeasuredFinish.reciprocal_gap",
+      "UV.MeasuredFinish.pole_zero_continuous"
+    ],
+    "scope": "In the two stated reflected spin blocks F± of the compact angular spectral measure, Lean evaluates the actual matrix quotient for nonzero real Euclidean momentum. The normalized reciprocal pushforward is a probability and produces exactly the signed-mass Dirac integral, with both axial signs of q. Bounded spectral support and the no-kernel condition imply a mass gap and continuity of the scalar blocks at zero. No numerical angular spectral data are used."
+  },
+  "eq:next3-spin-spectrum-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.rank_one_resolvent",
+      "UV.MeasuredFinish.spin_spectrum",
+      "UV.MeasuredFinish.pole_blocks",
+      "UV.MeasuredFinish.pole_integrable",
+      "UV.MeasuredFinish.pole_zero_continuous"
+    ],
+    "scope": "For the rank-one perturbation’s stated scalar spectral law, the resolvent equation gives the fractional-linear expression without assuming a nonzero denominator. On a Euclidean ray q times its unit direction, the two reflected blocks of that same law combine into the matrix integral with signed mass r, denominator q²+r² and the Clifford numerator. Lean proves absolute integrability off zero and continuity at zero for a gapped law. The spectral theorem is used through the scalar spectral law defined immediately above the display."
+  },
+  "eq:joint2-vac-hard-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.hard_profile_integral",
+      "UV.MeasuredFinish.heat_profile_change",
+      "UV.MeasuredFinish.heatH_bound",
+      "UV.MeasuredFinish.heatH_limit",
+      "UV.MeasuredFinish.scaled_limit",
+      "UV.MeasuredFinish.hard_vacuum_limit"
+    ],
+    "scope": "For every measurable nonnegative duration weight W, Lean rewrites the displayed two-parameter polarization by Tonelli and proves y²H(y)≤8 and y²H(y)→2 by the reflected half-interval substitution. The resulting X² limit has exactly e²/π² multiplying the t⁻³ vacuum density. Dominated convergence covers finite vacuum weight, and the liminf proof covers an infinite integral in extended nonnegative values for nonzero charge."
+  },
+  "eq:joint2-moments-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.response_jet",
+      "UV.MeasuredFinish.sub_integrable",
+      "UV.MeasuredFinish.jet_bound",
+      "UV.MeasuredFinish.record_subtraction",
+      "UV.MeasuredFinish.heat_moment_difference",
+      "UV.MeasuredFinish.heat_moment_positive",
+      "UV.MeasuredFinish.record_moments"
+    ],
+    "scope": "For s=m²>0 and p>0 the actual subtracted Dirac response and joint heat response admit every positive-order derivative in a neighborhood of zero. Differentiation under the joint x,t integral gives the displayed difference at k=n+1, with both factors strictly positive for nonzero charge. The identity includes e=0, where both sides vanish."
+  },
+  "eq:joint2-complement-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.heat_complement",
+      "UV.MeasuredFinish.sub_integrable",
+      "UV.MeasuredFinish.residual_restrict",
+      "UV.MeasuredFinish.record_subtraction"
+    ],
+    "scope": "Subtracting the finite joint heat response at zero and comparing with the unit-weight once-subtracted Dirac proper-time response gives the exact stated complement. Lean proves integrability and the restriction to 0<t≤a, including X=0 and every Euclidean X≥0. The separate assertion of a complex entire extension is outside the displayed identity."
+  },
+  "eq:joint2-zero-disp-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.mark_zero_at_bessel",
+      "UV.MeasuredFinish.rooted_zero"
+    ],
+    "scope": "For every positive zero of the order-124 Poisson Bessel representation, the printed Euclidean X is strictly positive and the actual normalized A4 light mark vanishes there. Substitution into the full three-term rooted Hessian gives zero pointwise for arbitrary remaining factors and hence in the measured response, including the contact. This uses the rooted Hessian formula as the source expression, without separately deriving it from the action."
+  },
+  "eq:joint2-open-soft-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.mark_lower",
+      "UV.MeasuredFinish.open_pair_integrable",
+      "UV.MeasuredFinish.pair_piece",
+      "UV.MeasuredFinish.open_pair_certificate",
+      "UV.MeasuredFinish.physical_open_soft"
+    ],
+    "scope": "For the actual 248-ball light mark, m=L=1, Lean proves integrability on the full ray and a strict rational lower certificate above 1.08 with the 12π² normalization. The proof averages the cosine lower bound over the 248 coordinates, integrates affine tangents to 1/s and uses seven intervals through s=28. The extra interval offsets using the ball support alone instead of its sharper exact variance."
+  },
+  "eq:joint2-inverse-spectrum-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.inverse_spectrum",
+      "UV.MeasuredFinish.inverse_spectrum_density"
+    ],
+    "scope": "The measured residue and continuum from the preceding spectral decomposition give the displayed dispersion identity. Lean proves absolute integrability of the two terms from the inverse moment, for every positive threshold and positive Euclidean X. Both general measures and the actual density convention ρ(s)ds are covered. This identity does not construct the upstream unbounded intertwiner W."
+  },
+  "eq:next3-moving-mass-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.mass_bracket"
+    ],
+    "scope": "For an arbitrary finite positive pair measure on s>0, Lean proves both bounds on the displayed bracket and its cancellation for the zero-momentum readout P₀c=c. The identification of the whole order-six coefficient from the Wick expansion is open."
+  },
+  "eq:next3-os-tilt-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.shell_lipschitz",
+      "UV.MeasuredFinish.density_range",
+      "UV.MeasuredFinish.density_difference",
+      "UV.MeasuredFinish.gaussian_tilt",
+      "UV.MeasuredFinish.marked_tilt"
+    ],
+    "scope": "On the Gaussian cylinder with the two real linear field readouts, the actual 248-ball interaction is bounded and Lipschitz. Its integrated Cameron shift is controlled by the sum of the marked L¹ norms. Lean carries the bound through both positive partition functions, yielding the displayed log-MGF estimate with an explicit constant independent of box size. The readouts are used in their measurable linear versions and the estimate concerns shifts of finite L¹ norm."
+  },
+  "eq:combined-harmonic-Maxwell-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.signedConstant",
+      "UV.MeasuredFinish.harmonic_b",
+      "UV.MeasuredFinish.harmonic_b_bounds",
+      "UV.MeasuredFinish.harmonic_v_bounds",
+      "UV.MeasuredFinish.harmonic_maxwell"
+    ],
+    "scope": "For a=m²>0 the harmonic law cancels every constant in the displayed soft coefficient. The signed resolvent trace is computed by a positive improper integral and equals the printed logarithmic expression. For the actual 248-ball profile Lean proves V≥a²/(x+a)², V≤1 and the finite strictly positive Maxwell integral. The preceding small-transfer expansion is a separate display."
+  },
+  "eq:nextsoft-cut-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.PauliCut.rotated_spectral_density",
+      "UV.PauliCut.spectral_normalization",
+      "UV.MeasuredFinish.dirac_weight",
+      "UV.MeasuredFinish.soft_on_shell"
+    ],
+    "scope": "At S=4E² with m²+v<E², Lean evaluates the chiral Dirac spin density with zero Pauli coupling, including the exact 1/(12π²) normalization. Substitution of X=−S, Δ=−v gives the argument in the display for the actual 248-ball transform and any real loss. This is a two-body weight computation, not a global contour theorem."
+  },
+  "eq:nextsoft-positive-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.dirac_weight",
+      "UV.MeasuredFinish.shifted_pair",
+      "UV.MeasuredFinish.even_loss_mark"
+    ],
+    "scope": "For the 248-ball product mark in the stated two-body cut prescription, Lean computes both the open weight and the signed closed sum from the mass-dependent chiral spin weights. The second mark is one at zero shift. Integration over the open heavy interval gives the stated factored deficit, also when empty. Its endpoints have zero harmonic measure. No separate all-order optical assertion is used."
+  },
+  "eq:joint2-tiny-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.tiny_constant"
+    ],
+    "scope": "Exact arithmetic checks the final strict inequality for the printed bound. The uniform 1875 argument bound, strict positivity and comparison of the actual averaged deficit with this constant remain open."
+  },
+  "eq:joint2-rotated-ring-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.rotated_ring"
+    ],
+    "scope": "In the stated invariant-mass representation, with atomic and continuous coordinates both allowed, Lean computes the Hilbert-Schmidt square as the integral of the squared kernel. For any nonzero square-integrable K the two resolvent multipliers give the printed positive limit by dominated convergence. Finite rank and boundedness ensure this condition in the specified representation."
+  },
+  "eq:next3-dipole-energy-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.MeasuredFinish.dipole_energy"
+    ],
+    "scope": "Using the given free current tensor, continuum normalization, contact coefficients and opposite-sign connected energy denominator, Lean combines the Coulomb term and both transverse slots before any integration. It obtains the two displayed integrals with e²/4 for arbitrary momentum measure and center mark. This is the coefficient identity from the prescribed second-order matrix elements, independently of the separate high-momentum convergence test."
+  },
+  "eq:next3-subthreshold-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.null_cut",
+      "UV.MeasuredFinish.normalized_kernel"
+    ],
+    "scope": "From the stipulated massless scalar cut and the on-shell contraction, Lean evaluates the integrated coefficient and proves strict positivity of I for a nonzero kernel with the indicated weighted square integrable. The derivation of the discontinuity and null projection of the full tensor bubble remains open."
+  },
+  "eq:joint2-maxwell-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.charged_trace",
+      "UV.LocalLaws.current_trace",
+      "UV.MeasuredFinish.measured_int",
+      "UV.MeasuredFinish.measured_maxwell",
+      "UV.MeasuredFinish.record_subtraction",
+      "UV.MeasuredFinish.response_jet"
+    ],
+    "scope": "For positive mass square and duration depth, Lean integrates the actual direct and iterated Dirac variations on a sector-plane transverse unit vector at Q≠0, stripping the two external mediator factors. The same measured duration and mass exponential on both contributions give the displayed Feynman-parameter integral by absolute Fubini. The scalar extends to X=0 by the response subtraction and derivative theorem."
+  },
+  "eq:nextmatrix-gluing-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.step_add",
+      "UV.MeasuredFinish.step_inverse",
+      "UV.MeasuredFinish.three_exits"
+    ],
+    "scope": "The constant transport steps compose, preserve adjoints and admit explicit inverses, giving the ordered three-exit test. A general noncommutative product-integral limit remains open. At atoms the differential equation should be read almost everywhere or with a right derivative."
+  },
+  "eq:combined-harmonic-virtuality-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.harmonic_v_bounds",
+      "UV.MeasuredFinish.harmonic_maxwell"
+    ],
+    "scope": "Lean proves the needed V bounds and the integrable first contribution as part of the harmonic Maxwell estimate. The second-order radial expansion and the integrated uniform remainder bound remain open."
+  },
+  "eq:nextsoft-rooted-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.rooted_zero",
+      "UV.MeasuredFinish.contact_gram"
+    ],
+    "scope": "Lean verifies the specialization of the displayed three-term radial expression at all ball zeros, including the contact. Deriving the general expression by angular averaging and the integration by parts is still open."
+  },
+  "eq:nextmatrix-trace-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LocalLaws.survival",
+      "UV.LocalLaws.stopping_law"
+    ],
+    "scope": "Tonelli and the logarithmic antiderivative give the two scalar trace integrals for the normalized positive exit law. Deriving the determinant identity for the full ordered transport remains open."
+  },
+  "eq:next-outer-moment-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.PauliCut.sachs_bound"
+    ],
+    "scope": "The spin-resolved Sachs bound verifies the pointwise boundary input. The analytic disk logarithmic mean inequality with both boundary lips and its application to this weight remain open."
+  },
+  "eq:joint2-inverse-gradient-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.frullani_integral"
+    ],
+    "scope": "The convergent parameter logarithm follows from the difference of two exponential proper times for each fixed x and s. The momentum routing, Gaussian reduction and normalization for the full gradient coefficient remain open."
+  },
+  "eq:join-maxwell-cost-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalLaws.charged_trace",
+      "UV.LocalLaws.current_trace",
+      "UV.MeasuredFinish.reference_maxwell"
+    ],
+    "scope": "For each positive time t, the complete transverse Dirac heat trace has zero-transfer scalar limit 1/(12π²) after dividing by X. Integrating against the shifted mass exponential and using the stated e²F²/4 convention gives exactly the printed density per dt. This is the minimally gauged reference coefficient. Comparing it with the ordered rectangle is a separate assertion."
+  },
+  "eq:gcmone-boundary-optical-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.optical_split",
+      "UV.MeasuredFinish.record_variance"
+    ],
+    "scope": "The full first line follows at each fixed probability by the Hilbert-space mean-square identity. The same identity splits the squared first pair transition into squared mean and variance for the second line. The conditional determinant variation and cancellation of derivatives of the reweighted record law in the coherent vacuum remain open."
+  },
+  "eq:combined-harmonic-double-log-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.harmonic_maxwell",
+      "UV.MeasuredFinish.harmonic_b"
+    ],
+    "scope": "The finite positive leading constant from the signed harmonic trace is checked. The nonanalytic double-log coefficient and the uniform smaller-order error are unproved."
+  },
+  "eq:next3-car-det-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.rectangular_cauchy_binet"
+    ],
+    "scope": "The finite-dimensional real Cauchy-Binet identity underlying the occupation sum is available. A complex CAR realization, the partition into all minor degrees and the infinite-rank Fredholm passage are still needed."
+  },
+  "eq:next3-null-k-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.MeasuredFinish.normalized_kernel"
+    ],
+    "scope": "The commutator mass factor is evaluated for the antisymmetric two-packet generator. The symmetrized determinant trace, projector contraction, and full quadratic identity are still needed."
+  },
+  "eq:fourspin-mixed-zero-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.mixed_transition"
+    ],
+    "scope": "For the positive product density p=f g dν₀/du and the two weighted derivative densities, the proof uses the stated Wronskian ODE, its regular boundary values and the zero integral of the symmetric derivative. Integration by parts gives the exact first-order amplitude, its unique cancelling t and both strict inequalities. The eigenstate construction and numerical fits are separate."
+  },
+  "eq:four-boost-floor-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.boost_floor"
+    ],
+    "scope": "Lean completes the square in an arbitrary real Hilbert space including complex spaces viewed over the reals. It proves the exact lower bound for w,r>0, with equality precisely at x=j/(w+2r) for nonzero coupling and everywhere for zero coupling."
+  },
+  "eq:fifth-mag-mixture-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.magnetic_mixture"
+    ],
+    "scope": "Pairs the normalized simple and double poles against a compact C¹ test and its negative derivative. Lean proves equality to the translated distributional derivative of s^(3/2) dρ with the 8b/S^(3/2) test multiplier. It establishes integrability and local finiteness of the translated sum for any measure finite on compacts above the positive threshold, including atoms. This calculation starts from the displayed individual pole coefficients."
+  },
+  "eq:fifth-field-harmonic-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.field_harmonic"
+    ],
+    "scope": "Given the stated positive-measure Laplace representation of H_D at x and x+2πi/D, the modulus bound, exact coincidence of the denominators and the displayed quotient estimate follow for every x,D>0. This estimate does not include the subsequent analytic continuation argument."
+  },
+  "eq:fifth-excursion-levy-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.excursion_levy"
+    ],
+    "scope": "Integrating the shape-one-half gamma density against the stated sρ(s)/(4k₀) intensity for ρ(s)=Cs^(−3/2) on the half-line gives the exact heat-duration density with its normalization for every T>0."
+  },
+  "eq:six-curvature-floor-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.separated_heat",
+      "UV.LateFinish.curvature_floor"
+    ],
+    "scope": "For the stated separated spectral contraction after local polynomials are removed, Lean evaluates the four-dimensional heat integral as √s K₁(r√s)/(4π²r). It proves the scaled positive trace limit with coefficient 3/(8π²) for arbitrary spectral measures, including infinite first moment, by Schläfli, dominated convergence in the heat variable and Fatou in the mass variable. The contraction before removing contact terms is the input representation."
+  },
+  "eq:six-joint-cross-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.log_second",
+      "UV.LateFinish.joint_cross"
+    ],
+    "scope": "The finite Taylor calculation takes two actual derivatives of the logarithm in e and both mixed probe derivatives. From the stated source coefficients with symmetric M, centered A and ℓ and integrable contractions, it obtains K, V, H and tr H=V on one joint reference law, without independence. This concerns the derivatives at zero and presupposes the indicated source expansion."
+  },
+  "eq:six-joint-fourth-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.joint_fourth"
+    ],
+    "scope": "The normalized second-moment and mean quotients are differentiated at t=e²=0, retaining all coefficients required from the even weight expansion. For any finite family of whitened modes with the Gaussian Wick moment rule, the proof gives G=−E[(YYᵀ−I)P]/2 and 2∑ᵢⱼGᵢⱼ²≤E[(P−EP)²] by projection in the same L². The variance calculation uses P in L² and allows arbitrary correlations."
+  },
+  "eq:seven-deflection-rank-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.deflection_rank"
+    ],
+    "scope": "For L>0, η>0 and |ρ|<1, the specified characteristic function is squared and integrated over all four real coordinates in order ((Q₁,Q₀),(Q₂,Q₃)). Lean proves integrability and the stated exact constant including the longitudinal sinh η Jacobian."
+  },
+  "eq:seven-shadow-density-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.LateFinish.shadow_density"
+    ],
+    "scope": "Lean proves absolute integrability and the exact Euclidean spectral representation for a,M>0 and X+m²>0. Differentiating the difference of two Cauchy cosine transforms and substituting s=m²+M²+k² gives the positive sine prefactor and the specified denominator. The calculation precedes the sector-plane boundary continuation."
+  },
+  "eq:four-excursion-response-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LateFinish.excursion_chords",
+      "UV.LateFinish.raised_chord",
+      "UV.LateFinish.excursion_response"
+    ],
+    "scope": "Evaluates the exact shape-3/2 raised gamma and chord integrals at X and 0 to obtain 4X/(s(X+s)). Deriving the conditional width from the pinned stochastic current and the reduction of the path expectation to these integrals remain open."
+  },
+  "eq:fifth-magnetic-contact-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LateFinish.excursion_chords",
+      "UV.LateFinish.raised_chord",
+      "UV.LateFinish.magnetic_response",
+      "UV.LateFinish.parallel_series"
+    ],
+    "scope": "Derives both shape-raised chord formulas, evaluates each magnetic gamma integral and proves convergence to the stated simple and double pole series for X>0. The magnetic-area law and passage from the pinned expectation to the Landau sum remain open."
+  },
+  "eq:six-mag-transverse-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LateFinish.transverse_series",
+      "UV.LateFinish.transverse_response"
+    ],
+    "scope": "From the two orders of the neighboring-level heat coefficient, Lean evaluates the duration integral, proves absolute convergence of each weighted angular series and recovers the stated subtracted series with prefactor 3Cr_b b². The operator-level passage from the determinant Hessian to the two ordered levels and the constant-potential subtraction remain open."
+  },
+  "eq:fifth-elastic-recoil-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LateFinish.recoil_log"
+    ],
+    "scope": "With γ=cosh ζ and t=cosh η−1, the inverse-hyperbolic-sine part of the indicated primitive is exactly 2ζ/γ at the stated endpoints. The full integrated recoil asymptotic, including a uniform bound on the remainder, remains open."
+  },
+  "eq:fifth-elastic-symmetric-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LateFinish.recoil_symmetric"
+    ],
+    "scope": "For |d|<r the exact pointwise Ward relation reduces the symmetric recoil combination to the conserved contraction divided by r²−d². The spin trace, invariant phase-space reduction and endpoint integrability of the last radial expression remain open."
+  },
+  "eq:six-dirac-block-limit-uv": {
+    "status": "partial",
+    "lean": [
+      "UV.LateFinish.blocked_angular"
+    ],
+    "scope": "The limiting angular density integrates exactly to η−tanh(η/2) at every positive relative rapidity. The uniform tail bounds, exchange of the boost limit and integration, and vanishing transverse gain remain open."
   }
 }
