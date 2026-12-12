@@ -2183,13 +2183,28 @@
     ]
   },
   "eq:s6-eachleg": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.HeatLinkMarks.anchored_link_bound",
       "UV.HeatLinkMarks.anchored_contact_bound",
-      "UV.HeatLinkMarks.closed_two_point_quadratic"
+      "UV.HeatLinkMarks.closed_two_point_quadratic",
+      "UV.HeatLinkMarks.markedSourceHop_variation",
+      "UV.HeatLinkMarks.massJet_flat_derivative",
+      "UV.HeatLinkMarks.Soft.integrated_massJet_soft",
+      "UV.HeatLinkMarks.heatLogVertex_each_leg",
+      "UV.HeatLinkMarks.Log.marked_log_mass_derivative",
+      "UV.HeatLinkMarks.HeatSewing.determinant_order_quadratic",
+      "UV.HeatLinkMarks.Log.logTrace_eq_mass",
+      "UV.HeatLinkMarks.polarizedLogVertex_eq",
+      "UV.HeatLinkMarks.polarizedLogVertex_each_leg",
+      "UV.HeatLinkMarks.HeatSewing.polarized_graph_bound",
+      "UV.HeatLinkMarks.HeatSewing.polarized_order_quadratic",
+      "UV.HeatLinkMarks.Log.relative_square_zero",
+      "UV.HeatLinkMarks.Log.relative_taylor_entry",
+      "UV.HeatLinkMarks.Log.taylorVertex_eq",
+      "UV.HeatLinkMarks.Log.taylorVertex_each_leg"
     ],
-    "scope": "The soft factor with the exponential readout is derived for each anchored straight-link insertion, and multiplies over the actual contacts. The displayed estimate concerns the complete relative determinant vertex; its equality with the anchored expansion remains open."
+    "scope": "The each-leg bound holds for the complete polarized log derivative at every positive order, positive mass and positive width, with the common momentum delta removed. The inverse mass primitive supplies the extension away from conserving momenta. At conservation the marked logarithm equals this primitive independently of the chosen first variation."
   },
   "eq:seam-uv-instant": {
     "status": "partial",
@@ -3542,5 +3557,21 @@
       "UV.RevisionJointHeat.shifted_selector_transform",
       "UV.RevisionJointHeat.shifted_selector_transform_tail"
     ]
+  },
+  "eq:s6-massres": {
+    "status": "verified",
+    "lean": [
+      "UV.HeatLinkMarks.Log.inverse_lift",
+      "UV.HeatLinkMarks.Log.marked_log_mass_derivative",
+      "UV.HeatLinkMarks.Log.cyclic_integral",
+      "UV.HeatLinkMarks.Log.logTrace_zero",
+      "UV.HeatLinkMarks.Log.logTrace_mass",
+      "UV.HeatLinkMarks.Log.logTrace_eq_mass",
+      "UV.HeatLinkMarks.Log.relative_square_zero",
+      "UV.HeatLinkMarks.Log.relative_taylor_entry",
+      "UV.HeatLinkMarks.Log.taylorVertex_eq",
+      "UV.HeatLinkMarks.Log.taylorVertex_each_leg"
+    ],
+    "scope": "At every positive marked order, cyclic translation in the conserving carrier integral gives the derivative in auxiliary mass. Absolute domination and the zero limit at infinite mass prove the normalized primitive for the negative logarithm. The free subtraction has no positive-order marks. No trace-class assumption on the unexpanded infinite-volume determinant is used."
   }
 }

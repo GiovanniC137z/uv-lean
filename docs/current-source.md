@@ -18,7 +18,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:phys-uv-boundary-overlap](../paper/current/UV.tex#L2168) | verified |
 | [prop:final-collar-uv](../paper/current/UV.tex#L2459) | verified |
 | [cor:final-collar-joint-uv](../paper/current/UV.tex#L2589) | verified |
-| [prop:normal-spin-gap-uv](../paper/current/UV.tex#L2667) | partial |
+| [prop:normal-spin-gap-uv](../paper/current/UV.tex#L2667) | verified |
 | [prop:normal-spin-average-uv](../paper/current/UV.tex#L2794) | verified |
 | [thm:uvpeN-directional-power](../paper/current/UV.tex#L3312) | verified |
 | [prop:physical-uv-retained-minors](../paper/current/UV.tex#L3541) | verified |
@@ -44,7 +44,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | verified |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
-| [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | partial |
+| [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | partial |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
 | [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
@@ -149,7 +149,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:repair-dirac-uv](../paper/current/UV.tex#L24017) | partial |
 | [prop:repair-projector-uv](../paper/current/UV.tex#L24129) | verified |
 | [prop:repair-boost-tail-uv](../paper/current/UV.tex#L24202) | verified |
-| [prop:carrier-invariant-current-uv](../paper/current/UV.tex#L24327) | partial |
+| [prop:carrier-invariant-current-uv](../paper/current/UV.tex#L24327) | verified |
 | [prop:carrier-sewn-uv](../paper/current/UV.tex#L24471) | verified |
 | [prop:carrier-portal-uv](../paper/current/UV.tex#L24713) | verified |
 | [prop:repair-pair-curvature-uv](../paper/current/UV.tex#L24858) | partial |
@@ -162,7 +162,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
 | [prop:carrier-holonomy-uv](../paper/current/UV.tex#L26070) | verified |
 | [prop:nativefull-shell-mark-uv](../paper/current/UV.tex#L26366) | partial |
-| [prop:monomial-charged-winding-uv](../paper/current/UV.tex#L26608) | partial |
+| [prop:monomial-charged-winding-uv](../paper/current/UV.tex#L26608) | verified |
 | [prop:nativefull-compressed-all-uv](../paper/current/UV.tex#L26838) | verified |
 | [cor:nativefull-open-uv](../paper/current/UV.tex#L26951) | verified |
 | [prop:nativefull-alllegs-uv](../paper/current/UV.tex#L27043) | verified |
@@ -176,8 +176,8 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:monomial-marked-sewing-uv](../paper/current/UV.tex#L42624) | verified |
 | [prop:closing-uv-ordered-Maxwell](../paper/current/UV.tex#L42759) | partial |
 | [prop:native-relative-density-uv](../paper/current/UV.tex#L42922) | partial |
-| [prop:physical-joint-hopping-uv](../paper/current/UV.tex#L43130) | partial |
-| [cor:physical-joint-open-uv](../paper/current/UV.tex#L43263) | partial |
+| [prop:physical-joint-hopping-uv](../paper/current/UV.tex#L43130) | verified |
+| [cor:physical-joint-open-uv](../paper/current/UV.tex#L43263) | verified |
 | [cor:physical-electric-common-depth-uv](../paper/current/UV.tex#L43362) | partial |
 | [thm:ct-uv-gauged-graphs](../paper/current/UV.tex#L43440) | partial |
 | [prop:ct-uv-rooted-soft](../paper/current/UV.tex#L43599) | partial |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-277 of 758 displays have an individual mapping, including 248 verified, 24 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+278 of 758 displays have an individual mapping, including 250 verified, 23 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -311,8 +311,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:s6-heatlink-source](../paper/current/UV.tex#L7847) | No separate equation mapping |
 | [eq:s6-ordinary-paired-det](../paper/current/UV.tex#L7898) | No separate equation mapping |
 | [eq:s6-zero](../paper/current/UV.tex#L8004) | No separate equation mapping |
-| [eq:s6-eachleg](../paper/current/UV.tex#L8035) | partial |
-| [eq:s6-massres](../paper/current/UV.tex#L8049) | No separate equation mapping |
+| [eq:s6-eachleg](../paper/current/UV.tex#L8035) | verified |
+| [eq:s6-massres](../paper/current/UV.tex#L8049) | verified |
 | [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | No separate equation mapping |
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | No separate equation mapping |
 | [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | No separate equation mapping |
