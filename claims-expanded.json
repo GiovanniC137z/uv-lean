@@ -1902,15 +1902,28 @@
       "title_tex": "Continuum photon sewing with open charged wave packets",
       "source_line": 8000,
       "statement_tex": "At fixed positive charged width and harmonic readout, take a connected\nEuclidean graph on $\\mathbb R^4$ with at least one open charged chain.\nSmear both ends of every open chain with $L^2$ spinor wavefunctions.\nExternal photon momenta are fixed and their legs are amputated.\nCollect all contacts of each closed charged loop into its determinant\nvertex. In the graph of photon lines, contract each charged chain or\nloop to a vertex, then identify all open vertices with a single root.\nAssume this rooted multigraph has no bridge, meaning that removing\nany single photon edge leaves it connected. The remaining momentum integral is\nabsolutely convergent at zero and at infinity at every finite order,\nalso at exceptional external photon momenta. This includes graphs\nwith no closed charged loops. The conclusion concerns fixed-depth\ncontinuum coefficients.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.HeatLinkMarks.open_only_graph_integrable",
         "UV.HeatLinkMarks.open_heat_chains_sewing",
         "UV.HeatLinkMarks.closed_component_two_attachments",
-        "UV.HeatLinkMarks.mixed_components_sewing"
+        "UV.HeatLinkMarks.mixed_components_sewing",
+        "UV.CommonSink.two_bases",
+        "UV.CommonSink.same_flow",
+        "UV.CommonSink.change_integrable",
+        "UV.CommonSink.cap_integrable",
+        "UV.CommonSink.edge_square",
+        "UV.CommonSink.majorant",
+        "UV.CommonSink.Data.conserve",
+        "UV.CommonSink.Data.weight_bound",
+        "UV.CommonSink.Data.routing_exists",
+        "UV.CommonSink.Data.weight_integrable",
+        "UV.CommonSink.Data.nonzero_ae",
+        "UV.CommonSink.Data.common_sink",
+        "UV.CommonSink.Data.common_sink_slots"
       ],
       "lean_projects": {},
-      "scope": "For a continuum graph containing only open charged chains, derives the absolute integral using the massive heat vertices, transverse photons, and the product of L² endpoint packet norms. For mixed graphs the bridgeless rooted incidence graph forces two distinct mixed attachments on each closed component. Their positive continuum convolution has a uniform bound for all prescribed totals, including zero and dependent totals. Construction of the complete determinant vertices and routing of all closed components into this bound remain open.",
+      "scope": "At fixed positive heat width, readout height and mass, identify the open chains with one root. Connectedness and connectedness after every single labelled edge deletion give two incidence bases whose shared tree edges have two closed ends. In any chord chart the proof integrates the actual transverse photon factors, full polarized log vertices and the open heat words with two square-integrable spinor packets per chain. It constructs the signed open contacts from a bijection of root slots, proves conservation on every closed loop and excludes zero internal transfers almost everywhere for arbitrary fixed external data. Self-contractions, parallel lines and the case of no closed loops are included. This is a statement about each finite continuum coefficient.",
       "statement_change": "new"
     },
     {
@@ -12752,6 +12765,19 @@
       ]
     },
     {
+      "label": "eq:g5-arrow-product",
+      "source_line": 5187,
+      "status": "verified",
+      "scope": "The two selected commutator components and their symmetric supertrace give the Grassmann bilinear with matrix VU. Applying the owner real part proves the displayed real pairing, with the odd-block sign and the factor one half.",
+      "lean": [
+        "UV.DiracArrow.curvature12",
+        "UV.DiracArrow.curvature43",
+        "UV.DiracArrow.selected_path_supertrace",
+        "UV.DiracArrow.curvature_density_eq_bilinear",
+        "UV.DiracArrow.real_arrow_product"
+      ]
+    },
+    {
       "label": "eq:g5M-induced",
       "source_line": 5450,
       "status": "partial",
@@ -12856,15 +12882,32 @@
     {
       "label": "eq:s6-heatK",
       "source_line": 7663,
-      "status": "partial",
-      "scope": "The normalized heat density and its spin-weighted negative gradient give K, including the factor 1/(2σ²). Its Fourier transform with any finite number of directional displacement marks agrees with the marked symbol in the four-plane chart. The general background connection and its represented gauge transport still require an action-level identification.",
+      "status": "verified",
+      "scope": "For a real field on the universal cover the straight connection evaluated on the displacement gives the Wilson phase including the charge. At positive width the negative Clifford gradient of the normalized density gives the spin kernel, including the factor 1/(2a²). Its Fourier moments use the same four unit axes.",
       "lean": [
         "UV.HeatLinkMarks.density_eq",
         "UV.HeatLinkMarks.density_gradient",
         "UV.HeatLinkMarks.spinKernel_gradient",
         "UV.HeatLinkMarks.spin_transform",
         "UV.HeatLinkMarks.spin_mark_transform",
-        "UV.HeatLinkMarks.locked_mark"
+        "UV.HeatLinkMarks.locked_mark",
+        "UV.HeatLinkMarks.link_straight",
+        "UV.HeatLinkMarks.heat_link_formula",
+        "UV.HeatLinkMarks.chordPhase_norm"
+      ]
+    },
+    {
+      "label": "eq:s6-D",
+      "source_line": 7679,
+      "status": "verified",
+      "scope": "The local and displaced VU blocks after the constant chirality row substitution act as the mass plus the stated whole-cover Wilson integral, with the heat density counted once. Proves absolute integrability on bounded continuous spinor tests, gauge covariance for a continuous connection and a continuously differentiable gauge parameter, and chirality reversal for the displaced kernel.",
+      "lean": [
+        "UV.HeatLinkMarks.segment_row",
+        "UV.HeatLinkMarks.induced_action",
+        "UV.HeatLinkMarks.hop_integrable",
+        "UV.HeatLinkMarks.action_covariant",
+        "UV.HeatLinkMarks.segment_chiral",
+        "UV.DiracArrow.real_arrow_product"
       ]
     },
     {
@@ -12878,6 +12921,19 @@
         "UV.HeatLinkMarks.spin_transform",
         "UV.HeatLinkMarks.locked_free_inverse",
         "UV.HeatLinkMarks.locked_one_mark_ward"
+      ]
+    },
+    {
+      "label": "eq:s6-zero",
+      "source_line": 7874,
+      "status": "verified",
+      "scope": "For positive mass and height the four-spinor determinant has the displayed squared form. Its real log Hessian is absolutely integrable in any two directions and its integral is zero by integration by parts. The complete polarized two-leg log vertex at zero transfer equals the normalized Hessian integral and vanishes for every pair of unit polarizations.",
+      "lean": [
+        "UV.HeatLinkDeterminant.relative_free_symbol_det",
+        "UV.HeatLinkDeterminant.free_det_on_chart",
+        "UV.HeatLinkDeterminant.log_hessian_zero",
+        "UV.HeatLinkDeterminant.zero_hessian",
+        "UV.HeatLinkDeterminant.zero_response"
       ]
     },
     {

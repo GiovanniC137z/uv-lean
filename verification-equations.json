@@ -1915,15 +1915,18 @@
     ]
   },
   "eq:s6-heatK": {
-    "status": "partial",
-    "scope": "The normalized heat density and its spin-weighted negative gradient give K, including the factor 1/(2σ²). Its Fourier transform with any finite number of directional displacement marks agrees with the marked symbol in the four-plane chart. The general background connection and its represented gauge transport still require an action-level identification.",
+    "status": "verified",
+    "scope": "For a real field on the universal cover the straight connection evaluated on the displacement gives the Wilson phase including the charge. At positive width the negative Clifford gradient of the normalized density gives the spin kernel, including the factor 1/(2a²). Its Fourier moments use the same four unit axes.",
     "lean": [
       "UV.HeatLinkMarks.density_eq",
       "UV.HeatLinkMarks.density_gradient",
       "UV.HeatLinkMarks.spinKernel_gradient",
       "UV.HeatLinkMarks.spin_transform",
       "UV.HeatLinkMarks.spin_mark_transform",
-      "UV.HeatLinkMarks.locked_mark"
+      "UV.HeatLinkMarks.locked_mark",
+      "UV.HeatLinkMarks.link_straight",
+      "UV.HeatLinkMarks.heat_link_formula",
+      "UV.HeatLinkMarks.chordPhase_norm"
     ]
   },
   "eq:s6-tilted-depth-law": {
@@ -3573,5 +3576,39 @@
       "UV.HeatLinkMarks.Log.taylorVertex_each_leg"
     ],
     "scope": "At every positive marked order, cyclic translation in the conserving carrier integral gives the derivative in auxiliary mass. Absolute domination and the zero limit at infinite mass prove the normalized primitive for the negative logarithm. The free subtraction has no positive-order marks. No trace-class assumption on the unexpanded infinite-volume determinant is used."
+  },
+  "eq:g5-arrow-product": {
+    "status": "verified",
+    "scope": "The two selected commutator components and their symmetric supertrace give the Grassmann bilinear with matrix VU. Applying the owner real part proves the displayed real pairing, with the odd-block sign and the factor one half.",
+    "lean": [
+      "UV.DiracArrow.curvature12",
+      "UV.DiracArrow.curvature43",
+      "UV.DiracArrow.selected_path_supertrace",
+      "UV.DiracArrow.curvature_density_eq_bilinear",
+      "UV.DiracArrow.real_arrow_product"
+    ]
+  },
+  "eq:s6-D": {
+    "status": "verified",
+    "scope": "The local and displaced VU blocks after the constant chirality row substitution act as the mass plus the stated whole-cover Wilson integral, with the heat density counted once. Proves absolute integrability on bounded continuous spinor tests, gauge covariance for a continuous connection and a continuously differentiable gauge parameter, and chirality reversal for the displaced kernel.",
+    "lean": [
+      "UV.HeatLinkMarks.segment_row",
+      "UV.HeatLinkMarks.induced_action",
+      "UV.HeatLinkMarks.hop_integrable",
+      "UV.HeatLinkMarks.action_covariant",
+      "UV.HeatLinkMarks.segment_chiral",
+      "UV.DiracArrow.real_arrow_product"
+    ]
+  },
+  "eq:s6-zero": {
+    "status": "verified",
+    "scope": "For positive mass and height the four-spinor determinant has the displayed squared form. Its real log Hessian is absolutely integrable in any two directions and its integral is zero by integration by parts. The complete polarized two-leg log vertex at zero transfer equals the normalized Hessian integral and vanishes for every pair of unit polarizations.",
+    "lean": [
+      "UV.HeatLinkDeterminant.relative_free_symbol_det",
+      "UV.HeatLinkDeterminant.free_det_on_chart",
+      "UV.HeatLinkDeterminant.log_hessian_zero",
+      "UV.HeatLinkDeterminant.zero_hessian",
+      "UV.HeatLinkDeterminant.zero_response"
+    ]
   }
 }

@@ -45,7 +45,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
-| [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | partial |
+| [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | verified |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
 | [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-278 of 758 displays have an individual mapping, including 250 verified, 23 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+281 of 758 displays have an individual mapping, including 254 verified, 22 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -289,7 +289,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:polish3-wilson-factor](../paper/current/UV.tex#L4999) | verified |
 | [eq:g5W-Wiener](../paper/current/UV.tex#L5023) | verified |
 | [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | verified |
-| [eq:g5-arrow-product](../paper/current/UV.tex#L5317) | No separate equation mapping |
+| [eq:g5-arrow-product](../paper/current/UV.tex#L5317) | verified |
 | [eq:g5M-parent](../paper/current/UV.tex#L5554) | No separate equation mapping |
 | [eq:g5M-induced](../paper/current/UV.tex#L5580) | partial |
 | [eq:g5M-HSmarks](../paper/current/UV.tex#L5709) | No separate equation mapping |
@@ -305,12 +305,12 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:geom-new-conformal-uv](../paper/current/UV.tex#L7376) | verified |
 | [eq:g5F-budget](../paper/current/UV.tex#L7571) | No separate equation mapping |
 | [eq:g5F-normal-action](../paper/current/UV.tex#L7670) | verified |
-| [eq:s6-heatK](../paper/current/UV.tex#L7793) | partial |
-| [eq:s6-D](../paper/current/UV.tex#L7809) | No separate equation mapping |
+| [eq:s6-heatK](../paper/current/UV.tex#L7793) | verified |
+| [eq:s6-D](../paper/current/UV.tex#L7809) | verified |
 | [eq:s6-d](../paper/current/UV.tex#L7822) | verified |
 | [eq:s6-heatlink-source](../paper/current/UV.tex#L7847) | No separate equation mapping |
 | [eq:s6-ordinary-paired-det](../paper/current/UV.tex#L7898) | No separate equation mapping |
-| [eq:s6-zero](../paper/current/UV.tex#L8004) | No separate equation mapping |
+| [eq:s6-zero](../paper/current/UV.tex#L8004) | verified |
 | [eq:s6-eachleg](../paper/current/UV.tex#L8035) | verified |
 | [eq:s6-massres](../paper/current/UV.tex#L8049) | verified |
 | [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | No separate equation mapping |
