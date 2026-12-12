@@ -5901,10 +5901,13 @@
   },
   "eq:fix-inclusive-Markov-uv": {
     "status": "verified",
+    "scope": "The stationary squared-difference limit of the real readout and the positive-time spectral representation for the phase yield its finite first moment and both port bounds, including for symmetric jump laws.",
     "lean": [
-      "UV.LocalLaws.inclusive_port"
-    ],
-    "scope": "For the spectral probability measure of the unit modulated state with the stated first-moment bound L²CX, the tangent lower bound for the shifted inverse and the upper bound by 1/X give both constants. The proof starts at the spectral measure level."
+      "UV.LocalLaws.inclusive_port",
+      "UV.Inclusive.phase_diff",
+      "UV.Inclusive.first_moment",
+      "UV.Inclusive.energy_and_port"
+    ]
   },
   "eq:path-g-area-uv": {
     "status": "verified",
@@ -6456,17 +6459,32 @@
   },
   "eq:fifth-elastic-recoil-uv": {
     "status": "partial",
+    "scope": "The angular integral in the reduced chart is exact and the 248-ball weight gives the bounded remainder and logarithmic growth after radial integration. The original phase-space substitution and separate integrability of the unreduced terms remain open.",
     "lean": [
-      "UV.LateFinish.recoil_log"
-    ],
-    "scope": "With γ=cosh ζ and t=cosh η−1, the inverse-hyperbolic-sine part of the indicated primitive is exactly 2ζ/γ at the stated endpoints. The full integrated recoil asymptotic, including a uniform bound on the remainder, remains open."
+      "UV.LateFinish.recoil_log",
+      "UV.Elastic.densities",
+      "UV.Elastic.recoil_difference",
+      "UV.Elastic.recoil_primitive",
+      "UV.Elastic.angular_primitive",
+      "UV.Elastic.recoil_exact",
+      "UV.Elastic.weight_integrable",
+      "UV.Elastic.correction_integrable",
+      "UV.Elastic.integrated_recoil",
+      "UV.Elastic.recoil_bounded",
+      "UV.Elastic.recoil_growth"
+    ]
   },
   "eq:fifth-elastic-symmetric-uv": {
     "status": "partial",
+    "scope": "Integrated Ward comparison under absolute integrability of both gains, and exact reduced radial identity. The phase-space change and integrability starting from the original momenta still need verification.",
     "lean": [
-      "UV.LateFinish.recoil_symmetric"
-    ],
-    "scope": "For |d|<r the exact pointwise Ward relation reduces the symmetric recoil combination to the conserved contraction divided by r²−d². The spin trace, invariant phase-space reduction and endpoint integrability of the last radial expression remain open."
+      "UV.LateFinish.recoil_symmetric",
+      "UV.Elastic.ward_integrals",
+      "UV.Elastic.symmetric_point",
+      "UV.Elastic.sym_exact",
+      "UV.Elastic.profile_integrable",
+      "UV.Elastic.integrated_symmetric"
+    ]
   },
   "eq:six-dirac-block-limit-uv": {
     "status": "partial",
@@ -6511,6 +6529,169 @@
       "UV.PhotonBand.outside",
       "UV.PhotonBand.spectral_band",
       "UV.PhotonBand.normalized"
+    ]
+  },
+  "eq:fw-antiverse-adjoint": {
+    "status": "verified",
+    "scope": "The opposite endpoint pairing is constant for admitted evolutions with a common symmetric generator. Reversing the Dyson words on their common domain also gives the conjugate scalar amplitude term by term and for a convergent series.",
+    "lean": [
+      "UV.SectorPlane.antiverse_adjoint",
+      "UV.SectorPlane.Dyson.word_adjoint",
+      "UV.SectorPlane.Dyson.term_adjoint",
+      "UV.SectorPlane.Dyson.antiverse_sum"
+    ]
+  },
+  "eq:fw-creation-balance": {
+    "status": "verified",
+    "scope": "The unit carrier converts vanishing total directed displacement to equality of the two sector sums. A nonempty event with every outgoing oriented magnitude positive requires both sectors in the absence of recoil.",
+    "lean": [
+      "UV.SectorPlane.creation_balance",
+      "UV.SectorPlane.creation_requires_both"
+    ]
+  },
+  "eq:fw-elastic-amplitude": {
+    "status": "verified",
+    "scope": "On the stated tree pairing and spinor completeness, the assigned contractions, directed spacelike propagator limit and massive spin traces give the toy amplitude and the full unequal-mass spin average on one sector plane.",
+    "lean": [
+      "UV.SectorPlane.Elastic.assignments",
+      "UV.SectorPlane.Elastic.elastic_amplitude",
+      "UV.SectorPlane.Elastic.current_star",
+      "UV.SectorPlane.Elastic.spin_sum",
+      "UV.SectorPlane.Elastic.elastic_trace",
+      "UV.SectorPlane.Elastic.elastic_contraction",
+      "UV.SectorPlane.Elastic.average_spin",
+      "UV.SectorPlane.Elastic.elastic_average",
+      "UV.SectorPlane.Elastic.elastic_profile_ratio"
+    ]
+  },
+  "eq:fw-elastic-phase-space": {
+    "status": "verified",
+    "scope": "On the regular positive-energy shell with nonzero center-of-mass momentum the radial and angular changes of variables give the Källén flux, momentum, phase density and differential cross section including the azimuth factor.",
+    "lean": [
+      "UV.SectorPlane.Elastic.energy_derivative",
+      "UV.SectorPlane.Elastic.total_strict",
+      "UV.SectorPlane.Elastic.shell_image",
+      "UV.SectorPlane.Elastic.radial_pushforward",
+      "UV.SectorPlane.Elastic.transfer_pushforward",
+      "UV.SectorPlane.Elastic.phase_space"
+    ]
+  },
+  "eq:physical-inclusive-pair-uv": {
+    "status": "verified",
+    "scope": "The two spin frames yield the rest-frame vector trace 4(S+2m²) before the squared channel coefficient. The prescribed covariant two-body phase space gives the single-channel normalization. The inclusive sum is an extended positive sum over exactly the open orthogonal channels, without a finite-multiplicity assumption.",
+    "lean": [
+      "UV.VectorPair.spin",
+      "UV.VectorPair.trace",
+      "UV.VectorPair.phase_space",
+      "UV.VectorPair.inclusive",
+      "UV.VectorPair.tail"
+    ]
+  },
+  "eq:closing-uv-optical-ward": {
+    "status": "verified",
+    "scope": "For the specified Gaussian hopping on the sector plane, the contact and two-resolvent current traces are separately absolutely integrable. Spatial integration by parts identifies the contact with the inverse spectral moment. The complete response equals the subtracted Stieltjes formula for x ≥ 0, including its static zero.",
+    "lean": [
+      "UV.SectorPlane.UniformOptical.uniform_link",
+      "UV.SectorPlane.UniformOptical.hop_value",
+      "UV.SectorPlane.UniformOptical.weight_trace",
+      "UV.SectorPlane.UniformOptical.contact_occupied",
+      "UV.SectorPlane.UniformOptical.current_insertions",
+      "UV.SectorPlane.UniformOptical.mixed_frequency",
+      "UV.SectorPlane.UniformOptical.direct_frequency",
+      "UV.SectorPlane.UniformOptical.contact_loop_int",
+      "UV.SectorPlane.UniformOptical.current_loop_int",
+      "UV.SectorPlane.UniformOptical.contact_integral",
+      "UV.SectorPlane.UniformOptical.current_integral",
+      "UV.SectorPlane.UniformOptical.occ_ibp",
+      "UV.SectorPlane.UniformOptical.seagull_sum_rule",
+      "UV.SectorPlane.UniformOptical.pair_integral",
+      "UV.SectorPlane.UniformOptical.optical_ward",
+      "UV.SectorPlane.UniformOptical.complete_response"
+    ]
+  },
+  "eq:fifth-elastic-optical-uv": {
+    "status": "verified",
+    "scope": "The specified photon and pair conversion generator exponentiates on the two-state block, including a zero pair row. Orthogonality, symmetry of the reference heat transfer and its free photon action give the full two-point expression without assuming that the pair row is a reference eigenvector.",
+    "lean": [
+      "UV.Elastic.rotation",
+      "UV.Elastic.pair_row",
+      "UV.Elastic.optical"
+    ]
+  },
+  "eq:fifth-elastic-boost-uv": {
+    "status": "partial",
+    "scope": "The limiting constant is finite and strictly positive with the stated coefficient for the actual ball mark. The three separate boost limits and their uniform endpoint bounds remain open.",
+    "lean": [
+      "UV.Elastic.weight_tail",
+      "UV.Elastic.weight_integrable",
+      "UV.Elastic.mark_pos",
+      "UV.Elastic.boost_constant_positive"
+    ]
+  },
+  "eq:fix-inclusive-Markov-history-uv": {
+    "status": "verified",
+    "scope": "For the spectral laws of the prefix states, the contractions and phase moment bounds control the complete sewn squared norm on the simultaneous short box and on the full positive orthant. Integration yields both constants for every positive finite history length.",
+    "lean": [
+      "UV.Inclusive.energy_and_port",
+      "UV.Inclusive.History.estimate",
+      "UV.Inclusive.History.history"
+    ]
+  },
+  "eq:fix-threshold-sphere-uv": {
+    "status": "verified",
+    "scope": "The normalized S³ polar average is evaluated by a cotangent change of variables. The Green integral is finite also on the sphere, where the two radial branches agree. The boundary weight is defined by squaring this profile.",
+    "lean": [
+      "UV.Inclusive.Sphere.normalized",
+      "UV.Inclusive.Sphere.sphere",
+      "UV.Inclusive.Sphere.sphere_polar"
+    ]
+  },
+  "eq:fix-inclusive-ball-uv": {
+    "status": "partial",
+    "scope": "The uniform half-limit follows for every isometric four-plane embedding from the Neumann interior test identities, contractivity, the modulation product rule and L² approximation of the constant state. A concrete realization of the test structure for the normalized ball and its Neumann operator remains open.",
+    "lean": [
+      "UV.Inclusive.Ball.Core.individual",
+      "UV.Inclusive.Ball.Core.conjugation",
+      "UV.Inclusive.Ball.Core.residual",
+      "UV.Inclusive.Ball.Core.tested_bound",
+      "UV.Inclusive.Ball.Core.uniform",
+      "UV.Inclusive.Ball.Core.embedded_port"
+    ]
+  },
+  "eq:uv-rigid-geometric-current": {
+    "status": "verified",
+    "scope": "The three-dimensional kernel has unit mass and forward transform exp(−a‖k‖) at every momentum for a>0. The translating source obeys pointwise continuity and gives the transverse mode coupling. Nonzero modes minimize the half-line energy with decay. The multiplier at k=0 stays one.",
+    "lean": [
+      "UV.RigidFinish.poisson_mixture",
+      "UV.RigidFinish.poisson_probability",
+      "UV.RigidFinish.poisson_forward",
+      "UV.RigidFinish.current_time",
+      "UV.RigidFinish.current_divergence",
+      "UV.RigidFinish.rigid_continuity",
+      "UV.RigidFinish.rigid_total_charge",
+      "UV.RigidFinish.rigid_forward",
+      "UV.RigidFinish.rigid_mode_minimum",
+      "UV.RigidFinish.rigid_zero_mode",
+      "UV.RigidFinish.rigid_zero_mode_no_decay",
+      "UV.RigidFinish.moving_source",
+      "UV.RigidFinish.projected_forward",
+      "UV.RigidFinish.Polarization.current_vertex"
+    ]
+  },
+  "eq:g5M-soft-mass": {
+    "status": "verified",
+    "scope": "The continuum transverse response for unit polarization 2 and momentum along unit axis 1 tends to the stated absolute radial integral. For nonzero charge the term is strictly negative. At fixed positive mass its L² rescaling tends to −e²/(64π²) as L decreases to zero. This is a quadratic coefficient.",
+    "lean": [
+      "UV.SoftMass.spin_zero",
+      "UV.SoftMass.density_integrable",
+      "UV.SoftMass.radial_integrable",
+      "UV.SoftMass.coefficient_ward",
+      "UV.SoftMass.soft_limit",
+      "UV.SoftMass.coefficient_negative",
+      "UV.SoftMass.perpendicular",
+      "UV.SoftMass.axial_limit",
+      "UV.SoftMass.loss",
+      "UV.SoftMass.scaled_depth_limit"
     ]
   }
 }

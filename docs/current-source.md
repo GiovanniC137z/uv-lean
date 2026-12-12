@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-684 of 758 labels have an individual mapping, including 518 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+697 of 758 labels have an individual mapping, including 529 verified, 41 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -298,7 +298,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:g5M-sewing](../paper/current/UV.tex#L5718) | definition_or_hypothesis |
 | [eq:s6A-photon-ring](../paper/current/UV.tex#L5795) | verified |
 | [eq:g5R-Ward-vertex](../paper/current/UV.tex#L5947) | No separate equation mapping |
-| [eq:g5M-soft-mass](../paper/current/UV.tex#L5990) | No separate equation mapping |
+| [eq:g5M-soft-mass](../paper/current/UV.tex#L5990) | verified |
 | [eq:g5N-bridge](../paper/current/UV.tex#L6124) | verified |
 | [eq:g5N-moment](../paper/current/UV.tex#L6137) | verified |
 | [eq:g5N-normal-geometry](../paper/current/UV.tex#L6157) | verified |
@@ -335,7 +335,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:closure-uv-depth-spectrum](../paper/current/UV.tex#L10191) | No separate equation mapping |
 | [eq:uv-relative-spectral-law](../paper/current/UV.tex#L10293) | partial |
 | [eq:closing-uv-temporal-mark](../paper/current/UV.tex#L10451) | verified |
-| [eq:closing-uv-optical-ward](../paper/current/UV.tex#L10603) | No separate equation mapping |
+| [eq:closing-uv-optical-ward](../paper/current/UV.tex#L10603) | verified |
 | [eq:closing-uv-density-hard](../paper/current/UV.tex#L10637) | verified |
 | [eq:final-uv-gauss-window](../paper/current/UV.tex#L10860) | verified |
 | [eq:ct-uv-complete-density](../paper/current/UV.tex#L10890) | verified |
@@ -351,10 +351,10 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fw-physical-endpoints](../paper/current/UV.tex#L11460) | verified |
 | [eq:fw-signed-orderers](../paper/current/UV.tex#L11477) | verified |
 | [eq:fw-dyson-direction](../paper/current/UV.tex#L11517) | definition_or_hypothesis |
-| [eq:fw-antiverse-adjoint](../paper/current/UV.tex#L11529) | No separate equation mapping |
+| [eq:fw-antiverse-adjoint](../paper/current/UV.tex#L11529) | verified |
 | [eq:fw-mixed-boundary-amplitudes](../paper/current/UV.tex#L11546) | definition_or_hypothesis |
 | [eq:fw-creation-slots](../paper/current/UV.tex#L11570) | definition_or_hypothesis |
-| [eq:fw-creation-balance](../paper/current/UV.tex#L11584) | No separate equation mapping |
+| [eq:fw-creation-balance](../paper/current/UV.tex#L11584) | verified |
 | [eq:fw-positive-state-measure](../paper/current/UV.tex#L11610) | verified |
 | [eq:fw-cut-routing](../paper/current/UV.tex#L11627) | verified |
 | [eq:fourier-locking](../paper/current/UV.tex#L11651) | verified · [Archive, revised display](equation-coverage.md#eq-fourier-locking) |
@@ -579,7 +579,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:massless-branch](../paper/current/UV.tex#L17054) | verified · [Archive, same display](equation-coverage.md#eq-massless-branch) |
 | [eq:physical-unitarity-identity](../paper/current/UV.tex#L17138) | verified · [Archive, same display](equation-coverage.md#eq-physical-unitarity-identity) |
 | [eq:optical](../paper/current/UV.tex#L17154) | partial · [Archive, same display](equation-coverage.md#eq-optical) |
-| [eq:physical-inclusive-pair-uv](../paper/current/UV.tex#L17229) | No separate equation mapping |
+| [eq:physical-inclusive-pair-uv](../paper/current/UV.tex#L17229) | verified |
 | [eq:physical-relative-pair-uv](../paper/current/UV.tex#L17337) | verified |
 | [eq:physical-relative-pair-density-uv](../paper/current/UV.tex#L17356) | verified |
 | [eq:closure-native-flux-uv](../paper/current/UV.tex#L17512) | verified |
@@ -637,7 +637,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:rect-pair-optical-uv](../paper/current/UV.tex#L29297) | verified |
 | [eq:rect-polar-uv](../paper/current/UV.tex#L29360) | verified |
 | [eq:rect-threshold-uv](../paper/current/UV.tex#L29524) | partial |
-| [eq:fix-threshold-sphere-uv](../paper/current/UV.tex#L29565) | No separate equation mapping |
+| [eq:fix-threshold-sphere-uv](../paper/current/UV.tex#L29565) | verified |
 | [eq:fix-threshold-log-uv](../paper/current/UV.tex#L29604) | verified |
 | [eq:fix-threshold-cuts-uv](../paper/current/UV.tex#L29632) | verified |
 | [eq:fix-relative-spectrum-uv](../paper/current/UV.tex#L29653) | verified |
@@ -659,8 +659,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:paired-coherent-Wilson-uv](../paper/current/UV.tex#L30762) | verified |
 | [eq:paired-measured-gas-uv](../paper/current/UV.tex#L30819) | verified |
 | [eq:fix-inclusive-Markov-uv](../paper/current/UV.tex#L30904) | verified |
-| [eq:fix-inclusive-Markov-history-uv](../paper/current/UV.tex#L30933) | No separate equation mapping |
-| [eq:fix-inclusive-ball-uv](../paper/current/UV.tex#L30966) | No separate equation mapping |
+| [eq:fix-inclusive-Markov-history-uv](../paper/current/UV.tex#L30933) | verified |
+| [eq:fix-inclusive-ball-uv](../paper/current/UV.tex#L30966) | partial |
 | [eq:path-g-annealed-uv](../paper/current/UV.tex#L31061) | verified |
 | [eq:path-g-area-uv](../paper/current/UV.tex#L31115) | verified |
 | [eq:path-g-joint-uv](../paper/current/UV.tex#L31151) | verified |
@@ -762,8 +762,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fifth-excursion-levy-uv](../paper/current/UV.tex#L38909) | verified |
 | [eq:fifth-elastic-bound-uv](../paper/current/UV.tex#L39394) | No separate equation mapping |
 | [eq:fifth-elastic-square-uv](../paper/current/UV.tex#L39438) | definition_or_hypothesis |
-| [eq:fifth-elastic-optical-uv](../paper/current/UV.tex#L39473) | No separate equation mapping |
-| [eq:fifth-elastic-boost-uv](../paper/current/UV.tex#L39520) | No separate equation mapping |
+| [eq:fifth-elastic-optical-uv](../paper/current/UV.tex#L39473) | verified |
+| [eq:fifth-elastic-boost-uv](../paper/current/UV.tex#L39520) | partial |
 | [eq:fifth-elastic-recoil-uv](../paper/current/UV.tex#L39601) | partial |
 | [eq:fifth-elastic-symmetric-uv](../paper/current/UV.tex#L39635) | partial |
 | [eq:six-curvature-floor-uv](../paper/current/UV.tex#L39696) | verified |
@@ -796,7 +796,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:seam-uv-open-envelope](../paper/current/UV.tex#L43795) | verified |
 | [eq:reference-spin-uv](../paper/current/UV.tex#L44090) | verified |
 | [eq:closing-uv-photon-band](../paper/current/UV.tex#L44330) | verified |
-| [eq:uv-rigid-geometric-current](../paper/current/UV.tex#L44475) | No separate equation mapping |
+| [eq:uv-rigid-geometric-current](../paper/current/UV.tex#L44475) | verified |
 | [eq:uv-rigid-sector-H](../paper/current/UV.tex#L44505) | verified |
 | [eq:uv-rigid-edge-constants](../paper/current/UV.tex#L44534) | verified |
 | [eq:uv-rigid-exact-laplace](../paper/current/UV.tex#L44572) | verified |
@@ -947,8 +947,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fw-photon-only-action](../paper/current/UV.tex#L48067) | definition_or_hypothesis |
 | [eq:fw-photon-hessian](../paper/current/UV.tex#L48075) | verified |
 | [eq:fw-tagged-canonical-pairing](../paper/current/UV.tex#L48102) | verified |
-| [eq:fw-elastic-amplitude](../paper/current/UV.tex#L48135) | No separate equation mapping |
-| [eq:fw-elastic-phase-space](../paper/current/UV.tex#L48158) | No separate equation mapping |
+| [eq:fw-elastic-amplitude](../paper/current/UV.tex#L48135) | verified |
+| [eq:fw-elastic-phase-space](../paper/current/UV.tex#L48158) | verified |
 | [eq:OQED-medium-line](../paper/current/UV.tex#L48190) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-OQED-medium-line) |
 | [eq:OQED-completed-skeleton](../paper/current/UV.tex#L48206) | definition_or_hypothesis · [Archive, revised display](equation-coverage.md#eq-OQED-completed-skeleton) |
 | [eq:OQED-Schur-increment](../paper/current/UV.tex#L48242) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Schur-increment) |
