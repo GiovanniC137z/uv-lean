@@ -2845,15 +2845,34 @@
     "scope": "For the original massive energy projectors, Lean proves the Ward contraction and signed curvature current. An exact axial substitution along the unit vector of an orthonormal spatial frame gives the moving-frame two-particle Lebesgue measure. Its invariant-mass pushforward against every nonnegative measurable test has the stated threshold and Fourier-normalized scalar density, derived from the Lorentzian contraction of the actual spin projectors. For positive mass and pair length the unsubtracted tail is finite. Every original spin-tensor entry is absolutely integrable uniformly on compact spatial-transfer balls, with both carrier-frequency orderings. Contracting the two original, undisintegrated terms with the two external field strengths gives the quadratic bound at zero. For every future-preserving linear Lorentz transformation the same invertible spin lift carries the two covariantly normalized energy projectors and the uncontracted polarized current; the energy-normalized maps are isometries between the corresponding spin fibers. In the fermionic exterior algebra, number-preserving transfer fixes the vacuum. Extracting the mixed coefficient of the two probes kills all higher Dyson words and leaves the two ordered curvature insertions. Their actual equal-time pair waves are square integrable and their free time transfer is absolutely integrable in the joint momentum and time variables. This proves the coefficient and its O(|Q|²) bound for the implemented background expansion. For two real Fourier photon probes, the field strength and Coulomb primitive come from the same gauge field with unit polarization. First and mixed derivatives of the Fourier-inverted pair kernel against integrable endpoint packets include its opposite endpoint phases. The positive magnetic square root on each finite orbital basis gives a vacuum-preserving kinetic transfer. Construction of the full continuum magnetic transfer and identification with the differentiable continuum background action remain open. The fixed-fiber probe calculation evaluates the field strength at the insertion origin. For the implemented bare response, the simultaneous cutoffs on both momenta and the relative propagation time can be removed."
   },
   "prop:carrier-reflect-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.reflected_history_witness_bound",
       "UV.reflected_history_expansion",
       "UV.reflected_history_negative",
       "UV.reflected_history_quartic_integral_gap",
-      "UV.reflected_history_normalized_tilt"
+      "UV.reflected_history_normalized_tilt",
+      "UV.CarrierTilt.carrier_reflect",
+      "UV.CarrierTilt.carrier_reflect_on_free",
+      "UV.CarrierTilt.carrier_reflect_version",
+      "UV.CarrierTilt.action_finite",
+      "UV.CarrierTilt.negative_cylinder",
+      "UV.CarrierTilt.shift_contrast",
+      "UV.CarrierTilt.translated_partition_identity",
+      "UV.CarrierTilt.translated_field",
+      "UV.CarrierTilt.bounded_negative_test",
+      "UV.CarrierTilt.cameron",
+      "UV.CarrierTilt.translate_law",
+      "UV.CarrierTilt.gaussian_field",
+      "UV.CarrierTilt.heatVector_smearing",
+      "UV.CarrierTilt.heatVector_pair",
+      "UV.CarrierTilt.heatVector_reflected",
+      "UV.CarrierTilt.concentrating_bumps",
+      "UV.CarrierTilt.quartic_shift_limits",
+      "UV.CarrierTilt.quartic_average_limits",
+      "UV.CarrierTilt.bounded_truncation"
     ],
-    "scope": "The indicator difference is a bounded observable. For two independent reflected half histories, Lean proves the exact four-rectangle identity and strict negativity under the complete normalized tilt for every positive coupling when the equal-positive-mass neighborhood and quartic-action separation conditions hold. Strict separation of the ideal reflected quartics is derived for a nonzero compact switch and positive continuous profiles. The Gaussian time-zero disintegration, support of the Cameron–Martin shifts, and realization and approximation of the positive-time witness for the specified isotropic heat-sampled free field remain to be checked."
+    "scope": "For the massive scalar boundary field on the locked Euclidean plane with positive heat lapse and a nonnegative, nonzero compact continuous switch (in particular the even smooth switch), Lean constructs the jointly measurable heat field, proves finiteness of the quartic action almost surely and normalizes the complete Gibbs law. At each λ>0 a bounded real function of a single real smooth compact boundary smear supported in strictly positive time has strictly negative reflected expectation. All jointly measurable versions give the same normalized measure. The proof translates the Gaussian law using a local test and its reflected partner. For concentrating probes the two equal-sign shifted weights tend to zero while the opposite-sign weights return to the positive partition. A strict negative contrast survives truncation at finite parameters. This proves the proposition independently of the manuscript’s intermediate time-zero disintegration. The earlier conditional rectangle proof remains available separately."
   },
   "cor:rough-curvature-uv": {
     "status": "disproved",
@@ -3049,7 +3068,7 @@
     "scope": "For either signed onsite mass, the exact signed divided difference inserts a mark at every allowed position in a resolvent word. Opposite frequencies on the same interval give the printed centered second difference, and a zero frequency uses the derivative. Arbitrary lists of marks on two distinct carrier intervals admit an absolute frequency integral uniform in all translations, with a factor (1+|ν|)⁻¹ for each end. The spatial straight-link Gaussian identity holds at all mark orders. Fourier transformation of the actual directed temporal Wilson pulses on either slot gives the complete permuted divided difference. With finitely many extra derivatives from soft subtractions, the complete n-interval carrier integral costs a mark-dependent constant times π m^(1−n), uniformly in all translations. Fourier inversion with the (2π)⁻⁴ normalization identifies each shifted marked four-momentum loop with its closed signed displacement integral. For the continuum representation after the soft subtraction, each graph is jointly absolutely integrable over all charged momenta and all independent photon momenta, and the resulting integral is absolutely summable in all hop counts. Coulomb lines receive the full squared opposite-frequency weight even for coinciding endpoints. Hard and soft finite source marks expand at their original positions with true unit directions and signed pulse insertions. The joint estimates include the soft interpolation integrals, the charged and photon variables on the continuum, and the corresponding rectangular torus with the zero spatial photon mode removed. Each signed marked closed loop equals the sum of its explicit independent charged Fourier integrals. The placement is jointly measurable and preserves the signed scalar-frequency multiset, including repetitions and zeros. The relative-vertex Fourier integral gives the unique tree flow on Schwartz probes. The mixed derivative of the neutral based matter logarithm at zero sources equals its absolutely summable charged Fourier series. The original affine carrier gives exactly the common offset phase, which cancels at conserved carrier frequency. The marked lifted winding sums converge to the same derivative along independent temporal and spatial exhaustions. For positive a and σ with 2|g|<m, the graph incidence and assignments of photon ends and external marks now construct the signed placements, interpolation variables, complete scalar differences and even two-band log weights. The box Fourier basis includes the lifted spatial displacements and time closure. The final per-volume graph theorems on the continuum and the rectangular torus give joint L¹ in one charged four-momentum per loop and every independent photon four-momentum, summable over all positions and hop lengths. The continuum uses the no-bridge routing, and the torus removes the Gauss zero mode. No charged frequency is integrated first. This statement is graphwise at finite electric order."
   },
   "prop:closing-uv-ordered-Maxwell": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.SectorPlane.orderedOnsite_solution_unique",
       "UV.SectorPlane.orderedOnsite_directed_heat",
@@ -3091,9 +3110,30 @@
       "UV.SectorPlane.OrderedTwoBandPath.neutral_logarithm_fourier_summable",
       "UV.SectorPlane.OrderedTwoBandPath.lifted_density_to_logarithm",
       "UV.SectorPlane.OrderedTwoBandPath.ambient_log_fourier_term",
-      "UV.SectorPlane.OrderedTwoBandPath.ambient_balanced_loop"
+      "UV.SectorPlane.OrderedTwoBandPath.ambient_balanced_loop",
+      "UV.OrderedMaxwell.ordered_maxwell",
+      "UV.OrderedMaxwell.polarized_source",
+      "UV.OrderedMaxwell.coefficient",
+      "UV.OrderedMaxwell.delta",
+      "UV.OrderedMaxwell.tree_adjoint",
+      "UV.OrderedMaxwell.spanning",
+      "UV.OrderedMaxwell.weight",
+      "UV.OrderedMaxwell.oriented_balance",
+      "UV.OrderedMaxwell.translate_cancel",
+      "UV.OrderedMaxwell.gaussian_pairs",
+      "UV.OrderedMaxwell.variance_expansion",
+      "UV.OrderedMaxwell.external_variations",
+      "UV.OrderedMaxwell.log_selection",
+      "UV.OrderedMaxwell.order_cap",
+      "UV.OrderedMaxwell.spatial_nonzero",
+      "UV.OrderedMaxwell.routed_contraction",
+      "UV.OrderedMaxwell.graph_absolute",
+      "UV.OrderedMaxwell.all_paths",
+      "UV.OrderedMaxwell.two_point_order_soft",
+      "UV.OrderedMaxwell.independent_power",
+      "UV.OrderedMaxwell.path_exponential"
     ],
-    "scope": "At m>2|g| and fixed a,σ>0, derives the signed onsite intervals, unit Wilson phases, zero onsite scalar vacuum response, Gaussian return measure and all absolutely summable polynomially marked log words. The normalized volume limit removes the symmetric time slab and nonzero spatial windings. The closed path satisfies the Ward identity and both soft estimates, on the actual affine carrier with unit spatial polarizations. Temporal self-sewing equals the equal-time squared charge with its diagonal self-contractions. For each connected ordered vacuum or two-point graph the complete products of instantaneous and transverse currents are jointly absolutely integrable over all return paths and independent photon four-momenta and absolutely summable over all independent hop counts. The external transverse two-point amplitude obeys a uniform C(ω²+‖p‖²) bound after the integrations and hop sums. The fixed order has finitely many surviving topologies. The actual slab determinant has an absolutely convergent expansion in signed position cycles. Independent real source variations of each signed log word produce the complete product of harmonic Fourier currents, including repeated marks on the same link. A Gaussian Coulomb characteristic function gives the normal-ordered-density square with self-contractions, and the transverse covariance is positive semidefinite. The full based matter logarithm can be differentiated across both the path integral and the infinite hopping sum at every finite Fourier mark order. The Maxwell Gaussian law gives the explicitly labelled two-channel Wick integrals with all self-contractions. Finite-volume determinant cycles are absolutely convergent sums of signed ordered paths over the separate winding of every hop. Translating an actual multiply marked loop gives the character of the sum of its incident four-momenta. Integration over relative vertex positions against a Schwartz packet imposes the unique tree momentum balance with unit Jacobian and factor (2π)^(-4n) for n ungrounded vertices. The periodic physical polygons, winding unfolding and signed carrier-duration substitution are checked. The mixed derivative of the neutral based matter logarithm at zero sources equals its absolutely summable charged Fourier series. The original affine carrier gives exactly the common offset phase, which cancels at conserved carrier frequency. The marked lifted winding sums converge to the same derivative along independent temporal and spatial exhaustions. Identifying these sums with all marked finite-slab determinant coefficients for periodic probes and recovering every connected sewn coefficient still requires a proof."
+    "scope": "At m>2|g| and fixed a,σ>0, derives the signed onsite intervals, unit Wilson phases, zero onsite scalar vacuum response, Gaussian return measure and all absolutely summable polynomially marked log words. The normalized volume limit removes the symmetric time slab and nonzero spatial windings. The closed path satisfies the Ward identity and both soft estimates, on the actual affine carrier with unit spatial polarizations. Temporal self-sewing equals the equal-time squared charge with its diagonal self-contractions. For each connected ordered vacuum or two-point graph the complete products of instantaneous and transverse currents are jointly absolutely integrable over all return paths and independent photon four-momenta and absolutely summable over all independent hop counts. The external transverse two-point amplitude obeys a uniform C(ω²+‖p‖²) bound after the integrations and hop sums. The fixed order has finitely many surviving topologies. The actual slab determinant has an absolutely convergent expansion in signed position cycles. Independent real source variations of each signed log word produce the complete product of harmonic Fourier currents, including repeated marks on the same link. A Gaussian Coulomb characteristic function gives the normal-ordered-density square with self-contractions, and the transverse covariance is positive semidefinite. The full based matter logarithm can be differentiated across both the path integral and the infinite hopping sum at every finite Fourier mark order. The Maxwell Gaussian law gives the explicitly labelled two-channel Wick integrals with all self-contractions. Finite-volume determinant cycles are absolutely convergent sums of signed ordered paths over the separate winding of every hop. Translating an actual multiply marked loop gives the character of the sum of its incident four-momenta. Integration over relative vertex positions against a Schwartz packet imposes the unique tree momentum balance with unit Jacobian and factor (2π)^(-4n) for n ungrounded vertices. The periodic physical polygons, winding unfolding and signed carrier-duration substitution are checked. The mixed derivative of the neutral based matter logarithm at zero sources equals its absolutely summable charged Fourier series. The original affine carrier gives exactly the common offset phase, which cancels at conserved carrier frequency. The marked lifted winding sums converge to the same derivative along independent temporal and spatial exhaustions. For the per-volume continuum logarithm the independent path exponential, Gaussian variations and replica projection give the labelled symmetry factors and connected graphs. With the external probe at k the solved flow uses the injection at −k so the signed translation phases cancel at every vertex. Relative basepoint deltas set the tree momenta and the normalizing power of 2π. After the overall delta is removed, the bridge-free vacuum and two-point graphs have absolutely summable integrated weights. Their fixed-order polarization sum obeys the quadratic estimate uniformly in unit tests. This uses the based continuum construction directly. Identification of arbitrary periodic probes with finite-slab determinants is a separate route."
   },
   "cor:physical-joint-open-uv": {
     "status": "verified",
@@ -3962,7 +4002,7 @@
   },
   "thm:s6-heatlink-uv": {
     "status": "partial",
-    "scope": "For any finite routed spin graph of the four-dimensional heat-link Fourier rules, every positive charged width, photon smoothing distance and mass yield an absolutely summable joint momentum series on any full reciprocal lattice with the photon zero mode removed. The ordered cycles and open chains use the actual massive inverses, matrix-valued contact averages and unit transverse photon tests. The positive-phase transform identifies all marked spin-displacement moments. The finite-coupling determinant for fluctuating photons, smoothness of the normalized source and equality of its Taylor coefficients with the graph expansion remain open.",
+    "scope": "For any finite routed spin graph of the four-dimensional heat-link Fourier rules, every positive charged width, photon smoothing distance and mass yield an absolutely summable joint momentum series on any full reciprocal lattice with the photon zero mode removed. The ordered cycles and open chains use the actual massive inverses, matrix-valued contact averages and unit transverse photon tests. The positive-phase transform identifies all marked spin-displacement moments. At fixed positive width and mass the actual chiral section limit is the paired spectral product with the sample-independent exponential bound, agreeing with every ordinary Fredholm presentation. On the period-2π Maxwell law the partition is finite, at least one and continuous in the real charge. Charged inverse minors and a photon probe share that normalization and field, with differentiation to every order in the complex photon amplitude. The normalized source and every such photon derivative are continuous in real charge. A proof of full skew-block nuclearity from the smooth Wilson kernel, smoothness in the electric charge, and identification of its Taylor coefficients with the graph expansion remain open.",
     "lean": [
       "UV.HeatLinkMarks.spin_mark_transform",
       "UV.HeatLinkMarks.locked_mark",
@@ -3970,7 +4010,57 @@
       "UV.HeatLinkMarks.contact_sampling",
       "UV.HeatLinkMarks.cycle_sampling",
       "UV.HeatLinkMarks.photon_sampling",
-      "UV.HeatLinkMarks.routed_graph_absolute"
+      "UV.HeatLinkMarks.routed_graph_absolute",
+      "UV.HeatLinkDeterminant.gram_compact",
+      "UV.HeatLinkDeterminant.singular_basis",
+      "UV.HeatLinkDeterminant.singular_gram",
+      "UV.HeatLinkDeterminant.singular_product",
+      "UV.HeatLinkDeterminant.eigen_iff",
+      "UV.HeatLinkDeterminant.level_finite",
+      "UV.HeatLinkDeterminant.pair_basis",
+      "UV.HeatLinkDeterminant.signed_level",
+      "UV.HeatLinkDeterminant.positive_product",
+      "UV.HeatLinkDeterminant.ordinary_agreement",
+      "UV.HeatLinkMarks.hopping_adjoints",
+      "UV.HeatLinkMarks.periodSquare_finite",
+      "UV.HeatLinkMarks.fixed_column_bound",
+      "UV.HeatLinkMarks.fixed_vacuum_bounds",
+      "UV.HeatLinkMarks.paired_determinant",
+      "UV.HeatLinkDeterminant.gram_lower",
+      "UV.HeatLinkDeterminant.gram_bijective",
+      "UV.HeatLinkDeterminant.plus_inverse",
+      "UV.HeatLinkDeterminant.block_inverse",
+      "UV.HeatLinkDeterminant.schur_projection",
+      "UV.HeatLinkDeterminant.gram_sections",
+      "UV.HeatLinkDeterminant.paired_schur",
+      "UV.HeatLinkDeterminant.gram_nuclear",
+      "UV.HeatLinkDeterminant.gram_ordinary",
+      "UV.HeatLinkDeterminant.ordinary_schur",
+      "UV.HeatLinkMaxwell.field_smooth",
+      "UV.HeatLinkMaxwell.photon_probe_law",
+      "UV.HeatLinkMaxwell.fixed_field_measurable",
+      "UV.HeatLinkMaxwell.fixed_bounds",
+      "UV.HeatLinkMaxwell.fixed_measurable",
+      "UV.HeatLinkMaxwell.fixed_partition",
+      "UV.HeatLinkMaxwell.fixed_partition_continuous",
+      "UV.HeatLinkMaxwell.fixed_minor_integrable",
+      "UV.HeatLinkMaxwell.basis_fixed_weight",
+      "UV.HeatLinkMaxwell.fixed_source_eq",
+      "UV.HeatLinkMaxwell.fixed_source_normalized",
+      "UV.HeatLinkMaxwell.fixed_source_integrable",
+      "UV.HeatLinkMaxwell.fixed_source_entire",
+      "UV.HeatLinkMarks.full_skew",
+      "UV.HeatLinkMarks.inverse_identities",
+      "UV.HeatLinkMarks.inverse_bound",
+      "UV.HeatLinkMarks.open_minor_bound",
+      "UV.HeatLinkMarks.ElectricOrders.Pattern.full_sum",
+      "UV.HeatLinkMarks.strong_kernel",
+      "UV.HeatLinkMarks.inverse_charge_continuous",
+      "UV.HeatLinkMarks.open_minor_continuous",
+      "UV.HeatLinkMaxwell.normalized_charge_continuous",
+      "UV.HeatLinkMaxwell.photon_moment_integrable",
+      "UV.HeatLinkMaxwell.photon_derivatives_charge_continuous",
+      "UV.HeatLinkMaxwell.fixed_source_charge_continuous"
     ]
   },
   "thm:dualrev-uvheat-real": {
@@ -4401,9 +4491,15 @@
       "UV.HeatMaxwell.quadratic_torus_limit",
       "UV.HeatMaxwell.native_torus_curvature_limit",
       "UV.HeatMaxwell.charged_winding_error",
-      "UV.HeatMaxwell.sampled_native_soft_limit"
+      "UV.HeatMaxwell.sampled_native_soft_limit",
+      "UV.HeatLinkMarks.Soft.loopMatrix_shift",
+      "UV.HeatLinkMarks.Soft.tracks_vertex",
+      "UV.HeatLinkMarks.HeatSewing.divided_graph_tracking",
+      "UV.HeatLinkMarks.HeatSewing.chord_grid_sum",
+      "UV.HeatLinkMarks.HeatSewing.divided_envelope",
+      "UV.HeatLinkMarks.HeatSewing.divided_continuum_grid_error"
     ],
-    "scope": "On the fixed Euclidean plane the two zero-transfer derivatives of the full bare one-loop heat-link bubble plus contact can be taken under the entire charged torus sum. Its normalized curvature converges for all positive masses and widths to the strictly positive continuum coefficient in the given orthogonal unit test. For a translated soft ball the normalized lattice count is bounded by (2ε+d)⁴ at reciprocal spacing d uniformly in the translation. Under a uniform exponential bound on individual nonzero Fourier images, the full winding remainder decays exponentially with the box radius, including bounded periodic or antiperiodic phases. A finite-transfer error of that size vanishes after division by |p|² for |p|≥1/R, yielding the native soft limit with both harmonic readouts. Proving the Fourier image bound and Poisson identity for all marked physical charged vertices, and matching and taking the simultaneous external limit for all proper photon graphs, remain open. Curvature is taken at zero transfer before the thermodynamic limit in the unconditional one-loop result."
+    "scope": "On the fixed Euclidean plane the two zero-transfer derivatives of the full bare one-loop heat-link bubble plus contact can be taken under the entire charged torus sum. Its normalized curvature converges for all positive masses and widths to the strictly positive continuum coefficient in the given orthogonal unit test. For a translated soft ball the normalized lattice count is bounded by (2ε+d)⁴ at reciprocal spacing d uniformly in the translation. Under a uniform exponential bound on individual nonzero Fourier images, the full winding remainder decays exponentially with the box radius, including bounded periodic or antiperiodic phases. A finite-transfer error of that size vanishes after division by |p|² for |p|≥1/R, yielding the native soft limit with both harmonic readouts. For proper two-point graphs with continuum charged vertices, fixed tests, nonzero internal linear routings and vanishing affine offsets, the normalized photon chord lattice sum tracks the moving continuum integral even after division by |p|² as the spacing and nonzero external momentum tend to zero, including the lowest modes. The proof needs no individual limits for divided vertices. Deriving the uniform winding estimate for all marked torus vertices, replacing them in the full graph and identifying the arbitrary-order soft limit remain open. The unconditional one-loop curvature result takes zero transfer first."
   },
   "prop:omega-current-cone-uv": {
     "status": "verified",

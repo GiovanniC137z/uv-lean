@@ -158,7 +158,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | pending |
 | [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | partial |
 | [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | partial |
-| [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | partial |
+| [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | verified |
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
 | [prop:carrier-holonomy-uv](../paper/current/UV.tex#L26070) | verified |
 | [prop:nativefull-shell-mark-uv](../paper/current/UV.tex#L26366) | partial |
@@ -174,7 +174,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:monomial-prefix-uv](../paper/current/UV.tex#L42390) | verified |
 | [prop:monomial-ergodic-sewing-uv](../paper/current/UV.tex#L42530) | verified |
 | [prop:monomial-marked-sewing-uv](../paper/current/UV.tex#L42624) | verified |
-| [prop:closing-uv-ordered-Maxwell](../paper/current/UV.tex#L42759) | partial |
+| [prop:closing-uv-ordered-Maxwell](../paper/current/UV.tex#L42759) | verified |
 | [prop:native-relative-density-uv](../paper/current/UV.tex#L42922) | partial |
 | [prop:physical-joint-hopping-uv](../paper/current/UV.tex#L43130) | verified |
 | [cor:physical-joint-open-uv](../paper/current/UV.tex#L43263) | verified |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-281 of 758 displays have an individual mapping, including 254 verified, 22 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+284 of 758 displays have an individual mapping, including 257 verified, 22 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -308,8 +308,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:s6-heatK](../paper/current/UV.tex#L7793) | verified |
 | [eq:s6-D](../paper/current/UV.tex#L7809) | verified |
 | [eq:s6-d](../paper/current/UV.tex#L7822) | verified |
-| [eq:s6-heatlink-source](../paper/current/UV.tex#L7847) | No separate equation mapping |
-| [eq:s6-ordinary-paired-det](../paper/current/UV.tex#L7898) | No separate equation mapping |
+| [eq:s6-heatlink-source](../paper/current/UV.tex#L7847) | verified |
+| [eq:s6-ordinary-paired-det](../paper/current/UV.tex#L7898) | verified |
 | [eq:s6-zero](../paper/current/UV.tex#L8004) | verified |
 | [eq:s6-eachleg](../paper/current/UV.tex#L8035) | verified |
 | [eq:s6-massres](../paper/current/UV.tex#L8049) | verified |
@@ -324,7 +324,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:dualrev-uvheat-tail](../paper/current/UV.tex#L9096) | verified |
 | [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | verified |
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | verified |
-| [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | No separate equation mapping |
+| [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | verified |
 | [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | partial |
 | [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | partial |
 | [eq:spec-uv-four-chord](../paper/current/UV.tex#L10057) | partial |

@@ -1943,3 +1943,8 @@ import UV.WindingDiracPotential
 import UV.CommonSinkOpenSlots
 import UV.HeatLinkArrowAction
 import UV.HeatLinkZeroResponse
+import UV.CarrierReflectionVersion
+import UV.HeatLinkChargeContinuity
+import UV.HeatLinkSchurFredholm
+import UV.OrderedMaxwellPaths
+import UV.SoftTorusPhotonLimit

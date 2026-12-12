@@ -3610,5 +3610,76 @@
       "UV.HeatLinkDeterminant.zero_hessian",
       "UV.HeatLinkDeterminant.zero_response"
     ]
+  },
+  "eq:s6-ordinary-paired-det": {
+    "status": "verified",
+    "scope": "At positive width and mass for the real periodic Wilson background, the independent chiral sections tend to a basis-independent product over positive singular values t_j of W. Each level indexes bases of both nonzero signed eigenspaces of the skew block, with multiplicities, and zero modes contribute one. Lean proves the bounds 1 and exp(H_a²/(2m²)) using the periodized kernel norm. For the ordinary Fredholm determinant in the display the identification holds for every nuclear representation of the skew block in these coordinates. The section and product statements need only square-summable columns. Deriving nuclearity of the full skew block from smoothness is separate.",
+    "lean": [
+      "UV.HeatLinkDeterminant.gram_compact",
+      "UV.HeatLinkDeterminant.singular_basis",
+      "UV.HeatLinkDeterminant.singular_gram",
+      "UV.HeatLinkDeterminant.singular_product",
+      "UV.HeatLinkDeterminant.eigen_iff",
+      "UV.HeatLinkDeterminant.level_finite",
+      "UV.HeatLinkDeterminant.pair_basis",
+      "UV.HeatLinkDeterminant.signed_level",
+      "UV.HeatLinkDeterminant.positive_product",
+      "UV.HeatLinkDeterminant.ordinary_agreement",
+      "UV.HeatLinkMarks.hopping_adjoints",
+      "UV.HeatLinkMarks.periodSquare_finite",
+      "UV.HeatLinkMarks.fixed_column_bound",
+      "UV.HeatLinkMarks.fixed_vacuum_bounds",
+      "UV.HeatLinkMarks.paired_determinant"
+    ]
+  },
+  "eq:geom-uv-paired-schur": {
+    "status": "verified",
+    "scope": "For the displayed chiral block, with U=W/m, positive mass and the ordinary trace-class convention for the full determinant, Lean identifies the two Fredholm determinants. A nuclear representation is constructed for the Gram block. Independent chiral and full Gram sections converge to the same limit. The explicit two-sided block inverse projects to the inverse of m(I+U*U) on the plus slot, of norm at most 1/m. The section and inverse formulas apply to the continuous real periodic heat link even before any nuclear presentation of the skew block is given.",
+    "lean": [
+      "UV.HeatLinkDeterminant.gram_lower",
+      "UV.HeatLinkDeterminant.gram_bijective",
+      "UV.HeatLinkDeterminant.plus_inverse",
+      "UV.HeatLinkDeterminant.block_inverse",
+      "UV.HeatLinkDeterminant.schur_projection",
+      "UV.HeatLinkDeterminant.gram_sections",
+      "UV.HeatLinkDeterminant.paired_schur",
+      "UV.HeatLinkDeterminant.gram_nuclear",
+      "UV.HeatLinkDeterminant.gram_ordinary",
+      "UV.HeatLinkDeterminant.ordinary_agreement",
+      "UV.HeatLinkDeterminant.ordinary_schur",
+      "UV.HeatLinkMarks.hopping_adjoints"
+    ]
+  },
+  "eq:s6-heatlink-source": {
+    "status": "verified",
+    "scope": "At fixed real charge and positive width and mass on the zero-mode-fixed period-2π Maxwell torus, the displayed ratio holds coefficientwise. The vacuum, charged inverse minors and exponential of a linear photon probe are evaluated on the same field. The numerator is integrable, the denominator is finite and at least one, and the empty normalized coefficient is one at zero probe. The vacuum is the paired section limit, identified with the ordinary Fredholm determinant for any nuclear presentation as in eq:s6-ordinary-paired-det. The entire parameter is the photon probe amplitude. The source and each derivative in that amplitude are continuous in real charge. Smoothness in the charge and identification of the charge Taylor coefficients are separate.",
+    "lean": [
+      "UV.HeatLinkMaxwell.field_smooth",
+      "UV.HeatLinkMaxwell.photon_probe_law",
+      "UV.HeatLinkMaxwell.fixed_field_measurable",
+      "UV.HeatLinkMaxwell.fixed_bounds",
+      "UV.HeatLinkMaxwell.fixed_measurable",
+      "UV.HeatLinkMaxwell.fixed_partition",
+      "UV.HeatLinkMaxwell.fixed_partition_continuous",
+      "UV.HeatLinkMaxwell.fixed_minor_integrable",
+      "UV.HeatLinkMaxwell.basis_fixed_weight",
+      "UV.HeatLinkMaxwell.fixed_source_eq",
+      "UV.HeatLinkMaxwell.fixed_source_normalized",
+      "UV.HeatLinkMaxwell.fixed_source_integrable",
+      "UV.HeatLinkMaxwell.fixed_source_entire",
+      "UV.HeatLinkMarks.full_skew",
+      "UV.HeatLinkMarks.inverse_identities",
+      "UV.HeatLinkMarks.inverse_bound",
+      "UV.HeatLinkMarks.open_minor_bound",
+      "UV.HeatLinkMarks.paired_determinant",
+      "UV.HeatLinkDeterminant.ordinary_agreement",
+      "UV.HeatLinkMarks.strong_kernel",
+      "UV.HeatLinkMarks.inverse_charge_continuous",
+      "UV.HeatLinkMarks.open_minor_continuous",
+      "UV.HeatLinkMaxwell.normalized_charge_continuous",
+      "UV.HeatLinkMaxwell.photon_moment_integrable",
+      "UV.HeatLinkMaxwell.photon_derivatives_charge_continuous",
+      "UV.HeatLinkMaxwell.fixed_source_charge_continuous"
+    ]
   }
 }
