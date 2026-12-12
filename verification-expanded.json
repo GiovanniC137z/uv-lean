@@ -1064,13 +1064,39 @@
     "scope": "For the actual scalar matrix element supplied by the positive charged measure, the imaginary part identity and monotone scaled limit recover the finite spectral mass. The lower inverse-frequency bound proves failure of absolute integrability on each relevant transfer fibre. Product-measure integrability would force integrable fibres almost everywhere, contradicting the non-null transfer set. Uses the complete instantaneous exchange specified in the source, without a uniform threshold or a bound at large spatial momentum."
   },
   "prop:carrier-blocked-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.RevisionPairThreshold.blocked_energy_sum",
       "UV.RevisionPairThreshold.blocked_pair_threshold",
-      "UV.RevisionPairThreshold.add_free_photons_preserves_forward_cone"
+      "UV.RevisionPairThreshold.add_free_photons_preserves_forward_cone",
+      "UV.RadFinish.carrier_blocked",
+      "UV.RadFinish.exact_of_hop",
+      "UV.RadFinish.radial_unitary",
+      "UV.RadFinish.radial_core",
+      "UV.RadFinish.isotropic_slots",
+      "UV.RadFinish.Collar.compact",
+      "UV.RadFinish.Collar.bounds",
+      "UV.RadFinish.adjacent_sign",
+      "UV.RadFinish.Block.recover",
+      "UV.RadFinish.Block.split_occupied",
+      "UV.RadFinish.shift_exists",
+      "UV.RadFinish.Form.R_compact",
+      "UV.RadFinish.Form.eigen_energy",
+      "UV.RadFinish.Shift.exact_difference",
+      "UV.RadFinish.Shift.compression",
+      "UV.RadFinish.Shift.chart_range",
+      "UV.RadFinish.Shift.ground_exists",
+      "UV.RadFinish.Shift.Ground.vacuum_atom",
+      "UV.RadFinish.Shift.Ground.energy_floor",
+      "UV.RadFinish.Shift.Ground.fiber",
+      "UV.RadFinish.Shift.Ground.closed_fiber",
+      "UV.RadFinish.transfer_integral",
+      "UV.RadFinish.Shift.marked_support",
+      "UV.RadFinish.Shift.Ground.current",
+      "UV.RadFinish.Shift.Ground.forward",
+      "UV.RadFinish.Shift.Ground.closed_cone"
     ],
-    "scope": "Proves the summed relativistic energy threshold for actual finite blocked momentum configurations and the forward cone inequality after adding free photons. The occupation-sector decomposition, energy comparison with the neutral ground state, and current spectral support of the interacting normal Hamiltonian remain open."
+    "scope": "At e=0 on the trivial torus with zero flat background, in the closed sine and full angular Fourier form coordinates of the quartic normal sector, the isotropic spinor and scalar heat hops have the stated spectrum bounds at every finite real strength. The free form input specifies its dense closed domain and defining norm after u=r²ψ. Lean derives compactness, the interacting resolvent, the occupation block decomposition, the neutral zero-momentum ground and the exact compression energy comparison. For neutral P≠0 the fiber and Fourier-marked current spectral support start no lower than √(‖P‖²+4m²). The joint neutral spectrum with free photons lies in the forward cone. This support result makes no coincident-time current norm claim."
   },
   "thm:uvpeC-curvature": {
     "status": "verified",
@@ -2365,8 +2391,8 @@
     ]
   },
   "prop:seam-selection-uv": {
-    "status": "partial",
-    "scope": "Constructs both positive angular metrics from their unit principal axes, with the same diagonal Gauss circle, volume factor r⁴, and single-leg energy (1+r⁻⁸)/2. The exact neutral Fourier-character energies are 2q²/r⁸ and 2q². On the finite slab the constant potential preserves finiteness of every positive hopping integral. The quartic model moment r⁴ r^(−n/2) is integrable exactly for n<10, and a charged inverse moment pays the mixed-state cost by Cauchy–Schwarz. The charged ground and mixed-state bounds, Wilson moments and stationary clock estimates now give the mixed hopping bounds for the specified marginal. The actual neutral law gives the constant-potential threshold at order twenty. Constructing the charged stationary Friedrichs law for 2q²/r⁸ and identifying both branches with Hamiltonian amplitudes remain open.",
+    "status": "verified",
+    "scope": "For a nonzero integral character the two positive metrics preserve the radial volume r⁴, the diagonal Gauss projection and the single-leg angular energies. The pair energies are 2q²/r⁸ and 2q². Lean identifies the split slab transfer, including the Wilson and Gauss costs, with the one-hop amplitude and derives the charged endpoint change of measure and the mixed marginal on the neutral continuous radial law. The singular pair ground preparation has every electric moment and derivative in e². The constant pair preparation has moments through degree nine in e² and first diverges at electric order twenty.",
     "lean": [
       "UV.SeamAngular.seam_diagonal_gauss_projection",
       "UV.SeamAngular.seam_metric_unit_projectors",
@@ -2387,7 +2413,20 @@
       "UV.SeamAngular.seam_mixed_hop_electric_orders",
       "UV.SeamAngular.seam_constant_potential_integrable_iff",
       "UV.SeamAngular.seam_neutral_constant_pair_moments",
-      "UV.SeamAngular.seam_constant_pair_threshold"
+      "UV.SeamAngular.seam_constant_pair_threshold",
+      "UV.SeamAngular.seam_selection_uv",
+      "UV.SeamAngular.singular_pair_amplitude",
+      "UV.SeamAngular.constant_pair_amplitude",
+      "UV.SeamAngular.selection_hop_at_mark",
+      "UV.SeamAngular.selection_hop_amplitude",
+      "UV.SeamAngular.selection_charge_green",
+      "UV.SeamAngular.selection_terminal_ratio",
+      "UV.OpticalPairVolume.selection_generator_limit",
+      "UV.OpticalPairVolume.selection_product_limit",
+      "UV.OpticalPairVolume.selection_slab_transfer",
+      "UV.SeamAngular.singular_pair_marginal",
+      "UV.SeamAngular.marked_pair_inverse",
+      "UV.SeamAngular.marked_pair_jet"
     ]
   },
   "prop:constitutive-source-uv": {
@@ -3494,7 +3533,7 @@
     "scope": "On the fixed mean-zero spatial torus with the displayed autocorrelation switch, σ² = κr, 2|g| < m and a shared probability law with a positive exp(c/r³) moment, constructs the full periodic Maxwell–Coulomb Gaussian preparation. The integrated determinant is finite and positive at every real electric charge. At zero charge the Gaussian sample drops out. The single averaged constant permits formal inversion. Wick, Wilson and signed temporal line identities and the joint marked-word estimate cover the independent loop variables, placements and hopping counts at each finite electric order, including disconnected products. There is no interchange with an infinite electric series."
   },
   "thm:ct-uv-gauged-graphs": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.SectorPlane.graded_relative_schwartz_lattice",
       "UV.SectorPlane.graded_wilson_contact_trace",
@@ -3522,12 +3561,51 @@
       "UV.SectorPlane.CTAction.normalized",
       "UV.SectorPlane.CTAction.reach_eq",
       "UV.SectorPlane.CTAction.based_jet",
-      "UV.SectorPlane.CTAction.stable_based_jet"
+      "UV.SectorPlane.CTAction.stable_based_jet",
+      "UV.SectorPlane.ct_gauged_graphs",
+      "UV.SectorPlane.CTSew.joint",
+      "UV.SectorPlane.CTSew.physical_eq",
+      "UV.SectorPlane.CTSew.line_product",
+      "UV.SectorPlane.CTSew.end_product",
+      "UV.SectorPlane.CTSew.measured_phase",
+      "UV.SectorPlane.CTSew.jet_transfer",
+      "UV.SectorPlane.CTSew.open_eq",
+      "UV.SectorPlane.CTSew.closed_eq",
+      "UV.SectorPlane.CTSew.link_word",
+      "UV.SectorPlane.CTSew.conjugacy",
+      "UV.SectorPlane.CTSew.remove_high",
+      "UV.SectorPlane.CTSew.scalar_incidence",
+      "UV.SectorPlane.CTSew.transverse_incidence",
+      "UV.SectorPlane.GradedHopping.ct_gauge_vacuum",
+      "UV.SectorPlane.GradedHopping.ct_occupied_projection",
+      "UV.SectorPlane.ct_relative_gauge_jets",
+      "UV.SectorPlane.ct_open_gauge_jets",
+      "UV.SectorPlane.ct_open_expansion_invariant",
+      "UV.SectorPlane.ct_measured_open_invariant",
+      "UV.SectorPlane.ct_measured_vacuum_chain",
+      "UV.SectorPlane.CTShift.open_stabilize",
+      "UV.SectorPlane.ct_inverse_phase_jet",
+      "UV.SectorPlane.CTAction.closed_sections",
+      "UV.SectorPlane.CTAction.open_sections",
+      "UV.SectorPlane.CTEnds.split_mode",
+      "UV.SectorPlane.CTAction.open_row_bound",
+      "UV.SectorPlane.CTShift.open_amplitude",
+      "UV.SectorPlane.CTAction.torus_prepared",
+      "UV.SectorPlane.CTAction.torus_bounds",
+      "UV.SectorPlane.ct_torus_loop_bounds",
+      "UV.SectorPlane.ct_torus_graph_absolute",
+      "UV.SectorPlane.GradedHopping.vacuum_fourier",
+      "UV.SectorPlane.GradedHopping.filled_preparation",
+      "UV.SectorPlane.ct_onsite_pulse",
+      "UV.SectorPlane.GradedHopping.prepared_direction",
+      "UV.SectorPlane.ct_root_log_jet",
+      "UV.SectorPlane.CTRootedVertex.temporal_contacts",
+      "UV.SectorPlane.CTRootedVertex.spatial_contacts"
     ],
-    "scope": "For arbitrary finite graded slot dimension the gapped resolvent and the onsite-relative, single-contact and mixed Wilson words have the stated uniform shifted torus sum and frequency estimates for Schwartz Hermitian odd hopping of arbitrary amplitude. The finite singular-pair overlap, smooth scalar frequency split, Wilson endpoint conjugation, and longitudinal and scalar photon costs are proved. The marked straight link has the Fourier multiplier of the original Schwartz hopping symbol. For a positive mass, the constructed closed and open words are jointly absolutely integrable against all independent charged frequencies, torus momenta and photon transfers, including bridges. Derivation of all of these terms from the full normalized prepared source remains open. For finite Fourier restrictions the on-site normalized determinant and all its mixed logarithmic derivatives are explicit. The locally finite shift expansion stabilizes coefficient by coefficient. The complete prepared source and elementary charged endpoints still require identification with this construction."
+    "scope": "On a fixed spatial torus with the harmonic gauge modes omitted, positive mass, finite equal-charge grading and Hermitian odd Schwartz hopping at arbitrary finite strength, the onsite filled preparation gives the gapped free Fourier inverse. Closed logarithmic derivatives and open inverse derivatives with fixed external labels stabilize on common finite Fourier sections. Both incidences of each bare photon line and the signed endpoint coordinates are tracked through the common gauge change. The straight-link and temporal contacts, including endpoint phases, give absolutely integrable finite-order vacuum, photon and elementary charged coefficients jointly in all independent loop variables for common exponential readout a>0. The proof works coefficient by coefficient with the prescribed neutral normalization and requires no adjustable photon subtraction."
   },
   "prop:ct-uv-rooted-soft": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.SectorPlane.rooted_mode_bound",
       "UV.SectorPlane.rooted_scalar_bound",
@@ -3623,9 +3701,45 @@
       "UV.SectorPlane.ctJacobi_based",
       "UV.SectorPlane.CTShift.inverse",
       "UV.SectorPlane.CTShift.route_words",
-      "UV.SectorPlane.CTShift.stabilize"
+      "UV.SectorPlane.CTShift.stabilize",
+      "UV.SectorPlane.ct_point_graph_absolute",
+      "UV.SectorPlane.ct_point_graph_soft",
+      "UV.SectorPlane.ct_observe_normalized",
+      "UV.SectorPlane.ct_observe_raw_axis",
+      "UV.SectorPlane.CTReadout.line_observed",
+      "UV.SectorPlane.CTReadout.line_sample",
+      "UV.SectorPlane.CTRootedSource.observed_words",
+      "UV.SectorPlane.CTRootedSource.bare_linear",
+      "UV.SectorPlane.CTObservation.sewing",
+      "UV.SectorPlane.CTObservation.joint",
+      "UV.SectorPlane.ct_observed_uniform",
+      "UV.SectorPlane.ct_observed_joint_uniform",
+      "UV.SectorPlane.ct_radial_open_invariant",
+      "UV.SectorPlane.ct_gauged_root_variation",
+      "UV.SectorPlane.ct_selected_resolvent_chain",
+      "UV.SectorPlane.ct_local_gauge_jet",
+      "UV.SectorPlane.ct_bare_sewing_absolute",
+      "UV.SectorPlane.ct_bare_sewing_identity",
+      "UV.SectorPlane.ct_transfer_uniform",
+      "UV.SectorPlane.ct_transfer_soft_uniform",
+      "UV.SectorPlane.ct_photon_uniform",
+      "UV.SectorPlane.CTRootedSource.bare_marks",
+      "UV.SectorPlane.ct_mark_product",
+      "UV.SectorPlane.CTRootedSource.prepared_coefficient",
+      "UV.SectorPlane.CTRootedSource.prepared_free_inverse",
+      "UV.SectorPlane.CTAction.row_log_jet",
+      "UV.SectorPlane.CTAction.pointWeight_fourier",
+      "UV.SectorPlane.CTAction.positionSlice_jet",
+      "UV.SectorPlane.CTAction.localized_stabilization",
+      "UV.SectorPlane.CTAction.position_soft",
+      "UV.SectorPlane.GradedHopping.vacuum_fourier",
+      "UV.SectorPlane.GradedHopping.filled_preparation",
+      "UV.SectorPlane.ct_selected_mode_factor",
+      "UV.SectorPlane.ct_selected_connection",
+      "UV.SectorPlane.ct_selected_closed_loop",
+      "UV.SectorPlane.ct_photon_sewing"
     ],
-    "scope": "The smooth rooted gauge is realized by a straight segment on the carrier plane. Differentiation gives the curvature integral, and the endpoint phases telescope on a closed loop. The scalar unit direction supplies |p| uniformly in the carrier frequency and a unit transverse input supplies the Euclidean size of the transfer. For an arbitrary Hermitian odd Schwartz hopping symbol, every constructed rooted loop has a uniform charged four-momentum integral. The one-propagator contact uses the exact grading cancellation. Each high-frequency scalar end retains its signed temporal primitive, each low scalar end its soft spatial factor, and the projected transverse line its two soft factors. The joint integral for any finite product of these routed words includes every charged and photon four-momentum and the common finite interpolation measure. Identifying every rooted term with the derivative of the prepared continuum determinant remains open. The on-site normalized logarithm and its mixed derivatives are now derived for smooth finite contact families on locally finite Fourier label sets. The stabilized coefficients have absolute joint graph bounds, and radial transfer derivatives give the transverse soft factors. The identification of the specified vacuum with radial localization at an actual space-time base point with these stabilized Fourier sections remains open."
+    "scope": "In the fixed-width zero-temperature continuum with the stated gapped preparation, remove overall momentum conservation and take connected vacuum or photon graphs without internal photon bridges. Lean identifies the filled free inverse and stabilized logarithmic derivatives with the space-time base-point Fourier representation. For the finite Fourier contacts in normalized radial coordinates, Lean proves the radial transfer identities and joint absolute integrability after sewing complete vertices with both endpoints of every photon line. Readouts at the two signed internal momenta are evaluated before extraction. The extracted kernel has a uniform integral bound even for varying normalized field observations. Each external transverse mark contributes its own min(1,√(ν²+‖p‖²)) factor, also at zero transfer. The bounds hold at every finite electric order and hopping strength. The conclusion concerns these bare coefficients and excludes a general background determinant or a bridge estimate."
   },
   "thm:uvpeW-sewing": {
     "status": "verified",
@@ -4755,8 +4869,8 @@
     "scope": "For T,m,κ,α positive, nonzero hop, s=(3+b)α/2<2 and any fixed positive finite spin multiplicity, the neutral prepared optical vacuum satisfies the two-sided log Z bound of order V^(2/(2−s)). The proof uses a smooth trial vector in the actual neutral Friedrichs domain, with squared norm proportional to δ⁵ and energy proportional to δ³. Reversibility and repeated doubling bound the probability of confinement on the stationary grids. The continuous path law then has annular mass at least b₀δ⁵ exp(−C/δ²) for small δ and the critical inverse-square exponential moment. The finite occupation tensor uniquely solves the Hamiltonian evolution with onsite energies 0,m,m,2m and the prescribed real even pair hop on a single common history. Zero hopping gives unit normalization. Removing the finite mode cutoff inside the prepared path integral recovers the positive full mode product, also on any measured event. The reciprocal shell lower bound and Hardy upper bound apply before normalization. The tilted probability of staying above any fixed positive radius tends to zero. For b=1 and α=2/3 the power of V is three."
   },
   "cor:pairferm-cusp-uv": {
-    "status": "partial",
-    "scope": "The free comparison Gibbs trace converges over four massive fermionic spin/species slots and both transverse polarizations with arbitrary photon occupations and the Maxwell zero mode removed. Uniformly for cubic sides L≥L₀>0 and 0<κr≤T, the full matter heat sum divided by V is bounded by C(L₀,T)(κr)^(−3/2). The signed occupation operators realize the smeared CAR. Their operator-norm heat smearings and Pauli spin matrix bound the squared Hermitian current norm by D(L₀,T)(κr)⁻³. Bessel’s inequality for Hilbert-valued current projections and the photon energy form yield a lower bound with cost proportional to g²V/(κr)³. In a complete interacting eigenbasis, a lower form comparison and finite free-form expectations control the full Gibbs trace. For the stated normalized cusp law and measurable spectra, the strict margin βDg²<A, with D the coefficient of the inverse-cube energy cost, makes the common-depth normalization positive and finite and bounds every fixed inverse-depth moment. The same positive mixture preserves both sum rules and the low-energy fraction under the stated fibre hypotheses. For the explicitly constructed matter fields the projected current estimate uses only measurable positions and unit polarizations, orthonormal spatial modes and finite photon energy. For every unit state in the finite photon-energy form domain, the sum over both transverse polarizations of k times the squared annihilation-row norm equals its full occupation energy. Inserting these actual rows of the same state in the projected interaction gives the lower form bound at fixed box and width law. Identifying the full closed form, its associated interacting Hamiltonian and spectral domain remains open. At any single positive depth the all-mode projected free kinetic graph is the self-adjoint Hamiltonian domain, with finite Gibbs trace on the full Hilbert space. The depth integral still needs a simultaneous measurable choice of spectral law and the depth-uniform physical lower estimate for the normalized trace.",
+    "status": "verified",
+    "scope": "At fixed positive cubic period, inverse temperature β, κ and mass, take σ²=κr on 0<r≤1 and a normalized density bounded near zero by C r⁴ exp(−A/r³), A>0. A uniform comparison gives D>0 with trace bounded by the free comparison trace times exp(βDg²/r³). Lean constructs a measurable spectral choice up to null sets for the actual Hamiltonians, without assuming simple levels. For |g|<√(A/(βD)) the common-depth partition is positive and finite, with all inverse moments under its Gibbs tilt. A single normalized positive Gibbs state gives the stated mode identities, bounds and connected nonzero-frequency weights with the same constants.",
     "lean": [
       "UV.ThermalPair.occupation_sum",
       "UV.ThermalPair.free_reference_gibbs",
@@ -4808,7 +4922,24 @@
       "UV.ThermalPair.Smeared.Interaction.Cube.modes_orthonormal",
       "UV.ThermalPair.Smeared.Interaction.Cube.standing_modes_orthonormal",
       "UV.ThermalPair.Smeared.Interaction.Cube.standing_mode_real",
-      "UV.ThermalPair.Smeared.Interaction.Cube.projected_real_selfadjoint"
+      "UV.ThermalPair.Smeared.Interaction.Cube.projected_real_selfadjoint",
+      "UV.ThermalPair.Smeared.Interaction.Cube.pairferm_cusp_uv",
+      "UV.ThermalPair.Smeared.Interaction.Cube.ae_select",
+      "UV.ThermalPair.Smeared.Interaction.Cube.full_basis_measurable",
+      "UV.ThermalPair.Smeared.Interaction.Cube.projected_measurable",
+      "UV.ThermalPair.Smeared.Interaction.Cube.valid_graph_borel",
+      "UV.ThermalPair.Smeared.Interaction.Cube.magnetic_graph_and_code",
+      "UV.ThermalPair.Smeared.Interaction.Cube.choose_spectrum",
+      "UV.ThermalPair.Smeared.Interaction.Cube.realized_code",
+      "UV.ThermalPair.Smeared.Interaction.Cube.magnetic_uniform_comparison",
+      "UV.ThermalPair.Smeared.Interaction.Cube.code_trace",
+      "UV.ThermalPair.Smeared.Interaction.Cube.cusp_normalize",
+      "UV.ThermalPair.Smeared.Interaction.Cube.measurable_code_trace",
+      "UV.ThermalPair.Smeared.Interaction.Cube.mixed_gibbs_state",
+      "UV.ThermalPair.Smeared.Interaction.Cube.code_connected",
+      "UV.ThermalPair.Smeared.Interaction.Cube.code_weight",
+      "UV.ThermalPair.Smeared.Interaction.Cube.WeightLaws.resolvent_bind",
+      "UV.ThermalPair.Smeared.Interaction.Cube.mixed_mode"
     ]
   },
   "prop:seam-uv-tip-log": {
@@ -5075,7 +5206,7 @@
     "scope": "At positive calibrated heat width and nonzero velocity, differentiating the actual spatial Wilson link with a real transverse unit probe gives the opposite-band current matrix. The separated g²e² order selects two first derivatives and free propagation between them. The free partition factor is one and the two one-point vacuum currents vanish, so passage to the normalized connected coefficient preserves the two-port weight. The angular character and its adjoint select the outgoing radial sector. For every integer ℓ, including zero, the singular radial Green operator has a complete positive-energy basis and an actual normalized positive ground vector. The filled-vacuum particle–hole transfer supplies the two onsite masses and the full spin trace. The complete current defines finite positive measures in continuum momentum per unit volume and on the box lattice. Their Laplace transforms are the separated-time responses. Projection onto the physical radial ground gives strictly positive atomic mass at 2m+λℓ−λ₀ at each nonzero transverse momentum. Other states in a possibly degenerate eigenspace preserve this lower bound. Thus this perturbative coefficient has positive weight outside the forward cone whenever |P| exceeds that energy."
   },
   "cor:g5W-smooth": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.WilsonCharge.marked_charge_remainder",
       "UV.WilsonCharge.charge_derivative",
@@ -5237,9 +5368,29 @@
       "UV.WilsonCharge.displaced_product_symbol",
       "UV.WilsonCharge.displaced_product_pairing",
       "UV.WilsonCharge.displaced_principal_pairing",
-      "UV.WilsonCharge.prepared_displaced_single_visit"
+      "UV.WilsonCharge.prepared_displaced_single_visit",
+      "UV.WilsonCharge.Bare.normalized_source_agreement",
+      "UV.WilsonCharge.Bare.Agreement.taylor",
+      "UV.WilsonCharge.Bare.physical_smooth_graphs",
+      "UV.WilsonCharge.Bare.graphs_sound",
+      "UV.WilsonCharge.Bare.connected_sound",
+      "UV.WilsonCharge.Bare.cycle_sound",
+      "UV.WilsonCharge.Bare.word_sound",
+      "UV.WilsonCharge.Bare.crossed_sound",
+      "UV.WilsonCharge.Bare.loop_sound",
+      "UV.WilsonCharge.Bare.vertex_read",
+      "UV.WilsonCharge.Bare.leading_sound",
+      "UV.WilsonCharge.Bare.Row.pairing",
+      "UV.WilsonCharge.Bare.Poly.pairing",
+      "UV.WilsonCharge.Bare.Row.owner_count",
+      "UV.WilsonCharge.Bare.Row.owns_marks",
+      "UV.WilsonCharge.Bare.bare_average",
+      "UV.WilsonCharge.Bare.vacuum_average",
+      "UV.WilsonCharge.Bare.raw_sums",
+      "UV.WilsonCharge.Bare.subtractions_sums",
+      "UV.WilsonCharge.Bare.normalized_sums"
     ],
-    "scope": "For a real measured Wilson interval with all polynomial moments, proves smoothness in real electric charge in each finite Lᵖ space with p ≥ 1. Its iterated derivatives insert powers of the same interval, with exact centered Gaussian norm scaling, including zero variance. For any finite signed combination of interval readouts from the physical joint Gaussian, including coincident ports, Lean computes the variance using the full Gram matrix. If the slots share the normalized positive marked depth, its exact Bessel moments integrate all absolute powers. The product of Wilson phases has the exact conditional Gaussian average and all its strong real-charge derivatives in each finite Lᵖ, including after mixing over the geometry and spatial sample. Proves smoothness of the translated torus insertion in its square-integrable kernel norm, identifies the Hilbert–Schmidt sum of every derivative, and differentiates the restored first trace with both displaced orientations. Derivatives at zero insert the bare phase marks. At every finite charged Fourier cutoff, uses the actual off-diagonal Wilson matrix elements to derive all labeled charge insertions in the ordinary relative determinant and its cofactors, smoothness of the trace-restored weight, and smoothness of each open charged matrix element at zero from its positive free determinant. For the physically reversed intervals the finite charged inverse has norm at most 1/m, uniformly in real electric charge, admissible visit coupling and cutoff. This gives smooth open charged entries at every real charge at g=1. For the actual shared-depth Gaussian preparation and each real electric charge, the two-sided inverse of the full relative operator exists. The open propagator includes the reciprocal principal symbol on the source slot. It inherits the bound 1/m on the full Fourier-spin Hilbert space, and finite sections converge on every square-summable source. Every finite determinant minor of fixed charged probes with any integrable scalar insertion has a finite normalized cutoff limit using the same positive Fredholm weight in the numerator and denominator. On the joint Fourier-spin Hilbert–Schmidt space the full det₂ has a bounded complex Fréchet derivative everywhere and uniform directional Taylor bounds on norm balls. Every oriented phase mark differentiates the actual charge matrix in that norm. Almost every sample of the common prepared interval field has all spatial moments simultaneously. At every real charge the first derivative of the restored cutoff weight converges to that of the full sample weight. Its absolute value is bounded by a deterministic constant times the sum of the eight spatial second moments plus eight. This bound is integrable over the normalized shared return, lengths and photon field. The positive compact partition is therefore differentiable at every real charge, including at g=1, and its derivative is the expectation of this same sample response. For every finite order n, the n-th derivative of the full sample weight is the locally uniform limit of the corresponding differentiated Fourier sections along smooth Hilbert–Schmidt sources. A polynomial Cauchy bound in the finitely many spatial mark sizes at this order has finite expectation by the exact shared-depth Gaussian law and Jensen’s inequality. The actual positive compact vacuum partition is smooth on the entire real charge axis at any 0≤g≤1. At every order its derivative equals the integrated sample derivative and the limit of the derivatives of the integrated cutoffs. Every normalized correlation of a finite family of fixed square-summable charged probes and a square-integrable observable on the same prepared sample is smooth on the real charge axis. At every finite derivative order the numerator equals the integral of its sample derivatives, and the derivatives of the normalized cutoff correlations converge to those of the normalized full correlation. A Schur complement inserts the original open propagator into a bordered Hilbert–Schmidt determinant with the compensating trace shift. Its response majorant is square-integrable. The interval readouts are realized by a common projective Gaussian Fourier field. For each nonzero real boundary Fourier quadrature the two conjugate modes carry the unit-axis transverse projector. A common independent Gaussian copy supplies the conditional fluctuation given the visited mode. Its exact joint characteristic function, the ordinary boundary covariance and the harmonic transfer to each oriented segment are checked. Finite products of these modes admit square-integrable insertions on the joint law, including repeated slots. The normalized correlations with any finite charged minor and these actual boundary modes are smooth on the entire real charge axis. Every finite derivative is obtained from the normalized Fourier cutoffs. For a fixed paired photon background at the physical visit coefficient the normalized Fredholm ratio now has an exact connected charged expansion in an auxiliary variable multiplying each dressed insertion. The first logarithmic coefficient is the displaced difference trace minus the crossed trace. At r≥2 visits the coefficient is (−1)^(r−1)/r times the absolutely summed ordered Fourier-spin paths of the full dressed kernel. The expansion is local at zero in the visit variable, and the determinant at parameter one is identified independently. For each closed cycle with r≥2 visits, every finite derivative in the physical real electric charge is now the complete sum over charged Fourier-spin paths and labelled mark placements, including multiple marks on one visit. The sum of the absolute values of those placements is integrable against the common marked-return, length and photon law. The derivatives commute with that average and path sum. At zero charge all orders p<r vanish. At the first allowed order p=r, all r! placements give the identical product of singly marked visits, including after the common average. For the signed Wilson intervals themselves the shared Gaussian expectation of any finite product is the sum over all positional Wick pairings, with an independent nonzero-mode sum per edge. The total absolute photon momentum weight of each such pairing is integrable against the original shared geometry, including repeated endpoints. The averaged positive vacuum at g=1 now has an explicit finite partition-of-cycles derivative formula in the real electric coupling. The cutoff-free open operator admits ordered derivatives with signed insertions on each visit, and the Gaussian contraction of actual fixed-label hops yields the charged conservation rule at each vertex. At zero real charge, the full normalized charged minor, also tested on actual fixed boundary quadratures, has explicit coefficients obtained by integrating signed permutations of open words and closed cycles and differentiating the common reciprocal vacuum. The mixed boundary/interval field gives exact positional Wick pairings, including both Hermitian boundary modes. At fixed charged Fourier labels and with at least one mark on each vertex, the joint integral of the product of actual dressed matrix entries is the finite sum over spins, axes, orientations and Wick partners, with absolutely summable photon modes. Each entry retains the outgoing inverse, signed displacement and incoming momentum phase. Local conservation reduces each oriented charged cycle to one independent circulation if its net transfer vanishes. Each open chain uses an unrestricted starting momentum. A joint bound includes finitely many long loops, principal and remainder single visits and two-packet open chains on the same lengths and zero-photon weight. The smooth length Fourier coefficient is taken before its absolute value. Identifying the entire normalized coefficient, with all graph signs and multiplicities, with that simultaneous momentum expansion remains open. For an ordered sequence of visit orders, the Taylor coefficient of an open word contains the reciprocal product of the visit factorials. Each connected closed word of length r≥2 has the additional signed factor (−1)^(r−1)/r. For the actual product of dressed entries tested against boundary photons at fixed charged labels, the two-copy expectation equals the spin and Wick sum with the local boundary injections. Odd total mark number gives zero. The mixed graph estimate now includes arbitrary fixed nonzero boundary quadratures with their signed segments, transverse transfer and boundary Gram factors under the same length integral. The external-mode identity for a fixed routed product includes the bounded zero-photon weight on the physical length box and the original product of the positive return law and length law. With a common geometry probability law having all inverse depth moments, the physical finite-volume vacuum partition is strictly positive and smooth at every real coupling. At g=1 each derivative at zero is the expectation of its prepared electric-order derivative. For the specific positive marked return at d > 0 in the statement, the normalized source with arbitrary fixed charged probe minors and nonzero boundary photon Fourier modes is smooth in real electric charge. Its Taylor coefficient at every finite order equals the normalized prepared electric derivative divided by the corresponding factorial. The unresolved step is equality of these prepared expressions with the sum of all bare graphs in the preceding theorem, including joint absolute summability in the charged and photon carrier loop momenta. The displaced principal contribution now pairs with the actual shifted heat kernel against Wiener spectators, including finite products of displaced traces in the same length coordinates. The full normalized product of crossed traces and open and closed operator derivatives still requires a simultaneous identification with the graph sum, preserving signs and multiplicities."
+    "scope": "In the finite-volume Wilson model with the specified return and smooth length law, g=1 and real charge, the partition is positive and smooth. Every normalized finite charged minor with fixed boundary photon probes is smooth. Its n-th derivative at zero is n! times the bare coefficient. The proof expands open paths and signed connected cycles on one law, retains both the displaced principal trace and the crossed one-visit term, contracts positional Wick pairs and expands the reciprocal vacuum. It proves absolute summability and stability under bounded cutoffs tending to one on the resulting charged paths. The separate electromagnetic graph estimate controls the simultaneous charged and photon momentum sums after the common length average. This is an identity at each finite order."
   },
   "cor:geom-uv-commonsink": {
     "status": "verified",
@@ -5364,7 +5515,7 @@
     "scope": "For the positive finite-curvature profile selected by the free-outer-slope quadrature, the normalized lowest vector of the actual charged radial Friedrichs operator has a positive density in the interior. Its tip suppression absorbs the determinant and every fixed inverse power of proper radius. On a fixed full-rank flat four-torus, for any nonzero integer angular charge, positive mass and κ, with σ²=κr and the Maxwell zero mode fixed, the determinant-weighted free partition is finite and strictly positive. Division by this same partition gives a probability. Every fixed electromagnetic graph with fixed Fourier probes and unit polarizations has a finite integrated absolute sum over all its original charged and photon momenta. The radial draw is shared across that graph."
   },
   "prop:seam-uv-resummed": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.SeamResummed.finite_current_tail",
       "UV.SeamResummed.finite_energy_add_coulomb_tail",
@@ -5381,9 +5532,29 @@
       "UV.SeamResummed.uniform_gauss_moments",
       "UV.SeamResummed.five_ground_occupation_exponential",
       "UV.SeamResummed.physical_gauss_moments",
-      "UV.SeamResummed.physical_cubic_slab_charge"
+      "UV.SeamResummed.physical_cubic_slab_charge",
+      "UV.SeamResummed.seam_uv_resummed",
+      "UV.SeamResummed.comparison_right_derivatives",
+      "UV.SeamResummed.slab_vacuum_exists",
+      "UV.SeamResummed.path_kernel_eq",
+      "UV.SeamResummed.marks_prepared",
+      "UV.SeamResummed.current_chord",
+      "UV.SeamResummed.frequency_law_correlation",
+      "UV.SeamResummed.path_gaussian_identity",
+      "UV.SeamResummed.comparison_full_transfer",
+      "UV.SeamResummed.comparison_summable",
+      "UV.SeamResummed.selection_dyson_terms",
+      "UV.SeamResummed.selection_dyson_eq",
+      "UV.SeamResummed.selection_joint_current",
+      "UV.SeamResummed.selection_joint_realization",
+      "UV.SeamResummed.slab_single_gaussian_field",
+      "UV.SeamResummed.slab_separation_at_hop",
+      "UV.SeamResummed.slab_separation_between",
+      "UV.SeamResummed.path_gauss_relative_slab",
+      "UV.SeamResummed.cell_uniform_integral",
+      "UV.SeamResummed.hop_mark_pair"
     ],
-    "scope": "For a fixed number of signed currents with the specified cubic Maxwell chord marginals, distinct-time pair comparison, and a possibly correlated nonnegative Gauss cost with bounded eleventh moment, proves the exact hD energy tail and a uniform polynomial bound. Integration over ordered times and the positive odd hopping series yields the mass, nine right Taylor derivatives, and the stated coefficient proportional to |g|T cosh(|g|T). For a common tilted radial marginal the uniform eleventh Gauss moment follows from the Coulomb clock, which bounds the physical lattice square. Identifying the marked path law, distinct-time estimates and transfer integral with the Hamiltonian remains open. For the explicit ordered cubic path-law series the calculation retains the physical chord coefficient, Gaussian increments and a common Gauss cost. For the physical lattice Gauss energy on a single common radial law the all-odd-order coefficient theorem uses the right Taylor polynomial of the same transfer once the ordered Feynman–Kac identity and the joint marked preparation are supplied."
+    "scope": "For 0<|g|<M and positive slab duration T in the number-conserving comparison, Lean constructs the vacuum-normalized Gauss-reduced Dyson amplitude from the joint radial history, uniform starting points, moving active slot, fixed spectator and one projective Maxwell Gaussian field. Slot exchange gives the odd hopping series, absolutely summable at every u=e²≥0. The amplitude is bounded by its finite value at zero. Its right derivatives through order nine give P₉. The remainder is asymptotic to exp(−T(M+Mₛ)) D |g|T cosh(|g|T) u¹⁰ log(1/u)/9! with the neutral chord constant D. This concerns the specified time-ordered comparison model, with no separate operator uniqueness assertion."
   },
   "prop:physical-neutral-tip-uv": {
     "status": "verified",
@@ -5540,7 +5711,7 @@
     ]
   },
   "prop:seam-closed-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.ClosedReturn.reverse_chord_upper",
       "UV.ClosedReturn.closed_variance_lower",
@@ -5569,9 +5740,24 @@
       "UV.ClosedReturn.measured_chord_eq_probe",
       "UV.ClosedReturn.reversed_pair_spectrum",
       "UV.ClosedReturn.frequency_sum_half_variance",
-      "UV.ClosedReturn.integrated_reversed_current"
+      "UV.ClosedReturn.integrated_reversed_current",
+      "UV.ClosedReturn.seam_closed_uv",
+      "UV.ClosedReturn.return_vacuum_logs",
+      "UV.ClosedReturn.background_data",
+      "UV.ClosedReturn.return_weight_lifts",
+      "UV.ClosedReturn.pair_contraction",
+      "UV.ClosedReturn.bare_contraction_formula",
+      "UV.ClosedReturn.bare_return_order",
+      "UV.ClosedReturn.return_finite",
+      "UV.ClosedReturn.return_readout_square",
+      "UV.OpticalPairVolume.neutral_kernel_separated",
+      "UV.OpticalPairVolume.neutral_radial_pair_domination",
+      "UV.OpticalPairVolume.neutral_radial_pair_lower",
+      "UV.ClosedReturn.selected_return_slice",
+      "UV.ClosedReturn.return_cost_floor",
+      "UV.ClosedReturn.return_divergent_moments"
     ],
-    "scope": "On a fixed cubic spatial torus Lean evaluates the early short chord, bounds the reverse chord and their explicit separated-time Fourier contraction, and constructs visible windows for a real transverse unit polarization. In five dimensions Lean gives a uniform central lower bound for the free heat density minus its boundary-exit contribution. Independently, for continuous paths with the specified independent Gaussian increments, the endpoint law restricted to paths staying within radius 3/4 dominates a constant times central volume, also after radial projection. With the stated ground-state, time and lifted-heat factors, the early radial weight bounds a positive multiple of r⁴ times the neutral density. For any positive history measure containing this two-hop endpoint contribution with the stated Wilson cost and measured chord, the vacuum tenth moment and squared-chord-weighted twelfth moment diverge. For finite total mass and square-integrable chord, Lean differentiates the real source response twice, removes the zero-source term and proves that the corresponding normalized differences in charge squared tend to positive infinity. The two external charge factors give electric orders 20 and 26 at hopping order two if the manuscript Hamiltonian yields this representation. Taking the logarithm and subtracting the zero-source partition now follow from a quadratic hopping limit for each raw partition with positive free value, including source-dependent free factors. The early probe agrees with the harmonic average of a unit-polarized torus mode. For reverse lifts the Euclidean time frequency integral of the squared signed transverse current sums to the half-variance used in the lower bound. The identification of the confined radial path law with the ground-transformed Dirichlet semigroup and the derivation of the raw quadratic hopping limit with those electromagnetic insertions from the Hamiltonian remain open. The results do not establish the earliest divergent coefficients."
+    "scope": "At order g² in the neutral bare expansion on the fixed spatial torus, the two-hop vacuum contraction uses the stationary radial ground path, the heat kernels with all lifts, the full Gauss cost and the oriented transverse variance. Lean constructs a smooth real transverse background of nonzero spatial momentum supported inside the slab. The logarithmic and normalized two-insertion formulas isolate this order independently of regular higher terms. The tenth vacuum moment and twelfth moment weighted by the squared background readout diverge. The two external couplings give orders g²e²⁰ for the unnormalized vacuum logarithm and g²e²⁶ for the connected response. This does not identify the first divergent orders or analyze the full fixed-hopping sum."
   },
   "prop:seam-switched-pair-uv": {
     "status": "partial",
@@ -5833,5 +6019,61 @@
       "UV.MovingGauss.endpoint_matrix_elements"
     ],
     "scope": "On the stated torus the smooth real mean-zero Gauss constraints are equivalent to the occupied configuration phase times the transverse representative. The smooth real sine and cosine tests are integrated over the normalized cell. Applying the Schrödinger momentum to their unit orbit phase yields the modewise minus-divergence constraint. For each nonzero reciprocal momentum the electric norm splits orthogonally. Summing gives the full Coulomb form with e²/(2V), exponential e^(−2a|p|), inverse squared momentum and the squared signed configuration charge. Positive width permits termwise differentiation of the Poisson readout on the smooth normal core. The phase intertwines both normal covariant derivatives, their closed form domain, and the transverse Maxwell domain. A physical pair transition keeps the other particles, photon configuration and normal coordinate fixed. The straight Wilson link acquires the two endpoint phases, and the adjoint uses the reverse incidence. The represented full Hamiltonian graphs are conjugate under the quotient unitary. Dressed endpoint matrix elements are preserved. The Maxwell, onsite and normal forms and the global-charge convention are those supplied by the proposition."
+  },
+  "thm:g5-curv-induced": {
+    "status": "verified",
+    "lean": [
+      "UV.WilsonCharge.Chart.induced_charged_source",
+      "UV.WilsonCharge.Chart.induced_graphs",
+      "UV.WilsonCharge.Chart.Density.iid",
+      "UV.WilsonCharge.Chart.free_ratio",
+      "UV.WilsonCharge.Chart.cutoff_partition",
+      "UV.WilsonCharge.Chart.jet_total",
+      "UV.WilsonCharge.Chart.flat_eq_section",
+      "UV.WilsonCharge.Chart.hermitian_block",
+      "UV.WilsonCharge.Chart.density_sum",
+      "UV.WilsonCharge.Chart.real_action",
+      "UV.WilsonCharge.Chart.charged_action",
+      "UV.WilsonCharge.Chart.bordered_action",
+      "UV.WilsonCharge.Chart.substituted_action",
+      "UV.WilsonCharge.Chart.induced_ratio",
+      "UV.WilsonCharge.Chart.limit_weight",
+      "UV.WilsonCharge.Chart.transverse_square",
+      "UV.WilsonCharge.Chart.derivative_square",
+      "UV.WilsonCharge.Chart.normalized_visit_budget",
+      "UV.WilsonCharge.Chart.zero_weight",
+      "UV.WilsonCharge.Chart.zero_partition",
+      "UV.WilsonCharge.Chart.fixed_visits",
+      "UV.WilsonCharge.Chart.electric_orders",
+      "UV.WilsonCharge.Bare.normalized_source_agreement",
+      "UV.WilsonCharge.Bare.Agreement.taylor"
+    ],
+    "scope": "For the represented Fourier curvature chart with the stated one spinor pair and normalized normal, length and transverse Gaussian preparations, substitution into the four-arrow block and the bordered Berezin matrix gives the Wilson determinant and charged minors. The zero-interaction ratio is one at each cutoff. The integrated cutoff partitions converge, including the displaced first trace, with positive lower and finite upper bounds at every real electric charge at g=1. Complete graphs converge absolutely at fixed visit and insertion orders and at fixed electromagnetic order with g=1. At g=1 the Taylor coefficients of that same source are the charged paths and positional Wick contractions. The simultaneous loop-momentum estimate is proved separately. The proof tracks the length density and the (2π)⁴ Haar conversion. No uniqueness of this chart or infinite-series convergence is asserted."
+  },
+  "cor:reference-spin-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.SectorPlane.reference_spin_uv",
+      "UV.SectorPlane.spin_fixed_positive_depth",
+      "UV.SectorPlane.spin_depth_bounds",
+      "UV.SectorPlane.spin_dispersion",
+      "UV.SectorPlane.spin_scale_derivative",
+      "UV.SectorPlane.SpinClifford.slash_square",
+      "UV.SectorPlane.spin_norm_square",
+      "UV.SectorPlane.spin_gap_bound",
+      "UV.SectorPlane.spin_origin_derivative",
+      "UV.SectorPlane.spin_electric_slope",
+      "UV.SectorPlane.spin_torus_measurable",
+      "UV.SectorPlane.spin_open_measurable",
+      "UV.SectorPlane.photon_depth_measurable",
+      "UV.SectorPlane.CTRootedSource.depth_bound",
+      "UV.SectorPlane.CTRootedSource.operator_budget",
+      "UV.SectorPlane.CTRootedSource.open_budget",
+      "UV.SectorPlane.ct_photon_word_cost",
+      "UV.SectorPlane.ct_depth_graph_cost",
+      "UV.SectorPlane.ct_shared_depth",
+      "UV.SectorPlane.ct_gauged_graphs"
+    ],
+    "scope": "For the stationary neutral-reference Clifford spinor on a fixed torus, m,κ>0, harmonic mode fixed and any finite real velocity, Lean proves the Gaussian symbol, dispersion, gap and differentiated estimates. At every positive fixed depth the closed loops and arbitrary fixed charged endpoints have jointly absolutely integrable momentum representations. With the specified temporal and straight Wilson-link insertions on 0<r≤1 the graph norm has a bound L r⁻ᴺ, with constants depending on the fixed graph. Joint measurability and all inverse moments of one finite depth law give absolute integrability against its product with the full momentum measure. The same r is used throughout the graph. No moving-depth conclusion is inferred."
   }
 }
