@@ -11,7 +11,7 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 variable {c t : ℂ} {r : ℝ} {F G : ℂ → ℂ → A}
 
-omit [CompleteSpace A] in
+omit [CompleteSpace A] [NormedAlgebra ℂ A] in
 theorem circle_bound
     (hg : ∀ z ∈ sphere c r, ContinuousAt (fun p : ℂ × ℂ => G p.1 p.2) (t,z)) :
     ∃ B : ℝ, ∀ᶠ u in 𝓝 t, ∀ z ∈ sphere c r, ‖G u z‖ ≤ B := by
@@ -56,13 +56,13 @@ theorem contour_deriv (hr : 0 ≤ r)
     exact mul_le_mul_of_nonneg_left ((he hu).1 _ (circleMap_mem_sphere c hr θ)) (abs_nonneg _)
   have hv : ∀ᵐ θ ∂μ, ∀ u ∈ ball t δ, HasDerivAt (fun v => W (F v) θ) (W (G u) θ) u :=
     Eventually.of_forall fun θ u hu =>
-      ((he hu).2 _ (circleMap_mem_sphere c hr θ)).const_smul _
+      ((he hu).2 _ (circleMap_mem_sphere c hr θ)).const_smul (deriv (circleMap c r) θ)
   have ha := hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (μ := μ) (bound := fun _ => |r| * B) (F := fun u => W (F u)) (F' := fun u => W (G u)) hδ
     (hc.mono fun _ h => (hw h).aestronglyMeasurable)
     ((hw hc.self_of_nhds).continuousOn.integrableOn_compact isCompact_Icc)
     (hw hgc).aestronglyMeasurable hb hi hv
   simp only [contour,circleIntegral_def_Icc]
-  exact ha.2.const_smul _
+  exact ha.2.const_smul ((2 * (Real.pi:ℂ) * Complex.I)⁻¹)
 
 end UV.SectorPlane.Trial
