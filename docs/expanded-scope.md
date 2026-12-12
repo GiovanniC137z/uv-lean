@@ -8,18 +8,26 @@ The [current source index](current-source.md) records 127 proved named results, 
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 427 verified entries, 20 partial checks and five definitions or hypotheses among 758 labels. Of 84 newly indexed entries, 18 use at least one of 73 new Lean theorems. The other 66 use existing proofs reviewed against the current formulas, conventions and hypotheses. In entries anchored at a definition or a proposed bound, the scope note identifies the consequence proved from it. For example, the contour margins imply root enclosures. Their numerical values must still be certified in any application. Equation entries overlap named results and do not increase the named count.
+The [equation ledger](equations-expanded.md) records 427 verified entries, 20 partial checks and five definitions or hypotheses among 758 labels. Of 84 newly indexed entries, 18 use at least one of 83 new Lean theorems. The other 66 use existing proofs reviewed against the current formulas, conventions and hypotheses. In entries anchored at a definition or a proposed bound, the scope note identifies the consequence proved from it. For example, the contour margins imply root enclosures. Their numerical values must still be certified in any application. Equation entries overlap named results and do not increase the named count.
 
 **What radial damping can leave behind.** Fix positive fermion mass and nonzero charge on one Euclidean sector plane. For a positive differentiable radial multiplier and a diagonal-continuous Ward vertex, the [tangential contraction](../UV/RadialWardPair.lean) at zero transfer is exactly $4e^2/(\|k\|^2+m^2)$ for every unit vector perpendicular to nonzero $k$. The [tensor estimate](../UV/RadialWardObstruction.lean) uses this pointwise choice to bound the sum of the absolute component integrals below by $cR^2$ on large four-balls. At fixed nonzero transfer the [two-profile identity](../UV/RadialWardCosine.lean) retains the ratio of the profiles. An eventual bound on $|rU'(r)|$ gives the quadratic lower bound for the absolute longitudinal contraction, including [local Dirac and radial power profiles](../UV/RadialWardLocal.lean). In both tests at least one component fails absolute integrability.
 
-**Adding the specified contact.** For the square-root exponential, use the manuscript’s differentiated Fourier conjugation law and the trace-log sign. The [two Fourier shifts](../UV/RadialWardContact.lean) give the contact at $k$. Adding the bubble routed through $k,k+P$ cancels its leading constant. Write $k=rn$ with $\|n\|=1$ and $u=n\cdot P$. For $P\ne0$ the combined real longitudinal contraction is
+**Adding the specified contact.** For the square-root exponential with positive fermion mass and nonzero charge, use the manuscript’s differentiated Fourier conjugation law and the trace-log sign. The [two Fourier shifts](../UV/RadialWardContact.lean) give the contact at $k$. Adding the bubble routed through $k,k+P$ cancels its leading constant. Write $k=rn$ with $\|n\|=1$ and $u=n\cdot P$. For $P\ne0$ the combined real longitudinal contraction is
 
 $$
 \frac{4e^2 a e^{-au}}{r}\bigl(\|P\|^2-u^2\bigr)+E(r,n),
 \qquad |E(r,n)|\le C/r^2 \quad (r\ge4\|P\|).
 $$
 
-The [error bound](../UV/RadialWardUniform.lean) is uniform over all unit directions. At positive depth a [positive-volume region](../UV/RadialWardCubic.lean) gives an absolute integral of at least $cR^3$ on every sufficiently large four-ball. The proof uses one common routing throughout. It rules out absolute integrability for this specific trial. A different measure, interaction completion or grouping needs its own analysis.
+The [error bound](../UV/RadialWardUniform.lean) is uniform over all unit directions. At positive depth a [positive-volume region](../UV/RadialWardCubic.lean) gives a cubic lower bound on the absolute integral. In fact, [both integrals](../UV/RadialWardSigned.lean) have the same leading term. Write $J_P$ for the displayed longitudinal contraction. There are constants $c>0$ and $D\ge 0$ such that for every $R>0$,
+
+$$
+\left|\int_{B_R}\operatorname{Re} J_P(k)\,d^4 k-cR^3\right|\le DR^2,
+\qquad
+\left|\int_{B_R}|J_P(k)|\,d^4 k-cR^3\right|\le DR^2.
+$$
+
+Here $c$ is the unit-ball integral of the leading homogeneous term. The integrand is nonnegative everywhere and positive near a perpendicular direction. The [integrated remainder](../UV/RadialWardIntegral.lean) uses local integrability of $\|k\|^{-2}$ in four dimensions. Thus angular averaging preserves the cubic divergence. The proof uses one common routing throughout. It rules out absolute integrability for this specific trial. A different measure, interaction completion or grouping needs its own analysis.
 
 **Line and channel prescriptions at the same height.** With a common vectorial prescription, [Feynman combination](../UV/LockedFeynman.lean) preserves the full signed displacement and translates both running units. [Continuing the external invariant](../UV/LockedChannel.lean) instead yields the opposite displacement weighted by $x(1-x)$. The denominators differ for every $x\in[0,1]$ at positive height. The [massive tensor and Dirac calculations](../UV/LockedMassiveLines.lean) keep the same pole unit and both characters. These finite-height identities leave the zero-height limit as a separate question.
 

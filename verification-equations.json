@@ -5428,7 +5428,7 @@
   },
   "eq:finaluv-finite-transfer-contact": {
     "status": "verified",
-    "scope": "Given the differentiated Fourier conjugation law, the double commutator and Ward bubble combine on one routing into the printed trace difference. For positive mass and nonzero transfer, the leading coefficient is 4e²a exp(−a u)(‖P‖²−u²) with uniform O(r⁻²) error after division by r. At positive depth and nonzero charge the absolute integral has a cubic lower bound. No change of integration domain or general completion is inferred.",
+    "scope": "Given the differentiated Fourier conjugation law, the double commutator and Ward bubble combine on one routing into the printed trace difference. For positive mass and nonzero transfer, the leading coefficient is 4e²a exp(−a u)(‖P‖²−u²) with uniform O(r⁻²) error after division by r. At positive depth and nonzero charge the signed real integral and the norm integral on the same four-ball both equal cR³ up to an error bounded by D R², with the same strictly positive c. No change of integration domain or general completion is inferred.",
     "lean": [
       "UV.SectorPlane.RadialWard.diagonal_contact",
       "UV.SectorPlane.RadialWard.combined_identity",
@@ -5438,7 +5438,17 @@
       "UV.SectorPlane.RadialWard.combined_limit",
       "UV.SectorPlane.RadialWard.Compact.trace_ray",
       "UV.SectorPlane.RadialWard.Compact.uniform_remainder",
-      "UV.SectorPlane.RadialWard.contact_obstruction"
+      "UV.SectorPlane.RadialWard.contact_obstruction",
+      "UV.SectorPlane.RadialWard.inverse_square_integrable",
+      "UV.SectorPlane.RadialWard.ball_rescale",
+      "UV.SectorPlane.RadialWard.model_rescale",
+      "UV.SectorPlane.RadialWard.inverse_square_rescale",
+      "UV.SectorPlane.RadialWard.all_radii",
+      "UV.SectorPlane.RadialWard.integrated_error",
+      "UV.SectorPlane.RadialWard.leading_nonneg",
+      "UV.SectorPlane.RadialWard.leading_pos",
+      "UV.SectorPlane.RadialWard.combined_norm",
+      "UV.SectorPlane.RadialWard.signed_and_absolute"
     ]
   }
 }
