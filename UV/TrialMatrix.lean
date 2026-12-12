@@ -24,7 +24,7 @@ theorem diag_regular (hd : ∀ i, d i ∈ ball c r) :
     regular c r (Matrix.diagonal d) := by
   intro z hz
   rw [diag_shift]
-  refine ⟨⟨_,Matrix.diagonal (fun i => (z-d i)⁻¹),?_,?_⟩,rfl⟩
+  refine ⟨⟨Matrix.diagonal (fun i => z-d i),Matrix.diagonal (fun i => (z-d i)⁻¹),?_,?_⟩,rfl⟩
   · rw [Matrix.diagonal_mul_diagonal]
     ext i j
     by_cases h : i=j

@@ -52,7 +52,7 @@ theorem profile_first :
       have h := res_cont (hl 0).continuousAt (hu₀ z hz)
       have hh : ContinuousAt H 0 := (mixed_deriv D P P 0).continuousAt
       exact ((hf z hz).comp continuousAt_snd).smul
-        ((h.mul (hh.comp continuousAt_fst)).mul h)
+        ((h.mul (hh.comp (f := fun p : ℂ × ℂ => p.1) (x := ((0:ℂ),z)) continuousAt_fst)).mul h)
     · filter_upwards [he] with s hs
       intro z hz
       exact (res_deriv (hl s) (hs z hz)).const_smul (f z)
@@ -81,8 +81,8 @@ theorem profile_second :
     · intro z hz
       have h := res_cont (hl 0).continuousAt (hu₀ z hz)
       have hk : ContinuousAt K 0 := (mixed_deriv D Q Q 0).continuousAt
-      have a : ContinuousAt (fun p : ℂ × ℂ => H p.1) (0,z) := (hh 0).continuousAt.comp continuousAt_fst
-      have b : ContinuousAt (fun p : ℂ × ℂ => K p.1) (0,z) := hk.comp continuousAt_fst
+      have a : ContinuousAt (fun p : ℂ × ℂ => H p.1) (0,z) := (hh 0).continuousAt.comp (f := fun p : ℂ × ℂ => p.1) (x := ((0:ℂ),z)) continuousAt_fst
+      have b : ContinuousAt (fun p : ℂ × ℂ => K p.1) (0,z) := hk.comp (f := fun p : ℂ × ℂ => p.1) (x := ((0:ℂ),z)) continuousAt_fst
       exact ((hf z hz).comp continuousAt_snd).smul
         ((((h.mul continuousAt_const).mul h).add ((((h.mul a).mul h).mul b).mul h)).add
           ((((h.mul b).mul h).mul a).mul h))
