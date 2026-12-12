@@ -7,10 +7,10 @@ open MeasureTheory Set Filter Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.
 open UV.SectorPlane.WilsonKernel
 open scoped ComplexConjugate Matrix.Norms.L2Operator ContDiff Topology
 local notation "V" => OSFourSpace
-variable {d m : ℝ}
+variable {m : ℝ}
 
 open scoped ComplexInnerProductSpace
-variable (hd : 0<d) (m : ℝ) (b : Background)
+variable (hd : ChordFrame) (m : ℝ) (b : Background)
 
 def read (p q : Slot) : Pair →L[ℂ] ℂ :=
   (entryFunctional p q).comp (ContinuousLinearMap.snd ℂ ℂ (HSKernel Slot))
@@ -27,7 +27,7 @@ theorem diag_embed (i : Fin 4) (k : Slot) (y : Cell hd) :
 
 theorem read_slice (e : ℝ) (k : TorusMode) (p q : Slot) :
     read p q (slice hd m b 0 e k) =
-      if q.2=k then ∑ j : Fin 4, freeDiracPropagator m (boxMomentum d k) j q.1 *
+      if q.2=k then ∑ j : Fin 4, freeDiracPropagator m (hd.mom k) j q.1 *
         ⟪incoming hd p.2,col hd b 0 e p.1 j k⟫ else 0 := by
   classical
   rcases p with ⟨r,l⟩
@@ -44,14 +44,14 @@ theorem read_slice (e : ℝ) (k : TorusMode) (p q : Slot) :
 
 theorem diag_slice (e : ℝ) (k : TorusMode) :
     diag (slice hd m b 0 e k) = ∑ i : Fin 4, ∑ j : Fin 4,
-      freeDiracPropagator m (boxMomentum d k) j i * ⟪incoming hd k,col hd b 0 e i j k⟫ := by
+      freeDiracPropagator m (hd.mom k) j i * ⟪incoming hd k,col hd b 0 e i j k⟫ := by
   simp [slice,map_sum,map_smul,diag_embed,mul_ite]
 
 variable {m}
 theorem source_matrix (hm : 0<m) (e : ℝ) (p q : Slot) :
     matrixEntry (source hd m b e).2 p q = relativeSpinMatrix hd b.hs e m b.ha.continuous p q := by
   have value t : read p q (total hd m b 0 t) =
-      ∑ j : Fin 4, freeDiracPropagator m (boxMomentum d q.2) j q.1 *
+      ∑ j : Fin 4, freeDiracPropagator m (hd.mom q.2) j q.1 *
         ⟪incoming hd p.2,col hd b 0 t p.1 j q.2⟫ := by
     rw [total,(read p q).map_tsum (slice_sum hd b hm 0 t)]
     rw [tsum_eq_single q.2 (fun k hk => by rw [read_slice,if_neg (Ne.symm hk)])]

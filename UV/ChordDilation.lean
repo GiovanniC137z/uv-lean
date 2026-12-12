@@ -12,24 +12,21 @@ open scoped ENNReal Topology ComplexConjugate Matrix.Norms.L2Operator
 open scoped Pointwise RealInnerProductSpace
 namespace ChordUnits
 local notation "V" => OSFourSpace
-variable {d L σ : ℝ}
+variable {L σ : ℝ}
 def rescale (L : ℝ) (A : V → V) := fun x : V => L • A (L • x)
 
-theorem box (hd : 0<d) (hl : 0<L) :
-    (boxBasis (mul_pos hl hd)).map (LinearEquiv.smulOfNeZero ℝ V L hl.ne') = boxBasis hd := by
+theorem box (hd : ChordFrame) (hl : 0<L) :
+    ((hd.dilate hl).basis).map (LinearEquiv.smulOfNeZero ℝ V L hl.ne') = hd.basis := by
   ext i : 1
-  simp only [Module.Basis.map_apply,LinearEquiv.smulOfNeZero_apply,boxBasis,
-    Module.Basis.isUnitSMul_apply,smul_smul]
-  congr 1
-  field_simp
+  exact (LinearEquiv.smulOfNeZero ℝ V L hl.ne').apply_symm_apply _
 
-theorem periodic (hd : 0<d) (hl : 0<L) {A : V → V} (hp : LatticePeriodic (boxBasis hd) A) :
-    LatticePeriodic (boxBasis (mul_pos hl hd)) (rescale L A) := by
+theorem periodic (hd : ChordFrame) (hl : 0<L) {A : V → V} (hp : LatticePeriodic (hd.basis) A) :
+    LatticePeriodic ((hd.dilate hl).basis) (rescale L A) := by
   intro w x
-  have hw : L • (w:V) ∈ NormalReciprocalLattice (boxBasis hd) := by
+  have hw : L • (w:V) ∈ NormalReciprocalLattice (hd.basis) := by
     rw [←box hd hl]
-    have aux (y : V) (hy : y ∈ NormalReciprocalLattice (boxBasis (mul_pos hl hd))) :
-        L • y ∈ NormalReciprocalLattice ((boxBasis (mul_pos hl hd)).map
+    have aux (y : V) (hy : y ∈ NormalReciprocalLattice ((hd.dilate hl).basis)) :
+        L • y ∈ NormalReciprocalLattice (((hd.dilate hl).basis).map
           (LinearEquiv.smulOfNeZero ℝ V L hl.ne')) := by
       induction hy using Submodule.span_induction with
       | mem _ h =>

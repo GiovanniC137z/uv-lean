@@ -81,9 +81,10 @@ def constantCellSpin {d : ℝ} (hd : 0<d) (σ e m : ℝ) (a : OSFourSpace) (l k 
 
 theorem relative_chord_constant_spin_agrees {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1)
     (e m : ℝ) (a : OSFourSpace) :
-    relativeSpinMatrix hd hs e m (continuous_const (y:=a))=constantCellSpin hd σ e m a := by
+    relativeSpinMatrix (cube hd) hs e m (continuous_const (y:=a))=constantCellSpin hd σ e m a := by
   funext l k
   simp only [relativeSpinMatrix,constantCellSpin,relative_chord_constant_cell_agrees]
+  rfl
 
 /-- The operator norms of the four-spin blocks of the actual constant
 relative interaction are summable over the momentum lattice. -/
@@ -108,7 +109,7 @@ theorem relative_chord_cell_block_summable {d m σ : ℝ} (hd : 0<d) (hs : 0<σ)
 relative interaction are summable over the momentum lattice. -/
 theorem relative_chord_constant_block_summable {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
     (e : ℝ) (a : OSFourSpace) :
-    Summable (fun k => ‖relativeFourierBlock hd hs e (continuous_const (y:=a)) k k *
+    Summable (fun k => ‖relativeFourierBlock (cube hd) hs e (continuous_const (y:=a)) k k *
       freeDiracPropagator m (boxMomentum d k)‖) := by
   simpa only [relative_chord_constant_cell_agrees] using relative_chord_cell_block_summable hd hs.1 hm e a
 
@@ -117,10 +118,10 @@ hypothesis. The unweighted ordinary determinant limit and its upper
 bound hold for every real charge and constant field. -/
 theorem relative_chord_constant_ordinary_limit {d m : ℝ} (hd : 0<d) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ (e : ℝ) (a : OSFourSpace),
-      let X := relativeSpinMatrix hd hs e m (continuous_const (y:=a))
+      let X := relativeSpinMatrix (cube hd) hs e m (continuous_const (y:=a))
       ∃ z : ℂ, Tendsto (fun S : Finset TorusMode => (1+spinCut X S).det) atTop (𝓝 z) ∧
         ‖z‖≤exp (C/σ^4) := by
-  obtain ⟨C,hC,H⟩ := relative_chord_ordinary_limit hd hm
+  obtain ⟨C,hC,H⟩ := relative_chord_ordinary_limit (cube hd) hm
   refine ⟨C,hC,?_⟩
   intro σ hs e a X
   apply H σ hs e (continuous_const (y:=a))

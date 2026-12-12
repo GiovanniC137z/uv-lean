@@ -26,25 +26,25 @@ private theorem odd (D : DiracMatrix) (h : ∀ u i j,D (spinSlot u i) (spinSlot 
   rcases cases4 i with rfl|rfl|rfl|rfl <;> rcases cases4 j with rfl|rfl|rfl|rfl <;>
     simp [sign,a,b,c,d,e,f,g,k,show (1:Fin 4) ≠ 3 by decide,show (2:Fin 4) ≠ 3 by decide]
 
-variable {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+variable {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A)
     (s : Finset TorusMode)
 local notation "Mat" => Matrix (Fin 4 × s) (Fin 4 × s) ℂ
 
-def kinetic (d : ℝ) (s : Finset TorusMode) : Matrix (Fin 4 × s) (Fin 4 × s) ℂ :=
-  blockDiagonal fun k => Complex.I • diracSlash (boxMomentum d k.val)
+def kinetic (hd : ChordFrame) (s : Finset TorusMode) : Matrix (Fin 4 × s) (Fin 4 × s) ℂ :=
+  blockDiagonal fun k => Complex.I • diracSlash (hd.mom k.val)
 
 def handed (s : Finset TorusMode) : Matrix (Fin 4 × s) (Fin 4 × s) ℂ :=
   diagonal fun k => sign k.1
 
-def interaction {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+def interaction {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (s : Finset TorusMode) :
     Matrix (Fin 4 × s) (Fin 4 × s) ℂ :=
   fun i j => relativeFourierBlock hd hs e hA i.2.val j.2.val i.1 j.1
 
-theorem kinetic_chiral (d : ℝ) (s : Finset TorusMode) :
-    (kinetic d s)ᴴ = -kinetic d s ∧ handed s*handed s=1 ∧
-    handed s * kinetic d s * handed s = -kinetic d s := by
+theorem kinetic_chiral (hd : ChordFrame) (s : Finset TorusMode) :
+    (kinetic hd s)ᴴ = -kinetic hd s ∧ handed s*handed s=1 ∧
+    handed s * kinetic hd s * handed s = -kinetic hd s := by
   refine ⟨?_,?_,?_⟩
   · simp [kinetic,diracSlash_conjTranspose,←blockDiagonal_neg]
     rfl
@@ -59,7 +59,7 @@ theorem kinetic_chiral (d : ℝ) (s : Finset TorusMode) :
       simp [diracSlash,Matrix.sum_apply,gamma_same]
     · simp
 
-theorem interaction_chiral (hp : LatticePeriodic (boxBasis hd) A) :
+theorem interaction_chiral (hp : LatticePeriodic (hd.basis) A) :
     let Y := interaction hd hs e hA s
     Yᴴ = -Y ∧ handed s * Y * handed s = -Y := by
   intro Y
@@ -75,9 +75,9 @@ theorem interaction_chiral (hp : LatticePeriodic (boxBasis hd) A) :
     simp [relativeChordEndpoint,PiLp.sub_apply,endpoint_same _ hs.1]
 
 theorem factor {m : ℝ} (hm : 0<m) :
-    spinCut (relativeSpinMatrix hd hs e m hA) s * shift m (kinetic d s) = interaction hd hs e hA s := by
-  have eq : shift m (kinetic d s) =
-      blockDiagonal (fun k : s => freeDiracSymbol m (boxMomentum d k.val)) := by
+    spinCut (relativeSpinMatrix hd hs e m hA) s * shift m (kinetic hd s) = interaction hd hs e hA s := by
+  have eq : shift m (kinetic hd s) =
+      blockDiagonal (fun k : s => freeDiracSymbol m (hd.mom k.val)) := by
     ext ⟨i,l⟩ ⟨j,k⟩
     simp [shift,kinetic,freeDiracSymbol,blockDiagonal_apply,one_apply]
     split_ifs <;> simp_all [add_comm]
@@ -86,8 +86,8 @@ theorem factor {m : ℝ} (hm : 0<m) :
   rw [Matrix.mul_apply,Fintype.sum_prod_type]
   simp [blockDiagonal_apply,spinCut,relativeSpinMatrix,interaction]
   exact congrArg (fun Z : DiracMatrix => Z i j)
-    (show (relativeFourierBlock hd hs e hA l.val k.val*freeDiracPropagator m (boxMomentum d k.val)) *
-        freeDiracSymbol m (boxMomentum d k.val) = _ by rw [Matrix.mul_assoc,freeDiracPropagator_mul_symbol hm,mul_one])
+    (show (relativeFourierBlock hd hs e hA l.val k.val*freeDiracPropagator m (hd.mom k.val)) *
+        freeDiracSymbol m (hd.mom k.val) = _ by rw [Matrix.mul_assoc,freeDiracPropagator_mul_symbol hm,mul_one])
 
 end Chiral
 end UV.RelativeSoft

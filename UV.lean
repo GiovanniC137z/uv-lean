@@ -183,6 +183,7 @@ import UV.RevisionJointHeat
 import UV.RevisionJointHeatMoments
 import UV.RevisionJointHeatRigidity
 import UV.RevisionJointHeatSelector
+import UV.HeatLineCoincidence
 import UV.RevisionJointHeatTail
 import UV.RevisionLegacyCosine
 import UV.RevisionLegacyEndpoints
@@ -206,6 +207,7 @@ import UV.RevisionSourceMixture
 import UV.RevisionSourceOrdering
 import UV.RevisionSourcePVM
 import UV.RevisionSourcePole
+import UV.RestoredResponse
 import UV.RevisionSourceTransfer
 import UV.RevisionSpectrumBudget
 import UV.RevisionSpectrumBulk
@@ -1519,6 +1521,7 @@ import UV.ExchangeConnectedLog
 import UV.ExchangeCoulomb
 import UV.RelativeChordTrace
 import UV.RelativeChordModes
+import UV.RelativeChordFrame
 import UV.RelativeChordEndpoint
 import UV.RelativeChordGraphs
 import UV.RelativeChordImages
@@ -2233,6 +2236,9 @@ import UV.CTPhotonEdge
 import UV.CTPhotonEnvelope
 import UV.CTPhotonMixed
 import UV.ChordAdjoint
+import UV.ChordAngular
+import UV.ChordChargeWindow
+import UV.ChordChargeExpansion
 import UV.ChordAverage
 import UV.ChordCauchy
 import UV.ChordDilation
@@ -2260,6 +2266,11 @@ import UV.ChordFinishTail
 import UV.ChordFinishUnits
 import UV.ChordFinishVariance
 import UV.ChordFinishWord
+import UV.ChordFlatBounds
+import UV.ChordFlatField
+import UV.ChordFlatLattice
+import UV.ChordFlatPhoton
+import UV.ChordFlatVacuum
 import UV.ChordFlip
 import UV.ChordLocal
 import UV.ChordLog
@@ -2269,6 +2280,7 @@ import UV.ChordMaxwellBound
 import UV.ChordMaxwellMoments
 import UV.ChordMixedBudget
 import UV.ChordPositive
+import UV.ChordSoftSquare
 import UV.ChordWidth
 import UV.LateFinishCore
 import UV.LateFinishCross
@@ -2371,6 +2383,9 @@ import UV.HeatTailAndBand
 import UV.NormalConstraint
 import UV.RoutedDensity
 import UV.SymmetricExchange
+import UV.SpectralLapseTail
+import UV.SpectralLapseRay
+import UV.SpectralChiralBlock
 import UV.TemporalHardTrace
 import UV.CTContinuumEdge
 import UV.CTContinuumMarks

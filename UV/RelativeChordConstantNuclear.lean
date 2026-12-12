@@ -59,7 +59,7 @@ theorem relative_chord_constant_nuclear {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc
     (e : ℝ) (a : OSFourSpace) :
     let b := modeBasis RelativeSpinMode
     ∃ T : Op (ℓ²(RelativeSpinMode,ℂ)), ∃ C : ℝ, NuclearCost RelativeSpinMode T C ∧
-      ∀ l k,⟪b l,T (b k)⟫ = relativeSpinMatrix hd hs e m (continuous_const (y:=a)) l k := by
+      ∀ l k,⟪b l,T (b k)⟫ = relativeSpinMatrix (cube hd) hs e m (continuous_const (y:=a)) l k := by
   simpa only [relative_chord_constant_spin_agrees] using
     relative_chord_constant_cell_nuclear hd hs.1 hm e a
 

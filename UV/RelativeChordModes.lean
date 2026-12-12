@@ -107,10 +107,9 @@ open scoped Matrix
 
 /-- Multiplication on the right by the actual free Dirac propagator
 multiplies the complete squared spin-block norm by its massive weight. -/
-theorem relative_chord_spin_block {m d : ℝ} (hm : 0<m) (hd : 0<d) (k : TorusMode) (Y : DiracMatrix) :
-    chargeInclusiveSquare (Y*freeDiracPropagator m (d • ChargedDirichlet.modeVector k)) =
-      chargeInclusiveSquare Y * relativeResolventWeight m d k := by
-  let q := d • ChargedDirichlet.modeVector k
+theorem relative_chord_spin_block_at {m : ℝ} (hm : 0<m) (q : OSFourSpace) (Y : DiracMatrix) :
+    chargeInclusiveSquare (Y*freeDiracPropagator m q) =
+      chargeInclusiveSquare Y * (‖q‖^2+m^2)⁻¹ := by
   let R := freeDiracPropagator m q
   let z := ‖q‖^2+m^2
   have star : Rᴴ=(z:ℂ)⁻¹ • freeDiracSymbol m q := by
@@ -121,8 +120,14 @@ theorem relative_chord_spin_block {m d : ℝ} (hm : 0<m) (hd : 0<d) (k : TorusMo
   rw [chargeInclusiveSquare_eq_trace,chargeInclusiveSquare_eq_trace,Matrix.conjTranspose_mul,
     Matrix.mul_assoc,Matrix.trace_mul_comm,Matrix.mul_assoc,Matrix.mul_assoc Y R Rᴴ,prodR,Matrix.mul_smul,Matrix.mul_one,Matrix.mul_smul,Matrix.trace_smul]
   simp only [smul_eq_mul,←Complex.ofReal_inv,Complex.re_ofReal_mul]
-  dsimp [z,q,relativeResolventWeight]
-  rw [norm_smul,Real.norm_of_nonneg hd.le,ChargedDirichlet.mode_length,add_comm]; ring
+  unfold z
+  ring
+
+theorem relative_chord_spin_block {m d : ℝ} (hm : 0<m) (hd : 0<d) (k : TorusMode) (Y : DiracMatrix) :
+    chargeInclusiveSquare (Y*freeDiracPropagator m (d • ChargedDirichlet.modeVector k)) =
+      chargeInclusiveSquare Y * relativeResolventWeight m d k := by
+  rw [relative_chord_spin_block_at hm,relativeResolventWeight]
+  rw [norm_smul,Real.norm_of_nonneg hd.le,ChargedDirichlet.mode_length,add_comm]
 
 /-- Spin and all outgoing modes are summed for each incoming mode of YR₀.
 No Fourier diagonality of Y is required. The two input bounds are on Y

@@ -8,14 +8,14 @@ open MeasureTheory Set Filter Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.
 open UV.SectorPlane.WilsonKernel
 open scoped ComplexConjugate Matrix.Norms.L2Operator ContDiff Topology
 local notation "V" => OSFourSpace
-variable {d m : ℝ}
+variable {m : ℝ}
 
 open scoped ComplexInnerProductSpace
-variable (hd : 0<d) (m : ℝ) (b : Background)
+variable (hd : ChordFrame) (m : ℝ) (b : Background)
 
 def slice (n : ℕ) (e : ℝ) (k : TorusMode) : Pair :=
   ∑ i : Fin 4, ∑ j : Fin 4, ∑ a : Fin 4,
-    (freeDiracPropagator m (boxMomentum d k) j a) • embed hd i (a,k) (col hd b n e i j k)
+    (freeDiracPropagator m (hd.mom k) j a) • embed hd i (a,k) (col hd b n e i j k)
 
 def spinCost (m : ℝ) (n : ℕ) : ℝ :=
   ∑ i : Fin 4, ∑ j : Fin 4, ∑ _ : Fin 4, m⁻¹*cost n i j
@@ -30,7 +30,7 @@ theorem slice_deriv (n : ℕ) (e : ℝ) (k : TorusMode) :
   apply HasDerivAt.fun_sum; intro i _
   apply HasDerivAt.fun_sum; intro j _
   apply HasDerivAt.fun_sum; intro a _
-  exact (((embed hd i (a,k)).hasFDerivAt.comp_hasDerivAt e (col_deriv hd b n e i j k))).const_smul (freeDiracPropagator m (boxMomentum d k) j a)
+  exact (((embed hd i (a,k)).hasFDerivAt.comp_hasDerivAt e (col_deriv hd b n e i j k))).const_smul (freeDiracPropagator m (hd.mom k) j a)
 
 variable {m}
 
@@ -39,8 +39,8 @@ theorem spin_pos (hm : 0<m) (n : ℕ) : 0≤spinCost m n :=
     mul_nonneg (by positivity) (cost_pos n i j)
 
 theorem slice_bound (hm : 0<m) (n : ℕ) (K e : ℝ) (he : ‖e‖ ≤ K) (k : TorusMode) :
-    ‖slice hd m b n e k‖ ≤ (spinCost m n * scale b K^(n+15)) * normalPacketWeight (boxMomentum d k) := by
-  have bound : ‖freeDiracPropagator m (boxMomentum d k)‖ ≤ m⁻¹ := by
+    ‖slice hd m b n e k‖ ≤ (spinCost m n * scale b K^(n+15)) * normalPacketWeight (hd.mom k) := by
+  have bound : ‖freeDiracPropagator m (hd.mom k)‖ ≤ m⁻¹ := by
     rw [wilson_free_propagator_norm hm]
     apply inv_anti₀ hm
     exact (Real.le_sqrt hm.le (by positivity)).mpr (le_add_of_nonneg_left (sq_nonneg _))
@@ -74,13 +74,13 @@ theorem total_deriv (hm : 0<m) (n : ℕ) (e : ℝ) :
     (fun k t ht => slice_bound hd b hm _ _ _ (le_of_lt (by simpa [Metric.mem_ball] using ht)) k)
     he (slice_sum hd b hm n e) he
 
-def weight (d m : ℝ) (n : ℕ) := spinCost m n * ∑' k, normalPacketWeight (boxMomentum d k)
+def weight (hd : ChordFrame) (m : ℝ) (n : ℕ) := spinCost m n * ∑' k, normalPacketWeight (hd.mom k)
 
-theorem weight_pos (hm : 0<m) (n : ℕ) (d : ℝ) : 0≤weight d m n :=
+theorem weight_pos (hm : 0<m) (n : ℕ) (hd : ChordFrame) : 0≤weight hd m n :=
   mul_nonneg (spin_pos hm _) (tsum_nonneg fun _ => by unfold normalPacketWeight; positivity)
 
 theorem total_bound (hm : 0<m) (n : ℕ) (K e : ℝ) (he : ‖e‖ ≤ K) :
-    ‖total hd m b n e‖ ≤ weight d m n * scale b K^(n+15) := by
+    ‖total hd m b n e‖ ≤ weight hd m n * scale b K^(n+15) := by
   have hv := (packet_sum hd).mul_left (spinCost m n * scale b K^(n+15))
   have hw := slice_bound hd b hm n K e he
   have hn : Summable (fun k => ‖slice hd m b n e k‖) := hv.of_nonneg_of_le (fun _ => norm_nonneg _) hw
@@ -110,7 +110,7 @@ theorem source_smooth (hm : 0<m) : ContDiff ℝ (⊤:ℕ∞) (source hd m b) := 
     exact fun e => (total_deriv hd b hm (n+1) e).differentiableAt
 
 theorem source_cost (hm : 0<m) (n : ℕ) (K e : ℝ) (he : ‖e‖ ≤ K) :
-    ‖iteratedDeriv n (source hd m b) e‖ ≤ 2*weight d m n*scale b K^(n+15) := by
+    ‖iteratedDeriv n (source hd m b) e‖ ≤ 2*weight hd m n*scale b K^(n+15) := by
   cases n with
   | zero =>
     rw [iteratedDeriv_zero,source,two_mul,add_mul]

@@ -11,18 +11,18 @@ open scoped ContDiff Topology
 attribute [local instance] Measure.Subtype.measureSpace
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-variable {d m : ℝ}
+variable {m : ℝ}
 
-theorem average (hd : 0<d) (hm : 0<m) (b : DepthPoint × Ω → Background)
+theorem average (hd : ChordFrame) (hm : 0<m) (b : DepthPoint × Ω → Background)
     (ma : Measurable (fun p : (DepthPoint × Ω) × OSFourSpace => (b p.1).A p.2))
-    (hp : ∀ y, LatticePeriodic (boxBasis hd) (b y).A) (hs : ∀ y, (b y).σ^2 = y.1.val)
+    (hp : ∀ y, LatticePeriodic (hd.basis) (b y).A) (hs : ∀ y, (b y).σ^2 = y.1.val)
     (mb : Measurable (fun y => (b y).R))
     (mom : ∀ p : ℕ, ∃ C : ℝ, ∃ k : ℕ, ∀ r : DepthPoint, Integrable (fun X => (b (r,X)).R ^ p) P ∧
       (∫ X, (b (r,X)).R ^ p ∂P) ≤ C * (r.val⁻¹)^k)
     {ρ : DepthPoint → ℝ} (mr : Measurable ρ) {a K : ℝ} (ha : 0<a)
     (cap : ∀ r : DepthPoint, ‖ρ r‖ ≤ K*(r.val^4*exp (-a*(r.val⁻¹)^3)))
     (response : ∀ (T : ℝ) (n : ℕ), ∃ C D : ℝ, 0≤C ∧ 0≤D ∧ ∃ p : ℕ,
-      ∀ (u : Background), LatticePeriodic (boxBasis hd) u.A →
+      ∀ (u : Background), LatticePeriodic (hd.basis) u.A →
       let f := fun e => chordDet hd u.hs e m u.ha.continuous
       ContDiff ℝ ∞ f ∧ ∀ e : ℝ, ‖e‖ ≤ T → ‖iteratedDeriv n f e‖ ≤ C*scale u T^p*exp (D/u.σ^4)) :
     let W := fun (e : ℝ) (y : DepthPoint × Ω) =>

@@ -83,7 +83,7 @@ theorem decay {σ : ℝ} (hσ : 0<σ) {b : NormalReciprocalBasis} {A : V → V}
 open private reciprocalBasis physicalMode physicalMode_injective physicalMode_coe
   from UV.RelativeChordConstantDeterminant
 
-theorem packet_sum {d : ℝ} (hd : 0<d) : Summable (fun k => normalPacketWeight (boxMomentum d k)) := by
+private theorem cube_packet_sum {d : ℝ} (hd : 0<d) : Summable (fun k => normalPacketWeight (boxMomentum d k)) := by
   let b := reciprocalBasis hd
   obtain ⟨_,_,H⟩ := normal_lattice_scaled_packet_shifts b
   have hi : Integrable normalPacketWeight (normalLatticeMeasure b) := by simpa using (H 1 zero_lt_one le_rfl 0).1
@@ -92,5 +92,16 @@ theorem packet_sum {d : ℝ} (hd : 0<d) : Summable (fun k => normalPacketWeight 
     ((integrable_map_measure mf.aestronglyMeasurable measurable_subtype_coe.aemeasurable).mp hi)).comp_injective
       (physicalMode_injective hd)
   exact (by simpa only [Function.comp_def,physicalMode_coe] using sum : Summable (fun k => ‖normalPacketWeight (boxMomentum d k)‖)).of_norm
+
+theorem packet_sum (hd : ChordFrame) : Summable (fun k => normalPacketWeight (hd.mom k)) := by
+  refine (cube_packet_sum hd.gap_pos).of_nonneg_of_le (fun k => by unfold normalPacketWeight; positivity) ?_
+  intro k
+  have h := hd.lower k
+  unfold normalPacketWeight boxMomentum
+  rw [norm_smul,Real.norm_of_nonneg hd.gap_pos.le,ChargedDirichlet.mode_length]
+  have hp := hd.gap_pos
+  have hk := norm_nonneg (ChargedDirichlet.modeVector k)
+  rw [ChargedDirichlet.mode_length] at hk
+  gcongr
 
 end UV.RelativeSoft.Chord

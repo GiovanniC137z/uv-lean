@@ -8,13 +8,13 @@ open MeasureTheory Set Filter Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.
 open UV.SectorPlane.WilsonKernel
 open scoped ComplexConjugate Matrix.Norms.L2Operator ContDiff Topology
 local notation "V" => OSFourSpace
-variable {d m : ℝ}
+variable {m : ℝ}
 
 open scoped ComplexInnerProductSpace
 open private norm_sq_tsum from UV.WilsonChargeHSOperator
 abbrev Slot := RelativeSpinMode
 abbrev Pair := TraceKernel Slot
-variable (hd : 0<d)
+variable (hd : ChordFrame)
 theorem insert_slot (k : Slot) (z : ℓ²(Slot,ℂ)) :
     ∃ y : HSKernel Slot, ‖y‖≤‖z‖ ∧ ∀ p q : Slot, matrixEntry y p q = if q=k then z p else 0 := by
   classical

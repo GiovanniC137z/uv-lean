@@ -31,7 +31,17 @@ theorem chart_period : boxBasis (show (0:ℝ)<1 by norm_num)=periodBasis := by
 theorem physical_period {A : V → V} (hd : 0<d) (h : LatticePeriodic periodBasis A) :
     LatticePeriodic (boxBasis hd) (rescale d A) := by
   rw [←chart_period] at h
-  simpa using periodic zero_lt_one hd h
+  have E : ((cube zero_lt_one).dilate hd).basis = boxBasis hd := by
+    ext i : 1
+    apply (LinearEquiv.smulOfNeZero ℝ V d hd.ne').injective
+    change (LinearEquiv.smulOfNeZero ℝ V d hd.ne') ((LinearEquiv.smulOfNeZero ℝ V d hd.ne').symm
+      (boxBasis zero_lt_one i)) = d • boxBasis hd i
+    rw [LinearEquiv.apply_symm_apply]
+    simp only [boxBasis,Module.Basis.isUnitSMul_apply,smul_smul]
+    congr 1
+    field_simp
+  rw [←E]
+  exact periodic (cube zero_lt_one) hd h
 
 /-- Pullback as a one-form from the standard period-2π chart. The physical
 harmonic factor at lattice momentum d k is exp(−r d |k|). -/
@@ -53,10 +63,10 @@ real Gaussian product constructs every background at every depth. -/
 theorem maxwell (hd : 0<d) (hm : 0<m) (hκ : 0<κ) (s : ℝ)
     {u : ℝ → ℝ} (hu : Continuous u) {a B : ℝ} (ha : 0<a) (hb : 0<B)
     (cap : ∀ r∈Ioc (0:ℝ) 1, u r^2≤B*exp (-a/r^3)) :
-    SmoothVacuum (commonGaussian 4) (fun r => u r.val^2) (vacuum hd κ m (sampleField d s)) := by
+    SmoothVacuum (commonGaussian 4) (fun r => u r.val^2) (vacuum (cube hd) κ m (sampleField d s)) := by
   obtain ⟨R,mR,hR,der,hmom⟩ := field_six_control s hd
   obtain ⟨K,H⟩ := density_cap ha hb cap
-  exact full_vacuum hd hm hκ _ (chart_smooth hd s) (chart_meas hd s)
+  exact full_vacuum (cube hd) hm hκ _ (chart_smooth hd s) (chart_meas hd s)
     (fun y => physical_period hd (field_periodic s (d*y.1.val) y.2))
     (fun y => loss d*R y.1 y.2) (measurable_const.mul mR)
     (fun y => one_le_mul_of_one_le_of_one_le (loss_one d) (hR y.1 y.2))
@@ -80,7 +90,7 @@ theorem minimizing (hd : 0<d) (hm : 0<m) (hκ : 0<κ) (s : ℝ)
       (∀ᵐ r ∂radialMeasure,(w:RealRadialL2) r=u r) ∧
       (∀ v : H.domain, ‖G‖⁻¹*‖(v:RealRadialL2)‖^2 ≤ inner ℝ (H v) (v:RealRadialL2)) ∧
       (∫ r, u r^2 ∂radialMeasure)=1 ∧
-      let W := fun e (y : DepthPoint × Sample) => u y.1.val^2 • vacuum hd κ m (sampleField d s) e y
+      let W := fun e (y : DepthPoint × Sample) => u y.1.val^2 • vacuum (cube hd) κ m (sampleField d s) e y
       let μ := volume.prod (commonGaussian 4)
       let Z := fun e => ∫ y,W e y ∂μ
       Z 0 = 1 ∧ (∀ e, Integrable (W e) μ ∧ 0<(Z e).re ∧ (Z e).im=0) ∧

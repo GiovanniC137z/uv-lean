@@ -1351,6 +1351,13 @@
       ],
       "scope": "Differentiation along an arbitrary unit direction in the outgoing endpoint gives the direct field term and the linearly weighted field derivative along the chord."
     },
+    "unnumbered-214": {
+      "status": "verified",
+      "scope": "For Haar area on the unit three-sphere the displayed integral is at most 64π⁴/(1+s‖k‖) for every s ≥ 0 and all k, including zero. The proof integrates a rotated product of Cauchy kernels over the unit ball.",
+      "lean": [
+        "UV.HeatMaxwell.chord_angular_bound"
+      ]
+    },
     "unnumbered-216": {
       "status": "partial",
       "lean": [
@@ -1367,6 +1374,14 @@
       ],
       "scope": "For summable nonnegative spectral data with projection weights, the trace dominates the rank times the deficit at the compressed mean. The scalar lower bound gives the second inequality."
     },
+    "unnumbered-218": {
+      "status": "verified",
+      "scope": "For 0 < α < 6/7 the stated strict cutoff with d = 1 + 3α is equivalent to the existence of a common split exponent and a positive loss making both deficit powers positive and (d+1)/λ > N. The endpoint α = 6/7 admits every finite order. This checks the order criterion only.",
+      "lean": [
+        "UV.HeatLinkDeterminant.matched_charge_threshold",
+        "UV.HeatLinkDeterminant.matched_charge_endpoint"
+      ]
+    },
     "unnumbered-219": {
       "status": "definition_or_hypothesis",
       "lean": [],
@@ -1378,6 +1393,16 @@
         "UV.HeatLinkDeterminant.matched_scale_fourth"
       ],
       "scope": "The fourth power bound holds with constant eight for every positive radius at most one and α at most two, which includes the specified endpoint interval."
+    },
+    "unnumbered-222": {
+      "status": "partial",
+      "scope": "For a complex density satisfying the size and derivative estimates on the shrinking charge interval, the radial split gives exactly the displayed integral coefficients and remainder, including negative charges. The exponential estimate for the particular determinant density in unnumbered-221 still needs proof.",
+      "lean": [
+        "UV.HeatLinkDeterminant.charge_exponential_power",
+        "UV.HeatLinkDeterminant.integrated_charge_split",
+        "UV.HeatLinkDeterminant.charge_remainder_small",
+        "UV.HeatLinkDeterminant.weak_charge_expansion"
+      ]
     },
     "unnumbered-223": {
       "status": "partial",
@@ -1427,14 +1452,17 @@
       "scope": "The differentiated constant-field density, the two marks and the direct contact give the continuum Hessian trace after radial integration by parts."
     },
     "unnumbered-229": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.RelativeSoft.relative_soft_response_mass_atTop",
         "UV.RelativeSoft.relative_soft_shape_mass_atTop",
         "UV.RelativeSoft.tangential_moment_exact",
-        "UV.RelativeSoft.radial_moment_exact"
+        "UV.RelativeSoft.radial_moment_exact",
+        "UV.RelativeSoft.integrated_chord_trace",
+        "UV.RelativeSoft.integrated_chord_square",
+        "UV.RelativeSoft.soft_mass_cartesian_limit"
       ],
-      "scope": "The large-mass limit and its numerical coefficient follow from the radial moments. The standalone Cartesian identity for the integral of the matrix square is not separately identified here."
+      "scope": "The literal four-dimensional integral of the trace of the matrix square (Dh)² is 3π²/(2σ⁴), while the integral of tr(Dh) is zero. Both traces are integrable. With the Fourier normalization, the resulting mass limit is 3e²/(32π²σ⁴)."
     },
     "unnumbered-230": {
       "status": "verified",
@@ -1709,6 +1737,14 @@
       "scope": "Definition of the tree envelope.",
       "lean": []
     },
+    "unnumbered-271": {
+      "status": "verified",
+      "scope": "For measurable chirality-preserving endpoint maps with the stated product bound and finite inverse moment, the opposite-chirality block of the actual free heat-link inverse is integrable and obeys the displayed estimate. Orthogonal chiral projections remove the mass term. The slash operator has precisely the Euclidean momentum norm.",
+      "lean": [
+        "UV.wilson_slash_opnorm",
+        "UV.SpectralLapse.integrated_open_block"
+      ]
+    },
     "unnumbered-272": {
       "status": "verified",
       "scope": "The exact dimensionless rescaling and hyperbolic cosine identity hold for positive mass and momentum square at each fixed lapse.",
@@ -1717,10 +1753,39 @@
         "UV.SpectralLapse.vector_cosh"
       ]
     },
+    "unnumbered-273": {
+      "status": "verified",
+      "scope": "The logarithmic change of variables is injective on y > 1 and has derivative at least one half. The tail is integrable and satisfies the stated π/√a bound. The full real hyperbolic secant integral is exactly π.",
+      "lean": [
+        "UV.SpectralLapse.integral_sech",
+        "UV.SpectralLapse.logarithmic_tail"
+      ]
+    },
+    "unnumbered-274": {
+      "status": "verified",
+      "scope": "For positive m and c and one positive lapse law with finite inverse half-moment, the actual samples at m² c n² obey the stated summable bound. A telescoping estimate improves 2√c to √c. Monotonicity of the rescaled Stieltjes kernel then excludes a common unsubtracted positive spectral measure on these samples.",
+      "lean": [
+        "UV.SpectralLapse.vector_rescale",
+        "UV.SpectralLapse.vector_cosh",
+        "UV.SpectralLapse.sample_value",
+        "UV.SpectralLapse.ray_cost",
+        "UV.SpectralLapse.ray_half_moment",
+        "UV.SpectralLapse.ray_no_stieltjes"
+      ]
+    },
     "unnumbered-275": {
       "status": "definition_or_hypothesis",
       "scope": "Time coordinate, spin projection and free Dirac matrix conventions.",
       "lean": []
+    },
+    "unnumbered-276": {
+      "status": "verified",
+      "scope": "Differentiating the restored bounded inverse R_D K₀ K(B)⁻¹ and compressing between the incoming and outgoing Fourier slots gives exactly the negative sandwich with the free Dirac inverse on the left and the core inverse on the right. The heat core is invertible at the massive rest pole.",
+      "lean": [
+        "UV.restored_inverse_first",
+        "UV.restored_inverse_block",
+        "UV.heat_core_rest_unit"
+      ]
     },
     "unnumbered-277": {
       "status": "definition_or_hypothesis",
@@ -1732,6 +1797,17 @@
       "scope": "The same left and right factors cancel in the normalized determinant ratio wherever the free core is invertible.",
       "lean": [
         "UV.two_sided_pole_det_eq"
+      ]
+    },
+    "unnumbered-279": {
+      "status": "verified",
+      "scope": "For the analytic factorization on the punctured rest chart, t times the probe logarithmic derivative of det L det R tends to 2q. The proof uses Jacobi’s identity and continuity of the core inverse. The explicit unit-carrier rest projector is idempotent and has trace two.",
+      "lean": [
+        "UV.matrix_jacobi_logDeriv",
+        "UV.dirac_rest_regularizer_mul",
+        "UV.SectorPlane.chord_rest_projector_idempotent",
+        "UV.rest_projection_two",
+        "UV.outer_charge_residue"
       ]
     },
     "unnumbered-280": {
@@ -1871,10 +1947,28 @@
       "scope": "Conditional selected line prescription with routed momentum.",
       "lean": []
     },
+    "unnumbered-308": {
+      "status": "verified",
+      "scope": "For every positive selected lapse and nonnegative real numerator degree the massive four-dimensional Gaussian line is integrable, bounded by the stated Gamma budget, and attains that budget at zero mass.",
+      "lean": [
+        "UV.massless_gaussian_integral",
+        "UV.RevisionJointHeat.heat_line_exact"
+      ]
+    },
     "unnumbered-309": {
       "status": "definition_or_hypothesis",
       "scope": "Example depth density on a bounded interval.",
       "lean": []
+    },
+    "unnumbered-310": {
+      "status": "verified",
+      "scope": "At lapse scale 2r the massless coordinate covariance at coincidence is exactly 1/(32π²r²). Its nonnegative extended integral against the zero-winding half-order selector is infinite for every positive A.",
+      "lean": [
+        "UV.stable_half_massless_coincidence",
+        "UV.RevisionJointHeat.selectorLaw_zero_inverseMoment_iff",
+        "UV.RevisionJointHeat.coincidence_value",
+        "UV.RevisionJointHeat.half_selector_divergence"
+      ]
     },
     "unnumbered-311": {
       "status": "definition_or_hypothesis",

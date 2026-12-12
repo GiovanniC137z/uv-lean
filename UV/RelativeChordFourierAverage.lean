@@ -36,13 +36,13 @@ private theorem shifted_green_integrable (b : NormalReciprocalBasis) {m : ℝ} (
 private theorem wave_shift_cancel (q z t : OSFourSpace) : phase q t = conj (phase q z)*phase q (t+z) := by
   rw [wave_add,mul_left_comm,←Complex.normSq_eq_conj_mul_self,Complex.normSq_eq_norm_sq,phase_norm]; simp
 
-private theorem shifted_coefficient {d m : ℝ} (hd : 0<d) (hm : 0<m) (k : TorusMode) (z : OSFourSpace) :
-    let b := boxBasis hd
-    let q := boxMomentum d k
+private theorem shifted_coefficient {m : ℝ} (hd : ChordFrame) (hm : 0<m) (k : TorusMode) (z : OSFourSpace) :
+    let b := hd.basis
+    let q := hd.mom k
     (∫ t, phase q t • diracTorusKernel b m (t+z) ∂cellVolume b) =
       conj (phase q z) • freeDiracPropagator m q := by
   intro b q
-  have dual := box_character_dual hd k
+  have dual := hd.character k
   let f := fun t => phase q t • diracTorusKernel b m t
   have per (w : NormalReciprocalLattice b) (x) : f ((w:OSFourSpace)+x)=f x := by
     simp only [f,wave_add,torus_period]; rw [show phase q w=1 from dual w,one_mul]
@@ -51,23 +51,23 @@ private theorem shifted_coefficient {d m : ℝ} (hd : 0<d) (hm : 0<m) (k : Torus
   change _ • (∫ t,f (t+z) ∂cellVolume b)=_
   rw [periodic_cell_translate b f per z,show (∫ t,f t ∂cellVolume b)=_ from relative_chord_periodic_green b hm q dual]
 
-def sectionDensity {d : ℝ} (hd : 0<d) (S : Finset TorusMode) (w : S → ℂ) (t : OSFourSpace) : ℂ :=
-  ∑ k : S, ((cellSize (boxBasis hd))⁻¹:ℝ)*w k*phase (boxMomentum d k) t
+def sectionDensity (hd : ChordFrame) (S : Finset TorusMode) (w : S → ℂ) (t : OSFourSpace) : ℂ :=
+  ∑ k : S, ((cellSize (hd.basis))⁻¹:ℝ)*w k*phase (hd.mom k) t
 
-private theorem density_cont {d : ℝ} (hd : 0<d) (S : Finset TorusMode) (w : S → ℂ) :
+private theorem density_cont (hd : ChordFrame) (S : Finset TorusMode) (w : S → ℂ) :
     Continuous (sectionDensity hd S w) := by unfold sectionDensity phase; fun_prop
 
 /-- The weighted finite free kernel is exactly a cell convolution of
 the full periodic Green kernel with the Fourier polynomial of the weights. -/
-theorem relative_chord_return_average {d m : ℝ} (hd : 0<d) (hm : 0<m) (S : Finset TorusMode)
+theorem relative_chord_return_average {m : ℝ} (hd : ChordFrame) (hm : 0<m) (S : Finset TorusMode)
     (w : S → ℂ) (x y : OSFourSpace) :
-    let b := boxBasis hd
+    let b := hd.basis
     returnSection hd m S w x y =
       ∫ t, sectionDensity hd S w t • diracTorusKernel b m (t+(x-y)) ∂cellVolume b := by
   intro b
   let z := x-y
   let c : ℂ := ((cellSize b)⁻¹:ℝ)
-  let q := boxMomentum d
+  let q := hd.mom
   let F := fun k : S => fun t => phase (q k) t • diracTorusKernel b m (t+z)
   have hi k : Integrable (F k) (cellVolume b) := by
     apply (shifted_green_integrable b hm z).norm.mono' ((by
@@ -112,12 +112,12 @@ set_option maxHeartbeats 850000 in
 /-- A uniform estimate for the ordinary finite trace. The bound is
 multiplied only by the L¹ mass of the averaging polynomial; a probability
 kernel thus has a constant independent of the finite section. -/
-theorem relative_chord_averaged_trace {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_averaged_trace {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace}
       (hA : Continuous A) (S : Finset TorusMode) (w : S → ℂ),
-      (∫⁻ t, ‖sectionDensity hd S w t‖ₑ ∂cellVolume (boxBasis hd)) ≤ 1 →
+      (∫⁻ t, ‖sectionDensity hd S w t‖ₑ ∂cellVolume (hd.basis)) ≤ 1 →
       ‖(relativeCompression hd hs e m hA S w).trace‖ ≤ C/σ^4 := by
-  let b := boxBasis hd
+  let b := hd.basis
   let μ := cellVolume b
   obtain ⟨K,hK,H⟩ := relative_chord_shifted_pairing b hm
   refine ⟨32*cellSize b*K,by have := cellSize_pos b; positivity,?_⟩

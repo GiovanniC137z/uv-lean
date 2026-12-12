@@ -1,5 +1,5 @@
 import UV.RelativeChordGreen
-import UV.RelativeChordModes
+import UV.RelativeChordFrame
 import UV.ContinueWilsonKernelOperator
 
 /-! Normalized Fourier waves on the *position* period cell. The four
@@ -23,18 +23,26 @@ def boxBasis {d : ℝ} (hd : 0<d) : NormalReciprocalBasis :=
 private theorem wave_add (q x y : OSFourSpace) : phase q (x+y) = phase q x*phase q y := by
   simp [phase,inner_add_left,add_mul,Complex.exp_add]
 
-theorem box_character_dual {d : ℝ} (hd : 0<d) (k : TorusMode) (w : NormalReciprocalLattice (boxBasis hd)) :
-    phase (boxMomentum d k) w=1 := by
-  have pair (x : OSFourSpace) (hx : x ∈ NormalReciprocalLattice (boxBasis hd)) :
-      ∃ n : ℤ, ⟪x,boxMomentum d k⟫ = (n:ℝ)*(2*π) := by
+/-- The original scalar spacing is the cubic specialization. -/
+def cube {d : ℝ} (hd : 0<d) : ChordFrame where
+  basis := boxBasis hd
+  map := d • ContinuousLinearMap.id ℝ OSFourSpace
+  pair := by
+    intro i x
+    simp [boxBasis,Module.Basis.isUnitSMul_apply,EuclideanSpace.inner_single_left,
+      real_inner_smul_left,real_inner_smul_right]
+    field_simp
+
+theorem ChordFrame.character (hd : ChordFrame) (k : TorusMode) (w : NormalReciprocalLattice (hd.basis)) :
+    phase (hd.mom k) w=1 := by
+  have pair (x : OSFourSpace) (hx : x ∈ NormalReciprocalLattice (hd.basis)) :
+      ∃ n : ℤ, ⟪x,hd.mom k⟫ = (n:ℝ)*(2*π) := by
     induction hx using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨i,rfl⟩ := hx
       refine ⟨k i,?_⟩
-      simp only [boxBasis,Module.Basis.isUnitSMul_apply,OrthonormalBasis.coe_toBasis,
-        EuclideanSpace.basisFun_apply,boxMomentum,real_inner_smul_left,real_inner_smul_right,
-        EuclideanSpace.inner_single_left,ChargedDirichlet.modeVector]
-      simp; field_simp
+      rw [ChordFrame.mom,hd.pair,mul_comm]
+      rfl
     | zero => exact ⟨0,by simp⟩
     | add a b _ _ ha hb =>
       obtain ⟨n,hn⟩ := ha; obtain ⟨j,hj⟩ := hb
@@ -46,6 +54,9 @@ theorem box_character_dual {d : ℝ} (hd : 0<d) (k : TorusMode) (w : NormalRecip
   obtain ⟨n,hn⟩ := pair w w.property
   simp only [phase,hn,Complex.ofReal_mul,Complex.ofReal_intCast,Complex.ofReal_ofNat]
   simpa only [mul_assoc] using Complex.exp_int_mul_two_pi_mul_I n
+
+theorem box_character_dual {d : ℝ} (hd : 0<d) (k : TorusMode) (w : NormalReciprocalLattice (boxBasis hd)) :
+    phase (boxMomentum d k) w=1 := (cube hd).character k w
 
 theorem periodic_cell_translate {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (b : NormalReciprocalBasis) (f : OSFourSpace → F)
@@ -90,13 +101,13 @@ theorem cellMode_coe (b : NormalReciprocalBasis) (q : OSFourSpace) :
 private theorem wave_pair (q s x : OSFourSpace) : phase s x * conj (phase q x) = phase (s-q) x := by
   unfold phase; rw [inner_sub_right,Complex.ofReal_sub,sub_mul,←Complex.exp_conj,←Complex.exp_add]; simp [sub_eq_add_neg]
 
-/-- The cubic box has side 2π/d. Each reciprocal mode, including zero,
+/-- Each reciprocal mode, including zero,
 has unit L² norm with respect to ordinary cell volume. -/
-theorem relative_chord_box_orthonormal {d : ℝ} (hd : 0<d) :
-    Orthonormal ℂ (fun k : TorusMode => cellMode (boxBasis hd) (boxMomentum d k)) := by
+theorem relative_chord_box_orthonormal (hd : ChordFrame) :
+    Orthonormal ℂ (fun k : TorusMode => cellMode (hd.basis) (hd.mom k)) := by
   classical
-  let b := boxBasis hd
-  let q := boxMomentum d
+  let b := hd.basis
+  let q := hd.mom
   have hv := cellSize_pos b
   apply orthonormal_iff_ite.mpr
   intro k l
@@ -114,12 +125,9 @@ theorem relative_chord_box_orthonormal {d : ℝ} (hd : 0<d) :
     exact inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr hv.ne')
   · have hne : q l-q k ≠ 0 := by
       intro h
-      have v : ChargedDirichlet.modeVector l = ChargedDirichlet.modeVector k := (smul_right_injective _ hd.ne') (sub_eq_zero.mp h)
-      apply eqn; funext i
-      have hi : (k i : ℝ) = (l i : ℝ) := (congrArg (fun a : OSFourSpace => a i) v).symm
-      exact_mod_cast hi
+      exact eqn (hd.mom_inj (sub_eq_zero.mp h)).symm
     have dual (w : NormalReciprocalLattice b) : phase (q l-q k) w=1 := by
-      rw [←wave_pair,box_character_dual hd l,box_character_dual hd k]; simp
+      rw [←wave_pair,hd.character l,hd.character k]; simp
     rw [integral_nonzero_character b hne dual, mul_zero,if_neg eqn]
 
 end UV.RelativeSoft

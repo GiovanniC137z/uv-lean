@@ -54,20 +54,20 @@ open MeasureTheory Set Filter Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.
 open UV.ThermalPair.Duhamel UV.SectorPlane.WilsonKernel
 open scoped ComplexInnerProductSpace ComplexConjugate Matrix.Norms.L2Operator ContDiff Topology
 local notation "V" => OSFourSpace
-variable {d m σ : ℝ} {A : V → V}
+variable {m σ : ℝ} {A : V → V}
 
 namespace Chord
-theorem rapid_column (N : ℕ) (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1)
-    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (boxBasis hd) A) (e : ℝ) (i j : Fin 4) :
-    let b := boxBasis hd
+theorem rapid_column (N : ℕ) (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1)
+    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (hd.basis) A) (e : ℝ) (i j : Fin 4) :
+    let b := hd.basis
     let K := relativeSquareKernel b hs e ha.continuous i j
-    ∃ D : ℝ, 0≤D ∧ ∀ k, ‖operator (cellVolume b) K (cellMode b (boxMomentum d k))‖ ≤ D * ((1+‖boxMomentum d k‖)^N)⁻¹ := by
+    ∃ D : ℝ, 0≤D ∧ ∀ k, ‖operator (cellVolume b) K (cellMode b (hd.mom k))‖ ≤ D * ((1+‖hd.mom k‖)^N)⁻¹ := by
   intro b K
   obtain ⟨B,bp,lo⟩ := rapid N hs.1 ha hp 0 i j
   obtain ⟨C,cp,hi⟩ := rapid N hs.1 ha hp e i j
   refine ⟨C+B,by positivity,?_⟩
   intro k
-  let q := boxMomentum d k
+  let q := hd.mom k
   let v := cellMode b q
   have hv : ‖v‖ = 1 := (relative_chord_box_orthonormal hd).norm_eq_one k
   suffices ‖operator (cellVolume b) K v‖ ≤ ((C+B)*((1+‖q‖)^N)⁻¹)*‖v‖ by

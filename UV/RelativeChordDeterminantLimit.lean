@@ -9,16 +9,16 @@ namespace UV.RelativeSoft
 open Filter MeasureTheory Set Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.FurtherOptical UV.WilsonCharge
 open scoped ENNReal Topology
 
-private theorem positive_weight_mass {d : ℝ} (hd : 0<d) (E : Finset TorusMode) (hE : E.Nonempty) :
+private theorem positive_weight_mass (hd : ChordFrame) (E : Finset TorusMode) (hE : E.Nonempty) :
     (∫⁻ t, ‖sectionDensity hd (differenceModes E) (fun k => (differenceWeight E k:ℂ)) t‖ₑ
-      ∂cellVolume (boxBasis hd))=1 := by
-  let b := boxBasis hd
-  let f := fun x => ((cellSize b*(E.card:ℝ))⁻¹)*‖∑ k∈E,phase (boxMomentum d k) x‖^2
+      ∂cellVolume (hd.basis))=1 := by
+  let b := hd.basis
+  let f := fun x => ((cellSize b*(E.card:ℝ))⁻¹)*‖∑ k∈E,phase (hd.mom k) x‖^2
   have val x : sectionDensity hd (differenceModes E) (fun k => (differenceWeight E k:ℂ)) x = (f x : ℂ) := by
     unfold sectionDensity
-    rw [Finset.sum_coe_sort _ (fun k : TorusMode => ((cellSize b)⁻¹:ℝ)*(differenceWeight E k:ℂ)*phase (boxMomentum d k) x)]
+    rw [Finset.sum_coe_sort _ (fun k : TorusMode => ((cellSize b)⁻¹:ℝ)*(differenceWeight E k:ℂ)*phase (hd.mom k) x)]
     simp_rw [mul_assoc]
-    rw [←Finset.mul_sum,relative_chord_difference_polynomial d E x]
+    rw [←Finset.mul_sum,relative_chord_difference_polynomial hd E x]
     dsimp only [f]; push_cast; ring
   have nn x : 0≤f x := by dsimp [f]; have := (cellSize_pos b).le; positivity
   obtain ⟨hi,he⟩ := relative_chord_difference_mass hd E hE
@@ -28,7 +28,7 @@ private theorem positive_weight_mass {d : ℝ} (hd : 0<d) (E : Finset TorusMode)
 /-- Positive, normalized finite Fourier summation gives an ordinary
 determinant bound at every real charge, independently of the number or
 shape of the retained modes. -/
-theorem relative_chord_positive_sections {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_positive_sections {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace}
       (hA : Continuous A) (E : Finset TorusMode), E.Nonempty →
       ‖(1+relativeCompression hd hs e m hA (differenceModes E) (fun k => (differenceWeight E k:ℂ))).det‖
@@ -46,9 +46,9 @@ theorem relative_chord_positive_sections {d m : ℝ} (hd : 0<d) (hm : 0<m) :
 
 abbrev RelativeSpinMode := Fin 4 × TorusMode
 
-def relativeSpinMatrix {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
+def relativeSpinMatrix {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (l k : RelativeSpinMode) :=
-  (relativeFourierBlock hd hs e hA l.2 k.2*freeDiracPropagator m (boxMomentum d k.2)) l.1 k.1
+  (relativeFourierBlock hd hs e hA l.2 k.2*freeDiracPropagator m (hd.mom k.2)) l.1 k.1
 
 private def spinIndex : ((TorusMode×TorusMode) × Fin 4 × Fin 4) ≃ RelativeSpinMode × RelativeSpinMode where
   toFun p := ((p.2.1,p.1.2),(p.2.2,p.1.1))
@@ -58,7 +58,7 @@ private def spinIndex : ((TorusMode×TorusMode) × Fin 4 × Fin 4) ≃ RelativeS
 
 /-- The second regularized Fredholm determinant exists along unrestricted
 finite Fourier-spin sections, at fixed positive mass and geometric width. -/
-theorem relative_chord_regularized_limit {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_regularized_limit {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ H : ℝ, 0≤H ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace} (hA : Continuous A),
       ∃ z : ℂ, Tendsto (sectionDet (relativeSpinMatrix hd hs e m hA)) atTop (𝓝 z) ∧
         ‖z‖ ≤ exp ((H/σ^4)/2) := by
@@ -68,7 +68,7 @@ theorem relative_chord_regularized_limit {d m : ℝ} (hd : 0<d) (hm : 0<m) :
   let X := relativeSpinMatrix hd hs e m hA
   let f := fun p : RelativeSpinMode × RelativeSpinMode => ‖X p.1 p.2‖^2
   let g := fun q : TorusMode × TorusMode =>
-    chargeInclusiveSquare (relativeFourierBlock hd hs e hA q.2 q.1*freeDiracPropagator m (boxMomentum d q.1))
+    chargeInclusiveSquare (relativeFourierBlock hd hs e hA q.2 q.1*freeDiracPropagator m (hd.mom q.1))
   have pos q : 0≤g q := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _
   obtain ⟨incol,outer,cost⟩ := bound σ hs e hA
   have sm : Summable g := (summable_prod_of_nonneg pos).mpr ⟨incol,outer⟩
@@ -86,11 +86,11 @@ theorem relative_chord_regularized_limit {d m : ℝ} (hd : 0<d) (hm : 0<m) :
     _ = ∑' q,g q := by rw [su.tsum_prod]; simp only [collapse]
     _ ≤ _ := by rw [sm.tsum_prod]; exact cost
 
-private def spinTrace {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
+private def spinTrace {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (k : TorusMode) :=
   ∑ i : Fin 4, relativeSpinMatrix hd hs e m hA (i,k) (i,k)
 
-private theorem compression_trace {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
+private theorem compression_trace {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (S : Finset TorusMode) (w : TorusMode → ℂ) :
     (relativeCompression hd hs e m hA S (fun k => w k)).trace = ∑ k∈S,w k*spinTrace hd hs e m hA k := by
   simp only [Matrix.trace,Matrix.diag,relativeCompression,Fintype.sum_prod_type,spinTrace,Finset.mul_sum]
@@ -98,7 +98,7 @@ private theorem compression_trace {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ)
 
 /-- If the Fourier spin trace is absolutely summable, the same uniform
 bound holds for its full sum, with every Fourier weight removed. -/
-theorem relative_chord_trace_sum {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_trace_sum {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ T : ℝ, 0≤T ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace} (hA : Continuous A),
       let τ := fun k => ∑ i : Fin 4, relativeSpinMatrix hd hs e m hA (i,k) (i,k)
       Summable τ → ‖∑' k,τ k‖≤T/σ^4 := by
@@ -132,7 +132,7 @@ theorem relative_chord_trace_sum {d m : ℝ} (hd : 0<d) (hm : 0<m) :
 /-- Unweighted ordinary determinants converge along every exhaustion by complete
 momentum spin blocks if the spin-summed Fourier diagonal is absolutely summable.
 The constant in the modulus bound is independent of the charge and field. -/
-theorem relative_chord_ordinary_limit {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_ordinary_limit {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace} (hA : Continuous A),
       let X := relativeSpinMatrix hd hs e m hA
       Summable (fun k => ∑ i : Fin 4, X (i,k) (i,k)) →
@@ -162,8 +162,8 @@ theorem relative_chord_ordinary_limit {d m : ℝ} (hd : 0<d) (hm : 0<m) :
 the minimizing-width branch, even after an arbitrary fixed inverse radial power.
 No measurability of a field selected separately at each radius is required for
 the pointwise inequality. -/
-theorem relative_chord_section_radial_majorant {d m κ a : ℝ}
-    (hd : 0<d) (hm : 0<m) (hκ : 0<κ) (ha : 0<a) (p : ℝ) :
+theorem relative_chord_section_radial_majorant {m κ a : ℝ}
+    (hd : ChordFrame) (hm : 0<m) (hκ : 0<κ) (ha : 0<a) (p : ℝ) :
     ∃ M : ℝ → ℝ, IntegrableOn M (Ioc 0 1) ∧
       ∀ r ∈ Ioc (0:ℝ) 1, ∀ σ (hs : σ∈Ioc (0:ℝ) 1), σ^2=κ*r →
       ∀ e {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (E : Finset TorusMode), E.Nonempty →

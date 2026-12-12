@@ -11,8 +11,8 @@ open scoped ENNReal Topology ComplexConjugate Matrix.Norms.L2Operator
 open private spinIndex from UV.RelativeChordDeterminantLimit
 open Chiral
 
-theorem relative_chord_ordinary_positive {d m σ : ℝ} (hd : 0<d) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
-    {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (hp : LatticePeriodic (boxBasis hd) A) {z : ℂ}
+theorem relative_chord_ordinary_positive {m σ : ℝ} (hd : ChordFrame) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+    {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (hp : LatticePeriodic (hd.basis) A) {z : ℂ}
     (tr : Summable (fun k => ∑ i : Fin 4, relativeSpinMatrix hd hs e m hA (i,k) (i,k)))
     (lim : Tendsto (fun s : Finset TorusMode => (1+spinCut (relativeSpinMatrix hd hs e m hA) s).det)
       atTop (𝓝 z)) : 0 < z.re ∧ z.im=0 := by
@@ -41,8 +41,8 @@ theorem relative_chord_ordinary_positive {d m σ : ℝ} (hd : 0<d) (hm : 0<m) (h
       _ ≤ _ := by rw [sm.tsum_prod]; exact cost
   let X := relativeSpinMatrix hd hs e m hA
   let τ := fun k => ∑ i : Fin 4, X (i,k) (i,k)
-  have h (s : Finset TorusMode) := lower hm (kinetic_chiral d s).1
-    (interaction_chiral hd hs e hA s hp).1 (kinetic_chiral d s).2.1 (kinetic_chiral d s).2.2
+  have h (s : Finset TorusMode) := lower hm (kinetic_chiral hd s).1
+    (interaction_chiral hd hs e hA s hp).1 (kinetic_chiral hd s).2.1 (kinetic_chiral hd s).2.2
     (interaction_chiral hd hs e hA s hp).2 (factor hd hs e hA s hm) (budget s)
   have re : 0 ≤ z.re := ge_of_tendsto' (Complex.continuous_re.continuousAt.tendsto.comp lim) (fun s => (h s).1.le)
   have im : z.im=0 := tendsto_nhds_unique (Complex.continuous_im.continuousAt.tendsto.comp lim) (tendsto_const_nhds.congr (fun s => (h s).2.1.symm))

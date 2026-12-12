@@ -7,20 +7,20 @@ open MeasureTheory Set Filter Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.
 open UV.ThermalPair.Duhamel UV.SectorPlane.WilsonKernel
 open scoped ComplexInnerProductSpace ComplexConjugate Matrix.Norms.L2Operator ContDiff Topology
 local notation "V" => OSFourSpace
-variable {d m σ : ℝ} {A : V → V}
+variable {m σ : ℝ} {A : V → V}
 
 namespace Chord
-theorem summable_column (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1)
-    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (boxBasis hd) A) (e : ℝ) (i j : Fin 4) :
-    let b := boxBasis hd
+theorem summable_column (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1)
+    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (hd.basis) A) (e : ℝ) (i j : Fin 4) :
+    let b := hd.basis
     let K := relativeSquareKernel b hs e ha.continuous i j
-    Summable (fun k => ‖operator (cellVolume b) K (cellMode b (boxMomentum d k))‖) := by
+    Summable (fun k => ‖operator (cellVolume b) K (cellMode b (hd.mom k))‖) := by
   intro b K
   obtain ⟨B,_,lo⟩ := decay hs.1 ha hp 0 i j
   obtain ⟨C,_,hi⟩ := decay hs.1 ha hp e i j
   apply ((packet_sum hd).mul_left (C+B)).of_nonneg_of_le (fun _ => norm_nonneg _)
   intro k
-  let q := boxMomentum d k
+  let q := hd.mom k
   let v := cellMode b q
   have hv : ‖v‖ = 1 := (relative_chord_box_orthonormal hd).norm_eq_one k
   suffices ‖operator (cellVolume b) K v‖ ≤ ((C+B)*normalPacketWeight q)*‖v‖ by
@@ -62,17 +62,17 @@ theorem inject_spin {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   · intro j _ eq; simp [f,eq]
   · simp
 
-theorem full_column (hd : 0<d) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1)
-    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (boxBasis hd) A) (e : ℝ) :
+theorem full_column (hd : ChordFrame) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1)
+    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (hd.basis) A) (e : ℝ) :
     ∃ w : RelativeSpinMode → ℓ²(RelativeSpinMode,ℂ), Summable (fun k => ‖w k‖) ∧
     ∀ l k, w k l = relativeSpinMatrix hd hs e m ha.continuous l k := by
   classical
-  let b := boxBasis hd
-  let v := fun k => cellMode b (boxMomentum d k)
+  let b := hd.basis
+  let v := fun k => cellMode b (hd.mom k)
   have hv : Orthonormal ℂ v := relative_chord_box_orthonormal hd
   let y := fun i j k => operator (cellVolume b) (relativeSquareKernel b hs e ha.continuous i j) (v k)
   choose u hu eq using fun i j k => inject_spin hv i (y i j k)
-  let P := fun k => freeDiracPropagator m (boxMomentum d k)
+  let P := fun k => freeDiracPropagator m (hd.mom k)
   have bound k : ‖P k‖ ≤ m⁻¹ := by
     unfold P
     rw [wilson_free_propagator_norm hm]
@@ -105,8 +105,8 @@ end Chord
 
 /-- On the full spin-momentum Hilbert space, the rank-one expansion by
 incoming columns has finite total trace cost, for each harmonic background. -/
-theorem relative_chord_smooth_nuclear (hd : 0<d) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1)
-    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (boxBasis hd) A) (e : ℝ) :
+theorem relative_chord_smooth_nuclear (hd : ChordFrame) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1)
+    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (hd.basis) A) (e : ℝ) :
     let b := modeBasis RelativeSpinMode
     ∃ T : Op (ℓ²(RelativeSpinMode,ℂ)), ∃ C : ℝ, NuclearCost RelativeSpinMode T C ∧
       ∀ l k,⟪b l,T (b k)⟫ = relativeSpinMatrix hd hs e m ha.continuous l k := by
@@ -129,8 +129,8 @@ theorem relative_chord_smooth_nuclear (hd : 0<d) (hm : 0<m) (hs : σ∈Ioc (0:�
   rw [action,←b.repr_apply_apply]
   exact eq l k
 
-theorem relative_chord_smooth_diagonal (hd : 0<d) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1)
-    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (boxBasis hd) A) (e : ℝ) :
+theorem relative_chord_smooth_diagonal (hd : ChordFrame) (hm : 0<m) (hs : σ∈Ioc (0:ℝ) 1)
+    (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic (hd.basis) A) (e : ℝ) :
     Summable (fun k => ∑ i : Fin 4, relativeSpinMatrix hd hs e m ha.continuous (i,k) (i,k)) := by
   obtain ⟨v,sm,eq⟩ := Chord.full_column hd hm hs ha hp e
   apply summable_sum; intro i _
@@ -141,9 +141,9 @@ theorem relative_chord_smooth_diagonal (hd : 0<d) (hm : 0<m) (hs : σ∈Ioc (0:�
 
 /-- The ordinary determinant limit and its field-independent bound no longer
 require a trace or convergence hypothesis on the spin diagonal. -/
-theorem relative_chord_smooth_bound (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_smooth_bound (hd : ChordFrame) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : V → V}
-      (ha : ContDiff ℝ ∞ A), LatticePeriodic (boxBasis hd) A →
+      (ha : ContDiff ℝ ∞ A), LatticePeriodic (hd.basis) A →
       ∃ z : ℂ, Tendsto (fun s : Finset TorusMode =>
         (1+spinCut (relativeSpinMatrix hd hs e m ha.continuous) s).det) atTop (𝓝 z) ∧
         ‖z‖ ≤ exp (C/σ^4) := by

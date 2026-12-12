@@ -8,28 +8,28 @@ open MeasureTheory Set Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.Further
 open UV.SectorPlane.WilsonKernel
 open scoped ComplexInnerProductSpace ComplexConjugate
 
-def relativeFourierBlock {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+def relativeFourierBlock {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (l k : TorusMode) : DiracMatrix :=
-  fun i j => inner ℂ (cellMode (boxBasis hd) (boxMomentum d l))
-    (operator (cellVolume (boxBasis hd)) (relativeSquareKernel (boxBasis hd) hs e hA i j)
-      (cellMode (boxBasis hd) (boxMomentum d k)))
+  fun i j => inner ℂ (cellMode (hd.basis) (hd.mom l))
+    (operator (cellVolume (hd.basis)) (relativeSquareKernel (hd.basis) hs e hA i j)
+      (cellMode (hd.basis) (hd.mom k)))
 
 /-- The coefficients are double cell integrals of the original
 endpoint against the outgoing conjugate and incoming normalized wave. -/
-theorem relative_chord_fourier_entry {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+theorem relative_chord_fourier_entry {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (l k : TorusMode) (i j : Fin 4) :
-    let b := boxBasis hd
+    let b := hd.basis
     let μ := cellVolume b
-    relativeFourierBlock hd hs e hA l k i j = ∫ x, conj (normalizedWave b (boxMomentum d l) x)*
-      (∫ y,relativeChordEndpoint b σ e A x y (i,j)*normalizedWave b (boxMomentum d k) y ∂μ) ∂μ := by
+    relativeFourierBlock hd hs e hA l k i j = ∫ x, conj (normalizedWave b (hd.mom l) x)*
+      (∫ y,relativeChordEndpoint b σ e A x y (i,j)*normalizedWave b (hd.mom k) y ∂μ) ∂μ := by
   intro b μ
   rw [relativeFourierBlock,L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [cellMode_coe b (boxMomentum d l),operator_coe μ (relativeSquareKernel b hs e hA i j)
-    (cellMode b (boxMomentum d k))] with x hl ho using
+  filter_upwards [cellMode_coe b (hd.mom l),operator_coe μ (relativeSquareKernel b hs e hA i j)
+    (cellMode b (hd.mom k))] with x hl ho using
     (by rw [hl,ho,RCLike.inner_apply,mul_comm]; congr 1
         apply integral_congr_ae
-        filter_upwards [cellMode_coe b (boxMomentum d k)] with y hy
+        filter_upwards [cellMode_coe b (hd.mom k)] with y hy
         simp only [hy,relativeSquareKernel])
 
 private def spinBudget (f : Fin 4 → Fin 4 → ℝ) := ∑ i,∑ j,f i j
@@ -51,19 +51,19 @@ private theorem spin_budget_const (c : ℝ) : spinBudget (fun _ _ => c)=16*c := 
   simp [spinBudget]; ring
 
 /-- Uniform per-column and total square estimates on the actual Wilson
-Fourier matrix in the entire cubic lattice. All four incoming and
+Fourier matrix in the entire reciprocal lattice. All four incoming and
 outgoing spin indices participate in their respective sums. -/
-theorem relative_chord_fourier_columns {d : ℝ} (hd : 0<d) :
+theorem relative_chord_fourier_columns (hd : ChordFrame) :
     ∃ B : ℝ, 0<B ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace} (hA : Continuous A),
       let Y := relativeFourierBlock hd hs e hA
       let M := fun k => ∑' l, chargeInclusiveSquare (Y l k)
       (∀ k, Summable fun l => chargeInclusiveSquare (Y l k)) ∧
         (∀ k,M k≤16*(4*Gamma (5/2))^2/σ^2) ∧ Summable M ∧ (∑' k,M k) ≤ B/σ^6 := by
-  let b := boxBasis hd
+  let b := hd.basis
   obtain ⟨B,hB,H⟩ := relative_chord_kernel_mass b
   refine ⟨16*B,by positivity,?_⟩
   intro σ hs e A hA Y M
-  let u := fun k => cellMode b (boxMomentum d k)
+  let u := fun k => cellMode b (hd.mom k)
   have hu : Orthonormal ℂ u := relative_chord_box_orthonormal hd
   let K := relativeSquareKernel b hs e hA
   let f := fun i j k => operator (cellVolume b) (K i j) (u k)
@@ -81,7 +81,7 @@ theorem relative_chord_fourier_columns {d : ℝ} (hd : 0<d) :
   have sm : Summable M := full.1.of_nonneg_of_le (fun k => tsum_nonneg fun l =>
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => Complex.normSq_nonneg _) col
   refine ⟨fun k => by simp only [cols]; exact (parts k).1,fun k => (col k).trans ?_,sm,(sm.tsum_le_tsum col full.1).trans ?_⟩
-  · apply (spin_budget_le _ _ (fun i j => relative_chord_kernel_column b hs e hA i j (boxMomentum d k))).trans_eq
+  · apply (spin_budget_le _ _ (fun i j => relative_chord_kernel_column b hs e hA i j (hd.mom k))).trans_eq
     rw [spin_budget_const]; ring
   · rw [show (∑' k,E k)=_ from full.2]
     apply (spin_budget_le _ _ (fun i j => (op i j).2.trans (H σ hs e hA i j))).trans_eq
@@ -89,18 +89,19 @@ theorem relative_chord_fourier_columns {d : ℝ} (hd : 0<d) :
 
 /-- Multiplying each incoming spin block by the actual massive free
 Dirac propagator gives squared Hilbert–Schmidt cost O(σ⁻⁴), uniformly
-in the continuous Wilson field and real charge on this fixed box. -/
-theorem relative_chord_fourier_hilbert_schmidt {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+in the continuous Wilson field and real charge on this fixed cell. -/
+theorem relative_chord_fourier_hilbert_schmidt {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace} (hA : Continuous A),
-      let H := fun j k => chargeInclusiveSquare (relativeFourierBlock hd hs e hA j k*freeDiracPropagator m (boxMomentum d k))
+      let H := fun j k => chargeInclusiveSquare (relativeFourierBlock hd hs e hA j k*freeDiracPropagator m (hd.mom k))
       (∀ k,Summable fun j => H j k) ∧ Summable (fun k => ∑' j,H j k) ∧
         (∑' k,∑' j,H j k) ≤ C/σ^4 := by
   obtain ⟨B,hB,cols⟩ := relative_chord_fourier_columns hd
   let D := 16*(4*Gamma (5/2))^2
   have hD : 0≤D := by dsimp [D]; positivity
-  refine ⟨D/m^2+80*D/d^4+B,by positivity,?_⟩
+  have hgap := hd.gap_pos
+  refine ⟨D/m^2+80*D/hd.gap^4+B,by positivity,?_⟩
   intro σ hs e A hA
   obtain ⟨sc,hc,st,ht⟩ := cols σ hs e hA
-  exact relative_chord_spin_sum hm hd hs hD _ sc hc st ht
+  exact hd.spin_sum hm hs hD _ sc hc st ht
 
 end UV.RelativeSoft

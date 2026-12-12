@@ -57,8 +57,8 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | verified |
 | [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | partial |
 | [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | partial |
-| [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | pending |
-| [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | partial |
+| [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | partial |
+| [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | verified |
 | [prop:spec-uv-soft-variance](../paper/current/UV.tex#L10105) | partial |
 | [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | partial |
 | [prop:closing-uv-positive-boundary](../paper/current/UV.tex#L10429) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-705 of 758 labels have an individual mapping, including 533 verified, 45 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+705 of 758 labels have an individual mapping, including 535 verified, 43 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -327,8 +327,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:dualrev-uvheat-ground](../paper/current/UV.tex#L9133) | verified |
 | [eq:dualrev-uvheat-real-cond](../paper/current/UV.tex#L9193) | verified |
 | [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | verified |
-| [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | partial |
-| [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | partial |
+| [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | verified |
+| [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | verified |
 | [eq:spec-uv-four-chord](../paper/current/UV.tex#L10057) | partial |
 | [eq:spec-uv-four-photon](../paper/current/UV.tex#L10085) | partial |
 | [eq:spec-uv-soft-variance](../paper/current/UV.tex#L10116) | partial |

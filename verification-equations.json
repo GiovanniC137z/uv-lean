@@ -2273,8 +2273,8 @@
     ]
   },
   "eq:phys-uv-relative-chord-bound": {
-    "status": "partial",
-    "scope": "The field-uniform bound for the strictly positive ordinary determinant holds for all real charges and smooth periodic fields on every cubic torus. Exact scaling allows any bounded positive width range. General skew period lattices remain open.",
+    "status": "verified",
+    "scope": "For every full-rank flat four-torus and m > 0, the strictly positive ordinary determinant obeys log D ≤ C/σ⁴ for all smooth periodic fields and real charges on 0 < σ ≤ 1. Exact scaling also covers any fixed bounded positive width range. The constant may depend on the lattice, mass and upper width.",
     "lean": [
       "UV.RelativeSoft.relative_chord_endpoint_square",
       "UV.RelativeSoft.relative_chord_column_budget",
@@ -2355,12 +2355,20 @@
       "UV.RelativeSoft.relative_chord_smooth_nuclear",
       "UV.RelativeSoft.relative_chord_smooth_bound",
       "UV.RelativeSoft.relative_chord_scaled_matrix",
-      "UV.RelativeSoft.relative_chord_log"
+      "UV.RelativeSoft.relative_chord_log",
+      "UV.RelativeSoft.ChordFrame.lower",
+      "UV.RelativeSoft.ChordFrame.upper",
+      "UV.RelativeSoft.ChordFrame.character",
+      "UV.RelativeSoft.ChordFrame.mem_reciprocal",
+      "UV.RelativeSoft.ChordFrame.periodic_iff",
+      "UV.RelativeSoft.relative_chord_spin_block_at",
+      "UV.RelativeSoft.ChordFrame.spin_sum",
+      "UV.RelativeSoft.ChordFrame.dilate_mom"
     ]
   },
   "eq:phys-uv-relative-chord": {
-    "status": "partial",
-    "scope": "The charged symbol, relative Wilson endpoint and exact positive-order contacts give the complete absolute pattern sum on any period lattice. The unexpanded realization and scaled physical spin matrix have been checked on cubic tori. The general flat-lattice determinant realization is still open.",
+    "status": "verified",
+    "scope": "On an arbitrary flat period cell the physical Fourier-spin matrix uses the ordinary massive Dirac inverse and the lifted Wilson difference T_b − T₀. The graph labels use its dual lattice. The normalized, unexpanded relative determinant and all positive-order contacts use this same subtraction, with the harmonic readout sampled at the common depth.",
     "lean": [
       "UV.freeDiracPropagator_mul_symbol",
       "UV.HeatLinkMarks.relative_chord_free_leg",
@@ -2408,7 +2416,27 @@
       "UV.RelativeSoft.relative_chord_smooth_nuclear",
       "UV.RelativeSoft.relative_chord_smooth_bound",
       "UV.RelativeSoft.relative_chord_scaled_matrix",
-      "UV.RelativeSoft.relative_chord_log"
+      "UV.RelativeSoft.relative_chord_log",
+      "UV.RelativeSoft.ChordFrame.lower",
+      "UV.RelativeSoft.ChordFrame.upper",
+      "UV.RelativeSoft.ChordFrame.character",
+      "UV.RelativeSoft.ChordFrame.mem_reciprocal",
+      "UV.RelativeSoft.ChordFrame.periodic_iff",
+      "UV.RelativeSoft.relative_chord_spin_block_at",
+      "UV.RelativeSoft.ChordFrame.spin_sum",
+      "UV.RelativeSoft.ChordFrame.dilate_mom",
+      "UV.RelativeSoft.ChordFrame.all_orders",
+      "UV.RelativeSoft.FlatPhoton.covariance",
+      "UV.RelativeSoft.FlatPhoton.component_mode",
+      "UV.RelativeSoft.FlatPhoton.phase",
+      "UV.RelativeSoft.FlatPhoton.pull_basis",
+      "UV.RelativeSoft.FlatPhoton.periodic",
+      "UV.RelativeSoft.FlatPhoton.smooth",
+      "UV.RelativeSoft.FlatPhoton.field_joint_measurable",
+      "UV.RelativeSoft.FlatPhoton.chart_six_control",
+      "UV.RelativeSoft.FlatPhoton.jet_pull",
+      "UV.RelativeSoft.FlatPhoton.maxwell",
+      "UV.RelativeSoft.FlatPhoton.minimizing"
     ]
   },
   "eq:signed-linear-basis-certificate": {

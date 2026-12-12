@@ -2308,10 +2308,11 @@
         "UV.HeatLinkMarks.cell_distinct_overlap",
         "UV.HeatLinkMarks.wilson_lift_hs_lower",
         "UV.HeatLinkDeterminant.deficit_bounds",
-        "UV.HeatLinkDeterminant.projected_trace_deficit"
+        "UV.HeatLinkDeterminant.projected_trace_deficit",
+        "UV.HeatMaxwell.chord_angular_bound"
       ],
       "lean_projects": {},
-      "scope": "The actual straight Wilson kernel has a phase-independent Gaussian diagonal, and its entire distinct-lift square cost is exponentially small relative to that diagonal, on any full period four-lattice. For a summable nonnegative spectrum Lean proves the deficit bound a²/[2(N+a)] after compression by a rank-N orthogonal projection, including noncommuting spectral and test bases. It also proves the scalar inequality x³/(1+x)²≤2(x−log(1+x)). These estimates do not yet yield the Maxwell concentration, determinant variations, or the claimed C² and smooth charge dependence of the complete interacting source.",
+      "scope": "The actual straight Wilson kernel has a phase-independent Gaussian diagonal, and its entire distinct-lift square cost is exponentially small relative to that diagonal, on any full period four-lattice. For a summable nonnegative spectrum Lean proves the deficit bound a²/[2(N+a)] after compression by a rank-N orthogonal projection, including noncommuting spectral and test bases. It also proves the scalar inequality x³/(1+x)²≤2(x−log(1+x)). The angular integral of the squared longitudinal decay factor is at most 64π⁴/(1+s‖k‖) over the unit three-sphere for every s ≥ 0. These estimates do not yet yield the Maxwell concentration, determinant variations, or the claimed C² and smooth charge dependence of the complete interacting source.",
       "statement_change": "new"
     },
     {
@@ -2320,10 +2321,19 @@
       "title_tex": "Weak-charge expansion at the matched radial endpoint",
       "source_line": 9372,
       "statement_tex": "Keep the matched coefficients, straight Wilson chords and Gaussian\nMaxwell state of Proposition~\\ref{prop:uvheat-critical-charge}. At $\\alpha=6/7$ the\nfull source has a real asymptotic expansion at $e=0$ through every\nfinite order. For $0<\\alpha<6/7$ the same conclusion holds through\nevery nonnegative integer order $N$ satisfying\n\\[\n             N<\\frac{4(d+1)}{6-7\\alpha},\\qquad d=1+3\\alpha .\n\\]\nEach coefficient is the corresponding bare coefficient of the\noriginal action. The statement applies to the vacuum, fixed open\ncharged probes, and mixed variations of finitely many smooth\ntransverse shifts and linear Maxwell probes. The normalized source\nuses the quotient of the two expansions. For $6/11<\\alpha\\le6/7$\nthe third ordinary charge derivative also exists at zero.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.HeatLinkDeterminant.matched_scale_fourth",
+        "UV.HeatLinkDeterminant.matched_charge_threshold",
+        "UV.HeatLinkDeterminant.matched_charge_endpoint",
+        "UV.HeatLinkDeterminant.matched_charge_second_split",
+        "UV.HeatLinkDeterminant.charge_exponential_power",
+        "UV.HeatLinkDeterminant.integrated_charge_split",
+        "UV.HeatLinkDeterminant.charge_remainder_small",
+        "UV.HeatLinkDeterminant.weak_charge_expansion"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "The charge window exists exactly in the stated strict order range below 6/7, and for each finite order at 6/7. The second-derivative split is feasible exactly above 6/11. For smooth complex densities with the displayed size and shrinking-interval derivative controls, Lean proves the integrated coefficients, the two-term remainder estimate and the little-o conclusion. The uniform bounds for the interacting density, identification with bare coefficients for the stated probes, normalized quotient and actual third derivative remain open.",
       "statement_change": "new"
     },
     {
@@ -2332,7 +2342,7 @@
       "title_tex": "Bounds for the relative Wilson chord source",
       "source_line": 9627,
       "statement_tex": "On the fixed four-torus with $m>0$ and the Maxwell zero mode fixed,\nall finite-order bare electromagnetic graphs with fixed Fourier probes\nof \\eqref{eq:phys-uv-relative-chord} are absolutely summable when the one radial law has\nevery inverse moment and the widths are $r$ and $\\sigma^2=\\kappa r^\\alpha$,\n$\\kappa,\\alpha>0$. On the minimizing surface of Corollary~\\ref{cor:geo-free-slope-uv}\nwith $\\alpha=1$ and $j\\ne0$, the unexpanded interacting partition also\nexists at every real charge and is smooth there at fixed finite volume.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.RelativeSoft.relative_chord_flat_reference",
         "UV.RelativeSoft.relative_chord_lift_mass",
@@ -2457,10 +2467,30 @@
         "UV.RelativeSoft.Chord.positive",
         "UV.RelativeSoft.Chord.average",
         "UV.RelativeSoft.Chord.maxwell",
-        "UV.RelativeSoft.Chord.minimizing"
+        "UV.RelativeSoft.Chord.minimizing",
+        "UV.RelativeSoft.ChordFrame.lower",
+        "UV.RelativeSoft.ChordFrame.upper",
+        "UV.RelativeSoft.ChordFrame.character",
+        "UV.RelativeSoft.ChordFrame.mem_reciprocal",
+        "UV.RelativeSoft.ChordFrame.periodic_iff",
+        "UV.RelativeSoft.relative_chord_spin_block_at",
+        "UV.RelativeSoft.ChordFrame.spin_sum",
+        "UV.RelativeSoft.ChordFrame.dilate_mom",
+        "UV.RelativeSoft.ChordFrame.all_orders",
+        "UV.RelativeSoft.FlatPhoton.covariance",
+        "UV.RelativeSoft.FlatPhoton.component_mode",
+        "UV.RelativeSoft.FlatPhoton.phase",
+        "UV.RelativeSoft.FlatPhoton.pull_basis",
+        "UV.RelativeSoft.FlatPhoton.periodic",
+        "UV.RelativeSoft.FlatPhoton.smooth",
+        "UV.RelativeSoft.FlatPhoton.field_joint_measurable",
+        "UV.RelativeSoft.FlatPhoton.chart_six_control",
+        "UV.RelativeSoft.FlatPhoton.jet_pull",
+        "UV.RelativeSoft.FlatPhoton.maxwell",
+        "UV.RelativeSoft.FlatPhoton.minimizing"
       ],
       "lean_projects": {},
-      "scope": "For arbitrary full-rank period lattices the relative Wilson contacts, spin sums, conservation constraints and finite Wick patterns give absolute integrability at fixed Fourier probes and every finite electric order for the stated common inverse-moment law. For the ordinary determinant on the cubic four-torus of any side, smooth periodic readouts give nuclearity, strict positivity via chiral finite sections and a uniform lower bound for the regularized determinant at fixed field and width. The nonzero-angular minimizing preparation at α = 1 and the sampled zero-mode-fixed Maxwell field give a strictly positive real, normalized, smooth vacuum at all real charges. The length rescaling proves this for arbitrary κ > 0. The scalar box spacing d does not span every flat lattice allowed at current line 9067. Extending the unexpanded Fourier and Maxwell proof to general flat tori remains open.",
+      "scope": "For any full-rank flat four-torus, positive mass, fixed Maxwell zero mode and fixed Fourier probes, the relative Wilson contacts, spin sums, conservation constraints and Wick patterns give absolute summability at every finite electric order. One depth with all positive integer inverse moments suffices for σ² = κr^α and κ, α > 0. The discrete Fourier phases pick out precisely the reciprocal lattice. For the nonzero-angular minimizing preparation at α = 1 and any κ > 0 the relative perturbation is trace class. Its ordinary Fredholm determinant is strictly positive and has an upper bound uniform in the real charge and smooth background. The transverse Gaussian field at the same radius has integrable derivative costs. The averaged partition is normalized at zero, real, strictly positive and smooth at every real charge, with differentiation under the integral at each finite order.",
       "statement_change": "new"
     },
     {
@@ -14338,8 +14368,8 @@
     {
       "label": "eq:phys-uv-relative-chord",
       "source_line": 9602,
-      "status": "partial",
-      "scope": "The charged symbol, relative Wilson endpoint and exact positive-order contacts give the complete absolute pattern sum on any period lattice. The unexpanded realization and scaled physical spin matrix have been checked on cubic tori. The general flat-lattice determinant realization is still open.",
+      "status": "verified",
+      "scope": "On an arbitrary flat period cell the physical Fourier-spin matrix uses the ordinary massive Dirac inverse and the lifted Wilson difference T_b − T₀. The graph labels use its dual lattice. The normalized, unexpanded relative determinant and all positive-order contacts use this same subtraction, with the harmonic readout sampled at the common depth.",
       "lean": [
         "UV.freeDiracPropagator_mul_symbol",
         "UV.HeatLinkMarks.relative_chord_free_leg",
@@ -14387,14 +14417,34 @@
         "UV.RelativeSoft.relative_chord_smooth_nuclear",
         "UV.RelativeSoft.relative_chord_smooth_bound",
         "UV.RelativeSoft.relative_chord_scaled_matrix",
-        "UV.RelativeSoft.relative_chord_log"
+        "UV.RelativeSoft.relative_chord_log",
+        "UV.RelativeSoft.ChordFrame.lower",
+        "UV.RelativeSoft.ChordFrame.upper",
+        "UV.RelativeSoft.ChordFrame.character",
+        "UV.RelativeSoft.ChordFrame.mem_reciprocal",
+        "UV.RelativeSoft.ChordFrame.periodic_iff",
+        "UV.RelativeSoft.relative_chord_spin_block_at",
+        "UV.RelativeSoft.ChordFrame.spin_sum",
+        "UV.RelativeSoft.ChordFrame.dilate_mom",
+        "UV.RelativeSoft.ChordFrame.all_orders",
+        "UV.RelativeSoft.FlatPhoton.covariance",
+        "UV.RelativeSoft.FlatPhoton.component_mode",
+        "UV.RelativeSoft.FlatPhoton.phase",
+        "UV.RelativeSoft.FlatPhoton.pull_basis",
+        "UV.RelativeSoft.FlatPhoton.periodic",
+        "UV.RelativeSoft.FlatPhoton.smooth",
+        "UV.RelativeSoft.FlatPhoton.field_joint_measurable",
+        "UV.RelativeSoft.FlatPhoton.chart_six_control",
+        "UV.RelativeSoft.FlatPhoton.jet_pull",
+        "UV.RelativeSoft.FlatPhoton.maxwell",
+        "UV.RelativeSoft.FlatPhoton.minimizing"
       ]
     },
     {
       "label": "eq:phys-uv-relative-chord-bound",
       "source_line": 9662,
-      "status": "partial",
-      "scope": "The field-uniform bound for the strictly positive ordinary determinant holds for all real charges and smooth periodic fields on every cubic torus. Exact scaling allows any bounded positive width range. General skew period lattices remain open.",
+      "status": "verified",
+      "scope": "For every full-rank flat four-torus and m > 0, the strictly positive ordinary determinant obeys log D ≤ C/σ⁴ for all smooth periodic fields and real charges on 0 < σ ≤ 1. Exact scaling also covers any fixed bounded positive width range. The constant may depend on the lattice, mass and upper width.",
       "lean": [
         "UV.RelativeSoft.relative_chord_endpoint_square",
         "UV.RelativeSoft.relative_chord_column_budget",
@@ -14475,7 +14525,15 @@
         "UV.RelativeSoft.relative_chord_smooth_nuclear",
         "UV.RelativeSoft.relative_chord_smooth_bound",
         "UV.RelativeSoft.relative_chord_scaled_matrix",
-        "UV.RelativeSoft.relative_chord_log"
+        "UV.RelativeSoft.relative_chord_log",
+        "UV.RelativeSoft.ChordFrame.lower",
+        "UV.RelativeSoft.ChordFrame.upper",
+        "UV.RelativeSoft.ChordFrame.character",
+        "UV.RelativeSoft.ChordFrame.mem_reciprocal",
+        "UV.RelativeSoft.ChordFrame.periodic_iff",
+        "UV.RelativeSoft.relative_chord_spin_block_at",
+        "UV.RelativeSoft.ChordFrame.spin_sum",
+        "UV.RelativeSoft.ChordFrame.dilate_mom"
       ]
     },
     {

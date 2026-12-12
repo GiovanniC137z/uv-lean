@@ -4723,12 +4723,13 @@
   },
   "prop:uvheat-critical-charge": {
     "status": "partial",
-    "scope": "The actual straight Wilson kernel has a phase-independent Gaussian diagonal, and its entire distinct-lift square cost is exponentially small relative to that diagonal, on any full period four-lattice. For a summable nonnegative spectrum Lean proves the deficit bound a²/[2(N+a)] after compression by a rank-N orthogonal projection, including noncommuting spectral and test bases. It also proves the scalar inequality x³/(1+x)²≤2(x−log(1+x)). These estimates do not yet yield the Maxwell concentration, determinant variations, or the claimed C² and smooth charge dependence of the complete interacting source.",
+    "scope": "The actual straight Wilson kernel has a phase-independent Gaussian diagonal, and its entire distinct-lift square cost is exponentially small relative to that diagonal, on any full period four-lattice. For a summable nonnegative spectrum Lean proves the deficit bound a²/[2(N+a)] after compression by a rank-N orthogonal projection, including noncommuting spectral and test bases. It also proves the scalar inequality x³/(1+x)²≤2(x−log(1+x)). The angular integral of the squared longitudinal decay factor is at most 64π⁴/(1+s‖k‖) over the unit three-sphere for every s ≥ 0. These estimates do not yet yield the Maxwell concentration, determinant variations, or the claimed C² and smooth charge dependence of the complete interacting source.",
     "lean": [
       "UV.HeatLinkMarks.cell_distinct_overlap",
       "UV.HeatLinkMarks.wilson_lift_hs_lower",
       "UV.HeatLinkDeterminant.deficit_bounds",
-      "UV.HeatLinkDeterminant.projected_trace_deficit"
+      "UV.HeatLinkDeterminant.projected_trace_deficit",
+      "UV.HeatMaxwell.chord_angular_bound"
     ]
   },
   "prop:carrier-mass-uv": {
@@ -5910,7 +5911,7 @@
     "scope": "At fixed positive cubic torus side and heat coefficient, Lean constructs the moving reciprocal-lattice patch on an open positive-volume family of closed quadrilaterals. At least A/r^(5/2) modes contribute to the full four-current Maxwell half-variance, giving a lower bound c/√r for all four times at depths in [r/2,2r]. A single unit transverse sine polarization gives measured circulation at least c′r on a positive-volume set of bases. The variance-two continuous Gaussian comparison stays within r³ of its start with probability at least 1/2 up to time 6r⁸. Both neutral endpoint ground waves and the inverse-square and angular killing factors give a lower density c r⁴ there at occupation at most two. Combined on the same path with the three gap Jacobians, four heat densities, n powers of the cost and d probe factors, the positive restricted comparison is bounded below by c r^(53/2+d−n/2). Its critical integral is at least c log(R/ε) and diverges at n=55+2d, including the vacuum and two-probe moments 55 and 59. The nonzero-mode frequency square of the combined two-pair charge equals its integrated full Coulomb energy. This cost is nonnegative, is O(r⁷) on the confined short interval, and its finite powers are absorbed by half the nonzero angular killing under the inverse-eighth-depth clock hypothesis. For the direct terms Lean bounds the unmarked winding-summed return mass by C u^(−3/2) at one endpoint, and proves the L^p product bound for 1<p<5/3 under the neutral stationary marginals. The determinant pairing signs and normalized fourth-order log subtraction are checked algebraically. Identification of the signed, sourced Hamiltonian path expansion and finiteness of all electrically marked direct terms and lower-order subtraction products remain open. The divergent coefficients of the complete physical vacuum logarithm and response remain unverified."
   },
   "prop:phys-uv-relative-chord": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.RelativeSoft.relative_chord_flat_reference",
       "UV.RelativeSoft.relative_chord_lift_mass",
@@ -6035,9 +6036,29 @@
       "UV.RelativeSoft.Chord.positive",
       "UV.RelativeSoft.Chord.average",
       "UV.RelativeSoft.Chord.maxwell",
-      "UV.RelativeSoft.Chord.minimizing"
+      "UV.RelativeSoft.Chord.minimizing",
+      "UV.RelativeSoft.ChordFrame.lower",
+      "UV.RelativeSoft.ChordFrame.upper",
+      "UV.RelativeSoft.ChordFrame.character",
+      "UV.RelativeSoft.ChordFrame.mem_reciprocal",
+      "UV.RelativeSoft.ChordFrame.periodic_iff",
+      "UV.RelativeSoft.relative_chord_spin_block_at",
+      "UV.RelativeSoft.ChordFrame.spin_sum",
+      "UV.RelativeSoft.ChordFrame.dilate_mom",
+      "UV.RelativeSoft.ChordFrame.all_orders",
+      "UV.RelativeSoft.FlatPhoton.covariance",
+      "UV.RelativeSoft.FlatPhoton.component_mode",
+      "UV.RelativeSoft.FlatPhoton.phase",
+      "UV.RelativeSoft.FlatPhoton.pull_basis",
+      "UV.RelativeSoft.FlatPhoton.periodic",
+      "UV.RelativeSoft.FlatPhoton.smooth",
+      "UV.RelativeSoft.FlatPhoton.field_joint_measurable",
+      "UV.RelativeSoft.FlatPhoton.chart_six_control",
+      "UV.RelativeSoft.FlatPhoton.jet_pull",
+      "UV.RelativeSoft.FlatPhoton.maxwell",
+      "UV.RelativeSoft.FlatPhoton.minimizing"
     ],
-    "scope": "For arbitrary full-rank period lattices the relative Wilson contacts, spin sums, conservation constraints and finite Wick patterns give absolute integrability at fixed Fourier probes and every finite electric order for the stated common inverse-moment law. For the ordinary determinant on the cubic four-torus of any side, smooth periodic readouts give nuclearity, strict positivity via chiral finite sections and a uniform lower bound for the regularized determinant at fixed field and width. The nonzero-angular minimizing preparation at α = 1 and the sampled zero-mode-fixed Maxwell field give a strictly positive real, normalized, smooth vacuum at all real charges. The length rescaling proves this for arbitrary κ > 0. The scalar box spacing d does not span every flat lattice allowed at current line 9067. Extending the unexpanded Fourier and Maxwell proof to general flat tori remains open."
+    "scope": "For any full-rank flat four-torus, positive mass, fixed Maxwell zero mode and fixed Fourier probes, the relative Wilson contacts, spin sums, conservation constraints and Wick patterns give absolute summability at every finite electric order. One depth with all positive integer inverse moments suffices for σ² = κr^α and κ, α > 0. The discrete Fourier phases pick out precisely the reciprocal lattice. For the nonzero-angular minimizing preparation at α = 1 and any κ > 0 the relative perturbation is trace class. Its ordinary Fredholm determinant is strictly positive and has an upper bound uniform in the real charge and smooth background. The transverse Gaussian field at the same radius has integrable derivative costs. The averaged partition is normalized at zero, real, strictly positive and smooth at every real charge, with differentiation under the integral at each finite order."
   },
   "prop:cl-gauss-charge-uv": {
     "status": "partial",
@@ -6231,6 +6252,20 @@
       "UV.PairPlane.edge_cancel",
       "UV.PairPlane.edge_int",
       "UV.PairPlane.chord_tree_int"
+    ]
+  },
+  "cor:uv-geom-charge-origin": {
+    "status": "partial",
+    "scope": "The charge window exists exactly in the stated strict order range below 6/7, and for each finite order at 6/7. The second-derivative split is feasible exactly above 6/11. For smooth complex densities with the displayed size and shrinking-interval derivative controls, Lean proves the integrated coefficients, the two-term remainder estimate and the little-o conclusion. The uniform bounds for the interacting density, identification with bare coefficients for the stated probes, normalized quotient and actual third derivative remain open.",
+    "lean": [
+      "UV.HeatLinkDeterminant.matched_scale_fourth",
+      "UV.HeatLinkDeterminant.matched_charge_threshold",
+      "UV.HeatLinkDeterminant.matched_charge_endpoint",
+      "UV.HeatLinkDeterminant.matched_charge_second_split",
+      "UV.HeatLinkDeterminant.charge_exponential_power",
+      "UV.HeatLinkDeterminant.integrated_charge_split",
+      "UV.HeatLinkDeterminant.charge_remainder_small",
+      "UV.HeatLinkDeterminant.weak_charge_expansion"
     ]
   }
 }

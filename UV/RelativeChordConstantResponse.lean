@@ -31,7 +31,7 @@ theorem relative_chord_constant_log_even (d e m σ : ℝ) (u : ConeUnitDirection
 
 def constantSectionLog {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ) (u : ConeUnitDirection)
     (S : Finset TorusMode) (t : ℝ) : ℝ :=
-  log (1+spinCut (relativeSpinMatrix hd hs e m (continuous_const (y:=t • heatSectorCoordinates u.val))) S).det.re
+  log (1+spinCut (relativeSpinMatrix (cube hd) hs e m (continuous_const (y:=t • heatSectorCoordinates u.val))) S).det.re
 
 private theorem section_log {d m σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
     (e : ℝ) (u : ConeUnitDirection) (S : Finset TorusMode) :

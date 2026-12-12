@@ -9,14 +9,14 @@ open MeasureTheory Set Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.Further
 open UV.SectorPlane.WilsonKernel
 open scoped ComplexConjugate Matrix.Norms.L2Operator
 
-def relativeCompression {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
+def relativeCompression {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (S : Finset TorusMode) (w : S → ℂ) :
     Matrix (S × Fin 4) (S × Fin 4) ℂ := fun l k =>
-      w k.1 * (relativeFourierBlock hd hs e hA l.1 k.1 * freeDiracPropagator m (boxMomentum d k.1)) l.2 k.2
+      w k.1 * (relativeFourierBlock hd hs e hA l.1 k.1 * freeDiracPropagator m (hd.mom k.1)) l.2 k.2
 
 /-- Cutting off any finite set of momenta and multiplying the returning
 modes by arbitrary contractions preserves the same square bound. -/
-theorem relative_chord_section_square {d m : ℝ} (hd : 0<d) (hm : 0<m) :
+theorem relative_chord_section_square {m : ℝ} (hd : ChordFrame) (hm : 0<m) :
     ∃ C : ℝ, 0≤C ∧ ∀ σ (hs : σ∈Ioc (0:ℝ) 1), ∀ e {A : OSFourSpace → OSFourSpace}
       (hA : Continuous A) (S : Finset TorusMode) (w : S → ℂ), (∀ k, ‖w k‖≤1) →
       UV.WilsonCharge.squareSum (relativeCompression hd hs e m hA S w) ≤ C/σ^4 := by
@@ -24,7 +24,7 @@ theorem relative_chord_section_square {d m : ℝ} (hd : 0<d) (hm : 0<m) :
   obtain ⟨C,hC,H⟩ := relative_chord_fourier_hilbert_schmidt hd hm
   refine ⟨C,hC,?_⟩
   intro σ hs e A hA S w hw
-  let X := fun j k => relativeFourierBlock hd hs e hA j k * freeDiracPropagator m (boxMomentum d k)
+  let X := fun j k => relativeFourierBlock hd hs e hA j k * freeDiracPropagator m (hd.mom k)
   let E := fun j k => chargeInclusiveSquare (X j k)
   have nn j k : 0≤E j k := Finset.sum_nonneg fun a _ => Finset.sum_nonneg fun b _ => Complex.normSq_nonneg _
   obtain ⟨sc,st,bound⟩ := H σ hs e hA
@@ -46,32 +46,32 @@ theorem relative_chord_section_square {d m : ℝ} (hd : 0<d) (hm : 0<m) :
       Finset.sum_congr rfl fun _ _ => Finset.sum_comm
     _ = _ := by simp only [E,chargeInclusiveSquare,←Complex.sq_norm]; exact Finset.sum_comm
 
-private def entryProduct {d σ : ℝ} (hd : 0<d) (_hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+private def entryProduct {σ : ℝ} (hd : ChordFrame) (_hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (_ : Continuous A) (l k : TorusMode) (i j : Fin 4) (x y : OSFourSpace) :=
-  conj (normalizedWave (boxBasis hd) (boxMomentum d l) x)*
-    (relativeChordEndpoint (boxBasis hd) σ e A x y (i,j) * normalizedWave (boxBasis hd) (boxMomentum d k) y)
+  conj (normalizedWave (hd.basis) (hd.mom l) x)*
+    (relativeChordEndpoint (hd.basis) σ e A x y (i,j) * normalizedWave (hd.basis) (hd.mom k) y)
 
-private theorem entryProduct_integrable {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+private theorem entryProduct_integrable {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (l k : TorusMode) (i j : Fin 4) :
-    let μ := cellVolume (boxBasis hd)
+    let μ := cellVolume (hd.basis)
     Integrable (fun p : OSFourSpace × OSFourSpace => entryProduct hd hs e hA l k i j p.1 p.2) (μ.prod μ) := by
   intro μ
-  let b := boxBasis hd
+  let b := hd.basis
   let K := relativeSquareKernel b hs e hA i j
   have hi := ((memLp_two_iff_integrable_sq_norm K.measurable.aestronglyMeasurable).mpr K.square).integrable one_le_two
   let a := (sqrt (cellSize b))⁻¹
   have wn (q x) : ‖normalizedWave b q x‖=a := by simp [normalizedWave,phase_norm,a,abs_of_nonneg (sqrt_nonneg _)]
   have mw (q : OSFourSpace) : Measurable (normalizedWave b q) := by unfold normalizedWave phase; fun_prop
   apply (hi.norm.const_mul (a*a)).mono'
-  · exact (((Complex.continuous_conj.measurable.comp (mw (boxMomentum d l))).comp measurable_fst).mul
-      (K.measurable.mul ((mw (boxMomentum d k)).comp measurable_snd))).aestronglyMeasurable
+  · exact (((Complex.continuous_conj.measurable.comp (mw (hd.mom l))).comp measurable_fst).mul
+      (K.measurable.mul ((mw (hd.mom k)).comp measurable_snd))).aestronglyMeasurable
   · exact ae_of_all _ fun p => by
       change ‖conj (normalizedWave b _ p.1)*(_*normalizedWave b _ p.2)‖ ≤ (a*a)*‖K.val p.1 p.2‖
       rw [norm_mul,norm_mul,RCLike.norm_conj,wn,wn]; change a*(‖K.val p.1 p.2‖*a) ≤ _; apply le_of_eq; ring
 
-private theorem entryProduct_integral {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
+private theorem entryProduct_integral {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (l k : TorusMode) (i j : Fin 4) :
-    let μ := cellVolume (boxBasis hd)
+    let μ := cellVolume (hd.basis)
     (∫ p : OSFourSpace × OSFourSpace, entryProduct hd hs e hA l k i j p.1 p.2 ∂μ.prod μ) =
       relativeFourierBlock hd hs e hA l k i j := by
   intro μ
@@ -80,24 +80,24 @@ private theorem entryProduct_integral {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:
 
 /-- Free returning kernel in a finite set of Fourier modes. The phase
 is incoming at y and conjugated at x. -/
-def returnSection {d : ℝ} (hd : 0<d) (m : ℝ) (S : Finset TorusMode) (w : S → ℂ)
-    (x y : OSFourSpace) : DiracMatrix := ∑ k : S, (w k * conj (normalizedWave (boxBasis hd) (boxMomentum d k) x)*
-      normalizedWave (boxBasis hd) (boxMomentum d k) y) • freeDiracPropagator m (boxMomentum d k)
+def returnSection (hd : ChordFrame) (m : ℝ) (S : Finset TorusMode) (w : S → ℂ)
+    (x y : OSFourSpace) : DiracMatrix := ∑ k : S, (w k * conj (normalizedWave (hd.basis) (hd.mom k) x)*
+      normalizedWave (hd.basis) (hd.mom k) y) • freeDiracPropagator m (hd.mom k)
 
 def spinContraction (Y : SpinHS) (R : DiracMatrix) := ∑ i : Fin 4, ∑ j : Fin 4, Y (i,j)*R j i
 
 /-- Exact ordinary trace for every finite weighted section of the
 relative interaction, with the same Wilson endpoint as in the full pairing. -/
-theorem relative_chord_section_trace {d σ : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
+theorem relative_chord_section_trace {σ : ℝ} (hd : ChordFrame) (hs : σ∈Ioc (0:ℝ) 1) (e m : ℝ)
     {A : OSFourSpace → OSFourSpace} (hA : Continuous A) (S : Finset TorusMode) (w : S → ℂ) :
-    let b := boxBasis hd
+    let b := hd.basis
     let μ := cellVolume b
     (relativeCompression hd hs e m hA S w).trace =
       ∫ p : OSFourSpace × OSFourSpace, spinContraction (relativeChordEndpoint b σ e A p.1 p.2)
           (returnSection hd m S w p.1 p.2) ∂μ.prod μ := by
   intro b μ
   let Y := relativeChordEndpoint b σ e A
-  let R := fun k : S => freeDiracPropagator m (boxMomentum d k)
+  let R := fun k : S => freeDiracPropagator m (hd.mom k)
   let f := fun (k : S) (i j : Fin 4) (p : OSFourSpace × OSFourSpace) =>
     entryProduct hd hs e hA k k i j p.1 p.2 * (w k*R k j i)
   have hi k i j : Integrable (f k i j) (μ.prod μ) := (entryProduct_integrable hd hs e hA k k i j).mul_const _

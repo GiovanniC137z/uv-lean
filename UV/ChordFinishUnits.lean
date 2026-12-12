@@ -3,14 +3,14 @@ import UV.ChordAverage
 import UV.ChordLog
 
 /-! In the dimensionless chart the charged length unit is √κ. The photon
-distance remains the original common physical radius on the box. -/
+distance remains the original common physical radius on the flat torus. -/
 noncomputable section
 namespace UV.RelativeSoft.Chord
 open MeasureTheory Set Filter Real UV.HeatLinkMarks UV.FurtherCurvatureShell UV.WilsonCharge
 open UV.SectorPlane.WilsonKernel
 open scoped ComplexConjugate Matrix.Norms.L2Operator ContDiff Topology
 local notation "V" => OSFourSpace
-variable {d m : ℝ}
+variable {m : ℝ}
 
 open ChordUnits
 attribute [local instance] Measure.Subtype.measureSpace
@@ -56,8 +56,8 @@ theorem scaled_moment {R : DepthPoint × Ω → ℝ}
   rw [integral_const_mul,mul_assoc]
   exact mul_le_mul_of_nonneg_left (h r).2 (pow_nonneg (zero_le_one.trans (loss_one L)) _)
 
-theorem zero_field_weight (hd : 0<d) (hm : 0<m) (b : Background)
-    (hp : LatticePeriodic (boxBasis hd) b.A) : chordDet hd b.hs 0 m b.ha.continuous = 1 := by
+theorem zero_field_weight (hd : ChordFrame) (hm : 0<m) (b : Background)
+    (hp : LatticePeriodic (hd.basis) b.A) : chordDet hd b.hs 0 m b.ha.continuous = 1 := by
   have h := chordDet_limit hd hm b.hs b.ha hp 0
   have z (k l : TorusMode) : relativeFourierBlock hd b.hs 0 b.ha.continuous k l=0 := by
     ext i j
@@ -69,7 +69,7 @@ theorem zero_field_weight (hd : 0<d) (hm : 0<m) (b : Background)
   apply tendsto_nhds_unique h
   simp only [g,add_zero,Matrix.det_one]; exact tendsto_const_nhds
 
-def vacuum (hd : 0<d) (κ m : ℝ) (A : DepthPoint × Ω → V → V)
+def vacuum (hd : ChordFrame) (κ m : ℝ) (A : DepthPoint × Ω → V → V)
     (e : ℝ) (y : DepthPoint × Ω) : ℂ :=
   limUnder atTop (fun s : Finset TorusMode =>
     (1+spinCut (physicalSpin hd (sqrt (κ*y.1.val)) e m (A y)) s).det)
@@ -83,9 +83,9 @@ def SmoothVacuum (P : Measure Ω) (ρ : DepthPoint → ℝ)
       ∀ (n : ℕ) (e : ℝ), Integrable (fun y => iteratedDeriv n (fun v => W v y) e) μ ∧
       iteratedDeriv n (fun v => ∫ y,W v y ∂μ) e=∫ y,iteratedDeriv n (fun v => W v y) e ∂μ
 
-theorem full_vacuum (hd : 0<d) (hm : 0<m) (hκ : 0<κ)
+theorem full_vacuum (hd : ChordFrame) (hm : 0<m) (hκ : 0<κ)
     (A : DepthPoint × Ω → V → V) (ha : ∀ y, ContDiff ℝ ∞ (A y))
-    (ma : Measurable (Function.uncurry A)) (hp : ∀ y, LatticePeriodic (boxBasis hd) (A y))
+    (ma : Measurable (Function.uncurry A)) (hp : ∀ y, LatticePeriodic (hd.basis) (A y))
     (R : DepthPoint × Ω → ℝ) (mr : Measurable R) (hr : ∀ y, 1≤R y)
     (hb : ∀ y (k : ℕ), k ≤ 6 → ∀ z, ‖iteratedFDeriv ℝ k (A y) z‖ ≤ R y)
     (mom : ∀ p : ℕ, ∃ C : ℝ, ∃ k : ℕ, ∀ r : DepthPoint, Integrable (fun X => R (r,X) ^ p) P ∧
@@ -100,11 +100,11 @@ theorem full_vacuum (hd : 0<d) (hm : 0<m) (hκ : 0<κ)
     (sqrt y.1.val) ⟨sqrt_pos.mpr y.1.property.1,sqrt_le_one.mpr y.1.property.2⟩
     (loss L*R y) (one_le_mul_of_one_le_of_one_le (loss_one L) (hr y))
     (jet_scale (ha y) (hr y) (hb y) L)
-  have pb (y) : LatticePeriodic (boxBasis (mul_pos hl hd)) (b y).A := periodic hd hl (hp y)
+  have pb (y) : LatticePeriodic ((hd.dilate hl).basis) (b y).A := periodic hd hl (hp y)
   have mb : Measurable (fun p : (DepthPoint × Ω) × V => (b p.1).A p.2) :=
     measurable_const.smul (ma.comp (measurable_fst.prodMk (measurable_const.smul measurable_snd)))
   have eq : vacuum hd κ m A = fun e y =>
-      chordDet (mul_pos hl hd) (b y).hs e (L*m) (b y).ha.continuous := by
+      chordDet (hd.dilate hl) (b y).hs e (L*m) (b y).ha.continuous := by
     funext e y
     unfold vacuum chordDet
     rw [sqrt_mul hκ.le]

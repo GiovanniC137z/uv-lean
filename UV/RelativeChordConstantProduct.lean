@@ -76,7 +76,7 @@ of the sum of the manuscript's scalar log densities over its momenta. -/
 theorem relative_chord_constant_section_value {d σ m : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
     (e t : ℝ) (u : ConeUnitDirection) (S : Finset TorusMode) :
     let a := t • heatSectorCoordinates u.val
-    let X := relativeSpinMatrix hd hs e m (continuous_const (y:=a))
+    let X := relativeSpinMatrix (cube hd) hs e m (continuous_const (y:=a))
     (1+spinCut X S).det = (exp (∑ k∈S,constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t):ℂ) := by
   simpa only [relative_chord_constant_spin_agrees] using
     relative_chord_constant_cell_section hd hs.1 hm e t u S
@@ -129,7 +129,7 @@ coordinates, with no small-charge assumption. -/
 theorem relative_chord_constant_positive_limit {d σ m : ℝ} (hd : 0<d) (hs : σ∈Ioc (0:ℝ) 1) (hm : 0<m)
     (e t : ℝ) (u : ConeUnitDirection) :
     let a := t • heatSectorCoordinates u.val
-    let X := relativeSpinMatrix hd hs e m (continuous_const (y:=a))
+    let X := relativeSpinMatrix (cube hd) hs e m (continuous_const (y:=a))
     let L := ∑' k,constantFieldDensity e m σ (heatSectorCoordinates.symm (boxMomentum d k)) u t
     Tendsto (fun S : Finset TorusMode => (1+spinCut X S).det) atTop (𝓝 (exp L:ℂ)) ∧ 0<exp L := by
   simpa only [relative_chord_constant_spin_agrees] using

@@ -1,7 +1,7 @@
 import UV.RelativeChordFourierSections
 
 /-! Positive finite averages from autocorrelations of period-cell waves.
-The Fourier cutoff acts on the four-dimensional cubic reciprocal lattice. -/
+The Fourier cutoff uses integer coordinates of the full reciprocal lattice. -/
 noncomputable section
 namespace UV.RelativeSoft
 open MeasureTheory Real Set UV.HeatLinkMarks UV.FurtherCurvatureShell
@@ -14,10 +14,6 @@ def differencePairs (E : Finset TorusMode) (k : TorusMode) :=
   (E ×ˢ E).filter (fun p => p.1-p.2=k)
 
 def differenceWeight (E : Finset TorusMode) (k : TorusMode) : ℝ := (differencePairs E k).card/(E.card:ℝ)
-
-private theorem box_sub (d : ℝ) (u v : TorusMode) : boxMomentum d (u-v)=boxMomentum d u-boxMomentum d v := by
-  unfold boxMomentum; rw [←smul_sub]; congr 1; ext i
-  simp [ChargedDirichlet.modeVector]
 
 theorem relative_chord_difference_weight (E : Finset TorusMode) (k : TorusMode) :
     0 ≤ differenceWeight E k ∧ differenceWeight E k ≤ 1 := by
@@ -43,11 +39,11 @@ private theorem diff_zero (E : Finset TorusMode) (hE : E.Nonempty) :
 
 /-- The polynomial built from difference multiplicities is the square
 of a single wave sum divided by the box volume and number of modes. -/
-theorem relative_chord_difference_polynomial (d : ℝ) (E : Finset TorusMode) (x : OSFourSpace) :
-    (∑ k∈differenceModes E, (differenceWeight E k:ℂ)*phase (boxMomentum d k) x) =
-      ((E.card:ℂ)⁻¹)*((‖∑ u∈E,phase (boxMomentum d u) x‖^2:ℝ):ℂ) := by
+theorem relative_chord_difference_polynomial (hd : ChordFrame) (E : Finset TorusMode) (x : OSFourSpace) :
+    (∑ k∈differenceModes E, (differenceWeight E k:ℂ)*phase (hd.mom k) x) =
+      ((E.card:ℂ)⁻¹)*((‖∑ u∈E,phase (hd.mom u) x‖^2:ℝ):ℂ) := by
   let P := E ×ˢ E
-  let f := fun (k : TorusMode) => phase (boxMomentum d k) x
+  let f := fun (k : TorusMode) => phase (hd.mom k) x
   let diff := fun p : TorusMode × TorusMode => p.1-p.2
   have sum : (∑ k∈differenceModes E, ((differencePairs E k).card:ℂ)*f k)=∑ p∈P, f (diff p) := by
     have trans := Finset.sum_fiberwise_of_maps_to (s:=P) (t:=differenceModes E) (g:=diff)
@@ -58,7 +54,7 @@ theorem relative_chord_difference_polynomial (d : ℝ) (E : Finset TorusMode) (x
       _ = ∑ _p∈differencePairs E k,f k := by simp
       _ = _ := Finset.sum_congr rfl fun p hp => congrArg f (Finset.mem_filter.mp hp).2.symm
   have pair (p : TorusMode × TorusMode) : f (diff p)=f p.1*conj (f p.2) := by
-    rw [show diff p=p.1-p.2 from rfl]; dsimp only [f]; rw [box_sub,←wave_pair]
+    rw [show diff p=p.1-p.2 from rfl]; dsimp only [f]; rw [hd.sub,←wave_pair]
   calc
     _ = (E.card:ℂ)⁻¹*∑ k∈differenceModes E,((differencePairs E k).card:ℂ)*f k := by
       rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro k _
@@ -70,18 +66,18 @@ theorem relative_chord_difference_polynomial (d : ℝ) (E : Finset TorusMode) (x
       apply Finset.sum_congr rfl; intro u _
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun v _ => mul_comm _ _
 
-theorem relative_chord_difference_mass {d : ℝ} (hd : 0<d) (E : Finset TorusMode) (hE : E.Nonempty) :
-    let b := boxBasis hd
-    let f := fun x => ((cellSize b*(E.card:ℝ))⁻¹)*‖∑ k∈E,phase (boxMomentum d k) x‖^2
+theorem relative_chord_difference_mass (hd : ChordFrame) (E : Finset TorusMode) (hE : E.Nonempty) :
+    let b := hd.basis
+    let f := fun x => ((cellSize b*(E.card:ℝ))⁻¹)*‖∑ k∈E,phase (hd.mom k) x‖^2
     Integrable f (cellVolume b) ∧ (∫ x,f x ∂cellVolume b)=1 := by
   intro b f
   let S := differenceModes E
   let μ := cellVolume b
-  let q := boxMomentum d
+  let q := hd.mom
   have integ (k) : Integrable (phase (q k)) μ :=
     (integrable_const (1:ℝ)).mono' (by unfold phase; fun_prop) (ae_of_all _ fun x => (phase_norm _ _).le)
   have eqn x : (f x : ℂ)=((cellSize b)⁻¹:ℝ)* ∑ k∈S,(differenceWeight E k:ℂ)*phase (q k) x := by
-    rw [relative_chord_difference_polynomial d E x]; dsimp [f]; push_cast; ring
+    rw [relative_chord_difference_polynomial hd E x]; dsimp [f]; push_cast; ring
   have hi : Integrable (fun x => ((f x):ℂ)) μ := by
     simp_rw [eqn]
     exact (integrable_finset_sum _ (fun k _ => (integ k).const_mul _)).const_mul _
@@ -94,17 +90,14 @@ theorem relative_chord_difference_mass {d : ℝ} (hd : 0<d) (E : Finset TorusMod
   simp_rw [integral_const_mul]
   rw [Finset.sum_eq_single (0:TorusMode)]
   · rw [(diff_zero E hE).2]
-    have q0 : q 0=0 := by change d • ChargedDirichlet.modeVector 0=0; rw [show ChargedDirichlet.modeVector 0=0 by ext; simp [ChargedDirichlet.modeVector],smul_zero]
+    have q0 : q 0=0 := hd.zero
     simp [q0,phase,μ,cellVolume,cellSize,measureReal_def,Complex.real_smul]
     exact inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr (cellSize_pos b).ne')
   · intro k _ hk
     have hq : q k≠0 := by
       intro h
-      have hv : ChargedDirichlet.modeVector k=0 := (smul_eq_zero.mp h).resolve_left hd.ne'
-      apply hk; funext i
-      have hi : (k i : ℝ)=0 := congrArg (fun v : OSFourSpace => v i) hv
-      exact_mod_cast hi
-    rw [integral_nonzero_character b hq (box_character_dual hd k),mul_zero]
+      exact hk (hd.mom_inj (h.trans hd.zero.symm))
+    rw [integral_nonzero_character b hq (hd.character k),mul_zero]
   · intro h; exact False.elim (h (diff_zero E hE).1)
 
 open Filter
