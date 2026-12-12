@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-368 of 758 displays have an individual mapping, including 343 verified, 20 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+452 of 758 displays have an individual mapping, including 427 verified, 20 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -374,9 +374,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:depth-isomorphism-covariance](../paper/current/UV.tex#L12040) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-depth-isomorphism-covariance) |
 | [eq:depth-pairing-covariance](../paper/current/UV.tex#L12042) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-depth-pairing-covariance) |
 | [eq:positive-operator](../paper/current/UV.tex#L12100) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-positive-operator) |
-| [eq:undressed-source-covariance](../paper/current/UV.tex#L12155) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-undressed-source-covariance) |
-| [eq:mixed-source-half-factor](../paper/current/UV.tex#L12163) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-mixed-source-half-factor) |
-| [eq:internal-damping-cancellation](../paper/current/UV.tex#L12230) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-internal-damping-cancellation) |
+| [eq:undressed-source-covariance](../paper/current/UV.tex#L12155) | verified · [Archive, revised display](equation-coverage.md#eq-undressed-source-covariance) |
+| [eq:mixed-source-half-factor](../paper/current/UV.tex#L12163) | verified · [Archive, same display](equation-coverage.md#eq-mixed-source-half-factor) |
+| [eq:internal-damping-cancellation](../paper/current/UV.tex#L12230) | verified · [Archive, same display](equation-coverage.md#eq-internal-damping-cancellation) |
 | [eq:uvpeB-covariant-lift](../paper/current/UV.tex#L12258) | No separate equation mapping |
 | [eq:update-forward-transfer](../paper/current/UV.tex#L12295) | No separate equation mapping |
 | [eq:update-normal-equation](../paper/current/UV.tex#L12306) | No separate equation mapping |
@@ -408,7 +408,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:complete-graph-character-reconstruction](../paper/current/UV.tex#L12923) | verified · [Archive, same display](equation-coverage.md#eq-complete-graph-character-reconstruction) |
 | [eq:complete-graph-parity](../paper/current/UV.tex#L12933) | verified · [Archive, same display](equation-coverage.md#eq-complete-graph-parity) |
 | [eq:character-norm](../paper/current/UV.tex#L12952) | verified · [Archive, same display](equation-coverage.md#eq-character-norm) |
-| [eq:character-integral-majorant](../paper/current/UV.tex#L12966) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-character-integral-majorant) |
+| [eq:character-integral-majorant](../paper/current/UV.tex#L12966) | verified · [Archive, revised display](equation-coverage.md#eq-character-integral-majorant) |
 | [eq:routing](../paper/current/UV.tex#L13041) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-routing) |
 | [eq:numerator-bound](../paper/current/UV.tex#L13058) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-numerator-bound) |
 | [eq:IR-envelope](../paper/current/UV.tex#L13069) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-IR-envelope) |
@@ -457,7 +457,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-selector-uv-tail](../paper/current/UV.tex#L14031) | verified |
 | [eq:update-joint-line-transform](../paper/current/UV.tex#L14053) | verified |
 | [eq:vertex-quadratic-budget](../paper/current/UV.tex#L14100) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-vertex-quadratic-budget) |
-| [eq:residual-Gram-matrix](../paper/current/UV.tex#L14105) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-residual-Gram-matrix) |
+| [eq:residual-Gram-matrix](../paper/current/UV.tex#L14105) | verified · [Archive, same display](equation-coverage.md#eq-residual-Gram-matrix) |
 | [eq:signed-linear-coercivity](../paper/current/UV.tex#L14119) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-signed-linear-coercivity) |
 | [eq:residual-coercive-bound](../paper/current/UV.tex#L14142) | verified · [Archive, same display](equation-coverage.md#eq-residual-coercive-bound) |
 | [eq:signed-linear-affine-bound](../paper/current/UV.tex#L14155) | verified · [Archive, same display](equation-coverage.md#eq-signed-linear-affine-bound) |
@@ -469,16 +469,16 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:gap-coercivity](../paper/current/UV.tex#L14312) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-gap-coercivity) |
 | [eq:brst-gauge](../paper/current/UV.tex#L14471) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-brst-gauge) |
 | [eq:brst-doublet](../paper/current/UV.tex#L14475) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-brst-doublet) |
-| [eq:nilpotence](../paper/current/UV.tex#L14487) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-nilpotence) |
-| [eq:kernel-inert](../paper/current/UV.tex#L14497) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-kernel-inert) |
+| [eq:nilpotence](../paper/current/UV.tex#L14487) | verified · [Archive, same display](equation-coverage.md#eq-nilpotence) |
+| [eq:kernel-inert](../paper/current/UV.tex#L14497) | verified · [Archive, same display](equation-coverage.md#eq-kernel-inert) |
 | [eq:background-transform](../paper/current/UV.tex#L14504) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-background-transform) |
 | [eq:dressed-WTI](../paper/current/UV.tex#L14525) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-dressed-WTI) |
 | [eq:completed-action](../paper/current/UV.tex#L14537) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-completed-action) |
 | [eq:quadratic-vertex-hierarchy](../paper/current/UV.tex#L14556) | verified · [Archive, same display](equation-coverage.md#eq-quadratic-vertex-hierarchy) |
 | [eq:covariant-H-action](../paper/current/UV.tex#L14576) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-covariant-H-action) |
 | [eq:hyper-gauge-fermion](../paper/current/UV.tex#L14601) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-hyper-gauge-fermion) |
-| [eq:hyper-gauge-expansion](../paper/current/UV.tex#L14609) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-hyper-gauge-expansion) |
-| [eq:ghost-ordering](../paper/current/UV.tex#L14624) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-ghost-ordering) |
+| [eq:hyper-gauge-expansion](../paper/current/UV.tex#L14609) | verified · [Archive, revised display](equation-coverage.md#eq-hyper-gauge-expansion) |
+| [eq:ghost-ordering](../paper/current/UV.tex#L14624) | verified · [Archive, same display](equation-coverage.md#eq-ghost-ordering) |
 | [eq:update-transfer-variation](../paper/current/UV.tex#L14670) | No separate equation mapping |
 | [eq:update-transfer-divided-difference](../paper/current/UV.tex#L14688) | No separate equation mapping |
 | [eq:update-full-field-brst-transfer](../paper/current/UV.tex#L14694) | No separate equation mapping |
@@ -487,37 +487,37 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-schur-data](../paper/current/UV.tex#L14740) | No separate equation mapping |
 | [eq:update-schur-covariances](../paper/current/UV.tex#L14749) | No separate equation mapping |
 | [eq:antibracket](../paper/current/UV.tex#L14788) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-antibracket) |
-| [eq:bv-action](../paper/current/UV.tex#L14800) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-bv-action) |
+| [eq:bv-action](../paper/current/UV.tex#L14800) | verified · [Archive, revised display](equation-coverage.md#eq-bv-action) |
 | [eq:final-labelled-source-map](../paper/current/UV.tex#L14852) | No separate equation mapping |
 | [eq:physical-L-source-functional](../paper/current/UV.tex#L14897) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-physical-L-source-functional) |
 | [eq:physical-connected-source-rule](../paper/current/UV.tex#L14952) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-physical-connected-source-rule) |
-| [eq:physical-source-derivative-parity](../paper/current/UV.tex#L14971) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-physical-source-derivative-parity) |
+| [eq:physical-source-derivative-parity](../paper/current/UV.tex#L14971) | verified · [Archive, same display](equation-coverage.md#eq-physical-source-derivative-parity) |
 | [eq:physical-L-Legendre](../paper/current/UV.tex#L14990) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-physical-L-Legendre) |
 | [eq:Z-functional](../paper/current/UV.tex#L15030) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Z-functional) |
 | [eq:Legendre](../paper/current/UV.tex#L15034) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Legendre) |
-| [eq:effective-character-reconstruction](../paper/current/UV.tex#L15058) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-effective-character-reconstruction) |
-| [eq:ST-master](../paper/current/UV.tex#L15089) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-ST-master) |
-| [eq:Z-W-identity](../paper/current/UV.tex#L15119) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Z-W-identity) |
-| [eq:regulated-ST-breaking](../paper/current/UV.tex#L15150) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-regulated-ST-breaking) |
-| [eq:carrier-ST](../paper/current/UV.tex#L15176) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-ST) |
-| [eq:reduced-ST](../paper/current/UV.tex#L15199) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-reduced-ST) |
-| [eq:loop-ST](../paper/current/UV.tex#L15214) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-loop-ST) |
-| [eq:background-Ward](../paper/current/UV.tex#L15245) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-background-Ward) |
+| [eq:effective-character-reconstruction](../paper/current/UV.tex#L15058) | verified · [Archive, same display](equation-coverage.md#eq-effective-character-reconstruction) |
+| [eq:ST-master](../paper/current/UV.tex#L15089) | verified · [Archive, same display](equation-coverage.md#eq-ST-master) |
+| [eq:Z-W-identity](../paper/current/UV.tex#L15119) | verified · [Archive, revised display](equation-coverage.md#eq-Z-W-identity) |
+| [eq:regulated-ST-breaking](../paper/current/UV.tex#L15150) | verified · [Archive, revised display](equation-coverage.md#eq-regulated-ST-breaking) |
+| [eq:carrier-ST](../paper/current/UV.tex#L15176) | verified · [Archive, same display](equation-coverage.md#eq-carrier-ST) |
+| [eq:reduced-ST](../paper/current/UV.tex#L15199) | verified · [Archive, revised display](equation-coverage.md#eq-reduced-ST) |
+| [eq:loop-ST](../paper/current/UV.tex#L15214) | verified · [Archive, same display](equation-coverage.md#eq-loop-ST) |
+| [eq:background-Ward](../paper/current/UV.tex#L15245) | verified · [Archive, same display](equation-coverage.md#eq-background-Ward) |
 | [eq:Ward-generator](../paper/current/UV.tex#L15259) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-generator) |
 | [eq:extended-ST](../paper/current/UV.tex#L15287) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-extended-ST) |
-| [eq:Nielsen](../paper/current/UV.tex#L15299) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Nielsen) |
-| [eq:carrier-Nielsen](../paper/current/UV.tex#L15316) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-Nielsen) |
+| [eq:Nielsen](../paper/current/UV.tex#L15299) | verified · [Archive, same display](equation-coverage.md#eq-Nielsen) |
+| [eq:carrier-Nielsen](../paper/current/UV.tex#L15316) | verified · [Archive, same display](equation-coverage.md#eq-carrier-Nielsen) |
 | [eq:final-brst-gauge-expectation](../paper/current/UV.tex#L15332) | No separate equation mapping |
 | [eq:exponential-moment](../paper/current/UV.tex#L15369) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-exponential-moment) |
-| [eq:meromorphic-counterexample](../paper/current/UV.tex#L15384) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-meromorphic-counterexample) |
+| [eq:meromorphic-counterexample](../paper/current/UV.tex#L15384) | verified · [Archive, revised display](equation-coverage.md#eq-meromorphic-counterexample) |
 | [eq:directed-kinetic-invariant](../paper/current/UV.tex#L15415) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-directed-kinetic-invariant) |
-| [eq:heat-continuation](../paper/current/UV.tex#L15421) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-heat-continuation) |
+| [eq:heat-continuation](../paper/current/UV.tex#L15421) | verified · [Archive, same display](equation-coverage.md#eq-heat-continuation) |
 | [eq:complex-majorant](../paper/current/UV.tex#L15445) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-complex-majorant) |
-| [eq:complex-Cauchy-budget](../paper/current/UV.tex#L15474) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-complex-Cauchy-budget) |
+| [eq:complex-Cauchy-budget](../paper/current/UV.tex#L15474) | verified · [Archive, revised display](equation-coverage.md#eq-complex-Cauchy-budget) |
 | [eq:analytic-function-directed-interface](../paper/current/UV.tex#L15584) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-analytic-function-directed-interface) |
 | [eq:OS](../paper/current/UV.tex#L15634) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OS) |
-| [eq:heat-time-covariance](../paper/current/UV.tex#L15649) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-heat-time-covariance) |
-| [eq:OS-negative-determinant](../paper/current/UV.tex#L15673) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OS-negative-determinant) |
+| [eq:heat-time-covariance](../paper/current/UV.tex#L15649) | verified · [Archive, revised display](equation-coverage.md#eq-heat-time-covariance) |
+| [eq:OS-negative-determinant](../paper/current/UV.tex#L15673) | verified · [Archive, same display](equation-coverage.md#eq-OS-negative-determinant) |
 | [eq:physical-spectral](../paper/current/UV.tex#L15732) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-physical-spectral) |
 | [eq:spectral-obstruction](../paper/current/UV.tex#L15738) | verified · [Archive, revised display](equation-coverage.md#eq-spectral-obstruction) |
 | [eq:OS-hierarchy-growth](../paper/current/UV.tex#L15762) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OS-hierarchy-growth) |
@@ -808,55 +808,55 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:coordinate-covariance](../paper/current/UV.tex#L44830) | verified · [Archive, revised display](equation-coverage.md#eq-coordinate-covariance) |
 | [eq:coordinate-heat-form](../paper/current/UV.tex#L44836) | verified · [Archive, revised display](equation-coverage.md#eq-coordinate-heat-form) |
 | [eq:coincidence-bound](../paper/current/UV.tex#L44851) | verified · [Archive, revised display](equation-coverage.md#eq-coincidence-bound) |
-| [eq:two-line-bubble](../paper/current/UV.tex#L44880) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-two-line-bubble) |
-| [eq:two-line-parameters](../paper/current/UV.tex#L44902) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-two-line-parameters) |
+| [eq:two-line-bubble](../paper/current/UV.tex#L44880) | verified · [Archive, revised display](equation-coverage.md#eq-two-line-bubble) |
+| [eq:two-line-parameters](../paper/current/UV.tex#L44902) | verified · [Archive, revised display](equation-coverage.md#eq-two-line-parameters) |
 | [eq:scalar-amplitude](../paper/current/UV.tex#L44920) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-scalar-amplitude) |
-| [eq:scalar-benchmark-Dyson-reconstruction](../paper/current/UV.tex#L44948) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-scalar-benchmark-Dyson-reconstruction) |
-| [eq:gaussian-W](../paper/current/UV.tex#L44981) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-gaussian-W) |
-| [eq:Gaussian-directed-channel](../paper/current/UV.tex#L44994) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Gaussian-directed-channel) |
-| [eq:Gaussian-directed-boundary-and-coefficient](../paper/current/UV.tex#L45010) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Gaussian-directed-boundary-and-coefficient) |
-| [eq:gaussian-E1](../paper/current/UV.tex#L45020) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-gaussian-E1) |
-| [eq:gaussian-disc](../paper/current/UV.tex#L45064) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-gaussian-disc) |
-| [eq:Gaussian-directed-absorptive-coefficient](../paper/current/UV.tex#L45072) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Gaussian-directed-absorptive-coefficient) |
-| [eq:two-body-phase-space](../paper/current/UV.tex#L45090) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-two-body-phase-space) |
-| [eq:oriented-one-particle-measure](../paper/current/UV.tex#L45100) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-oriented-one-particle-measure) |
-| [eq:normalized-bubble](../paper/current/UV.tex#L45150) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-normalized-bubble) |
-| [eq:subtracted-standard-bubble](../paper/current/UV.tex#L45158) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-subtracted-standard-bubble) |
-| [eq:bubble-entire-decomposition](../paper/current/UV.tex#L45168) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-bubble-entire-decomposition) |
-| [eq:entire-bubble-remainder](../paper/current/UV.tex#L45176) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-entire-bubble-remainder) |
-| [eq:entire-remainder-bound](../paper/current/UV.tex#L45182) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-entire-remainder-bound) |
-| [eq:normalized-bubble-directed-transport](../paper/current/UV.tex#L45229) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-normalized-bubble-directed-transport) |
-| [eq:Gaussian-remainder-growth-lower](../paper/current/UV.tex#L45257) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Gaussian-remainder-growth-lower) |
+| [eq:scalar-benchmark-Dyson-reconstruction](../paper/current/UV.tex#L44948) | verified · [Archive, same display](equation-coverage.md#eq-scalar-benchmark-Dyson-reconstruction) |
+| [eq:gaussian-W](../paper/current/UV.tex#L44981) | verified · [Archive, same display](equation-coverage.md#eq-gaussian-W) |
+| [eq:Gaussian-directed-channel](../paper/current/UV.tex#L44994) | verified · [Archive, same display](equation-coverage.md#eq-Gaussian-directed-channel) |
+| [eq:Gaussian-directed-boundary-and-coefficient](../paper/current/UV.tex#L45010) | verified · [Archive, same display](equation-coverage.md#eq-Gaussian-directed-boundary-and-coefficient) |
+| [eq:gaussian-E1](../paper/current/UV.tex#L45020) | verified · [Archive, same display](equation-coverage.md#eq-gaussian-E1) |
+| [eq:gaussian-disc](../paper/current/UV.tex#L45064) | verified · [Archive, same display](equation-coverage.md#eq-gaussian-disc) |
+| [eq:Gaussian-directed-absorptive-coefficient](../paper/current/UV.tex#L45072) | verified · [Archive, same display](equation-coverage.md#eq-Gaussian-directed-absorptive-coefficient) |
+| [eq:two-body-phase-space](../paper/current/UV.tex#L45090) | verified · [Archive, revised display](equation-coverage.md#eq-two-body-phase-space) |
+| [eq:oriented-one-particle-measure](../paper/current/UV.tex#L45100) | verified · [Archive, revised display](equation-coverage.md#eq-oriented-one-particle-measure) |
+| [eq:normalized-bubble](../paper/current/UV.tex#L45150) | verified · [Archive, same display](equation-coverage.md#eq-normalized-bubble) |
+| [eq:subtracted-standard-bubble](../paper/current/UV.tex#L45158) | verified · [Archive, same display](equation-coverage.md#eq-subtracted-standard-bubble) |
+| [eq:bubble-entire-decomposition](../paper/current/UV.tex#L45168) | verified · [Archive, same display](equation-coverage.md#eq-bubble-entire-decomposition) |
+| [eq:entire-bubble-remainder](../paper/current/UV.tex#L45176) | verified · [Archive, same display](equation-coverage.md#eq-entire-bubble-remainder) |
+| [eq:entire-remainder-bound](../paper/current/UV.tex#L45182) | verified · [Archive, same display](equation-coverage.md#eq-entire-remainder-bound) |
+| [eq:normalized-bubble-directed-transport](../paper/current/UV.tex#L45229) | verified · [Archive, same display](equation-coverage.md#eq-normalized-bubble-directed-transport) |
+| [eq:Gaussian-remainder-growth-lower](../paper/current/UV.tex#L45257) | verified · [Archive, same display](equation-coverage.md#eq-Gaussian-remainder-growth-lower) |
 | [eq:gaussian-zero](../paper/current/UV.tex#L45302) | verified · [Archive, same display](equation-coverage.md#eq-gaussian-zero) |
 | [eq:numerical-bubble](../paper/current/UV.tex#L45308) | verified · [Archive, same display](equation-coverage.md#eq-numerical-bubble) |
-| [eq:stable-covariance-long-tail](../paper/current/UV.tex#L45346) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-stable-covariance-long-tail) |
-| [eq:stable-bubble-leading-log](../paper/current/UV.tex#L45356) | No separate equation mapping |
-| [eq:exact-directed-Feynman-combination](../paper/current/UV.tex#L45411) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-exact-directed-Feynman-combination) |
-| [eq:channel-directed-effective-denominator](../paper/current/UV.tex#L45428) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-channel-directed-effective-denominator) |
-| [eq:running-signs-after-parameter-shift](../paper/current/UV.tex#L45445) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-running-signs-after-parameter-shift) |
-| [eq:effective-model](../paper/current/UV.tex#L45461) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-effective-model) |
-| [eq:J-radial](../paper/current/UV.tex#L45472) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-J-radial) |
-| [eq:effective-J](../paper/current/UV.tex#L45484) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-effective-J) |
-| [eq:effective-directed-J](../paper/current/UV.tex#L45496) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-effective-directed-J) |
-| [eq:J-closed](../paper/current/UV.tex#L45516) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-J-closed) |
-| [eq:J-limits](../paper/current/UV.tex#L45529) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-J-limits) |
+| [eq:stable-covariance-long-tail](../paper/current/UV.tex#L45346) | verified · [Archive, revised display](equation-coverage.md#eq-stable-covariance-long-tail) |
+| [eq:stable-bubble-leading-log](../paper/current/UV.tex#L45356) | verified |
+| [eq:exact-directed-Feynman-combination](../paper/current/UV.tex#L45411) | verified · [Archive, same display](equation-coverage.md#eq-exact-directed-Feynman-combination) |
+| [eq:channel-directed-effective-denominator](../paper/current/UV.tex#L45428) | verified · [Archive, same display](equation-coverage.md#eq-channel-directed-effective-denominator) |
+| [eq:running-signs-after-parameter-shift](../paper/current/UV.tex#L45445) | verified · [Archive, same display](equation-coverage.md#eq-running-signs-after-parameter-shift) |
+| [eq:effective-model](../paper/current/UV.tex#L45461) | verified · [Archive, revised display](equation-coverage.md#eq-effective-model) |
+| [eq:J-radial](../paper/current/UV.tex#L45472) | verified · [Archive, same display](equation-coverage.md#eq-J-radial) |
+| [eq:effective-J](../paper/current/UV.tex#L45484) | verified · [Archive, same display](equation-coverage.md#eq-effective-J) |
+| [eq:effective-directed-J](../paper/current/UV.tex#L45496) | verified · [Archive, same display](equation-coverage.md#eq-effective-directed-J) |
+| [eq:J-closed](../paper/current/UV.tex#L45516) | verified · [Archive, same display](equation-coverage.md#eq-J-closed) |
+| [eq:J-limits](../paper/current/UV.tex#L45529) | verified · [Archive, same display](equation-coverage.md#eq-J-limits) |
 | [eq:gauge-covariances](../paper/current/UV.tex#L45560) | verified · [Archive, same display](equation-coverage.md#eq-gauge-covariances) |
 | [eq:gauge-directed-kinetic-data](../paper/current/UV.tex#L45575) | verified · [Archive, same display](equation-coverage.md#eq-gauge-directed-kinetic-data) |
 | [eq:physical-directed-gauge-ghost-lines](../paper/current/UV.tex#L45597) | verified · [Archive, revised display](equation-coverage.md#eq-physical-directed-gauge-ghost-lines) |
-| [eq:massive-directed-gauge-coefficient](../paper/current/UV.tex#L45630) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-massive-directed-gauge-coefficient) |
-| [eq:physical-directed-Dirac-line](../paper/current/UV.tex#L45649) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-physical-directed-Dirac-line) |
-| [eq:Dirac-finite-boundary-check](../paper/current/UV.tex#L45658) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Dirac-finite-boundary-check) |
-| [eq:QED-conventions](../paper/current/UV.tex#L45686) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-conventions) |
-| [eq:bare-QED-loop](../paper/current/UV.tex#L45695) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-bare-QED-loop) |
-| [eq:Ward-remainder](../paper/current/UV.tex#L45737) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-remainder) |
-| [eq:QED-Ltwo-condition](../paper/current/UV.tex#L45747) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-QED-Ltwo-condition) |
-| [eq:general-Ward-obstruction](../paper/current/UV.tex#L45760) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-general-Ward-obstruction) |
-| [eq:QED-convolution-moment](../paper/current/UV.tex#L45803) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-QED-convolution-moment) |
-| [eq:general-Ward-obstruction-derivative](../paper/current/UV.tex#L45850) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-general-Ward-obstruction-derivative) |
-| [eq:stable-half-Ward-coefficient](../paper/current/UV.tex#L45865) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-stable-half-Ward-coefficient) |
-| [eq:Ward-smallQ](../paper/current/UV.tex#L45895) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-smallQ) |
-| [eq:gaussian-Ward-coefficient](../paper/current/UV.tex#L45907) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-gaussian-Ward-coefficient) |
-| [eq:gaussian-Ward-violation](../paper/current/UV.tex#L45916) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-gaussian-Ward-violation) |
+| [eq:massive-directed-gauge-coefficient](../paper/current/UV.tex#L45630) | verified · [Archive, same display](equation-coverage.md#eq-massive-directed-gauge-coefficient) |
+| [eq:physical-directed-Dirac-line](../paper/current/UV.tex#L45649) | verified · [Archive, revised display](equation-coverage.md#eq-physical-directed-Dirac-line) |
+| [eq:Dirac-finite-boundary-check](../paper/current/UV.tex#L45658) | verified · [Archive, same display](equation-coverage.md#eq-Dirac-finite-boundary-check) |
+| [eq:QED-conventions](../paper/current/UV.tex#L45686) | verified · [Archive, same display](equation-coverage.md#eq-QED-conventions) |
+| [eq:bare-QED-loop](../paper/current/UV.tex#L45695) | verified · [Archive, revised display](equation-coverage.md#eq-bare-QED-loop) |
+| [eq:Ward-remainder](../paper/current/UV.tex#L45737) | verified · [Archive, revised display](equation-coverage.md#eq-Ward-remainder) |
+| [eq:QED-Ltwo-condition](../paper/current/UV.tex#L45747) | verified · [Archive, same display](equation-coverage.md#eq-QED-Ltwo-condition) |
+| [eq:general-Ward-obstruction](../paper/current/UV.tex#L45760) | verified · [Archive, same display](equation-coverage.md#eq-general-Ward-obstruction) |
+| [eq:QED-convolution-moment](../paper/current/UV.tex#L45803) | verified · [Archive, revised display](equation-coverage.md#eq-QED-convolution-moment) |
+| [eq:general-Ward-obstruction-derivative](../paper/current/UV.tex#L45850) | verified · [Archive, same display](equation-coverage.md#eq-general-Ward-obstruction-derivative) |
+| [eq:stable-half-Ward-coefficient](../paper/current/UV.tex#L45865) | verified · [Archive, same display](equation-coverage.md#eq-stable-half-Ward-coefficient) |
+| [eq:Ward-smallQ](../paper/current/UV.tex#L45895) | verified · [Archive, revised display](equation-coverage.md#eq-Ward-smallQ) |
+| [eq:gaussian-Ward-coefficient](../paper/current/UV.tex#L45907) | verified · [Archive, revised display](equation-coverage.md#eq-gaussian-Ward-coefficient) |
+| [eq:gaussian-Ward-violation](../paper/current/UV.tex#L45916) | verified · [Archive, same display](equation-coverage.md#eq-gaussian-Ward-violation) |
 | [eq:longitudinal-vertex](../paper/current/UV.tex#L45949) | verified · [Archive, same display](equation-coverage.md#eq-longitudinal-vertex) |
 | [eq:Ward-vertex-exact-norm](../paper/current/UV.tex#L45976) | verified · [Archive, same display](equation-coverage.md#eq-Ward-vertex-exact-norm) |
 | [eq:Ward-vertex-growth-lower](../paper/current/UV.tex#L45984) | verified · [Archive, same display](equation-coverage.md#eq-Ward-vertex-growth-lower) |
@@ -873,7 +873,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-source-matter](../paper/current/UV.tex#L46233) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-source-matter) |
 | [eq:OQED-source-action](../paper/current/UV.tex#L46258) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-source-action) |
 | [eq:fw-oqed-rescaling](../paper/current/UV.tex#L46286) | No separate equation mapping |
-| [eq:OQED-Abelian-BRST](../paper/current/UV.tex#L46315) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-Abelian-BRST) |
+| [eq:OQED-Abelian-BRST](../paper/current/UV.tex#L46315) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-Abelian-BRST) |
 | [eq:fw-oqed-gaugefermion](../paper/current/UV.tex#L46333) | No separate equation mapping |
 | [eq:polish-covariant-dirac](../paper/current/UV.tex#L46360) | No separate equation mapping |
 | [eq:polish-trial-vertex](../paper/current/UV.tex#L46394) | No separate equation mapping |
@@ -901,7 +901,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-Euclidean-lines](../paper/current/UV.tex#L46822) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Euclidean-lines) |
 | [eq:OQED-directed-lines](../paper/current/UV.tex#L46843) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-directed-lines) |
 | [eq:OQED-vertex-budget](../paper/current/UV.tex#L46872) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-vertex-budget) |
-| [eq:OQED-spectral-volume-certificate](../paper/current/UV.tex#L46949) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-spectral-volume-certificate) |
+| [eq:OQED-spectral-volume-certificate](../paper/current/UV.tex#L46949) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-spectral-volume-certificate) |
 | [eq:OQED-kernel-Lp](../paper/current/UV.tex#L46973) | verified · [Archive, same display](equation-coverage.md#eq-OQED-kernel-Lp) |
 | [eq:OQED-explicit-Ward-obstruction](../paper/current/UV.tex#L46987) | verified · [Archive, same display](equation-coverage.md#eq-OQED-explicit-Ward-obstruction) |
 | [eq:OQED-inverse-derivative](../paper/current/UV.tex#L47024) | verified · [Archive, same display](equation-coverage.md#eq-OQED-inverse-derivative) |
@@ -911,13 +911,13 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-double-Ward-contraction](../paper/current/UV.tex#L47117) | verified · [Archive, same display](equation-coverage.md#eq-OQED-double-Ward-contraction) |
 | [eq:OQED-fixed-transfer-obstruction](../paper/current/UV.tex#L47123) | verified · [Archive, same display](equation-coverage.md#eq-OQED-fixed-transfer-obstruction) |
 | [eq:OQED-double-Ward-finite-trace](../paper/current/UV.tex#L47143) | verified · [Archive, same display](equation-coverage.md#eq-OQED-double-Ward-finite-trace) |
-| [eq:uvpeB-ward-tangential](../paper/current/UV.tex#L47198) | No separate equation mapping |
-| [eq:uvpeB-ward-cosine](../paper/current/UV.tex#L47219) | No separate equation mapping |
+| [eq:uvpeB-ward-tangential](../paper/current/UV.tex#L47198) | verified |
+| [eq:uvpeB-ward-cosine](../paper/current/UV.tex#L47219) | verified |
 | [eq:OQED-contact-Hessian](../paper/current/UV.tex#L47344) | verified · [Archive, same display](equation-coverage.md#eq-OQED-contact-Hessian) |
 | [eq:OQED-contact-explicit](../paper/current/UV.tex#L47355) | verified · [Archive, same display](equation-coverage.md#eq-OQED-contact-explicit) |
 | [eq:OQED-contact-trace](../paper/current/UV.tex#L47366) | verified · [Archive, same display](equation-coverage.md#eq-OQED-contact-trace) |
 | [eq:OQED-contact-exhaustion](../paper/current/UV.tex#L47374) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-contact-exhaustion) |
-| [eq:finaluv-finite-transfer-contact](../paper/current/UV.tex#L47432) | No separate equation mapping |
+| [eq:finaluv-finite-transfer-contact](../paper/current/UV.tex#L47432) | verified |
 | [eq:OQED-general-contact-difference](../paper/current/UV.tex#L47481) | verified · [Archive, same display](equation-coverage.md#eq-OQED-general-contact-difference) |
 | [eq:OQED-general-contact-flux](../paper/current/UV.tex#L47492) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-general-contact-flux) |
 | [eq:OQED-contact-norm-test](../paper/current/UV.tex#L47517) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-contact-norm-test) |
@@ -954,10 +954,10 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-pole-bookkeeping-family](../paper/current/UV.tex#L48280) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-pole-bookkeeping-family) |
 | [eq:OQED-pole-error-bound](../paper/current/UV.tex#L48299) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-error-bound) |
 | [eq:OQED-aposteriori-Schur](../paper/current/UV.tex#L48326) | verified · [Archive, same display](equation-coverage.md#eq-OQED-aposteriori-Schur) |
-| [eq:OQED-finite-pole-contour-test](../paper/current/UV.tex#L48369) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-contour-test) |
+| [eq:OQED-finite-pole-contour-test](../paper/current/UV.tex#L48369) | verified · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-contour-test) |
 | [eq:OQED-finite-pole-rate-enclosure](../paper/current/UV.tex#L48380) | verified · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-rate-enclosure) |
-| [eq:OQED-common-baseline-contour](../paper/current/UV.tex#L48447) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-common-baseline-contour) |
-| [eq:OQED-complex-pole-margin](../paper/current/UV.tex#L48468) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-complex-pole-margin) |
+| [eq:OQED-common-baseline-contour](../paper/current/UV.tex#L48447) | verified · [Archive, same display](equation-coverage.md#eq-OQED-common-baseline-contour) |
+| [eq:OQED-complex-pole-margin](../paper/current/UV.tex#L48468) | verified · [Archive, same display](equation-coverage.md#eq-OQED-complex-pole-margin) |
 | [eq:OQED-pole-remainder-certificate](../paper/current/UV.tex#L48485) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-remainder-certificate) |
 | [eq:OQED-pole-contour-moment](../paper/current/UV.tex#L48502) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-contour-moment) |
 | [eq:OQED-combined-finite-rate-error](../paper/current/UV.tex#L48530) | verified · [Archive, same display](equation-coverage.md#eq-OQED-combined-finite-rate-error) |
@@ -975,10 +975,10 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:one-line-moment-bound](../paper/current/UV.tex#L49735) | verified · [Archive, revised display](equation-coverage.md#eq-one-line-moment-bound) |
 | [eq:J-endpoint-expansion](../paper/current/UV.tex#L49818) | verified · [Archive, same display](equation-coverage.md#eq-J-endpoint-expansion) |
 | [eq:J-truncation-bound](../paper/current/UV.tex#L49835) | verified · [Archive, same display](equation-coverage.md#eq-J-truncation-bound) |
-| [eq:Ward-radial-tail](../paper/current/UV.tex#L49906) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-radial-tail) |
-| [eq:Ward-finite-cutoff](../paper/current/UV.tex#L49949) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-finite-cutoff) |
-| [eq:Ward-boundary-error](../paper/current/UV.tex#L49959) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-Ward-boundary-error) |
-| [eq:Ward-CM-derivative](../paper/current/UV.tex#L49968) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-Ward-CM-derivative) |
-| [eq:four-dimensional-Poisson-kernel](../paper/current/UV.tex#L50032) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-four-dimensional-Poisson-kernel) |
-| [eq:stable-bubble-coordinate-square](../paper/current/UV.tex#L50074) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-stable-bubble-coordinate-square) |
-| [eq:stable-sixth-difference](../paper/current/UV.tex#L50114) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-stable-sixth-difference) |
+| [eq:Ward-radial-tail](../paper/current/UV.tex#L49906) | verified · [Archive, same display](equation-coverage.md#eq-Ward-radial-tail) |
+| [eq:Ward-finite-cutoff](../paper/current/UV.tex#L49949) | verified · [Archive, revised display](equation-coverage.md#eq-Ward-finite-cutoff) |
+| [eq:Ward-boundary-error](../paper/current/UV.tex#L49959) | verified · [Archive, same display](equation-coverage.md#eq-Ward-boundary-error) |
+| [eq:Ward-CM-derivative](../paper/current/UV.tex#L49968) | verified · [Archive, revised display](equation-coverage.md#eq-Ward-CM-derivative) |
+| [eq:four-dimensional-Poisson-kernel](../paper/current/UV.tex#L50032) | verified · [Archive, same display](equation-coverage.md#eq-four-dimensional-Poisson-kernel) |
+| [eq:stable-bubble-coordinate-square](../paper/current/UV.tex#L50074) | verified · [Archive, revised display](equation-coverage.md#eq-stable-bubble-coordinate-square) |
+| [eq:stable-sixth-difference](../paper/current/UV.tex#L50114) | verified · [Archive, revised display](equation-coverage.md#eq-stable-sixth-difference) |

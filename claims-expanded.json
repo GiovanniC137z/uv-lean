@@ -13680,6 +13680,37 @@
       ]
     },
     {
+      "label": "eq:undressed-source-covariance",
+      "source_line": 11968,
+      "status": "verified",
+      "scope": "On the common spectral core the strongly commuting resolutions and injectivity hypotheses permit the generally unbounded inverse square root. Applying it at both ends restores the original covariance, also after smearing on this plane.",
+      "lean": [
+        "UV.source_spectral_normalized_covariance",
+        "UV.source_spectral_smeared_covariance",
+        "UV.free_source_normalization_actual_spectral_resolutions"
+      ]
+    },
+    {
+      "label": "eq:mixed-source-half-factor",
+      "source_line": 11976,
+      "status": "verified",
+      "scope": "Normalizing one external endpoint leaves the square root of the profile. Ordered amputation on the same common spectral domain removes the free covariance.",
+      "lean": [
+        "UV.source_spectral_mixed_covariance",
+        "UV.source_spectral_mixed_amputation"
+      ]
+    },
+    {
+      "label": "eq:internal-damping-cancellation",
+      "source_line": 12043,
+      "status": "verified",
+      "scope": "Two inverse square roots cancel the nonzero line multiplier at the same momentum. The finite-mode field change also transports the action, source and Jacobian.",
+      "lean": [
+        "UV.fieldDamping_endpoint_cancellation",
+        "UV.pure_field_redefinition_cancellation"
+      ]
+    },
+    {
       "label": "eq:update-mixed-functional",
       "source_line": 12186,
       "status": "verified",
@@ -14122,6 +14153,17 @@
       ]
     },
     {
+      "label": "eq:character-integral-majorant",
+      "source_line": 12779,
+      "status": "verified",
+      "scope": "On the fixed plane the two integrable character majorants bound the quotient norm integral by their sum. The Bochner integral is reconstructed using both projectors.",
+      "lean": [
+        "UV.Carrier.quotient_character_majorant_integrable",
+        "UV.Carrier.quotient_character_integral_norm_bound",
+        "UV.Carrier.quotient_projector_integral_reconstruction"
+      ]
+    },
+    {
       "label": "eq:extended-inverse-moment",
       "source_line": 12944,
       "status": "verified",
@@ -14534,6 +14576,18 @@
       ]
     },
     {
+      "label": "eq:residual-Gram-matrix",
+      "source_line": 13918,
+      "status": "verified",
+      "scope": "The signed residual weights give exactly the scalar and four-coordinate quadratic forms of the displayed Gram matrix. Positive definiteness yields the affine coercivity and the graph bound even when individual residuals have mixed signs.",
+      "lean": [
+        "UV.residualGram_scalar_identity",
+        "UV.residualGram_four_coordinate_identity",
+        "UV.matrix_residual_affine_coercivity",
+        "UV.residual_coercivity_graph"
+      ]
+    },
+    {
       "label": "eq:residual-coercive-bound",
       "source_line": 13955,
       "status": "verified",
@@ -14577,6 +14631,32 @@
       ]
     },
     {
+      "label": "eq:nilpotence",
+      "source_line": 14300,
+      "status": "verified",
+      "scope": "The graded Jacobi identity and odd Leibniz rule give the displayed cancellation on the gauge connection, together with nilpotence on the ghost, matter and doublet generators. Extension to the completion uses the documented continuity hypotheses.",
+      "lean": [
+        "UV.graded_lie_odd_jacobi",
+        "UV.graded_lie_ghost_nilpotence",
+        "UV.graded_lie_connection_nilpotence",
+        "UV.graded_lie_covariant_nilpotence_display",
+        "UV.graded_lie_matter_nilpotence",
+        "UV.brst_doublet_nilpotent",
+        "UV.brst_generator_nilpotence_extends_to_completion"
+      ]
+    },
+    {
+      "label": "eq:kernel-inert",
+      "source_line": 14310,
+      "status": "verified",
+      "scope": "Under the quantum variation the background alone is fixed. Both the BRST coefficient and the directional derivative of the admitted background kernel vanish. This imposes no invariance on a separately chosen interaction.",
+      "lean": [
+        "UV.background_functional_BRST_inert",
+        "UV.background_kernel_BRST_coefficient_zero",
+        "UV.background_kernel_directional_derivative_zero"
+      ]
+    },
+    {
       "label": "eq:dressed-WTI",
       "source_line": 14338,
       "status": "definition_or_hypothesis",
@@ -14610,6 +14690,222 @@
       ],
       "proof_project": "root",
       "archive_section_sha256": "ded3a0b66bc6d8d82642b094a1a9e1572d57ece2754ae671b4d88d2db498d374"
+    },
+    {
+      "label": "eq:hyper-gauge-expansion",
+      "source_line": 14422,
+      "status": "verified",
+      "scope": "The ordered gauge-fermion density follows by odd differentiation with inert even H, invariant parameter and auxiliary doublet. The antighost term carries the negative sign. The integration domain is the admitted common domain.",
+      "lean": [
+        "UV.hyper_gauge_fermion_expansion"
+      ]
+    },
+    {
+      "label": "eq:ghost-ordering",
+      "source_line": 14437,
+      "status": "verified",
+      "scope": "The two-sided inverses on the common domain put the inverse ghost operator to the left of the profile. There is no commutativity premise.",
+      "lean": [
+        "UV.ordered_ghost_inverse"
+      ]
+    },
+    {
+      "label": "eq:bv-action",
+      "source_line": 14613,
+      "status": "verified",
+      "scope": "For the stated closed algebra the signed antifield coupling produces an even BRST-invariant action and the prescribed antifield derivative on the invariant domain.",
+      "lean": [
+        "UV.continuum_bv_action_brst_invariant",
+        "UV.continuum_bv_action_even",
+        "UV.bvMasterAction_antifield_derivative"
+      ]
+    },
+    {
+      "label": "eq:physical-source-derivative-parity",
+      "source_line": 14784,
+      "status": "verified",
+      "scope": "With source-first ordering, the generator variations, expectation and logarithm yield the connected derivative factor i^(1−n) times the inverse nth source power. Both parities of the normalized carrier generator are retained.",
+      "lean": [
+        "UV.physical_ordered_connected_derivatives_from_generators",
+        "UV.actual_ordered_exponential_insertions",
+        "UV.actual_ordered_partition_insertions",
+        "UV.source_first_insertion_reordering",
+        "UV.source_first_odd_coordinate_sign",
+        "UV.oqft_source_inverse_power",
+        "UV.carrier_generator_even_power",
+        "UV.carrier_generator_odd_power"
+      ]
+    },
+    {
+      "label": "eq:effective-character-reconstruction",
+      "source_line": 14871,
+      "status": "verified",
+      "scope": "Two projected effective actions reconstruct one complete formal action by the quotient projectors. The opposite evolution character is retained, without a fixed parity assumption on loop corrections.",
+      "lean": [
+        "UV.Carrier.quotient_character_reconstruction",
+        "UV.completed_graph_conditional_slavnov_taylor"
+      ]
+    },
+    {
+      "label": "eq:ST-master",
+      "source_line": 14902,
+      "status": "verified",
+      "scope": "On the anomaly-free invariant domain with the admitted expectation, logarithm and Legendre transform, the half master bracket vanishes. The proof is conditional on the completed action and domain hypotheses.",
+      "lean": [
+        "UV.conditional_continuum_slavnov_taylor",
+        "UV.conditional_formal_continuum_ST",
+        "UV.completed_graph_conditional_slavnov_taylor"
+      ]
+    },
+    {
+      "label": "eq:Z-W-identity",
+      "source_line": 14932,
+      "status": "verified",
+      "scope": "The BRST-invariant exponent and expectation give the partition coefficient identity. The admissible logarithm transports it to the connected functional with the stated left derivative convention.",
+      "lean": [
+        "UV.brst_partition_coefficient_ward",
+        "UV.admitted_continuum_connected_ward"
+      ]
+    },
+    {
+      "label": "eq:regulated-ST-breaking",
+      "source_line": 14963,
+      "status": "verified",
+      "scope": "Differentiating the regulated exponential and its chosen local logarithm produces the negative regulator insertion. The ordinary weak Legendre transform produces the positive insertion in the half master bracket on the same domain.",
+      "lean": [
+        "UV.completed_graded_exponential_derivative",
+        "UV.regulated_partition_insertion",
+        "UV.local_body_log_derivative_nilpotent",
+        "UV.regulated_connected_ST_insertion",
+        "UV.weak_continuum_legendre_master_value",
+        "UV.continuum_regulated_ST_from_partition"
+      ]
+    },
+    {
+      "label": "eq:carrier-ST",
+      "source_line": 14989,
+      "status": "verified",
+      "scope": "The two complete character master equations combine with their central projectors to give the plane-wise carrier identity under the common completion hypotheses.",
+      "lean": [
+        "UV.paired_formal_master_zero",
+        "UV.completed_graph_conditional_slavnov_taylor"
+      ]
+    },
+    {
+      "label": "eq:reduced-ST",
+      "source_line": 15012,
+      "status": "verified",
+      "scope": "The antighost antifield term contributes the positive multiplier times the left antighost derivative. The multiplier antifield term vanishes, leaving the minimal half bracket and the integrated nonminimal term.",
+      "lean": [
+        "UV.nonminimal_antighost_bracket_density",
+        "UV.nonminimal_multiplier_bracket_density",
+        "UV.nonminimal_integral_antifield_derivative",
+        "UV.continuum_nonminimal_half_master"
+      ]
+    },
+    {
+      "label": "eq:loop-ST",
+      "source_line": 15027,
+      "status": "verified",
+      "scope": "Coefficient extraction in the weak variational bracket gives the formal loop convolution. Separating the two tree terms leaves the negative half sum over strictly lower positive orders.",
+      "lean": [
+        "UV.CompletedContinuumSTModel.loop_convolution",
+        "UV.weakFormalRegularBracket_coeff",
+        "UV.formal_loop_slavnov_taylor"
+      ]
+    },
+    {
+      "label": "eq:background-Ward",
+      "source_line": 15058,
+      "status": "verified",
+      "scope": "The ordered source pairing, exponent and admitted measure, domain, logarithm and Legendre map give the background Ward identity under the specified covariance hypotheses.",
+      "lean": [
+        "UV.background_ordered_dual_pairing",
+        "UV.background_continuum_species_pairing",
+        "UV.background_continuum_exponent_invariant",
+        "UV.background_continuum_functional_ward"
+      ]
+    },
+    {
+      "label": "eq:Nielsen",
+      "source_line": 15112,
+      "status": "verified",
+      "scope": "Given the extended Slavnov–Taylor identity and the common variational domain, odd differentiation of the canonical half bracket at zero partner yields the stated Nielsen identity and sign.",
+      "lean": [
+        "UV.continuum_nielsen_from_extended_ST",
+        "UV.continuum_odd_derivative_canonical_master",
+        "UV.nielsen_identity_from_extended_ST"
+      ]
+    },
+    {
+      "label": "eq:carrier-Nielsen",
+      "source_line": 15129,
+      "status": "verified",
+      "scope": "The graded character Nielsen equations reconstruct the full parameter derivative with both central idempotents and their respective projected insertions.",
+      "lean": [
+        "UV.continuum_nielsen_from_extended_ST",
+        "UV.graded_carrier_nielsen_reconstruction",
+        "UV.carrier_nielsen_reconstruction"
+      ]
+    },
+    {
+      "label": "eq:meromorphic-counterexample",
+      "source_line": 15197,
+      "status": "verified",
+      "scope": "The positive geometric heat law on this copy has a gap, yet its Laplace sum on the convergence domain is 1/(2 exp z − 1). The meromorphic continuation has a pole, so the gap supplies no entire continuation.",
+      "lean": [
+        "UV.gappedGeometric_counterexample",
+        "UV.gappedGeometricComplexLaplace_exact",
+        "UV.gappedGeometricLaplace_gap_bound"
+      ]
+    },
+    {
+      "label": "eq:heat-continuation",
+      "source_line": 15234,
+      "status": "verified",
+      "scope": "At positive vectorial height the quotient heat function transports the exponential in both characters. The norm is exp(t s), independent of orientation and height, and grows without bound for positive time along timelike s.",
+      "lean": [
+        "UV.heat_exponential_directed_transport",
+        "UV.heat_exponential_timelike_norm",
+        "UV.directed_heat_timelike_norm",
+        "UV.heat_exponential_timelike_growth",
+        "UV.directed_heat_timelike_growth",
+        "UV.SectorPlane.Plane.heat_channel",
+        "UV.SectorPlane.Plane.pole_denominator_literal"
+      ]
+    },
+    {
+      "label": "eq:complex-Cauchy-budget",
+      "source_line": 15287,
+      "status": "verified",
+      "scope": "On an admitted complex polydisc with an integrable common majorant the ordered mixed derivatives pass through the graph integral and obey the multi-index factorial and product-of-radii bound.",
+      "lean": [
+        "UV.graph_mixed_cauchy_budget",
+        "UV.graph_orderedMixedDeriv_commutes"
+      ]
+    },
+    {
+      "label": "eq:heat-time-covariance",
+      "source_line": 15462,
+      "status": "verified",
+      "scope": "For positive heat time and frequency the normalized coordinate Fourier covariance equals the real even integral. Its smoothness and two-time violation of reflection positivity are proved.",
+      "lean": [
+        "UV.heatTimeFourierCovariance_eq_real",
+        "UV.heatTimeFourierCovariance_smooth_OS_violation"
+      ]
+    },
+    {
+      "label": "eq:OS-negative-determinant",
+      "source_line": 15486,
+      "status": "verified",
+      "scope": "The fourth-order cosine error controls both covariance and determinant remainders. The negative quadratic term gives a strictly negative Hankel determinant at sufficiently small positive separation.",
+      "lean": [
+        "UV.cos_quadratic_global_remainder",
+        "UV.heatTimeCovariance_quartic_bound",
+        "UV.heatTimeCovariance_quartic_expansion",
+        "UV.heatTimeHankelDeterminant_quartic_expansion",
+        "UV.heatTimeCovariance_negative_hankel"
+      ]
     },
     {
       "label": "eq:spectral-obstruction",
@@ -16528,6 +16824,231 @@
       ]
     },
     {
+      "label": "eq:two-line-bubble",
+      "source_line": 44649,
+      "status": "verified",
+      "scope": "For positive scale and mass the literal two-profile integrand has the nonnegative Tonelli representation. Under finiteness it gives the ordinary parameter formula. The proof uses two independent heat variables and the fixed-carrier routing.",
+      "lean": [
+        "UV.two_line_source_parameters_tonelli",
+        "UV.scalarMeasureBubbleExtended_parameters",
+        "UV.scalarMeasureBubble_parameters_of_integrable",
+        "UV.scaledPositiveHeatLaw_laplace"
+      ]
+    },
+    {
+      "label": "eq:two-line-parameters",
+      "source_line": 44671,
+      "status": "verified",
+      "scope": "For positive scale and mass the nonnegative two-line integral equals the independent heat and Schwinger parameter integral, including the scale squared and 1/(16π²). Tonelli allows infinite values. The ordinary integral identity uses integrability.",
+      "lean": [
+        "UV.scalarMeasureBubbleExtended_parameters",
+        "UV.scalarMeasureBubble_parameters_of_integrable",
+        "UV.scaledPositiveHeatLaw_laplace",
+        "UV.two_line_source_parameters_tonelli"
+      ]
+    },
+    {
+      "label": "eq:scalar-benchmark-Dyson-reconstruction",
+      "source_line": 44717,
+      "status": "verified",
+      "scope": "For a reflected scalar benchmark pair the projector reconstruction gives the directed amplitude. The opposite Dyson signs multiply that pair by the directed imaginary unit. Reflection is a premise here.",
+      "lean": [
+        "UV.scalar_benchmark_reflected_reconstruction",
+        "UV.scalar_benchmark_Dyson_parities",
+        "UV.scalar_benchmark_tree_Dyson"
+      ]
+    },
+    {
+      "label": "eq:gaussian-W",
+      "source_line": 44750,
+      "status": "verified",
+      "scope": "With positive width and mass the Gaussian bubble reduces to the x-dependent lower width and the exponential dW/W tail, with its finite normalization and tail integrability.",
+      "lean": [
+        "UV.gaussian_bubble_width_representation",
+        "UV.gaussian_width_kernel_cutoff",
+        "UV.gaussian_width_tail_integrable",
+        "UV.gaussian_width_kernel_tail",
+        "UV.gaussian_bubble_W"
+      ]
+    },
+    {
+      "label": "eq:Gaussian-directed-channel",
+      "source_line": 44763,
+      "status": "verified",
+      "scope": "The channel is built from the plane’s actual displaced invariant. Applying the transported principal E₁ to the scaled gap gives the directed embedding of the complex value. The pole displacement has the stated length and normalized direction.",
+      "lean": [
+        "UV.SectorPlane.Plane.epsilonVector_norm",
+        "UV.SectorPlane.Plane.epsilonVector_direction",
+        "UV.SectorPlane.Plane.pole_denominator_literal",
+        "UV.SectorPlane.Plane.channel_exact",
+        "UV.SectorPlane.Plane.gaussian_channel",
+        "UV.gaussian_directed_E1_eq_continuation"
+      ]
+    },
+    {
+      "label": "eq:Gaussian-directed-boundary-and-coefficient",
+      "source_line": 44779,
+      "status": "verified",
+      "scope": "For positive width and mass and either signed orientation the principal E₁ integral is transported before the regulator limit. Its two character limits and extracted coefficient agree with the continued rim for every real invariant.",
+      "lean": [
+        "UV.integral_directedEmbedding",
+        "UV.gaussian_directed_E1_eq_continuation",
+        "UV.gaussian_bubble_rim_tendsto_all_real",
+        "UV.gaussian_directed_E1_boundary_all_real",
+        "UV.gaussian_directed_E1_boundary_coefficient_all_real",
+        "UV.SectorPlane.Plane.gaussian_channel"
+      ]
+    },
+    {
+      "label": "eq:gaussian-E1",
+      "source_line": 44789,
+      "status": "verified",
+      "scope": "The Euclidean-matched massive Gaussian continuation on the slit plane is the principal E₁ parameter integral. The proof includes compact majorants and local uniformity.",
+      "lean": [
+        "UV.complexExponentialIntegral_holomorphic",
+        "UV.complexExponentialIntegral_positive_half_plane",
+        "UV.gaussian_E1_pointwise",
+        "UV.gaussian_E1_integrable",
+        "UV.gaussian_bubble_E1",
+        "UV.gaussian_E1_compact_majorant",
+        "UV.gaussian_E1_locally_uniform"
+      ]
+    },
+    {
+      "label": "eq:gaussian-disc",
+      "source_line": 44833,
+      "status": "verified",
+      "scope": "The two signed Gaussian rims give the coefficient and directed jumps with the positive phase-space factor above threshold and zero at and below threshold. The sign follows the selected orientation.",
+      "lean": [
+        "UV.standard_bubble_upper_boundary_im",
+        "UV.standardBubbleUpperBoundary_im_subthreshold",
+        "UV.gaussian_bubble_coefficient_jump_all_real",
+        "UV.gaussian_bubble_jump_tendsto_all_real",
+        "UV.gaussian_directed_E1_jump_tendsto_all_real",
+        "UV.gaussian_bubble_directed_discontinuity"
+      ]
+    },
+    {
+      "label": "eq:Gaussian-directed-absorptive-coefficient",
+      "source_line": 44841,
+      "status": "verified",
+      "scope": "Division by twice the signed imaginary unit in each representation yields the same real absorptive coefficient, including its threshold value.",
+      "lean": [
+        "UV.gaussian_bubble_coefficient_absorptive_all_real",
+        "UV.gaussian_bubble_directed_absorptive_all_real",
+        "UV.gaussian_directed_E1_jump_tendsto_all_real"
+      ]
+    },
+    {
+      "label": "eq:two-body-phase-space",
+      "source_line": 44859,
+      "status": "verified",
+      "scope": "Resolving the spatial delta and pushing the positive on-shell product forward by the total energy gives β/(8π) in the open future physical channel. The spatial rotation and observer transformations preserve the density. The on-shell energies are intrinsic.",
+      "lean": [
+        "UV.twoBody_transverse_energy_substitution",
+        "UV.twoBodyAxialEnergy_threshold_iff",
+        "UV.nonnegative_radial_norm_sq_two",
+        "UV.twoBodyAxialEnergyMeasure_density",
+        "UV.twoBodyEnergyMeasure_orthogonal",
+        "UV.twoBodyEnergyMeasure_density",
+        "UV.two_body_phase_space_density",
+        "UV.twoBodyPhaseDensity_bounds",
+        "UV.twoBodyFourMomentum_invariant",
+        "UV.observer_two_body_phase_density_eq",
+        "UV.observer_two_body_phase_space_measure"
+      ]
+    },
+    {
+      "label": "eq:oriented-one-particle-measure",
+      "source_line": 44869,
+      "status": "verified",
+      "scope": "For the positive mass-shell measure after spatial delta resolution, the ordered pair pushforward under either orientation has the same normalized β density on the selected physical sheet and is zero outside it. The selector acts on the routed energy, with intrinsic positive one-particle energies.",
+      "lean": [
+        "UV.orientedTwoBodyEnergyMeasure_actual_pushforward",
+        "UV.orientedTwoBodyPhaseDensity_eq",
+        "UV.orientedTwoBodyEnergyMeasure_density",
+        "UV.oriented_two_body_phase_space_density"
+      ]
+    },
+    {
+      "label": "eq:normalized-bubble",
+      "source_line": 44919,
+      "status": "verified",
+      "scope": "The two equal finite line normalizations produce exp(−2tm²) and the subtraction removes exactly the zero-invariant value. This is the normalized comparison amplitude.",
+      "lean": [
+        "UV.gaussian_bubble_finite_normalization",
+        "UV.gaussian_normalized_bubble_actual"
+      ]
+    },
+    {
+      "label": "eq:subtracted-standard-bubble",
+      "source_line": 44927,
+      "status": "verified",
+      "scope": "The parameter logarithm with the branch continued from below threshold defines a holomorphic subtracted comparison bubble on the slit plane.",
+      "lean": [
+        "UV.standardBubble_holomorphic",
+        "UV.gaussian_entire_bubble_remainder"
+      ]
+    },
+    {
+      "label": "eq:bubble-entire-decomposition",
+      "source_line": 44937,
+      "status": "verified",
+      "scope": "Uniqueness of the matched continuation identifies the normalized subtracted bubble with the ordinary comparison bubble plus the entire remainder.",
+      "lean": [
+        "UV.gaussian_entire_bubble_remainder",
+        "UV.gaussian_normalized_continuation_unique"
+      ]
+    },
+    {
+      "label": "eq:entire-bubble-remainder",
+      "source_line": 44945,
+      "status": "verified",
+      "scope": "The finite proper-time expression up to the x-dependent lower width represents the entire remainder, which vanishes at zero and is real on the real axis.",
+      "lean": [
+        "UV.gaussian_remainder_proper_representation",
+        "UV.gaussian_remainder_entire",
+        "UV.gaussian_remainder_zero",
+        "UV.gaussian_remainder_real"
+      ]
+    },
+    {
+      "label": "eq:entire-remainder-bound",
+      "source_line": 44951,
+      "status": "verified",
+      "scope": "The remainder norm is bounded by 3t|s| exp(t|s|)/(64π²), implying convergence on compact sets as t decreases to zero.",
+      "lean": [
+        "UV.gaussian_remainder_norm_bound",
+        "UV.gaussian_normalized_bubble_compact_limit"
+      ]
+    },
+    {
+      "label": "eq:normalized-bubble-directed-transport",
+      "source_line": 44998,
+      "status": "verified",
+      "scope": "Both the logarithmic integral and the two nested remainder integrals transport to the reflected character pair. The entire real remainder has zero jump at the boundary.",
+      "lean": [
+        "UV.standard_directed_bubble_coefficient",
+        "UV.standard_directed_bubble_log_ratio",
+        "UV.gaussian_directed_remainder_coefficient",
+        "UV.normalized_bubble_directed_transport",
+        "UV.gaussian_directed_remainder_real",
+        "UV.gaussian_directed_remainder_boundary",
+        "UV.gaussian_directed_remainder_zero_jump"
+      ]
+    },
+    {
+      "label": "eq:Gaussian-remainder-growth-lower",
+      "source_line": 45026,
+      "status": "verified",
+      "scope": "At positive mass and width the positive real ray gives the stated exponential lower bound for the negative remainder and rules out a polynomial bound even after adding a polynomial.",
+      "lean": [
+        "UV.gaussian_remainder_growth_lower",
+        "UV.gaussian_remainder_add_polynomial_not_bounded",
+        "UV.gaussian_upper_boundary_add_polynomial_not_bounded"
+      ]
+    },
+    {
       "label": "eq:gaussian-zero",
       "source_line": 45071,
       "status": "verified",
@@ -16553,6 +17074,145 @@
         "UV.exponentialIntegral_two_decimal",
         "UV.gaussianBubble_zero_decimal",
         "UV.gaussianBubble_independent_proper_time_decimal"
+      ]
+    },
+    {
+      "label": "eq:stable-covariance-long-tail",
+      "source_line": 45115,
+      "status": "verified",
+      "scope": "For positive scale and mass the inverse Fourier covariance has the printed |x|⁻⁵ coefficient with an absolute error bounded by a constant times |x|⁻⁶. The squared-tail residual has finite sixth moment.",
+      "lean": [
+        "UV.stableCoordinateCovariance_exact_tail",
+        "UV.stable_bubble_nonanalytic",
+        "UV.revised_stable_coordinate_covariance_tail",
+        "UV.revised_stable_square_tail_residual_sixth_moment"
+      ]
+    },
+    {
+      "label": "eq:stable-bubble-leading-log",
+      "source_line": 45125,
+      "status": "verified",
+      "scope": "For positive damping and mass the axis bubble has the stated second and fourth Taylor coefficients and negative sixth-order logarithm, with coefficient a²/(8192π²m⁴) and an O(h⁶) remainder.",
+      "lean": [
+        "UV.revised_stable_square_tail_residual_sixth_moment",
+        "UV.stable_annular_sixth_log",
+        "UV.stable_covariance_cosine_leading_log",
+        "UV.stableAxisBubble_leading_log_bound",
+        "UV.stableAxisBubble_exact_leading_log"
+      ]
+    },
+    {
+      "label": "eq:exact-directed-Feynman-combination",
+      "source_line": 45180,
+      "status": "verified",
+      "scope": "The two common-height line inverses multiply to the integral of the squared shifted inverse in the literal quotient. Integrability on (0,1] follows from nonvanishing at positive height. The fixed unit is the pole direction of this plane.",
+      "lean": [
+        "UV.exact_finite_regulator_feynman_combination",
+        "UV.feynman_parameter_identity",
+        "UV.feynman_same_imaginary_segment",
+        "UV.SectorPlane.Plane.directed_feynman",
+        "UV.SectorPlane.Plane.epsilonVector_direction",
+        "UV.SectorPlane.Plane.pole_denominator_literal",
+        "UV.SectorPlane.directed_integrable"
+      ]
+    },
+    {
+      "label": "eq:channel-directed-effective-denominator",
+      "source_line": 45197,
+      "status": "verified",
+      "scope": "In the quotient carrier the continued invariant gives the negative x(1−x)-weighted displacement. At positive height this denominator differs from the common linewise prescription at every x in the closed parameter interval. No boundary identification is assumed.",
+      "lean": [
+        "UV.SectorPlane.Plane.channel_exact",
+        "UV.SectorPlane.Plane.channel_distinct",
+        "UV.SectorPlane.Plane.pole_denominator_literal",
+        "UV.SectorPlane.Plane.directed_feynman"
+      ]
+    },
+    {
+      "label": "eq:running-signs-after-parameter-shift",
+      "source_line": 45214,
+      "status": "verified",
+      "scope": "After translating the axial momentum both signs retain their shifted real arguments. The unit-vector identities hold off the two zero axial components, with each running unit obtained by normalizing its aligned vector.",
+      "lean": [
+        "UV.running_signs_after_parameter_shift",
+        "UV.SectorPlane.Plane.running_pair_shift",
+        "UV.SectorPlane.Plane.running_unit_from_aligned"
+      ]
+    },
+    {
+      "label": "eq:effective-model",
+      "source_line": 45230,
+      "status": "verified",
+      "scope": "For the explicit stable-half single-block model at positive scale and mass, spatial radial reduction and Schwinger integration reproduce the Euclidean integral. The analytic block restricts to that same value at the negative Euclidean invariant.",
+      "lean": [
+        "UV.effectiveBlockJoint_integrable",
+        "UV.effectiveBlock_spatial_schwinger",
+        "UV.effectiveBlockEuclidean_J",
+        "UV.SectorPlane.Effective.euclidean"
+      ]
+    },
+    {
+      "label": "eq:J-radial",
+      "source_line": 45241,
+      "status": "verified",
+      "scope": "At positive linear damping the radial integral converges even at zero quadratic damping. The two integrand conventions used in the endpoint and Schwinger formulas agree for every pair of parameters.",
+      "lean": [
+        "UV.effectiveRadialJ_integrable",
+        "UV.SectorPlane.Effective.same_radial",
+        "UV.radialEndpointIntegral_erfc"
+      ]
+    },
+    {
+      "label": "eq:effective-J",
+      "source_line": 45253,
+      "status": "verified",
+      "scope": "For positive mass and linear damping the joint radial and Schwinger integral is integrable. Fubini gives the proper-time formula for the effective single block with the 1/(8π²) factor.",
+      "lean": [
+        "UV.effectiveBlockJoint_integrable",
+        "UV.effectiveBlockRadial_schwinger",
+        "UV.effectiveBlock_spatial_schwinger",
+        "UV.effectiveBlockEuclidean_J",
+        "UV.SectorPlane.Effective.same_radial",
+        "UV.SectorPlane.Effective.euclidean"
+      ]
+    },
+    {
+      "label": "eq:effective-directed-J",
+      "source_line": 45265,
+      "status": "verified",
+      "scope": "For positive mass and damping, positivity of the real gap on [0,1] is equivalent to Re z < 4m². An integrable envelope yields joint absolute convergence, transport through both character integrals, holomorphy on this half-plane and agreement with the Euclidean single block. No extension past the direct domain is inferred.",
+      "lean": [
+        "UV.SectorPlane.Effective.domain",
+        "UV.SectorPlane.Effective.estimate",
+        "UV.SectorPlane.Effective.envelope_integrable",
+        "UV.SectorPlane.Effective.absolute",
+        "UV.SectorPlane.Effective.transport",
+        "UV.SectorPlane.Effective.holomorphic",
+        "UV.SectorPlane.Effective.euclidean"
+      ]
+    },
+    {
+      "label": "eq:J-closed",
+      "source_line": 45285,
+      "status": "verified",
+      "scope": "The half-line Gaussian moments and their integration-by-parts recurrence give the stated erfc expression for positive quadratic and linear damping.",
+      "lean": [
+        "UV.radialLinearGaussianMoment_zero_erfc",
+        "UV.radialLinearGaussianMoment_first",
+        "UV.radialLinearGaussianMoment_recurrence",
+        "UV.radialEndpointIntegral_erfc",
+        "UV.SectorPlane.Effective.same_radial"
+      ]
+    },
+    {
+      "label": "eq:J-limits",
+      "source_line": 45298,
+      "status": "verified",
+      "scope": "The two positive-axis endpoint integrals are 1/(2u²) and 6/a⁴. The latter is also the limit as the quadratic coefficient decreases to zero.",
+      "lean": [
+        "UV.effectiveRadialJ_zero_linear",
+        "UV.effectiveRadialJ_zero_quadratic",
+        "UV.effectiveRadialJ_tendsto_zero_quadratic"
       ]
     },
     {
@@ -16612,6 +17272,190 @@
         "UV.SectorPlane.compact_momentum_moving_test_limit",
         "UV.SectorPlane.compact_momentum_multiplier_limit",
         "UV.SectorPlane.compact_momentum_boundary_order_two"
+      ]
+    },
+    {
+      "label": "eq:massive-directed-gauge-coefficient",
+      "source_line": 45399,
+      "status": "verified",
+      "scope": "At positive height and nonzero mass the quotient tensor on two unit slots splits exactly into the physical and gauge pole terms for all real gauge parameters, including the coincident-pole case. This is the quadratic coefficient only.",
+      "lean": [
+        "UV.SectorPlane.Plane.pole_inverse_law",
+        "UV.SectorPlane.Plane.pole_difference",
+        "UV.SectorPlane.Plane.massive_tensor"
+      ]
+    },
+    {
+      "label": "eq:physical-directed-Dirac-line",
+      "source_line": 45418,
+      "status": "verified",
+      "scope": "For nonzero real axial momentum the entrywise numerator times the scalar line gives the directed spinor coefficient with its normalized running sign and reflected second character. The Lorentzian Clifford calculation retains the finite pole factor.",
+      "lean": [
+        "UV.SectorPlane.Plane.running_unit_from_aligned",
+        "UV.SectorPlane.lorentz_shell",
+        "UV.SectorPlane.Plane.spinor_entry",
+        "UV.SectorPlane.Plane.finite_spinor_check"
+      ]
+    },
+    {
+      "label": "eq:Dirac-finite-boundary-check",
+      "source_line": 45427,
+      "status": "verified",
+      "scope": "The Lorentzian Clifford relations give the regulated product for the actual pole coefficient on the plane. The scalar factor differs from one at every positive height, including on shell.",
+      "lean": [
+        "UV.diagonalCliffordSlash_square",
+        "UV.diagonalCliffordSlash_mass_product",
+        "UV.lorentzClifford_invariant",
+        "UV.dirac_finite_boundary_check",
+        "UV.dirac_regulated_scalar_factor_ne_one",
+        "UV.SectorPlane.Plane.finite_spinor_check",
+        "UV.SectorPlane.lorentz_shell"
+      ]
+    },
+    {
+      "label": "eq:QED-conventions",
+      "source_line": 45455,
+      "status": "verified",
+      "scope": "The Hermitian Euclidean generators satisfy the Clifford relations. The printed symbol is the two-sided inverse for positive mass and, off zero momentum, for zero mass. The local bare vertex satisfies the free Ward identity.",
+      "lean": [
+        "UV.euclideanGamma_clifford",
+        "UV.euclideanGamma_isHermitian",
+        "UV.freeDiracSymbol_mul_propagator",
+        "UV.freeDiracPropagator_mul_symbol",
+        "UV.freeDiracSymbol_mul_propagator_off_zero",
+        "UV.freeDiracPropagator_mul_symbol_off_zero",
+        "UV.SectorPlane.RadialWard.local_ward"
+      ]
+    },
+    {
+      "label": "eq:bare-QED-loop",
+      "source_line": 45464,
+      "status": "verified",
+      "scope": "The normalized trace integral with two bare vertices converges absolutely componentwise under the squared-profile hypothesis. The general obstruction includes continuity in real external momentum.",
+      "lean": [
+        "UV.bareWardPolarization_eq_integral",
+        "UV.bareWardPolarizationIntegrand_integrable_of_square",
+        "UV.qed_general_obstruction"
+      ]
+    },
+    {
+      "label": "eq:Ward-remainder",
+      "source_line": 45506,
+      "status": "verified",
+      "scope": "Almost-everywhere Clifford contraction and the common-ball translation give the printed difference of shifted profiles, with the boundary error removed under the integrability hypotheses, including nonnegative mass.",
+      "lean": [
+        "UV.bare_ward_tensor_contraction_ae",
+        "UV.laplace_bare_ward_remainder_integrable_nonnegative_mass",
+        "UV.laplace_bare_ward_weighted_cutoff_integrable_nonnegative_mass",
+        "UV.ward_common_cutoff_nonnegative_mass",
+        "UV.ward_common_cutoff_polarization_nonnegative_mass"
+      ]
+    },
+    {
+      "label": "eq:QED-Ltwo-condition",
+      "source_line": 45516,
+      "status": "verified",
+      "scope": "The displayed finiteness criterion is equivalent to componentwise absolute integrability of the bare trace tensor without the external charge factor, for a finite positive heat law and nonnegative mass. The reverse direction uses just one fixed transfer. Finiteness itself depends on the chosen profile.",
+      "lean": [
+        "UV.bareWardTensor_integrable_of_square",
+        "UV.wardLaplaceKernel_square_integrable_of_tensor",
+        "UV.qed_square_integrable_iff_convolution_moment"
+      ]
+    },
+    {
+      "label": "eq:general-Ward-obstruction",
+      "source_line": 45529,
+      "status": "verified",
+      "scope": "For a nonzero finite positive Laplace law and finite squared-profile integral the zero tensor is isotropic with the printed coefficient. The small-momentum contraction has the little-o remainder. Strict positivity requires nonzero charge.",
+      "lean": [
+        "UV.qed_general_obstruction",
+        "UV.bareWardPolarization_zero",
+        "UV.bareWardPolarization_small_momentum",
+        "UV.qedKappa_pos",
+        "UV.qedKappa_massless"
+      ]
+    },
+    {
+      "label": "eq:QED-convolution-moment",
+      "source_line": 45572,
+      "status": "verified",
+      "scope": "Tonelli yields the two-time convolution formula for nonzero scale, with the singularity at the simultaneous zero times treated in the extended integral. The finite case gives the ordinary formula.",
+      "lean": [
+        "UV.qed_convolution_moment",
+        "UV.qed_square_integrable_iff_convolution_moment",
+        "UV.qed_convolution_moment_real",
+        "UV.qed_convolution_moment_extended"
+      ]
+    },
+    {
+      "label": "eq:general-Ward-obstruction-derivative",
+      "source_line": 45619,
+      "status": "verified",
+      "scope": "Differentiation on positive squared momentum, integrability of the derivative weight and both endpoint limits justify integration by parts with the displayed negative sign.",
+      "lean": [
+        "UV.qedBoundaryWeight_hasDerivAt",
+        "UV.wardLaplaceKernel_deriv_nonpos",
+        "UV.ward_derivative_density_bound",
+        "UV.ward_derivative_density_integrable",
+        "UV.ward_boundary_density_zero",
+        "UV.ward_boundary_density_infty",
+        "UV.ward_derivative_integration_by_parts",
+        "UV.qedKappa_laplace_derivative_formula"
+      ]
+    },
+    {
+      "label": "eq:stable-half-Ward-coefficient",
+      "source_line": 45634,
+      "status": "verified",
+      "scope": "Specializing the exact squared-profile integral and massless coefficient to zero auxiliary mass gives e²/(16π²a²) for the stable-half profile at positive scale.",
+      "lean": [
+        "UV.oqed_qedKappa_massless",
+        "UV.oqed_kernel_square_integral"
+      ]
+    },
+    {
+      "label": "eq:Ward-smallQ",
+      "source_line": 45664,
+      "status": "verified",
+      "scope": "With the stated radial smoothness and common integrable derivative majorant, the odd Taylor estimate gives the cubic remainder. The averaged linear coefficient equals the displayed Fourier-normalized derivative integral.",
+      "lean": [
+        "UV.norm_cubic_odd_taylor_remainder",
+        "UV.wardWeightedRealShift_linear_derivative",
+        "UV.wardLinearRealTerm_laplace_integral",
+        "UV.wardLinearRealTerm_laplace_normalized",
+        "UV.ward_laplace_cubic_remainder_bound",
+        "UV.ward_laplace_smallQ_cubic",
+        "UV.qedKappa_laplace_momentum_derivative",
+        "UV.ward_laplace_smallQ_cubic_integral"
+      ]
+    },
+    {
+      "label": "eq:gaussian-Ward-coefficient",
+      "source_line": 45676,
+      "status": "verified",
+      "scope": "The Gaussian coefficient reduces to the positive radial moment and the displayed E₁ expression with the same Fourier normalization. The massless endpoint is read through the radial integral.",
+      "lean": [
+        "UV.gaussian_Ward_coefficient_momentum",
+        "UV.wardGaussianProfile_kappa_radial",
+        "UV.gaussian_ward_radial_moment_integrable",
+        "UV.gaussian_ward_radial_moment_closed",
+        "UV.gaussian_Ward_coefficient_closed",
+        "UV.gaussian_Ward_coefficient_pos"
+      ]
+    },
+    {
+      "label": "eq:gaussian-Ward-violation",
+      "source_line": 45685,
+      "status": "verified",
+      "scope": "The Gaussian derivative majorant is proved integrable. It supplies the cubic small-transfer estimate and the exact isotropic zero-transfer tensor, with positive coefficient at nonzero charge.",
+      "lean": [
+        "UV.gaussian_shift_third_ray_derivative",
+        "UV.gaussian_ward_prefactor_bound",
+        "UV.gaussianWardCubicMajorant_integrable",
+        "UV.gaussian_ward_third_ray_bound",
+        "UV.gaussian_Ward_smallQ_cubic",
+        "UV.gaussian_Ward_zero_tensor",
+        "UV.gaussian_Ward_violation"
       ]
     },
     {
@@ -16796,6 +17640,18 @@
       ],
       "proof_project": "root",
       "archive_section_sha256": "2e798f2228b9a601531d0dfa3ddd0b5c550c250310b3deb155ed4c8cde3d0e5b"
+    },
+    {
+      "label": "eq:OQED-Abelian-BRST",
+      "source_line": 46084,
+      "status": "verified",
+      "scope": "On a single plane the two opposite source charges and ordered barred ghosts give nilpotence on the generators, invariance of the mass pairing and curvature, and the covariant derivative law. This algebraic check does not construct an interacting completion.",
+      "lean": [
+        "UV.oqed_brst_generator_nilpotence",
+        "UV.oqed_brst_ordered_mass_invariant",
+        "UV.oqed_brst_covariant_derivative",
+        "UV.oqed_brst_curvature"
+      ]
     },
     {
       "label": "eq:OQED-normalized-kernel",
@@ -17012,6 +17868,17 @@
       ]
     },
     {
+      "label": "eq:OQED-spectral-volume-certificate",
+      "source_line": 46718,
+      "status": "verified",
+      "scope": "The verified implication starts with the two displayed uniform estimates. Exponential shell summability then gives absolute graph convergence and a tail bound with multiplicities in the measure. Establishing the estimates for any particular graph is a separate input.",
+      "lean": [
+        "UV.spectralVolume_graph_integrable",
+        "UV.spectralVolume_real_tail_bound",
+        "UV.spectralVolumeSeries_summable"
+      ]
+    },
+    {
       "label": "eq:OQED-kernel-Lp",
       "source_line": 46742,
       "status": "verified",
@@ -17114,6 +17981,40 @@
       ]
     },
     {
+      "label": "eq:uvpeB-ward-tangential",
+      "source_line": 46967,
+      "status": "verified",
+      "scope": "At positive mass the punctured Ward identity, diagonal continuity and differentiability of the positive radial profile give 4e²/(‖k‖²+m²) in every perpendicular unit direction. A pointwise tensor norm bound yields at least quadratic absolute growth over four-balls and a nonintegrable component for nonzero charge.",
+      "lean": [
+        "UV.SectorPlane.RadialWard.tangent_line",
+        "UV.SectorPlane.RadialWard.probe_trace",
+        "UV.SectorPlane.RadialWard.tangent_probe",
+        "UV.SectorPlane.RadialWard.normal_unit",
+        "UV.SectorPlane.RadialWard.tangent_lower",
+        "UV.SectorPlane.RadialWard.growth_of_band",
+        "UV.SectorPlane.RadialWard.tangent_growth"
+      ]
+    },
+    {
+      "label": "eq:uvpeB-ward-cosine",
+      "source_line": 46988,
+      "status": "verified",
+      "scope": "At nonzero endpoints the positive profile gives the exact cosine–cosh formula for any positive reference scale. With bounded eventual logarithmic slope the joint transverse limit at any nonzero transfer forces quadratic absolute growth and a nonintegrable component for nonzero charge. The power family and local Dirac vertex satisfy the required conditions.",
+      "lean": [
+        "UV.SectorPlane.RadialWard.trace_ratio",
+        "UV.SectorPlane.RadialWard.cosine_probe",
+        "UV.SectorPlane.RadialWard.angle_deficit",
+        "UV.SectorPlane.RadialWard.slope_error",
+        "UV.SectorPlane.RadialWard.cosh_error",
+        "UV.SectorPlane.RadialWard.transverse_limit",
+        "UV.SectorPlane.RadialWard.fixed_growth",
+        "UV.SectorPlane.RadialWard.power_slope",
+        "UV.SectorPlane.RadialWard.power_obstruction",
+        "UV.SectorPlane.RadialWard.local_ward",
+        "UV.SectorPlane.RadialWard.local_obstruction"
+      ]
+    },
+    {
       "label": "eq:OQED-contact-Hessian",
       "source_line": 47113,
       "status": "verified",
@@ -17149,6 +18050,23 @@
       "scope": "The normalized integral of the contracted constant-background contact coefficient over a four-ball equals the two stated boundary terms.",
       "lean": [
         "UV.rawContactTrace_ball_exhaustion"
+      ]
+    },
+    {
+      "label": "eq:finaluv-finite-transfer-contact",
+      "source_line": 47201,
+      "status": "verified",
+      "scope": "Given the differentiated Fourier conjugation law, the double commutator and Ward bubble combine on one routing into the printed trace difference. For positive mass and nonzero transfer, the leading coefficient is 4e²a exp(−a u)(‖P‖²−u²) with uniform O(r⁻²) error after division by r. At positive depth and nonzero charge the absolute integral has a cubic lower bound. No change of integration domain or general completion is inferred.",
+      "lean": [
+        "UV.SectorPlane.RadialWard.diagonal_contact",
+        "UV.SectorPlane.RadialWard.combined_identity",
+        "UV.SectorPlane.RadialWard.combined_real",
+        "UV.SectorPlane.RadialWard.second_difference",
+        "UV.SectorPlane.RadialWard.curvature_limit",
+        "UV.SectorPlane.RadialWard.combined_limit",
+        "UV.SectorPlane.RadialWard.Compact.trace_ray",
+        "UV.SectorPlane.RadialWard.Compact.uniform_remainder",
+        "UV.SectorPlane.RadialWard.contact_obstruction"
       ]
     },
     {
@@ -17445,6 +18363,16 @@
       ]
     },
     {
+      "label": "eq:OQED-finite-pole-contour-test",
+      "source_line": 48138,
+      "status": "verified",
+      "scope": "Given the displayed strict margin, holomorphic pencils and the single simple baseline zero, the boundary homotopy stays invertible and the endpoint has one simple root within the specified disk. The margin is an input.",
+      "lean": [
+        "UV.finite_endpoint_homotopy_boundary_nonzero",
+        "UV.oqed_finite_pole_enclosure"
+      ]
+    },
+    {
       "label": "eq:OQED-finite-pole-rate-enclosure",
       "source_line": 48149,
       "status": "verified",
@@ -17453,6 +18381,28 @@
         "UV.finite_pole_rate_enclosure",
         "UV.oqed_finite_pole_enclosure",
         "UV.finite_pole_decay_iff"
+      ]
+    },
+    {
+      "label": "eq:OQED-common-baseline-contour",
+      "source_line": 48216,
+      "status": "verified",
+      "scope": "Given the common-baseline margin, both perturbations generate an invertible boundary throughout the parameter square. The divisor count and simple continuation identify the endpoint roots under the stated domain hypotheses.",
+      "lean": [
+        "UV.common_baseline_boundary_invertible",
+        "UV.common_baseline_count_eq_one",
+        "UV.common_baseline_unique_simple_continuation",
+        "UV.common_baseline_endpoint_identification"
+      ]
+    },
+    {
+      "label": "eq:OQED-complex-pole-margin",
+      "source_line": 48237,
+      "status": "verified",
+      "scope": "The prescribed complex contour margin below one yields a boundary-free parameter disk and a unique holomorphic simple root there under the baseline hypotheses. No bound is inferred from real-axis data.",
+      "lean": [
+        "UV.matrix_pole_holomorphic_family",
+        "UV.matrix_pencil_parameter_boundary_nonzero"
       ]
     },
     {
@@ -17642,6 +18592,89 @@
       ],
       "proof_project": "root",
       "archive_section_sha256": "5188a5ece4b39f4e0c85b6df5225ea68f5e0eb014af97619f868b05d44f37ee6"
+    },
+    {
+      "label": "eq:Ward-radial-tail",
+      "source_line": 49642,
+      "status": "verified",
+      "scope": "Absolute integrability of all bare tensor components implies squared-profile integrability by the angular lower bound. The square substitution gives the displayed radial tail.",
+      "lean": [
+        "UV.wardLaplaceKernel_square_integrable_of_tensor",
+        "UV.qedTail_integrableOn_square_substitution"
+      ]
+    },
+    {
+      "label": "eq:Ward-finite-cutoff",
+      "source_line": 49685,
+      "status": "verified",
+      "scope": "Translating the second term on a finite common ball gives the two shifted-domain integrals with the correct difference sign and Fourier normalization.",
+      "lean": [
+        "UV.ward_ball_translation_integral",
+        "UV.bare_ward_finite_ball_identity",
+        "UV.bare_ward_finite_ball_normalized",
+        "UV.wardLaplace_finite_ball_identity"
+      ]
+    },
+    {
+      "label": "eq:Ward-boundary-error",
+      "source_line": 49695,
+      "status": "verified",
+      "scope": "The symmetric difference of the balls lies in the thin shell used in the estimate. Its volume bound and monotone squared-profile decay force the normalized boundary error to tend to zero.",
+      "lean": [
+        "UV.ward_ball_symmetric_difference_subset_shell",
+        "UV.wardBallShell_volume_bound",
+        "UV.bareWardCutoffTerm_shell_bound",
+        "UV.ward_ball_boundary_error_bound",
+        "UV.nonnegative_antitone_integrable_mul_tendsto_zero",
+        "UV.wardLaplaceKernel_shifted_square_decay",
+        "UV.ward_ball_boundary_error_tendsto_zero",
+        "UV.ward_ball_normalized_boundary_error_tendsto_zero"
+      ]
+    },
+    {
+      "label": "eq:Ward-CM-derivative",
+      "source_line": 49704,
+      "status": "verified",
+      "scope": "At positive squared momentum, differentiation of the Laplace transform yields the heat-time integral and the explicit (2/e) times half-argument bound.",
+      "lean": [
+        "UV.ward_sharp_exp_half_bound",
+        "UV.nonnegative_laplace_hasDerivAt",
+        "UV.wardLaplaceKernel_hasDerivAt",
+        "UV.wardLaplaceKernel_scaled_derivative",
+        "UV.wardLaplaceKernel_scaled_derivative_bound"
+      ]
+    },
+    {
+      "label": "eq:four-dimensional-Poisson-kernel",
+      "source_line": 49768,
+      "status": "verified",
+      "scope": "Heat subordination and inverse Fourier transformation yield the normalized four-dimensional Poisson density, including its 3a/(4π²) coefficient.",
+      "lean": [
+        "UV.stablePoissonKernel_inverseFourier",
+        "UV.stablePoissonKernel_characteristic",
+        "UV.stableHeatKernel_mixture",
+        "UV.stableInverseHeatCore_integral"
+      ]
+    },
+    {
+      "label": "eq:stable-bubble-coordinate-square",
+      "source_line": 49810,
+      "status": "verified",
+      "scope": "The fixed-carrier stable bubble at positive scale and mass is the Fourier transform of the square of its real inverse covariance in the stated normalization.",
+      "lean": [
+        "UV.scalarBubble_stable_coordinate_square",
+        "UV.stableCoordinateCovariance_inverseFourier"
+      ]
+    },
+    {
+      "label": "eq:stable-sixth-difference",
+      "source_line": 49850,
+      "status": "verified",
+      "scope": "The exact centered sixth difference gives the nonnegative sine-power kernel after the displayed sign change. The coordinate tail rules out a sixth derivative of the asserted regularity.",
+      "lean": [
+        "UV.stableCosineTransform_sixth_difference",
+        "UV.stableBubble_not_contDiffAt_six"
+      ]
     }
   ]
 }
