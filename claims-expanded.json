@@ -17690,11 +17690,15 @@
     {
       "label": "eq:polish-covariant-dirac",
       "source_line": 46129,
-      "status": "partial",
-      "scope": "The connection and Laplacian transform by conjugation for an admitted multiplication. The finite free Fourier blocks and constant-field momentum shift are derived. The massive inverse profile is analytic on an enclosing spectral disk. Transport through the operator functional calculus remains outside this mapping.",
+      "status": "verified",
+      "scope": "For admitted gauge multiplications obeying the derivative law, the connection and Laplacian transform by conjugation. Transport of the resolvent through a regular spectral circle gives covariance of the symmetrized Dirac operator for fixed gamma matrices. The principal profile has an analytic circle for every finite list of Euclidean momenta at positive kernel mass. The operator calculation supplies no continuum gauge domain.",
       "lean": [
         "UV.SectorPlane.Trial.gauge_connection",
         "UV.SectorPlane.Trial.gauge_lap",
+        "UV.SectorPlane.Trial.gauge_regular",
+        "UV.SectorPlane.Trial.gauge_res",
+        "UV.SectorPlane.Trial.gauge_calc",
+        "UV.SectorPlane.Trial.gauge_dressed",
         "UV.SectorPlane.Trial.lap_free",
         "UV.SectorPlane.Trial.bare_free",
         "UV.SectorPlane.Trial.constant_shift",
@@ -17721,12 +17725,32 @@
     {
       "label": "eq:polish-trial-second-variation",
       "source_line": 46191,
-      "status": "partial",
-      "scope": "The mixed derivative of the negative sum of covariant squares gives both multiplication orders. Commuting Abelian variations give the stated factor of twice the squared charge. The contour formula for the second profile derivative remains open here.",
+      "status": "verified",
+      "scope": "On a fixed regular spectral circle, compactness provides a common derivative bound. Differentiating the actual first derivative yields the ordered terms RBR, RHRKR and RKRHR. Here B is the mixed Laplacian derivative and reduces to twice the squared charge times the contraction of commuting Abelian variations. The result applies to finite spectral matrices with the admitted contour.",
       "lean": [
         "UV.SectorPlane.Trial.lap_deriv",
         "UV.SectorPlane.Trial.mixed_deriv",
-        "UV.SectorPlane.Trial.abelian_contact"
+        "UV.SectorPlane.Trial.abelian_contact",
+        "UV.SectorPlane.Trial.regular_near",
+        "UV.SectorPlane.Trial.res_deriv",
+        "UV.SectorPlane.Trial.res_insertion_deriv",
+        "UV.SectorPlane.Trial.circle_bound",
+        "UV.SectorPlane.Trial.contour_deriv",
+        "UV.SectorPlane.Trial.profile_first",
+        "UV.SectorPlane.Trial.profile_second",
+        "UV.SectorPlane.Trial.mixed_profile"
+      ]
+    },
+    {
+      "label": "eq:polish-trial-contact",
+      "source_line": 46202,
+      "status": "verified",
+      "scope": "The affine bare symbol has zero mixed derivative. Differentiating the symmetrized action twice yields the three anticommutators, including both cross terms. For finite spectral matrices the profile derivatives are themselves derived on a regular spectral circle.",
+      "lean": [
+        "UV.SectorPlane.Trial.bare_mixed_zero",
+        "UV.SectorPlane.Trial.contact_rule",
+        "UV.SectorPlane.Trial.mixed_profile",
+        "UV.SectorPlane.Trial.mixed_contact"
       ]
     },
     {
