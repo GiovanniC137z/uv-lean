@@ -1926,14 +1926,40 @@
       "scope": "Definition of the nonnegative threshold weight on the Poisson channel variable."
     },
     "unnumbered-353": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "In the uniform first Wilson insertion, the entire charged symbol along an arbitrary direction has the displayed continued derivative after contraction. The result is integrated on the straight equal-mass chord with the external on-shell equations. This uses the specified Wilson vertex rule.",
       "lean": [
         "UV.SectorPlane.chord_symbol_axial_hasDerivAt",
         "UV.SectorPlane.chord_symbol_spatial_hasDerivAt",
         "UV.SectorPlane.spectral_mark_symbol_hasDerivAt",
-        "UV.SectorPlane.spectral_mark_integrated_derivative"
-      ],
-      "scope": "Lean differentiates the entire chord symbol and integrates a selected transverse mark. The full continued pair vertex for the indicated particle and antiparticle momenta is still open."
+        "UV.SectorPlane.spectral_mark_integrated_derivative",
+        "UV.RelativePair.mark",
+        "UV.RelativePair.on_shell",
+        "UV.RelativePair.pairing"
+      ]
+    },
+    "unnumbered-354": {
+      "status": "verified",
+      "scope": "Reflection, rescaling and dominated convergence prove x I(x) → 2. The magnetic term vanishes in Sρ while the electric term gives the exact coefficient at fixed positive width.",
+      "lean": [
+        "UV.RelativePair.symmetry",
+        "UV.RelativePair.scale",
+        "UV.RelativePair.scaled_limit",
+        "UV.RelativePair.magnetic_limit",
+        "UV.RelativePair.density_limit"
+      ]
+    },
+    "unnumbered-355": {
+      "status": "verified",
+      "scope": "For m and a positive, the unsubtracted tail is integrable. Splitting the error at a finite cutoff and integrating the resolvent difference gives the logarithmic Stieltjes limit of this pair channel alone.",
+      "lean": [
+        "UV.RelativePair.density_limit",
+        "UV.RelativePair.mass",
+        "UV.RelativePair.control",
+        "UV.RelativePair.abelian",
+        "UV.RelativePair.unsubtracted",
+        "UV.RelativePair.stieltjes"
+      ]
     },
     "unnumbered-356": {
       "status": "partial",
@@ -4653,6 +4679,21 @@
       ],
       "scope": "The closed cut density is bounded between the surviving light-pair fraction and the light-pair weight. The N-node subtraction identity, strict positivity of the divided difference and its application at simultaneous roots still require proofs."
     },
+    "unnumbered-786": {
+      "status": "verified",
+      "scope": "At N+1 distinct positive nodes, the actual interpolation weights kill the local polynomial and the first N Taylor terms pointwise. The stated weighted moment gives integrability without a finite total mass. The positive band lower bound rules out simultaneous zeros.",
+      "lean": [
+        "UV.DispersionNodes.polynomial",
+        "UV.DispersionNodes.kernel",
+        "UV.DispersionNodes.dispersion",
+        "UV.DispersionNodes.lower",
+        "UV.DispersionNodes.taylor_degree",
+        "UV.DispersionNodes.remainder",
+        "UV.DispersionNodes.integrable",
+        "UV.DispersionNodes.finite_subtractions",
+        "UV.DispersionNodes.common_zero_impossible"
+      ]
+    },
     "unnumbered-789": {
       "status": "partial",
       "lean": [
@@ -5105,6 +5146,16 @@
         "UV.LateFinish.mixed_transition"
       ]
     },
+    "unnumbered-879": {
+      "status": "verified",
+      "scope": "The signed difference bounds the mass of the given finite band at every set of distinct positive nodes. Scaling an arbitrary positive node family together, including Yⱼ = j+1, contradicts X F(X) → 0 when the band mass is positive.",
+      "lean": [
+        "UV.DispersionNodes.dispersion",
+        "UV.DispersionNodes.lower",
+        "UV.DispersionNodes.finite_subtractions",
+        "UV.DispersionNodes.excludes_superconvergence"
+      ]
+    },
     "unnumbered-881": {
       "status": "partial",
       "scope": "The two-sided Fourier transform of the absolute-time exponential is proved. Rescaling c=E/(2π), k=ω/(2π), restricting the real part to positive times and taking the difference from zero frequency remain to be assembled.",
@@ -5159,20 +5210,84 @@
       "lean": [],
       "scope": "Chooses the joint scalar effect on future momenta using the χ₂₄₈ response."
     },
+    "unnumbered-904": {
+      "status": "verified",
+      "scope": "Positivity of I−E controls every cross term between product packets in the finite Schmidt expansion. The unit vector and normalized nonnegative coefficients give both inequalities, including the rank factor.",
+      "lean": [
+        "UV.Recoil.schmidt"
+      ]
+    },
+    "unnumbered-905": {
+      "status": "partial",
+      "scope": "Integration by parts yields the Fisher integral for the ball section with d > 5, in particular d = 248, divided by the same normalization as its law. Identification of the weighted self-adjoint operator on the phase vector and the corresponding spectral variance is still open.",
+      "lean": [
+        "UV.Recoil.score_derivative",
+        "UV.Recoil.recurrence",
+        "UV.Recoil.ratio",
+        "UV.Recoil.fisher"
+      ]
+    },
+    "unnumbered-906": {
+      "status": "verified",
+      "scope": "For the full nonnegative spectral probability law with the stated variance, the low-energy event has mass at most 4I/t². Splitting the energy cost there gives the two-term inclusive estimate and the ordinary small-r bound.",
+      "lean": [
+        "UV.Recoil.opening",
+        "UV.Recoil.variance_event",
+        "UV.Recoil.low_mass",
+        "UV.Recoil.inclusive"
+      ]
+    },
+    "unnumbered-907": {
+      "status": "verified",
+      "scope": "With the phase-indexed spectral probability kernel and its variance as above, the direct transverse integrand is jointly absolutely integrable against dr and any gapped positive base law of finite first moment. The majorant is constant near zero and decays as r⁻². The operator derivation of the variance is tracked separately.",
+      "lean": [
+        "UV.Recoil.inclusive",
+        "UV.Recoil.radial",
+        "UV.Recoil.measurable_average",
+        "UV.Recoil.bound",
+        "UV.Recoil.graph"
+      ]
+    },
     "unnumbered-908": {
       "status": "definition_or_hypothesis",
       "lean": [],
       "scope": "Defines the recoil energy averaged over the spectral measure and the dimensionless variable u."
+    },
+    "unnumbered-909": {
+      "status": "verified",
+      "scope": "The variance of the nonnegative spectral probability law bounds both first deviations. The actual recoil energy is integrable, and its lower bound rules out a positive mean-energy fixed point for Lr > max(1,√I).",
+      "lean": [
+        "UV.Recoil.deviation",
+        "UV.Recoil.mean_bound",
+        "UV.Recoil.no_fixed_point"
+      ]
     },
     "unnumbered-910": {
       "status": "definition_or_hypothesis",
       "lean": [],
       "scope": "Specifies the outgoing phase and the row assembled using the corresponding spectral projections."
     },
+    "unnumbered-911": {
+      "status": "verified",
+      "scope": "The squared projection norm is the singleton mass of the spectral law. The variance bound at the individual outgoing phase gives the displayed denominator for u ≥ 2, using the excited mass formula. No eigenvalue counting estimate is assumed here.",
+      "lean": [
+        "UV.Recoil.variance_event",
+        "UV.Recoil.projection",
+        "UV.Recoil.outgoing"
+      ]
+    },
     "unnumbered-912": {
       "status": "definition_or_hypothesis",
       "lean": [],
       "scope": "Defines the momentum-dependent rate and the symmetric generator by an anticommutator."
+    },
+    "unnumbered-913": {
+      "status": "verified",
+      "scope": "For a measurable outgoing momentum from the stated flow and entry second moment, the half-transit bound and exponential comparison imply the inclusive inequality with the stated constants. This estimate does not construct the unitary generator.",
+      "lean": [
+        "UV.Recoil.transit",
+        "UV.Recoil.integrated"
+      ]
     },
     "unnumbered-914": {
       "status": "partial",
@@ -5715,6 +5830,13 @@
       "lean": [
         "UV.SectorPlane.spin_scale",
         "UV.SectorPlane.spin_decay"
+      ]
+    },
+    "unnumbered-1023": {
+      "status": "verified",
+      "scope": "The rational identity holds pointwise on the nonnegative squared-energy spectrum.",
+      "lean": [
+        "UV.PhotonBand.decomposition"
       ]
     },
     "unnumbered-1025": {

@@ -7027,10 +7027,16 @@
       "title_tex": "Existence of stationary positive photon limits in the two-band model",
       "source_line": 44118,
       "statement_tex": "In the weak-charge regime of the preceding theorem, the neutral vacuum\nslabs have subsequential stationary photon limits after first sending\n$L\\to\\infty$ at fixed $R$ and then $R\\to\\infty$. Their photon\ncovariances satisfy the same Maxwell comparisons on transverse\ntest fields. The magnetic observables satisfy time-reflection\npositivity. At almost every nonzero spatial momentum, in each real\ntransverse polarization, these limits have a positive squared-energy\nmeasure and obey the unnormalized version of\n\\eqref{eq:closing-uv-photon-band}.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.PhotonBand.spectral_band",
+        "UV.PhotonBand.total_weight",
+        "UV.PhotonBand.bulk_band",
+        "UV.PhotonBand.soft_weight",
+        "UV.PhotonBand.no_uniform_gap"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For a nonnegative squared-energy measure with the two Maxwell comparisons at every positive squared frequency, monotone convergence proves both total-weight bounds without assuming finite mass. The exceptional weight bound has the unnormalized factor 6δ/(1−δ²). At δ < 1/73 the spectral weight below 2k² is positive, excluding a uniform gap along soft modes. The stationary subsequences, reflection positivity, spectral representation and comparison estimates for the actual neutral slabs remain open.",
       "statement_change": "new"
     },
     {
@@ -17348,6 +17354,38 @@
       ]
     },
     {
+      "label": "eq:physical-relative-pair-uv",
+      "source_line": 17143,
+      "status": "verified",
+      "scope": "On a fixed sector plane the directional derivative of the continued charged symbol is evaluated on the straight chord. The equal-mass shell, the two free spinor equations and the uniform Wilson parameter give the stated matrix element and zero contraction with P. Either scalar cut rim has unit modulus. No interacting reconstruction is assumed to exist.",
+      "lean": [
+        "UV.RelativePair.mark",
+        "UV.RelativePair.on_shell",
+        "UV.RelativePair.pairing",
+        "UV.RelativePair.conserved",
+        "UV.RelativePair.phase"
+      ]
+    },
+    {
+      "label": "eq:physical-relative-pair-density-uv",
+      "source_line": 17162,
+      "status": "verified",
+      "scope": "For the stated on-shell pair current the rest-frame spin matrices give the Gordon coefficients, both form factors and the two transverse and one axial spin sums. The given two-body measure yields the nonnegative density for S ≥ 4m², including threshold. The calculation is conditional on this channel being present.",
+      "lean": [
+        "UV.RelativePair.phase",
+        "UV.RelativePair.scalar_row",
+        "UV.RelativePair.reduced",
+        "UV.RelativePair.gordon",
+        "UV.RelativePair.factors",
+        "UV.RelativePair.spin_sum",
+        "UV.RelativePair.phase_space",
+        "UV.RelativePair.positive_density",
+        "UV.RelativePair.threshold",
+        "UV.RelativePair.elastic",
+        "UV.RelativePair.rescale"
+      ]
+    },
+    {
       "label": "eq:closure-native-flux-uv",
       "source_line": 17318,
       "status": "verified",
@@ -19428,6 +19466,18 @@
         "UV.SectorPlane.spin_dispersion",
         "UV.SectorPlane.spin_norm_square",
         "UV.SectorPlane.spin_gap_bound"
+      ]
+    },
+    {
+      "label": "eq:closing-uv-photon-band",
+      "source_line": 44099,
+      "status": "verified",
+      "scope": "For the normalized positive squared-energy law and the two stated susceptibility comparisons, the rational test gives the displayed exceptional mass at every positive k and η, with 0 ≤ δ < 1. Deriving the susceptibility hypotheses and constructing a stationary limit are separate questions.",
+      "lean": [
+        "UV.PhotonBand.decomposition",
+        "UV.PhotonBand.outside",
+        "UV.PhotonBand.spectral_band",
+        "UV.PhotonBand.normalized"
       ]
     },
     {

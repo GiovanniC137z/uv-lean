@@ -6474,5 +6474,43 @@
       "UV.LateFinish.blocked_angular"
     ],
     "scope": "The limiting angular density integrates exactly to η−tanh(η/2) at every positive relative rapidity. The uniform tail bounds, exchange of the boost limit and integration, and vanishing transverse gain remain open."
+  },
+  "eq:physical-relative-pair-uv": {
+    "status": "verified",
+    "scope": "On a fixed sector plane the directional derivative of the continued charged symbol is evaluated on the straight chord. The equal-mass shell, the two free spinor equations and the uniform Wilson parameter give the stated matrix element and zero contraction with P. Either scalar cut rim has unit modulus. No interacting reconstruction is assumed to exist.",
+    "lean": [
+      "UV.RelativePair.mark",
+      "UV.RelativePair.on_shell",
+      "UV.RelativePair.pairing",
+      "UV.RelativePair.conserved",
+      "UV.RelativePair.phase"
+    ]
+  },
+  "eq:physical-relative-pair-density-uv": {
+    "status": "verified",
+    "scope": "For the stated on-shell pair current the rest-frame spin matrices give the Gordon coefficients, both form factors and the two transverse and one axial spin sums. The given two-body measure yields the nonnegative density for S ≥ 4m², including threshold. The calculation is conditional on this channel being present.",
+    "lean": [
+      "UV.RelativePair.phase",
+      "UV.RelativePair.scalar_row",
+      "UV.RelativePair.reduced",
+      "UV.RelativePair.gordon",
+      "UV.RelativePair.factors",
+      "UV.RelativePair.spin_sum",
+      "UV.RelativePair.phase_space",
+      "UV.RelativePair.positive_density",
+      "UV.RelativePair.threshold",
+      "UV.RelativePair.elastic",
+      "UV.RelativePair.rescale"
+    ]
+  },
+  "eq:closing-uv-photon-band": {
+    "status": "verified",
+    "scope": "For the normalized positive squared-energy law and the two stated susceptibility comparisons, the rational test gives the displayed exceptional mass at every positive k and η, with 0 ≤ δ < 1. Deriving the susceptibility hypotheses and constructing a stationary limit are separate questions.",
+    "lean": [
+      "UV.PhotonBand.decomposition",
+      "UV.PhotonBand.outside",
+      "UV.PhotonBand.spectral_band",
+      "UV.PhotonBand.normalized"
+    ]
   }
 }

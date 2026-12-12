@@ -188,7 +188,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
 | [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | pending |
-| [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | pending |
+| [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | partial |
 | [prop:uv-rigid-spectral-atom](../paper/current/UV.tex#L44513) | verified |
 | [prop:entire-bubble-remainder](../paper/current/UV.tex#L45163) | verified |
 | [cor:Gaussian-growth-obstruction](../paper/current/UV.tex#L45250) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-681 of 758 labels have an individual mapping, including 515 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+684 of 758 labels have an individual mapping, including 518 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -580,8 +580,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:physical-unitarity-identity](../paper/current/UV.tex#L17138) | verified · [Archive, same display](equation-coverage.md#eq-physical-unitarity-identity) |
 | [eq:optical](../paper/current/UV.tex#L17154) | partial · [Archive, same display](equation-coverage.md#eq-optical) |
 | [eq:physical-inclusive-pair-uv](../paper/current/UV.tex#L17229) | No separate equation mapping |
-| [eq:physical-relative-pair-uv](../paper/current/UV.tex#L17337) | No separate equation mapping |
-| [eq:physical-relative-pair-density-uv](../paper/current/UV.tex#L17356) | No separate equation mapping |
+| [eq:physical-relative-pair-uv](../paper/current/UV.tex#L17337) | verified |
+| [eq:physical-relative-pair-density-uv](../paper/current/UV.tex#L17356) | verified |
 | [eq:closure-native-flux-uv](../paper/current/UV.tex#L17512) | verified |
 | [eq:bulk-uniform-four-uv](../paper/current/UV.tex#L17985) | No separate equation mapping |
 | [eq:sp-uv-mobile-transfer](../paper/current/UV.tex#L18239) | definition_or_hypothesis |
@@ -795,7 +795,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:aud-positive-coulomb-uv](../paper/current/UV.tex#L43105) | verified |
 | [eq:seam-uv-open-envelope](../paper/current/UV.tex#L43795) | verified |
 | [eq:reference-spin-uv](../paper/current/UV.tex#L44090) | verified |
-| [eq:closing-uv-photon-band](../paper/current/UV.tex#L44330) | No separate equation mapping |
+| [eq:closing-uv-photon-band](../paper/current/UV.tex#L44330) | verified |
 | [eq:uv-rigid-geometric-current](../paper/current/UV.tex#L44475) | No separate equation mapping |
 | [eq:uv-rigid-sector-H](../paper/current/UV.tex#L44505) | verified |
 | [eq:uv-rigid-edge-constants](../paper/current/UV.tex#L44534) | verified |

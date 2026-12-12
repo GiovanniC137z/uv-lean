@@ -6173,5 +6173,16 @@
       "UV.SectorPlane.CTPacketGraph.bare_spatial",
       "UV.SectorPlane.CTPacketGraph.bare_packet"
     ]
+  },
+  "cor:closing-uv-pair-bulk": {
+    "status": "partial",
+    "lean": [
+      "UV.PhotonBand.spectral_band",
+      "UV.PhotonBand.total_weight",
+      "UV.PhotonBand.bulk_band",
+      "UV.PhotonBand.soft_weight",
+      "UV.PhotonBand.no_uniform_gap"
+    ],
+    "scope": "For a nonnegative squared-energy measure with the two Maxwell comparisons at every positive squared frequency, monotone convergence proves both total-weight bounds without assuming finite mass. The exceptional weight bound has the unnormalized factor 6δ/(1−δ²). At δ < 1/73 the spectral weight below 2k² is positive, excluding a uniform gap along soft modes. The stationary subsequences, reflection positivity, spectral representation and comparison estimates for the actual neutral slabs remain open."
   }
 }
