@@ -1,4 +1,4 @@
-import UV.MeasuredFinishPair
+import UV.ExactBallPair
 /-! A rational lower certificate for the observed pair dispersion.
 The tangent to 1/s at each midpoint avoids logarithm rounding. -/
 noncomputable section
@@ -6,14 +6,14 @@ namespace UV.MeasuredFinish
 open MeasureTheory Set Real
 open DiracTransfer
 
-def pairLower (a b l : ℝ) := (1+2/b)*l*(1-b*(b-4)/1984)^2 * (2*(b-a)/(a+b))
+def pairLower (a b l : ℝ) := (1+2/b)*l*(1-b*(b-4)/2000)^2 * (2*(b-a)/(a+b))
 
 theorem pair_piece {a b l : ℝ} (ha : 4<a) (hb : a<b) (hmax : b≤28)
     (hl : 0≤l) (h : l^2≤1-4/a) :
     pairLower a b l ≤ ∫ s in a..b, openPair s := by
   have apos : 0<a := by linarith
   have bpos := apos.trans hb
-  let u := 1-b*(b-4)/1984
+  let u := 1-b*(b-4)/2000
   have hu : 0≤u := by dsimp [u]; nlinarith
   let C := (1+2/b)*l*u^2
   have hC : 0≤C := by unfold C; positivity
@@ -42,10 +42,10 @@ theorem pair_piece {a b l : ℝ} (ha : 4<a) (hb : a<b) (hmax : b≤28)
     exact h.trans (sub_le_sub_left (by gcongr; exact hx.1) _)
   have h3 : u^2≤ballMark (√(x*(x/4-1)))^2 := by
     apply (sq_le_sq₀ hu _).mpr
-    · apply le_trans _ (mark_lower _)
+    · apply le_trans _ (mark_sharp _)
       rw [sq_sqrt (mul_nonneg xpos.le (by linarith))]
       unfold u; nlinarith [mul_nonneg (sub_nonneg.mpr hx.2) (show 0≤b+x-4 by linarith)]
-    · apply le_trans _ (mark_lower _)
+    · apply le_trans _ (mark_sharp _)
       rw [sq_sqrt (mul_nonneg xpos.le (by linarith))]
       nlinarith [hx.2]
   calc
@@ -58,8 +58,8 @@ theorem pair_piece {a b l : ℝ} (ha : 4<a) (hb : a<b) (hmax : b≤28)
       gcongr
 
 set_option maxHeartbeats 1200000 in
-theorem open_pair_certificate :
-    108/100 < ∫ s in Ioi 4, openPair s := by
+theorem six_interval_certificate :
+    10814/10000 < ∫ s in Ioi 4, openPair s := by
   have i {a b : ℝ} (h : 4<a) (k : a<b) : IntervalIntegrable openPair volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le k.le]
     exact open_pair_integrable.mono_set (fun _ hx => h.trans hx.1)
@@ -73,17 +73,20 @@ theorem open_pair_certificate :
   have p4 := pair_piece (a:=14) (b:=18) (l:=84/100) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have p5 := pair_piece (a:=18) (b:=22) (l:=88/100) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have p6 := pair_piece (a:=22) (b:=26) (l:=90/100) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have p7 := pair_piece (a:=26) (b:=28) (l:=90/100) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  refine lt_of_lt_of_le (b:=(∫ s in (5:ℝ)..28, openPair s)) ?_ ?_
-  · rw [step (a:=26) (by norm_num) (by norm_num),step (a:=22) (by norm_num) (by norm_num),
+  refine lt_of_lt_of_le (b:=(∫ s in (5:ℝ)..26, openPair s)) ?_ ?_
+  · rw [step (a:=22) (by norm_num) (by norm_num),
       step (a:=18) (by norm_num) (by norm_num),step (a:=14) (by norm_num) (by norm_num),
       step (a:=10) (by norm_num) (by norm_num),step (a:=7) (by norm_num) (by norm_num)]
-    norm_num [pairLower] at p1 p2 p3 p4 p5 p6 p7
+    norm_num [pairLower] at p1 p2 p3 p4 p5 p6
     linarith
-  · rw [intervalIntegral.integral_of_le (by norm_num : (5:ℝ)≤28)]
+  · rw [intervalIntegral.integral_of_le (by norm_num : (5:ℝ)≤26)]
     exact setIntegral_mono_set open_pair_integrable
       ((ae_restrict_mem measurableSet_Ioi).mono fun _ hx => open_pair_nonneg hx.le)
       (Filter.Eventually.of_forall fun _ hx => lt_trans (by norm_num : (4:ℝ)<5) hx.1)
+
+theorem open_pair_certificate :
+    108/100 < ∫ s in Ioi 4, openPair s :=
+  lt_trans (by norm_num) six_interval_certificate
 
 theorem physical_open_soft :
     1.08 < 12*π^2 * ∫ s in Ioi (4:ℝ),

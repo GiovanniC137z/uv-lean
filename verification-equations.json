@@ -6215,13 +6215,15 @@
   "eq:joint2-open-soft-uv": {
     "status": "verified",
     "lean": [
-      "UV.MeasuredFinish.mark_lower",
-      "UV.MeasuredFinish.open_pair_integrable",
+      "UV.MeasuredFinish.radius_moment",
+      "UV.MeasuredFinish.mark_sharp",
       "UV.MeasuredFinish.pair_piece",
+      "UV.MeasuredFinish.six_interval_certificate",
+      "UV.MeasuredFinish.open_pair_integrable",
       "UV.MeasuredFinish.open_pair_certificate",
       "UV.MeasuredFinish.physical_open_soft"
     ],
-    "scope": "For the actual 248-ball light mark, m=L=1, Lean proves integrability on the full ray and a strict rational lower certificate above 1.08 with the 12π² normalization. The proof averages the cosine lower bound over the 248 coordinates, integrates affine tangents to 1/s and uses seven intervals through s=28. The extra interval offsets using the ball support alone instead of its sharper exact variance."
+    "scope": "For the actual 248-ball light mark, m=L=1, Lean proves integrability on the full ray and a strict rational lower certificate above 1.08 with the 12π² normalization. The exact 248-ball radial moment and six intervals through s=26 give the sharper bound above 1.0814 for the normalized open-pair integral."
   },
   "eq:joint2-inverse-spectrum-uv": {
     "status": "verified",

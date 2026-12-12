@@ -6,6 +6,12 @@ The [expanded inventory](claims-expanded.md) covers 203 labeled environments, in
 
 The [current source index](current-source.md) records 150 proved named results, 29 partial results, 18 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
+### Pair thresholds and photon records
+
+The six intervals in the manuscript now suffice for the open-pair bound. Integration over the 248-ball gives the exact radial second moment, which sharpens the cosine estimate. A separate four-dimensional calculation normalizes the Wilson profile and evaluates its squared integral. The marginal radial estimate includes zero scale.
+
+For a commuting record effect, positivity and purity of the marginal imply factorization. A filter inserted between photon operators instead contributes a double commutator on the finite packet domain. These identities assume the indicated state and packet relations. They do not construct an interacting vacuum.
+
 ### Spinor spectra and the magnetic response
 
 The [spinor test](../paper/current/UV.tex#L1276-L1402) starts with a finite positive vector spectral measure of nonzero mass $M$ supported on $[0,\infty)$. Lean writes the signed scalar data as $d\rho_S=a\,d\rho_V$ with a measurable real density satisfying $|a(s)|\le\sqrt{s}$ almost everywhere. This expresses the given domination in density form. The estimates allow an atom and a continuum and use no finite positive spectral moment. The reference argument $x_*$ is positive.
@@ -165,7 +171,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 535 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 53 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 500 verified displays, 225 partial proofs, 263 definitions or hypotheses, two external dependencies and 127 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 535 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 53 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 505 verified displays, 223 partial proofs, 263 definitions or hypotheses, two external dependencies and 124 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

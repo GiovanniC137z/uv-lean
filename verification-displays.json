@@ -5095,13 +5095,14 @@
       ]
     },
     "unnumbered-789": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Polar integration gives the mean squared radius 248/250. Averaging the coordinate cosine bounds yields χ₂₄₈(y) ≥ 1−y²/500. For 4<a<b≤28 the midpoint tangent to 1/s gives the printed interval bound with denominator 2000. The six stated rational choices on [5,26] give a lower bound above 1.0814.",
       "lean": [
-        "UV.MeasuredFinish.mark_lower",
+        "UV.MeasuredFinish.radius_moment",
+        "UV.MeasuredFinish.mark_sharp",
         "UV.MeasuredFinish.pair_piece",
-        "UV.MeasuredFinish.open_pair_certificate"
-      ],
-      "scope": "The interval comparison is checked with 1984 replacing the printed 2000, yielding a slightly weaker lower bound. This suffices for the separate 1.08 certificate using a seventh interval. The exact variance estimate giving the printed denominator 2000 is still open."
+        "UV.MeasuredFinish.six_interval_certificate"
+      ]
     },
     "unnumbered-790": {
       "status": "verified",
@@ -5119,13 +5120,13 @@
       "scope": "The first and second derivatives of the ball cosine integral have been proved. One still needs their weighted decay and the chain-rule estimate with the specific capped factor A(s), including removal of the singularity at s=0."
     },
     "unnumbered-792": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For γ>1 the first moment is integrable by comparison with a shifted power. Squaring the radius and scaling give equality for every A>0. For A=0 the left integral vanishes.",
       "lean": [
-        "UV.integral_square_substitution",
-        "UV.radial_integral_scale",
-        "UV.shifted_rpow_Ioi_integrable"
-      ],
-      "scope": "For A>0 the two exact substitutions are t=r² and the scaling y=Ar, the latter with d=−2 and f(r)=2(1+Ar)^(−2γ). The specialized equality for this profile, convergence of the first moment and the A=0 case remain to be joined in Lean."
+        "UV.marginal_first_moment",
+        "UV.marginal_scaled",
+        "UV.marginal_bound"
+      ]
     },
     "unnumbered-793": {
       "status": "partial",
@@ -5667,6 +5668,20 @@
       ],
       "scope": "The exact chord integral equals (1+z/3)/(1+z)² for every nonnegative z, hence for X/Sₙ with X nonnegative and Sₙ positive."
     },
+    "unnumbered-901": {
+      "status": "verified",
+      "scope": "For a positive joint functional with pure photon marginal in the order characterization, continuous functional calculus supplies commuting square roots of E and 1−E. Both restricted functionals are positive and domination gives the stated product, including zero-weight outcomes.",
+      "lean": [
+        "UV.PhotonRecord.commuting_effect"
+      ]
+    },
+    "unnumbered-902": {
+      "status": "verified",
+      "scope": "On the common finite packet domain the two vacuum annihilations, vacuum CCR with packet pairing c, and adjoint identity give the weak two-port formula with the displayed nested commutator. No commutation of the filter with photon operators is required.",
+      "lean": [
+        "UV.PhotonRecord.two_port"
+      ]
+    },
     "unnumbered-903": {
       "status": "definition_or_hypothesis",
       "lean": [],
@@ -5986,6 +6001,16 @@
       "lean": [
         "UV.normal_shell_characteristic_sharp",
         "UV.MeasuredFinish.open_pair_integrable"
+      ]
+    },
+    "unnumbered-948": {
+      "status": "verified",
+      "scope": "For L>0 the four-dimensional sector-plane radial integral of the positive-part profile is evaluated for every positive integer exponent. Exponents 122 and 244 give unit mass and the printed squared density integral.",
+      "lean": [
+        "UV.RelativeSoft.cap_radial",
+        "UV.RelativeSoft.cap_volume",
+        "UV.RelativeSoft.wilson_density_mass",
+        "UV.RelativeSoft.wilson_density_square"
       ]
     },
     "unnumbered-949": {
