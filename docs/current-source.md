@@ -175,7 +175,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:monomial-ergodic-sewing-uv](../paper/current/UV.tex#L42530) | verified |
 | [prop:monomial-marked-sewing-uv](../paper/current/UV.tex#L42624) | verified |
 | [prop:closing-uv-ordered-Maxwell](../paper/current/UV.tex#L42759) | verified |
-| [prop:native-relative-density-uv](../paper/current/UV.tex#L42922) | partial |
+| [prop:native-relative-density-uv](../paper/current/UV.tex#L42922) | verified |
 | [prop:physical-joint-hopping-uv](../paper/current/UV.tex#L43130) | verified |
 | [cor:physical-joint-open-uv](../paper/current/UV.tex#L43263) | verified |
 | [cor:physical-electric-common-depth-uv](../paper/current/UV.tex#L43362) | partial |
@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-284 of 758 displays have an individual mapping, including 257 verified, 22 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+302 of 758 displays have an individual mapping, including 276 verified, 21 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -387,13 +387,13 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-flat-geometric-covariance](../paper/current/UV.tex#L12445) | verified |
 | [eq:update-depth-fourth-cumulant](../paper/current/UV.tex#L12464) | verified |
 | [eq:update-depth-cluster](../paper/current/UV.tex#L12472) | verified |
-| [eq:carrier-algebra](../paper/current/UV.tex#L12521) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-algebra) |
-| [eq:directed-embedding](../paper/current/UV.tex#L12533) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-directed-embedding) |
-| [eq:carrier-characters](../paper/current/UV.tex#L12546) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-characters) |
+| [eq:carrier-algebra](../paper/current/UV.tex#L12521) | verified · [Archive, same display](equation-coverage.md#eq-carrier-algebra) |
+| [eq:directed-embedding](../paper/current/UV.tex#L12533) | verified · [Archive, same display](equation-coverage.md#eq-directed-embedding) |
+| [eq:carrier-characters](../paper/current/UV.tex#L12546) | verified · [Archive, same display](equation-coverage.md#eq-carrier-characters) |
 | [eq:graded-carrier-source-algebra](../paper/current/UV.tex#L12560) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-graded-carrier-source-algebra) |
-| [eq:reality-character-interchange](../paper/current/UV.tex#L12601) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-reality-character-interchange) |
-| [eq:coefficient-positive-involution](../paper/current/UV.tex#L12628) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-coefficient-positive-involution) |
-| [eq:carrier-functional-calculus](../paper/current/UV.tex#L12653) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-carrier-functional-calculus) |
+| [eq:reality-character-interchange](../paper/current/UV.tex#L12601) | verified · [Archive, same display](equation-coverage.md#eq-reality-character-interchange) |
+| [eq:coefficient-positive-involution](../paper/current/UV.tex#L12628) | verified · [Archive, same display](equation-coverage.md#eq-coefficient-positive-involution) |
+| [eq:carrier-functional-calculus](../paper/current/UV.tex#L12653) | verified · [Archive, same display](equation-coverage.md#eq-carrier-functional-calculus) |
 | [eq:signs](../paper/current/UV.tex#L12672) | verified · [Archive, same display](equation-coverage.md#eq-signs) |
 | [eq:directed-inverse](../paper/current/UV.tex#L12688) | verified · [Archive, same display](equation-coverage.md#eq-directed-inverse) |
 | [eq:running-carrier](../paper/current/UV.tex#L12722) | verified · [Archive, same display](equation-coverage.md#eq-running-carrier) |
@@ -402,12 +402,12 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fixed-carrier-line](../paper/current/UV.tex#L12784) | verified · [Archive, same display](equation-coverage.md#eq-fixed-carrier-line) |
 | [eq:carrier-pv-delta](../paper/current/UV.tex#L12795) | verified · [Archive, revised display](equation-coverage.md#eq-carrier-pv-delta) |
 | [eq:line-character-values](../paper/current/UV.tex#L12814) | verified · [Archive, same display](equation-coverage.md#eq-line-character-values) |
-| [eq:source-covariance-reciprocity](../paper/current/UV.tex#L12833) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-source-covariance-reciprocity) |
+| [eq:source-covariance-reciprocity](../paper/current/UV.tex#L12833) | verified · [Archive, same display](equation-coverage.md#eq-source-covariance-reciprocity) |
 | [eq:running-line-reversal](../paper/current/UV.tex#L12860) | verified · [Archive, same display](equation-coverage.md#eq-running-line-reversal) |
-| [eq:common-character-product](../paper/current/UV.tex#L12896) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-common-character-product) |
-| [eq:complete-graph-character-reconstruction](../paper/current/UV.tex#L12923) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-complete-graph-character-reconstruction) |
-| [eq:complete-graph-parity](../paper/current/UV.tex#L12933) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-complete-graph-parity) |
-| [eq:character-norm](../paper/current/UV.tex#L12952) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-character-norm) |
+| [eq:common-character-product](../paper/current/UV.tex#L12896) | verified · [Archive, same display](equation-coverage.md#eq-common-character-product) |
+| [eq:complete-graph-character-reconstruction](../paper/current/UV.tex#L12923) | verified · [Archive, same display](equation-coverage.md#eq-complete-graph-character-reconstruction) |
+| [eq:complete-graph-parity](../paper/current/UV.tex#L12933) | verified · [Archive, same display](equation-coverage.md#eq-complete-graph-parity) |
+| [eq:character-norm](../paper/current/UV.tex#L12952) | verified · [Archive, same display](equation-coverage.md#eq-character-norm) |
 | [eq:character-integral-majorant](../paper/current/UV.tex#L12966) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-character-integral-majorant) |
 | [eq:routing](../paper/current/UV.tex#L13041) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-routing) |
 | [eq:numerator-bound](../paper/current/UV.tex#L13058) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-numerator-bound) |
@@ -787,7 +787,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:monomial-resolution-uv](../paper/current/UV.tex#L42492) | verified |
 | [eq:monomial-doublet-uv](../paper/current/UV.tex#L42697) | verified |
 | [eq:native-relative-schur-uv](../paper/current/UV.tex#L42908) | verified |
-| [eq:native-relative-word-uv](../paper/current/UV.tex#L42947) | partial |
+| [eq:native-relative-word-uv](../paper/current/UV.tex#L42947) | verified |
 | [eq:native-relative-bubble-uv](../paper/current/UV.tex#L42990) | verified |
 | [eq:aud-coulomb-sewing-uv](../paper/current/UV.tex#L43057) | verified |
 | [eq:aud-positive-coulomb-uv](../paper/current/UV.tex#L43105) | verified |
@@ -798,13 +798,13 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uv-rigid-sector-H](../paper/current/UV.tex#L44505) | No separate equation mapping |
 | [eq:uv-rigid-edge-constants](../paper/current/UV.tex#L44534) | partial |
 | [eq:uv-rigid-exact-laplace](../paper/current/UV.tex#L44572) | partial |
-| [eq:heat-family](../paper/current/UV.tex#L44688) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-heat-family) |
-| [eq:power-family](../paper/current/UV.tex#L44700) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-power-family) |
-| [eq:gamma-inverse-moments](../paper/current/UV.tex#L44705) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-gamma-inverse-moments) |
-| [eq:finite-mixture](../paper/current/UV.tex#L44718) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-finite-mixture) |
-| [eq:stable-family](../paper/current/UV.tex#L44727) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-stable-family) |
-| [eq:stable-inverse-moments](../paper/current/UV.tex#L44737) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-stable-inverse-moments) |
-| [eq:stable-half-density](../paper/current/UV.tex#L44751) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-stable-half-density) |
+| [eq:heat-family](../paper/current/UV.tex#L44688) | verified · [Archive, revised display](equation-coverage.md#eq-heat-family) |
+| [eq:power-family](../paper/current/UV.tex#L44700) | verified · [Archive, revised display](equation-coverage.md#eq-power-family) |
+| [eq:gamma-inverse-moments](../paper/current/UV.tex#L44705) | verified · [Archive, same display](equation-coverage.md#eq-gamma-inverse-moments) |
+| [eq:finite-mixture](../paper/current/UV.tex#L44718) | verified · [Archive, revised display](equation-coverage.md#eq-finite-mixture) |
+| [eq:stable-family](../paper/current/UV.tex#L44727) | verified · [Archive, same display](equation-coverage.md#eq-stable-family) |
+| [eq:stable-inverse-moments](../paper/current/UV.tex#L44737) | verified · [Archive, same display](equation-coverage.md#eq-stable-inverse-moments) |
+| [eq:stable-half-density](../paper/current/UV.tex#L44751) | verified · [Archive, revised display](equation-coverage.md#eq-stable-half-density) |
 | [eq:coordinate-covariance](../paper/current/UV.tex#L44830) | verified · [Archive, revised display](equation-coverage.md#eq-coordinate-covariance) |
 | [eq:coordinate-heat-form](../paper/current/UV.tex#L44836) | verified · [Archive, revised display](equation-coverage.md#eq-coordinate-heat-form) |
 | [eq:coincidence-bound](../paper/current/UV.tex#L44851) | verified · [Archive, revised display](equation-coverage.md#eq-coincidence-bound) |

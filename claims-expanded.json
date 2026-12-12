@@ -5955,7 +5955,7 @@
       "title_tex": "Joint four-momentum bound for a complete two-band matter loop",
       "source_line": 42705,
       "statement_tex": "In the translation-invariant vacuum matter coefficients of this\naction, every fixed positive number of external electric marks\n(including spatial Wilson contacts) admits an absolutely integrable\nrepresentation in the original loop variables $(\\omega,k)$. The\nbound is uniform in the external energy and momentum shifts at\nfixed mark order and widths. Here the temporal vertices use the\ncommon onsite normalization in \\eqref{eq:native-relative-schur-uv}.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.SectorPlane.twoBand_resolvent_inverse",
         "UV.SectorPlane.twoBand_resolvent_norm",
@@ -5981,10 +5981,46 @@
         "UV.SectorPlane.twoBand_torus_mixing_angles_summable",
         "UV.SectorPlane.twoBand_torus_cutoff_gram_limit",
         "UV.SectorPlane.twoBand_slab_relative_determinant",
-        "UV.SectorPlane.twoBand_finite_relative_source_series"
+        "UV.SectorPlane.twoBand_finite_relative_source_series",
+        "UV.SectorPlane.RelativeOrbit.path_entry",
+        "UV.SectorPlane.RelativeOrbit.flat_trace",
+        "UV.SectorPlane.RelativeOrbit.path_trace",
+        "UV.SectorPlane.RelativeOrbit.left",
+        "UV.SectorPlane.RelativeOrbit.inverse",
+        "UV.SectorPlane.RelativeOrbit.word_power",
+        "UV.SectorPlane.RelativeOrbit.power_trace",
+        "UV.SectorPlane.RelativeOrbit.relative_series",
+        "UV.SectorPlane.RelativeOrbit.box_card",
+        "UV.SectorPlane.RelativeOrbit.box_add",
+        "UV.SectorPlane.RelativeOrbit.box_stays",
+        "UV.SectorPlane.RelativeOrbit.slow_step",
+        "UV.SectorPlane.RelativeOrbit.hits_bounds",
+        "UV.SectorPlane.RelativeOrbit.sections",
+        "UV.SectorPlane.RelativeOrbit.density",
+        "UV.SectorPlane.RelativeOrbit.chronological",
+        "UV.SectorPlane.RelativeOrbit.temporal_word",
+        "UV.SectorPlane.RelativeOrbit.spatial_cost",
+        "UV.SectorPlane.RelativeOrbit.walk_bound",
+        "UV.SectorPlane.RelativeOrbit.pair_bound",
+        "UV.SectorPlane.RelativeOrbit.mixed_bound",
+        "UV.SectorPlane.RelativeOrbit.single_bound",
+        "UV.SectorPlane.RelativeOrbit.physical_contact",
+        "UV.SectorPlane.RelativeOrbit.budget",
+        "UV.SectorPlane.RelativeOrbit.contact_word",
+        "UV.SectorPlane.RelativeOrbit.physical_bound",
+        "UV.SectorPlane.RelativeOrbit.scaling",
+        "UV.SectorPlane.RelativeOrbit.path_scaling",
+        "UV.SectorPlane.RelativeOrbit.graded_power",
+        "UV.SectorPlane.RelativeOrbit.graded_log",
+        "UV.SectorPlane.RelativeOrbit.degree_cutoff",
+        "UV.SectorPlane.RelativeOrbit.term_bound",
+        "UV.SectorPlane.RelativeOrbit.term_limit",
+        "UV.SectorPlane.RelativeOrbit.native_relative",
+        "UV.SectorPlane.RelativeOrbit.log_blocks",
+        "UV.SectorPlane.RelativeOrbit.electric_coefficient"
       ],
       "lean_projects": {},
-      "scope": "Checks the finite Schur determinant relative to both onsite factors, the exact two-band Euclidean operator norm, the pointwise hopping difference, and the full all-scalar word with both products compared at common momentum. Its original four-dimensional absolute norm has a bound independent of every external shift at positive mass and hopping width for arbitrary real hopping. Computes the literal two-mark bubble and the single spatial-contact trace. For each finite Gaussian derivative order, with actual unit polarizations and the original normalized straight-link parameter cube, the marked multiplier is uniformly L¹ and bounded in all affine shifts. The complete specified multiplier products give integrable single-contact and mixed words with the exact translated two-frequency bound. The spatial multiplier is obtained by differentiating the original real straight Wilson link with its normalized heat displacement law. At fixed transfer the normalized frequency integral of the actual two-mark word equals the opposite-band formula, also at coincident energies and zero transfer. The bare onsite trace has zero frequency integral but infinite joint absolute integral. The explicit unit occupied spinor has a nonvanishing overlap with the onsite sea at any fixed rectangular torus, even as the spatial mode cutoff is removed. Recovering every word by differentiation of the normalized continuum determinant remains open. The actual ordinary determinant on the regulated slab now follows by independent mode exhaustion, at arbitrary real hopping. In finite-dimensional scalar-source coefficients the two cyclic powers arise from the identically perturbed full and onsite determinants.",
+      "scope": "Checks the finite Schur determinant relative to both onsite factors, the exact two-band Euclidean operator norm, the pointwise hopping difference, and the full all-scalar word with both products compared at common momentum. Its original four-dimensional absolute norm has a bound independent of every external shift at positive mass and hopping width for arbitrary real hopping. Computes the literal two-mark bubble and the single spatial-contact trace. For each finite Gaussian derivative order, with actual unit polarizations and the original normalized straight-link parameter cube, the marked multiplier is uniformly L¹ and bounded in all affine shifts. The complete specified multiplier products give integrable single-contact and mixed words with the exact translated two-frequency bound. The spatial multiplier is obtained by differentiating the original real straight Wilson link with its normalized heat displacement law. At fixed transfer the normalized frequency integral of the actual two-mark word equals the opposite-band formula, also at coincident energies and zero transfer. The bare onsite trace has zero frequency integral but infinite joint absolute integral. The explicit unit occupied spinor has a nonvanishing overlap with the onsite sea at any fixed rectangular torus, even as the spatial mode cutoff is removed. For the translation-invariant vacuum symbols, the relative log determinant on finite momentum orbits has a convergent local expansion. Each temporal vertex changes both determinants identically. Every spatial block comes from the Fourier transform of the marked Wilson hop, with one power per mark. Lean extracts each fixed electric coefficient as a finite sum of cyclic words. Integrating over the continuous base momentum and dividing by the number of starting momenta recovers the conserved loop integral along sections of vanishing relative boundary, including coincident transfers. Its L¹ bound is uniform in the shifts and unit tests for fixed contact degrees and scalar weights. The regulated slab determinant is proved separately. This result concerns the translation-invariant coefficients, without asserting convergence of an infinite-volume determinant at nonzero field or a joint bound after further Coulomb sewing.",
       "statement_change": "new"
     },
     {
@@ -13689,6 +13725,88 @@
       ]
     },
     {
+      "label": "eq:carrier-algebra",
+      "source_line": 12334,
+      "status": "verified",
+      "scope": "The geometric unit and normalized displacement are the assigned carrier on the same plane. The quotient generator has all even powers equal to one and all odd powers equal to the root, and the directed imaginary unit squares to −1.",
+      "lean": [
+        "UV.Carrier.generator_sq",
+        "UV.Carrier.directed_imaginary_unit_sq",
+        "UV.SectorPlane.Plane.carrier_units",
+        "UV.Carrier.quotientCharacterEquiv_root",
+        "UV.Carrier.quotientCharacterEquiv_mk"
+      ]
+    },
+    {
+      "label": "eq:directed-embedding",
+      "source_line": 12346,
+      "status": "verified",
+      "scope": "The injective real-algebra map has the specified formula in the literal quotient. A coefficient equals the directed embedding of its positive character exactly when its negative character is the conjugate. Central i is distinct.",
+      "lean": [
+        "UV.Carrier.directedEmbedding_formula",
+        "UV.Carrier.directedEmbedding_injective",
+        "UV.Carrier.carrier_reality_fixed_iff",
+        "UV.SectorPlane.directed_as_real_plus_root",
+        "UV.SectorPlane.directed_iff",
+        "UV.SectorPlane.phase_criterion",
+        "UV.Carrier.central_imaginary_ne_directed"
+      ]
+    },
+    {
+      "label": "eq:carrier-characters",
+      "source_line": 12359,
+      "status": "verified",
+      "scope": "The two orthogonal projector formulas reconstruct the literal quotient. The sum and difference of the characters give its even and odd coefficients.",
+      "lean": [
+        "UV.Carrier.quotient_character_reconstruction",
+        "UV.Carrier.projectorPlus_formula",
+        "UV.Carrier.projectorMinus_formula",
+        "UV.Carrier.projectorPlus_idempotent",
+        "UV.Carrier.projectorMinus_idempotent",
+        "UV.Carrier.projectors_orthogonal",
+        "UV.SectorPlane.quotient_parity",
+        "UV.Carrier.projectors_sum"
+      ]
+    },
+    {
+      "label": "eq:reality-character-interchange",
+      "source_line": 12414,
+      "status": "verified",
+      "scope": "The quotient reality operation interchanges and conjugates both projections, and is involutive. This is distinct from a change of sector or evolution.",
+      "lean": [
+        "UV.Carrier.character_reality",
+        "UV.Carrier.quotientCharacterEquiv_reality",
+        "UV.Carrier.quotient_reality_involutive",
+        "UV.SectorPlane.directed_iff",
+        "UV.Carrier.quotientReality_root"
+      ]
+    },
+    {
+      "label": "eq:coefficient-positive-involution",
+      "source_line": 12441,
+      "status": "verified",
+      "scope": "The comparison adjoint conjugates each projector coefficient in place, fixes the carrier generator and has the C-star norm identity.",
+      "lean": [
+        "UV.Carrier.coefficientAdjoint_involutive",
+        "UV.Carrier.coefficientAdjoint_generator",
+        "UV.Carrier.coefficientAdjoint_norm_square",
+        "UV.Carrier.carrier_reality_eq_parity_adjoint",
+        "UV.SectorPlane.comparison_adjoint"
+      ]
+    },
+    {
+      "label": "eq:carrier-functional-calculus",
+      "source_line": 12466,
+      "status": "verified",
+      "scope": "The formula is proved in the quotient via the two projectors. Agreement on the directed line holds exactly under conjugation compatibility at the argument. This supplies no independent analytic branch assumption.",
+      "lean": [
+        "UV.Carrier.carrierFunction_directed",
+        "UV.Carrier.carrierFunction_directed_iff",
+        "UV.Carrier.carrierFunction_reality",
+        "UV.SectorPlane.projected_function"
+      ]
+    },
+    {
       "label": "eq:signs",
       "source_line": 12485,
       "status": "verified",
@@ -13909,6 +14027,19 @@
       ]
     },
     {
+      "label": "eq:source-covariance-reciprocity",
+      "source_line": 12646,
+      "status": "verified",
+      "scope": "The twice differentiated common source obeys graded exchange under the stated graded commutation hypothesis. Translation invariance gives reversal of the separation and the momentum, including the even identical commuting case.",
+      "lean": [
+        "UV.source_hessian_exchange",
+        "UV.mapped_source_hessian_exchange",
+        "UV.translation_invariant_source_hessian_reversal",
+        "UV.source_hessian_fourier_exchange",
+        "UV.identical_commuting_source_fourier_even"
+      ]
+    },
+    {
       "label": "eq:running-line-reversal",
       "source_line": 12673,
       "status": "verified",
@@ -13918,6 +14049,58 @@
         "UV.SectorPlane.shellSquare_reverse",
         "UV.SectorPlane.Plane.scalar_line_running_odd",
         "UV.SectorPlane.Plane.running_line_fails_identical_scalar_exchange"
+      ]
+    },
+    {
+      "label": "eq:common-character-product",
+      "source_line": 12709,
+      "status": "verified",
+      "scope": "Arbitrary finite products in the quotient take one common character through every factor. At strictly positive height and nonzero axial momenta Lean keeps the normalized running units and the signed vectorial prescription. For a nonvanishing product of directed scalar lines a central multiplier preserves the directed line exactly when real.",
+      "lean": [
+        "UV.Carrier.quotient_character_reconstruction",
+        "UV.SectorPlane.common_product",
+        "UV.SectorPlane.phase_criterion",
+        "UV.SectorPlane.Plane.line_directed",
+        "UV.SectorPlane.Plane.line_product_criterion",
+        "UV.SectorPlane.Plane.scalar_line_plus",
+        "UV.SectorPlane.Plane.scalar_line_minus"
+      ]
+    },
+    {
+      "label": "eq:complete-graph-character-reconstruction",
+      "source_line": 12736,
+      "status": "verified",
+      "scope": "The literal projector reconstruction commutes with the Bochner integral for an integrable complete coefficient. Compression to one directed character is equivalent to conjugacy of the two integrated projections.",
+      "lean": [
+        "UV.Carrier.quotient_character_reconstruction",
+        "UV.Carrier.quotient_projector_integral_reconstruction",
+        "UV.SectorPlane.integrated_characters",
+        "UV.SectorPlane.directed_iff"
+      ]
+    },
+    {
+      "label": "eq:complete-graph-parity",
+      "source_line": 12746,
+      "status": "verified",
+      "scope": "The even half-sum and the odd half-difference times the root reconstruct the coefficient in the quotient, including after integration. No universal loop parity is assumed.",
+      "lean": [
+        "UV.Carrier.carrier_even_odd_reconstruction",
+        "UV.Carrier.carrier_even_odd_characters",
+        "UV.SectorPlane.quotient_parity",
+        "UV.SectorPlane.integrated_characters"
+      ]
+    },
+    {
+      "label": "eq:character-norm",
+      "source_line": 12765,
+      "status": "verified",
+      "scope": "The quotient norm is the maximum of the character norms and is submultiplicative. The same identity holds for the two integrated projections of an integrable graph.",
+      "lean": [
+        "UV.Carrier.character_norm_eq",
+        "UV.Carrier.quotient_character_norm_submultiplicative",
+        "UV.SectorPlane.integrated_characters",
+        "UV.Carrier.quotient_character_norm",
+        "UV.Carrier.quotient_character_integral_norm_bound"
       ]
     },
     {
@@ -15793,14 +15976,23 @@
     {
       "label": "eq:native-relative-word-uv",
       "source_line": 42731,
-      "status": "partial",
-      "scope": "The literal mass-gapped ordered trace of the difference at common carrier and spatial momenta has a uniform L¹ bound for any finite number of slots and all affine shifts. The temporal squared envelope integrates to π/m. Identifying the displayed trace with derivatives of the normalized infinite-volume Schur determinant remains open. At finite cutoff the full determinant and the onsite determinant perturbed by the very same scalar source give a quotient whose absolutely convergent complex logarithm contains the difference of the two cyclic powers at every positive order.",
+      "status": "verified",
+      "scope": "For every all-density ordering the two log determinants have the same scalar perturbation on the same momentum sections. The signed cyclic coefficient gives precisely the trace difference at the original loop momentum, with shifts given by prefix sums. The finite-section density recovers the integral of that difference for conserved external transfers. The joint L¹ estimate holds for arbitrary shifts. The two traces are never integrated separately in four dimensions.",
       "lean": [
         "UV.SectorPlane.twoBand_resolvent_difference_bound",
         "UV.SectorPlane.twoBand_frequency_integral",
         "UV.SectorPlane.twoBand_relative_word_bound",
         "UV.SectorPlane.twoBand_relative_word_integrable",
-        "UV.SectorPlane.twoBand_finite_relative_source_series"
+        "UV.SectorPlane.twoBand_finite_relative_source_series",
+        "UV.SectorPlane.RelativeOrbit.temporal_word",
+        "UV.SectorPlane.RelativeOrbit.power_trace",
+        "UV.SectorPlane.RelativeOrbit.relative_series",
+        "UV.SectorPlane.RelativeOrbit.sections",
+        "UV.SectorPlane.RelativeOrbit.density",
+        "UV.SectorPlane.RelativeOrbit.graded_power",
+        "UV.SectorPlane.RelativeOrbit.log_blocks",
+        "UV.SectorPlane.RelativeOrbit.electric_coefficient",
+        "UV.SectorPlane.RelativeOrbit.native_relative"
       ]
     },
     {
@@ -15885,6 +16077,111 @@
       "lean": [
         "UV.ContinueRigidLaw.laplaceTransform_angularLaw",
         "UV.ContinueRigidLaw.probability_emittedEnergyLaw"
+      ]
+    },
+    {
+      "label": "eq:heat-family",
+      "source_line": 44457,
+      "status": "verified",
+      "scope": "On the locked Euclidean plane the norm of the unit carrier gives z=a²(q₀²+‖k‖²). The point-depth transform is the indicated heat exponential, the maximal support gap is exactly the depth, and the inverse moments are finite at all orders.",
+      "lean": [
+        "UV.heatDirac_laplace",
+        "UV.heatDirac_inverseMoment",
+        "UV.gaussian_dirac_no_atom",
+        "UV.gaussian_dirac_inverseMoment_finite",
+        "UV.SectorPlane.Plane.heat_argument",
+        "UV.SectorPlane.Plane.heat_atom",
+        "UV.SectorPlane.domain_table",
+        "UV.heatDirac_complex_laplace_entire"
+      ]
+    },
+    {
+      "label": "eq:power-family",
+      "source_line": 44469,
+      "status": "verified",
+      "scope": "The gamma heat law has total mass one, no atom or positive gap and the stated power transform at the intrinsic Euclidean argument, including zero. Its positive exponential domain ends strictly below b.",
+      "lean": [
+        "UV.powerKernelMeasure_probability",
+        "UV.powerKernel_laplace",
+        "UV.powerKernelMeasure_no_atom",
+        "UV.powerKernelMeasure_no_positive_gap",
+        "UV.powerKernel_exponential_integrable_iff",
+        "UV.SectorPlane.Plane.power_threshold",
+        "UV.SectorPlane.domain_table"
+      ]
+    },
+    {
+      "label": "eq:gamma-inverse-moments",
+      "source_line": 44474,
+      "status": "verified",
+      "scope": "The real Gamma formula holds below the shape parameter. The extended integral is infinite at and above the threshold. In particular the global selected-line moment at 1+D/2 is finite exactly for D<2(ν−1). This describes that sufficient test for graphs.",
+      "lean": [
+        "UV.powerKernel_inverseMoment",
+        "UV.powerKernel_inverseMoment_finite_iff",
+        "UV.powerKernel_inverseMoment_infinite",
+        "UV.SectorPlane.Plane.power_threshold"
+      ]
+    },
+    {
+      "label": "eq:finite-mixture",
+      "source_line": 44487,
+      "status": "verified",
+      "scope": "For normalized strictly positive weights the finite heat mixture on one plane has the displayed Laplace transform and all inverse moments. The largest gap is the smallest depth, including repeated minima.",
+      "lean": [
+        "UV.finiteHeatMeasure_probability",
+        "UV.finiteHeatMeasure_laplace",
+        "UV.finiteHeatMeasure_inverseMoment",
+        "UV.finiteHeatMeasure_inverseMoment_finite",
+        "UV.finiteHeatMeasure_positive_gap",
+        "UV.SectorPlane.Plane.finite_mixture",
+        "UV.finiteHeatMeasure_complex_laplace_entire"
+      ]
+    },
+    {
+      "label": "eq:stable-family",
+      "source_line": 44496,
+      "status": "verified",
+      "scope": "For 0<r<1 a single nonnegative probability law works at all Euclidean momenta and scales, including zero. The proof combines the transform, support reaching zero, the positive-moment threshold and the empty positive exponential domain. At r=1 the representing law is the unit-depth point mass.",
+      "lean": [
+        "UV.compact_probability_limit",
+        "UV.nnCompoundPoisson_laplace_deficit",
+        "UV.stable_compound_laplace_tendsto",
+        "UV.nonnegative_laplace_limit_exists",
+        "UV.stretched_exponential_representing_measure",
+        "UV.general_stable_law_source_conclusions",
+        "UV.stretched_laplace_nonnegative_argument",
+        "UV.general_stable_law_nonnegative_transform",
+        "UV.SectorPlane.stable_family",
+        "UV.SectorPlane.domain_table",
+        "UV.stable_r_one_representing_law_unique"
+      ]
+    },
+    {
+      "label": "eq:stable-inverse-moments",
+      "source_line": 44506,
+      "status": "verified",
+      "scope": "Tonelli and the Mellin integral give Γ(β/r)/(rΓ(β)) for every β>0. The same law has finite positive moments only below r. Lean also identifies the general and explicit half-order expressions for every positive β.",
+      "lean": [
+        "UV.stretched_laplace_source_inverseMoments",
+        "UV.SectorPlane.stable_family",
+        "UV.SectorPlane.Plane.stable_half",
+        "UV.laplace_mellin_inverseMoment",
+        "UV.stretched_mellin_integral",
+        "UV.stretched_laplace_inverseMoment"
+      ]
+    },
+    {
+      "label": "eq:stable-half-density",
+      "source_line": 44520,
+      "status": "verified",
+      "scope": "The zero auxiliary mass law gives the literal half-stable density. Its locked multiplier is exp(−|a|√(q₀²+‖k‖²)). Both inverse-moment formulas agree, with no positive exponential moment.",
+      "lean": [
+        "UV.oqedMeasure_zero_probability",
+        "UV.oqedLaplace_nonnegative",
+        "UV.oqedInverseMoment_zero",
+        "UV.oqedExponentialMoment_finite_iff",
+        "UV.SectorPlane.Plane.stable_half",
+        "UV.oqedMeasure_no_positive_gap"
       ]
     },
     {

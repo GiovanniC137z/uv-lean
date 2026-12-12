@@ -1948,3 +1948,6 @@ import UV.HeatLinkChargeContinuity
 import UV.HeatLinkSchurFredholm
 import UV.OrderedMaxwellPaths
 import UV.SoftTorusPhotonLimit
+import UV.LockedCarrierLines
+import UV.LockedKernelDomains
+import UV.RelativeOrbitExtraction
