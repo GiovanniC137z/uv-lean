@@ -1961,3 +1961,7 @@ import UV.RadialWardUniform
 import UV.LockedEffectiveDomain
 import UV.LockedMassiveLines
 import UV.RadialWardSigned
+import UV.TrialBallChiu
+import UV.TrialCovariance
+import UV.TrialLines
+import UV.TrialMatter

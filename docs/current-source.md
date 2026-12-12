@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-452 of 758 displays have an individual mapping, including 427 verified, 20 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+464 of 758 displays have an individual mapping, including 436 verified, 23 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -870,14 +870,14 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:QED-reference-spectrum](../paper/current/UV.tex#L46164) | verified · [Archive, same display](equation-coverage.md#eq-QED-reference-spectrum) |
 | [eq:QED-directed-spectrum-interface](../paper/current/UV.tex#L46178) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-QED-directed-spectrum-interface) |
 | [eq:QED-directed-reference-jump](../paper/current/UV.tex#L46185) | verified · [Archive, same display](equation-coverage.md#eq-QED-directed-reference-jump) |
-| [eq:OQED-source-matter](../paper/current/UV.tex#L46233) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-source-matter) |
+| [eq:OQED-source-matter](../paper/current/UV.tex#L46233) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-source-matter) |
 | [eq:OQED-source-action](../paper/current/UV.tex#L46258) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-source-action) |
-| [eq:fw-oqed-rescaling](../paper/current/UV.tex#L46286) | No separate equation mapping |
+| [eq:fw-oqed-rescaling](../paper/current/UV.tex#L46286) | verified |
 | [eq:OQED-Abelian-BRST](../paper/current/UV.tex#L46315) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-Abelian-BRST) |
-| [eq:fw-oqed-gaugefermion](../paper/current/UV.tex#L46333) | No separate equation mapping |
-| [eq:polish-covariant-dirac](../paper/current/UV.tex#L46360) | No separate equation mapping |
-| [eq:polish-trial-vertex](../paper/current/UV.tex#L46394) | No separate equation mapping |
-| [eq:polish-trial-second-variation](../paper/current/UV.tex#L46422) | No separate equation mapping |
+| [eq:fw-oqed-gaugefermion](../paper/current/UV.tex#L46333) | verified |
+| [eq:polish-covariant-dirac](../paper/current/UV.tex#L46360) | partial |
+| [eq:polish-trial-vertex](../paper/current/UV.tex#L46394) | partial |
+| [eq:polish-trial-second-variation](../paper/current/UV.tex#L46422) | partial |
 | [eq:polish-trial-contact](../paper/current/UV.tex#L46433) | No separate equation mapping |
 | [eq:OQED-normalized-kernel](../paper/current/UV.tex#L46476) | verified · [Archive, same display](equation-coverage.md#eq-OQED-normalized-kernel) |
 | [eq:OQED-dimensionless-measure](../paper/current/UV.tex#L46489) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-dimensionless-measure) |
@@ -898,9 +898,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-crossover-H](../paper/current/UV.tex#L46764) | verified · [Archive, same display](equation-coverage.md#eq-OQED-crossover-H) |
 | [eq:OQED-strong-depth-crossover](../paper/current/UV.tex#L46774) | verified · [Archive, same display](equation-coverage.md#eq-OQED-strong-depth-crossover) |
 | [eq:OQED-large-mu-crossover](../paper/current/UV.tex#L46782) | verified · [Archive, same display](equation-coverage.md#eq-OQED-large-mu-crossover) |
-| [eq:OQED-Euclidean-lines](../paper/current/UV.tex#L46822) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Euclidean-lines) |
-| [eq:OQED-directed-lines](../paper/current/UV.tex#L46843) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-directed-lines) |
-| [eq:OQED-vertex-budget](../paper/current/UV.tex#L46872) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-vertex-budget) |
+| [eq:OQED-Euclidean-lines](../paper/current/UV.tex#L46822) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Euclidean-lines) |
+| [eq:OQED-directed-lines](../paper/current/UV.tex#L46843) | verified · [Archive, same display](equation-coverage.md#eq-OQED-directed-lines) |
+| [eq:OQED-vertex-budget](../paper/current/UV.tex#L46872) | verified · [Archive, same display](equation-coverage.md#eq-OQED-vertex-budget) |
 | [eq:OQED-spectral-volume-certificate](../paper/current/UV.tex#L46949) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-spectral-volume-certificate) |
 | [eq:OQED-kernel-Lp](../paper/current/UV.tex#L46973) | verified · [Archive, same display](equation-coverage.md#eq-OQED-kernel-Lp) |
 | [eq:OQED-explicit-Ward-obstruction](../paper/current/UV.tex#L46987) | verified · [Archive, same display](equation-coverage.md#eq-OQED-explicit-Ward-obstruction) |
@@ -930,7 +930,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-scalar-signed-enclosure](../paper/current/UV.tex#L47703) | verified · [Archive, same display](equation-coverage.md#eq-OQED-scalar-signed-enclosure) |
 | [eq:OQED-scalar-second-coefficient](../paper/current/UV.tex#L47755) | verified · [Archive, same display](equation-coverage.md#eq-OQED-scalar-second-coefficient) |
 | [eq:OQED-electron-shell-weight](../paper/current/UV.tex#L47771) | verified · [Archive, same display](equation-coverage.md#eq-OQED-electron-shell-weight) |
-| [eq:OQED-subtracted-bubble-def](../paper/current/UV.tex#L47807) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-subtracted-bubble-def) |
+| [eq:OQED-subtracted-bubble-def](../paper/current/UV.tex#L47807) | verified · [Archive, same display](equation-coverage.md#eq-OQED-subtracted-bubble-def) |
 | [eq:OQED-subtraction-uniform-bound](../paper/current/UV.tex#L47813) | verified · [Archive, same display](equation-coverage.md#eq-OQED-subtraction-uniform-bound) |
 | [eq:OQED-subtraction-limit](../paper/current/UV.tex#L47821) | verified · [Archive, same display](equation-coverage.md#eq-OQED-subtraction-limit) |
 | [eq:OQED-subtraction-slope-limit](../paper/current/UV.tex#L47829) | verified · [Archive, same display](equation-coverage.md#eq-OQED-subtraction-slope-limit) |
@@ -949,9 +949,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fw-elastic-phase-space](../paper/current/UV.tex#L48158) | No separate equation mapping |
 | [eq:OQED-medium-line](../paper/current/UV.tex#L48190) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-medium-line) |
 | [eq:OQED-completed-skeleton](../paper/current/UV.tex#L48206) | No separate equation mapping · [Archive, revised display](equation-coverage.md#eq-OQED-completed-skeleton) |
-| [eq:OQED-Schur-increment](../paper/current/UV.tex#L48242) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-Schur-increment) |
+| [eq:OQED-Schur-increment](../paper/current/UV.tex#L48242) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Schur-increment) |
 | [eq:OQED-Schur-error-bound](../paper/current/UV.tex#L48253) | verified · [Archive, same display](equation-coverage.md#eq-OQED-Schur-error-bound) |
-| [eq:OQED-pole-bookkeeping-family](../paper/current/UV.tex#L48280) | No separate equation mapping · [Archive, same display](equation-coverage.md#eq-OQED-pole-bookkeeping-family) |
+| [eq:OQED-pole-bookkeeping-family](../paper/current/UV.tex#L48280) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-bookkeeping-family) |
 | [eq:OQED-pole-error-bound](../paper/current/UV.tex#L48299) | verified · [Archive, same display](equation-coverage.md#eq-OQED-pole-error-bound) |
 | [eq:OQED-aposteriori-Schur](../paper/current/UV.tex#L48326) | verified · [Archive, same display](equation-coverage.md#eq-OQED-aposteriori-Schur) |
 | [eq:OQED-finite-pole-contour-test](../paper/current/UV.tex#L48369) | verified · [Archive, same display](equation-coverage.md#eq-OQED-finite-pole-contour-test) |

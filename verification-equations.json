@@ -5450,5 +5450,126 @@
       "UV.SectorPlane.RadialWard.combined_norm",
       "UV.SectorPlane.RadialWard.signed_and_absolute"
     ]
+  },
+  "eq:OQED-source-matter": {
+    "status": "verified",
+    "scope": "For the ordered matter term the two spinor jets start independent. Restricting the starred jet by componentwise multiplicative conjugation fixing the gauge field and negating the imaginary unit produces the conjugate term with the opposite charge sign. The resulting half-sum is fixed by the involution. The Abelian curvature variation vanishes for commuting derivatives.",
+    "lean": [
+      "UV.SectorPlane.Trial.restrict_matter",
+      "UV.SectorPlane.Trial.real_matter",
+      "UV.abelian_curvature_invariant"
+    ]
+  },
+  "eq:fw-oqed-rescaling": {
+    "status": "verified",
+    "scope": "For positive Z the source pairing is unchanged, the covariant derivative scales by the square root of Z, and the full doubled matter term scales by Z with unchanged mass and inversely rescaled charge. These are coefficient identities on one support.",
+    "lean": [
+      "UV.SectorPlane.Trial.source_pairing",
+      "UV.SectorPlane.Trial.connection_scaling",
+      "UV.SectorPlane.Trial.ordered_scaling",
+      "UV.SectorPlane.Trial.canonical_matter"
+    ]
+  },
+  "eq:fw-oqed-gaugefermion": {
+    "status": "verified",
+    "scope": "For the linear gauge the variation of minus the divergence gives the negative of the ghost kinetic operator. The left odd product rule gives the positive ordered ghost term and the negative auxiliary quadratic. The integral follows for integrable density and continuous differential. No auxiliary contour or interacting measure is constructed.",
+    "lean": [
+      "UV.SectorPlane.Trial.fixing_variation",
+      "UV.SectorPlane.Trial.gauge_density",
+      "UV.SectorPlane.Trial.gauge_integral"
+    ]
+  },
+  "eq:polish-covariant-dirac": {
+    "status": "partial",
+    "scope": "The connection and Laplacian transform by conjugation for an admitted multiplication. The finite free Fourier blocks and constant-field momentum shift are derived. The massive inverse profile is analytic on an enclosing spectral disk. Transport through the operator functional calculus remains outside this mapping.",
+    "lean": [
+      "UV.SectorPlane.Trial.gauge_connection",
+      "UV.SectorPlane.Trial.gauge_lap",
+      "UV.SectorPlane.Trial.lap_free",
+      "UV.SectorPlane.Trial.bare_free",
+      "UV.SectorPlane.Trial.constant_shift",
+      "UV.SectorPlane.Trial.profile_real",
+      "UV.SectorPlane.Trial.spectral_circle"
+    ]
+  },
+  "eq:polish-trial-vertex": {
+    "status": "partial",
+    "scope": "The two free Fourier insertions are computed. The displayed vertex equals the Ball–Chiu choice, contracts to the exact Ward difference at all momenta, and is jointly continuous for positive kernel mass. The isolated bubble and the specified Fourier commutator contact test give distinct obstructions. Deriving the profile insertion by differentiation of the full action remains outside this mapping.",
+    "lean": [
+      "UV.SectorPlane.Trial.lap_mark",
+      "UV.SectorPlane.Trial.slash_mark",
+      "UV.SectorPlane.Trial.profile_slope",
+      "UV.SectorPlane.Trial.ball_chiu",
+      "UV.SectorPlane.Trial.ward",
+      "UV.SectorPlane.Trial.continuous_vertex",
+      "UV.SectorPlane.Trial.bubble_obstruction",
+      "UV.SectorPlane.Trial.commutator_growth"
+    ]
+  },
+  "eq:polish-trial-second-variation": {
+    "status": "partial",
+    "scope": "The mixed derivative of the negative sum of covariant squares gives both multiplication orders. Commuting Abelian variations give the stated factor of twice the squared charge. The contour formula for the second profile derivative remains open here.",
+    "lean": [
+      "UV.SectorPlane.Trial.lap_deriv",
+      "UV.SectorPlane.Trial.mixed_deriv",
+      "UV.SectorPlane.Trial.abelian_contact"
+    ]
+  },
+  "eq:OQED-Euclidean-lines": {
+    "status": "verified",
+    "scope": "On the spacelike ray the principal square root gives the Euclidean kernel. The electron coefficient is a two-sided inverse of the dressed symbol for positive fermion mass. At nonzero momentum multiplication of the Feynman-gauge photon by the squared norm gives the same single kernel times the identity.",
+    "lean": [
+      "UV.SectorPlane.oqed_spacelike",
+      "UV.SectorPlane.oqed_euclidean"
+    ]
+  },
+  "eq:OQED-directed-lines": {
+    "status": "verified",
+    "scope": "The entrywise spinor and unit-direction photon contractions have the same finite vectorial displacement and numerator, the electron and photon denominators, and opposite Maxwell sign. The normalized running unit requires a nonzero axial component. Both characters are evaluated, with a pointwise boundary limit only away from the corresponding pole.",
+    "lean": [
+      "UV.SectorPlane.Plane.oqed_numerator_characters",
+      "UV.SectorPlane.Plane.oqed_factor_characters",
+      "UV.SectorPlane.Plane.oqed_lines",
+      "UV.SectorPlane.Plane.oqed_factor_boundary"
+    ]
+  },
+  "eq:OQED-vertex-budget": {
+    "status": "verified",
+    "scope": "The printed bound on the complete numerator is an input. With bounded covariance envelopes the signed residual coercivity gives an integrable majorant and absolute convergence for the literal O-QED graph. This does not certify a numerator bound for a proposed action.",
+    "lean": [
+      "UV.residual_complete_graph_bound",
+      "UV.residual_coercivity_graph",
+      "UV.oqed_fixed_graph_residual"
+    ]
+  },
+  "eq:OQED-subtracted-bubble-def": {
+    "status": "verified",
+    "scope": "For the literal positive-depth difference the two terms can be put on a common routing and recentered into the nonnegative half integral of the squared line difference. The uniform bound and subtracted zero-depth limit apply to this difference.",
+    "lean": [
+      "UV.scalarSubtractedBubble_common_integral",
+      "UV.scalarSubtractedBubble_centered_square",
+      "UV.scalarSubtractedBubble_uniform_bound",
+      "UV.scalarSubtractedBubble_zero_depth"
+    ]
+  },
+  "eq:OQED-Schur-increment": {
+    "status": "verified",
+    "scope": "For the fixed baseline and the stated Neumann margins the two inverse identities give the ordered Schur difference, with its norm estimate. The two-space version uses the domain and codomain norms of a bounded isomorphism.",
+    "lean": [
+      "UV.response_original_inverse_bound",
+      "UV.response_original_resolvent_identity",
+      "UV.response_original_schur_error",
+      "UV.graph_domain_schur_error"
+    ]
+  },
+  "eq:OQED-pole-bookkeeping-family": {
+    "status": "verified",
+    "scope": "The pole parameter multiplies the entire fixed correction in the affine pencil. At a simple baseline pole the derivative is computed from the left and right null vectors. The finite retained pencil also has an analytic branch under the contour margin. The admitted operator version requires its stated analytic realization.",
+    "lean": [
+      "UV.affine_pencil_root_null_derivative",
+      "UV.matrixPoleRoot_null_derivative",
+      "UV.matrix_pole_holomorphic_family",
+      "UV.admitted_operator_pole_derivative"
+    ]
   }
 }
