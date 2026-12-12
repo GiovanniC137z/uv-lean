@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-704 of 758 labels have an individual mapping, including 532 verified, 45 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+705 of 758 labels have an individual mapping, including 533 verified, 45 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -241,7 +241,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeA-relative](../paper/current/UV.tex#L1200) | No separate equation mapping |
 | [eq:physical-scalar-bernstein-uv](../paper/current/UV.tex#L1244) | No separate equation mapping |
 | [eq:physical-scalar-magnetic-uv](../paper/current/UV.tex#L1255) | No separate equation mapping |
-| [eq:physical-spinor-magnetic-uv](../paper/current/UV.tex#L1394) | No separate equation mapping |
+| [eq:physical-spinor-magnetic-uv](../paper/current/UV.tex#L1394) | verified |
 | [eq:uvpeA-induced](../paper/current/UV.tex#L1452) | verified |
 | [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | verified |
 | [eq:uvpeA-hessian](../paper/current/UV.tex#L1521) | verified |

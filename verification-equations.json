@@ -6825,5 +6825,19 @@
       "UV.PairPlane.scale_contact",
       "UV.PairPlane.contact_constant"
     ]
+  },
+  "eq:physical-spinor-magnetic-uv": {
+    "status": "verified",
+    "scope": "For the stated common-cell sum, the positive finite vector mass and signed spectral domination imply u times the density tends to (eB)²/(24π²). Lean takes B to denote eB≠0 and h=2|eB|. Each sum is absolutely convergent at fixed u>0. The resulting density fails to be integrable on every upper tail.",
+    "lean": [
+      "UV.SpinorSpectral.Data.slope_limits",
+      "UV.SpinorSpectral.trapezoid",
+      "UV.SpinorSpectral.cell_limit",
+      "UV.SpinorSpectral.gap_sum",
+      "UV.SpinorSpectral.cell_summable",
+      "UV.SpinorSpectral.landau_limit",
+      "UV.SpinorSpectral.Data.magnetic",
+      "UV.SpinorSpectral.Data.magnetic_divergence"
+    ]
   }
 }

@@ -31,20 +31,73 @@
       "lean": []
     },
     "unnumbered-006": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Write dρ_S=a dρ_V with measurable real density |a(s)|≤√s almost everywhere. For a finite vector law supported on s≥0, differentiating the integrals gives the displayed limits for all natural derivative orders. The scalar scale is x^j√x. No finite positive moment of the vector law is used.",
       "lean": [
-        "UV.positive_spectral_mass_limit_finite"
-      ],
-      "scope": "The finite positive vector spectral law gives xV(x) tending to its total mass. The signed scalar law and the differentiated higher-order limits still need verification."
+        "UV.SpinorSpectral.kernel_int",
+        "UV.SpinorSpectral.kernel_deriv",
+        "UV.SpinorSpectral.spectral_jet",
+        "UV.SpinorSpectral.vector_limit",
+        "UV.SpinorSpectral.scalar_limit"
+      ]
     },
     "unnumbered-007": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For h(r)=2f(r²), the operator is e² times the actual Hessian. Integrating the tangential lower bound over the open annulus and applying the fundamental theorem gives e²(2π²)R²|h(2R)−h(R)| with no Fourier normalization. Smoothness of the spectral weight is derived at positive arguments.",
       "lean": [
-        "UV.radialContactOperator_actual_hessian",
-        "UV.radialContactOperator_norm",
-        "UV.radialContactOperator_norm_test"
-      ],
-      "scope": "The four-dimensional radial Hessian has an exact operator norm controlling its tangential coefficient, with an exterior radial integral formula. The annular fundamental-theorem estimate in terms of h(2R)−h(R) is not yet established."
+        "UV.SpinorSpectral.hessian",
+        "UV.SpinorSpectral.polar",
+        "UV.SpinorSpectral.profile_norm",
+        "UV.SpinorSpectral.shell_bound",
+        "UV.SpinorSpectral.Data.smooth"
+      ]
+    },
+    "unnumbered-008": {
+      "status": "verified",
+      "scope": "Positive finite vector mass and the signed density bound imply h(2R)−h(R)→4 log 2. Absolute integrability of J+M outside any fixed radius forces the claimed lower bound on the liminf of the scaled shell cost of M. Lean uses nonnegative extended reals for this liminf and proves integrability on each sufficiently distant shell.",
+      "lean": [
+        "UV.SpinorSpectral.Data.asymptotic",
+        "UV.SpinorSpectral.Data.shell_limit",
+        "UV.SpinorSpectral.shell_integrable",
+        "UV.SpinorSpectral.compensation",
+        "UV.SpinorSpectral.Data.compensation_bound"
+      ]
+    },
+    "unnumbered-009": {
+      "status": "verified",
+      "scope": "On the harmonics k+nq of a nonzero transfer, the two cosine shifts act on weighted input and ordinary output sequences. Their exact exponentials implement the opposite gauge factors. The second derivative at zero of the traced diagonal gives e²/2 times the centered difference. This uses the specified free log symbol on the invertible infrared sector.",
+      "lean": [
+        "UV.SpinorSpectral.Data.orbit_bound",
+        "UV.SpinorSpectral.plain_apply",
+        "UV.SpinorSpectral.lifted_apply",
+        "UV.SpinorSpectral.coordinate_deriv",
+        "UV.SpinorSpectral.coordinate_second",
+        "UV.SpinorSpectral.diagonal_second",
+        "UV.SpinorSpectral.Data.gauge"
+      ]
+    },
+    "unnumbered-010": {
+      "status": "verified",
+      "scope": "For the signed spectral symbol 2f(|k|²)+c and fixed q≠0, the error multiplied by |k|² tends to zero along every family with |k|→∞, uniformly in direction. Balls about a perpendicular unit ray prove failure of absolute integrability on every exterior for the second difference. This test is longitudinal.",
+      "lean": [
+        "UV.SpinorSpectral.Data.jet_limits",
+        "UV.SpinorSpectral.Data.log_jets",
+        "UV.SpinorSpectral.Data.slope_limits",
+        "UV.SpinorSpectral.intermediate",
+        "UV.SpinorSpectral.offset_limit",
+        "UV.SpinorSpectral.Data.transfer",
+        "UV.SpinorSpectral.transverse_patch",
+        "UV.SpinorSpectral.Data.cone"
+      ]
+    },
+    "unnumbered-011": {
+      "status": "verified",
+      "scope": "The exact trapezoidal error is the integral of t(h−t)f″(z+t)/2 for z,h>0. The spectral logarithm is smooth on the whole positive axis and the weight integrates to h³/12 with the factor 1/2.",
+      "lean": [
+        "UV.SpinorSpectral.Data.smooth",
+        "UV.SpinorSpectral.trapezoid",
+        "UV.SpinorSpectral.parabola"
+      ]
     },
     "unnumbered-012": {
       "status": "verified",

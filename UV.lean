@@ -2530,3 +2530,15 @@ import UV.PairPlaneTime
 import UV.PairPlaneWave
 import UV.PairPlaneContact
 import UV.PairPlaneVirial
+import UV.SpinorSpectralAnnulus
+import UV.SpinorSpectralCell
+import UV.SpinorSpectralGauge
+import UV.SpinorSpectralJet
+import UV.SpinorSpectralMagnetic
+import UV.SpinorSpectralOrbit
+import UV.SpinorSpectralSlope
+import UV.SpinorSpectralTaylor
+import UV.SpinorSpectralTransfer
+import UV.SpinorSpectralWeight
+import UV.SpinorSpectralCone
+import UV.SpinorSpectralFlux
