@@ -5184,28 +5184,43 @@
       "scope": "For any finite collection of real coordinates k and complex shifts P, expanding the complex square gives the exact modulus of the Gaussian with both printed exponents."
     },
     "unnumbered-801": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For Q=ωn+k with a unit time axis n and nonzero spatial k perpendicular to n, the temporal entry of the transverse tensor times the measured scalar heat response is exactly ‖k‖² Πₚ(ω²+‖k‖²). The scalar response uses the charged trace with a transverse unit polarization.",
       "lean": [
-        "UV.MeasuredFinish.measured_maxwell",
-        "UV.LocalLaws.charged_trace"
-      ],
-      "scope": "The unit transverse response is evaluated for arbitrary nonzero four-momentum. The temporal component at fixed spatial momentum also needs a projection to the temporal basis with its |k|² multiplier."
+        "UV.MeasuredFinish.temporal_entry",
+        "UV.MeasuredFinish.measured_maxwell"
+      ]
     },
     "unnumbered-802": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For positive mass squared, heat scale and X, p≥2 and nonzero charge, the weighted proper-time integral is strictly positive and bounded by the displayed X^(−7/4) expression with coefficient e²Γ(7/4)/(2π²a^(7/4)). Beta integrability controls both endpoints. Strict positivity requires e≠0.",
       "lean": [
-        "UV.MeasuredFinish.measured_int",
-        "UV.MeasuredFinish.heatH_bound",
-        "UV.MeasuredFinish.heat_weight_bounds"
-      ],
-      "scope": "The measured proper-time integrand is integrable and the heat profile has its second-power tail bound. The specific uniform X^(−7/4) estimate with the indicated parameter integral and strict positivity are not established by those facts alone."
+        "UV.MeasuredFinish.endpoint_weight",
+        "UV.MeasuredFinish.heat_fraction",
+        "UV.MeasuredFinish.slice_estimate",
+        "UV.MeasuredFinish.polarization_bound"
+      ]
+    },
+    "unnumbered-803": {
+      "status": "verified",
+      "scope": "The ratio of the two-pulse form to ε² tends to K″(0), giving the stated little-o remainder and strict negativity for K″(0)<0. For a finite positive frequency weight with finite second moment and positive mass off zero, differentiation under the cosine integral proves the coefficient and sign.",
+      "lean": [
+        "UV.MeasuredFinish.pulse_limit",
+        "UV.MeasuredFinish.pulse_negative",
+        "UV.MeasuredFinish.temporal_derivatives",
+        "UV.MeasuredFinish.temporal_obstruction"
+      ]
     },
     "unnumbered-804": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Tonelli and Gaussian scaling bound the actual second frequency moment of ‖k‖² heatPhoton for arbitrary measurable nonnegative weights by the product of the two stated integrals. For W≤1, nonzero mass and finite unmarked vacuum, the bound gives a finite moment.",
       "lean": [
-        "UV.MeasuredFinish.hard_profile_integral"
-      ],
-      "scope": "The positive heat response is written as the exact iterated Feynman-parameter and duration integral. Integrating the second frequency moment against its Gaussian and proving the t^(−5/2) bound are still open."
+        "UV.MeasuredFinish.hard_profile_integral",
+        "UV.MeasuredFinish.frequency_gaussian",
+        "UV.MeasuredFinish.frequency_slice",
+        "UV.MeasuredFinish.frequency_budget",
+        "UV.MeasuredFinish.frequency_finite"
+      ]
     },
     "unnumbered-805": {
       "status": "definition_or_hypothesis",

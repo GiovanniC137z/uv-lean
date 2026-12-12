@@ -2561,3 +2561,6 @@ import UV.ExactBallPair
 import UV.MarginalRadial
 import UV.WilsonDensitySquare
 import UV.PhotonRecord
+import UV.HeatPolarizationBound
+import UV.HeatFrequency
+import UV.TemporalPulse
