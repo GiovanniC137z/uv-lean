@@ -47,7 +47,7 @@ theorem res_insertion_deriv {Y B : A} (hx : HasDerivAt X Y t) (hh : HasDerivAt H
     HasDerivAt (fun s => res (X s) z * H s * res (X s) z)
       (S*B*S + S*H t*S*Y*S + S*Y*S*H t*S) t := by
   have h := res_deriv hx hu
-  simpa only [add_mul,mul_assoc,add_comm,add_left_comm,add_assoc] using (h.mul hh).mul h
+  simpa only [Pi.mul_apply,add_mul,mul_assoc,add_comm,add_left_comm,add_assoc] using (h.mul hh).mul h
 
 theorem map_contour {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
     (T : A →L[ℂ] B) {F : ℂ → A} (hr : 0 ≤ r) (hc : ContinuousOn F (sphere c r)) :

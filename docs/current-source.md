@@ -216,7 +216,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 
 ## Labeled equations
 
-465 of 758 displays have an individual mapping, including 439 verified, 21 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
+465 of 758 displays have an individual mapping, including 440 verified, 20 partial, and 5 definitions or hypotheses. The remaining displays include definitions, hypotheses and consequences that may also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -876,7 +876,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:OQED-Abelian-BRST](../paper/current/UV.tex#L46315) | verified · [Archive, revised display](equation-coverage.md#eq-OQED-Abelian-BRST) |
 | [eq:fw-oqed-gaugefermion](../paper/current/UV.tex#L46333) | verified |
 | [eq:polish-covariant-dirac](../paper/current/UV.tex#L46360) | verified |
-| [eq:polish-trial-vertex](../paper/current/UV.tex#L46394) | partial |
+| [eq:polish-trial-vertex](../paper/current/UV.tex#L46394) | verified |
 | [eq:polish-trial-second-variation](../paper/current/UV.tex#L46422) | verified |
 | [eq:polish-trial-contact](../paper/current/UV.tex#L46433) | verified |
 | [eq:OQED-normalized-kernel](../paper/current/UV.tex#L46476) | verified · [Archive, same display](equation-coverage.md#eq-OQED-normalized-kernel) |

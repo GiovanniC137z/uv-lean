@@ -5493,21 +5493,28 @@
       "UV.SectorPlane.Trial.bare_free",
       "UV.SectorPlane.Trial.constant_shift",
       "UV.SectorPlane.Trial.profile_real",
-      "UV.SectorPlane.Trial.spectral_circle"
+      "UV.SectorPlane.Trial.spectral_circle",
+      "UV.SectorPlane.Trial.free_action",
+      "UV.SectorPlane.Trial.block_eq"
     ]
   },
   "eq:polish-trial-vertex": {
-    "status": "partial",
-    "scope": "The two free Fourier insertions are computed. The displayed vertex equals the Ball–Chiu choice, contracts to the exact Ward difference at all momenta, and is jointly continuous for positive kernel mass. The isolated bubble and the specified Fourier commutator contact test give distinct obstructions. Deriving the profile insertion by differentiation of the full action remains outside this mapping.",
+    "status": "verified",
+    "scope": "For any finite list of Euclidean momenta the derivative of the same symmetrized operator in an arbitrary Fourier insertion is exactly the charge times its mode coefficient times the printed vertex. The contour calculation includes repeated eigenvalues. For positive kernel mass the vertex equals the full Ball–Chiu expression and is jointly continuous. Its Ward contraction holds at all momenta.",
     "lean": [
       "UV.SectorPlane.Trial.lap_mark",
       "UV.SectorPlane.Trial.slash_mark",
+      "UV.SectorPlane.Trial.spectral_circle",
+      "UV.SectorPlane.Trial.divided",
+      "UV.SectorPlane.Trial.diag_first",
+      "UV.SectorPlane.Trial.free_action",
+      "UV.SectorPlane.Trial.vertex_first",
+      "UV.SectorPlane.Trial.evaluated_vertex",
+      "UV.SectorPlane.Trial.action_vertex",
       "UV.SectorPlane.Trial.profile_slope",
       "UV.SectorPlane.Trial.ball_chiu",
       "UV.SectorPlane.Trial.ward",
-      "UV.SectorPlane.Trial.continuous_vertex",
-      "UV.SectorPlane.Trial.bubble_obstruction",
-      "UV.SectorPlane.Trial.commutator_growth"
+      "UV.SectorPlane.Trial.continuous_vertex"
     ]
   },
   "eq:polish-trial-second-variation": {
@@ -5529,12 +5536,14 @@
   },
   "eq:polish-trial-contact": {
     "status": "verified",
-    "scope": "The affine bare symbol has zero mixed derivative. Differentiating the symmetrized action twice yields the three anticommutators, including both cross terms. For finite spectral matrices the profile derivatives are themselves derived on a regular spectral circle.",
+    "scope": "The affine bare symbol has zero mixed derivative. Differentiating the symmetrized action twice yields the three anticommutators, including both cross terms. For finite spectral matrices the profile derivatives are themselves derived on a regular spectral circle. In a constant background the actual derivative tensor equals the shifted-symbol contact tensor, so a diagonal component fails absolute integrability for positive depth, positive masses and nonzero charge.",
     "lean": [
       "UV.SectorPlane.Trial.bare_mixed_zero",
       "UV.SectorPlane.Trial.contact_rule",
       "UV.SectorPlane.Trial.mixed_profile",
-      "UV.SectorPlane.Trial.mixed_contact"
+      "UV.SectorPlane.Trial.mixed_contact",
+      "UV.SectorPlane.Trial.block_tensor",
+      "UV.SectorPlane.Trial.block_obstruction"
     ]
   },
   "eq:OQED-Euclidean-lines": {
