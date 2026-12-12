@@ -30,7 +30,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [thm:uvpeW-sewing](../paper/current/UV.tex#L4597) | verified |
 | [cor:uvpeW-sharp-depth](../paper/current/UV.tex#L4722) | verified |
 | [prop:uvpeW-finite-coupling](../paper/current/UV.tex#L4887) | verified |
-| [thm:g5W-electromagnetic-orders](../paper/current/UV.tex#L4977) | partial |
+| [thm:g5W-electromagnetic-orders](../paper/current/UV.tex#L4977) | verified |
 | [cor:g5W-smooth](../paper/current/UV.tex#L5132) | partial |
 | [prop:s6Wilson-soft](../paper/current/UV.tex#L5197) | verified |
 | [thm:g5-curv-induced](../paper/current/UV.tex#L5455) | pending |
@@ -111,11 +111,11 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
 | [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | pending |
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
-| [prop:pairferm-uv](../paper/current/UV.tex#L18541) | partial |
+| [prop:pairferm-uv](../paper/current/UV.tex#L18541) | verified |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | partial |
 | [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | partial |
-| [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | partial |
-| [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | partial |
+| [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | verified |
+| [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | verified |
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | partial |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | partial |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | partial |
@@ -156,7 +156,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:repair-pair-sewing-uv](../paper/current/UV.tex#L24941) | verified |
 | [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | pending |
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | pending |
-| [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | partial |
+| [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | verified |
 | [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | partial |
 | [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | verified |
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
@@ -178,7 +178,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [prop:native-relative-density-uv](../paper/current/UV.tex#L42922) | verified |
 | [prop:physical-joint-hopping-uv](../paper/current/UV.tex#L43130) | verified |
 | [cor:physical-joint-open-uv](../paper/current/UV.tex#L43263) | verified |
-| [cor:physical-electric-common-depth-uv](../paper/current/UV.tex#L43362) | partial |
+| [cor:physical-electric-common-depth-uv](../paper/current/UV.tex#L43362) | verified |
 | [thm:ct-uv-gauged-graphs](../paper/current/UV.tex#L43440) | partial |
 | [prop:ct-uv-rooted-soft](../paper/current/UV.tex#L43599) | partial |
 | [thm:seam-uv-open](../paper/current/UV.tex#L43765) | pending |
@@ -187,7 +187,7 @@ All 203 named environments and all 758 labeled equation displays match their com
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | pending |
 | [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | pending |
 | [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | pending |
-| [prop:uv-rigid-spectral-atom](../paper/current/UV.tex#L44513) | partial |
+| [prop:uv-rigid-spectral-atom](../paper/current/UV.tex#L44513) | verified |
 | [prop:entire-bubble-remainder](../paper/current/UV.tex#L45163) | verified |
 | [cor:Gaussian-growth-obstruction](../paper/current/UV.tex#L45250) | verified |
 | [prop:stable-bubble-nonanalytic](../paper/current/UV.tex#L45337) | verified |
