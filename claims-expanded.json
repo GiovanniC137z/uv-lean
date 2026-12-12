@@ -5778,7 +5778,7 @@
       "title_tex": "Short-time and short-segment test on the A4 shell",
       "source_line": 26149,
       "statement_tex": "Fix $m=1/L$ and put $h=u(1-u)$,\n$s_1=tu/L^2$, $s_2=t(1-u)/L^2$.\nConsider a transverse two-curvature form whose scalar polarization\ncoefficient at $X=|Q_E|^2$ is\n\\[\n P_j(X)=\\int_0^\\infty \\frac{dt}{t}e^{-m^2t}\n          \\int_0^1du\\,h\\, e^{-thX}M_j(s_1,s_2).\n\\]\nThe curvature insertions give the transverse Hessian eigenvalue\n$XP_j(X)$, up to its overall positive normalization. Sewing a\nMaxwell port of covariance $1/X$ gives an absolutely finite\nfour-momentum integral exactly when $j>2+n/2$. The statement\nincludes coincident marks and simultaneous short durations.\nIt concerns this specified transverse block of a pairing.",
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.shell_mark_flip_sq",
         "UV.shell_mark_word_selected",
@@ -5786,10 +5786,43 @@
         "UV.shell_inclusive_basis",
         "UV.shell_maxwell_radial_integral",
         "UV.shell_short_time_power_iff",
-        "UV.shell_constant_mode_diverges"
+        "UV.shell_constant_mode_diverges",
+        "UV.ShellHeat.Neumann.lower_test",
+        "UV.ShellHeat.Neumann.upper_test",
+        "UV.ShellHeat.Neumann.blur",
+        "UV.ShellHeat.Neumann.moment",
+        "UV.ShellHeat.Neumann.free_lower",
+        "UV.ShellHeat.Neumann.near",
+        "UV.ShellHeat.Neumann.floor_piece",
+        "UV.ShellHeat.Neumann.step",
+        "UV.ShellHeat.Neumann.shift_bound",
+        "UV.ShellHeat.Neumann.upper",
+        "UV.ShellHeat.M_return",
+        "UV.ShellHeat.M_upper",
+        "UV.ShellHeat.interior_geometry",
+        "UV.ShellHeat.mark_lower",
+        "UV.ShellHeat.M_lower",
+        "UV.ShellHeat.trace_upper",
+        "UV.ShellHeat.trace_lower",
+        "UV.ShellHeat.cost_lower",
+        "UV.ShellHeat.cost_integrable",
+        "UV.ShellHeat.cost_iff",
+        "UV.ShellHeat.critical_log",
+        "UV.ShellHeat.sew_gaussian",
+        "UV.ShellHeat.joint",
+        "UV.ShellHeat.beta_one",
+        "UV.ShellHeat.mass_beta",
+        "UV.ShellHeat.normalized_trace",
+        "UV.ShellHeat.short_mark",
+        "UV.ShellHeat.joint_all",
+        "UV.ShellHeat.transverse",
+        "UV.ShellHeat.transverse_port",
+        "UV.ShellHeat.density_eq",
+        "UV.ShellHeat.threshold",
+        "UV.ShellHeat.polarization_iff"
       ],
       "lean_projects": {},
-      "scope": "For the two-state shell connection the selected tensor transition has squared modulus |sin(δ/2)|^(2j), while the inclusive sum through all channels is one. The sewn radial integral is exactly [tu(1−u)]⁻². The reduced two-sided time bounds imply the strict threshold j>2+n/2, with divergence at equality. The unit Neumann zero-mode contribution already forces divergence of the unmarked proper-time integral for each interior fraction and each X≥0. The short-time upper and interior lower bounds for the actual Neumann heat kernel on the ball remain open.",
+      "scope": "For the specified A4 transverse block, the normalized two-arc return at positive length L is absolutely integrable after Maxwell sewing exactly for j > 2 + n/2. This holds jointly in both duration variables and all four Euclidean momentum coordinates, also for the unmarked case j = 0. Starting with the conservative symmetric Neumann heat kernel in weak Green form, Lean derives the displacement moments, short-time upper estimate, interior lower estimate and late-time bound. At equality the cutoff cost has matching logarithmic bounds. The transverse unit polarization gives the eigenvalue X Pⱼ(X). The inclusive channel sum recovers the unmarked divergence. The scope is this block, with the Neumann kernel specified by its evolution and initial data.",
       "statement_change": "new"
     },
     {
@@ -17777,25 +17810,34 @@
       "label": "eq:nativefull-shell-mark-uv",
       "source_line": 26140,
       "status": "verified",
-      "scope": "Sewing the selected tensor transition to its adjoint gives the displayed sine power in the double integral with the two kernels evaluated on the same pair of velocities. This identity is independent of any separate Neumann heat-kernel estimates.",
+      "scope": "Sewing the selected tensor transition to its adjoint gives the displayed sine power in the double integral with the two kernels evaluated on the same pair of velocities. This identity is independent of any separate Neumann heat-kernel estimates. For the conservative symmetric Neumann kernel the two changes of reference measure cancel the two kernel normalization factors exactly.",
       "lean": [
         "UV.shell_mark_word_selected",
         "UV.shell_mark_word_inclusive",
         "UV.shell_inclusive_basis",
         "UV.shell_mark_flip_sq",
-        "UV.LocalLaws.shell_return"
+        "UV.LocalLaws.shell_return",
+        "UV.ShellHeat.M_return",
+        "UV.ShellHeat.beta_one",
+        "UV.ShellHeat.mass_beta",
+        "UV.ShellHeat.normalized_trace"
       ]
     },
     {
       "label": "eq:nativefull-shell-power-uv",
       "source_line": 26173,
       "status": "verified",
-      "scope": "Tonelli on the nonnegative sewn radial integral exchanges X with both duration variables. The radial integral produces exactly the t⁻³ and 1/[u(1−u)] factors. The shell return can be any measurable nonnegative weight, including a return depending jointly on both durations.",
+      "scope": "Tonelli on the nonnegative sewn radial integral exchanges X with both duration variables. The radial integral produces exactly the t⁻³ and 1/[u(1−u)] factors. The shell return can be any measurable nonnegative weight, including a return depending jointly on both durations. The four-dimensional Gaussian integration and the nonnegative two-arc reduction apply to the normalized Neumann return. The unmarked case is handled by comparison at the level of the joint integral.",
       "lean": [
         "UV.shell_maxwell_radial_integral",
         "UV.shell_short_time_power_iff",
         "UV.shell_constant_mode_diverges",
-        "UV.LocalLaws.shell_power"
+        "UV.LocalLaws.shell_power",
+        "UV.ShellHeat.sew_gaussian",
+        "UV.ShellHeat.reduced_iff",
+        "UV.ShellHeat.joint",
+        "UV.ShellHeat.joint_all",
+        "UV.ShellHeat.threshold"
       ]
     },
     {
@@ -18265,15 +18307,27 @@
     {
       "label": "eq:fix-inclusive-ball-uv",
       "source_line": 30750,
-      "status": "partial",
-      "scope": "The uniform half-limit follows for every isometric four-plane embedding from the Neumann interior test identities, contractivity, the modulation product rule and L² approximation of the constant state. A concrete realization of the test structure for the normalized ball and its Neumann operator remains open.",
+      "status": "verified",
+      "scope": "For every isometric embedding of the four-plane and every L > 0 the scaled Neumann resolvent pairing tends to 1/2 as the momentum norm tends to infinity, uniformly in direction. In the heat-semigroup representation on the normalized ball, the weak Neumann evolution gives a free Gaussian lower bound. Twice the missing free mass bounds the phase error for every wave vector. Rescaling heat time and applying dominated convergence twice gives the limit without a boundary condition on the modulated vector. The earlier interior-core proof gives a second route under its test identities.",
       "lean": [
         "UV.Inclusive.Ball.Core.individual",
         "UV.Inclusive.Ball.Core.conjugation",
         "UV.Inclusive.Ball.Core.residual",
         "UV.Inclusive.Ball.Core.tested_bound",
         "UV.Inclusive.Ball.Core.uniform",
-        "UV.Inclusive.Ball.Core.embedded_port"
+        "UV.Inclusive.Ball.Core.embedded_port",
+        "UV.ShellHeat.Neumann.free_lower",
+        "UV.ShellHeat.free_mass",
+        "UV.ShellHeat.free_fourier",
+        "UV.ShellHeat.retained_limit",
+        "UV.ShellHeat.orbit_error",
+        "UV.ShellHeat.ae_interior",
+        "UV.ShellHeat.orbit_limit",
+        "UV.ShellHeat.corr_norm",
+        "UV.ShellHeat.corr_limit",
+        "UV.ShellHeat.resolvent_int",
+        "UV.ShellHeat.scale_identity",
+        "UV.ShellHeat.inclusive_ball"
       ]
     },
     {
@@ -18314,6 +18368,31 @@
         "UV.LocalLaws.clock_resolvent"
       ],
       "scope": "From the positive clock laws and their Laplace semigroup identity, Jensen at unit time gives ψ(x) ≤ x ψ(1) for x ≥ 1. Lean integrates the ordinary duration exactly and derives the stated lower bound."
+    },
+    {
+      "label": "eq:fix-native-derivatives-uv",
+      "source_line": 31271,
+      "status": "partial",
+      "scope": "For a normalized weight on a regular complex source chart, Lean differentiates the single quotient and the negative log partition. The connected term is bilinear and includes the boundary score. Interchange is proved for finite label sets and under local domination. The inverse-entry and mixed log-determinant calculations give the three identities on regular finite matrices including the boundary density. An operator readout works in a Banach algebra. The infinite-dimensional marked trace calculation still requires the first traced variation and permission to differentiate that trace, beyond existence of the individual products.",
+      "lean": [
+        "UV.WilsonSoft.finite_mixed_relative",
+        "UV.NativeScore.finite_regular",
+        "UV.NativeScore.dominated",
+        "UV.NativeScore.Z_zero",
+        "UV.NativeScore.weight_derivative",
+        "UV.NativeScore.Z_derivative",
+        "UV.NativeScore.score",
+        "UV.NativeScore.first_closed",
+        "UV.NativeScore.closed",
+        "UV.NativeScore.inverse_entry",
+        "UV.NativeScore.open_inverse",
+        "UV.NativeScore.action_zero",
+        "UV.NativeScore.action_mixed",
+        "UV.NativeScore.common_factor",
+        "UV.NativeScore.inverse_variation",
+        "UV.NativeScore.readout",
+        "UV.NativeScore.marked_trace"
+      ]
     },
     {
       "label": "eq:gcmone-exit-chain-uv",
@@ -19361,7 +19440,7 @@
       "label": "eq:seven-radial-critical-uv",
       "source_line": 41300,
       "status": "partial",
-      "scope": "For normal dimension 248 the squared-chord substitution gives a two-sided polar Gaussian estimate for all nonnegative angular rates. Under uniform two-sided Gaussian bounds for the Neumann kernel, integration against the radial contact costs two inverse powers of time on singlets and 124 on the full angular space. The complete four-torus lattice contributes another two. At every positive base scale, the Gamma-weighted integral over all times is finite exactly for d > 4 on singlets and d > 126 on all angular states, assuming bounded normal traces at late times. The cutoff integral at each critical value has positive upper and lower logarithmic bounds. The diagonal Fourier calculation retains the fixed affine sector plane. Constructing the Neumann operator on the unit ball, proving its Gaussian bounds and singlet projection, and identifying these integrals with the unbounded contact operator trace remain open.",
+      "scope": "For the conservative symmetric weak Neumann kernel in dimension 248, Lean derives the two-sided Gaussian estimates, normalized polar integral and full diagonal bounds, and both late-time estimates. The locked-plane Gamma integrals including the full torus lattice are finite exactly for d > 4 and d > 126 respectively, with logarithmic growth at equality. Identification of this polar formula with the Hilbert-space singlet projection and of the heat integrals with the singular operator trace remains open.",
       "lean": [
         "UV.RadialSinglet.contactDensity_eq",
         "UV.RadialSinglet.angularGaussian_chord",
@@ -19377,7 +19456,18 @@
         "UV.RadialSinglet.normal_trace_thresholds",
         "UV.RadialSinglet.gammaTraceMass_critical_log",
         "UV.RadialSinglet.lockedTorusDiagonal_eq",
-        "UV.RadialSinglet.locked_full_thresholds"
+        "UV.RadialSinglet.locked_full_thresholds",
+        "UV.ShellHeat.Neumann.free_lower",
+        "UV.ShellHeat.Neumann.exp_moment",
+        "UV.ShellHeat.Neumann.gaussian_upper",
+        "UV.ShellHeat.chord",
+        "UV.ShellHeat.singlet_diagonal",
+        "UV.ShellHeat.radial_cost",
+        "UV.ShellHeat.all_diagonal",
+        "UV.ShellHeat.all_cost",
+        "UV.ShellHeat.late",
+        "UV.ShellHeat.late_trace",
+        "UV.ShellHeat.locked_thresholds"
       ]
     },
     {

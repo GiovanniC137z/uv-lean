@@ -163,7 +163,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | verified |
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
 | [prop:carrier-holonomy-uv](../paper/current/UV.tex#L26070) | verified |
-| [prop:nativefull-shell-mark-uv](../paper/current/UV.tex#L26366) | partial |
+| [prop:nativefull-shell-mark-uv](../paper/current/UV.tex#L26366) | verified |
 | [prop:monomial-charged-winding-uv](../paper/current/UV.tex#L26608) | verified |
 | [prop:nativefull-compressed-all-uv](../paper/current/UV.tex#L26838) | verified |
 | [cor:nativefull-open-uv](../paper/current/UV.tex#L26951) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-697 of 758 labels have an individual mapping, including 529 verified, 41 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+698 of 758 labels have an individual mapping, including 530 verified, 41 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -660,7 +660,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:paired-measured-gas-uv](../paper/current/UV.tex#L30819) | verified |
 | [eq:fix-inclusive-Markov-uv](../paper/current/UV.tex#L30904) | verified |
 | [eq:fix-inclusive-Markov-history-uv](../paper/current/UV.tex#L30933) | verified |
-| [eq:fix-inclusive-ball-uv](../paper/current/UV.tex#L30966) | partial |
+| [eq:fix-inclusive-ball-uv](../paper/current/UV.tex#L30966) | verified |
 | [eq:path-g-annealed-uv](../paper/current/UV.tex#L31061) | verified |
 | [eq:path-g-area-uv](../paper/current/UV.tex#L31115) | verified |
 | [eq:path-g-joint-uv](../paper/current/UV.tex#L31151) | verified |
@@ -668,7 +668,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:geo-actual-phase-rank-uv](../paper/current/UV.tex#L31305) | No separate equation mapping |
 | [eq:geo-velocity-forest-uv](../paper/current/UV.tex#L31345) | No separate equation mapping |
 | [eq:geo-clock-resolvent-uv](../paper/current/UV.tex#L31449) | verified |
-| [eq:fix-native-derivatives-uv](../paper/current/UV.tex#L31487) | No separate equation mapping |
+| [eq:fix-native-derivatives-uv](../paper/current/UV.tex#L31487) | partial |
 | [eq:gcmone-exit-chain-uv](../paper/current/UV.tex#L31575) | definition_or_hypothesis |
 | [eq:gcmone-exit-error-uv](../paper/current/UV.tex#L31614) | verified |
 | [eq:gcmone-combined-action-uv](../paper/current/UV.tex#L31692) | verified |

@@ -1239,23 +1239,32 @@
   },
   "eq:nativefull-shell-mark-uv": {
     "status": "verified",
-    "scope": "Sewing the selected tensor transition to its adjoint gives the displayed sine power in the double integral with the two kernels evaluated on the same pair of velocities. This identity is independent of any separate Neumann heat-kernel estimates.",
+    "scope": "Sewing the selected tensor transition to its adjoint gives the displayed sine power in the double integral with the two kernels evaluated on the same pair of velocities. This identity is independent of any separate Neumann heat-kernel estimates. For the conservative symmetric Neumann kernel the two changes of reference measure cancel the two kernel normalization factors exactly.",
     "lean": [
       "UV.shell_mark_word_selected",
       "UV.shell_mark_word_inclusive",
       "UV.shell_inclusive_basis",
       "UV.shell_mark_flip_sq",
-      "UV.LocalLaws.shell_return"
+      "UV.LocalLaws.shell_return",
+      "UV.ShellHeat.M_return",
+      "UV.ShellHeat.beta_one",
+      "UV.ShellHeat.mass_beta",
+      "UV.ShellHeat.normalized_trace"
     ]
   },
   "eq:nativefull-shell-power-uv": {
     "status": "verified",
-    "scope": "Tonelli on the nonnegative sewn radial integral exchanges X with both duration variables. The radial integral produces exactly the t⁻³ and 1/[u(1−u)] factors. The shell return can be any measurable nonnegative weight, including a return depending jointly on both durations.",
+    "scope": "Tonelli on the nonnegative sewn radial integral exchanges X with both duration variables. The radial integral produces exactly the t⁻³ and 1/[u(1−u)] factors. The shell return can be any measurable nonnegative weight, including a return depending jointly on both durations. The four-dimensional Gaussian integration and the nonnegative two-arc reduction apply to the normalized Neumann return. The unmarked case is handled by comparison at the level of the joint integral.",
     "lean": [
       "UV.shell_maxwell_radial_integral",
       "UV.shell_short_time_power_iff",
       "UV.shell_constant_mode_diverges",
-      "UV.LocalLaws.shell_power"
+      "UV.LocalLaws.shell_power",
+      "UV.ShellHeat.sew_gaussian",
+      "UV.ShellHeat.reduced_iff",
+      "UV.ShellHeat.joint",
+      "UV.ShellHeat.joint_all",
+      "UV.ShellHeat.threshold"
     ]
   },
   "eq:monomial-circle-uv": {
@@ -1570,7 +1579,7 @@
   },
   "eq:seven-radial-critical-uv": {
     "status": "partial",
-    "scope": "For normal dimension 248 the squared-chord substitution gives a two-sided polar Gaussian estimate for all nonnegative angular rates. Under uniform two-sided Gaussian bounds for the Neumann kernel, integration against the radial contact costs two inverse powers of time on singlets and 124 on the full angular space. The complete four-torus lattice contributes another two. At every positive base scale, the Gamma-weighted integral over all times is finite exactly for d > 4 on singlets and d > 126 on all angular states, assuming bounded normal traces at late times. The cutoff integral at each critical value has positive upper and lower logarithmic bounds. The diagonal Fourier calculation retains the fixed affine sector plane. Constructing the Neumann operator on the unit ball, proving its Gaussian bounds and singlet projection, and identifying these integrals with the unbounded contact operator trace remain open.",
+    "scope": "For the conservative symmetric weak Neumann kernel in dimension 248, Lean derives the two-sided Gaussian estimates, normalized polar integral and full diagonal bounds, and both late-time estimates. The locked-plane Gamma integrals including the full torus lattice are finite exactly for d > 4 and d > 126 respectively, with logarithmic growth at equality. Identification of this polar formula with the Hilbert-space singlet projection and of the heat integrals with the singular operator trace remains open.",
     "lean": [
       "UV.RadialSinglet.contactDensity_eq",
       "UV.RadialSinglet.angularGaussian_chord",
@@ -1586,7 +1595,18 @@
       "UV.RadialSinglet.normal_trace_thresholds",
       "UV.RadialSinglet.gammaTraceMass_critical_log",
       "UV.RadialSinglet.lockedTorusDiagonal_eq",
-      "UV.RadialSinglet.locked_full_thresholds"
+      "UV.RadialSinglet.locked_full_thresholds",
+      "UV.ShellHeat.Neumann.free_lower",
+      "UV.ShellHeat.Neumann.exp_moment",
+      "UV.ShellHeat.Neumann.gaussian_upper",
+      "UV.ShellHeat.chord",
+      "UV.ShellHeat.singlet_diagonal",
+      "UV.ShellHeat.radial_cost",
+      "UV.ShellHeat.all_diagonal",
+      "UV.ShellHeat.all_cost",
+      "UV.ShellHeat.late",
+      "UV.ShellHeat.late_trace",
+      "UV.ShellHeat.locked_thresholds"
     ]
   },
   "eq:seven-radial-cycle-uv": {
@@ -6647,15 +6667,27 @@
     ]
   },
   "eq:fix-inclusive-ball-uv": {
-    "status": "partial",
-    "scope": "The uniform half-limit follows for every isometric four-plane embedding from the Neumann interior test identities, contractivity, the modulation product rule and L² approximation of the constant state. A concrete realization of the test structure for the normalized ball and its Neumann operator remains open.",
+    "status": "verified",
+    "scope": "For every isometric embedding of the four-plane and every L > 0 the scaled Neumann resolvent pairing tends to 1/2 as the momentum norm tends to infinity, uniformly in direction. In the heat-semigroup representation on the normalized ball, the weak Neumann evolution gives a free Gaussian lower bound. Twice the missing free mass bounds the phase error for every wave vector. Rescaling heat time and applying dominated convergence twice gives the limit without a boundary condition on the modulated vector. The earlier interior-core proof gives a second route under its test identities.",
     "lean": [
       "UV.Inclusive.Ball.Core.individual",
       "UV.Inclusive.Ball.Core.conjugation",
       "UV.Inclusive.Ball.Core.residual",
       "UV.Inclusive.Ball.Core.tested_bound",
       "UV.Inclusive.Ball.Core.uniform",
-      "UV.Inclusive.Ball.Core.embedded_port"
+      "UV.Inclusive.Ball.Core.embedded_port",
+      "UV.ShellHeat.Neumann.free_lower",
+      "UV.ShellHeat.free_mass",
+      "UV.ShellHeat.free_fourier",
+      "UV.ShellHeat.retained_limit",
+      "UV.ShellHeat.orbit_error",
+      "UV.ShellHeat.ae_interior",
+      "UV.ShellHeat.orbit_limit",
+      "UV.ShellHeat.corr_norm",
+      "UV.ShellHeat.corr_limit",
+      "UV.ShellHeat.resolvent_int",
+      "UV.ShellHeat.scale_identity",
+      "UV.ShellHeat.inclusive_ball"
     ]
   },
   "eq:uv-rigid-geometric-current": {
@@ -6692,6 +6724,29 @@
       "UV.SoftMass.axial_limit",
       "UV.SoftMass.loss",
       "UV.SoftMass.scaled_depth_limit"
+    ]
+  },
+  "eq:fix-native-derivatives-uv": {
+    "status": "partial",
+    "scope": "For a normalized weight on a regular complex source chart, Lean differentiates the single quotient and the negative log partition. The connected term is bilinear and includes the boundary score. Interchange is proved for finite label sets and under local domination. The inverse-entry and mixed log-determinant calculations give the three identities on regular finite matrices including the boundary density. An operator readout works in a Banach algebra. The infinite-dimensional marked trace calculation still requires the first traced variation and permission to differentiate that trace, beyond existence of the individual products.",
+    "lean": [
+      "UV.WilsonSoft.finite_mixed_relative",
+      "UV.NativeScore.finite_regular",
+      "UV.NativeScore.dominated",
+      "UV.NativeScore.Z_zero",
+      "UV.NativeScore.weight_derivative",
+      "UV.NativeScore.Z_derivative",
+      "UV.NativeScore.score",
+      "UV.NativeScore.first_closed",
+      "UV.NativeScore.closed",
+      "UV.NativeScore.inverse_entry",
+      "UV.NativeScore.open_inverse",
+      "UV.NativeScore.action_zero",
+      "UV.NativeScore.action_mixed",
+      "UV.NativeScore.common_factor",
+      "UV.NativeScore.inverse_variation",
+      "UV.NativeScore.readout",
+      "UV.NativeScore.marked_trace"
     ]
   }
 }

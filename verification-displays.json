@@ -3606,18 +3606,45 @@
     "unnumbered-576": {
       "status": "partial",
       "lean": [
-        "UV.WilsonSoft.finite_mixed_relative"
+        "UV.WilsonSoft.finite_mixed_relative",
+        "UV.ShellVariation.positive",
+        "UV.ShellVariation.initial",
+        "UV.ShellVariation.germ",
+        "UV.ShellVariation.pointwise",
+        "UV.ShellVariation.symmetric",
+        "UV.ShellVariation.layer",
+        "UV.ShellVariation.strict",
+        "UV.ShellVariation.gap_near",
+        "UV.ShellVariation.gap_second",
+        "UV.ShellVariation.gap_derivative",
+        "UV.ShellVariation.variance_failure",
+        "UV.ShellVariation.average_first",
+        "UV.ShellVariation.average_second",
+        "UV.ShellVariation.trace_covariance",
+        "UV.ShellVariation.normalized_square",
+        "UV.ShellVariation.hermitian_square"
       ],
-      "scope": "The two finite log-determinant derivatives are available under the corresponding invertibility hypotheses. Interchange with shell averaging and the trace covariance reduction remain open."
+      "scope": "After legitimate differentiation under both shell integrals, the trace covariance identity cancels the direct second variations. Lean checks the subtraction, the Hermitian sum of squares and local domination criteria. Pointwise hypotheses alone fail even for positive scalar blocks in the normalized K = 2 ball chart. Every label in the counterexample has a constant germ, yet the gap has strictly positive second derivative. The source needs an interchange hypothesis or a justified uniform regularity condition."
     },
     "unnumbered-577": {
-      "status": "partial",
-      "scope": "The exact second variation is proved for the moving semicircle with any normalized projected radius law on [0,1], including the two-dimensional shell. Derivation of this angular disintegration for the original moving surface measure remains open.",
+      "status": "verified",
+      "scope": "In the oriented unit-ball chart in K−1 dimensions, K ≥ 2, splitting off the tangent coordinate and substituting the sine of the relative angle gives the moving semicircle integral with its exact radius weight and volume. For a continuous axial mark the second relative derivative at zero is φ(0) − I(0). For the Gaussian example it tends to one at fixed positive L. Both branch signs use unit shell and probe vectors.",
       "lean": [
         "UV.ShellTailTest.profile_continuous",
         "UV.ShellTailTest.contact",
         "UV.ShellTailTest.relative_contact",
-        "UV.ShellTailTest.rotated_limit"
+        "UV.ShellTailTest.rotated_limit",
+        "UV.ShellTailTest.split_preserving",
+        "UV.ShellTailTest.split_norm",
+        "UV.ShellTailTest.slices",
+        "UV.ShellTailTest.slice_angle",
+        "UV.ShellTailTest.full_arc",
+        "UV.ShellTailTest.volume_slice",
+        "UV.ShellTailTest.full_contact",
+        "UV.ShellTailTest.orthogonal",
+        "UV.ShellTailTest.coordinate",
+        "UV.ShellTailTest.full_zero",
+        "UV.ShellTailTest.full_gaussian_limit"
       ]
     },
     "unnumbered-578": {
@@ -3644,12 +3671,20 @@
       "lean": []
     },
     "unnumbered-581": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.shell_mark_word_selected",
-        "UV.finite_dimensional_radial_gaussian_integral"
+        "UV.finite_dimensional_radial_gaussian_integral",
+        "UV.ShellHeat.Neumann.moment",
+        "UV.ShellHeat.Neumann.free_lower",
+        "UV.ShellHeat.Neumann.shift_bound",
+        "UV.ShellHeat.Neumann.upper",
+        "UV.ShellHeat.M_short_first",
+        "UV.ShellHeat.M_upper",
+        "UV.ShellHeat.normalized_trace",
+        "UV.ShellHeat.short_mark"
       ],
-      "scope": "The selected mark supplies the sine power and the radial Gaussian moment gives the exact scaling at degree 2j. Using both Neumann kernel bounds on the ball to obtain the full M_j inequality remains open."
+      "scope": "On the normalized unit ball the weak Neumann equation gives the required displacement moments, and a semigroup bound controls the longer arc. This yields Mⱼ ≤ Cⱼ s^(−n/2)(s u(1−u))^j for every 0 < s ≤ 1 and 0 < u < 1, uniformly as either arc shrinks."
     },
     "unnumbered-582": {
       "status": "verified",
@@ -3681,12 +3716,25 @@
       ]
     },
     "unnumbered-585": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.exponential_natural_moment_integral",
-        "UV.curvature_fermi_log_radial"
+        "UV.curvature_fermi_log_radial",
+        "UV.SlabLog.series",
+        "UV.SlabLog.zeta_five",
+        "UV.SlabLog.zeta_pos",
+        "UV.SlabLog.bose_log",
+        "UV.SlabLog.bose_int",
+        "UV.SlabLog.fermi_int",
+        "UV.SlabLog.half_eq",
+        "UV.SlabLog.half_radial",
+        "UV.SlabLog.half_scale",
+        "UV.SlabLog.slab_density",
+        "UV.SlabLog.slab_integrable",
+        "UV.SlabLog.norm_density",
+        "UV.SlabLog.shared_length"
       ],
-      "scope": "The radial exponential moments and the log(1+exp(−2r)) integral are evaluated. The complementary log(1−exp(−2r)) term and the full slab coefficient remain open."
+      "scope": "For the endpoint determinant 1 − sech²(ℓ|Q|), Lean integrates both logarithms with the factor 1/2 and Fourier measure d⁴Q/(2π)⁴. The density per real transverse component is −93 ζ(5)/(1024 π² ℓ⁴) for every ℓ > 0. Joint absolute integrability for one shared positive length is equivalent to a finite fourth inverse moment."
     },
     "unnumbered-586": {
       "status": "verified",
@@ -5848,22 +5896,35 @@
       ]
     },
     "unnumbered-967": {
-      "status": "partial",
-      "scope": "In dimension 248 the angular Gaussian comparison gives exactly the stated radial profile from continuous angular kernels with the cited two-sided Gaussian bounds. Identifying the Neumann heat kernel on the ball and supplying those bounds remain external inputs.",
+      "status": "verified",
+      "scope": "For the normalized polar integral in the 248-ball chart, the weak Neumann equation and the semigroup law give two-sided Gaussian bounds. Unit directions give squared chord 2r²(1−cos θ). Averaging against the normalized sin²⁴⁶ θ density gives the displayed two-sided diagonal comparison for 0 < r,t ≤ 1. The separate operator trace identification is tracked under eq:seven-radial-critical-uv.",
       "lean": [
         "UV.RadialSinglet.angularGaussian_chord",
         "UV.RadialSinglet.angularGaussian_bounds",
-        "UV.RadialSinglet.polarAverage_diagonal_bounds"
+        "UV.RadialSinglet.polarAverage_diagonal_bounds",
+        "UV.ShellHeat.Neumann.free_lower",
+        "UV.ShellHeat.Neumann.upper",
+        "UV.ShellHeat.Neumann.exp_moment",
+        "UV.ShellHeat.weighted_step",
+        "UV.ShellHeat.Neumann.gaussian_upper",
+        "UV.ShellHeat.chord",
+        "UV.ShellHeat.angle_pos",
+        "UV.ShellHeat.singlet_cont",
+        "UV.ShellHeat.singlet_diagonal"
       ]
     },
     "unnumbered-968": {
       "status": "verified",
-      "scope": "Given the preceding two-sided radial diagonal estimate, Lean rescales the actual weight 248 r²⁴³dr and proves the two-sided t⁻² law for 0<t≤1. This conditional integral implication does not require an additional heat kernel construction.",
+      "scope": "The 248-dimensional Neumann polar average in the stated angular coordinates satisfies the diagonal bounds. Integration with the actual contact weight 248 r²⁴³dr gives the two-sided t⁻² law for 0 < t ≤ 1. Keeping all angular states gives t⁻¹²⁴.",
       "lean": [
         "UV.RadialSinglet.contactDensity_eq",
         "UV.RadialSinglet.radialTrace_rescale",
         "UV.RadialSinglet.radialTrace_profile_bounds",
-        "UV.RadialSinglet.singlet_heat_order"
+        "UV.RadialSinglet.singlet_heat_order",
+        "UV.ShellHeat.singlet_diagonal",
+        "UV.ShellHeat.radial_cost",
+        "UV.ShellHeat.all_diagonal",
+        "UV.ShellHeat.all_cost"
       ]
     },
     "unnumbered-969": {

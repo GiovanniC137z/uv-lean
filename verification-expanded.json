@@ -2850,7 +2850,7 @@
     "scope": "For finite orbital spaces, constructs the normal-ordered current on the exterior occupation basis, identifies its particle–hole block, and proves the finite reference test for time-dependent sources via integral evolution and exact constant pulses. On continuum spectral windows with an existing positive particle–hole spectral measure and smeared response, a vanishing response forces the window measure to vanish. This last clause uses the spectral representation on the selected window. In the adjacent massive Dirac-sea example the exact Clifford trace yields the angular coefficient and the unsubtracted static response diverges at every nonzero tested transfer. The cutoff response of the adjacent ordinary Dirac example has matching logarithmic lower and upper bounds on transverse cones."
   },
   "prop:nativefull-shell-mark-uv": {
-    "status": "partial",
+    "status": "verified",
     "lean": [
       "UV.shell_mark_flip_sq",
       "UV.shell_mark_word_selected",
@@ -2858,9 +2858,42 @@
       "UV.shell_inclusive_basis",
       "UV.shell_maxwell_radial_integral",
       "UV.shell_short_time_power_iff",
-      "UV.shell_constant_mode_diverges"
+      "UV.shell_constant_mode_diverges",
+      "UV.ShellHeat.Neumann.lower_test",
+      "UV.ShellHeat.Neumann.upper_test",
+      "UV.ShellHeat.Neumann.blur",
+      "UV.ShellHeat.Neumann.moment",
+      "UV.ShellHeat.Neumann.free_lower",
+      "UV.ShellHeat.Neumann.near",
+      "UV.ShellHeat.Neumann.floor_piece",
+      "UV.ShellHeat.Neumann.step",
+      "UV.ShellHeat.Neumann.shift_bound",
+      "UV.ShellHeat.Neumann.upper",
+      "UV.ShellHeat.M_return",
+      "UV.ShellHeat.M_upper",
+      "UV.ShellHeat.interior_geometry",
+      "UV.ShellHeat.mark_lower",
+      "UV.ShellHeat.M_lower",
+      "UV.ShellHeat.trace_upper",
+      "UV.ShellHeat.trace_lower",
+      "UV.ShellHeat.cost_lower",
+      "UV.ShellHeat.cost_integrable",
+      "UV.ShellHeat.cost_iff",
+      "UV.ShellHeat.critical_log",
+      "UV.ShellHeat.sew_gaussian",
+      "UV.ShellHeat.joint",
+      "UV.ShellHeat.beta_one",
+      "UV.ShellHeat.mass_beta",
+      "UV.ShellHeat.normalized_trace",
+      "UV.ShellHeat.short_mark",
+      "UV.ShellHeat.joint_all",
+      "UV.ShellHeat.transverse",
+      "UV.ShellHeat.transverse_port",
+      "UV.ShellHeat.density_eq",
+      "UV.ShellHeat.threshold",
+      "UV.ShellHeat.polarization_iff"
     ],
-    "scope": "For the two-state shell connection the selected tensor transition has squared modulus |sin(δ/2)|^(2j), while the inclusive sum through all channels is one. The sewn radial integral is exactly [tu(1−u)]⁻². The reduced two-sided time bounds imply the strict threshold j>2+n/2, with divergence at equality. The unit Neumann zero-mode contribution already forces divergence of the unmarked proper-time integral for each interior fraction and each X≥0. The short-time upper and interior lower bounds for the actual Neumann heat kernel on the ball remain open."
+    "scope": "For the specified A4 transverse block, the normalized two-arc return at positive length L is absolutely integrable after Maxwell sewing exactly for j > 2 + n/2. This holds jointly in both duration variables and all four Euclidean momentum coordinates, also for the unmarked case j = 0. Starting with the conservative symmetric Neumann heat kernel in weak Green form, Lean derives the displacement moments, short-time upper estimate, interior lower estimate and late-time bound. At equality the cutoff cost has matching logarithmic bounds. The transverse unit polarization gives the eigenvalue X Pⱼ(X). The inclusive channel sum recovers the unmarked divergence. The scope is this block, with the Neumann kernel specified by its evolution and initial data."
   },
   "prop:monomial-magnetic-speed-uv": {
     "status": "verified",
