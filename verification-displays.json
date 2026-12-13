@@ -5303,12 +5303,14 @@
       "scope": "Definition of the spectral measure κ and its moments."
     },
     "unnumbered-818": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Under the finite pair measure, nonnegative support, positive first moment and finite first two moments, the absolute first radial trace is integrable exactly when the centered logarithmic moment is finite. The weighted slice includes s=0. The low-momentum bound and both tail comparisons use the matched free covariance.",
       "lean": [
-        "UV.PhotonReservoir.exact_remainder",
-        "UV.PhotonReservoir.projected_rings"
-      ],
-      "scope": "The exact Radau remainder and convergence of every projected ring under a finite third moment are proved. The sharp first-trace equivalence with the weaker logarithmic moment needs its own Tonelli estimate in both directions."
+        "UV.PhotonReservoir.log_slice",
+        "UV.PhotonReservoir.envelope_iff",
+        "UV.PhotonReservoir.envelope_bounds",
+        "UV.PhotonReservoir.first_trace_iff"
+      ]
     },
     "unnumbered-819": {
       "status": "definition_or_hypothesis",
