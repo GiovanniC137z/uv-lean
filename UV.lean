@@ -2572,3 +2572,4 @@ import UV.VisitRotationTrace
 import UV.ReservoirRotation
 import UV.MassVariation
 import UV.PairNormalization
+import UV.PhotonReservoirSharp
