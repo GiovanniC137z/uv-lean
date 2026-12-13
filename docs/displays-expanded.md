@@ -2,7 +2,7 @@
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 
-263 definition_or_hypothesis · 2 external_dependency · 220 partial · 123 unreviewed · 509 verified
+263 definition_or_hypothesis · 2 external_dependency · 219 partial · 120 unreviewed · 513 verified
 
 The source links include the full display. An archived link uses a reviewed identical formula with its original proof scope. A named link identifies a reviewed conclusion inside that statement. Unreviewed entries have no individual verdict. A display may already occur in a proof.
 
@@ -901,13 +901,13 @@ The source links include the full display. An archived link uses a reviewed iden
 | [38537–38540](../paper/current/UV.tex#L38537-L38540) · unnumbered-891 | definition_or_hypothesis | Chooses the split of the current between electric and additional direct couplings. Cancellation of intermediate-state terms is a separate assertion. |
 | [38560–38563](../paper/current/UV.tex#L38560-L38563) · unnumbered-892 | unreviewed |  |
 | [38622–38625](../paper/current/UV.tex#L38622-L38625) · unnumbered-893 | definition_or_hypothesis | Specifies the rotated Hamiltonian and observed transverse field for the excitation comparison. |
-| [38656–38659](../paper/current/UV.tex#L38656-L38659) · unnumbered-894 | partial | The first equality follows from the measured residue and inverse spectrum. For the second, the corresponding positive-mass bracket bounds and its cancellation at zero are proved, but the full differentiated polynomial identity is not exported. `UV.MeasuredFinish.inverse_spectrum_density`, `UV.MeasuredFinish.mass_bracket` |
+| [38656–38659](../paper/current/UV.tex#L38656-L38659) · unnumbered-894 | verified | For X>0, positive threshold and finite zeroth and inverse moments, the density representation yields both differentiated identities, including the X and −e²M₀ contact terms. `UV.MeasuredFinish.inverse_spectrum_density`, `UV.Elastic.contact_terms` |
 | [38711–38714](../paper/current/UV.tex#L38711-L38714) · unnumbered-895 | definition_or_hypothesis | Defines the interacting rest-mass operator and its relativistic reference Hamiltonian. |
 | [38728–38731](../paper/current/UV.tex#L38728-L38731) · unnumbered-896 | unreviewed |  |
 | [38786–38789](../paper/current/UV.tex#L38786-L38789) · unnumbered-897 | verified | The exact chord integral equals (1+z/3)/(1+z)² for every nonnegative z, hence for X/Sₙ with X nonnegative and Sₙ positive. `UV.LateFinish.excursion_chords` |
-| [38967–38970](../paper/current/UV.tex#L38967-L38970) · unnumbered-898 | unreviewed |  |
-| [38983–38986](../paper/current/UV.tex#L38983-L38986) · unnumbered-899 | unreviewed |  |
-| [39028–39032](../paper/current/UV.tex#L39028-L39032) · unnumbered-900 | unreviewed |  |
+| [38967–38970](../paper/current/UV.tex#L38967-L38970) · unnumbered-898 | verified | For the local spectral measure of the nonnegative magnetic Laplacian, use the stated pinned heat-kernel formula and the unit bound on the Wilson average. The gamma integral and absolute Fubini give the diagonal identity with coefficient 12π²√μ₀. The heat-kernel representation is an input. `UV.OpenedScalar.duration_mass`, `UV.OpenedScalar.heat_power`, `UV.OpenedScalar.pinned_diagonal` |
+| [38983–38986](../paper/current/UV.tex#L38983-L38986) · unnumbered-899 | verified | The change of variables w/√(w²+a²) computes the zeroth and second moments with the 1/(2π) factor for every a>0. Differentiation of the cosine transform gives all three values. The reflected determinant has the stated negative leading coefficient and admits smooth positive-time witnesses at fixed momentum. `UV.OpenedScalar.zeroth`, `UV.OpenedScalar.second`, `UV.OpenedScalar.opened_values`, `UV.OpenedScalar.determinant_limit`, `UV.OpenedScalar.smooth_failure` |
+| [39028–39032](../paper/current/UV.tex#L39028-L39032) · unnumbered-900 | verified | In spectral quadratic forms for arbitrary test vectors, the two endpoint factors yield the inverse half power. The Stieltjes integral has the exact 1/π normalization. Absolute integration holds for every finite positive spectral measure supported above a positive mass gap, without an upper cutoff. The spectral representation of the shifted operator is used here. `UV.OpenedScalar.ports`, `UV.OpenedScalar.inverse_half`, `UV.OpenedScalar.endpoint_forms` |
 | [39083–39085](../paper/current/UV.tex#L39083-L39085) · unnumbered-901 | verified | For a positive joint functional with pure photon marginal in the order characterization, continuous functional calculus supplies commuting square roots of E and 1−E. Both restricted functionals are positive and domination gives the stated product, including zero-weight outcomes. `UV.PhotonRecord.commuting_effect` |
 | [39098–39102](../paper/current/UV.tex#L39098-L39102) · unnumbered-902 | verified | On the common finite packet domain the two vacuum annihilations, vacuum CCR with packet pairing c, and adjoint identity give the weak two-port formula with the displayed nested commutator. No commutation of the filter with photon operators is required. `UV.PhotonRecord.two_port` |
 | [39128–39130](../paper/current/UV.tex#L39128-L39130) · unnumbered-903 | definition_or_hypothesis | Chooses the joint scalar effect on future momenta using the χ₂₄₈ response. |

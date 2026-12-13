@@ -19369,6 +19369,19 @@
       "section_sha256": "10c6f70fc174cb7250be699179ba197427e7427648177bf01faa5dfc53936b24"
     },
     {
+      "label": "eq:four-excite-optical-uv",
+      "source_line": 38420,
+      "status": "verified",
+      "scope": "At fixed nonzero momentum and polarization, the Q=1 skew rotation and the stated free photon and pair propagation yield the exact two-point function at |τ|. Pair coordinates carry the signed row with squared norm ρ(s). A finite inverse moment ensures integrability. The statement concerns this sector and assumes its prescribed Hilbert representation.",
+      "lean": [
+        "UV.Elastic.rotation",
+        "UV.Elastic.pair_row",
+        "UV.Elastic.optical",
+        "UV.Elastic.optical_integrable",
+        "UV.Elastic.excitation_covariance"
+      ]
+    },
+    {
       "label": "eq:fifth-magnetic-contact-uv",
       "source_line": 38565,
       "status": "partial",

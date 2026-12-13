@@ -2564,3 +2564,6 @@ import UV.PhotonRecord
 import UV.HeatPolarizationBound
 import UV.HeatFrequency
 import UV.TemporalPulse
+import UV.ExcitationCovariance
+import UV.OpenedScalar
+import UV.OpenedSpectral

@@ -6480,6 +6480,17 @@
     ],
     "scope": "Lean proves absolute integrability and the exact Euclidean spectral representation for a,M>0 and X+m²>0. Differentiating the difference of two Cauchy cosine transforms and substituting s=m²+M²+k² gives the positive sine prefactor and the specified denominator. The calculation precedes the sector-plane boundary continuation."
   },
+  "eq:four-excite-optical-uv": {
+    "status": "verified",
+    "scope": "At fixed nonzero momentum and polarization, the Q=1 skew rotation and the stated free photon and pair propagation yield the exact two-point function at |τ|. Pair coordinates carry the signed row with squared norm ρ(s). A finite inverse moment ensures integrability. The statement concerns this sector and assumes its prescribed Hilbert representation.",
+    "lean": [
+      "UV.Elastic.rotation",
+      "UV.Elastic.pair_row",
+      "UV.Elastic.optical",
+      "UV.Elastic.optical_integrable",
+      "UV.Elastic.excitation_covariance"
+    ]
+  },
   "eq:four-excursion-response-uv": {
     "status": "partial",
     "lean": [

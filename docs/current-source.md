@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-705 of 758 labels have an individual mapping, including 535 verified, 43 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+706 of 758 labels have an individual mapping, including 536 verified, 43 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -754,7 +754,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:four-boost-floor-uv](../paper/current/UV.tex#L38519) | verified |
 | [eq:four-boost-long-uv](../paper/current/UV.tex#L38551) | definition_or_hypothesis |
 | [eq:four-excite-angle-uv](../paper/current/UV.tex#L38604) | definition_or_hypothesis |
-| [eq:four-excite-optical-uv](../paper/current/UV.tex#L38636) | No separate equation mapping |
+| [eq:four-excite-optical-uv](../paper/current/UV.tex#L38636) | verified |
 | [eq:fifth-magnetic-contact-uv](../paper/current/UV.tex#L38781) | partial |
 | [eq:fifth-mag-mixture-uv](../paper/current/UV.tex#L38838) | verified |
 | [eq:fifth-half-moment-uv](../paper/current/UV.tex#L38856) | definition_or_hypothesis |

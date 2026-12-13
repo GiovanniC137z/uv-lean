@@ -5664,11 +5664,11 @@
       "scope": "Specifies the rotated Hamiltonian and observed transverse field for the excitation comparison."
     },
     "unnumbered-894": {
-      "status": "partial",
-      "scope": "The first equality follows from the measured residue and inverse spectrum. For the second, the corresponding positive-mass bracket bounds and its cancellation at zero are proved, but the full differentiated polynomial identity is not exported.",
+      "status": "verified",
+      "scope": "For X>0, positive threshold and finite zeroth and inverse moments, the density representation yields both differentiated identities, including the X and −e²M₀ contact terms.",
       "lean": [
         "UV.MeasuredFinish.inverse_spectrum_density",
-        "UV.MeasuredFinish.mass_bracket"
+        "UV.Elastic.contact_terms"
       ]
     },
     "unnumbered-895": {
@@ -5682,6 +5682,35 @@
         "UV.LateFinish.excursion_chords"
       ],
       "scope": "The exact chord integral equals (1+z/3)/(1+z)² for every nonnegative z, hence for X/Sₙ with X nonnegative and Sₙ positive."
+    },
+    "unnumbered-898": {
+      "status": "verified",
+      "scope": "For the local spectral measure of the nonnegative magnetic Laplacian, use the stated pinned heat-kernel formula and the unit bound on the Wilson average. The gamma integral and absolute Fubini give the diagonal identity with coefficient 12π²√μ₀. The heat-kernel representation is an input.",
+      "lean": [
+        "UV.OpenedScalar.duration_mass",
+        "UV.OpenedScalar.heat_power",
+        "UV.OpenedScalar.pinned_diagonal"
+      ]
+    },
+    "unnumbered-899": {
+      "status": "verified",
+      "scope": "The change of variables w/√(w²+a²) computes the zeroth and second moments with the 1/(2π) factor for every a>0. Differentiation of the cosine transform gives all three values. The reflected determinant has the stated negative leading coefficient and admits smooth positive-time witnesses at fixed momentum.",
+      "lean": [
+        "UV.OpenedScalar.zeroth",
+        "UV.OpenedScalar.second",
+        "UV.OpenedScalar.opened_values",
+        "UV.OpenedScalar.determinant_limit",
+        "UV.OpenedScalar.smooth_failure"
+      ]
+    },
+    "unnumbered-900": {
+      "status": "verified",
+      "scope": "In spectral quadratic forms for arbitrary test vectors, the two endpoint factors yield the inverse half power. The Stieltjes integral has the exact 1/π normalization. Absolute integration holds for every finite positive spectral measure supported above a positive mass gap, without an upper cutoff. The spectral representation of the shifted operator is used here.",
+      "lean": [
+        "UV.OpenedScalar.ports",
+        "UV.OpenedScalar.inverse_half",
+        "UV.OpenedScalar.endpoint_forms"
+      ]
     },
     "unnumbered-901": {
       "status": "verified",

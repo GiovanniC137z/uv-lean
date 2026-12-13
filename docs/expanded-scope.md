@@ -6,6 +6,12 @@ The [expanded inventory](claims-expanded.md) covers 203 labeled environments, in
 
 The [current source index](current-source.md) records 150 proved named results, 29 partial results, 18 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
+### Optical covariance and the opened excursion
+
+The [one-excitation calculation](../UV/ExcitationCovariance.lean) uses a unit photon and orthogonal pair row. The free pair energy and the rotation determine the optical covariance. Differentiating the spectral response retains both polynomial contact terms.
+
+For the [original scalar opening](../UV/OpenedScalar.lean) the exact frequency moments imply a negative reflected determinant at sufficiently short positive times. Smooth time probes preserve this failure at fixed spatial momentum. The [endpoint calculation](../UV/OpenedSpectral.lean) takes the pinned magnetic heat-kernel formula as given and integrates the gamma duration law. Applying the shifted operator at both ends changes the inverse power from 5/2 to 1/2. The latter has a positive resolvent representation on every gapped spectral test measure. This leaves the source-dependent reclosure and its multi-current cuts separate.
+
 ### Two-pulse reflection test
 
 [Displays 801–804](displays-expanded.md) cover the temporal projection, the explicit decay estimate, the short-time sign and the Gaussian second-moment bound. The time axis and transverse polarization are unit vectors in a fixed Euclidean sector plane. A nonzero charge is required for strict positivity of the scalar polarization. At zero charge the prefactor vanishes.
@@ -177,7 +183,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 535 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 53 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 509 verified displays, 220 partial proofs, 263 definitions or hypotheses, two external dependencies and 123 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 513 verified displays, 219 partial proofs, 263 definitions or hypotheses, two external dependencies and 120 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
