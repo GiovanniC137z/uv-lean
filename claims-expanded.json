@@ -18991,9 +18991,11 @@
       "source_line": 34648,
       "status": "partial",
       "lean": [
-        "UV.MeasuredFinish.mass_bracket"
+        "UV.MeasuredFinish.mass_bracket",
+        "UV.MeasuredFinish.reduced_integrable",
+        "UV.MeasuredFinish.reduced_strict"
       ],
-      "scope": "For an arbitrary finite positive pair measure on s>0, Lean proves both bounds on the displayed bracket and its cancellation for the zero-momentum readout P₀c=c. The identification of the whole order-six coefficient from the Wick expansion is open."
+      "scope": "Lean proves the bracket bounds and zero-mode cancellation. For finite positive mass and momentum measures with nonzero mass on s>0 and power off zero momentum, the integral is finite and strictly positive for nonzero polarization. Deriving the order-six coefficient and the required covariance properties from the free photon Wick expansion remains open."
     },
     {
       "label": "eq:joint2-fixed-null-uv",

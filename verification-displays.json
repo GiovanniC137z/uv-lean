@@ -5259,11 +5259,15 @@
       "scope": "The real-axis bounds for one ball factor and its square cover the high-momentum suppression for b=1 and b=2. The full marked numerator estimate and logarithmically weighted L¹ conclusion are outstanding."
     },
     "unnumbered-812": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "In the zero-mixing transverse Fourier quadratic form, the finite momentum measure incorporates |ĥ|²/(2π)⁴ and the mass measure incorporates ρ. Completing the massive square and integrating proves the attained minimum over profiles with integrable costs, including ε²/2. The projection is used through its contraction bound. This prescribed-profile test does not derive the dynamical Wick coefficient.",
       "lean": [
-        "UV.MeasuredFinish.mass_bracket"
-      ],
-      "scope": "Lean verifies the inner bracket bounds and cancellation at zero for every finite positive mass measure. The Wick variation giving the full integrated order-two response remains open."
+        "UV.MeasuredFinish.pair_gap",
+        "UV.MeasuredFinish.pair_minimum",
+        "UV.MeasuredFinish.prescribed_minimum",
+        "UV.MeasuredFinish.mass_bracket",
+        "UV.MeasuredFinish.reduced_strict"
+      ]
     },
     "unnumbered-813": {
       "status": "verified",
@@ -5312,19 +5316,22 @@
       "scope": "Choice of normalized vector u and physical readout a in the two-level construction."
     },
     "unnumbered-820": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "In one realified transverse polarization with the stated free eigenstates, charged packet spectral expectations and orthogonality, the dyad generator is skew-adjoint. Its exponential rotates the source and its adjoint returns the charged projection. Both the conjugated resolvent expectation and projected norm square follow for the same source. The free spectral data are inputs.",
       "lean": [
-        "UV.PhotonReservoir.photon_spectrum"
-      ],
-      "scope": "The spectral law with continuum coefficient g and the neutral atoms has resolvent D_g exactly. Showing that the rotated source Uθa realizes that law and computing its norm after the charged spectral projection remain open."
+        "UV.PhotonReservoir.neutral_row",
+        "UV.PhotonReservoir.rotate_source",
+        "UV.PhotonReservoir.rotated_channels"
+      ]
     },
     "unnumbered-821": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For the 248-ball light pair at Lm=1, scaling s=m²t proves finiteness and 12π² k₀>1.08 for every positive mass. The density on the open threshold ray has total mass k₀ and rescaling by its reciprocal gives a probability measure. Higher moments in the following prose are separate.",
       "lean": [
-        "UV.MeasuredFinish.physical_open_soft",
-        "UV.MeasuredFinish.open_pair_integrable"
-      ],
-      "scope": "The density dκ and normalized measure are specified here. For the unit-charge 248-ball light pair in canonical mass units, the integral defining k₀ is finite and 12π² k₀>1.08. The scaling identification for general m and the normalization of the general spectral law are not part of the certificate."
+        "UV.MeasuredFinish.pair_scale",
+        "UV.MeasuredFinish.pair_integral_scale",
+        "UV.MeasuredFinish.normalized_pair"
+      ]
     },
     "unnumbered-822": {
       "status": "definition_or_hypothesis",

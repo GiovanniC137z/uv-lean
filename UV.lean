@@ -2569,3 +2569,6 @@ import UV.OpenedScalar
 import UV.OpenedSpectral
 import UV.MovingNull
 import UV.VisitRotationTrace
+import UV.ReservoirRotation
+import UV.MassVariation
+import UV.PairNormalization
