@@ -23,10 +23,10 @@ theorem log_slice {b s : ℝ} (hb : 0 < b) (hs : 0 ≤ s) :
     have h : 0 < 1+s/x := by positivity
     have d := ((hasDerivAt_const x s).div (hasDerivAt_id' x) hp.ne').const_add 1
     apply ((d.log h.ne').const_mul (-(s-b)^2)).congr_deriv
-    unfold defect
+    simp only [Pi.div_apply, defect]
     rw [show 1+s/x=(x+s)/x by field_simp]
     field_simp
-    <;> ring
+    ring
   have hn : ∀ x ∈ Ioi b, 0 ≤ defect b x s / x := by
     intro x hx
     have hp : 0 < x := hb.trans hx
@@ -90,7 +90,6 @@ theorem envelope_bounds (D : PairData μ) {x : ℝ} (hx : node μ < x) :
       rw [Real.norm_eq_abs,abs_of_nonneg (by unfold defect; positivity)]
     rw [traceEnvelope,integral_congr_ae eq,integral_div,abs_of_nonpos sgn,mul_neg,remn]
     field_simp
-    <;> ring
   rw [id]
   constructor
   · calc
