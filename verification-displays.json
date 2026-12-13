@@ -5241,6 +5241,15 @@
       "lean": [],
       "scope": "Choice of the pair row and notation for its density and spectral moments."
     },
+    "unnumbered-808": {
+      "status": "verified",
+      "scope": "On the common linear domain the square-root relation and slot orthogonality give trace zero, trace of the square 2g²M₁ and mixed trace −g²M₁. The bras and kets encode the rank-one terms with M₁=F(Tu).",
+      "lean": [
+        "UV.VisitRotation.dyad_trace",
+        "UV.VisitRotation.block_traces",
+        "UV.VisitRotation.square_root_traces"
+      ]
+    },
     "unnumbered-811": {
       "status": "partial",
       "lean": [
@@ -5255,6 +5264,29 @@
         "UV.MeasuredFinish.mass_bracket"
       ],
       "scope": "Lean verifies the inner bracket bounds and cancellation at zero for every finite positive mass measure. The Wick variation giving the full integrated order-two response remains open."
+    },
+    "unnumbered-813": {
+      "status": "verified",
+      "scope": "For finite smeared curl components with the stated O(e) admixture, the tanh coupling equals e plus e³ times the unperturbed sum of squares scaled by L⁴ up to O(e⁴).",
+      "lean": [
+        "UV.MovingNull.rough_mark_expansion"
+      ]
+    },
+    "unnumbered-814": {
+      "status": "verified",
+      "scope": "Differentiating the weak null identity on n(e) and W T⁻¹w gives both scalar identities under the stated differentiability, mass symmetry, orthogonal splitting and inverse on the massive sector. This uses derivatives on the indicated vectors and does not construct the mass family.",
+      "lean": [
+        "UV.MovingNull.null_variations"
+      ]
+    },
+    "unnumbered-815": {
+      "status": "verified",
+      "scope": "For the rotation on the common domain, U−I is a finite sum of dyads. Cyclicity with arbitrary insertions yields both trace cancellations from UR=I with R the inverse rotation. The trace is computed in every algebraic basis.",
+      "lean": [
+        "UV.VisitRotation.cycle",
+        "UV.VisitRotation.conjugate",
+        "UV.VisitRotation.fixed_null_traces"
+      ]
     },
     "unnumbered-816": {
       "status": "definition_or_hypothesis",

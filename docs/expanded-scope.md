@@ -6,6 +6,12 @@ The [expanded inventory](claims-expanded.md) covers 203 labeled environments, in
 
 The [current source index](current-source.md) records 150 proved named results, 29 partial results, 18 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
+### Moving and fixed massless directions
+
+[Displays 808 and 815](displays-expanded.md) use the finite-rank trace on a common algebraic domain. The [trace calculation](../UV/VisitRotationTrace.lean) evaluates the diagonal sum in every basis for the finite-rank terms. This avoids subtracting two potentially undefined traces of the full mass operator.
+
+[Displays 813 and 814](../UV/MovingNull.lean) give the order-four remainder for a first-order admixture in the smeared curls and the two weak derivative identities for a moving null direction. These local formulas leave the full photon contraction and its integration as separate questions.
+
 ### Optical covariance and the opened excursion
 
 The [one-excitation calculation](../UV/ExcitationCovariance.lean) uses a unit photon and orthogonal pair row. The free pair energy and the rotation determine the optical covariance. Differentiating the spectral response retains both polynomial contact terms.
@@ -183,7 +189,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 513 verified displays, 219 partial proofs, 263 definitions or hypotheses, two external dependencies and 120 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 517 verified displays, 219 partial proofs, 263 definitions or hypotheses, two external dependencies and 116 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

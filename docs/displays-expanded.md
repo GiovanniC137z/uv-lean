@@ -2,7 +2,7 @@
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 
-263 definition_or_hypothesis · 2 external_dependency · 219 partial · 120 unreviewed · 513 verified
+263 definition_or_hypothesis · 2 external_dependency · 219 partial · 116 unreviewed · 517 verified
 
 The source links include the full display. An archived link uses a reviewed identical formula with its original proof scope. A named link identifies a reviewed conclusion inside that statement. Unreviewed entries have no individual verdict. A display may already occur in a proof.
 
@@ -815,14 +815,14 @@ The source links include the full display. An archived link uses a reviewed iden
 | [34447–34451](../paper/current/UV.tex#L34447-L34451) · unnumbered-805 | definition_or_hypothesis | Prescribed extra action in terms of the averaged field difference. Its induced response is a separate claim. |
 | [34465–34468](../paper/current/UV.tex#L34465-L34468) · unnumbered-806 | verified | Summing the actual heat response and the displayed residual curvature response gives the once-subtracted logarithm for every X≥0. The proof includes Fubini and the Frullani integral with mass s=m². `UV.MeasuredFinish.total_response`, `UV.MeasuredFinish.record_subtraction`, `UV.MeasuredFinish.heat_complement` |
 | [34525–34530](../paper/current/UV.tex#L34525-L34530) · unnumbered-807 | definition_or_hypothesis | Choice of the pair row and notation for its density and spectral moments. |
-| [34616–34619](../paper/current/UV.tex#L34616-L34619) · unnumbered-808 | unreviewed |  |
+| [34616–34619](../paper/current/UV.tex#L34616-L34619) · unnumbered-808 | verified | On the common linear domain the square-root relation and slot orthogonality give trace zero, trace of the square 2g²M₁ and mixed trace −g²M₁. The bras and kets encode the rank-one terms with M₁=F(Tu). `UV.VisitRotation.dyad_trace`, `UV.VisitRotation.block_traces`, `UV.VisitRotation.square_root_traces` |
 | [34688–34693](../paper/current/UV.tex#L34688-L34693) · unnumbered-809 | unreviewed |  |
 | [34711–34713](../paper/current/UV.tex#L34711-L34713) · unnumbered-810 | unreviewed |  |
 | [34766–34768](../paper/current/UV.tex#L34766-L34768) · unnumbered-811 | partial | The real-axis bounds for one ball factor and its square cover the high-momentum suppression for b=1 and b=2. The full marked numerator estimate and logarithmically weighted L¹ conclusion are outstanding. `UV.normal_shell_characteristic_sharp`, `UV.normal_shell_pair_sharp` |
 | [34800–34804](../paper/current/UV.tex#L34800-L34804) · unnumbered-812 | partial | Lean verifies the inner bracket bounds and cancellation at zero for every finite positive mass measure. The Wick variation giving the full integrated order-two response remains open. `UV.MeasuredFinish.mass_bracket` |
-| [34822–34825](../paper/current/UV.tex#L34822-L34825) · unnumbered-813 | unreviewed |  |
-| [34834–34837](../paper/current/UV.tex#L34834-L34837) · unnumbered-814 | unreviewed |  |
-| [34939–34942](../paper/current/UV.tex#L34939-L34942) · unnumbered-815 | unreviewed |  |
+| [34822–34825](../paper/current/UV.tex#L34822-L34825) · unnumbered-813 | verified | For finite smeared curl components with the stated O(e) admixture, the tanh coupling equals e plus e³ times the unperturbed sum of squares scaled by L⁴ up to O(e⁴). `UV.MovingNull.rough_mark_expansion` |
+| [34834–34837](../paper/current/UV.tex#L34834-L34837) · unnumbered-814 | verified | Differentiating the weak null identity on n(e) and W T⁻¹w gives both scalar identities under the stated differentiability, mass symmetry, orthogonal splitting and inverse on the massive sector. This uses derivatives on the indicated vectors and does not construct the mass family. `UV.MovingNull.null_variations` |
+| [34939–34942](../paper/current/UV.tex#L34939-L34942) · unnumbered-815 | verified | For the rotation on the common domain, U−I is a finite sum of dyads. Cyclicity with arbitrary insertions yields both trace cancellations from UR=I with R the inverse rotation. The trace is computed in every algebraic basis. `UV.VisitRotation.cycle`, `UV.VisitRotation.conjugate`, `UV.VisitRotation.fixed_null_traces` |
 | [34979–34983](../paper/current/UV.tex#L34979-L34983) · unnumbered-816 | definition_or_hypothesis | Specifies the curvature parameter and the measured decomposition used to feed the fixed-null rotation. |
 | [35027–35030](../paper/current/UV.tex#L35027-L35030) · unnumbered-817 | definition_or_hypothesis | Definition of the spectral measure κ and its moments. |
 | [35104–35106](../paper/current/UV.tex#L35104-L35106) · unnumbered-818 | partial | The exact Radau remainder and convergence of every projected ring under a finite third moment are proved. The sharp first-trace equivalence with the weaker logarithmic moment needs its own Tonelli estimate in both directions. `UV.PhotonReservoir.exact_remainder`, `UV.PhotonReservoir.projected_rings` |

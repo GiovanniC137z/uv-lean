@@ -2567,3 +2567,5 @@ import UV.TemporalPulse
 import UV.ExcitationCovariance
 import UV.OpenedScalar
 import UV.OpenedSpectral
+import UV.MovingNull
+import UV.VisitRotationTrace
