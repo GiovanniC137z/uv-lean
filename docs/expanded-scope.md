@@ -6,6 +6,12 @@ The [expanded inventory](claims-expanded.md) covers 203 labeled environments, in
 
 The [current source index](current-source.md) records 150 proved named results, 29 partial results, 18 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
+### One-body translation test and free transport
+
+[Display 827](../UV/PairTranslation.lean) isolates the translation obstruction for two unitary one-body factors. Their momentum shifts must be opposite. For a nonzero shift, translating one constituent to pick up a phase of −1 gives two unit pair vectors whose squared displacements sum to four. Thus a product action within operator-norm distance √2 of the identity must have zero shift. Applying this test to a general CAR lift still requires the one-body factorization.
+
+[Display 845](../UV/OpenScalarInverse.lean) solves the constant-source equation on the scalar velocity space. [Display 849](../UV/SignedVelocity.lean) computes the signed spectral average and solves the rank-one equations away from poles. [Display 858](../UV/SpinOrbitMinima.lean) minimizes both spin-orbit potentials on the open polar chart given the two eigenvalue branches.
+
 ### Sharp first-trace criterion
 
 [Display 818](../UV/PhotonReservoirSharp.lean) characterizes absolute integrability of the first projected radial trace. A finite third moment suffices, but the exact test is finiteness of the integral of (s−b)² log(1+s/b) against the pair measure. The proof compares the tail in both directions and bounds the entire low-momentum interval separately. This test concerns the projected photon trace. The microscopic two-insertion vacuum graph has its own ultraviolet behavior.
@@ -201,7 +207,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 521 verified displays, 215 partial proofs, 263 definitions or hypotheses, two external dependencies and 116 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 525 verified displays, 214 partial proofs, 263 definitions or hypotheses, two external dependencies and 113 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

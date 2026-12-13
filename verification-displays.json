@@ -5366,6 +5366,16 @@
       ],
       "scope": "The real finite-dimensional determinant expansion into minors is proved. The claimed Fock-space norm requires the complex CAR creation expansion with its factorial normalization, identification with the symmetric polynomial of squared singular values, and the Hilbert–Schmidt limit."
     },
+    "unnumbered-827": {
+      "status": "verified",
+      "scope": "For unitary one-body factors commuting jointly with translations on pure tensors, the two conjugations acquire reciprocal phases. Strong continuity and the group law give a single real three-vector d. For d nonzero, two unit packets prove the operator-norm distance from identity is at least √2. The reduction of a vacuum-preserving CAR transformation to one-body factors is separate.",
+      "lean": [
+        "UV.PairTranslation.line_character",
+        "UV.PairTranslation.spatial_character",
+        "UV.PairTranslation.opposite_shifts",
+        "UV.PairTranslation.shift_gap"
+      ]
+    },
     "unnumbered-828": {
       "status": "definition_or_hypothesis",
       "lean": [],
@@ -5477,6 +5487,13 @@
       ],
       "scope": "The exact ∫dq₄/(q₄²+|q|²)=π/|q| slice for nonzero spatial momentum and the squared ball decay are proved. The two closed-vertex soft factors and complete spatially smeared photon envelope have not been assembled here."
     },
+    "unnumbered-845": {
+      "status": "verified",
+      "scope": "For the zero-field scalar velocity law with m positive, nonnegative refresh rate and X nonnegative, Lean constructs the unique L² solution for the constant source. Its average is a/(1−λa), and the denominator is strictly positive. This evaluates the displayed matrix element without assuming a spectral measure for the interacting theory.",
+      "lean": [
+        "UV.OpenScalarInverse.projected_inverse"
+      ]
+    },
     "unnumbered-847": {
       "status": "definition_or_hypothesis",
       "lean": [],
@@ -5488,11 +5505,14 @@
       "scope": "Defines b and the free projected spinor kernel G with the indicated vector numerator. Deriving this kernel from the injection and readout is a separate assertion."
     },
     "unnumbered-849": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Equal weights on the two signed levels ±M/|v| give z b(−z²) by partial fractions off the free poles, with the zero component excluded almost everywhere. The two rank-one equations force a nonzero denominator and the stated readout. Conversely, square-integrable free components and a nonzero denominator give an explicit L² solution.",
       "lean": [
-        "UV.MeasuredFinish.rank_one_resolvent"
-      ],
-      "scope": "After specifying the unperturbed scalar spectral resolvent, Lean derives the rank-one fractional-linear identity without postulating a nonzero denominator. Computing the unperturbed scalar resolvent from the actual velocity law remains open."
+        "UV.SignedVelocity.symmetric_slice",
+        "UV.SignedVelocity.velocity_resolvent",
+        "UV.SignedVelocity.signed_readout",
+        "UV.SignedVelocity.construct_signed"
+      ]
     },
     "unnumbered-851": {
       "status": "verified",
@@ -5533,6 +5553,13 @@
         "UV.MeasuredFinish.angular_odd"
       ],
       "scope": "The angular matrix element vanishes at zero spatial momentum by the antipodal test. Its first derivative, the strict sign of b and the uniform cubic remainder remain open."
+    },
+    "unnumbered-858": {
+      "status": "verified",
+      "scope": "Using the stated spin-orbit eigenvalues, Lean minimizes each angular potential over its allowed orbital numbers on 0<θ<π. The l=0 and l=1 values give the displayed tangent and cotangent squares. The connection calculation and endpoint domains are separate.",
+      "lean": [
+        "UV.SpinOrbit.lowest_potentials"
+      ]
     },
     "unnumbered-859": {
       "status": "definition_or_hypothesis",
