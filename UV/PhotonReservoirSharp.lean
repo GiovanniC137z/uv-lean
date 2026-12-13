@@ -103,7 +103,7 @@ theorem envelope_bounds (D : PairData μ) {x : ℝ} (hx : node μ < x) :
         mul_le_mul (mul_le_mul_of_nonneg_right hi (abs_nonneg _))
           (pow_le_pow_left₀ hxp.le (by linarith : x+node μ ≤ 2*x) 2)
           (sq_nonneg _) (by positivity)
-      _ = _ := by field_simp <;> ring
+      _ = _ := by field_simp; ring
 
 /-- Display 818. The full absolute first trace has exactly the logarithmic
 moment threshold, including the low momentum part of the integral. -/
