@@ -2579,3 +2579,6 @@ import UV.OpenScalarInverse
 import UV.SignedVelocity
 import UV.TowerPolarization
 import UV.TowerTranslation
+import UV.MagneticBridgeTrace
+import UV.MagneticPreparation
+import UV.MagneticNormalSpectrum

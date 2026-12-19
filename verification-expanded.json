@@ -2315,14 +2315,32 @@
   },
   "prop:horizontal-magnetic-word-uv": {
     "status": "partial",
-    "scope": "Checks the scalar magnetic heat factor from the stated Landau levels and derives the S-independent quadratic coefficient with a uniform fourth-order estimate. This gives the exact normalized coefficient at both retained normal endpoints under a finite positive represented path measure. Proves proper-time divergence for a positive prepared trace limit and the higher-order power-integrability implication. The differential-operator realization, trace-class pairing, and unweighted normal trace asymptotic remain open.",
+    "scope": "Sums the stated Landau levels and proves the uniform fourth-order estimate. From a complex endpoint representation with contracting marginals, Lean extracts the quadratic coefficient in operator norm and against a positive summable mixture of unit vectors. Strong continuity at zero gives the prepared limit and proper-time divergence, with a quantitative logarithmic estimate for measurable matrix elements. In complex spectral coordinates for the canonical radial Green bases at all integer modes, strong continuity, contraction and the prepared logarithmic estimate are derived. For constant positive diffusivity the full Landau sum converges in operator norm and yields the prepared result directly. For the killed radial bridge integral with the full angular sum and bounded positive measurable diffusion rate, Lean proves the scaled normal limit 1/10, the scaled magnetic limit b²/[60(4π)²], and a convergent integrated expansion with proper-time integrability from degree four onward. The endpoint and diagonal representations still need to be derived for the specified singular heat operators.",
     "lean": [
       "UV.ContinueNormalHolonomy.scalarMagneticDiagonal_landau",
       "UV.ContinueNormalHolonomy.scalarMagneticLoss_uniform",
       "UV.ContinueNormalHolonomy.scalarMagnetic_endpoint_bound",
       "UV.ContinueNormalHolonomy.scalarMagnetic_endpoint_quadratic",
       "UV.ContinueNormalHolonomy.preparedMagneticProperTime_not_integrable",
-      "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable"
+      "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable",
+      "UV.ContinueNormalHolonomy.normal_trace_limit",
+      "UV.ContinueNormalHolonomy.magnetic_trace_asymptotic",
+      "UV.ContinueNormalHolonomy.magnetic_trace_series",
+      "UV.ContinueNormalHolonomy.endpoint_heat_contraction",
+      "UV.ContinueNormalHolonomy.endpoint_loss_op_bound",
+      "UV.ContinueNormalHolonomy.endpoint_quadratic_norm",
+      "UV.ContinueNormalHolonomy.prepared_quadratic",
+      "UV.ContinueNormalHolonomy.prepared_strong_limit",
+      "UV.ContinueNormalHolonomy.prepared_fixed_field",
+      "UV.ContinueNormalHolonomy.prepared_log_estimate",
+      "UV.ContinueNormalHolonomy.prepared_divergence",
+      "UV.ContinueNormalHolonomy.normalModeHeat_entry",
+      "UV.ContinueNormalHolonomy.normalModeHeat_continuous",
+      "UV.ContinueNormalHolonomy.normalMode_divergence",
+      "UV.ContinueNormalHolonomy.normalMode_log_estimate",
+      "UV.ContinueNormalHolonomy.product_landau_sum",
+      "UV.ContinueNormalHolonomy.product_quadratic",
+      "UV.ContinueNormalHolonomy.product_prepared"
     ]
   },
   "prop:closing-uv-positive-boundary": {
