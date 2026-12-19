@@ -2582,3 +2582,4 @@ import UV.TowerTranslation
 import UV.MagneticBridgeTrace
 import UV.MagneticPreparation
 import UV.MagneticNormalSpectrum
+import UV.RadialPhotonWeak
