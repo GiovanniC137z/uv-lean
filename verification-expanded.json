@@ -4757,7 +4757,7 @@
   },
   "prop:carrier-mass-uv": {
     "status": "partial",
-    "scope": "For the metric density 5r⁴ on the unit interval and lapse L²r^(2/3), the actual positive displacement characteristic has the printed order-15 hard-momentum bound, a Gamma-function tail bound and a finite, nonzero L² norm. Independent relative axes and the square-summable channel amplitudes define a probability measure on all multiplicities. Any nonsingular rest Jacobi chart gives the mass gap 4m². Every finite Born chain has an absolutely integrable product on this full channel and momentum measure, and equals the corresponding power of the scalar compression. Below threshold its absolute bound is (4m²−ζ)^(−N), and off the real axis it is |Im ζ|^(−N). The real high-mass part has a uniform single-factor bound. The rank-one subthreshold equation on the prepared weighted L² space has the explicit unique solution for every nonnegative coupling. The scalar trace integral in the spectator square-root formula is bounded by g/(2√(4m²+|q|²)), uniformly after multiplication by twice the spectator energy. The full direct-integral unitary Poincaré representation, the identification of the square-root operator difference with this trace integral and the distributional on-shell spectral boundary value remain open. The scalar spectral parameter here belongs to the internal invariant mass.",
+    "scope": "For the metric density 5r⁴ on the unit interval and lapse L²r^(2/3), the actual positive displacement characteristic has the printed order-15 hard-momentum bound, a Gamma-function tail bound and a finite, nonzero L² norm. Independent relative axes and the square-summable channel amplitudes define a probability measure on all multiplicities. Any nonsingular rest Jacobi chart gives the mass gap 4m². Every finite Born chain has an absolutely integrable product on this full channel and momentum measure, and equals the corresponding power of the scalar compression. Below threshold its absolute bound is (4m²−ζ)^(−N), and off the real axis it is |Im ζ|^(−N). The real high-mass part has a uniform single-factor bound. The rank-one subthreshold equation on the prepared weighted L² space has the explicit unique solution for every nonnegative coupling. The scalar trace integral in the spectator square-root formula is bounded by g/(2√(4m²+|q|²)), uniformly after multiplication by twice the spectator energy. For bounded integrable Lipschitz tests, the upper boundary of the free compression over all channels has the symmetric principal-value real part and imaginary part π times the squared-mass pushforward. Strictly positive tests detect nonzero weight on the normalized law. Pointwise two-body density positivity at regular energies, the full direct-integral unitary Poincaré representation and the identification of the square-root operator difference with this trace integral remain open. The scalar spectral parameter here belongs to the internal invariant mass.",
     "lean": [
       "UV.InvariantMass.profile_pos",
       "UV.InvariantMass.profile_tail",
@@ -4772,7 +4772,11 @@
       "UV.InvariantMass.compression_bounds",
       "UV.InvariantMass.massive_rank_inverse",
       "UV.InvariantMass.spectator_trace_bound",
-      "UV.InvariantMass.spectator_recoil_uniform"
+      "UV.InvariantMass.spectator_recoil_uniform",
+      "UV.InvariantMass.shellTest_lipschitz",
+      "UV.InvariantMass.shell_exchange",
+      "UV.InvariantMass.shell_boundary",
+      "UV.InvariantMass.prepared_shell_weight"
     ]
   },
   "prop:physical-moving-ordered-uv": {
