@@ -6,6 +6,16 @@ The [expanded inventory](claims-expanded.md) covers 203 labeled environments, in
 
 The [current source index](current-source.md) records 150 proved named results, 29 partial results, 18 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
+### Charge density on the internal mass tower
+
+[Displays 509 and 510](../UV/TowerPolarization.lean) use the measurable filled projection at each momentum in the intrinsic spatial plane. For each onsite basis vector the spectral sign bounds its component in the opposite band by the norm of the hopping column divided by the mass gap. Squaring and summing preserves the full tower. The preceding hopping estimate then gives an integrable bound in three spatial dimensions.
+
+For the stated one-body density, summing occupied-to-empty transition strengths gives the optical modulus squared times the integrated Hilbert–Schmidt square. The latter is at most 4L for every transfer. Adding opposite unmeasured transfers gives the integrated square of the projection difference. [The translation limit](../UV/TowerTranslation.lean) gives 2L for this sum as the transfer norm tends to infinity. A finite positive spectral band with squared masses in [0,S] would instead contribute at least its mass times |P|/4 for |P|² ≥ S and |P| positive.
+
+The theorem `polarization_positive` proves L > 0 when an opposite-slot hopping entry is nonzero on a positive-measure set and the filled projection commutes with the Hamiltonian in matrix elements. The indices may depend on momentum. The theorem `band_exceeds_bound` proves that a bounded positive spectral band of nonzero weight exceeds any fixed bound at some finite transfer.
+
+The comparison requires nonzero spectral weight. These proofs use the band projections and hopping envelope of the manuscript. They leave the construction of the interacting tower, the origin of nonzero weight for the particular spinor hop and the full many-body reduction open.
+
 ### One-body translation test and free transport
 
 [Display 827](../UV/PairTranslation.lean) isolates the translation obstruction for two unitary one-body factors. Their momentum shifts must be opposite. For a nonzero shift, translating one constituent to pick up a phase of −1 gives two unit pair vectors whose squared displacements sum to four. Thus a product action within operator-norm distance √2 of the identity must have zero shift. Applying this test to a general CAR lift still requires the one-body factorization.
@@ -207,7 +217,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 525 verified displays, 214 partial proofs, 263 definitions or hypotheses, two external dependencies and 113 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 536 verified entries, 43 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 527 verified displays, 212 partial proofs, 263 definitions or hypotheses, two external dependencies and 113 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

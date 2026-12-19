@@ -3297,20 +3297,26 @@
       "scope": "Two-slot logarithmic and evolution estimates are proved. The bound in terms of the full normal-tower Hilbert–Schmidt norm needs the many-channel extension."
     },
     "unnumbered-509": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For the given measurable filled spectral projection, the sign inequalities on the onsite basis and the preceding full hopping bound imply square summability at every momentum and integrability over the sector plane. The proof uses both signs, the mass lower bound and the squared hopping envelope C(1+‖k‖)⁻²⁶. Constructing the operator field from the interacting action is separate.",
       "lean": [
+        "UV.MassTower.column_bound",
+        "UV.MassTower.integrated_polarization",
         "UV.MassTower.pair_kernel_tail",
         "UV.MassTower.tower_gap"
-      ],
-      "scope": "The pair kernel has an integrable squared momentum tail and the tower has a resolvent gap. The integrated difference of the two spectral projections is still separate."
+      ]
     },
     "unnumbered-510": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "In the stated filled-sea prescription, Parseval sums all occupied-to-empty matrix elements of the scalar optical factor times the internal identity. Lean derives the displayed weight, the uniform 4L bound, the opposite-transfer identity and the projection difference limit 2L for measurable square-integrable columns. The choice of occupied states and the one-body density are inputs. The comparison with a positive bounded spectral band is conditional on that band.",
       "lean": [
-        "UV.MassTower.readout_laplace",
-        "UV.MassTower.pair_kernel_tail"
-      ],
-      "scope": "The averaged readout and pair kernel envelope are available. The full occupied-to-unoccupied projection formula for the density response has not been derived."
+        "UV.MassTower.transition_weight",
+        "UV.MassTower.integrated_transition_bound",
+        "UV.MassTower.two_transfers",
+        "UV.MassTower.paired_weight",
+        "UV.MassTower.full_tower_limit",
+        "UV.MassTower.positive_band_growth"
+      ]
     },
     "unnumbered-511": {
       "status": "verified",
