@@ -66,30 +66,20 @@ theorem two_contraction (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
     ring
 
 theorem four_contraction (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
-    (z : ℝ) (E : Frame) (hR : 1 ≤ R) (j : Fin 4) (r : Depth) {n : ℕ} (hn : 4 ≤ n) :
-    contractPair R (fourSource n κ α m z E
-      (heatSectorCoordinates (softRayMomentum (softRayIndex j / R))) r) / 2 =
-      responseTerm κ α m z E R j r := by
+    (z : ℝ) (E : Frame) (hR : 1 ≤ R) (q : OSFourSpace) (r : Depth) {n : ℕ} (hn : 4 ≤ n) :
+    contractPair R (fourSource n κ α m z E q r) / 2 =
+      loopDensity R⁻¹ (responseKernel κ α m z E q) r := by
   obtain ⟨N,hN⟩ := exists_nat_gt (4 * α)
-  obtain ⟨C,hC,H⟩ := response_cost hκ hα hm hN.le z
+  obtain ⟨C,hC,H⟩ := response_cost hκ hα hm hN.le z ‖q‖ (norm_nonneg _)
   obtain ⟨_,_,H'⟩ := double_sum hC (N * 4) 24
   have hp := zero_lt_one.trans_le hR
-  let q := heatSectorCoordinates (softRayMomentum (softRayIndex j / R))
-  have hq : ‖q‖ ≤ 4 := by
-    unfold q
-    rw [LinearIsometryEquiv.norm_map, softRayMomentum_norm,
-      abs_of_pos (div_pos (softRayIndex_pos j) hp), div_le_iff₀ hp]
-    have hj : (j.val : ℝ) ≤ 3 := by exact_mod_cast (show j.val ≤ 3 by omega)
-    unfold softRayIndex
-    linarith
-  have hs := (H' _ (inv_pos.mpr hp) (inv_le_one_of_one_le₀ hR) _ (H E q hq) r).1.of_norm
+  have hs := (H' _ (inv_pos.mpr hp) (inv_le_one_of_one_le₀ hR) _ (H E q le_rfl) r).1.of_norm
   have hσ : 0 < softDepthWidth κ α r := sqrt_pos.mpr (softDepthWidthSq_pos hκ r)
-  rw [pair_density r _ _ _ hs, responseTerm]
+  rw [pair_density r _ _ _ hs]
   · change 2 * loopDensity _ _ _ / 2 = loopDensity _ _ _
-    unfold q
     ring
   · intro p k
-    simp only [fourSource, position_log hn hσ, responseKernel, q]
+    simp only [fourSource, position_log hn hσ, responseKernel]
     ring
 
 end UV.MarkedRay

@@ -10,7 +10,7 @@ open scoped ENNReal ComplexInnerProductSpace
 namespace UV.CellSpectrum
 
 open private wilson_span_dense from UV.ContinueWilsonTorusBasis
-local instance cellPeriod : Fact (0 < (2:ℝ)*Real.pi) := ⟨by positivity⟩
+local instance rawPeriod : Fact (0 < (2:ℝ)*Real.pi) := ⟨by positivity⟩
 
 variable (D : ChordFrame)
 

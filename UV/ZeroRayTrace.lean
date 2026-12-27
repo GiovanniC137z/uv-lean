@@ -20,7 +20,7 @@ def pathSpeed {n : ℕ} (c : ℝ) (a : Fin n → ℝ) (x : Fin n → ℝ) : ℝ 
 theorem speed_bound {n : ℕ} (c : ℝ) (a : Fin n → ℝ) :
     ∀ᵐ x ∂twoBandPathFractions n, |pathSpeed c a x| ≤ 1 + |c| + ∑ i, |a i| := by
   have hall : ∀ᵐ x ∂twoBandPathFractions n, ∀ i, x i ∈ Icc (0 : ℝ) 1 := by
-    apply eventually_all.mpr
+    apply ae_all_iff.mpr
     intro i
     exact Measure.tendsto_eval_ae_ae.eventually (ae_restrict_mem measurableSet_Icc)
   filter_upwards [hall] with x hx
@@ -110,7 +110,7 @@ theorem signedTrace_good {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
       ring
     _ ≤ ‖reTrace‖ * (D * (Q * Q) * W + 2 ^ 3 * A * B * (Q * Q) * W) :=
       mul_le_mul_of_nonneg_left (add_le_add hu
-        (mul_le_mul_of_nonneg_left hv (by positivity))) (norm_nonneg _)
+        (mul_le_mul_of_nonneg_left hv (by positivity))) (norm_nonneg reTrace)
     _ = _ := by dsimp only [Q,W]; ring
 
 def radialTrace (m σ r : ℝ) (k : OSFourSpace) (t : ℝ) :=

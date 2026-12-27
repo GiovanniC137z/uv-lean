@@ -58,18 +58,19 @@ theorem vacuum_cost (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
     (by positivity)).trans_eq (by ring)
 
 theorem response_cost (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
-    (hN : 4 * α ≤ (N : ℝ)) (z : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : Frame) (q : OSFourSpace), ‖q‖ ≤ 4 →
+    (hN : 4 * α ≤ (N : ℝ)) (z b : ℝ) (hb : 0 ≤ b) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : Frame) (q : OSFourSpace), ‖q‖ ≤ b →
       estimate C (N * 4) 24 (responseKernel κ α m z E q) := by
   obtain ⟨B,hB,H⟩ := fourth_kernel_bound hκ hα hm hN
-  refine ⟨z ^ 4 / 2 * 3 * B, by positivity, ?_⟩
+  refine ⟨z ^ 4 / 2 * 3 * B * (1 + b) ^ 24, by positivity, ?_⟩
   intro E q hq r p k
-  have hp : ∀ j : Fin 4, ‖(![q,-q,p,-p] : Transfers) j‖ ≤ 4 * (1 + ‖p‖) := by
+  have hx := mul_nonneg hb (norm_nonneg p)
+  have hp : ∀ j : Fin 4, ‖(![q,-q,p,-p] : Transfers) j‖ ≤ 4 * ((1 + b) * (1 + ‖p‖)) := by
     intro j
     fin_cases j <;> simp <;> linarith [norm_nonneg p]
   have h := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
-    H ![softTransverse, softTransverse, E p i, E p i] ![q,-q,p,-p] (1 + ‖p‖)
-      (le_add_of_nonneg_right (norm_nonneg _)) hp r k
+    H ![softTransverse, softTransverse, E p i, E p i] ![q,-q,p,-p] ((1 + b) * (1 + ‖p‖))
+      (by linarith [norm_nonneg p]) hp r k
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, Nat.cast_ofNat] at h
   have hr := r.property.1
@@ -77,6 +78,7 @@ theorem response_cost (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
     rw [abs_of_nonneg (by positivity)]
     exact mul_le_of_le_one_right (by positivity)
       (exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity)))
+  simp only [mul_pow] at h
   rw [responseKernel, abs_mul]
   exact (mul_le_mul he ((Finset.abs_sum_le_sum_abs ..).trans h) (abs_nonneg _)
     (by positivity)).trans_eq (by ring)
@@ -103,7 +105,7 @@ theorem volume_response (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
       Measurable (responseTerm κ α m z E R j) ∧
       ∀ r : Depth, |responseTerm κ α m z E R j r| ≤
         A * ((r : ℝ)⁻¹) ^ (N * 4 + 26) := by
-  obtain ⟨C,hC,H⟩ := response_cost hκ hα hm hN z
+  obtain ⟨C,hC,H⟩ := response_cost hκ hα hm hN z 4 (by norm_num)
   obtain ⟨A,hA,L⟩ := density_control hC (N * 4) 24
   refine ⟨A,hA,fun E R hR j => ?_⟩
   have hp := zero_lt_one.trans_le hR

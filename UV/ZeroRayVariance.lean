@@ -24,7 +24,7 @@ theorem sampledRay_L2 (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
       (∀ R : ℝ, 1 ≤ R → ∀ j r, |sampledRay κ α m z R j r| ≤ M r) ∧
       MemLp (commonDepthContinuumCoeff κ α m z) 2 μ := by
   obtain ⟨N,hN⟩ := exists_nat_gt (4 * α)
-  obtain ⟨C,hC,H⟩ := rayBox_bound hκ hα hm hN.le z
+  obtain ⟨C,hC,H⟩ := rayBox_bound hκ hα hm hN.le z 4 (by norm_num)
   let M := fun r : Depth => C * (1 + ((r : ℝ)⁻¹) ^ N)
   have hM : MemLp M 2 μ := softEnvelope_memLp_of_inverseMoments hμ N C
   have bd (R : ℝ) (hR : 1 ≤ R) (j : Fin 4) (r : Depth) :

@@ -81,10 +81,13 @@ theorem spin_one : reflectSpin 1 = 1 := by
   rw [reflectSpin, h, mul_one, neg_mul, Jspin_inv, neg_neg]
 
 theorem spin_gamma (i : Fin 4) : reflectSpin (euclideanGamma i) = -euclideanGamma i := by
-  ext a b
-  simp only [reflectSpin, Matrix.mul_apply, Fin.sum_univ_four, barSpin, Matrix.of_apply]
-  fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [Jspin, euclideanGamma]
+  have hc : barSpin (euclideanGamma i) =
+      if i = 0 ∨ i = 2 then euclideanGamma i else -euclideanGamma i := by
+    fin_cases i <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+      norm_num [barSpin,euclideanGamma]
+  rw [reflectSpin,hc]
+  fin_cases i <;> ext a b <;> fin_cases a <;> fin_cases b <;>
+    norm_num [Jspin,euclideanGamma,Matrix.mul_apply,Fin.sum_univ_succ]
 
 theorem spin_slash (k : DiracMomentum) : reflectSpin (diracSlash k) = -diracSlash k := by
   simp only [diracSlash, Fin.sum_univ_four, spin_smul, spin_add, spin_gamma,

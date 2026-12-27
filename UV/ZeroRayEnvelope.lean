@@ -108,30 +108,30 @@ theorem full_polarization_packet {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα :
   exact (norm_sub_le ..).trans ((add_le_add (tr _ dt) (tr _ prod)).trans_eq (by ring))
 
 theorem polarization_packet {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
-    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (u : ConeUnitDirection) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (r : Depth) (p k : OSFourSpace), ‖p‖ ≤ 4 →
+    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (u : ConeUnitDirection) (b : ℝ) (hb : 0 ≤ b) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (r : Depth) (p k : OSFourSpace), ‖p‖ ≤ b →
       ‖relativePolarization m (softDepthWidth κ α r) 1 u p k‖ ≤
       C * ((r : ℝ)⁻¹) ^ N * normalPacketWeight k := by
   obtain ⟨C,hC,H⟩ := full_polarization_packet hκ hα hm hN
-  refine ⟨C * 5 ^ 6, by positivity, ?_⟩
+  refine ⟨C * (1 + b) ^ 6, by positivity, ?_⟩
   intro r p k hp
   have hr := r.property.1
   have hw : 0 ≤ normalPacketWeight k := by unfold normalPacketWeight; positivity
   apply (H u r p k).trans
   calc
-    _ ≤ C * ((r : ℝ)⁻¹) ^ N * 5 ^ 6 * normalPacketWeight k := by gcongr; linarith
+    _ ≤ C * ((r : ℝ)⁻¹) ^ N * (1 + b) ^ 6 * normalPacketWeight k := by gcongr
     _ = _ := by ring
 
 theorem rayBox_bound {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
-    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (z : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (R : ℝ), 1 ≤ R → ∀ (r : Depth) (t : ℝ), |t| ≤ 4 →
+    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (z b : ℝ) (hb : 0 ≤ b) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (R : ℝ), 1 ≤ R → ∀ (r : Depth) (t : ℝ), |t| ≤ b →
       |rayBox κ α m z R r t| ≤ C * ((r : ℝ)⁻¹) ^ N := by
-  obtain ⟨A,hA,H⟩ := polarization_packet hκ hα hm hN softTransverse
+  obtain ⟨A,hA,H⟩ := polarization_packet hκ hα hm hN softTransverse b hb
   obtain ⟨B,hB,L⟩ := packet_per_volume
   refine ⟨z ^ 2 * (A * B), by positivity, ?_⟩
   intro R hR r t ht
   let p := heatSectorCoordinates (softRayMomentum t)
-  have hp : ‖p‖ ≤ 4 := by simpa only [p, LinearIsometryEquiv.norm_map, softRayMomentum_norm] using ht
+  have hp : ‖p‖ ≤ b := by simpa only [p, LinearIsometryEquiv.norm_map, softRayMomentum_norm] using ht
   have hr := r.property.1
   have hR' := zero_lt_one.trans_le hR
   have hd := inv_pos.mpr hR'
