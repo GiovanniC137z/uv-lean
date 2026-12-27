@@ -1,2 +1,2 @@
-import UV.ZeroVacuumRate
+import UV.ZeroMaxwellRate
 import UV.ZeroJetIntegral
