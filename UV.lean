@@ -2724,3 +2724,7 @@ import UV.ZeroPositiveLine
 import UV.ZeroCylinderSupport
 import UV.ZeroMaxwellSupport
 import UV.ZeroProfileSupport
+import UV.ZeroMaxwellPulse
+import UV.ZeroAxisSpin
+import UV.ZeroTiltedMaxwell
+import UV.ZeroStrictDepth

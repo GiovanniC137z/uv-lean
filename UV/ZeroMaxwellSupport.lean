@@ -59,7 +59,7 @@ theorem norm_support (Z : Sample) (z : E)
   have hw : MeasurableSet W := measurableSet_lt hT measurable_const
   have hp := finite_mask_positive S U hu Z (h₀ S hS)
   have hpn : commonGaussian 4 (mask (blocks S) ⁻¹' U ∩ remove S ⁻¹' W) ≠ 0 := by
-    rw [(mask_independent (blocks S)).measure_inter_preimage_eq_mul U W hu.measurableSet hw]
+    rw [remove,(mask_independent (blocks S)).measure_inter_preimage_eq_mul U W hu.measurableSet hw]
     exact mul_ne_zero hp hq
   intro h
   have hbad : ∀ᵐ X ∂commonGaussian 4, ¬ ‖T X - z‖ < ε := by

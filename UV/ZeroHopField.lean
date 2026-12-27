@@ -42,6 +42,7 @@ theorem hop_skew (D : ChordFrame) {σ : ℝ} (hp : 0 < σ) (e : ℝ)
   rw [Complex.neg_re,← inner_conj_symm x (fullHop D.basis hp e ha x), Complex.conj_re] at hr
   linarith
 
+omit [CompleteSpace H] in
 theorem skew_difference {A B : H →L[ℂ] H} (a : skewReal A) (b : skewReal B) :
     skewReal (A-B) := by
   intro x

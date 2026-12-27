@@ -26,6 +26,7 @@ def partition (κ m s e : ℝ) := ∫ y, gibbs D κ m s e y ∂μ.prod (commonGa
 
 include hμ hκ hm
 
+omit [IsProbabilityMeasure μ] in
 theorem gibbs_integrable :
     Integrable (gibbs D κ m s e) (μ.prod (commonGaussian 4)) := by
   obtain ⟨B,hB,h⟩ := gibbs_bound D hκ hm s e
