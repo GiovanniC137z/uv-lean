@@ -18,6 +18,7 @@ namespace UV.ZeroMean
 variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
+omit [InnerProductSpace ℝ F] in
 theorem score_lower {δ : ℝ} (hδ : 0 ≤ δ) (u : F) (f score : H)
     (hcov : ⟪f, score⟫_ℝ = ‖u‖ ^ 2)
     (hscore : ‖score‖ ^ 2 ≤ (1 + δ) * ‖u‖ ^ 2) :

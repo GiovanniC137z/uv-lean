@@ -57,9 +57,13 @@ theorem three_frequencies (hs : ∀ᵐ s ∂ρ, 0 ≤ s)
     witness x y t (normalized ρ y) (normalized ρ (2 * y)) ≤ response ρ x := by
   have ha : Integrable (scaled y) ρ := (hi y hy).const_mul y
   have hb : Integrable (scaled (2 * y)) ρ := (hi (2 * y) (by positivity)).const_mul (2 * y)
-  have hc := ((ha.const_mul 2).sub hb).const_mul x
-  have hd := (hb.sub ha).const_mul (2 * y)
-  have he := (hc.add hd).const_mul (t ^ 2)
+  have hc : Integrable (fun s => x * (2 * scaled y s - scaled (2 * y) s)) ρ :=
+    ((ha.const_mul 2).sub hb).const_mul x
+  have hd : Integrable (fun s => 2 * y * (scaled (2 * y) s - scaled y s)) ρ :=
+    (hb.sub ha).const_mul (2 * y)
+  have he : Integrable (fun s => t ^ 2 * (x * (2 * scaled y s - scaled (2 * y) s) +
+      2 * y * (scaled (2 * y) s - scaled y s))) ρ :=
+    (hc.add hd).const_mul (t ^ 2)
   have h : (∫ s, witness x y t (scaled y s) (scaled (2 * y) s) ∂ρ) ≤ response ρ x :=
     integral_mono_ae ((ha.const_mul (2 * t)).sub he) (hi x hx)
       (hs.mono fun _ h => test_kernel hx hy h t)
@@ -98,7 +102,7 @@ theorem lower (hs : ∀ᵐ s ∂ρ, 0 ≤ s)
   have hid : 2 * t * 1 - t ^ 2 * (x * (2 * 1 - 1) + (2 * B - B)) = 1 / (x + B) := by
     unfold t
     field_simp
-    <;> ring
+    ring
   rw [hid] at hl
   exact hl
 

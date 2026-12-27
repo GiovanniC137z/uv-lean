@@ -2590,3 +2590,5 @@ import UV.ZeroMagneticObstruction
 import UV.ZeroRayLattice
 import UV.ZeroRayEnvelope
 import UV.ZeroRayVariance
+import UV.ZeroPhotonGrid
+import UV.ZeroRayDifference

@@ -104,7 +104,8 @@ theorem centered (P : Fin 3 → ℝ) (e m M c : ℝ) (hm : 0 < m) :
     onVacuum D P e m M c - mean D P e m M c • D.v =
       (-(e / m)) • one D P + (e ^ 2 / (2 * m)) • pair D := by
   rw [onVacuum, square_sum, mean]
-  match_scalars <;> field_simp <;> ring
+  match_scalars <;> field_simp
+  ring
 
 theorem vacuum_expectation (P : Fin 3 → ℝ) (e m M c : ℝ) (hm : 0 < m) :
     ⟪D.v, onVacuum D P e m M c⟫_ℝ = mean D P e m M c := by
