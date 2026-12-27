@@ -87,7 +87,13 @@ theorem relative_unit [CompleteSpace H] : IsUnit (relativeMap R Y) := by
     ht.isClosed_range T.uniformContinuous
   have hs : LinearMap.range T.toLinearMap = ⊤ := by
     have hh := Submodule.topologicalClosure_eq_top_iff.mpr (relative_dense hm hR hY)
-    rwa [Submodule.topologicalClosure_eq hc] at hh
+    apply top_unique
+    intro x _
+    have hx : x ∈ (LinearMap.range T.toLinearMap).topologicalClosure := by
+      rw [show (LinearMap.range T.toLinearMap).topologicalClosure = ⊤ from hh]
+      exact Submodule.mem_top
+    change x ∈ closure (LinearMap.range T.toLinearMap : Set H) at hx
+    rwa [hc.closure_eq] at hx
   exact ⟨(ContinuousLinearEquiv.ofBijective T (LinearMap.ker_eq_bot.mpr ht.injective) hs).toUnit,rfl⟩
 
 end UV.RelativeSpectrum

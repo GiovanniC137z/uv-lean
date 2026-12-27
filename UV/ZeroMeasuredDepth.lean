@@ -24,7 +24,7 @@ def RapidDepth (μ : Measure DepthPoint) : Prop :=
     exp (B/r.val^2) * (r.val⁻¹)^n) μ
 
 theorem depth_atom (r : DepthPoint) : RapidDepth (Measure.dirac r) :=
-  fun _ _ _ => integrable_dirac (enorm_lt_top _)
+  fun _ _ _ => integrable_dirac enorm_lt_top
 
 def groundLaw (u : ℝ → ℝ) : Measure DepthPoint :=
   volume.withDensity (fun r : DepthPoint => ENNReal.ofReal (u r.val ^ 2))

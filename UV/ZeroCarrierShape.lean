@@ -30,7 +30,7 @@ theorem carrier_shape (b d : Bool) (x : V) :
         sqrt 2 * trig s (⟪D.mom (carrier C n),x⟫ +
           if t then ⟪D.mom C.p,x⟫ else -⟪D.mom C.p,x⟫) := by
     rw [orientation_value]
-    cases t <;> simp [side,trig,momentum_add,D.sub,inner_add_left,inner_sub_left,sub_eq_add_neg]
+    cases t <;> simp [side,trig,momentum_add,D.sub,inner_add_left,inner_sub_left,←sub_eq_add_neg]
   dsimp only [separated]
   rw [he,he]
   cases b <;> cases d <;> simp [trig,sin_add,cos_add] <;> ring
