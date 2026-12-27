@@ -11,12 +11,13 @@ theorem crossing {t : ℝ} (ht : 0 < t) :
     (t ≤ 7 → 0 ≤ a t - translated b t) ∧ (7 ≤ t → a t - translated b t ≤ 0) := by
   by_cases h : 1 < t
   · rw [tail_difference t h]
+    have ha : 0 ≤ 24 * (t-1) := mul_nonneg (by norm_num) (sub_nonneg.mpr h.le)
     constructor
     · intro h7
-      exact div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr h7)) (by positivity)
+      exact div_nonneg (mul_nonneg ha (sub_nonneg.mpr h7)) (by positivity)
     · intro h7
       exact div_nonpos_of_nonpos_of_nonneg
-        (mul_nonpos_of_nonneg_of_nonpos (by positivity) (sub_nonpos.mpr h7)) (by positivity)
+        (mul_nonpos_of_nonneg_of_nonpos ha (sub_nonpos.mpr h7)) (by positivity)
   · rw [translated, indicator_of_notMem (show t + -1 ∉ Ioi (0:ℝ) by rw [mem_Ioi]; linarith),
       sub_zero]
     exact ⟨fun _ => by unfold a; positivity,fun _ => by exfalso; linarith⟩
