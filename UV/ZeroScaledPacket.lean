@@ -8,6 +8,8 @@ noncomputable section
 open MeasureTheory Filter UV.SectorPlane UV.FurtherCurvatureShell UV.CellSpectrum
 namespace UV.RelativeSoft
 
+set_option maxHeartbeats 1500000
+
 variable (D : ChordFrame)
 
 theorem sampled_packet :
@@ -63,6 +65,6 @@ theorem sampled_smallness :
   refine ⟨hf,(hf.tsum_le_tsum hq hj).trans ?_⟩
   rw [tsum_mul_left]
   exact (mul_le_mul_of_nonneg_left hk (by positivity : 0 ≤ 64*C*w^6)).trans_eq
-    (by field_simp; ring)
+    (by field_simp)
 
 end UV.RelativeSoft

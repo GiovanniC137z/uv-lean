@@ -15,6 +15,8 @@ namespace UV.HeatLinkMaxwell
 
 set_option maxHeartbeats 1500000
 
+open private norm_phaseVector from UV.ContinueCurvatureModes
+
 variable (S : Finset MeanZeroMode)
 
 def reversal : symmetricModes S ≃ symmetricModes S where
@@ -64,8 +66,9 @@ theorem signed_field {a : ℝ} (ha : 0 < a) (s : ℝ) (X : Sample) :
   apply Finset.sum_congr rfl
   intro k _
   have he : (reversal S k).val = reflectMode k.val := rfl
+  simp only [attenuated,wave_length]
   simp only [amplitude,direction,transfer,readCoefficient,he,opposed_wave,reflect_length,
-    attenuated,wave_length,coordinate,axisOf,waveOf,signal,Complex.ofReal_mul]
+    coordinate,axisOf,waveOf,signal,Complex.ofReal_mul]
   ring
 
 theorem signed_pair_value (i j : Letter S) :
@@ -84,6 +87,6 @@ theorem signed_pair_value (i j : Letter S) :
       simpa [phaseVector] using hr
     · intro h
       rw [h]
-  rw [pairValue,tensor,hiff,ht]
+  simp only [pairValue,tensor,hiff,ht]
 
 end UV.HeatLinkMaxwell

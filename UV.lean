@@ -2689,3 +2689,10 @@ import UV.ZeroDiscDet
 import UV.ZeroScaledPacket
 import UV.ZeroRelativeWindow
 import UV.ZeroRelativeCompare
+import UV.ZeroIndependentBlock
+import UV.ZeroDampedBlock
+import UV.ZeroDeletedField
+import UV.ZeroRelativeCost
+import UV.ZeroRelativeVariation
+import UV.ZeroFlatScale
+import UV.ZeroGibbs

@@ -20,7 +20,7 @@ theorem phase_gap (x y : ℝ) :
       push_cast
       ring
     rw [he,Complex.exp_add,← sub_one_mul,norm_mul,h,mul_one]
-    have hn : ‖((x-y:ℝ):ℂ)*Complex.I‖ = |x-y| := by simp
+    have hn : ‖((x-y:ℝ):ℂ)*Complex.I‖ = |x-y| := by rw [norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs]
     simpa only [hn] using Complex.norm_exp_sub_one_le (hn.trans_le hx)
   · exact (norm_sub_le ..).trans (by rw [h,h]; linarith)
 
@@ -49,7 +49,7 @@ theorem line_gap (x z : V) : |line b.A x z-line c.A x z| ≤ δ * ‖z‖ := by
 include hδ hb hs in
 theorem fourier_gap (e : ℝ) (x q : V) (i j : Fin 4) :
     ‖fourierMark 0 b.σ e b.A x q i j-fourierMark 0 c.σ e c.A x q i j‖ ≤
-      2*|e|*δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ)) := by
+      2*|e| *δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ)) := by
   have hi (d : Background) : Integrable (fun z => phase q z*marked 0 d.σ e d.A x z i j) :=
     UV.CellSpectrum.marked_integrable d.hs.1 (asField d) 0 e i j x q
   obtain ⟨hl,hv⟩ := relative_chord_lift_mass (wider b.hs.1)
@@ -61,7 +61,7 @@ theorem fourier_gap (e : ℝ) (x q : V) (i j : Fin 4) :
     phase_norm]
   have h := phase_gap (e*line b.A x z) (e*line c.A x z)
   rw [←mul_sub,abs_mul] at h
-  have he : ‖chordPhase e b.A x z-chordPhase e c.A x z‖ ≤ (2*|e|*δ)*‖z‖ :=
+  have he : ‖chordPhase e b.A x z-chordPhase e c.A x z‖ ≤ (2*|e| *δ)*‖z‖ :=
     h.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (line_gap b c hb x z)
       (abs_nonneg _)) zero_le_two).trans_eq (by ring))
   have hh : ‖spinKernel b.σ z i j‖ ≤ liftSize b.σ z := by
@@ -70,14 +70,14 @@ theorem fourier_gap (e : ℝ) (x q : V) (i j : Fin 4) :
   have hm := lift_moment b.hs.1 1 z
   rw [pow_one] at hm
   apply (mul_le_mul he hh (norm_nonneg _) (by positivity)).trans
-  rw [mul_assoc,mul_assoc (2*|e|*δ)]
+  rw [mul_assoc,mul_assoc (2*|e| *δ)]
   exact mul_le_mul_of_nonneg_left hm (by positivity)
 
 include hδ hb hs in
 theorem column_gap (hd : ChordFrame) (e : ℝ) (i j : Fin 4) (k : TorusMode) :
     ‖col hd b 0 e i j k-col hd c 0 e i j k‖ ≤
-      2*|e|*δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ)) := by
-  let M := 2*|e|*δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ))
+      2*|e| *δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ)) := by
+  let M := 2*|e| *δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ))
   suffices ‖col hd b 0 e i j k-col hd c 0 e i j k‖ ≤ M * ‖incoming hd k‖ by
     rwa [(incoming_unit hd).norm_eq_one,mul_one] at this
   apply Lp.norm_le_mul_norm_of_ae_le_mul

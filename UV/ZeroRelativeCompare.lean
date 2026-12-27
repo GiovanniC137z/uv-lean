@@ -15,7 +15,7 @@ namespace UV.RelativeSoft.Chord
 variable (D : ChordFrame) {m : ℝ} (hm : 0 < m) (b c : Background) (hs : b.σ = c.σ)
 
 def sensitivity (m σ e : ℝ) :=
-  64*m⁻¹ * (2*|e|*liftCost σ 1*|2*Gamma (5/2)/(2*σ)|)
+  64*m⁻¹ * (2*|e| *liftCost σ 1*|2*Gamma (5/2)/(2*σ)|)
 
 include hm in
 theorem sensitivity_nonneg (σ e : ℝ) : 0 ≤ sensitivity m σ e := by
@@ -34,12 +34,12 @@ theorem slice_gap {δ : ℝ} (hδ : 0 ≤ δ) (hb : ∀ x, ‖b.A x-c.A x‖ ≤
     rw [wilson_free_propagator_norm hm]
     apply inv_anti₀ hm
     exact (Real.le_sqrt hm.le (by positivity)).mpr (le_add_of_nonneg_left (sq_nonneg _))
-  let M := 2*|e|*δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ))
+  let M := 2*|e| *δ*liftCost b.σ 1*(2*Gamma (5/2)/(2*b.σ))
   have he : (∑ _ : Fin 4, ∑ _ : Fin 4, ∑ _ : Fin 4, m⁻¹*M) ≤ sensitivity m b.σ e * δ := by
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
     have h := lift_cost_pos b.σ 1
     have ha := mul_le_mul_of_nonneg_left (le_abs_self (2*Gamma (5/2)/(2*b.σ)))
-      (by positivity : 0 ≤ 64*m⁻¹*(2*|e|*δ*liftCost b.σ 1))
+      (by positivity : 0 ≤ 64*m⁻¹*(2*|e| *δ*liftCost b.σ 1))
     unfold M sensitivity
     linarith
   refine le_trans ?_ he
