@@ -188,6 +188,7 @@ def main():
     if not path.exists() or path.read_text() != expected:
         raise SystemExit("Stale UVAudit.lean; run python3 scripts/audit.py --write")
     # Staging only. Complete the full pinned build after the focused preflight.
+    subprocess.run(["lake","build","UV.ZeroRelativeResult","UV.ZeroMeanSusceptibility","UV.ZeroMagneticObstruction","UV.ZeroPhotonTransfer","UV.ZeroPositionChord","UV.ZeroMaxwellFrame","UV.ZeroWilsonSymmetry","UV.ZeroMixedTrace","UV.ZeroAxialGrid","UV.ZeroWickSums","UV.ZeroShiftedJets","UV.ZeroChargeJets","UV.ZeroBareSource","UV.ZeroCyclicWords","UV.ZeroRayUniform","UV.ZeroTwoSlots","UV.ZeroSpinReality","UV.ZeroRealContacts","UV.ZeroCellChart","UV.ZeroCellBasis"], cwd=ROOT, check=True)
     subprocess.run(["lake", "build", "UV", "UVAudit"], cwd=ROOT, check=True)
     run = subprocess.run(
         ["lake", "env", "lean", "-DwarningAsError=true", "UVAudit.lean"],
