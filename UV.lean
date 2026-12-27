@@ -2647,3 +2647,5 @@ import UV.ZeroMinorRate
 import UV.ZeroVacuumRate
 import UV.ZeroMaxwellRate
 import UV.ZeroJetIntegral
+import UV.ZeroSmoothSource
+import UV.ZeroHeatRows

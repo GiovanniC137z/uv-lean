@@ -33,6 +33,7 @@ variable {W : X → ℝ} {f : X → ℝ → ℂ} {J : X → ℂ}
 def weighted (f : X → ℝ → ℂ) (J : X → ℂ) (n : ℕ) (t : ℝ) (x : X) :=
   iteratedDeriv n (f x) t * J x
 
+omit [MeasurableSpace X] in
 theorem weighted_deriv (hf : Jets W f) (J : X → ℂ) (n : ℕ) (t : ℝ) (x : X) :
     HasDerivAt (fun u => weighted f J n u x) (weighted f J (n+1) t x) t := by
   unfold weighted

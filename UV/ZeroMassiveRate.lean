@@ -47,6 +47,11 @@ def massUnit (x : X) (t : ℝ) : (SpinSpace b →L[ℂ] SpinSpace b)ˣ :=
     ContinuousLinearMap.ext (fun v => (inverse_identities hm (full_skew hs t (F x).ha (hp x)) v).2),
     ContinuousLinearMap.ext (fun v => (inverse_identities hm (full_skew hs t (F x).ha (hp x)) v).1)⟩
 
+theorem resolvent_ring (x : X) :
+    resolvent b hs hm F hp x =
+      Ring.inverse ∘ (fun t => massShift m (fullHop b hs t (F x).ha)) :=
+  funext fun t => (Ring.inverse_unit (massUnit b hs hm F hp x t)).symm
+
 theorem resolvent_derivative (x : X) (t : ℝ) :
     HasDerivAt (resolvent b hs hm F hp x)
       (-(resolvent b hs hm F hp x t * jetOp b hs (F x) 1 t * resolvent b hs hm F hp x t)) t := by
@@ -56,6 +61,7 @@ theorem resolvent_derivative (x : X) (t : ℝ) :
     rwa [show jetOp b hs (F x) 0 = T from funext (op_zero b hs (F x))] at h
   let u := massUnit b hs hm F hp x t
   have dT := hd.const_add ((m:ℂ) • ContinuousLinearMap.id ℂ (SpinSpace b))
+  nth_rw 1 [resolvent_ring b hs hm F hp x]
   exact ((hasFDerivAt_ringInverse (𝕜:=ℝ) u).comp_hasDerivAt t dT).congr_deriv (by
     simp only [ContinuousLinearMap.neg_apply,ContinuousLinearMap.mulLeftRight_apply]; rfl)
 
@@ -70,6 +76,7 @@ theorem resolvent_jets (hw : ∀ x, 1 ≤ (F x).M) :
     Jets (fun x => (F x).M) (resolvent b hs hm F hp) := by
   constructor
   · intro x
+    rw [resolvent_ring]
     apply contDiff_iff_contDiffAt.mpr
     intro t
     let u := massUnit b hs hm F hp x t
