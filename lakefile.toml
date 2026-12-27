@@ -1,6 +1,6 @@
 name = "uv-lean"
 version = "0.1.0"
-defaultTargets = ["UV", "UVAudit"]
+defaultTargets = ["FocusedComparison"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,3 +16,6 @@ name = "UV"
 
 [[lean_lib]]
 name = "UVAudit"
+
+[[lean_lib]]
+name = "FocusedComparison"
