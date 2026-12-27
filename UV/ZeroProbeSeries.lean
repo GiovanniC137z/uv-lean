@@ -21,9 +21,9 @@ theorem minorJet_meas : AEStronglyMeasurable (minorJet d ha hm s v w l) (commonG
   have hi : Integrable (fun _ : Sample => (1:ℂ)) (commonGaussian 4) := integrable_const _
   have h := weighted_meas (J:=fun _ => 1) (fixed_minor_jets ha hm s d v w)
     (fun e => (fixed_minor_integrable d ha hm s e v w hi).aestronglyMeasurable) l 0
-  simp only [weighted,mul_one] at h
-  simp only [minorJet,response,div_eq_mul_inv]
-  exact h.mul aestronglyMeasurable_const
+  apply (h.mul (show AEStronglyMeasurable (fun _ : Sample => (l.factorial:ℂ)⁻¹) (commonGaussian 4) from aestronglyMeasurable_const)).congr
+  filter_upwards with X
+  simp only [Pi.mul_apply,weighted,minorJet,response,div_eq_mul_inv,mul_one]
 
 theorem absolute_exponential (a c : ℝ) (p : ℕ) :
     Integrable (fun X => fieldWeight a s X ^ p * Real.exp (c * |photonProbe φ X|))
@@ -37,7 +37,7 @@ theorem absolute_exponential (a c : ℝ) (p : ℕ) :
       (Real.continuous_exp.measurable.comp ((probe_measurable φ).abs.const_mul c)).aestronglyMeasurable)
   filter_upwards with X
   have hW := pow_nonneg (zero_le_one.trans (field_weight_one s a X)) p
-  rw [Real.norm_of_nonneg (mul_nonneg hW (Real.exp_pos _).le),Pi.add_apply]
+  rw [Pi.mul_apply,Function.comp_apply,Real.norm_of_nonneg (mul_nonneg hW (Real.exp_pos _).le),Pi.add_apply]
   rcases le_total 0 (photonProbe φ X) with h|h
   · rw [abs_of_nonneg h]
     exact le_add_of_nonneg_right (mul_nonneg hW (Real.exp_pos _).le)
@@ -52,7 +52,8 @@ theorem minorJet_exponential (c : ℝ) :
     ((minorJet_meas d ha hm s v w l).norm.mul
       (Real.continuous_exp.measurable.comp ((probe_measurable φ).abs.const_mul c)).aestronglyMeasurable)
   filter_upwards with X
-  dsimp only
+  change ‖‖minorJet d ha hm s v w l X‖ * Real.exp (c*|photonProbe φ X|)‖ ≤
+    C * (fieldWeight a s X ^ p * Real.exp (c * |photonProbe φ X|)) / ‖(l.factorial:ℂ)‖
   rw [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (Real.exp_pos _).le),minorJet,
     response,norm_div,div_mul_eq_mul_div,←mul_assoc]
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right

@@ -63,8 +63,8 @@ theorem quadrature_cancel (k : MeanZeroMode) :
   have he : firstActive (reflectMode k) = firstActive k := firstActive_neg k
   have hn : (reflectMode k).val (firstActive k) = -k.val (firstActive k) := rfl
   rcases lt_or_gt_of_ne (firstActive_nonzero k) with h|h
-  · simp [quadrature,he,hn,h,h.not_gt,mul_pow,Complex.I_sq] <;> ring
-  · simp [quadrature,he,hn,h,h.not_gt,mul_pow,Complex.I_sq] <;> ring
+  · simp [quadrature,he,hn,h,h.not_gt,mul_pow,Complex.I_sq]
+  · simp [quadrature,he,hn,h,h.not_gt,mul_pow,Complex.I_sq]
 
 def signal (k : MeanZeroMode) (u : UnitVector OSFourSpace) (X : Sample) : ℂ :=
   quadrature k true * (rawCoefficient k u X:ℂ) +
