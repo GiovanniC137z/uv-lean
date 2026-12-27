@@ -2704,3 +2704,8 @@ import UV.ZeroMeasuredMean
 import UV.ZeroWaveTest
 import UV.ZeroWaveEstimate
 import UV.ZeroAnchoredLink
+import UV.ZeroRapidAverage
+import UV.ZeroMeasuredResponse
+import UV.ZeroMeasuredSpectrum
+import UV.ZeroPhysicalShell
+import UV.ZeroCarrierWave

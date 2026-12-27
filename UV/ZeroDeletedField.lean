@@ -15,8 +15,8 @@ attribute [local instance] Measure.Subtype.measureSpace
 local notation "V" => OSFourSpace
 variable (D : ChordFrame)
 
-variable {λ₀ : ℝ} {S : Finset MeanZeroMode} (hs : S.card ≤ 2)
-  (hλ : ∀ k ∈ S, ‖D.mom k‖ = λ₀) {X : Sample} (hx : X ∈ regularSet)
+variable {ω : ℝ} {S : Finset MeanZeroMode} (hs : S.card ≤ 2)
+  (hλ : ∀ k ∈ S, ‖D.mom k‖ = ω) {X : Sample} (hx : X ∈ regularSet)
 
 set_option maxHeartbeats 1200000
 
@@ -24,7 +24,7 @@ include hs hλ hx
 
 theorem component_gap (r : DepthPoint) (u : UnitVector V) :
     ‖component D r.val u X-component D r.val u (remove S X)‖ ≤
-      2 * (rawCost D * size r X * (attenuation r λ₀)^12) := by
+      2 * (rawCost D * size r X * (attenuation r ω)^12) := by
   have he (k) : term D r.val u (remove S X) k = if k ∈ S then 0 else term D r.val u X k := by
     rw [term,remove_read S hx]
     split <;> simp [term]
@@ -35,7 +35,7 @@ theorem component_gap (r : DepthPoint) (u : UnitVector V) :
   apply (norm_sum_le ..).trans
   have h (k) (hk : k ∈ S) :
       ‖term D r.val u X k - term D r.val u (remove S X) k‖ ≤
-        rawCost D * size r X * (attenuation r λ₀)^12 := by
+        rawCost D * size r X * (attenuation r ω)^12 := by
     rw [he,if_pos hk,sub_zero,←hλ k hk]
     exact term_discount D r u X k
   apply (Finset.sum_le_sum h).trans
@@ -46,8 +46,8 @@ theorem component_gap (r : DepthPoint) (u : UnitVector V) :
 
 theorem field_gap (r : DepthPoint) (s : ℝ) (x : V) :
     ‖field D s r.val X x-field D s r.val (remove S X) x‖ ≤
-      (4 * |s| * rawCost D) * size r X * ((attenuation r λ₀)^2)^6 := by
-  let M := |s| * (2 * (rawCost D * size r X * (attenuation r λ₀)^12))
+      (4 * |s| * rawCost D) * size r X * ((attenuation r ω)^2)^6 := by
+  let M := |s| * (2 * (rawCost D * size r X * (attenuation r ω)^12))
   let v := field D s r.val X x-field D s r.val (remove S X) x
   have ha := rawCost_nonneg D
   have hb := zero_le_one.trans (size_one r X)

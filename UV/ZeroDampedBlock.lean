@@ -20,10 +20,10 @@ open private chordK chordK_nonneg chordMode chordMode_sum chord_poly from UV.Cho
 
 set_option maxHeartbeats 1000000
 
-def attenuation (r : DepthPoint) (λ₀ : ℝ) := exp (-(r.val/16)*λ₀)
+def attenuation (r : DepthPoint) (ω : ℝ) := exp (-(r.val/16)*ω)
 
-theorem attenuation_range (r : DepthPoint) {λ₀ : ℝ} (hl : 0 ≤ λ₀) :
-    0 < attenuation r λ₀ ∧ attenuation r λ₀ ≤ 1 :=
+theorem attenuation_range (r : DepthPoint) {ω : ℝ} (hl : 0 ≤ ω) :
+    0 < attenuation r ω ∧ attenuation r ω ≤ 1 :=
   ⟨exp_pos _,exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
     (neg_nonpos.mpr (div_nonneg r.property.1.le (by norm_num))) hl)⟩
 
@@ -58,7 +58,7 @@ theorem raw_discount (r : DepthPoint) (u : UnitVector V) (X : Sample) (k : MeanZ
     Finset.sum_nonneg fun _ _ => mul_nonneg (rawRegularization_nonneg _) (abs_nonneg _)
   have hK := chordK_nonneg D.gap
   have hg := D.gap_pos
-  apply (mul_le_mul_of_nonneg_left (((chordMode_sum X).1.le_tsum k hn).trans
+  apply (mul_le_mul_of_nonneg_left (((chordMode_sum X).1.le_tsum k (fun j _ => hn j)).trans
     (chordMode_sum X).2) (by positivity : 0 ≤ chordK D.gap * ((r.val/16)⁻¹)^12 * 2 * D.gap⁻¹)).trans_eq
   unfold rawCost size
   rw [inv_div,div_eq_mul_inv]

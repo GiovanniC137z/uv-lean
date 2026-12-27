@@ -27,7 +27,7 @@ theorem sensitivity_scale (b : Background) (e : ℝ) :
   have he (σ : ℝ) (hs : 0 < σ) : |2*Gamma (5/2)/(2*σ)| = |Gamma (5/2)| * σ⁻¹ := by
     rw [show 2*Gamma (5/2)/(2*σ) = Gamma (5/2) * σ⁻¹ by field_simp,
       abs_mul,abs_of_pos (inv_pos.mpr hs)]
-  have hL := lift_cost_pos b.σ 1
+  have hL := lift_cost_pos 1 1
   unfold sensitivity
   rw [he b.σ h₀,he 1 zero_lt_one,inv_one,mul_one,mul_assoc (64*m⁻¹) (2*|e| *liftCost 1 1 * |Gamma (5/2)|),
     mul_assoc (2*|e| *liftCost 1 1)]

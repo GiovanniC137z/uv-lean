@@ -19,13 +19,13 @@ variable (D : ChordFrame)
 
 set_option maxHeartbeats 1200000
 
-structure Standing (λ₀ : ℝ) where
+structure Standing (ω : ℝ) where
   k : MeanZeroMode
   l : MeanZeroMode
   u : UnitVector V
   v : UnitVector V
-  left : ‖D.mom k‖ = λ₀
-  right : ‖D.mom l‖ = λ₀
+  left : ‖D.mom k‖ = ω
+  right : ‖D.mom l‖ = ω
   transverse : ⟪D.mom k,u.val⟫ = 0
   orthogonal : ⟪D.mom l,v.val⟫ = 0
   c : ℝ
@@ -37,14 +37,14 @@ def single_wave (k : MeanZeroMode) (u : UnitVector V) (hu : ⟪D.mom k,u.val⟫ 
     Standing D ‖D.mom k‖ :=
   ⟨k,k,u,u,rfl,rfl,hu,hu,1,0,by norm_num,Or.inl rfl⟩
 
-variable {D} {λ₀ : ℝ} (F : Standing D λ₀)
+variable {D} {ω : ℝ} (F : Standing D ω)
 
 def modes : Finset MeanZeroMode := {F.k,F.l}
 
 theorem modes_card : (modes F).card ≤ 2 :=
   (Finset.card_insert_le ..).trans (by simp)
 
-theorem modes_shell (k) (hk : k ∈ modes F) : ‖D.mom k‖ = λ₀ := by
+theorem modes_shell (k) (hk : k ∈ modes F) : ‖D.mom k‖ = ω := by
   simp only [modes,Finset.mem_insert,Finset.mem_singleton] at hk
   rcases hk with rfl|rfl
   · exact F.left
@@ -69,7 +69,7 @@ theorem reading_mean : Integrable (reading F) (commonGaussian 4) ∧
     hi',hj',mul_zero,mul_zero,add_zero]
 
 theorem reading_square : Integrable (fun X => reading F X ^ 2) (commonGaussian 4) ∧
-    (∫ X, reading F X ^ 2 ∂commonGaussian 4) = (λ₀^2)⁻¹ := by
+    (∫ X, reading F X ^ 2 ∂commonGaussian 4) = (ω^2)⁻¹ := by
   let U := raw D F.k F.u
   let W := raw D F.l F.v
   have h (X) : reading F X ^ 2 = (F.c^2 * U X ^ 2 + F.d^2 * W X ^ 2) +
@@ -93,8 +93,8 @@ theorem reading_square : Integrable (fun X => reading F X ^ 2) (commonGaussian 4
     F.left,F.right,←add_mul,F.unit,one_mul]
 
 theorem reading_bound (r : DepthPoint) {X : Sample} (hx : X ∈ regularSet) :
-    attenuation r λ₀ * |reading F X| ≤ 2 * rawCost D * size r X := by
-  have ha : 0 ≤ attenuation r λ₀ := (exp_pos _).le
+    attenuation r ω * |reading F X| ≤ 2 * rawCost D * size r X := by
+  have ha : 0 ≤ attenuation r ω := (exp_pos _).le
   have h₁ := boundary_discount D r F.u hx F.k
   have h₂ := boundary_discount D r F.v hx F.l
   rw [F.left] at h₁

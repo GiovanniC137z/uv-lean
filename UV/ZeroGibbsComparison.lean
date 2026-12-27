@@ -21,11 +21,11 @@ open UV.RelativeSoft.Chord UV.RelativeSoft.ChordUnits
 set_option maxHeartbeats 1500000
 
 theorem gibbs_comparison {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m) (s e : ℝ) :
-    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ (r : DepthPoint) (λ₀ : ℝ), 0 ≤ λ₀ →
-      ∀ (S : Finset MeanZeroMode), S.card ≤ 2 → (∀ k ∈ S, ‖D.mom k‖ = λ₀) →
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ (r : DepthPoint) (ω : ℝ), 0 ≤ ω →
+      ∀ (S : Finset MeanZeroMode), S.card ≤ 2 → (∀ k ∈ S, ‖D.mom k‖ = ω) →
       ∀ X ∈ regularSet,
         |gibbs D κ m s e (r,X) - gibbs D κ m s e (r,remove S X)| ≤
-          A * exp (B/r.val^2) * (size r X)^15 * (attenuation r λ₀)^4 := by
+          A * exp (B/r.val^2) * (size r X)^15 * (attenuation r ω)^4 := by
   let L := sqrt κ
   have hL : 0 < L := sqrt_pos.mpr hκ
   let C := L * (4 * |s| * rawCost D)
@@ -39,10 +39,10 @@ theorem gibbs_comparison {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m) (s e : ℝ) :
   have hP0 := zero_le_one.trans hP
   obtain ⟨A,B,hA,hB,H⟩ := determinant_gap (D.dilate hL) (mul_pos hL hm) e
   refine ⟨A*P^15,B,by positivity,hB,?_⟩
-  intro r λ₀ hl S hs hλ X hx
+  intro r ω hl S hs hλ X hx
   let b := rescaled D L s r X
   let c := rescaled D L s r (remove S X)
-  let w := attenuation r λ₀
+  let w := attenuation r ω
   have hw := attenuation_range r hl
   have hw₁ : 0 < w := hw.1
   have hw₂ : w ≤ 1 := hw.2
