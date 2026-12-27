@@ -2651,3 +2651,5 @@ import UV.ZeroSmoothSource
 import UV.ZeroHeatRows
 import UV.ZeroHeatFactor
 import UV.ZeroSkewSections
+import UV.ZeroProbeBorder
+import UV.ZeroHeatBorder

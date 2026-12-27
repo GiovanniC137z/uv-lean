@@ -1,4 +1,5 @@
 import UV.ZeroMassiveRate
+import UV.HeatLinkOpenSource
 
 /-! Real charge jets for all antisymmetric open source coefficients.
 The same norm controls the sample in every entry of every minor. -/
@@ -23,6 +24,7 @@ theorem jets_linear {E : Type} [NormedRing E] [NormedAlgebra ℝ E] {f : X → �
         (L.hasFDerivAt.comp_hasDerivAt t (diff_at_order (hf.smooth x) n t).hasDerivAt).deriv
   obtain ⟨C,hc,k,hk⟩ := hf.bound n
   refine ⟨‖L‖*C,mul_nonneg (norm_nonneg _) hc,k,fun x t => ?_⟩
+  change ‖iteratedDeriv n (fun u => L (f x u)) t‖ ≤ _
   rw [he,mul_assoc]
   exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left (hk x t) (norm_nonneg _))
 
