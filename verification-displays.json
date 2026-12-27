@@ -1097,11 +1097,19 @@
       "lean": []
     },
     "unnumbered-172": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.RelativeSoft.Chord.rapid"
+        "UV.RelativeSoft.Chord.rapid",
+        "UV.CellSpectrum.column_rapid",
+        "UV.CellSpectrum.full_column_sum",
+        "UV.CellSpectrum.rows_square",
+        "UV.CellSpectrum.spectral_rows",
+        "UV.CellSpectrum.elliptic_sum",
+        "UV.CellSpectrum.weighted_full",
+        "UV.CellSpectrum.laplacian_factorization",
+        "UV.CellSpectrum.nuclear_hop"
       ],
-      "scope": "All incoming Fourier powers are controlled for a smooth periodic background by repeated integration by parts in the lifted spin kernel. The two explicit Hilbert–Schmidt factors and the displayed operator identity remain open."
+      "scope": "For every positive width, real charge and smooth periodic Wilson field, the physical spinor Fourier basis gives the two bounded operators with rows (1+‖k‖²)⁻² times the input and (1+‖k‖²)² times the output of the hop. The column square sums are finite for both operators. Their composition equals the original full heat hop on every spinor."
     },
     "unnumbered-173": {
       "status": "verified",
@@ -1508,16 +1516,32 @@
     "unnumbered-235": {
       "status": "verified",
       "lean": [
-        "UV.SectorPlane.chord_laplace_b_positive"
+        "UV.SectorPlane.chord_laplace_b_positive",
+        "UV.OutsideNormalization.density_pos",
+        "UV.OutsideNormalization.a_formula",
+        "UV.OutsideNormalization.b_formula",
+        "UV.OutsideNormalization.laplace_chordA",
+        "UV.OutsideNormalization.laplace_chordB",
+        "UV.OutsideNormalization.mass_a",
+        "UV.OutsideNormalization.mass_b"
       ],
-      "scope": "The displayed rational density b is strictly positive throughout the nonnegative half-line. This display specifies the formulas, while identifying the Laplace transforms with A and B is separate."
+      "scope": "Both rational densities give the stated Laplace transforms A and B for x positive. The second density is strictly positive on the nonnegative half-line. The two masses are one and four respectively for b and a."
     },
     "unnumbered-236": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.SectorPlane.chord_single_outside_average_neg"
+        "UV.SectorPlane.chord_single_outside_average_neg",
+        "UV.OutsideNormalization.laplace_chordA",
+        "UV.OutsideNormalization.laplace_chordB",
+        "UV.OutsideNormalization.A_decreasing",
+        "UV.OutsideNormalization.signed_mass",
+        "UV.OutsideNormalization.tail_difference",
+        "UV.OutsideNormalization.crossing",
+        "UV.OutsideNormalization.radial_gap",
+        "UV.OutsideNormalization.ordered_pair",
+        "UV.OutsideNormalization.outside_chain"
       ],
-      "scope": "The strict sign of the single outside normalization is proved by separate bounds on A and B. The intermediate chain involving the covariance with the exact weight w remains open."
+      "scope": "The density a minus the unit translation of b has total mass three and changes sign at seven. Its exponential tilt gives Bₓ − exp(−x) Aₓ ≥ 3 exp(−7x). The weights σ⁻² Aₓ and exp(−x) are ordered in the same direction, so the two-copy product yields the middle covariance comparison. The final inequality follows from the common outside charge normalization. All three inequalities hold for bounded almost everywhere positive widths with integrable inverse square and m > 0."
     },
     "unnumbered-237": {
       "status": "definition_or_hypothesis",
