@@ -34,9 +34,6 @@ theorem moving_mark {n : ℕ} (σ : ℝ) (u : Fin n → UnitVector OSFourSpace)
     rw [mark, iteratedFDeriv_succ_apply_left]
     simp [L]
     congr 1
-    funext i
-    change ((Fin.cons v u : Fin (n+1) → UnitVector OSFourSpace) i.succ).val = (u i).val
-    rw [Fin.cons_succ]
   change HasDerivAt _ (a • mark σ (Fin.cons v u) (z t)) t
   rw [heq]
   rw [map_smul, map_smul] at hd

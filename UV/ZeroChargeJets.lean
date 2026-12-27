@@ -54,7 +54,7 @@ theorem inverse_series (G H : Series) (hc : G 0 ≠ 0) (hg : G 1 = 0)
     (h₂ : cauchy G H 2 = 0) (h₄ : cauchy G H 4 = 0) :
     -H 4 = G 4 / G 0 ^ 2 - G 2 ^ 2 / G 0 ^ 3 := by
   norm_num [cauchy, Finset.sum_range_succ, hg] at h₀ h₁ h₂ h₄
-  have he : H 1 = 0 := (mul_eq_zero.mp h₁).resolve_left hc
+  have he : H 1 = 0 := h₁.resolve_left hc
   rw [he, mul_zero, add_zero] at h₄
   field_simp
   linear_combination -(G 0)^2 * h₄ + G 2 * G 0 * h₂ +

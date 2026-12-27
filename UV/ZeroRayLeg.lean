@@ -21,7 +21,9 @@ theorem leg_diff {m : ℝ} (hm : 0 < m) (k v : OSFourSpace) :
     simp_rw [hn]
     have hc : Differentiable ℝ (fun k : OSFourSpace => ((‖k‖ ^ 2 + m ^ 2 : ℝ) : ℂ)) := by
       exact Complex.ofRealCLM.differentiable.comp
-        (by fun_prop : Differentiable ℝ (fun k : OSFourSpace => ‖k‖ ^ 2 + m ^ 2))
+        (show Differentiable ℝ (fun k : OSFourSpace => ‖k‖ ^ 2 + m ^ 2) from by
+          simp_rw [← real_inner_self_eq_norm_sq]
+          exact (differentiable_id.inner ℝ differentiable_id).add (differentiable_const _))
     have hnz (x : OSFourSpace) : ((‖x‖ ^ 2 + m ^ 2 : ℝ) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (by positivity)
     have hv : Differentiable ℝ (fun k : OSFourSpace =>

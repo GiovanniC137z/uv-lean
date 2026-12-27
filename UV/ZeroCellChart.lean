@@ -26,10 +26,12 @@ theorem angle_formula (x : OSFourSpace) (i : Fin 4) :
     angles D x i = D.basis.repr x i * (2 * π) := by
   have h : angles D x i = ⟪x,D.map (EuclideanSpace.single i 1)⟫ := by
     rw [← ContinuousLinearMap.adjoint_inner_left, EuclideanSpace.inner_single_right]
-    rfl
+    simp [angles]
   rw [h]
   conv_lhs => rw [← D.basis.sum_repr x]
-  simp [sum_inner,real_inner_smul_left,D.pair,EuclideanSpace.single_apply]
+  rw [sum_inner]
+  simp_rw [real_inner_smul_left, D.pair]
+  simp [EuclideanSpace.single_apply]
 
 theorem cell_range {x : OSFourSpace} (h : x ∈ ZSpan.fundamentalDomain D.basis) (i : Fin 4) :
     angles D x i ∈ Ico 0 (0 + 2 * π) := by
@@ -86,7 +88,7 @@ theorem pull_surjective : Function.Surjective (pullL2 D) := by
     ((Lp.stronglyMeasurable F).measurable.comp measurable_subtype_coe) measurable_const
   have ha : g ∘ torusMap D =ᵐ[cellVolume D.basis] F := by
     filter_upwards [ae_restrict_mem hs] with x hx
-    exact he.injective.extend_apply f _ ⟨x,hx⟩
+    exact he.injective.extend_apply f (fun _ => (0 : ℂ)) ⟨x,hx⟩
   have hl : MemLp g 2 (cellLaw D) :=
     (memLp_map_measure_iff hg.aestronglyMeasurable
       (chart_continuous D).measurable.aemeasurable).mpr ((Lp.memLp F).ae_eq ha.symm)

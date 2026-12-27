@@ -82,8 +82,9 @@ theorem spin_one : reflectSpin 1 = 1 := by
 
 theorem spin_gamma (i : Fin 4) : reflectSpin (euclideanGamma i) = -euclideanGamma i := by
   ext a b
+  simp only [reflectSpin, Matrix.mul_apply, Fin.sum_univ_four, barSpin, Matrix.of_apply]
   fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [reflectSpin,barSpin,Jspin,euclideanGamma,Matrix.mul_apply,Fin.sum_univ_four]
+    norm_num [Jspin, euclideanGamma]
 
 theorem spin_slash (k : DiracMomentum) : reflectSpin (diracSlash k) = -diracSlash k := by
   simp only [diracSlash, Fin.sum_univ_four, spin_smul, spin_add, spin_gamma,
@@ -91,8 +92,10 @@ theorem spin_slash (k : DiracMomentum) : reflectSpin (diracSlash k) = -diracSlas
 
 theorem spin_massive (m : ℝ) (k : DiracMomentum) :
     reflectSpin (freeDiracPropagator m k) = freeDiracPropagator m k := by
-  simp only [freeDiracPropagator, freeDiracNumerator, spin_add, spin_smul, spin_slash, spin_one,
-    map_inv₀, map_neg, Complex.conj_ofReal, Complex.conj_I, neg_neg, smul_neg, neg_smul]
+  have hneg (X : DiracMatrix) : reflectSpin (-X) = -reflectSpin X := by
+    simp only [reflectSpin, bar_neg, mul_neg, neg_mul]
+  simp only [freeDiracPropagator, freeDiracNumerator, spin_add, hneg, spin_smul, spin_slash,
+    spin_one, map_inv₀, Complex.conj_ofReal, Complex.conj_I, neg_neg, smul_neg, neg_smul]
 
 theorem spin_real_trace {X : DiracMatrix} (h : reflectSpin X = X) :
     (X.trace.re : ℂ) = X.trace := by
