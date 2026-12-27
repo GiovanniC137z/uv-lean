@@ -71,8 +71,10 @@ theorem laplace_monomial {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n j : ℕ) :
       (Measure.quasiMeasurePreserving_snd (μ:=positive) (ν:=positive)).ae hs] with p h₁ h₂
     change 0 < p.1 at h₁
     change 0 < p.2 at h₂
-    simp only [Function.uncurry_apply,coupled,norm_mul,Real.norm_of_nonneg (exp_pos _).le]
-    exact mul_le_of_le_one_right (by positivity) (exp_le_one_iff.mpr (by nlinarith))
+    change ‖(expMonomial a n p.1 * expMonomial b j p.2) * exp (-(p.1*p.2))‖ ≤ _
+    rw [norm_mul,Real.norm_of_nonneg (exp_pos _).le]
+    exact mul_le_of_le_one_right (norm_nonneg _) (exp_le_one_iff.mpr
+      (neg_nonpos.mpr (mul_nonneg h₁.le h₂.le)))
   refine transfer_congr (f:=fun y => ∫ t, coupled a b n j y t ∂positive)
     (g:=fun t => ∫ y, coupled a b n j y t ∂positive)
     ⟨hi.integral_prod_left,hi.integral_prod_right,integral_integral_swap hi⟩

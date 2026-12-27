@@ -30,13 +30,15 @@ variable (D : ChordFrame) {σ : ℝ} (hs : 0 < σ) (e m : ℝ) {A : OSFourSpace 
 def minusHop (ha : Continuous A) : Fiber D 4 →L[ℂ] Fiber D 4 :=
   -((m : ℂ)⁻¹ • fullHop D.basis hs e ha)
 
+theorem minus_apply (ha : Continuous A) (f : Fiber D 4) :
+    minusHop D hs e m ha f = -((m:ℂ)⁻¹ • fullHop D.basis hs e ha f) := rfl
+
 theorem nuclear_hop (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic D.basis A) :
     let b := spinBasis D 4
     let T := minusHop D hs e m ha.continuous
     Summable (fun i => ‖b i‖ * ‖T (b i)‖) ∧ nuclearOperator b (fun i => T (b i)) = T := by
   apply nuclear_columns
-  simpa only [minusHop,ContinuousLinearMap.neg_apply,ContinuousLinearMap.smul_apply,
-    norm_neg,norm_smul] using (full_column_sum D hs e ha hp).mul_left ‖(m:ℂ)⁻¹‖
+  simpa only [minus_apply,norm_neg,norm_smul] using (full_column_sum D hs e ha hp).mul_left ‖(m:ℂ)⁻¹‖
 
 abbrev HalfIndex := Fin 2 × TorusMode
 abbrev WholeIndex := Fin 4 × TorusMode

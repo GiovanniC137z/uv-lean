@@ -48,8 +48,7 @@ theorem scalarDet_eq (ha : ContDiff ℝ ∞ F.A) (hp : LatticePeriodic D.basis F
   symm
   have ht (i j) : matrixEntry (jetTable D.basis hs F (blockBasis D) m 0 e).2 i j =
       -⟪blockBasis D i,minusHop D hs e m F.ha (blockBasis D j)⟫ := by
-    rw [table_read,minusHop,ContinuousLinearMap.neg_apply,inner_neg_right,
-      neg_neg,ContinuousLinearMap.smul_apply]
+    rw [table_read,minus_apply,inner_neg_right,neg_neg]
   apply det_table_eq (blockBasis D) _ _ hn _ rfl
   · intro i j
     rw [he]

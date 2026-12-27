@@ -19,14 +19,14 @@ def sided (u : Bool) (i : HalfIndex) : Fiber D 4 :=
 
 theorem entry_same (u : Bool) (i j : HalfIndex) :
     -⟪sided D u i,minusHop D hs e m ha (sided D u j)⟫ = 0 := by
-  rw [sided,sided,minusHop, ContinuousLinearMap.neg_apply,ContinuousLinearMap.smul_apply,
+  rw [sided,sided,minus_apply,
     inner_neg_right,neg_neg,inner_smul_right,inject_inner,full_component,same_component,
     inner_zero_right,mul_zero]
 
 theorem entry_other (u : Bool) (i j : HalfIndex) :
     -⟪sided D u i,minusHop D hs e m ha (sided D (!u) j)⟫ =
       ⟪spinBasis D 2 i,hopping u D.basis hs e m ha (spinBasis D 2 j)⟫ := by
-  rw [sided,sided,minusHop,ContinuousLinearMap.neg_apply,ContinuousLinearMap.smul_apply,
+  rw [sided,sided,minus_apply,
     inner_neg_right,neg_neg,inner_smul_right,inject_inner,full_component,
     spin_basis_vector,spin_basis_vector,inject_inner,chiral_component,inner_smul_right]
 

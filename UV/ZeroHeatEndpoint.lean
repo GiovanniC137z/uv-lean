@@ -104,7 +104,10 @@ theorem entry_measurable (n : ℕ) (e : ℝ) (i j : Fin 4) :
     marked n σ e F.A p.1 ((w:V)+(p.2-p.1)) i j
   have hm (w) : Continuous (f w) := by
     have hv : Continuous (fun p : V × V => (w:V)+(p.2-p.1)) := by fun_prop
-    exact (mark_continuous F n σ e i j).comp (continuous_fst.prodMk hv)
+    let g := fun p : V × V => (p.1,(w:V)+(p.2-p.1))
+    have hg : Continuous g := continuous_fst.prodMk hv
+    change Continuous ((fun p : V × V => marked n σ e F.A p.1 p.2 i j) ∘ g)
+    exact Continuous.comp (mark_continuous F n σ e i j) hg
   refine measurable_of_tendsto_metrizable'
     (f:=fun s : Finset (NormalReciprocalLattice b) => fun p => ∑ w ∈ s, f w p) atTop ?_ ?_
   · exact fun s => Finset.measurable_sum s fun w _ => (hm w).measurable
