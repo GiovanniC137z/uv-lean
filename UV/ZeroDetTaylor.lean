@@ -19,16 +19,17 @@ def Matches (n : ℕ) (f : ℝ → ℂ) (p : ℂ[X]) : Prop :=
   ContDiff ℝ ∞ f ∧ ∀ k, k ≤ n → response f k = p.coeff k
 
 theorem polynomial_response (p : ℂ[X]) (n : ℕ) :
-    response (fun t : ℝ => p.eval t) n = p.coeff n := by
+    response (fun t : ℝ => p.eval (t:ℂ)) n = p.coeff n := by
   unfold response
-  rw [real_slice_derivs p.differentiable,Complex.ofReal_zero]
+  simp only [real_slice_derivs p.differentiable,Complex.ofReal_zero]
   exact complex_polynomial_taylor_coefficient p n
 
 theorem matches_derivative {n : ℕ} {f : ℝ → ℂ} {p : ℂ[X]} (h : Matches n f p)
     {k : ℕ} (hk : k ≤ n) :
-    iteratedDeriv k f 0 = iteratedDeriv k (fun t : ℝ => p.eval t) 0 := by
+    iteratedDeriv k f 0 = iteratedDeriv k (fun t : ℝ => p.eval (t:ℂ)) 0 := by
   have he := (h.2 k hk).trans (polynomial_response p k).symm
-  exact (div_left_inj' (show (k.factorial:ℂ) ≠ 0 from by exact_mod_cast k.factorial_ne_zero)).mp he
+  have hn : (k.factorial:ℂ) ≠ 0 := by exact_mod_cast k.factorial_ne_zero
+  simpa only [response,div_mul_cancel₀ _ hn] using congrArg (fun z => z * (k.factorial:ℂ)) he
 
 variable {K : Type} [Fintype K] [DecidableEq K]
 
