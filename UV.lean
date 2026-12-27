@@ -2608,3 +2608,6 @@ import UV.ZeroWilsonSymmetry
 import UV.ZeroMixedTrace
 import UV.ZeroAxialGrid
 import UV.ZeroWilsonIntegral
+import UV.ZeroWickSums
+import UV.ZeroShiftedJets
+import UV.ZeroChargeJets
