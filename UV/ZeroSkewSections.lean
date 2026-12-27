@@ -30,8 +30,12 @@ theorem shifted_matrix {K : Type} [Fintype K] [DecidableEq K] (A : Matrix K K �
     rw [he]
     exact ContinuousLinearMap.ext (fun v => (inverse_identities zero_lt_one hs v).1)
   let u : (Matrix K K ℂ)ˣ :=
-    ⟨1+A,L.symm R,L.injective (by rw [map_mul,L.apply_symm_apply,map_one,hr]),
-      L.injective (by rw [map_mul,L.apply_symm_apply,map_one,hl])⟩
+    ⟨1+A,L.symm R,L.injective (by
+        change L ((1+A)*L.symm R) = L 1
+        rw [map_mul,L.apply_symm_apply,map_one,hr]),
+      L.injective (by
+        change L (L.symm R*(1+A)) = L 1
+        rw [map_mul,L.apply_symm_apply,map_one,hl])⟩
   have hu : IsUnit (1+A) := u.isUnit
   refine ⟨hu,?_⟩
   have hinv : L (1+A)⁻¹ = R := calc
@@ -86,6 +90,6 @@ theorem scaled_right (hm : 0 < m) (ht : T.adjoint = -T) :
     ContinuousLinearMap.id_apply] at h
   simpa only [ContinuousLinearMap.mul_apply,ContinuousLinearMap.add_apply,
     ContinuousLinearMap.one_apply,ContinuousLinearMap.smul_apply,map_smul,
-    inv_smul_smul₀ hn] using h
+    smul_add,smul_inv_smul₀ hn] using h
 
 end UV.CellSpectrum
