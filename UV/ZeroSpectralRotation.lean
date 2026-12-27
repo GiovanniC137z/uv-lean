@@ -12,7 +12,7 @@ namespace UV.RelativeSpectrum
 
 set_option maxHeartbeats 1200000
 
-variable {H I : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+variable {H I : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   (d : HilbertBasis (Fin 4 × I) ℂ H)
 
 def vector (k : I) (v : Fin 4 → ℂ) : H := ∑ j, v j • d (j,k)
@@ -21,14 +21,14 @@ theorem vector_pair (k : I) (v w : Fin 4 → ℂ) :
     ⟪vector d k v, vector d k w⟫ = star v ⬝ᵥ w := by
   classical
   simp [vector,sum_inner,inner_sum,inner_smul_left,inner_smul_right,
-    orthonormal_iff_ite.mp d.orthonormal,dotProduct]
+    orthonormal_iff_ite.mp d.orthonormal,dotProduct,mul_comm]
 
 theorem vector_norm (k : I) (v : Fin 4 → ℂ) :
     ‖vector d k v‖^2 = ∑ i, ‖v i‖^2 := by
-  have h := inner_self_eq_norm_sq_to_K (𝕜:=ℂ) (vector d k v)
-  rw [vector_pair] at h
-  simpa [dotProduct,Complex.sq_norm,Complex.normSq_apply,Complex.mul_re,
-    Complex.re_sum] using congrArg Complex.re h.symm
+  have h : (⟪vector d k v,vector d k v⟫).re = ‖vector d k v‖^2 :=
+    inner_self_eq_norm_sq (𝕜:=ℂ) _
+  rw [←h,vector_pair]
+  simp [dotProduct,Complex.sq_norm,Complex.normSq_apply,Complex.mul_re,Complex.re_sum]
 
 variable (M : I → Matrix (Fin 4) (Fin 4) ℂ)
   (hM : ∀ k, (M k)ᴴ * M k = 1)
@@ -72,6 +72,8 @@ theorem rotated_complete : (span ℂ (Set.range (rotated d M)))ᗮ = ⊥ := by
     simpa only [mulVec_mulVec,Matrix.mul_eq_one_comm.mp (hM k),one_mulVec,mulVec_zero] using h'
   rw [HilbertBasis.repr_apply_apply,HilbertBasis.repr_apply_apply,inner_zero_right]
   exact congrFun hz i
+
+variable [CompleteSpace H]
 
 def rotation : H ≃ₗᵢ[ℂ] H :=
   d.repr.trans (HilbertBasis.mkOfOrthogonalEqBot

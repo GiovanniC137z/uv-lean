@@ -51,7 +51,7 @@ theorem second_centered (hl : 1 ≤ waveNum) :
   have h₁ := pow_le_pow_left₀ (mul_nonneg hw.1.le (abs_nonneg _)) (reading_bound F r hx) 2
   rw [mul_pow,mul_pow (2*rawCost D)] at h₁
   have h₂ : attenuation r waveNum ^ 2 * (waveNum^2)⁻¹ ≤ size r X ^ 2 :=
-    (mul_le_one₀ (pow_le_one₀ hw.1.le hw.2 2) (by positivity)
+    (mul_le_one₀ (pow_le_one₀ hw.1.le hw.2) (by positivity)
       (inv_le_one_of_one_le₀ (one_le_pow₀ hl))).trans (one_le_pow₀ (size_one r X))
   unfold centeredSquare
   apply (mul_le_mul_of_nonneg_left (abs_sub _ _) (sq_nonneg _)).trans

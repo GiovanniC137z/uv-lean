@@ -59,8 +59,8 @@ theorem sample_unbounded : Tendsto (sampleSq C) atTop atTop := by
   have h : 0 < ‖D.mom C.t‖ := by rw [C.base]; have := C.period; positivity
   have ht : Tendsto (fun n : ℕ => (n+1:ℝ)) atTop atTop :=
     tendsto_atTop_mono (fun _ => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop
-  simp_rw [sampleSq,mul_comm _ ‖D.mom C.t‖]
-  exact (tendsto_pow_atTop (by decide : (2:ℕ)≠0)).comp (ht.const_mul_atTop h)
+  have hh := (tendsto_pow_atTop (by decide : (2:ℕ)≠0)).comp (ht.const_mul_atTop h)
+  exact hh.congr (fun n => by simp [Function.comp_apply,sampleSq,mul_comm])
 
 theorem momentum_add (D : ChordFrame) (i j : TorusMode) :
     D.mom (i+j) = D.mom i + D.mom j := by
@@ -72,7 +72,8 @@ theorem carrier_momentum : D.mom (carrier C n) = (n+1:ℝ) • D.mom C.t := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [succ_nsmul,momentum_add,ih,Nat.cast_succ,add_smul,one_smul]
+    rw [succ_nsmul,momentum_add,ih,Nat.cast_succ]
+    simp only [add_smul,one_smul]
 
 def side (b : Bool) := if b then carrier C n + C.p else carrier C n - C.p
 

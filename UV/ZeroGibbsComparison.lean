@@ -39,7 +39,7 @@ theorem gibbs_comparison {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m) (s e : ℝ) :
   have hP0 := zero_le_one.trans hP
   obtain ⟨A,B,hA,hB,H⟩ := determinant_gap (D.dilate hL) (mul_pos hL hm) e
   refine ⟨A*P^15,B,by positivity,hB,?_⟩
-  intro r waveNum hl S hs hλ X hx
+  intro r waveNum hl S hs hShell X hx
   let b := rescaled D L s r X
   let c := rescaled D L s r (remove S X)
   let w := attenuation r waveNum
@@ -61,11 +61,11 @@ theorem gibbs_comparison {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m) (s e : ℝ) :
   have hf (x) : ‖b.A x-c.A x‖ ≤ C * size r X * (w^2)^6 := by
     change ‖L • field D s r.val X (L • x)-L • field D s r.val (remove S X) (L • x)‖ ≤ _
     rw [←smul_sub,norm_smul,Real.norm_of_nonneg hL.le]
-    exact (mul_le_mul_of_nonneg_left (field_gap D hs hλ hx r s (L • x)) hL.le).trans_eq
+    exact (mul_le_mul_of_nonneg_left (field_gap D hs hShell hx r s (L • x)) hL.le).trans_eq
       (by unfold C w; ring)
   have h := H b c _ _ _ (mul_nonneg hC hg)
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (zero_le_one.trans hR)) hg)
-    hb hc rfl ht (pow_pos hw₁ 2) (pow_le_one₀ hw₁.le hw₂ 2) hf
+    hb hc rfl ht (pow_pos hw₁ 2) (pow_le_one₀ hw₁.le hw₂) hf
   have h₄ : b.σ^4 = r.val^2 := by rw [show (4:ℕ)=2*2 by decide,pow_mul,hσ]
   unfold gibbs
   rw [scaled_equality D s r X hκ m e,scaled_equality D s r (remove S X) hκ m e,←Complex.sub_re]
