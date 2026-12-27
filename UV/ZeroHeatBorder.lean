@@ -53,7 +53,7 @@ theorem joint_table_value (e : ℝ) :
   rw [jointTable,skew_probe _ _ _ _ (scaled_skew m hT) (scaled_right hm hT)
     (table_read D.basis hs F (spinBasis D 4) m e),spin_table_value D hs F ha hp]
   have hn := Complex.ofReal_ne_zero.mpr hm.ne'
-  simp only [UV.HeatLinkMarks.openMinor,ContinuousLinearMap.smul_apply,map_smul,smul_inv_smul₀ hn]
+  simp only [UV.HeatLinkMarks.openMinor,ContinuousLinearMap.smul_apply,map_smul,inv_smul_smul₀ hn]
 
 theorem joint_table_smooth (m : ℝ) : ContDiff ℝ ∞ (jointTable D hs F v w m) := by
   have h := (table_smooth D.basis hs F (spinBasis D 4) m).1
