@@ -83,7 +83,7 @@ theorem plane_mark_read (k : NormalReciprocalLattice b) (x : V) (n : ℕ) (i j :
         phase l x • hop σ u p a n l k) := by
     rw [map_sum]
     rfl
-  rw [hr,H,fourierMark,← integral_const_mul]
+  rw [hr,← H,fourierMark,← integral_const_mul]
   apply integral_congr_ae
   apply ae_of_all
   intro z
