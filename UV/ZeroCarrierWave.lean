@@ -54,7 +54,7 @@ theorem orientation_ne : orientation C n sine true ≠ orientation C n sine fals
   omega
 
 theorem active_zero (k : MeanZeroMode) (hk : k.val 0 ≠ 0) : firstActive k = 0 :=
-  le_antisymm (Finset.min'_le _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk⟩))
+  le_antisymm (Finset.min'_le (Finset.univ.filter (fun i => k.val i ≠ 0)) 0 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk⟩))
     (Fin.zero_le _)
 
 theorem orientation_value (x : V) :
@@ -66,7 +66,7 @@ theorem orientation_value (x : V) :
   rw [modeOnCover,active_zero _ h0]
   cases sine
   · simp [orientation,h,phase]
-  · simp [orientation,h,not_lt.mpr h.le,phase]
+  · simp [orientation,not_lt.mpr h.le,phase]
 
 def separated (temporalSine spatialSine : Bool) : Standing D (sqrt (sampleSq C n + spatialSq C)) where
   k := orientation C n (xor temporalSine spatialSine) true

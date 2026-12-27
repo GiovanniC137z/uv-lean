@@ -60,7 +60,7 @@ theorem free_vector (k : I) (v : Fin 4 → ℂ) :
       (2*(m:ℂ)) • vector d k U - vector d k v := by
     simp only [vector,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,sub_smul,smul_smul,Finset.smul_sum,
       Finset.sum_sub_distrib]
-  rw [he,hv,add_comm,sub_add_cancel,inv_smul_smul₀ (by exact mul_ne_zero (by norm_num)
+  rw [he,hv,add_comm,sub_add_cancel,inv_smul_smul₀ (mul_ne_zero (by norm_num : (2:ℂ) ≠ 0)
     (Complex.ofReal_ne_zero.mpr hm.ne'))]
 
 theorem free_eigen (k : I) (v : Fin 4 → ℂ) {t : ℂ} (ht : t ≠ 0)

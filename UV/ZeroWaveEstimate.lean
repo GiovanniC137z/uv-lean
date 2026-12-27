@@ -31,7 +31,7 @@ theorem attenuate_power (n : ℕ) (r : DepthPoint) {waveNum : ℝ} (hl : 0 ≤ w
   rw [div_eq_mul_inv,←inv_pow,inv_div,div_eq_mul_inv,mul_pow,mul_assoc]
 
 theorem score_gap {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m) (s e : ℝ)
-    {K : ℝ} (hK : 0 ≤ K) (n : ℕ) :
+    {K : ℝ} (_hK : 0 ≤ K) (n : ℕ) :
     ∃ B A : ℝ, 0 ≤ B ∧ ∀ {waveNum : ℝ}, 1 ≤ waveNum → ∀ F : Standing D waveNum, ∀ g, Centered F K g →
       ∀ r X, X ∈ regularSet →
       |waveNum^n * (g X * (gibbs D κ m s e (r,X)-gibbs D κ m s e (r,remove (modes F) X)))| ≤
