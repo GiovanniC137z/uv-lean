@@ -1,4 +1,6 @@
-import UV.WilsonChargeOpenJets
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Tactic
 
 /-! Polynomial bounds on the real charge axis. A common sample norm W
 controls all orders, with a separate polynomial degree at each order.
