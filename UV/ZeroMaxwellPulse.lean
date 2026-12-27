@@ -43,7 +43,7 @@ theorem raw_pulse (hu : ⟪D.mom k,u.val⟫ = 0) (i : Fin 4) :
   apply Finset.sum_congr rfl
   intro a _
   simp only [compressedMaxwellWeight,pulse,slot,ite_true,norm_one,K]
-  field_simp <;> ring
+  field_simp
 
 theorem pulse_limit (hu : ⟪D.mom k,u.val⟫ = 0) (r : ℝ) :
     Tendsto (fun S => partialPicture D r S (pulse D k u t))

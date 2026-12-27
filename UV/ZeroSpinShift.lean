@@ -28,7 +28,7 @@ theorem phaseField_cont (e : ℝ) (ha : Continuous A) : Continuous (phaseField a
 theorem phaseField_periodic (e : ℝ) (hp : LatticePeriodic D.basis A) :
     LatticePeriodic D.basis (phaseField a e A) := by
   intro w x
-  simp only [phaseField,hp]
+  simp only [phaseField,hp w x]
 
 def twistedHop (e : ℝ) (ha : Continuous A) : Fiber D 4 →L[ℂ] Fiber D 4 :=
   fullHop D.basis hs 1 (phaseField_cont a e ha)
@@ -44,8 +44,9 @@ theorem phaseField_line (e : ℝ) (ha : Continuous A) (x z : V) :
     line (phaseField a e A) x z = ⟪z,a⟫ + e * line A x z := by
   have hi : IntervalIntegrable (fun t : ℝ => e * ⟪z,A (x+t • z)⟫) volume 0 1 :=
     Continuous.intervalIntegrable (by fun_prop) _ _
-  simp only [phaseField,line,inner_add_right,real_inner_smul_right,
-    intervalIntegral.integral_add intervalIntegrable_const hi,
+  simp only [phaseField,line,inner_add_right,real_inner_smul_right]
+  have hc : IntervalIntegrable (fun _ : ℝ => ⟪z,a⟫) volume 0 1 := intervalIntegrable_const
+  rw [intervalIntegral.integral_add hc hi,
     intervalIntegral.integral_const,sub_zero,one_smul,intervalIntegral.integral_const_mul]
 
 theorem shifted_integrand (e : ℝ) (ha : Continuous A) (x q z : V) (i j : Fin 4) :
@@ -64,7 +65,8 @@ theorem shifted_column (e : ℝ) (ha : Continuous A) (k : TorusMode) (i j : Fin 
     ∀ᵐ x ∂cellVolume D.basis,
       project D (twistedHop D a hs e ha (spinBasis D 4 (j,k))) i x =
       normalizedWave D.basis (D.mom k) x * fourierMark 0 σ e A x (D.mom k+a) i j := by
-  rw [spin_basis_vector,twistedHop,full_component]
+  rw [spin_basis_vector,twistedHop]
+  erw [full_component D hs 1 (phaseField_cont a e ha) i j (cellBasis D k)]
   filter_upwards [column_read D hs 1 (phaseField_cont a e ha) i j k] with x hx
   rw [hx,fourierMark]
   simp_rw [shifted_integrand a e ha]

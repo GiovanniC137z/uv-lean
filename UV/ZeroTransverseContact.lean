@@ -33,7 +33,7 @@ def transverseAverage := ∫ t : Fin 1 → ℝ,
 theorem transverse_pos : 0 < transverseAverage σ q p := by
   let f := fun t : Fin 1 → ℝ => exp (-(σ^2*‖q+p + t 0 • (-p)‖^2))
   have hi : Integrable f (twoBandPathFractions 1) := by
-    apply (integrable_const 1).mono' (by unfold f; fun_prop)
+    apply (integrable_const 1).mono' (by exact (by unfold f; fun_prop : Continuous f).aestronglyMeasurable)
     exact ae_of_all _ fun t => by
       simp only [f,Real.norm_of_nonneg (exp_pos _).le,exp_le_one_iff]
       exact neg_nonpos.mpr (by positivity)

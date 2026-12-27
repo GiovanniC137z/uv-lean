@@ -2,7 +2,7 @@ import UV.ZeroSpinShift
 
 /-! The same sixth-order estimate controls every shifted spin
 column. It is applied after moving the winding character onto the
-incoming Fourier vector, so no derivative of the twist is needed. -/
+UV.RelativeSoft.Chord.incoming Fourier vector, so no derivative of the twist is needed. -/
 
 noncomputable section
 open MeasureTheory Filter UV.SectorPlane UV.RelativeSoft UV.HeatLinkMarks
@@ -31,12 +31,12 @@ theorem shifted_entry_norm (k : TorusMode) (i j : Fin 4) :
     ‖project D (twistedHop D a b.hs.1 e b.ha.continuous (spinBasis D 4 (j,k))) i‖ ≤
       budget b 0 ‖e‖ i j (D.mom k+a) := by
   suffices ‖project D (twistedHop D a b.hs.1 e b.ha.continuous (spinBasis D 4 (j,k))) i‖ ≤
-      budget b 0 ‖e‖ i j (D.mom k+a) * ‖incoming D k‖ by
+      budget b 0 ‖e‖ i j (D.mom k+a) * ‖UV.RelativeSoft.Chord.incoming D k‖ by
     rwa [(incoming_unit D).norm_eq_one,mul_one] at this
   apply Lp.norm_le_mul_norm_of_ae_le_mul
   filter_upwards [shifted_column D a b.hs.1 e b.ha.continuous k i j,
     cellMode_coe D.basis (D.mom k)] with x hx hy
-  rw [hx,incoming,hy,norm_mul,mul_comm]
+  rw [hx,UV.RelativeSoft.Chord.incoming,hy,norm_mul,mul_comm]
   exact mul_le_mul_of_nonneg_right (bound b 0 i j ‖e‖ e le_rfl x _) (norm_nonneg _)
 
 theorem shifted_basis_norm (k : TorusMode) (j : Fin 4) :
