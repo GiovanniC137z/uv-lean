@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate and check a transitive Lean axiom audit for every UV theorem."""
 import argparse
+from functools import lru_cache
 from pathlib import Path
 import re
 import subprocess
@@ -112,8 +113,15 @@ def source_declaration_names(text, location="Lean source", kinds=("theorem", "le
     return names
 
 
+@lru_cache(maxsize=4096)
+def _proof_names_by_source(text, location):
+    # Key on all bytes of Lean source and the diagnostic location. Read
+    # the files anew and validate the complete list on every inventory.
+    return tuple(source_declaration_names(text, location))
+
+
 def source_theorem_names(text, location="Lean source"):
-    return source_declaration_names(text, location)
+    return list(_proof_names_by_source(text, location))
 
 
 def theorem_names():

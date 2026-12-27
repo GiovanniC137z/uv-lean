@@ -29,8 +29,8 @@ theorem marked_closed {n : ℕ} {w : List Slots} (hw : w ∈ orderedMarkedPartit
   intro j
   refine (finish_membership j i w).mpr (Or.inr ?_)
   have hj := ((orderedMarkedPartitions_iff n w).mp hw).2.2 j
-  obtain ⟨s,hs⟩ := List.exists_mem_of_ne_nil (show w.filter (fun s => decide (j ∈ s)) ≠ []
-    from fun h => by rw [h] at hj; contradiction)
+  obtain ⟨s,hs⟩ := List.exists_mem_of_ne_nil _ (show w.filter (fun s => decide (j ∈ s)) ≠ []
+    from fun h => by simp [h] at hj)
   exact ⟨s,(List.mem_filter.mp hs).1, of_decide_eq_true (List.mem_filter.mp hs).2⟩
 
 def incomingWord (R : Slots → DiracMatrix) (Y : Step) : Step := fun i s => R i * Y i s
@@ -42,9 +42,7 @@ theorem slide (R : Slots → DiracMatrix) (Y : Step) (w : List Slots) (i : Slots
   | nil => simp [walk,finishAt]
   | cons s w ih =>
     simp only [walk,finishAt,incomingWord,outgoingWord,mul_assoc]
-    have h := ih (i ∪ s)
-    unfold incomingWord outgoingWord at h
-    rw [h]
+    rw [ih]
 
 theorem slide_trace (R : Slots → DiracMatrix) (Y : Step) (w : List Slots) (i : Slots)
     (hc : R (finishAt i w) = R i) :
@@ -81,7 +79,7 @@ theorem physical_marked_log {n : ℕ} (hn : 4 ≤ n) {σ : ℝ} (hσ : 0 < σ) (
         ((orderedMarkedPartitions (a.val + 1)).map fun w =>
           (walk (outgoingWord (routedInverse m p k) (bareContact σ u p k)) ∅ w).trace.re).sum := by
   rw [position_log hn hσ, incoming_blocks, fourth_walks]
-  refine Finset.sum_congr rfl fun a _ => congrArg (_ * ·) ?_
+  refine Finset.sum_congr rfl fun a _ => congrArg (fun x : ℝ => (-1 : ℝ) ^ a.val / (a.val + 1) * x) ?_
   apply congrArg List.sum
   apply List.map_congr_left
   intro w hw

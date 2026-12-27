@@ -90,6 +90,7 @@ theorem photon_moment_per_volume (n : ℕ) :
   rw [mul_div_assoc]
   refine (mul_le_mul_of_nonneg_left hq (by positivity : 0 ≤ exp 1 * n.factorial / r ^ n)).trans_eq ?_
   rw [pow_add,inv_pow r n,inv_pow r 2]
-  field_simp <;> ring
+  field_simp
+  ring
 
 end UV.RelativeSoft

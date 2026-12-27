@@ -38,7 +38,8 @@ theorem shifted_product (a b c d A B C D : ℝ) :
         C + D * x + (a + b * x) * (c + d * x) := by
     refine ((second_slot A B C D x).add
       (((second_slot a b c d x).pow 2).const_mul (1/2:ℝ))).deriv.trans ?_
-    norm_num [linearSlots] <;> ring
+    norm_num [linearSlots]
+    ring
   unfold extractSlots
   simp_rw [h]
   have g (u v : ℝ) : HasDerivAt (fun x => u + v * x) v 0 := by

@@ -21,7 +21,7 @@ theorem flip_coordinate (i j : Fin 4) (x : OSFourSpace) :
   by_cases h : i = j
   · subst j
     simp [osAxis, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
-  · simp [osAxis, h, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
+  · simp [osAxis, h, Ne.symm h, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
 
 theorem flip_other {i j : Fin 4} (h : i ≠ j) :
     flipAxis i (osAxis j).val = (osAxis j).val := by
@@ -75,6 +75,7 @@ theorem locked_axis {u : ConeUnitDirection} {i : Fin 4}
   change heatSectorCoordinates u.val = (osAxis i).val
   have hinner : ⟪heatSectorCoordinates u.val, (osAxis i).val⟫ = 1 := by
     rw [osAxis, EuclideanSpace.inner_single_right, h, real_inner_self_eq_norm_sq, u.property, one_pow]
+    simp
   apply sub_eq_zero.mp
   apply norm_eq_zero.mp
   have hsq : ‖heatSectorCoordinates u.val - (osAxis i).val‖ ^ 2 = 0 := by

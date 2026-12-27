@@ -32,7 +32,11 @@ theorem moving_mark {n : ℕ} (σ : ℝ) (u : Fin n → UnitVector OSFourSpace)
   have heq : mark σ (Fin.cons v u) (z t) =
       L (fderiv ℝ (iteratedFDeriv ℝ n (kinetic σ)) (z t) v.val) := by
     rw [mark, iteratedFDeriv_succ_apply_left]
-    simp [Fin.tail, L]
+    simp [L]
+    congr 1
+    funext i
+    change ((Fin.cons v u : Fin (n+1) → UnitVector OSFourSpace) i.succ).val = (u i).val
+    rw [Fin.cons_succ]
   change HasDerivAt _ (a • mark σ (Fin.cons v u) (z t)) t
   rw [heq]
   rw [map_smul, map_smul] at hd
@@ -84,6 +88,7 @@ theorem slice_measurable {n : ℕ} (σ : ℝ) (u : Fin n → UnitVector OSFourSp
   hw.smul ((mark_continuous σ u).measurable.comp
     (measurable_const.add ((ha.mul_const t).smul measurable_const)))
 
+omit [MeasurableSpace Ω] in
 theorem slice_bound {κ α : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
     (hN : 4 * α ≤ (N : ℝ)) (n : ℕ) {L : ℝ} (hL : 0 ≤ L) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : Fin (n+1) → UnitVector OSFourSpace)
@@ -116,7 +121,7 @@ theorem averaged_good {κ α : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
     change ∀ t ∈ window, ‖averaged μ _ _ _ _ _ _ t‖ ≤ _
     intro t ht
     have hb := (ha.and hw).mono fun x hx => H u v r k a w x hx.1 hx.2 t ht
-    simpa only [averaged, probReal_univ, mul_one] using norm_integral_le_of_norm_le_const hb
+    simpa only [averaged, Measure.real, measure_univ, ENNReal.toReal_one, mul_one] using norm_integral_le_of_norm_le_const hb
   | succ j ih =>
     let D := L + L * L
     have hD : 0 ≤ D := by unfold D; positivity
@@ -126,7 +131,7 @@ theorem averaged_good {κ α : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
     refine ⟨C + B, by positivity, ?_⟩
     intro u v r k a w hma hmw ha hw
     let σ := softDepthWidth κ α r
-    let u' := Fin.cons v u
+    let u' : Fin (n+1+1) → UnitVector OSFourSpace := Fin.cons v u
     let w' := fun x => w x * a x
     have ha' : ∀ᵐ x ∂μ, |a x| ≤ D :=
       ha.mono fun _ h => h.trans (le_add_of_nonneg_right (by positivity))
@@ -140,7 +145,7 @@ theorem averaged_good {κ α : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
       (ha.and hw).mono fun x hx => H u v r k a w x hx.1 hx.2 t ht
     refine ⟨fun t ht => ?_, averaged μ σ u' v k a w', fun t ht => ?_, ?_⟩
     · have h : ‖averaged μ σ u v k a w t‖ ≤ C * ((r : ℝ)⁻¹) ^ N * normalPacketWeight k := by
-        simpa only [averaged, probReal_univ, mul_one] using norm_integral_le_of_norm_le_const (hc t ht)
+        simpa only [averaged, Measure.real, measure_univ, ENNReal.toReal_one, mul_one] using norm_integral_le_of_norm_le_const (hc t ht)
       exact h.trans (by gcongr; exact le_add_of_nonneg_right hB)
     · obtain ⟨ε,hε,he⟩ := Metric.isOpen_iff.mp (show IsOpen window from isOpen_Ioo) t ht
       let F := slice σ u v k a w
