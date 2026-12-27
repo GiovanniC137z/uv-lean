@@ -87,7 +87,8 @@ theorem plane_mark_read (k : NormalReciprocalLattice b) (x : V) (n : ℕ) (i j :
   apply integral_congr_ae
   apply ae_of_all
   intro z
-  change _ = (phase k (x+z)*iteratedDeriv n (planeWilson u (fun j => (p j:V)) a x z) 0) *
+  change phase k x * (phase k z * marked n σ 0 F.A x z i j) =
+    (phase k (x+z)*iteratedDeriv n (planeWilson u (fun j => (p j:V)) a x z) 0) *
     spinKernel σ z i j
   rw [plane_mark F u p a h,plane_character_add_position]
   ring

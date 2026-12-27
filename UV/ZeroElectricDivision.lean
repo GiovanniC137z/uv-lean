@@ -1,3 +1,4 @@
+import UV.ZeroFrequencyPair
 import UV.ZeroWindowSource
 import UV.ZeroNormalize
 
@@ -11,25 +12,6 @@ open UV.CellSpectrum UV.WilsonCharge UV.ResumeCurvatureDistributions
 open UV.HeatLinkProbe UV.ExtendCurvaturePotential UV.FurtherCurvatureShell
 open scoped Topology
 namespace UV.HeatLinkMaxwell
-
-def reflectMode (k : MeanZeroMode) : MeanZeroMode := ⟨-k.1,neg_ne_zero.mpr k.2⟩
-
-theorem reflect_twice (k : MeanZeroMode) : reflectMode (reflectMode k) = k := by
-  ext i
-  simp [reflectMode]
-
-def symmetricModes (S : Finset MeanZeroMode) := S ∪ S.image reflectMode
-
-theorem symmetric_cofinal : Tendsto symmetricModes atTop atTop :=
-  tendsto_atTop_mono (fun _ => Finset.subset_union_left) tendsto_id
-
-theorem symmetric_mem {S : Finset MeanZeroMode} {k : MeanZeroMode}
-    (h : k ∈ symmetricModes S) : reflectMode k ∈ symmetricModes S := by
-  rcases Finset.mem_union.mp h with hk|hk
-  · exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ hk)
-  · obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hk
-    rw [reflect_twice]
-    exact Finset.mem_union_left _ hj
 
 abbrev Windows := Finset TorusMode → Finset MeanZeroMode → ℂ
 

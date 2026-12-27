@@ -1,3 +1,4 @@
+import UV.ZeroFrequencyPair
 import UV.ZeroPlaneMatrix
 import UV.ZeroSampleMask
 
@@ -26,10 +27,6 @@ theorem unit_chart (k : TorusMode) : D.mom k = phaseVector k := by
     real_inner_smul_left,EuclideanSpace.inner_single_left] using h
 
 def signedMode (k : MeanZeroMode) (b : Bool) : M := momentum D (if b then k.val else -k.val)
-
-def quadrature (k : MeanZeroMode) (b : Bool) : ℂ :=
-  (Real.sqrt 2:ℂ) / 2 * (if 0 < k.1 (firstActive k) then 1
-    else if b then Complex.I else -Complex.I)
 
 theorem signed_value (k : MeanZeroMode) (b : Bool) :
     (signedMode k b : OSFourSpace) = if b then phaseVector k else -phaseVector k := by

@@ -1,2 +1,2 @@
-import UV.ZeroElectricDivision
-import UV.ZeroWickPolynomial
+import UV.ZeroSignedWick
+import UV.ZeroHarmonics
