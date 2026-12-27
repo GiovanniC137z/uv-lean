@@ -1,3 +1,4 @@
+import UV.HeatLinkOpenSource
 import UV.ZeroProbeBorder
 import UV.ZeroHeatRestore
 
@@ -27,8 +28,8 @@ theorem zero_diagonal (m e : ℝ) (i : WholeIndex) :
     rw [full_blocks D hs e m F.ha hp]
     cases k <;> rfl
   rw [minus_apply,inner_neg_right,neg_neg] at hx
-  rw [table_read,h]
-  exact hx
+  rw [table_read]
+  exact (congrArg (fun f : Fiber D 4 => ⟪f,(m:ℂ)⁻¹ • fullHop D.basis hs e F.ha f⟫) h).trans hx
 
 include ha hp in
 theorem spin_table_value (m e : ℝ) :
@@ -47,12 +48,12 @@ def jointTable (m : ℝ) (e : ℝ) :=
 include ha in
 theorem joint_table_value (e : ℝ) :
     restoredHS (jointTable D hs F v w m e) = (scalarDet D hs F m e : ℂ) *
-      openMinor hs hm e F.ha hp v w := by
+      UV.HeatLinkMarks.openMinor hs hm e F.ha hp v w := by
   have hT := full_skew hs e F.ha hp
   rw [jointTable,skew_probe _ _ _ _ (scaled_skew m hT) (scaled_right hm hT)
     (table_read D.basis hs F (spinBasis D 4) m e),spin_table_value D hs F ha hp]
   have hn := Complex.ofReal_ne_zero.mpr hm.ne'
-  simp only [openMinor,ContinuousLinearMap.smul_apply,map_smul,smul_inv_smul₀ hn]
+  simp only [UV.HeatLinkMarks.openMinor,ContinuousLinearMap.smul_apply,map_smul,smul_inv_smul₀ hn]
 
 theorem joint_table_smooth (m : ℝ) : ContDiff ℝ ∞ (jointTable D hs F v w m) := by
   have h := (table_smooth D.basis hs F (spinBasis D 4) m).1
@@ -64,9 +65,9 @@ theorem open_jet_exhaustion (l : ℕ) (e : ℝ) :
     Tendsto (fun s : Finset WholeIndex =>
       iteratedDeriv l (restoredCut (borderSet (Fin n) s) ∘ jointTable D hs F v w m) e)
       atTop (𝓝 (iteratedDeriv l (fun t => (scalarDet D hs F m t : ℂ) *
-        openMinor hs hm t F.ha hp v w) e)) := by
+        UV.HeatLinkMarks.openMinor hs hm t F.ha hp v w) e)) := by
   have he : restoredHS ∘ jointTable D hs F v w m = fun t =>
-      (scalarDet D hs F m t : ℂ) * openMinor hs hm t F.ha hp v w :=
+      (scalarDet D hs F m t : ℂ) * UV.HeatLinkMarks.openMinor hs hm t F.ha hp v w :=
     funext (joint_table_value D hs F ha hp hm v w)
   rw [← he]
   exact (((smooth_restored_weight (joint_table_smooth D hs F v w m)).2.2 l).tendsto_at

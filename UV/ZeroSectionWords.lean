@@ -76,7 +76,7 @@ theorem word_exhaustion (ha : ContDiff ℝ ∞ F.A) (hm : 0 < m) (l : ℕ) :
     Tendsto (fun q : Finset WholeIndex =>
       (sectionMatrix D hs F q m 0).det * sectionWords D hs F v w q m l) atTop
       (𝓝 (response (fun t => (scalarDet D hs F m t : ℂ) *
-        openMinor hs hm t F.ha hp v w) l)) := by
+        UV.HeatLinkMarks.openMinor hs hm t F.ha hp v w) l)) := by
   simp_rw [← electric_words D hs F hp]
   exact (open_jet_exhaustion D hs F ha hp hm v w l 0).div_const _
 
