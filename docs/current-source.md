@@ -49,8 +49,8 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | verified |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
-| [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
-| [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
+| [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | partial |
+| [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | partial |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | verified |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | verified |
@@ -109,9 +109,9 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:closure-native-perimeter-uv](../paper/current/UV.tex#L17600) | verified |
 | [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | partial |
 | [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | partial |
-| [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | pending |
+| [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | partial |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
-| [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | pending |
+| [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | partial |
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | verified |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | verified |
@@ -187,7 +187,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | pending |
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
-| [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | pending |
+| [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | partial |
 | [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | partial |
 | [prop:uv-rigid-spectral-atom](../paper/current/UV.tex#L44513) | verified |
 | [prop:entire-bubble-remainder](../paper/current/UV.tex#L45163) | verified |

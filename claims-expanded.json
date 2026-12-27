@@ -2085,10 +2085,17 @@
       "title_tex": "Two-sided massless susceptibility at fixed real charge",
       "source_line": 8207,
       "statement_tex": "For the same heat-link source let\n\\(A_0=\\int_{\\mathbb R^4}\\|K(z)\\|\\,d^4z\\), where \\(K\\) is its\nspin-weighted displacement kernel. Its Gaussian gives \\(A_0=3\\sqrt{\\pi}/(4a)\\). If \\(m>A_0\\), there is a\nfinite \\(C=C(a,m)>0\\), independent of \\(R\\ge1\\), such that for\nreal charge with \\(\\delta=Ce^2<1\\) the exact transverse boundary\nphoton covariance satisfies the quadratic-form bounds\n\\begin{equation}\n \\frac{Q_R^{-1}}{1+\\delta}\n \\ \\preceq\\ \\operatorname{Cov}_{e,R}(A^T)\n \\ \\preceq\\ \\frac{Q_R^{-1}}{1-\\delta}.\n \\label{eq:softward-real-charge-uv}\n\\end{equation}\nHere \\(Q_R=-\\Delta\\) acts on real transverse fields of zero mean with\nthe torus \\(L^2\\) metric. In particular, the susceptibility of each\nunit-normalized transverse Fourier polarization grows as\n\\(|p|^{-2}\\) between the displayed constants, even at the first\nnonzero mode of arbitrarily large tori. This is a bound for the\nunexpanded source.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ZeroMean.score_lower",
+        "UV.ZeroMean.bochner_test",
+        "UV.ZeroMean.bochner_upper",
+        "UV.ZeroMean.limit_comparison",
+        "UV.ZeroMean.limit_upper",
+        "UV.ZeroMean.first_mode_diverges"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "In the free covariance metric the score identity and weighted Laplacian integration by parts, Bochner identity, Hessian bounds and range approximation yield the two variance comparisons. They pass to limits of tested forms. The lower comparison forces divergence on the first nonzero mode. The spin-kernel evaluation, uniform closed-word Hessian estimate and realization of these analytic inputs and projection limits for the heat-link density remain open.",
       "statement_change": "new"
     },
     {
@@ -2097,10 +2104,16 @@
       "title_tex": "Two-sided photon susceptibility for every positive charged mass",
       "source_line": 8307,
       "statement_tex": "For each fixed \\(a,m>0\\), the bounds of\n\\eqref{eq:softward-real-charge-uv} hold for some finite\n\\(C(a,m)\\) independent of \\(R\\ge1\\) and all real \\(e\\) with\n\\(C(a,m)e^2<1\\). The lower covariance bound\n\\((1+C(a,m)e^2)^{-1}Q_R^{-1}\\) holds at every finite real charge.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ZeroMean.score_lower",
+        "UV.ZeroMean.bochner_test",
+        "UV.ZeroMean.bochner_upper",
+        "UV.ZeroMean.limit_comparison",
+        "UV.ZeroMean.limit_upper"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For every nonnegative δ, the centered score covariance and score second-moment estimate imply the lower bound, without strict convexity. In the window δ < 1 the integrated Bochner identity and the approximation of the centered probe by the weighted Laplacian range give the upper bound. Both comparisons pass to converging tested forms. The heat-link Hessian estimates uniform in box size at each fixed positive mass, integration by parts, approximation and removal of the field projections remain open.",
       "statement_change": "new"
     },
     {
@@ -3736,10 +3749,16 @@
       "title_tex": "Bulk photon laws and a magnetic obstruction at fixed weak charge",
       "source_line": 17667,
       "statement_tex": "At fixed \\(a,m>0\\) and sufficiently small real \\(|e|\\), any sequence\n\\(R\\to\\infty\\) has a subsequence on which the exact transverse\nphoton laws converge as random tempered distributions. Their limits\nare stationary and obey the two-sided bounds\n\\eqref{eq:softward-anisotropic-uv} in infinite volume.\nFor each fixed \\(m>0\\) there are \\(p_*,c,e_*>0\\)\nsuch that, for \\(0<|e|<e_*\\), every such limit satisfies\n\\[\n G(p)\\preceq (1-c e^2)|p|^{-2}I\n \\qquad (0<|p|<p_*)\n\\]\nalmost everywhere on the transverse space. A spatially smeared\nmagnetic observable of each limit fails the unsubtracted positive\nenergy spectral representation. Both \\(e_*\\) and the momentum\nneighborhood are independent of the chosen subsequence.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.MagneticObstruction.test_kernel",
+        "UV.MagneticObstruction.three_frequencies",
+        "UV.MagneticObstruction.lower",
+        "UV.MagneticObstruction.gap",
+        "UV.MagneticObstruction.no_positive_representation"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "For a positive squared-energy representation, a three-frequency kernel inequality proves the Jensen lower envelope from the two high-frequency coefficients. It needs no separate finite mass or first moment assumption. This contradicts the strict annular upper estimate even if that estimate holds only almost everywhere on a positive open interval. Construction and stationarity of the limiting laws, their uniform estimates and the production of this smeared magnetic mode with these asymptotics remain open.",
       "statement_change": "new"
     },
     {
@@ -3793,10 +3812,26 @@
       "title_tex": "Interacting energy measure of the mobile charge",
       "source_line": 18053,
       "statement_tex": "At every $P$ and real $e$, the vacuum matrix element of\n$\\exp[-tH_{e,r}(P)]$ is the Laplace transform of a probability\n$\\rho_{P,e,r}$ on $[M,\\infty)$. Set\n$\\gamma_r=(6\\pi^2)^{-1}\\int_0^\\infty s|F_r(s)|^2\\,\\mathrm ds$.\nIts mean and variance are\n\\[\n \\begin{aligned}\n \\langle E\\rangle&=M+\\frac{|P|^2}{2m}\n             +e^2\\left(c_r+\\frac{3\\gamma_r}{2m}\\right),\\\\\n \\operatorname{Var}(E)&=\\frac{e^2\\gamma_r |P|^2}{m^2}\n                   +\\frac{3e^4\\gamma_r^2}{2m^2}.\n \\end{aligned}\n\\]\nAt nonzero charge the measure has more than one energy in its\nsupport, including at $P=0$. If $r$ is a conserved boundary label\nwith probability $\\nu$ having all inverse moments, the same\nstatements of positivity and nontrivial support hold after integration\nagainst $\\nu$. Every finite-order coefficient of this mixed open\ntransfer is absolutely UV finite, including its contacts.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.MobilePhoton.one_contraction",
+        "UV.MobilePhoton.vacuum_one",
+        "UV.MobilePhoton.vacuum_pair",
+        "UV.MobilePhoton.mixed_contraction",
+        "UV.MobilePhoton.pair_contraction",
+        "UV.MobilePhoton.one_square",
+        "UV.MobilePhoton.pair_square",
+        "UV.MobilePhoton.one_pair",
+        "UV.MobilePhoton.kinetic_square",
+        "UV.MobilePhoton.square_sum",
+        "UV.MobilePhoton.centered",
+        "UV.MobilePhoton.vacuum_expectation",
+        "UV.MobilePhoton.vacuum_variance",
+        "UV.MobilePhoton.variance_pos",
+        "UV.MobilePhoton.no_vacuum_eigenvalue"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "On a common invariant domain with the three canonical commutators, adjoint relation, normalized vacuum, isotropic one-photon Gram constant γ and transverse momentum cancellation, Lean expands the kinetic square with its direct contact. It computes the exact vacuum expectation and squared centered norm. For γ > 0 and nonzero charge, the vacuum cannot be an eigenvector even at P = 0. Deriving these inputs from the continuum form factor, constructing the self-adjoint Hamiltonian and spectral law, passing to the depth mixture and proving the finite-order word and remainder estimates remain open.",
       "statement_change": "new"
     },
     {
@@ -7115,10 +7150,16 @@
       "title_tex": "Two-sided susceptibility with a pair-producing positive transfer",
       "source_line": 43973,
       "statement_tex": "There exists $c=c(m,g,\\sigma,a)$, independent of $R,L$, such that\nthe exact connected photon covariance obeys, as a quadratic form,\n\\[\n \\frac{1}{1+cq^2}\\,C_T\n \\ \\preceq\\ \\operatorname{Cov}_{q,g;R,L}(A_T)\n \\ \\preceq\\ \\frac{1}{1-cq^2}\\,C_T \\qquad(cq^2<1).\n\\]\nThe lower bound holds for every finite real $q$. In any stationary\npositive limit obtained from these neutral preparations, the\ninequalities persist for limiting smeared covariances.",
-      "status": "pending",
-      "lean": [],
+      "status": "partial",
+      "lean": [
+        "UV.ZeroMean.score_lower",
+        "UV.ZeroMean.bochner_test",
+        "UV.ZeroMean.bochner_upper",
+        "UV.ZeroMean.limit_comparison",
+        "UV.ZeroMean.limit_upper"
+      ],
       "lean_projects": {},
-      "scope": "Not yet formalized.",
+      "scope": "In the whitened joint metric the proof allows a transverse probe with vanishing scalar component. It derives the all-charge lower and strictly convex upper comparisons from score and weighted Laplacian identities, Hessian control and approximation of the centered observable. It passes both inequalities to limiting smeared covariances along a common filter. Constructing these inputs for the charged closed words with the instantaneous Coulomb block, proving uniform constants and removing the projections for the actual slab law remain open.",
       "statement_change": "new"
     },
     {

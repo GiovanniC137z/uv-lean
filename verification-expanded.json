@@ -6294,5 +6294,71 @@
       "UV.HeatLinkDeterminant.charge_remainder_small",
       "UV.HeatLinkDeterminant.weak_charge_expansion"
     ]
+  },
+  "thm:softward-real-charge-uv": {
+    "status": "partial",
+    "scope": "In the free covariance metric the score identity and weighted Laplacian integration by parts, Bochner identity, Hessian bounds and range approximation yield the two variance comparisons. They pass to limits of tested forms. The lower comparison forces divergence on the first nonzero mode. The spin-kernel evaluation, uniform closed-word Hessian estimate and realization of these analytic inputs and projection limits for the heat-link density remain open.",
+    "lean": [
+      "UV.ZeroMean.score_lower",
+      "UV.ZeroMean.bochner_test",
+      "UV.ZeroMean.bochner_upper",
+      "UV.ZeroMean.limit_comparison",
+      "UV.ZeroMean.limit_upper",
+      "UV.ZeroMean.first_mode_diverges"
+    ]
+  },
+  "thm:softward-allmass-uv": {
+    "status": "partial",
+    "scope": "For every nonnegative δ, the centered score covariance and score second-moment estimate imply the lower bound, without strict convexity. In the window δ < 1 the integrated Bochner identity and the approximation of the centered probe by the weighted Laplacian range give the upper bound. Both comparisons pass to converging tested forms. The heat-link Hessian estimates uniform in box size at each fixed positive mass, integration by parts, approximation and removal of the field projections remain open.",
+    "lean": [
+      "UV.ZeroMean.score_lower",
+      "UV.ZeroMean.bochner_test",
+      "UV.ZeroMean.bochner_upper",
+      "UV.ZeroMean.limit_comparison",
+      "UV.ZeroMean.limit_upper"
+    ]
+  },
+  "thm:closing-uv-positive-susceptibility": {
+    "status": "partial",
+    "scope": "In the whitened joint metric the proof allows a transverse probe with vanishing scalar component. It derives the all-charge lower and strictly convex upper comparisons from score and weighted Laplacian identities, Hessian control and approximation of the centered observable. It passes both inequalities to limiting smeared covariances along a common filter. Constructing these inputs for the charged closed words with the instantaneous Coulomb block, proving uniform constants and removing the projections for the actual slab law remain open.",
+    "lean": [
+      "UV.ZeroMean.score_lower",
+      "UV.ZeroMean.bochner_test",
+      "UV.ZeroMean.bochner_upper",
+      "UV.ZeroMean.limit_comparison",
+      "UV.ZeroMean.limit_upper"
+    ]
+  },
+  "thm:bulk-magnetic-uv": {
+    "status": "partial",
+    "scope": "For a positive squared-energy representation, a three-frequency kernel inequality proves the Jensen lower envelope from the two high-frequency coefficients. It needs no separate finite mass or first moment assumption. This contradicts the strict annular upper estimate even if that estimate holds only almost everywhere on a positive open interval. Construction and stationarity of the limiting laws, their uniform estimates and the production of this smeared magnetic mode with these asymptotics remain open.",
+    "lean": [
+      "UV.MagneticObstruction.test_kernel",
+      "UV.MagneticObstruction.three_frequencies",
+      "UV.MagneticObstruction.lower",
+      "UV.MagneticObstruction.gap",
+      "UV.MagneticObstruction.no_positive_representation"
+    ]
+  },
+  "prop:sp-uv-mobile-transfer": {
+    "status": "partial",
+    "scope": "On a common invariant domain with the three canonical commutators, adjoint relation, normalized vacuum, isotropic one-photon Gram constant γ and transverse momentum cancellation, Lean expands the kinetic square with its direct contact. It computes the exact vacuum expectation and squared centered norm. For γ > 0 and nonzero charge, the vacuum cannot be an eigenvector even at P = 0. Deriving these inputs from the continuum form factor, constructing the self-adjoint Hamiltonian and spectral law, passing to the depth mixture and proving the finite-order word and remainder estimates remain open.",
+    "lean": [
+      "UV.MobilePhoton.one_contraction",
+      "UV.MobilePhoton.vacuum_one",
+      "UV.MobilePhoton.vacuum_pair",
+      "UV.MobilePhoton.mixed_contraction",
+      "UV.MobilePhoton.pair_contraction",
+      "UV.MobilePhoton.one_square",
+      "UV.MobilePhoton.pair_square",
+      "UV.MobilePhoton.one_pair",
+      "UV.MobilePhoton.kinetic_square",
+      "UV.MobilePhoton.square_sum",
+      "UV.MobilePhoton.centered",
+      "UV.MobilePhoton.vacuum_expectation",
+      "UV.MobilePhoton.vacuum_variance",
+      "UV.MobilePhoton.variance_pos",
+      "UV.MobilePhoton.no_vacuum_eigenvalue"
+    ]
   }
 }
