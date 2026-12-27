@@ -1,3 +1,4 @@
+import UV.ZeroMaxwellFrame
 import UV.ZeroMarkedKernel
 import UV.ZeroLoopPair
 import UV.ZeroRayVariance
@@ -12,8 +13,6 @@ open MeasureTheory Real UV.SectorPlane UV.HeatMaxwell UV.HeatLinkMarks UV.Relati
 namespace UV.MarkedRay
 
 set_option maxHeartbeats 1100000
-
-abbrev Frame := OSFourSpace → Fin 3 → ConeUnitDirection
 
 def vacuumKernel (κ α m z : ℝ) (E : Frame) : Kernel := fun r p k =>
   z ^ 2 / 2 * ∑ i, relativePolarization m (softDepthWidth κ α r) 1 (E p i) p k
