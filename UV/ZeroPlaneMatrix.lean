@@ -11,6 +11,8 @@ open UV.RelativeSoft UV.RelativeSoft.Chord UV.BoundedHop UV.FurtherCurvatureShel
 open scoped ComplexInnerProductSpace Matrix.Norms.L2Operator Classical
 namespace UV.CellSpectrum
 
+set_option maxHeartbeats 1500000
+
 variable (D : ChordFrame)
 local notation "M" => NormalReciprocalLattice D.reciprocal
 

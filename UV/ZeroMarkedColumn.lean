@@ -18,13 +18,16 @@ variable (D : ChordFrame) {σ : ℝ} (hs : 0 < σ) (F : UV.BoundedHop.Field)
 
 local notation "V" => OSFourSpace
 
+set_option maxHeartbeats 1200000
+
 include hs in
 theorem marked_integrable (x q : V) :
     Integrable (fun z => phase q z * marked n σ t F.A x z i j) := by
   apply ((relative_chord_lift_mass (wider hs)).1.const_mul (F.M^n * liftCost σ n)).mono'
   · refine Continuous.aestronglyMeasurable ?_
     apply (by unfold phase; fun_prop : Continuous (phase q)).mul
-    exact (mark_continuous F n σ t i j).comp (continuous_const.prodMk continuous_id)
+    exact (mark_continuous F n σ t i j).comp (show Continuous (fun z : V => (x,z)) from
+      continuous_const.prodMk continuous_id)
   · apply ae_of_all
     intro z
     rw [norm_mul,phase_norm,one_mul]
@@ -58,7 +61,7 @@ theorem marked_pair (l k : TorusMode) :
     ⟪spinBasis D 4 (i,l),jetOp D.basis hs F n t (spinBasis D 4 (j,k))⟫ =
       ⟪cellBasis D l,markedCell D hs F n t i j k⟫ := by
   rw [spin_basis_vector,spin_basis_vector,inject_inner]
-  have h := component D (kernel D.basis hs F n t) (markedKernel D hs F n t i j) i j
+  have h := component D (UV.BoundedHop.kernel D.basis hs F n t) (markedKernel D hs F n t i j) i j
     1 (fun _ _ => (one_mul _).symm) (cellBasis D k)
   rw [one_smul] at h
   rw [jetOp]

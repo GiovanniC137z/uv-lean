@@ -11,6 +11,8 @@ open UV.RelativeSoft UV.RelativeSoft.Chord UV.BoundedHop
 open scoped RealInnerProductSpace Matrix.Norms.L2Operator Classical
 namespace UV.CellSpectrum
 
+set_option maxHeartbeats 1500000
+
 open private assigned_integrable from UV.HeatLinkSourceJets
 
 local notation "V" => OSFourSpace
