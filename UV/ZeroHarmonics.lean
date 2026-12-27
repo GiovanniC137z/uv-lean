@@ -1,6 +1,6 @@
 import UV.ZeroFrequencyPair
 import UV.ZeroPlaneMatrix
-import UV.ZeroSampleMask
+import UV.ZeroSectionMeas
 
 /-! The real Maxwell sample uses one cosine and one sine for each
 nonzero pair of frequencies. Both signed characters in each quadrature
@@ -13,20 +13,19 @@ open UV.FurtherCurvatureShell UV.ContinueCurvatureModes
 open scoped RealInnerProductSpace Classical
 namespace UV.HeatLinkMaxwell
 
-local notation "D" => ChordFrame.ofBasis periodBasis
-local notation "M" => NormalReciprocalLattice D.reciprocal
+local notation "M" => NormalReciprocalLattice maxwellFrame.reciprocal
 
 set_option maxHeartbeats 1200000
 
-theorem unit_chart (k : TorusMode) : D.mom k = phaseVector k := by
+theorem unit_chart (k : TorusMode) : maxwellFrame.mom k = phaseVector k := by
   ext i
-  have h := D.pair i (phaseVector k)
-  change ⟪periodBasis i,D.mom k⟫ = 2*π*phaseVector k i at h
+  have h := maxwellFrame.pair i (phaseVector k)
+  change ⟪periodBasis i,maxwellFrame.mom k⟫ = 2*π*phaseVector k i at h
   apply mul_left_cancel₀ (by positivity : 2*π≠0)
   simpa [periodBasis,Module.Basis.unitsSMul_apply,Units.smul_def,
     real_inner_smul_left,EuclideanSpace.inner_single_left] using h
 
-def signedMode (k : MeanZeroMode) (b : Bool) : M := momentum D (if b then k.val else -k.val)
+def signedMode (k : MeanZeroMode) (b : Bool) : M := momentum maxwellFrame (if b then k.val else -k.val)
 
 theorem signed_value (k : MeanZeroMode) (b : Bool) :
     (signedMode k b : OSFourSpace) = if b then phaseVector k else -phaseVector k := by
@@ -35,10 +34,11 @@ theorem signed_value (k : MeanZeroMode) (b : Bool) :
 
 theorem signed_nonzero (k : MeanZeroMode) (b : Bool) : signedMode k b ≠ 0 := by
   intro h
-  have he : D.mom (if b then k.val else -k.val) = D.mom 0 :=
-    (congrArg Subtype.val h).trans D.zero.symm
-  have h0 := D.mom_inj he
-  cases b <;> simp only [Bool.false_eq_true,if_false,if_true,neg_eq_zero] at h0 <;> exact k.property h0
+  have he : maxwellFrame.mom (if b then k.val else -k.val) = maxwellFrame.mom 0 :=
+    (congrArg Subtype.val h).trans maxwellFrame.zero.symm
+  have h0 := maxwellFrame.mom_inj he
+  apply k.property
+  cases b <;> simpa using h0
 
 theorem mode_characters (k : MeanZeroMode) (x : OSFourSpace) :
     (modeOnCover k x:ℂ) = ∑ b : Bool, quadrature k b * phase (signedMode k b) x := by
@@ -46,7 +46,7 @@ theorem mode_characters (k : MeanZeroMode) (x : OSFourSpace) :
   have hx : phaseLinear (-k.val) x = -⟪x,phaseVector k⟫ := by
     change ⟪phaseVector (-k.val),x⟫ = _
     rw [hneg,inner_neg_left,real_inner_comm]
-  have hy : phaseLinear k x = ⟪x,phaseVector k⟫ := real_inner_comm ..
+  have hy : phaseLinear k x = ⟪x,phaseVector k⟫ := real_inner_comm x (phaseVector k)
   rw [Fintype.sum_bool]
   simp only [quadrature,phase,signed_value,Bool.false_eq_true,if_false,if_true,
     inner_neg_right,Complex.ofReal_neg]

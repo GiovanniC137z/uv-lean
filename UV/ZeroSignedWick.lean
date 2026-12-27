@@ -48,7 +48,7 @@ theorem raw_complex_pair (k l : MeanZeroMode) (u v : UnitVector OSFourSpace) :
     by_cases h : k=l
     · subst l
       rw [if_pos rfl,raw_covariance]
-      simp [tensor,WilsonPhotonPolarizations.maxwell,wilsonPhotonDensity,div_eq_mul_inv,mul_comm]
+      simp [tensor,WilsonPhotonPolarizations.maxwell,wilsonPhotonDensity,div_eq_mul_inv]
     · rw [if_neg h,raw_different h,Complex.ofReal_zero]
 
 theorem signal_pair (k l : MeanZeroMode) (u v : UnitVector OSFourSpace) :
@@ -67,8 +67,13 @@ theorem signal_pair (k l : MeanZeroMode) (u v : UnitVector OSFourSpace) :
   have hi (p : ℂ) (j z) : Integrable (fun X => p * r j z X) (commonGaussian 4) :=
     (raw_complex_pair j z u v).1.const_mul p
   simp_rw [he]
-  rw [integral_add ((hi ..).add (hi ..)) ((hi ..).add (hi ..)),
-    integral_add (hi ..) (hi ..),integral_add (hi ..) (hi ..)]
+  have h1 : Integrable (fun X => a*c*r k l X + a*d*r k (reflectMode l) X) (commonGaussian 4) :=
+    (hi (a*c) k l).add (hi (a*d) k (reflectMode l))
+  have h2 : Integrable (fun X => b*c*r (reflectMode k) l X +
+      b*d*r (reflectMode k) (reflectMode l) X) (commonGaussian 4) :=
+    (hi (b*c) (reflectMode k) l).add (hi (b*d) (reflectMode k) (reflectMode l))
+  rw [integral_add h1 h2,integral_add (hi (a*c) k l) (hi (a*d) k (reflectMode l)),
+    integral_add (hi (b*c) (reflectMode k) l) (hi (b*d) (reflectMode k) (reflectMode l))]
   have hr : k = reflectMode l ↔ reflectMode k = l := by
     rw [← reflect_inj (k:=k) (l:=reflectMode l),reflect_twice]
   simp only [integral_const_mul,r,fun j z => (raw_complex_pair j z u v).2,reflect_inj,hr,

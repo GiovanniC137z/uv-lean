@@ -52,7 +52,7 @@ theorem spin_initial (hm : 0 < m) (i j : Carrier q) :
     simp [freeBlock,blockDiagonal_apply,freeSymbol,carriers,momentum_value,
       Matrix.one_apply,Matrix.smul_apply,mul_add,hn]
   · have hv : k.val ≠ l.val := fun e => hkl (Subtype.ext e)
-    simp [hv,Ne.symm hkl,freeBlock,blockDiagonal_apply,Matrix.one_apply]
+    simp [hv,Ne.symm hkl,freeBlock,blockDiagonal_apply]
 
 theorem spin_matches (hm : 0 < m) (n : ℕ) (i j : Carrier q) :
     Matches n (fun t => spinMatrix D q hs F m t i j)

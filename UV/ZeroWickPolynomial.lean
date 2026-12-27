@@ -62,6 +62,7 @@ theorem jet_matrix (B : Matrix J J ℂ[X]) {A : Sample → Matrix J J ℂ[X]}
   simp only [Matrix.mul_apply]
   exact jet_sum _ (fun k _ => jet_product (jet_constant F (B i k)) (h k j))
 
+omit [DecidableEq J] in
 theorem jet_words {A : Sample → Matrix J J ℂ[X]} (h : ∀ i j, JetExpansion F (fun ω => A ω i j))
     (U : Matrix E J ℂ[X]) (V : Matrix J E ℂ[X]) (k : ℕ) :
     JetExpansion F (fun ω => words (A ω) U V k) := by
