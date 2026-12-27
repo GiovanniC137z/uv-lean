@@ -972,28 +972,62 @@
     ]
   },
   "eq:spec-uv-four-chord": {
-    "status": "partial",
-    "scope": "The square-free coefficient of the finite noncommutative trace log is the exact signed sum over ordered partitions, with factorial weights and a single fourth-order contact. The measured chord kernel derivatives and the continuum limit are independent inputs.",
+    "status": "verified",
+    "scope": "At any conserved four transfers, differentiating each straight Wilson exponential on the fixed unit probes gives the labelled contact blocks. The order-four coefficient of the noncommutative trace log at any truncation degree at least four is the signed sum over ordered nonempty partitions, including the single four-contact. Cyclicity moves the inverse to the outgoing side. Each word on the full charged grid has real trace and is absolutely summable. The vertex includes the four harmonic readouts, the phase factor to fourth power and the inverse box volume.",
     "lean": [
       "UV.RelativeSoft.orderedMarkedPartitions_iff",
       "UV.RelativeSoft.markedFourth_single_block",
       "UV.RelativeSoft.markedFourthTraceLog_ordered_partitions",
-      "UV.RelativeSoft.markedFourthTraceLog_eq_finiteLog"
+      "UV.RelativeSoft.markedFourthTraceLog_eq_finiteLog",
+      "UV.MarkedRay.exponential_marks",
+      "UV.MarkedRay.position_block",
+      "UV.MarkedRay.position_log",
+      "UV.MarkedRay.physical_marked_log",
+      "UV.MarkedRay.real_ordered_trace",
+      "UV.MarkedRay.raw_trace",
+      "UV.MarkedRay.raw_summable",
+      "UV.MarkedRay.fourth_vertex"
     ]
   },
   "eq:spec-uv-four-photon": {
-    "status": "partial",
-    "scope": "From the conditional second and fourth Wick coefficients, actual common-vacuum normalization and scalar inversion give the stated fourth-order coefficient and covariance decomposition. The conditional Wick coefficients of the physical source remain inputs.",
+    "status": "verified",
+    "scope": "For every positive axial transfer, the fixed-volume ordinary Wick coefficient is computed with the full Maxwell projector, both charged contacts of the Hessian, all four-mark contacts and two labelled probes. After division by the common vacuum series and inversion of the averaged propagator, the coefficient is the mean of u plus Cov(v,k) plus Var(k)/t². Both internal sums and the depth integrals are controlled under the depth and mass assumptions of the adjoining proposition.",
     "lean": [
-      "UV.RelativeSoft.softFourth_from_common_vacuum"
+      "UV.RelativeSoft.softFourth_from_common_vacuum",
+      "UV.MarkedRay.linear_mode_zero",
+      "UV.MarkedRay.second_log",
+      "UV.MarkedRay.two_external_slots",
+      "UV.MarkedRay.exp_fourth",
+      "UV.MarkedRay.extract_exponential",
+      "UV.MarkedRay.slot_decomposition",
+      "UV.MarkedRay.conditional_contraction",
+      "UV.MarkedRay.vacuum_division",
+      "UV.MarkedRay.inverse_series",
+      "UV.MarkedRay.maxwell_resolution",
+      "UV.MarkedRay.transverse_scalar",
+      "UV.MarkedRay.two_contraction",
+      "UV.MarkedRay.four_contraction",
+      "UV.MarkedRay.linked_pair",
+      "UV.MarkedRay.source_jets",
+      "UV.MarkedRay.any_wick",
+      "UV.MarkedRay.photon_coefficient"
     ]
   },
   "eq:spec-uv-soft-variance": {
-    "status": "partial",
-    "scope": "Under explicit finite-volume error and convergence hypotheses for the kernel terms, proves the exact 25/48 limit and strict positivity for the actual normalized soft shape and the specified depth laws. Deriving those hypotheses from the charged determinant remains open.",
+    "status": "verified",
+    "scope": "With σ² = κr^α, κ, α and m positive, a fixed nonzero phase scale and a probability law with all inverse moments charging every tip interval, the weighted finite-volume fourth coefficients converge after scaling by R⁻² to 25/48 times the strictly positive variance of the continuum coefficient. The soft lattice limit, depth domination, cubic cancellation, extensive vacuum term and single-loop estimate are derived for the Wilson source.",
     "lean": [
       "UV.RelativeSoft.commonDepthContinuumCoeff_tip",
-      "UV.RelativeSoft.SoftVarianceData.commonDepthSoftVariance_explicit_limit"
+      "UV.RelativeSoft.SoftVarianceData.commonDepthSoftVariance_explicit_limit",
+      "UV.MarkedRay.four_nonzero_modes",
+      "UV.RelativeSoft.rayBox_limit",
+      "UV.RelativeSoft.sampledRay_L2",
+      "UV.RelativeSoft.variance_summand_limit",
+      "UV.RelativeSoft.cubic_difference",
+      "UV.RelativeSoft.common_vacuum_negligible",
+      "UV.RelativeSoft.single_loop_negligible",
+      "UV.MarkedRay.source_equals_proper",
+      "UV.MarkedRay.common_depth_obstruction"
     ]
   },
   "eq:uv-rigid-exact-laplace": {

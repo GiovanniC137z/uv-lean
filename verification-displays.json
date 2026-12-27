@@ -1530,12 +1530,21 @@
       "scope": "Defines the vacuum coefficient and the contracted fourth-order loop kernel with the stated volume conventions and the zero mode removed."
     },
     "unnumbered-239": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.RelativeSoft.relative_chord_polarization_width_bound",
-        "UV.RelativeSoft.softRay_third_difference_of_contDiff"
+        "UV.RelativeSoft.softRay_third_difference_of_contDiff",
+        "UV.RelativeSoft.packet_per_volume",
+        "UV.RelativeSoft.photon_moment_per_volume",
+        "UV.MarkedRay.double_sum",
+        "UV.MarkedRay.volume_response",
+        "UV.MarkedRay.volume_vacuum",
+        "UV.MarkedRay.extension_agrees",
+        "UV.MarkedRay.uniform_jets",
+        "UV.MarkedRay.simultaneous_bound",
+        "UV.MarkedRay.supremum_bound"
       ],
-      "scope": "The soft polarization has a width-dependent majorant, and a third-difference estimate is available for smooth ray functions. The simultaneous uniform bound for the stated three families is still required."
+      "scope": "On the fixed Euclidean sector plane the positive-ray extension agrees with the actual charged lattice sum at every nonnegative transfer. Uniform convergence of the differentiated series through order three and the full marked photon sum give the displayed joint bound on u, the absolute vacuum term divided by V and the maximum of the four derivative suprema on [0,4]. The bound is independent of R ≥ 1 and has a single inverse depth power."
     },
     "unnumbered-242": {
       "status": "partial",

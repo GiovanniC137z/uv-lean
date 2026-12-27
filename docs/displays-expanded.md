@@ -2,7 +2,7 @@
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 
-263 definition_or_hypothesis · 2 external_dependency · 212 partial · 113 unreviewed · 527 verified
+263 definition_or_hypothesis · 2 external_dependency · 211 partial · 113 unreviewed · 528 verified
 
 The source links include the full display. An archived link uses a reviewed identical formula with its original proof scope. A named link identifies a reviewed conclusion inside that statement. Unreviewed entries have no individual verdict. A display may already occur in a proof.
 
@@ -246,7 +246,7 @@ The source links include the full display. An archived link uses a reviewed iden
 | [9993–9998](../paper/current/UV.tex#L9993-L9998) · unnumbered-236 | partial | The strict sign of the single outside normalization is proved by separate bounds on A and B. The intermediate chain involving the covariance with the exact weight w remains open. `UV.SectorPlane.chord_single_outside_average_neg` |
 | [10007–10009](../paper/current/UV.tex#L10007-L10009) · unnumbered-237 | definition_or_hypothesis | Defines the scalar inside-phase normalization by the reciprocal mean of the measured rest charge factor. |
 | [10064–10071](../paper/current/UV.tex#L10064-L10071) · unnumbered-238 | definition_or_hypothesis | Defines the vacuum coefficient and the contracted fourth-order loop kernel with the stated volume conventions and the zero mode removed. |
-| [10124–10128](../paper/current/UV.tex#L10124-L10128) · unnumbered-239 | partial | The soft polarization has a width-dependent majorant, and a third-difference estimate is available for smooth ray functions. The simultaneous uniform bound for the stated three families is still required. `UV.RelativeSoft.relative_chord_polarization_width_bound`, `UV.RelativeSoft.softRay_third_difference_of_contDiff` |
+| [10124–10128](../paper/current/UV.tex#L10124-L10128) · unnumbered-239 | verified | On the fixed Euclidean sector plane the positive-ray extension agrees with the actual charged lattice sum at every nonnegative transfer. Uniform convergence of the differentiated series through order three and the full marked photon sum give the displayed joint bound on u, the absolute vacuum term divided by V and the maximum of the four derivative suprema on [0,4]. The bound is independent of R ≥ 1 and has a single inverse depth power. `UV.RelativeSoft.relative_chord_polarization_width_bound`, `UV.RelativeSoft.softRay_third_difference_of_contDiff`, `UV.RelativeSoft.packet_per_volume`, `UV.RelativeSoft.photon_moment_per_volume`, `UV.MarkedRay.double_sum`, `UV.MarkedRay.volume_response`, `UV.MarkedRay.volume_vacuum`, `UV.MarkedRay.extension_agrees`, `UV.MarkedRay.uniform_jets`, `UV.MarkedRay.simultaneous_bound`, `UV.MarkedRay.supremum_bound` |
 | [10225–10229](../paper/current/UV.tex#L10225-L10229) · unnumbered-240 | unreviewed |  |
 | [10246–10250](../paper/current/UV.tex#L10246-L10250) · unnumbered-241 | unreviewed |  |
 | [10305–10307](../paper/current/UV.tex#L10305-L10307) · unnumbered-242 | partial | Arbitrary polynomial decay is proved uniformly in the initial point for the lifted transform and on the cubic torus for each spin component of the incoming Fourier column. The general skew cell and estimates uniform in the random depth are separate. `UV.RelativeSoft.Chord.rapid`, `UV.RelativeSoft.Chord.rapid_column` |
