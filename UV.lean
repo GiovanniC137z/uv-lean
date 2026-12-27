@@ -2743,3 +2743,7 @@ import UV.ZeroPulseBands
 import UV.ZeroBandOrthogonal
 import UV.ZeroPulseTest
 import UV.ZeroSpinStrict
+import UV.ZeroRestLaw
+import UV.ZeroPeriodicRest
+import UV.ZeroShiftedBlock
+import UV.ZeroShiftReindex

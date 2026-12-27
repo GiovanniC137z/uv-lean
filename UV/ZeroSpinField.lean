@@ -41,7 +41,7 @@ theorem spin_skew (y : Draw) : skewReal (spinShift D hL θ s e y) := by
   intro x
   have hx := skew_difference (h e) (h 0) x
   rw [spinShift,ContinuousLinearMap.smul_apply,inner_smul_left,←Complex.ofReal_inv,
-    Complex.conj_ofReal,Complex.ofReal_mul_re]
+    Complex.conj_ofReal,Complex.re_ofReal_mul]
   exact mul_eq_zero_of_right _ hx
 
 theorem shifted_meas :

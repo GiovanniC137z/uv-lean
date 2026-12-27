@@ -25,7 +25,8 @@ theorem pulse_regular : sample (pulse D k u t) = pulse D k u t := by
   have hs : Summable (rawWeight (pulse D k u t)) := by
     apply summable_of_ne_finset_zero (s:=({k} : Finset MeanZeroMode) ×ˢ Finset.univ)
     intro i hi
-    have h : i.1 ≠ k := by simpa using hi
+    have h : i.1 ≠ k := fun h => hi (Finset.mem_product.mpr
+      ⟨Finset.mem_singleton.mpr h,Finset.mem_univ _⟩)
     simp [rawWeight,pulse,h]
   exact if_pos (show pulse D k u t ∈ regularSet from hs.tsum_ofReal_ne_top.lt_top)
 

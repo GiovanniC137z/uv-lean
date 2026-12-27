@@ -26,7 +26,7 @@ theorem cosine_line {A : V → V} {c : ℝ}
   have he (t : ℝ) :
       (⟪z,A (x+t • z)⟫:ℂ) = ((c:ℂ)/2)*(⟪z,u.val⟫:ℂ)*
         (phase p (x+t • z)+phase (-p) (x+t • z)) := by
-    rw [ha,real_inner_smul_right,real_inner_comm p,Complex.ofReal_mul,Complex.ofReal_mul,
+    rw [ha,real_inner_smul_right,real_inner_comm _ p,Complex.ofReal_mul,Complex.ofReal_mul,
       spectral_real_cosine_split]
     simp only [phase,inner_neg_right,Complex.ofReal_neg,neg_mul]
     ring
