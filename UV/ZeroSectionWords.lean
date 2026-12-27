@@ -24,7 +24,7 @@ def sectionWords (m : ℝ) (l : ℕ) :=
   finiteWords (sectionMatrix D hs F s m) (leftTest (spinBasis D 4) s v)
     (rightTest (spinBasis D 4) s (fun i => (m:ℂ)⁻¹ • w i)) l
 
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3000000
 
 include hp in
 theorem section_unit (m t : ℝ) : IsUnit (sectionMatrix D hs F s m t) := by
@@ -32,7 +32,7 @@ theorem section_unit (m t : ℝ) : IsUnit (sectionMatrix D hs F s m t) := by
   rw [section_shift] at h
   have ht : hsSection s (jetTable D.basis hs F (spinBasis D 4) m 0 t).2 =
       schurSection (spinBasis D 4) s ((m:ℂ)⁻¹ • fullHop D.basis hs t F.ha) :=
-    funext fun i => funext fun j => table_read _ _ _ _ _ _ i j
+    Matrix.ext fun i j => table_read D.basis hs F (spinBasis D 4) m t i.val j.val
   rw [sectionMatrix,ht]
   exact h
 
