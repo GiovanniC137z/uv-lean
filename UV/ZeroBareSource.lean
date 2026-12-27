@@ -46,12 +46,12 @@ At this order the linear coefficient of the photon correction vanishes. -/
 def inverseFourth (c b d : ℝ) : ℝ :=
   let h₀ := c⁻¹
   let h₂ := -(b * h₀) / c
-  -(b * h₂ + d * h₀) / c
+  (-(b * h₂ + d * h₀) / c)
 
 def sourceProper (μ : Measure Depth) (N : ℕ) (κ α m z R : ℝ) (t : ℝ) :=
   let b := ∫ r, secondJet κ α m z R t r ∂μ
   let d := (∫ r, fourthJet N κ α m z R t r ∂μ) - (∫ r, vacuumJet κ α m z R r ∂μ) * b
-  -inverseFourth (externalLine t) b d
+  (-inverseFourth (externalLine t) b d)
 
 theorem inverse_fourth_formula (c b d : ℝ) :
     -inverseFourth c b d = d / c ^ 2 - b ^ 2 / c ^ 3 := by

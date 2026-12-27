@@ -114,7 +114,7 @@ theorem spin_complete (n : ℕ) : (span ℂ (range (spinVector D n)))ᗮ = ⊥ :
   apply project_injective
   intro i
   apply (cellBasis D).repr.injective
-  ext k : 1
+  ext k : 2
   rw [HilbertBasis.repr_apply_apply,HilbertBasis.repr_apply_apply,
     ← inject_inner, ← inject_inner, inner_zero_right]
   exact hF (spinVector D n (i,k)) (subset_span (mem_range_self _))

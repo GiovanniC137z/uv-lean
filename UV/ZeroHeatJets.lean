@@ -41,7 +41,7 @@ theorem op_difference (h : ∀ x y, E.val x y = F.val x y - G.val x y - a • H.
 
 theorem table_difference (h : ∀ x y, E.val x y = F.val x y - G.val x y - a • H.val x y) :
     table μ b E = table μ b F - table μ b G - a • table μ b H := by
-  ext p : 1
+  ext p : 2
   rcases p with ⟨i,j⟩
   change ⟪b i,SlabKernel.operator μ E (b j)⟫ = ⟪b i,SlabKernel.operator μ F (b j)⟫ -
     ⟪b i,SlabKernel.operator μ G (b j)⟫ - a • ⟪b i,SlabKernel.operator μ H (b j)⟫
