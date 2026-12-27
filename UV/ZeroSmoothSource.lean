@@ -64,15 +64,15 @@ theorem numerator_jets (k : ℕ) (t : ℂ) :
 
 theorem mixed_charge_smooth (k : ℕ) (t : ℂ) :
     ContDiff ℝ ∞ (fun e => iteratedDeriv k (fixedSource d ha hm s e v w φ) t) := by
-  have h := (numerator_jets d ha hm s v w φ k t).1.div (partition_jets d ha s m).1
-    (fun e => Complex.ofReal_ne_zero.mpr (zero_lt_one.trans_le (fixed_partition d ha hm s e).2.1).ne')
+  have h := (numerator_jets d ha hm s v w φ k t).1.mul ((partition_jets d ha s m).1.inv
+    (fun e => Complex.ofReal_ne_zero.mpr (zero_lt_one.trans_le (fixed_partition d ha hm s e).2.1).ne'))
   have he (e : ℝ) : iteratedDeriv k (fixedSource d ha hm s e v w φ) t =
       (∫ X, fixedMinor d ha hm s e v w X * insertion φ k t X ∂commonGaussian 4) /
         (fixedPartition d ha s e m : ℂ) := by
     rw [(fixed_source_entire d ha hm s e v w φ).2 k]
     simp only [marked,fixedCoefficient,insertion,div_mul_eq_mul_div,integral_div,mul_assoc]
   simp_rw [he]
-  exact h
+  simpa only [div_eq_mul_inv] using h
 
 theorem real_charge_smooth (t : ℂ) :
     ContDiff ℝ ∞ (fun e => fixedSource d ha hm s e v w φ t) := by
