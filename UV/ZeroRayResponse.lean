@@ -14,6 +14,7 @@ open private softCovariance_bound from UV.ContinueRelativeVarianceLimit
 
 variable {μ : Measure Depth} [IsProbabilityMeasure μ] {κ α m : ℝ}
 
+omit [IsProbabilityMeasure μ] in
 theorem inverse_L2 (hμ : ∀ N : ℕ, Integrable (fun r : Depth => ((r : ℝ)⁻¹) ^ N) μ)
     (N : ℕ) : MemLp (fun r : Depth => ((r : ℝ)⁻¹) ^ N) 2 μ := by
   apply (memLp_two_iff_integrable_sq (hμ N).aestronglyMeasurable).mpr

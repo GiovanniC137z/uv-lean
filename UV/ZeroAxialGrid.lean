@@ -17,17 +17,17 @@ def flipAxis (i : Fin 4) : Motion := (ℝ ∙ (osAxis i).val)ᗮ.reflection
 theorem flip_coordinate (i j : Fin 4) (x : OSFourSpace) :
     flipAxis i x j = if i = j then -(x j) else x j := by
   rw [flipAxis, Submodule.reflection_orthogonal_apply, Submodule.reflection_singleton_apply,
-    (osAxis i).property, one_pow, div_one, two_smul]
+    (osAxis i).property, RCLike.ofReal_one, one_pow, div_one, two_smul]
   by_cases h : i = j
   · subst j
     simp [osAxis, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
-  · simp [osAxis, h, Ne.symm h, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
+  · simp [osAxis, h, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
 
 theorem flip_other {i j : Fin 4} (h : i ≠ j) :
     flipAxis i (osAxis j).val = (osAxis j).val := by
   apply Submodule.reflection_mem_subspace_eq_self
   apply Submodule.mem_orthogonal_singleton_iff_inner_right.mpr
-  simp [osAxis, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, h, Ne.symm h]
+  simp [osAxis, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, h]
 
 def flipMode (i : Fin 4) : TorusMode ≃ TorusMode :=
   let f := fun (k : TorusMode) j => if i = j then -(k j) else k j
@@ -51,7 +51,7 @@ theorem swap_coordinate (i j a : Fin 4) :
   ext b
   rw [swapAxis, LinearIsometryEquiv.piLpCongrLeft_apply]
   change (osAxis a).val ((Equiv.swap i j).symm b) = _
-  simp only [osAxis, EuclideanSpace.single_apply, Equiv.symm_apply_eq, Equiv.eq_symm_apply]
+  simp only [osAxis, EuclideanSpace.single_apply, Equiv.symm_apply_eq]
 
 def swapMode (i j : Fin 4) : TorusMode ≃ TorusMode :=
   let f := fun (k : TorusMode) a => k (Equiv.swap i j a)
@@ -74,7 +74,7 @@ theorem locked_axis {u : ConeUnitDirection} {i : Fin 4}
   apply Subtype.ext
   change heatSectorCoordinates u.val = (osAxis i).val
   have hinner : ⟪heatSectorCoordinates u.val, (osAxis i).val⟫ = 1 := by
-    simp [osAxis, EuclideanSpace.inner_single_right, h, real_inner_self_eq_norm_sq, u.property]
+    rw [osAxis, EuclideanSpace.inner_single_right, h, real_inner_self_eq_norm_sq, u.property, one_pow]
   apply sub_eq_zero.mp
   apply norm_eq_zero.mp
   have hsq : ‖heatSectorCoordinates u.val - (osAxis i).val‖ ^ 2 = 0 := by

@@ -147,12 +147,12 @@ theorem rayBox_bound {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
   have hnorm : |∑' k, f k| ≤ _ := (show |∑' k, f k| ≤ ∑' k, ‖f k‖ by
     rw [← Real.norm_eq_abs]; exact norm_tsum_le_tsum_norm hsum).trans hbd
   have hq := div_le_div_of_nonneg_right hnorm (by positivity : 0 ≤ (2 * π / R⁻¹) ^ 4)
-  rw [mul_div_assoc] at hq
-  have hfinal := hq.trans (mul_le_mul_of_nonneg_left hvol (by positivity))
+  rw [mul_div_assoc (A * ((r : ℝ)⁻¹) ^ N) (∑' k, normalPacketWeight (boxMomentum R⁻¹ k))] at hq
+  have hfinal := hq.trans (mul_le_mul_of_nonneg_left hvol (by positivity : 0 ≤ A * ((r : ℝ)⁻¹) ^ N))
   change |z ^ 2 * (exp (-(2 * (r : ℝ) * ‖p‖)) * ((∑' k, f k) / (2 * π / R⁻¹) ^ 4))| ≤ _
   rw [abs_mul, abs_mul, abs_div, abs_of_nonneg (sq_nonneg _), abs_of_pos (exp_pos _),
     abs_of_pos (by positivity : 0 < (2 * π / R⁻¹) ^ 4)]
   exact (mul_le_mul_of_nonneg_left
-    ((mul_le_of_le_one_left (by positivity) hed).trans hfinal) (sq_nonneg z)).trans_eq (by ring)
+    ((mul_le_of_le_one_left (by positivity : 0 ≤ |∑' k, f k| / (2 * π / R⁻¹) ^ 4) hed).trans hfinal) (sq_nonneg z)).trans_eq (by ring)
 
 end UV.RelativeSoft

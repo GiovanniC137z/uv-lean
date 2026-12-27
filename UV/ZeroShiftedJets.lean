@@ -36,15 +36,14 @@ theorem shifted_product (a b c d A B C D : ℝ) :
   have h (x : ℝ) :
       deriv (fun y => linearSlots A B C D x y + (1/2:ℝ) * linearSlots a b c d x y ^ 2) 0 =
         C + D * x + (a + b * x) * (c + d * x) := by
-    rw [((second_slot A B C D x).add
-      (((second_slot a b c d x).pow 2).const_mul (1/2:ℝ))).deriv]
-    simp only [linearSlots, mul_zero, add_zero, Nat.cast_ofNat, Nat.reduceSub, pow_one]
-    ring
+    refine ((second_slot A B C D x).add
+      (((second_slot a b c d x).pow 2).const_mul (1/2:ℝ))).deriv.trans ?_
+    norm_num [linearSlots] <;> ring
   unfold extractSlots
   simp_rw [h]
   have g (u v : ℝ) : HasDerivAt (fun x => u + v * x) v 0 := by
     simpa using (((hasDerivAt_id' (0 : ℝ)).const_mul v).const_add u)
-  rw [((g C D).add ((g a b).mul (g c d))).deriv]
+  refine ((g C D).add ((g a b).mul (g c d))).deriv.trans ?_
   ring
 
 /-- Two free probe labels in the Taylor tensor of order n give n(n-1)
@@ -60,13 +59,13 @@ theorem probe_weights : probeWeight 2 = 1 ∧ probeWeight 4 = 1/2 := by
 quartic tensor with both probes inserted. U and W are the two linear
 Fourier factors after a single insertion on each quadratic tensor. -/
 def shiftedFourth (V k P T U W : ℝ) : ℝ :=
-  let Q := linearSlots (V / 2 * P) (V * k * U) (V * k * W) (V * probeWeight 2 * k)
+  let Q := linearSlots (V / 2 * P) (V * U) (V * W) (V * probeWeight 2 * k)
   let H := linearSlots 0 0 0 (V * probeWeight 4 * T)
   extractSlots (fun x y => H x y + (1/2:ℝ) * Q x y ^ 2)
 
 theorem shifted_fourth (V k P T U W : ℝ) :
     shiftedFourth V k P T U W =
-      V / 2 * T + V / 2 * P * (V * k) + (V * k) ^ 2 * (U * W) := by
+      V / 2 * T + V / 2 * P * (V * k) + V ^ 2 * (U * W) := by
   unfold shiftedFourth
   rw [shifted_product, probe_weights.1, probe_weights.2]
   ring
@@ -83,7 +82,7 @@ theorem slot_decomposition (V k P T U W : ℝ) :
   ring
 
 theorem conditional_contraction {V : ℝ} (hV : 0 < V) (c k P T : ℝ) :
-    c ^ 2 / V * pairRead (shiftedFourth V k) P T (c / V) =
+    c ^ 2 / V * pairRead (shiftedFourth V k) P T (k ^ 2 * c / V) =
       c ^ 2 * (T/2) + c ^ 3 * k ^ 2 + V/2 * P * (c ^ 2 * k) := by
   simp only [pairRead, shifted_fourth]
   field_simp

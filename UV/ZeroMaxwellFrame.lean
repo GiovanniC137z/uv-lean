@@ -61,7 +61,9 @@ theorem maxwell_frame_orthogonal {p : OSFourSpace} (hp : p ≠ 0) (i j : Fin 3) 
   have hn := norm_ne_zero_iff.mpr hp
   simp only [maxwell_frame_value hp, real_inner_smul_left, real_inner_smul_right,
     twist_transverse, twist_gram, mul_zero, true_and]
-  split <;> field_simp
+  split
+  · field_simp
+  · simp
 
 /-- Test the sum on arbitrary vectors, including longitudinal components. -/
 theorem maxwell_resolution {p : OSFourSpace} (hp : p ≠ 0) (u v : OSFourSpace) :
@@ -73,6 +75,6 @@ theorem maxwell_resolution {p : OSFourSpace} (hp : p ≠ 0) (u v : OSFourSpace) 
     _ = ‖p‖⁻¹ ^ 2 * ∑ i, ⟪u, twist p i⟫ * ⟪v, twist p i⟫ := by
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring
-    _ = _ := by rw [twist_resolution]; field_simp; ring
+    _ = _ := by rw [twist_resolution]; field_simp
 
 end UV.MarkedRay

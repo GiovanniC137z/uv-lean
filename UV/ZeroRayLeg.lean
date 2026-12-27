@@ -19,12 +19,14 @@ theorem leg_diff {m : ℝ} (hm : 0 < m) (k v : OSFourSpace) :
   have h : Differentiable ℝ (freeDiracPropagator m) := by
     unfold freeDiracPropagator
     simp_rw [hn]
-    apply Differentiable.smul
-    · apply Differentiable.inv
-      · fun_prop
-      · intro x
-        exact Complex.ofReal_ne_zero.mpr (by positivity)
-    · exact compressedCliffordVertex.differentiable.neg.add differentiable_const
+    have hc : Differentiable ℝ (fun k : OSFourSpace => ((‖k‖ ^ 2 + m ^ 2 : ℝ) : ℂ)) := by
+      fun_prop
+    have hnz (x : OSFourSpace) : ((‖x‖ ^ 2 + m ^ 2 : ℝ) : ℂ) ≠ 0 :=
+      Complex.ofReal_ne_zero.mpr (by positivity)
+    have hv : Differentiable ℝ (fun k : OSFourSpace =>
+        -compressedCliffordVertex k + (m : ℂ) • (1 : DiracMatrix)) :=
+      compressedCliffordVertex.differentiable.neg.add differentiable_const
+    exact (hc.inv hnz).smul hv
   unfold leg
   simp_rw [relative_chord_free_leg hm]
   exact h.comp (by fun_prop : Differentiable ℝ (fun t : ℝ => k + t • v))
