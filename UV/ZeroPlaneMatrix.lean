@@ -14,17 +14,16 @@ namespace UV.CellSpectrum
 set_option maxHeartbeats 1500000
 
 variable (D : ChordFrame)
-local notation "M" => NormalReciprocalLattice D.reciprocal
 
-def momentum : TorusMode ≃ M := by
-  let f : TorusMode → M := fun k => ⟨D.mom k,(D.mem_reciprocal _).2 ⟨k,rfl⟩⟩
+def momentum : TorusMode ≃ (NormalReciprocalLattice D.reciprocal) := by
+  let f : TorusMode → (NormalReciprocalLattice D.reciprocal) := fun k => ⟨D.mom k,(D.mem_reciprocal _).2 ⟨k,rfl⟩⟩
   exact Equiv.ofBijective f ⟨fun _ _ h => D.mom_inj (congrArg Subtype.val h), fun q => by
     obtain ⟨k,h⟩ := (D.mem_reciprocal _).mp q.property
     exact ⟨k,Subtype.ext h⟩⟩
 
 theorem momentum_value (k : TorusMode) : (momentum D k : OSFourSpace) = D.mom k := rfl
 
-theorem inverse_momentum (k : M) : D.mom ((momentum D).symm k) = k :=
+theorem inverse_momentum (k : (NormalReciprocalLattice D.reciprocal)) : D.mom ((momentum D).symm k) = k :=
   congrArg Subtype.val ((momentum D).apply_symm_apply k)
 
 theorem cell_basis_wave (k : TorusMode) :
@@ -33,7 +32,7 @@ theorem cell_basis_wave (k : TorusMode) :
   rw [basis_vector]
   exact cellMode_coe _ _
 
-theorem sum_wave (s : Finset M) (c : M → ℂ) :
+theorem sum_wave (s : Finset (NormalReciprocalLattice D.reciprocal)) (c : (NormalReciprocalLattice D.reciprocal) → ℂ) :
     ∀ᵐ x ∂cellVolume D.basis,
       (∑ q ∈ s, c q • cellBasis D ((momentum D).symm q) : Cell D) x =
       ∑ q ∈ s, c q * normalizedWave D.basis q x := by
@@ -50,10 +49,10 @@ theorem sum_wave (s : Finset M) (c : M → ℂ) :
     rw [he,Pi.add_apply,hs,Pi.smul_apply,hc,inverse_momentum,hx,smul_eq_mul]
 
 variable {I : Type} [Fintype I] {σ : ℝ} (hs : 0 < σ) (F : UV.BoundedHop.Field)
-  (u : I → UnitVector OSFourSpace) (p : I → M) (a : I → ℂ) (h : PlaneField F u p a)
+  (u : I → UnitVector OSFourSpace) (p : I → (NormalReciprocalLattice D.reciprocal)) (a : I → ℂ) (h : PlaneField F u p a)
 
-def outputs (k : TorusMode) (n : ℕ) :=
-  Finset.univ.image (frequency p (momentum D k) : (Fin n → I) → M)
+def outputs (k : TorusMode) (n : ℕ) : Finset (NormalReciprocalLattice D.reciprocal) :=
+  Finset.univ.image (frequency p (momentum D k) : (Fin n → I) → (NormalReciprocalLattice D.reciprocal))
 
 include h in
 theorem marked_expansion (n : ℕ) (k : TorusMode) (i j : Fin 4) :
@@ -81,7 +80,7 @@ theorem marked_matrix (n : ℕ) (l k : TorusMode) (i j : Fin 4) :
     ⟪spinBasis D 4 (i,l),jetOp D.basis hs F n 0 (spinBasis D 4 (j,k))⟫ =
       hop σ u p a n (momentum D l) (momentum D k) i j := by
   rw [marked_pair,marked_expansion D hs F u p a h,inner_sum]
-  have he (q : M) : ⟪cellBasis D l,cellBasis D ((momentum D).symm q)⟫ =
+  have he (q : (NormalReciprocalLattice D.reciprocal)) : ⟪cellBasis D l,cellBasis D ((momentum D).symm q)⟫ =
       if momentum D l = q then 1 else 0 := by
     rw [orthonormal_iff_ite.mp (cellBasis D).orthonormal]
     simp [Equiv.eq_symm_apply]
