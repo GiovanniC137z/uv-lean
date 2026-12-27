@@ -34,12 +34,12 @@ theorem spectral_rows {I H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ
   have hP (x i) : ⟪b i,P x⟫ = (w i : ℂ)⁻¹ * ⟪b i,x⟫ := by
     simp [P,read_rows,p,inner_smul_left]
   have hQ (x i) : ⟪b i,Q x⟫ = (w i : ℂ) * ⟪b i,T x⟫ := by
-    simp [Q,read_rows,q,inner_smul_left,ContinuousLinearMap.adjoint_inner_left]
+    simp only [Q,read_rows,q,inner_smul_left,Complex.conj_ofReal,ContinuousLinearMap.adjoint_inner_left]
   refine ⟨P,Q,rows_square b p hp,rows_square b q hq,hP,hQ,?_⟩
   apply ContinuousLinearMap.ext
   intro x
   apply b.repr.injective
-  ext i : 1
+  ext i
   rw [b.repr_apply_apply,b.repr_apply_apply,ContinuousLinearMap.comp_apply,hP,hQ,
     inv_mul_cancel_left₀ (Complex.ofReal_ne_zero.mpr (hw i).ne')]
 
