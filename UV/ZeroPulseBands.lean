@@ -31,8 +31,10 @@ theorem band_entry (i j : Fin 4) :
   have h : phase q x * fourierMark 1 σ 0 A x q i j =
       L.toContinuousLinearMap (∫ z, ((c:ℂ)/2) •
         (singleLeg u p q x σ z + singleLeg u (-p) q x σ z)) := by
-    rw [L.toContinuousLinearMap.integral_comp_comm
-      (((leg_integrable hs u p q x).add (leg_integrable hs u (-p) q x)).smul _),
+    have hi : Integrable (fun z => ((c:ℂ)/2) •
+        (singleLeg u p q x σ z + singleLeg u (-p) q x σ z)) :=
+      ((leg_integrable hs u p q x).add (leg_integrable hs u (-p) q x)).smul ((c:ℂ)/2)
+    rw [←L.toContinuousLinearMap.integral_comp_comm hi,
       fourierMark,←integral_const_mul]
     apply integral_congr_ae
     filter_upwards with z

@@ -69,7 +69,7 @@ theorem open_exclusion (hi : Integrable (scalePower 15) P)
       ∀ n, openSample D hL θ s e hm A P n = UV.ContinueRelativeSpectralMoment.coefficient ρ (A.w n) :=
   no_positive_line P hm (free_mass hm _ _) (spin_skew D hL θ s e)
     (spin_meas D hL θ s e) A.w A.pos A.top (fun n => spinTrial D hL (A.k n))
-    (fun n => trial_unit D hL _) (fun n => trial_eigen D hL θ hm _ (A.atRest n))
+    (fun n => trial_unit D hL (A.k n)) (fun n => trial_eigen D hL θ hm _ (A.atRest n))
     (hi.const_mul (fourthCost D s e L m))
     (fun n y => trial_cost D hL θ s e hm y _ (A.pos n) (A.atRest n))
     (free_injective hm _ _) 0 hn

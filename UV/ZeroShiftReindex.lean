@@ -26,7 +26,6 @@ theorem diagonal_entry (k : TorusMode) (i j : Fin 4) :
   rw [spin_basis_vector D (i,k),inject_inner,L2.inner_def]
   apply integral_congr_ae
   filter_upwards [cell_basis_wave D k, shifted_column D a hs.1 e ha k i j] with x hx hy
-  dsimp only
   rw [hx,hy,RCLike.inner_apply,normalizedWave,Complex.real_smul,
     Complex.ofReal_pow,map_mul,Complex.conj_ofReal]
   have h : phase (D.mom k) x * conj (phase (D.mom k) x) = 1 := by

@@ -66,7 +66,7 @@ theorem pulse_mark_zero {ν : Measure V} (hu : ⟪D.mom k,u.val⟫ = 0) (hk : 0 
   let b := rescaled D L s r (pulse D k u 1)
   have hf := (fourier_deriv b 0 0 x q 0 0).add (fourier_deriv b 0 0 x q 0 2)
   by_contra hn
-  have ha := ht.eventually (hf.eventually_ne hn)
+  have ha := ht.eventually (hf.eventually_ne (c:=entryPair 0 (sqrt r.val) 0 b.A x q) hn)
   obtain ⟨n,hne⟩ := ha.exists
   apply hne
   have hy := hx n
