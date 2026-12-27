@@ -32,12 +32,12 @@ theorem component (K : SlabKernel.Bounded (OSFourSpace × Fin n))
   apply integral_congr_ae
   filter_upwards [project_coe D (SlabKernel.row (fiberLaw D n) K (x,i)) j,
     at_spin D (SlabKernel.row_coe (fiberLaw D n) K (x,i)) j] with y hy hr
-  simp [hy,hr,h,RCLike.inner_apply,mul_assoc,mul_comm,mul_left_comm]
+  simp [hy,hr,h,RCLike.inner_apply,mul_assoc,mul_comm]
 
 theorem norm_fiber (F : Fiber D n) :
     ‖F‖ ≤ ∑ i, ‖project D F i‖ := by
   have he : ‖F‖ ^ 2 = ∑ i, ‖project D F i‖ ^ 2 := by
-    rw [← inner_self_eq_norm_sq (𝕜 := ℂ) F, fiber_inner, Complex.re_sum]
+    rw [← inner_self_eq_norm_sq (𝕜 := ℂ) F, fiber_inner, map_sum]
     exact Finset.sum_congr rfl fun _ _ => inner_self_eq_norm_sq (𝕜 := ℂ) _
   apply le_of_sq_le_sq _ (by positivity)
   rw [he,pow_two,Finset.sum_mul]
@@ -72,7 +72,7 @@ theorem same_component (ha : Continuous A) (u : Bool) (i j : Fin 2) (f : Cell D)
 theorem full_column_sum (ha : ContDiff ℝ ∞ A) (hp : LatticePeriodic D.basis A) :
     Summable (fun k => ‖fullHop D.basis hs e ha.continuous (spinBasis D 4 k)‖) := by
   classical
-  refine (summable_prod_of_nonneg (fun _ => norm_nonneg _)).mpr ⟨?_,summable_fintype _⟩
+  refine (summable_prod_of_nonneg (fun _ => norm_nonneg _)).mpr ⟨?_,summable_of_finite_support (Set.toFinite _)⟩
   intro j
   have h := summable_sum (s := Finset.univ)
     (fun i _ => summable_hop D hs e i j ha hp)

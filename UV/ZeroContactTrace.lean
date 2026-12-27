@@ -87,7 +87,7 @@ theorem fourth_vertex {n : ℕ} (hn : 4 ≤ n) (z : ℝ) :
             ∑' k : TorusMode, (rawWord m (softDepthWidth κ α r) u p (boxMomentum R⁻¹ k) w).re).sum := by
   let f := fun k w => (rawWord m (softDepthWidth κ α r) u p (boxMomentum R⁻¹ k) w).re
   have hs (a : Fin 4) := sum_words f (orderedMarkedPartitions (a.val+1))
-    (fun w hw => (raw_summable hκ hα hm hR r u p hp hw).re)
+    (fun w hw => (Complex.reCLM.hasSum (raw_summable hκ hα hm hR r u p hp hw).hasSum).summable)
   have hσ : 0 < softDepthWidth κ α r := sqrt_pos.mpr (softDepthWidthSq_pos hκ r)
   unfold fourthVertex
   simp_rw [physical_marked_log hn hσ m u p hp]

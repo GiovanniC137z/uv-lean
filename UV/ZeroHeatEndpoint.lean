@@ -53,10 +53,10 @@ theorem entry_budget (n : ℕ) (e : ℝ) (x y : V) (i j : Fin 4) :
   have hc := lift_cost_pos σ n
   have hg := hsu.mul_left (F.M^n * liftCost σ n)
   have h := hg.of_nonneg_of_le (fun _ => norm_nonneg _)
-    (fun w => mark_estimate hs F.hm F.hb n e x ((w:V)+(y-x)) i j)
+    (fun w : NormalReciprocalLattice b => mark_estimate hs F.hm F.hb n e x ((w:V)+(y-x)) i j)
   refine ⟨h.of_norm.hasSum, (norm_tsum_le_tsum_norm h).trans ?_⟩
-  apply (h.tsum_le_tsum (fun w => mark_estimate hs F.hm F.hb n e x ((w:V)+(y-x)) i j) hg).trans
-  rw [tsum_mul_left,cost,← mul_assoc]
+  apply (h.tsum_le_tsum (fun w : NormalReciprocalLattice b => mark_estimate hs F.hm F.hb n e x ((w:V)+(y-x)) i j) hg).trans
+  rw [tsum_mul_left,cost,← mul_assoc (F.M^n) (liftCost σ n) (liftSum b hs)]
   exact mul_le_mul_of_nonneg_left hb (by positivity)
 
 include hs in
@@ -76,7 +76,7 @@ theorem entry_error (n : ℕ) (e h : ℝ) (x y : V) (i j : Fin 4) :
   rw [← H.tsum_eq]
   change ‖∑' w, g w‖ ≤ _
   refine (norm_tsum_le_tsum_norm H.summable.norm).trans ((H.summable.norm.tsum_le_tsum
-    (fun w => mark_error hs F.hm F.hb n e h x ((w:V)+(y-x)) i j) up).trans ?_)
+    (fun w : NormalReciprocalLattice b => mark_error hs F.hm F.hb n e h x ((w:V)+(y-x)) i j) up).trans ?_)
   rw [tsum_mul_left,tsum_mul_left]
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb
     (show 0 ≤ F.M^(n+2) * liftCost σ (n+2) by positivity))
@@ -97,20 +97,25 @@ theorem mark_continuous (n : ℕ) (σ e : ℝ) (i j : Fin 4) :
   unfold density wilsonHeatWindow
   fun_prop
 
-theorem entry_measurable (n : ℕ) (σ e : ℝ) (i j : Fin 4) :
+include hs in
+theorem entry_measurable (n : ℕ) (e : ℝ) (i j : Fin 4) :
     Measurable (fun p : V × V => entry b F n σ e p.1 p.2 i j) := by
-  unfold entry
-  apply Measurable.tsum
-  intro w
-  have hv : Continuous (fun p : V × V => (w:V)+(p.2-p.1)) := by fun_prop
-  exact ((mark_continuous F n σ e i j).comp (continuous_fst.prodMk hv)).measurable
+  let f := fun (w : NormalReciprocalLattice b) (p : V × V) =>
+    marked n σ e F.A p.1 ((w:V)+(p.2-p.1)) i j
+  have hm (w) : Continuous (f w) := by
+    have hv : Continuous (fun p : V × V => (w:V)+(p.2-p.1)) := by fun_prop
+    exact (mark_continuous F n σ e i j).comp (continuous_fst.prodMk hv)
+  refine measurable_of_tendsto_metrizable'
+    (f:=fun s : Finset (NormalReciprocalLattice b) => fun p => ∑ w ∈ s, f w p) atTop ?_ ?_
+  · exact fun s => Finset.measurable_sum s fun w _ => (hm w).measurable
+  · exact tendsto_pi_nhds.mpr fun p => (entry_budget b hs F n e p.1 p.2 i j).1
 
 def kernel (n : ℕ) (e : ℝ) : SlabKernel.Bounded SpinPoint where
   val x y := entry b F n σ e x.1 y.1 x.2 y.2
   measurable := by
     let f := fun p : (V × V) × (Fin 4 × Fin 4) => entry b F n σ e p.1.1 p.1.2 p.2.1 p.2.2
     have h : Measurable f := measurable_from_prod_countable_left (f := f) (fun ij =>
-      entry_measurable b F n σ e ij.1 ij.2)
+      entry_measurable b hs F n e ij.1 ij.2)
     let g := fun p : SpinPoint × SpinPoint => ((p.1.1,p.2.1),(p.1.2,p.2.2))
     have hg : Measurable g := (measurable_fst.fst.prodMk measurable_snd.fst).prodMk
       (measurable_fst.snd.prodMk measurable_snd.snd)

@@ -55,7 +55,7 @@ def sourceProper (μ : Measure Depth) (N : ℕ) (κ α m z R : ℝ) (t : ℝ) :=
 
 theorem inverse_fourth_formula (c b d : ℝ) :
     -inverseFourth c b d = d / c ^ 2 - b ^ 2 / c ^ 3 := by
-  simp only [inverseFourth, div_eq_mul_inv, inv_pow]
+  simp only [inverseFourth, div_eq_mul_inv]
   ring
 
 theorem external_line (t : ℝ) :
