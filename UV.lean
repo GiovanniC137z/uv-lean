@@ -2666,3 +2666,5 @@ import UV.ZeroSectionMeas
 import UV.ZeroSectionMean
 import UV.ZeroWindowLimit
 import UV.ZeroWindowDet
+import UV.ZeroWindowSource
+import UV.ZeroHarmonics

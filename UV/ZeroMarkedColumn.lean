@@ -24,10 +24,10 @@ include hs in
 theorem marked_integrable (x q : V) :
     Integrable (fun z => phase q z * marked n σ t F.A x z i j) := by
   apply ((relative_chord_lift_mass (wider hs)).1.const_mul (F.M^n * liftCost σ n)).mono'
-  · refine Continuous.aestronglyMeasurable ?_
-    apply (by unfold phase; fun_prop : Continuous (phase q)).mul
-    exact (mark_continuous F n σ t i j).comp (show Continuous (fun z : V => (x,z)) from
-      continuous_const.prodMk continuous_id)
+  · have hp : Continuous (phase q) := by unfold phase; fun_prop
+    have hg : Continuous (fun z : V => (x,z)) := continuous_const.prodMk continuous_id
+    have hc := Continuous.comp (mark_continuous F n σ t i j) hg
+    exact (hp.mul hc).aestronglyMeasurable
   · apply ae_of_all
     intro z
     rw [norm_mul,phase_norm,one_mul]
