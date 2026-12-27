@@ -32,7 +32,8 @@ theorem charge_product {f g : ℝ → ℂ} (hf : ContDiff ℝ ∞ f)
     response (fun t => f t*g t) n =
       ∑ i ∈ Finset.range (n+1), response f i * response g (n-i) := by
   rw [matches_mul (matches_realJet hf n) (matches_realJet hg n),coeff_mul,
-    Finset.Nat.sum_antidiagonal_eq_sum_range_succ]
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ (f:=fun i j =>
+      (realJet f n).coeff i * (realJet g n).coeff j)]
   apply Finset.sum_congr rfl
   intro i hi
   rw [(matches_realJet hf n).2 _ (Nat.le_of_lt_succ (Finset.mem_range.mp hi)),

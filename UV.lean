@@ -2671,3 +2671,6 @@ import UV.ZeroHarmonics
 import UV.ZeroWindowEntry
 import UV.ZeroNormalize
 import UV.ZeroMaxwellWick
+import UV.ZeroWickWords
+import UV.ZeroWickPolynomial
+import UV.ZeroElectricDivision
