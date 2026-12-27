@@ -21,7 +21,7 @@ variable {Ω H : Type} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProduct
   {Y : Ω → H →L[ℂ] H} (hs : ∀ y, skewReal (Y y)) (h : StronglyMeasurable Y)
   (w : ℕ → ℝ) (hw : ∀ n, 0 < w n) (ht : Tendsto w atTop atTop)
   (f : ℕ → H) (hf : ∀ n, ‖f n‖ = 1)
-  (he : ∀ n, R (f n) = kernel (w n) m • f n)
+  (he : ∀ n, R (f n) = UV.ContinueRelativeSpectralMoment.kernel (w n) m • f n)
   {B : Ω → ℝ} (hb : Integrable B P) (hg : ∀ n y, w n ^ 4 * ‖Y y (R (f n))‖ ≤ B y)
 
 omit [CompleteSpace H] in
@@ -34,7 +34,7 @@ include hm hR hs h hw ht hf he hb hg
 
 theorem line_asymptotic :
     Tendsto (fun n => (((w n)^3 : ℝ) : ℂ) *
-      (diagonal P R Y (f n) - kernel (w n) m)) atTop (𝓝 0) := by
+      (diagonal P R Y (f n) - UV.ContinueRelativeSpectralMoment.kernel (w n) m)) atTop (𝓝 0) := by
   let C := (∫ y, B y ∂P) / m
   have hu : Tendsto (fun n => C * (w n)⁻¹) atTop (𝓝 0) := by
     simpa using (tendsto_inv_atTop_zero.comp ht).const_mul C
@@ -48,13 +48,13 @@ theorem line_asymptotic :
 
 theorem no_positive_line (inj : Function.Injective R)
     (k : ℕ) (hn : ¬ ∀ᵐ y ∂P, Y y (R (f k)) = 0) :
-    ¬ ∃ ρ : Measure ℝ, (∀ n, Integrable (kernel (w n)) ρ) ∧
-      ∀ n, diagonal P R Y (f n) = coefficient ρ (w n) := by
+    ¬ ∃ ρ : Measure ℝ, (∀ n, Integrable (UV.ContinueRelativeSpectralMoment.kernel (w n)) ρ) ∧
+      ∀ n, diagonal P R Y (f n) = UV.ContinueRelativeSpectralMoment.coefficient ρ (w n) := by
   rintro ⟨ρ,hi,rep⟩
   have ha := line_asymptotic P hm hR hs h w hw ht f hf he hb hg
   simp_rw [rep] at ha
   have hr := measure_eq_dirac_of_resolvent_error hw ht hi ha
   apply diagonal_strict P hm hR hs h inj _ (he k) hn
-  rw [rep,hr,coefficient,integral_dirac,eigen_diagonal R _ (hf k) _ (he k)]
+  rw [rep,hr,UV.ContinueRelativeSpectralMoment.coefficient,integral_dirac,eigen_diagonal R _ (hf k) _ (he k)]
 
 end UV.RelativeSpectrum

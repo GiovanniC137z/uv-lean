@@ -30,7 +30,8 @@ theorem measured_center {waveNum : ℝ} (F : Standing D waveNum) :
     measured D μ κ m s e F - (waveNum^2)⁻¹ =
       average D μ κ m s e (centeredSquare F) / partition D μ κ m s e -
         (average D μ κ m s e (reading F) / partition D μ κ m s e)^2 := by
-  have hi := observable_integrable D μ hμ hκ hm s e (reading_square F).1 id measurable_id
+  have hi : Integrable (fun y : DepthPoint × Sample => reading F y.2 ^ 2 * gibbs D κ m s e y)
+      (μ.prod (commonGaussian 4)) := observable_integrable D μ hμ hκ hm s e (reading_square F).1 id measurable_id
   have hj := gibbs_integrable D μ hμ hκ hm s e
   have hp := partition_pos D μ hμ hκ hm s e
   have he : average D μ κ m s e (centeredSquare F) =

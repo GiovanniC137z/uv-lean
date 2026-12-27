@@ -33,7 +33,7 @@ theorem cap_integrable {K A : ℝ} (hK : 0 ≤ K) (hA : 0 < A) :
   unfold tipCap
   rw [Real.norm_of_nonneg (by positivity)]
   exact (mul_le_of_le_one_right (by positivity)
-    (exp_le_one_iff.mpr (by have : 0 ≤ A / r^3 := by positivity; rw [neg_div]; linarith))).trans
+    (exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hA.le) (by positivity)))).trans
     (mul_le_of_le_one_right hK (pow_le_one₀ h.le hr.2))
 
 theorem strict_rapid (μ : Measure DepthPoint) [IsFiniteMeasure μ]
@@ -59,7 +59,7 @@ theorem strict_rapid (μ : Measure DepthPoint) [IsFiniteMeasure μ]
       (integrableOn_iff_comap_subtypeVal measurableSet_Ioc).mp hi
   have hb : IntegrableOn F Sᶜ μ := by
     apply (integrable_const (μ:=μ.restrict Sᶜ) (exp (C/δ^2)*(δ⁻¹)^n)).mono'
-      (by unfold F; fun_prop)
+      (by exact (by unfold F; fun_prop : Measurable F).aestronglyMeasurable)
     have hs : MeasurableSet S := measurableSet_le measurable_subtype_coe measurable_const
     filter_upwards [ae_restrict_mem hs.compl] with r hr
     have hd : δ ≤ r.val := le_of_not_ge (show ¬ r.val ≤ δ from hr)

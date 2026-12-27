@@ -2728,3 +2728,9 @@ import UV.ZeroMaxwellPulse
 import UV.ZeroAxisSpin
 import UV.ZeroTiltedMaxwell
 import UV.ZeroStrictDepth
+import UV.ZeroSpinShift
+import UV.ZeroSpinTail
+import UV.ZeroSpinField
+import UV.ZeroSpinCost
+import UV.ZeroSpinMoment
+import UV.ZeroTransverseContact

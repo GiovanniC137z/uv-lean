@@ -44,6 +44,7 @@ theorem density_positive (y : Draw) :
     0 < relativeDensity D μ κ m s e y :=
   div_pos (gibbs_real D hκ hm s e y.1 y.2).1 (partition_pos D μ hμ hκ hm s e)
 
+omit [IsProbabilityMeasure μ] in
 theorem density_integrable :
     Integrable (relativeDensity D μ κ m s e) (μ.prod (commonGaussian 4)) :=
   (gibbs_integrable D μ hμ hκ hm s e).div_const _
@@ -75,7 +76,7 @@ theorem tilted_moment (n : ℕ) :
         (scalePower_meas n).aestronglyMeasurable)
     apply ae_of_all
     intro y
-    rw [Real.norm_of_nonneg (mul_pos (density_positive D μ hμ hκ hm s e y)
+    rw [Pi.mul_apply,Real.norm_of_nonneg (mul_pos (density_positive D μ hμ hκ hm s e y)
       (scalePower_pos n y)).le,pow_zero,mul_one,relativeDensity,div_mul_eq_mul_div]
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
       ((le_abs_self _).trans (h y.1 y.2)) (scalePower_pos n y).le) hz.le

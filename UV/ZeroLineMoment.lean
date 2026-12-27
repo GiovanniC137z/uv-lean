@@ -50,7 +50,8 @@ theorem diagonal_error (f : H) (hf : ‖f‖ = 1) (t : ℝ) (ht : 0 ≤ t)
     ((line_square P hm hR hs h f).integrable (by norm_num)).const_inner (𝕜 := ℂ) f
   have he : diagonal P R Y f - ⟪f,R f⟫ =
       ∫ y, ⟪f,openLine R (Y y) f⟫ - ⟪f,R f⟫ ∂P := by
-    rw [integral_sub hj (integrable_const _),integral_const,probReal_univ,one_smul,diagonal]
+    rw [integral_sub hj (integrable_const _),integral_const,diagonal]
+    simp
   rw [he,←Real.norm_of_nonneg ht,←norm_smul,←integral_smul,div_eq_mul_inv,←integral_mul_const]
   refine norm_integral_le_of_norm_le (hb.mul_const m⁻¹) (ae_of_all _ fun y => ?_)
   rw [norm_smul,Real.norm_of_nonneg ht,←inner_sub_right,←div_eq_mul_inv]

@@ -27,7 +27,7 @@ theorem norm_axis (w : ℝ) : ‖axis w‖ = |w| := by
 theorem rest_unit : ∑ i, ‖restSpin i‖^2 = 1 := by
   simp [Fin.sum_univ_four,restSpin,Complex.norm_real,Real.norm_eq_abs,sq_abs,div_pow,
     Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
-  <;> norm_num
+  norm_num
 
 theorem rest_ne : restSpin ≠ 0 := by
   intro h
@@ -61,7 +61,7 @@ theorem vector_unit : ‖vector d k restSpin‖ = 1 := by
 
 theorem free_rest [CompleteSpace H] {m w : ℝ} (hm : 0 < m) (hp : p k = axis w) :
     free hm d p (vector d k restSpin) =
-      kernel w m • vector d k restSpin :=
+      UV.ContinueRelativeSpectralMoment.kernel w m • vector d k restSpin :=
   free_eigen hm d p k restSpin (rest_denominator hm w) (by rw [hp,rest_symbol])
 
 end UV.RelativeSpectrum

@@ -35,15 +35,15 @@ theorem raw_pulse (hu : ⟪D.mom k,u.val⟫ = 0) (i : Fin 4) :
     calc
       _ = ⟪K.starProjection (osAxis i).val,u.val⟫ := by
         simp only [PiLp.inner_apply,RCLike.inner_apply,conj_trivial,mul_comm]
-      _ = u.val i := by rw [hi]; simp [osAxis]
+      _ = u.val i := by rw [hi]; simp [osAxis,PiLp.inner_apply,EuclideanSpace.single_apply,RCLike.inner_apply]
   have hk : ‖D.mom k‖ ≠ 0 := norm_ne_zero_iff.mpr fun h =>
     k.property (D.mom_inj (h.trans D.zero.symm))
   unfold raw compressedGaussianPhoton
   rw [←he,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro a _
-  simp only [compressedMaxwellWeight,pulse,slot,if_pos rfl,norm_one,K]
-  field_simp
+  simp only [compressedMaxwellWeight,pulse,slot,ite_true,norm_one,K]
+  field_simp <;> ring
 
 theorem pulse_limit (hu : ⟪D.mom k,u.val⟫ = 0) (r : ℝ) :
     Tendsto (fun S => partialPicture D r S (pulse D k u t))
@@ -74,7 +74,7 @@ theorem realize_cosine (hk : 0 < k.val 0) (s r : ℝ) (x : V) :
   ext i
   change s*((exp (-r*‖D.mom k‖)*(sqrt 2*t/2*u.val i)) • realTorusMode k)
     (coverPoint (pull D x)) = (s*t*exp (-r*‖D.mom k‖)*cos ⟪D.mom k,x⟫) * u.val i
-  rw [ContinuousMap.smul_apply,smul_eq_mul, realTorusMode_cover_eq,modeOnCover,h₀,if_pos hk,phase]
+  rw [ContinuousMap.smul_apply,smul_eq_mul, realTorusMode_cover_eq,modeOnCover,h₀,if_pos hk,phase,smul_eq_mul]
   have h := sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
   linear_combination (s*t*exp (-r*‖D.mom k‖)*u.val i*cos ⟪D.mom k,x⟫/2) * h
 
