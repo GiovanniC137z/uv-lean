@@ -4,7 +4,36 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 151 proved named results, 33 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 152 proved named results, 32 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+
+### From the heat-link source to the graph coefficients
+
+The [fixed-width theorem](../paper/current/UV.tex#L7856-L7866) has two distinct conclusions concerning graphs. The [absolute summability proof](../UV/HeatLinkSourceResults.lean) controls every admitted finite bare graph at $a,m>0$. The [coefficient proof](../UV/ZeroHeatAllOrders.lean) identifies the expansion of the actual normalized source on the zero-mode-fixed period-$2\pi$ torus. Its inputs include finite Fourier photon tests and arbitrary finite charged minors tested against spinor $L^2$ vectors. The width stays positive throughout.
+
+For an electric order $\ell$, write $[e^\ell]f=f^{(\ell)}(0)/\ell!$. Take a finite charged set $Q$ with all four spin components. A [bordered determinant](../UV/ZeroHeatBorder.lean) represents the ordinary determinant times a charged inverse minor. Its [polynomial coefficient](../UV/ZeroSpinBox.lean) expands into closed permutations and open chains, including the free vacuum scalar. The [Fourier matrix](../UV/ZeroPlaneMatrix.lean) uses the positive incoming character. The zero-mark case recovers the free spin symbol. At positive order all ordered assignments to a straight link occur, including repeated momenta at one contact.
+
+For a finite real photon set $S$, include both orientations. The [quadratures](../UV/ZeroSignedWick.lean) combine the cosine and sine coefficients of variance $1/2$ with their prescribed normalization. The [pair value](../UV/ZeroSignedField.lean) for unit vectors $u,v$ is
+
+$$
+  \mathbf 1_{p=-q}\,\frac{\langle u,\Pi_p^T v\rangle}{\|p\|^2}\, .
+$$
+
+Each interaction occurrence carries its own $e^{-a\|p\|}$. A [boundary insertion](../UV/ZeroProbeWindow.lean) uses the original Maxwell coordinate. The [Wick evaluation](../UV/ZeroWickWords.lean) sums over positional pairings and gives the same expectation for every valid finite expansion. The [packet proof](../UV/ZeroWickPacket.lean) constructs one from the matrix products, with the source and normalization evaluated on the same field.
+
+Let $W_{Q,S;k,\ell}$ denote this finite sum with $k$ boundary occurrences. The [two convergence theorems](../UV/ZeroGraphWindows.lean) give
+
+$$
+ A_\ell(t)=\sum_{k=0}^\infty\frac{t^k}{k!}
+     \lim_{Q}\lim_{S} W_{Q,S;k,\ell}.
+$$
+
+The limits run over finite subsets ordered by inclusion. The inner one uses the [uniform approximation of the field](../UV/ZeroWindowSource.lean). The outer one uses [integrable bounds independent of the section](../UV/ZeroSectionMean.lean). The [entire series](../UV/ZeroProbeSeries.lean) is in the additional complex photon amplitude $t$. Both Fourier windows disappear. For the vacuum coefficients $B_\ell$ take no charged or photon insertions. With $B_0\ne 0$ the [quotient rule](../UV/ZeroNormalize.lean) gives the normalized coefficient
+
+$$
+ C_\ell(t)=\frac{A_\ell(t)-\sum_{j=0}^{\ell-1} C_j(t) B_{\ell-j}}{B_0}.
+$$
+
+This is a statement at each finite electric order. Convergence of the electric series, uniformity as the width tends to zero, and exchange of differentiation with radial integration require separate arguments.
 
 ### Full heat-link determinant and real charge derivatives
 
@@ -338,7 +367,7 @@ The seven kernel-family displays reuse the earlier scalar measure proofs with th
 
 [Product](../UV/HeatLinkOrdinaryProduct.lean) · [Multiplicity](../UV/HeatLinkChiralPairs.lean) · [Block inverse](../UV/HeatLinkPairedSchur.lean) · [Fredholm identity](../UV/HeatLinkSchurFredholm.lean)
 
-**Two different parameters.** On the period-$2\pi$ Maxwell torus with zero mode fixed, the paired vacuum, charged inverse minors and photon probe share a single random field and a common finite normalization of at least one. For fixed real electric charge the normalized coefficients are entire in the complex photon probe amplitude. They and all their photon-amplitude derivatives are [smooth in real charge](../UV/ZeroSmoothSource.lean). The remaining question for the fixed-width theorem is the identification of its Taylor coefficients with the unrestricted graph expansion.
+**Two different parameters.** On the period-$2\pi$ Maxwell torus with zero mode fixed, the paired vacuum, charged inverse minors and photon probe share a single random field and a common finite normalization of at least one. For fixed real electric charge the normalized coefficients are entire in the complex photon probe amplitude. They and all their photon-amplitude derivatives are [smooth in real charge](../UV/ZeroSmoothSource.lean). For finite Fourier probes, the [coefficient theorem](#from-the-heat-link-source-to-the-graph-coefficients) identifies each electric Taylor coefficient with the corresponding unrestricted graph expansion.
 
 [Partition](../UV/HeatLinkFixedSource.lean) · [Normalized source](../UV/HeatLinkFixedProbes.lean) · [Charge continuity](../UV/HeatLinkChargeContinuity.lean)
 

@@ -45,7 +45,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | verified |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
-| [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
+| [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | verified |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | verified |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
