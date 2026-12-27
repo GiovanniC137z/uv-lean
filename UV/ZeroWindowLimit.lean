@@ -62,7 +62,7 @@ theorem line_limit (x z : V) :
   · rw [Real.norm_eq_abs]
     exact (abs_real_inner_le_norm ..).trans
       (mul_le_mul_of_nonneg_left (((G i).hb _).trans (hb i)) (norm_nonneg _))
-  · exact tendsto_const_nhds.inner ℝ (h _)
+  · exact tendsto_const_nhds.inner (h _)
 
 variable (b : NormalReciprocalBasis) {σ : ℝ} (hs : 0 < σ)
 

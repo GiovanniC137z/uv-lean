@@ -2668,3 +2668,5 @@ import UV.ZeroWindowLimit
 import UV.ZeroWindowDet
 import UV.ZeroWindowSource
 import UV.ZeroHarmonics
+import UV.ZeroWindowEntry
+import UV.ZeroNormalize

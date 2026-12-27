@@ -39,7 +39,8 @@ theorem section_mean_limit {J : Type} {L : Filter J} [L.IsCountablyGenerated]
       ((cut_meas ha s m v w (q j) e).comp (hr j)).aestronglyMeasurable.mul
         (photon_moment_integrable φ k t).aestronglyMeasurable) l 0
     simp only [response,div_mul_eq_mul_div]
-    exact hg.div_const _
+    simp only [div_eq_mul_inv]
+    exact hg.mul aestronglyMeasurable_const
   obtain ⟨C,hc,hb⟩ := cut_common_rate ha s m v w l
   unfold sectionMean
   apply tendsto_integral_filter_of_dominated_convergence
@@ -47,6 +48,7 @@ theorem section_mean_limit {J : Type} {L : Filter J} [L.IsCountablyGenerated]
     (.of_forall hm) _ (((insertion_moments s φ a k t (l*l)).const_mul C).div_const _)
   · exact ae_of_all _ fun X => (h X).mul_const _
   · refine .of_forall fun j => ae_of_all _ fun X => ?_
+    dsimp only
     rw [response,div_mul_eq_mul_div,norm_div,norm_mul,← mul_assoc]
     apply div_le_div_of_nonneg_right _ (norm_nonneg _)
     exact mul_le_mul_of_nonneg_right ((hb (q j) (r j X) 0).trans
