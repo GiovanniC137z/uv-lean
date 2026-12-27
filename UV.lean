@@ -2696,3 +2696,11 @@ import UV.ZeroRelativeCost
 import UV.ZeroRelativeVariation
 import UV.ZeroFlatScale
 import UV.ZeroGibbs
+import UV.ZeroGibbsComparison
+import UV.ZeroMeasuredDepth
+import UV.ZeroFlatCovariance
+import UV.ZeroStanding
+import UV.ZeroMeasuredMean
+import UV.ZeroWaveTest
+import UV.ZeroWaveEstimate
+import UV.ZeroAnchoredLink

@@ -12,6 +12,27 @@ set_option maxHeartbeats 1500000
 
 variable (D : ChordFrame)
 
+theorem count_lattice (b : NormalReciprocalBasis) (g : OSFourSpace → ℝ)
+    (hg : Measurable g) (hi : Integrable g (normalLatticeMeasure b)) :
+    Summable (fun k : NormalReciprocalLattice b => g k) ∧
+      (∫ k, g k ∂normalLatticeMeasure b) = ∑' k : NormalReciprocalLattice b, g k := by
+  have ht : Integrable (fun k : NormalReciprocalLattice b => g k) Measure.count :=
+    (integrable_map_measure hg.aestronglyMeasurable measurable_subtype_coe.aemeasurable).mp hi
+  refine ⟨(integrable_count_iff.mp ht).of_norm,?_⟩
+  rw [normalLatticeMeasure,integral_map measurable_subtype_coe.aemeasurable hg.aestronglyMeasurable]
+  simpa only [measureReal_def,Measure.count_singleton,ENNReal.toReal_one,one_smul]
+    using integral_countable' ht
+
+theorem sample_lattice (g : OSFourSpace → ℝ) (hg : Measurable g)
+    (hi : Integrable g (normalLatticeMeasure D.reciprocal)) :
+    Summable (fun k => g (D.mom k)) ∧
+      (∫ k, g k ∂normalLatticeMeasure D.reciprocal) = ∑' k, g (D.mom k) := by
+  obtain ⟨hs,he⟩ := count_lattice _ _ hg hi
+  constructor
+  · simpa only [Function.comp_def,momentum_value] using hs.comp_injective (momentum D).injective
+  · exact he.trans (by simpa only [momentum_value] using
+      ((momentum D).tsum_eq (fun q : NormalReciprocalLattice D.reciprocal => g q)).symm)
+
 theorem sampled_packet :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ w : ℝ, 0 < w → w ≤ 1 →
       Summable (fun k => normalPacketWeight (w • D.mom k)) ∧
@@ -23,15 +44,8 @@ theorem sampled_packet :
   have hh : Integrable g (normalLatticeMeasure D.reciprocal) ∧
       (∫ k, g k ∂normalLatticeMeasure D.reciprocal) ≤ B * (w^4)⁻¹ := by
     simpa only [add_zero] using h w hw hw' 0
-  let f := fun k : NormalReciprocalLattice D.reciprocal => g k
-  have hi : Integrable f Measure.count :=
-    (integrable_map_measure hg.aestronglyMeasurable measurable_subtype_coe.aemeasurable).mp hh.1
-  have he : (∫ k, g k ∂normalLatticeMeasure D.reciprocal) = ∑' k, f k := by
-    rw [normalLatticeMeasure,integral_map measurable_subtype_coe.aemeasurable hg.aestronglyMeasurable]
-    simpa only [f,measureReal_def,Measure.count_singleton,ENNReal.toReal_one,one_smul]
-      using integral_countable' hi
-  rw [he,← (momentum D).tsum_eq f] at hh
-  exact ⟨(integrable_count_iff.mp hi).of_norm.comp_injective (momentum D).injective,hh.2⟩
+  obtain ⟨hs,he⟩ := sample_lattice D g hg hh.1
+  exact ⟨hs,he.symm.le.trans hh.2⟩
 
 theorem two_envelopes {x w C : ℝ} (hw : 0 < w) (hc : 0 ≤ C) (q : OSFourSpace)
     (hs : x ≤ C * w^6) (ht : x ≤ C * normalPacketWeight q) :

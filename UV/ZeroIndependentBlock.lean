@@ -25,6 +25,15 @@ theorem mask_meas (s : Set (ModeSlot 4)) : Measurable (mask s) := by
   · simp only [mask,if_neg h]
     exact measurable_const
 
+theorem mask_comap {Ω : Type} [MeasurableSpace Ω] (f : Ω → Sample) (t : Set (ModeSlot 4))
+    (h : ∀ i ∈ t, Measurable (fun x => f x i)) : Measurable (fun x => mask t (f x)) := by
+  apply measurable_pi_lambda
+  intro i
+  by_cases hi : i ∈ t
+  · simpa only [mask,if_pos hi] using h i hi
+  · simp only [mask,if_neg hi]
+    exact measurable_const
+
 theorem mask_independent (s : Set (ModeSlot 4)) :
     IndepFun (mask s) (mask sᶜ) (commonGaussian 4) := by
   let M := fun i : ModeSlot 4 => (inferInstance : MeasurableSpace ℝ).comap (fun X : Sample => X i)
@@ -32,14 +41,9 @@ theorem mask_independent (s : Set (ModeSlot 4)) :
     (measurable_pi_apply i).comap_le
   have hi : iIndep M (commonGaussian 4) := coords_independent 4
   have h (t : Set (ModeSlot 4)) : Measurable[⨆ i ∈ t, M i] (mask t) := by
-    apply measurable_pi_lambda
-    intro i
-    by_cases ht : i ∈ t
-    · simp only [mask,if_pos ht]
-      apply measurable_iff_comap_le.mpr
-      exact le_iSup₂_of_le i ht (le_refl (M i))
-    · simp only [mask,if_neg ht]
-      exact measurable_const
+    refine @mask_comap Sample (⨆ i ∈ t, M i) id t ?_
+    intro i ht
+    exact measurable_iff_comap_le.mpr (le_iSup₂_of_le i ht (le_refl (M i)))
   exact indep_of_indep_of_le_right
     (indep_of_indep_of_le_left (indep_iSup_of_disjoint hm hi disjoint_compl_right)
       (h s).comap_le) (h sᶜ).comap_le
@@ -58,6 +62,7 @@ theorem independent_average {g f : Sample → ℝ} (hg : Measurable g) (hf : Mea
   have hi : IndepFun g (f ∘ remove S) (commonGaussian 4) := by
     rw [← show g ∘ mask (blocks S) = g from funext hs]
     exact (mask_independent (blocks S)).comp hg hf
+  change (∫ X, g X * (f ∘ remove S) X ∂commonGaussian 4) = 0
   rw [hi.integral_fun_mul_eq_mul_integral hg.aestronglyMeasurable
     (hf.comp (remove_meas S)).aestronglyMeasurable,hz,zero_mul]
 
@@ -79,12 +84,12 @@ theorem remove_regular : sample (remove S X) = remove S X := by
 theorem remove_size : chordSize (remove S X) ≤ chordSize X := by
   have hs : Summable (rawWeight X) := by simpa only [sample,if_pos hx] using sample_summable X
   have h := hs.of_nonneg_of_le (fun i => (remove_raw S X i).1) (fun i => (remove_raw S X i).2)
-  simp only [chordSize,remove_regular S hx,sample,if_pos hx]
+  simp only [chordSize,remove_regular S hx,show sample X = X from if_pos hx]
   exact add_le_add le_rfl (h.tsum_le_tsum (fun i => (remove_raw S X i).2) hs)
 
 theorem remove_read (D : ChordFrame) (a : ℝ) (u : UnitVector OSFourSpace) (k : MeanZeroMode) :
     read D a u (remove S X) k = if k ∈ S then 0 else read D a u X k := by
-  simp only [read,remove_regular S hx,sample,if_pos hx]
+  simp only [read,remove_regular S hx,show sample X = X from if_pos hx]
   by_cases hk : k ∈ S <;> simp [raw,compressedGaussianPhoton,remove,mask,blocks,slot,hk]
 
 end UV.RelativeSoft.FlatPhoton
