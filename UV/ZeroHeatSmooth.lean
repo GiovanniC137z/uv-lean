@@ -65,7 +65,8 @@ def jetTable (n : ℕ) (e : ℝ) : TraceKernel I :=
 
 theorem table_derivative (n : ℕ) (e : ℝ) :
     HasDerivAt (jetTable b hs F d m n) (jetTable b hs F d m (n+1) e) e := by
-  have ht := differentiate (table (spinVolume b) d) _ (table_bound (spinVolume b) d)
+  have ht := differentiate (table (spinVolume b) d) ((spinVolume b).real Set.univ)
+    (fun K => table_bound (spinVolume b) d K)
     (table_difference (spinVolume b) d) (kernel b hs F n) (kernel b hs F (n+1) e) e
     (3 * F.M^(n+2) * cost b hs (n+2))
     (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg F.hm _)) (cost_nonneg ..))

@@ -40,6 +40,7 @@ theorem mass_a : Integrable a positive ∧ (∫ t, a t ∂positive) = 4 := by
     positivity
   have h := reciprocal_limit 1
   have hl : Tendsto primitiveA atTop (𝓝 0) := by
+    unfold primitiveA
     simpa using (((h.pow 2).const_mul (-12)).add ((h.pow 3).const_mul 8))
   refine ⟨integrableOn_Ioi_deriv_of_nonneg' hd hp hl,?_⟩
   exact (integral_Ioi_of_hasDerivAt_of_nonneg' hd hp hl).trans (by norm_num [primitiveA])
@@ -54,6 +55,7 @@ theorem mass_b : Integrable b positive ∧ (∫ t, b t ∂positive) = 1 := by
     positivity
   have h := reciprocal_limit 2
   have hl : Tendsto primitiveB atTop (𝓝 0) := by
+    unfold primitiveB
     simpa using ((((h.pow 2).const_mul (-24)).add ((h.pow 3).const_mul 88)).sub
       ((h.pow 4).const_mul 96))
   refine ⟨integrableOn_Ioi_deriv_of_nonneg' hd hp hl,?_⟩

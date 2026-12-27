@@ -32,7 +32,7 @@ theorem entry_other (u : Bool) (i j : HalfIndex) :
 
 theorem full_blocks (hp : LatticePeriodic D.basis A) (i j : HalfIndex ⊕ HalfIndex) :
     let U := hopping false D.basis hs e m ha
-    let d := spinBasis D 2
+    let d := spinBasis D 2;
     -⟪blockBasis D i,minusHop D hs e m ha (blockBasis D j)⟫ =
       fromBlocks (0 : Matrix HalfIndex HalfIndex ℂ) (fun i j => ⟪d i,(-U.adjoint) (d j)⟫)
         (fun i j => ⟪d i,U (d j)⟫) (0 : Matrix HalfIndex HalfIndex ℂ) i j := by
