@@ -82,7 +82,7 @@ theorem spin_one : reflectSpin 1 = 1 := by
 
 theorem spin_gamma (i : Fin 4) : reflectSpin (euclideanGamma i) = -euclideanGamma i := by
   have hc : barSpin (euclideanGamma i) =
-      if i = 0 ∨ i = 2 then euclideanGamma i else -euclideanGamma i := by
+      if i.val = 0 ∨ i.val = 2 then euclideanGamma i else -euclideanGamma i := by
     fin_cases i <;> ext a b <;> fin_cases a <;> fin_cases b <;>
       norm_num [barSpin,euclideanGamma]
   rw [reflectSpin,hc]

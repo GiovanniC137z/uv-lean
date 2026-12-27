@@ -56,7 +56,7 @@ theorem cubic_difference {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
         rayBox κ α m z R r d - 3 * rayBox κ α m z R r (2*d) +
         3 * rayBox κ α m z R r (3*d) - rayBox κ α m z R r (4*d) := by
       norm_num [Fin.sum_univ_four, softRayWeight, sampledRay, softRayIndex, div_eq_mul_inv, d]
-      <;> ring
+      ring
     rw [he]
     exact h
   obtain ⟨hi,hl⟩ := hb d hd h1

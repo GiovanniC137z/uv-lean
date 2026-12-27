@@ -19,7 +19,7 @@ theorem ray_mode (R : ℝ) (n : ℕ) :
     simp [boxMomentum,ChargedDirichlet.modeVector,rayMode,osAxis,
       EuclideanSpace.single_apply,div_eq_mul_inv,mul_comm]
   · simp [boxMomentum,ChargedDirichlet.modeVector,rayMode,osAxis,
-      EuclideanSpace.single_apply,hi,Ne.symm hi]
+      EuclideanSpace.single_apply,hi]
 
 theorem four_nonzero_modes {R : ℝ} (hR : 0 < R) (j : Fin 4) :
     boxMomentum R⁻¹ (rayMode (j.val+1)) = externalQ (softRayIndex j / R) ∧

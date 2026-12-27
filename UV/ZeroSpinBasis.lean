@@ -56,19 +56,29 @@ def injectSpin (i : Fin n) (f : Cell D) : Fiber D n :=
 
 theorem inject_coe (i : Fin n) (f : Cell D) :
     ∀ᵐ p ∂fiberLaw D n, injectSpin D i f p = if p.2 = i then f p.1 else 0 := by
-  unfold injectSpin
-  exact MemLp.coeFn_toLp _
+  have hm := ((Lp.memLp f).comp_fst (Measure.count : Measure (Fin n))).indicator
+    (show MeasurableSet {p : OSFourSpace × Fin n | p.2 = i} from
+      measurable_snd (measurableSet_singleton i))
+  filter_upwards [hm.coeFn_toLp] with p hp
+  change hm.toLp _ p = _
+  rw [hp]
+  simp [Set.indicator]
 
 theorem project_inject (i j : Fin n) (f : Cell D) :
     project D (injectSpin D i f) j = if j = i then f else 0 := by
   apply Lp.ext
   filter_upwards [project_coe D (injectSpin D i f) j,at_spin D (inject_coe D i f) j,
     Lp.coeFn_zero ℂ 2 (cellVolume D.basis)] with x hx hy hz
-  by_cases h : j = i <;> simp only [hx,hy,h,if_true,if_false,hz,Pi.zero_apply]
+  rw [hx, hy]
+  by_cases h : j = i
+  · rw [if_pos h,if_pos h]
+  · rw [if_neg h,if_neg h,hz,Pi.zero_apply]
 
 theorem fiber_inner (F G : Fiber D n) :
     ⟪F,G⟫ = ∑ i, ⟪project D F i,project D G i⟫ := by
-  rw [L2.inner_def, integral_prod_symm _ (L2.integrable_inner (𝕜 := ℂ) F G), integral_count]
+  rw [L2.inner_def]
+  conv_lhs => unfold fiberLaw
+  rw [integral_prod_symm _ (L2.integrable_inner (𝕜 := ℂ) F G), integral_count]
   apply Finset.sum_congr rfl
   intro i _
   rw [L2.inner_def]
@@ -79,7 +89,11 @@ theorem fiber_inner (F G : Fiber D n) :
 theorem inject_inner (i : Fin n) (f : Cell D) (F : Fiber D n) :
     ⟪injectSpin D i f,F⟫ = ⟪f,project D F i⟫ := by
   rw [fiber_inner]
-  simp [project_inject, ite_inner]
+  rw [Finset.sum_eq_single i]
+  · rw [project_inject,if_pos rfl]
+  · intro j _ hji
+    rw [project_inject,if_neg hji,inner_zero_left]
+  · simp
 
 def spinVector (n : ℕ) (k : Fin n × TorusMode) := injectSpin D k.1 (cellBasis D k.2)
 
@@ -96,11 +110,11 @@ theorem spin_orthonormal (n : ℕ) : Orthonormal ℂ (spinVector D n) := by
 theorem spin_complete (n : ℕ) : (span ℂ (range (spinVector D n)))ᗮ = ⊥ := by
   rw [eq_bot_iff]
   intro F hF
-  apply mem_bot.mpr
+  change F = 0
   apply project_injective
   intro i
   apply (cellBasis D).repr.injective
-  ext k
+  ext k : 1
   rw [HilbertBasis.repr_apply_apply,HilbertBasis.repr_apply_apply,
     ← inject_inner, ← inject_inner, inner_zero_right]
   exact hF (spinVector D n (i,k)) (subset_span (mem_range_self _))

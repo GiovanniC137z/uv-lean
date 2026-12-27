@@ -2627,3 +2627,5 @@ import UV.ZeroHeatNuclear
 import UV.ZeroRayModes
 import UV.ZeroAnyTransfer
 import UV.ZeroHeatDeterminant
+import UV.ZeroHeatMatrix
+import UV.ZeroHeatJets
