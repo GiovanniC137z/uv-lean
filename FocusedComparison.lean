@@ -1,5 +1,4 @@
-import UV.RelativeChordSoftLimit
-import UV.HeatLinkPhotonTimes
-import UV.ContinueRelativeVarianceShape
-import UV.ContinueRelativeVarianceVacuum
-import UV.ContinueRelativeVarianceMarked
+import UV.ZeroRelativeResult
+import UV.ZeroMeanSusceptibility
+import UV.ZeroMagneticObstruction
+import UV.ZeroPhotonTransfer

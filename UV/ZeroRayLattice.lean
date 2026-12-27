@@ -82,9 +82,18 @@ theorem rayBox_limit {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m)
   rw [relative_chord_unit_hessian hm hσ] at h
   exact tendsto_const_nhds.mul h
 
-theorem rayBox_measurable {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m)
-    (α z R t : ℝ) : Measurable (fun r => rayBox κ α m z R r t) := by
-  let p := heatSectorCoordinates (softRayMomentum t)
+theorem measurable_sum_depth {ι : Type*} [Countable ι] {f : Depth → ι → ℝ}
+    (hf : ∀ i, Measurable (fun r => f r i)) (hi : ∀ r, Summable (f r)) :
+    Measurable (fun r => ∑' i, f r i) := by
+  classical
+  refine measurable_of_tendsto_metrizable'
+    (f := fun s : Finset ι => fun r => ∑ i ∈ s, f r i) atTop ?_ ?_
+  · exact fun s => Finset.measurable_sum s fun i _ => hf i
+  · exact tendsto_pi_nhds.mpr fun r => (hi r).hasSum
+
+theorem relative_polarization_measurable {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m)
+    (α : ℝ) (u : ConeUnitDirection) (p k : OSFourSpace) :
+    Measurable (fun r => relativePolarization m (softDepthWidth κ α r) 1 u p k) := by
   have hs : Measurable (softDepthWidth κ α) := by
     unfold softDepthWidth softDepthWidthSq
     fun_prop
@@ -93,16 +102,25 @@ theorem rayBox_measurable {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m)
   have hb {n : ℕ} (v : Vertex n) (k : OSFourSpace) :
       Measurable (fun r => v.blockAtWidths m 0 (softDepthWidth κ α r) k) :=
     block_widths_param v hm measurable_const hs hp k
-  have htrace (k : OSFourSpace) :
-      Measurable (fun r => relativePolarization m (softDepthWidth κ α r) 1 softTransverse p k) := by
-    let tr := (Matrix.traceLinearMap (Fin 4) ℂ ℂ).toContinuousLinearMap
-    exact measurable_const.mul (Complex.measurable_re.comp
-      ((tr.continuous.measurable.comp (hb (transferVertex softTransverse 0 ![1,-1] p) k)).sub
-        (tr.continuous.measurable.comp
-          ((hb (transferVertex softTransverse 0 (fun _ : Fin 1 => 1) p) k).mul
-            (hb (transferVertex softTransverse 1 (fun _ : Fin 1 => -1) p) k)))))
+  let tr := (Matrix.traceLinearMap (Fin 4) ℂ ℂ).toContinuousLinearMap
+  exact measurable_const.mul (Complex.continuous_re.measurable.comp
+    ((tr.continuous.measurable.comp (hb (transferVertex u 0 ![1,-1] p) k)).sub
+      (tr.continuous.measurable.comp
+        ((hb (transferVertex u 0 (fun _ : Fin 1 => 1) p) k).mul
+          (hb (transferVertex u 1 (fun _ : Fin 1 => -1) p) k)))))
+
+theorem rayBox_measurable {κ m : ℝ} (hκ : 0 < κ) (hm : 0 < m)
+    (α z R t : ℝ) (hR : 0 < R) : Measurable (fun r => rayBox κ α m z R r t) := by
+  let p := heatSectorCoordinates (softRayMomentum t)
+  have hp (r : Depth) : 0 < softDepthWidth κ α r :=
+    Real.sqrt_pos.mpr (softDepthWidthSq_pos hκ r)
+  have htrace := relative_polarization_measurable hκ hm α softTransverse p
+  have hsum := measurable_sum_depth
+    (f := fun r k => relativePolarization m (softDepthWidth κ α r) 1 softTransverse p (boxMomentum R⁻¹ k))
+    (fun k => htrace (boxMomentum R⁻¹ k))
+    (fun r => (relative_chord_polarization_integrable (inv_pos.mpr hR) hm (hp r) 1 softTransverse p).2.of_norm)
   unfold rayBox boxPolarization
   exact measurable_const.mul ((by fun_prop : Measurable (fun r : Depth => exp (-(2 * (r : ℝ) * ‖p‖)))).mul
-    ((Measurable.tsum fun k => htrace (boxMomentum R⁻¹ k)).div_const _))
+    (hsum.div_const _))
 
 end UV.RelativeSoft

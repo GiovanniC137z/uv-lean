@@ -101,10 +101,10 @@ theorem mul {S : Type*} [NormedRing S] [NormedAlgebra ℝ S]
     obtain ⟨hbv,v',dv,hv'⟩ := hv
     refine ⟨fun t ht => (norm_mul_le ..).trans
       ((mul_le_mul (hbu t ht) (hbv t ht) (norm_nonneg _) ha).trans ?_),
-      fun t => u' t * v t + u t * v', fun t ht => (du t ht).fun_mul (dv t ht), ?_⟩
+      fun t => u' t * v t + u t * v' t, fun t ht => (du t ht).fun_mul (dv t ht), ?_⟩
     · exact mul_le_mul_of_nonneg_right
         (le_mul_of_one_le_left ha (one_le_pow₀ (by norm_num))) hb
-    · exact relax (add (ih hu' h₂) (ih h₁ hv')) (by rw [pow_succ]; exact le_of_eq (by ring))
+    · exact relax (add (ih hu' h₂) (ih h₁ hv')) (le_of_eq (by rw [pow_succ]; ring))
 
 def diff (h : ℝ) : ℕ → (ℝ → E) → ℝ → E
   | 0, f, t => f t

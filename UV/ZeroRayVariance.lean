@@ -37,9 +37,9 @@ theorem sampledRay_L2 (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
       linarith
     exact (H R hR r _ ht).trans (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_left zero_le_one) hC)
-  have measurable (R : ℝ) (j : Fin 4) : AEStronglyMeasurable (sampledRay κ α m z R j) μ :=
-    (rayBox_measurable hκ hm α z R (softRayIndex j / R)).aestronglyMeasurable
-  refine ⟨M,hM,fun R hR j => hM.mono' (measurable R j)
+  have measurable (R : ℝ) (hR : 0 < R) (j : Fin 4) : AEStronglyMeasurable (sampledRay κ α m z R j) μ :=
+    (rayBox_measurable hκ hm α z R (softRayIndex j / R) hR).aestronglyMeasurable
+  refine ⟨M,hM,fun R hR j => hM.mono' (measurable R (zero_lt_one.trans_le hR) j)
     (ae_of_all _ fun r => by simpa only [Real.norm_eq_abs] using bd R hR j r),bd,?_⟩
   have hR : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
@@ -47,7 +47,7 @@ theorem sampledRay_L2 (hκ : 0 < κ) (hα : 0 < α) (hm : 0 < m)
       Tendsto (fun R => sampledRay κ α m z R 0 r) atTop
         (𝓝 (commonDepthContinuumCoeff κ α m z r)) := rayBox_limit hκ hm α z r 0
   have hmeas : AEStronglyMeasurable (commonDepthContinuumCoeff κ α m z) μ :=
-    aestronglyMeasurable_of_tendsto_ae atTop (fun n : ℕ => measurable ((n : ℝ) + 1) 0)
+    aestronglyMeasurable_of_tendsto_ae atTop (fun n : ℕ => measurable ((n : ℝ) + 1) (by positivity) 0)
       (ae_of_all _ fun r => (hlim r).comp hR)
   refine hM.mono' hmeas (ae_of_all _ fun r => ?_)
   apply le_of_tendsto (hlim r).norm

@@ -71,25 +71,24 @@ theorem single_uniform {m : ℝ} (hm : 0 < m) :
   exact (norm_mul_le ..).trans (mul_le_mul (propagator_norm hm 0 _) hc
     (norm_nonneg _) (inv_pos.mpr hm).le)
 
-theorem polarization_packet {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
-    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (u : ConeUnitDirection) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (r : Depth) (p k : OSFourSpace), ‖p‖ ≤ 4 →
+theorem full_polarization_packet {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
+    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : ConeUnitDirection) (r : Depth) (p k : OSFourSpace),
       ‖relativePolarization m (softDepthWidth κ α r) 1 u p k‖ ≤
-      C * ((r : ℝ)⁻¹) ^ N * normalPacketWeight k := by
+      C * ((r : ℝ)⁻¹) ^ N * (1 + ‖p‖) ^ 6 * normalPacketWeight k := by
   obtain ⟨A,hA,a⟩ := block_packet hκ hα hm hN 0
   obtain ⟨B,hB,b⟩ := single_uniform hm
   obtain ⟨D,hD,d⟩ := block_packet hκ hα hm hN 1
-  refine ⟨4 * (D * 9 ^ 6 + A * 5 ^ 6 * B), by positivity, ?_⟩
-  intro r p k hp
+  refine ⟨4 * (D * 2 ^ 6 + A * B), by positivity, ?_⟩
+  intro u r p k
   let v := transferVertex u 0 (fun _ : Fin 1 => 1) p
   let w := transferVertex u 1 (fun _ : Fin 1 => -1) p
   let t := transferVertex u 0 ![1,-1] p
-  have hv : v.transferSize ≤ 5 := by
+  have hv : v.transferSize ≤ 1 + ‖p‖ := by
     simp [v, transferVertex, Vertex.transferSize]
-    <;> linarith
-  have ht : t.transferSize ≤ 9 := by
+  have ht : t.transferSize ≤ 2 * (1 + ‖p‖) := by
     simp [t, transferVertex, Vertex.transferSize, Fin.sum_univ_two]
-    <;> linarith
+    linarith
   have hr := r.property.1
   have hs : 0 < softDepthWidth κ α r := sqrt_pos.mpr (softDepthWidthSq_pos hκ r)
   have hn : 0 ≤ normalPacketWeight k := by unfold normalPacketWeight; positivity
@@ -107,6 +106,21 @@ theorem polarization_packet {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < 
   rw [relativePolarization, one_pow, one_mul, Real.norm_eq_abs]
   apply (Complex.abs_re_le_norm _).trans
   exact (norm_sub_le ..).trans ((add_le_add (tr _ dt) (tr _ prod)).trans_eq (by ring))
+
+theorem polarization_packet {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
+    (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (u : ConeUnitDirection) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (r : Depth) (p k : OSFourSpace), ‖p‖ ≤ 4 →
+      ‖relativePolarization m (softDepthWidth κ α r) 1 u p k‖ ≤
+      C * ((r : ℝ)⁻¹) ^ N * normalPacketWeight k := by
+  obtain ⟨C,hC,H⟩ := full_polarization_packet hκ hα hm hN
+  refine ⟨C * 5 ^ 6, by positivity, ?_⟩
+  intro r p k hp
+  have hr := r.property.1
+  have hw : 0 ≤ normalPacketWeight k := by unfold normalPacketWeight; positivity
+  apply (H u r p k).trans
+  calc
+    _ ≤ C * ((r : ℝ)⁻¹) ^ N * 5 ^ 6 * normalPacketWeight k := by gcongr; linarith
+    _ = _ := by ring
 
 theorem rayBox_bound {κ α m : ℝ} {N : ℕ} (hκ : 0 < κ) (hα : 0 < α)
     (hm : 0 < m) (hN : 4 * α ≤ (N : ℝ)) (z : ℝ) :
