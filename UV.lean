@@ -2629,3 +2629,7 @@ import UV.ZeroAnyTransfer
 import UV.ZeroHeatDeterminant
 import UV.ZeroHeatMatrix
 import UV.ZeroHeatJets
+import UV.ZeroHeatLift
+import UV.ZeroHeatEndpoint
+import UV.ZeroHeatSmooth
+import UV.ZeroContactTrace
