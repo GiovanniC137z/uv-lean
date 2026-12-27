@@ -2626,3 +2626,4 @@ import UV.ZeroHeatSpin
 import UV.ZeroHeatNuclear
 import UV.ZeroRayModes
 import UV.ZeroAnyTransfer
+import UV.ZeroHeatDeterminant
