@@ -20,10 +20,10 @@ open private chordK chordK_nonneg chordMode chordMode_sum chord_poly from UV.Cho
 
 set_option maxHeartbeats 1000000
 
-def attenuation (r : DepthPoint) (ω : ℝ) := exp (-(r.val/16)*ω)
+def attenuation (r : DepthPoint) (waveNum : ℝ) := exp (-(r.val/16)*waveNum)
 
-theorem attenuation_range (r : DepthPoint) {ω : ℝ} (hl : 0 ≤ ω) :
-    0 < attenuation r ω ∧ attenuation r ω ≤ 1 :=
+theorem attenuation_range (r : DepthPoint) {waveNum : ℝ} (hl : 0 ≤ waveNum) :
+    0 < attenuation r waveNum ∧ attenuation r waveNum ≤ 1 :=
   ⟨exp_pos _,exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
     (neg_nonpos.mpr (div_nonneg r.property.1.le (by norm_num))) hl)⟩
 

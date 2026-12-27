@@ -20,21 +20,21 @@ variable (D : ChordFrame)
 variable (μ : Measure DepthPoint) [IsProbabilityMeasure μ] {κ m : ℝ}
   (hμ : RapidDepth μ) (hκ : 0 < κ) (hm : 0 < m) (s e : ℝ)
 
-def measured (κ m s e : ℝ) {ω : ℝ} (F : Standing D ω) :=
+def measured (κ m s e : ℝ) {waveNum : ℝ} (F : Standing D waveNum) :=
   average D μ κ m s e (fun X => reading F X ^ 2) / partition D μ κ m s e -
     (average D μ κ m s e (reading F) / partition D μ κ m s e)^2
 
 include hμ hκ hm
 
-theorem measured_center {ω : ℝ} (F : Standing D ω) :
-    measured D μ κ m s e F - (ω^2)⁻¹ =
+theorem measured_center {waveNum : ℝ} (F : Standing D waveNum) :
+    measured D μ κ m s e F - (waveNum^2)⁻¹ =
       average D μ κ m s e (centeredSquare F) / partition D μ κ m s e -
         (average D μ κ m s e (reading F) / partition D μ κ m s e)^2 := by
   have hi := observable_integrable D μ hμ hκ hm s e (reading_square F).1 id measurable_id
   have hj := gibbs_integrable D μ hμ hκ hm s e
   have hp := partition_pos D μ hμ hκ hm s e
   have he : average D μ κ m s e (centeredSquare F) =
-      average D μ κ m s e (fun X => reading F X ^ 2) - (ω^2)⁻¹ * partition D μ κ m s e := by
+      average D μ κ m s e (fun X => reading F X ^ 2) - (waveNum^2)⁻¹ * partition D μ κ m s e := by
     unfold average partition centeredSquare
     simp_rw [sub_mul]
     rw [integral_sub hi (hj.const_mul _),integral_const_mul]
@@ -42,15 +42,15 @@ theorem measured_center {ω : ℝ} (F : Standing D ω) :
   ring
 
 theorem measured_power (n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {ω : ℝ}, 1 ≤ ω → ∀ F : Standing D ω,
-      ω^n * |measured D μ κ m s e F - (ω^2)⁻¹| ≤ C := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {waveNum : ℝ}, 1 ≤ waveNum → ∀ F : Standing D waveNum,
+      waveNum^n * |measured D μ κ m s e F - (waveNum^2)⁻¹| ≤ C := by
   have h₁ := mul_nonneg zero_le_two (rawCost_nonneg D)
   have h₂ := add_nonneg (sq_nonneg (2*rawCost D)) zero_le_one
   obtain ⟨A,hA,h⟩ := normalized_rapid D μ hμ hκ hm s e h₂ n
   obtain ⟨B,hB,g⟩ := normalized_rapid D μ hμ hκ hm s e h₁ n
   obtain ⟨P,hP,p⟩ := normalized_rapid D μ hμ hκ hm s e h₁ 0
   refine ⟨A+B*P,by positivity,?_⟩
-  intro ω hl F
+  intro waveNum hl F
   have hl₀ := zero_le_one.trans hl
   have hq := p hl F _ (first_centered F hl)
   rw [pow_zero,one_mul] at hq
