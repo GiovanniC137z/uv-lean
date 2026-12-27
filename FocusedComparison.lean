@@ -1,3 +1,2 @@
-import UV.ZeroSmoothSource
-import UV.ZeroHeatFactor
-import UV.ZeroLaplaceCovariance
+import UV.ZeroHeatBorder
+import UV.ZeroUniformJet

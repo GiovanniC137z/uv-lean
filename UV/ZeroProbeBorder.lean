@@ -58,7 +58,7 @@ theorem probe_matrix (u v : J → H) (a : TraceKernel I) :
     rw [b.repr_apply_apply,inner_conj_symm]
   · rfl
 
-omit [DecidableEq I] [DecidableEq J] in
+omit [Fintype J] [DecidableEq J] in
 theorem test_read (u v : J → H) (M : Matrix s s ℂ) (i j : J) :
     ((leftTest b s u * M) * rightTest b s v) i j =
       ⟪u i,schurWrite b s (toEuclideanCLM (n:=s) (𝕜:=ℂ) M (schurRead b s (v j)))⟫ := by
