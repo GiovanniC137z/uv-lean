@@ -107,7 +107,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:physical-inclusive-opening-uv](../paper/current/UV.tex#L17253) | verified |
 | [prop:closure-native-uv](../paper/current/UV.tex#L17502) | verified |
 | [prop:closure-native-perimeter-uv](../paper/current/UV.tex#L17600) | verified |
-| [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | partial |
+| [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | verified |
 | [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | partial |
 | [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | partial |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |

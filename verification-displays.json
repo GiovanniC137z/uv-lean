@@ -1121,12 +1121,15 @@
       "scope": "Lattice photon integrability is proved directly for heights at most one. On the integer lattice the nonzero momentum gap bounds the inverse squared factor by one, leaving a summable Poisson series for every height 2a > 0."
     },
     "unnumbered-174": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.HeatLinkMarks.anchored_wave_increment",
-        "UV.HeatLinkMarks.anchored_link_bound"
+        "UV.HeatLinkMarks.anchored_link_bound",
+        "UV.HeatLinkMarks.soft_insertion_bound",
+        "UV.HeatLinkMarks.hard_insertion_bound",
+        "UV.HeatLinkMarks.anchored_readout"
       ],
-      "scope": "The anchor-subtracted phase increment is bounded by the momentum times the distance. The combined hard and soft link estimate includes an additional one in the distance factor. The sharper soft-only link bound as printed remains to be isolated."
+      "scope": "After removing the common charge and exponential readout, a unit-polarized anchored soft insertion is bounded by ‖p‖ ‖z−y‖ (‖y−x‖+‖z−x‖), with no extra constant in the distance factor. A hard insertion costs only the length of the link."
     },
     "unnumbered-175": {
       "status": "verified",
@@ -7147,6 +7150,20 @@
         "UV.PairPlane.scale_contact",
         "UV.PairPlane.reduced_limit",
         "UV.PairPlane.contact_constant"
+      ]
+    },
+    "unnumbered-364": {
+      "status": "verified",
+      "scope": "At fixed positive widths and on the minimizing surface, the exact connected photon covariance, averaged over the two normalized real carrier quadratures of a transverse spatial standing wave, differs from 1/(x+a) by O(x^(-N)) at every real N>0. Independence and the full real-charge determinant difference control the first and second moments with one partition.",
+      "lean": [
+        "UV.RelativeSoft.FlatPhoton.gibbs_comparison",
+        "UV.RelativeSoft.FlatPhoton.centered_subtraction",
+        "UV.RelativeSoft.FlatPhoton.measured_power",
+        "UV.RelativeSoft.FlatPhoton.sample_formula",
+        "UV.RelativeSoft.FlatPhoton.carrier_shape",
+        "UV.RelativeSoft.FlatPhoton.photon_rapid",
+        "UV.RelativeSoft.FlatPhoton.fixed_width_photon",
+        "UV.RelativeSoft.FlatPhoton.minimizing_photon"
       ]
     }
   }
