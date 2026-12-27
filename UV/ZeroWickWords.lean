@@ -44,8 +44,7 @@ theorem expansion_add (hf : Expansion F f) (hg : Expansion F g) :
   obtain ⟨Q,hQ⟩ := hg
   refine ⟨⟨P.terms ⊕ Q.terms,inferInstance,Sum.elim P.coeff Q.coeff,
     Sum.elim P.slots Q.slots⟩,fun X hx => ?_⟩
-  rw [hP X hx,hQ X hx]
-  simp only [value,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr]
+  simp only [hP X hx,hQ X hx,value,Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr]
 
 theorem expansion_mul (hf : Expansion F f) (hg : Expansion F g) :
     Expansion F (fun X => f X * g X) := by
@@ -53,8 +52,7 @@ theorem expansion_mul (hf : Expansion F f) (hg : Expansion F g) :
   obtain ⟨Q,hQ⟩ := hg
   refine ⟨⟨P.terms × Q.terms,inferInstance,fun p => P.coeff p.1 * Q.coeff p.2,
     fun p => P.slots p.1 ++ Q.slots p.2⟩,fun X hx => ?_⟩
-  rw [hP X hx,hQ X hx]
-  simp only [value,Fintype.sum_prod_type,List.map_append,List.prod_append,Finset.sum_mul,Finset.mul_sum]
+  simp only [hP X hx,hQ X hx,value,Fintype.sum_prod_type,List.map_append,List.prod_append,Finset.sum_mul,Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
 theorem expansion_pow (hf : Expansion F f) (k : ℕ) :

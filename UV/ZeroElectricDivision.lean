@@ -39,7 +39,7 @@ theorem electric_partition :
       fun e => (fixedPartition d ha s e m : ℂ) := by
   funext e
   simp only [electricNumerator,insertion,pow_zero,zero_mul,Complex.exp_zero,mul_one,
-    fixedMinor,openMinor,Matrix.det_isEmpty,fixedPartition,integral_complex_ofReal]
+    fixedMinor,UV.HeatLinkMarks.openMinor,Matrix.det_isEmpty,fixedPartition,integral_complex_ofReal]
 
 theorem electric_division (l : ℕ) :
     response (fun e => iteratedDeriv k (fixedSource d ha hm s e v w φ) t) l =
