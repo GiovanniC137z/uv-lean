@@ -34,7 +34,7 @@ theorem sep_le (x y : V) (w : Net b) :
 
 theorem short (x y : V) : ∃ w : Net b,sep b x y=‖(w:V)+(y-x)‖ := by
   have hc : IsClosed ((Net b) : Set V) :=
-    AddSubgroup.isClosed_of_discrete (Net b).toAddSubgroup
+    by change IsClosed ((Net b).toAddSubgroup : Set V); exact AddSubgroup.isClosed_of_discrete
   obtain ⟨w,hw,he⟩ := hc.exists_infDist_eq_dist ⟨0,Submodule.zero_mem _⟩ (x-y)
   refine ⟨⟨w,hw⟩,he.trans ?_⟩
   rw [dist_comm,dist_eq_norm]

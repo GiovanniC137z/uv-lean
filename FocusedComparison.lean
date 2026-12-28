@@ -5,6 +5,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Average
 import UV.HeatLinkChiralKernel
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import UV.ExponentialTail
+import UV.ZeroHeatLift
 
 /-! The real part of the normalized pencil of a skew kernel is exactly the free square norm. We also need the perturbed coercivity constant one half. -/
 
@@ -656,7 +658,8 @@ theorem response_expand {A B : Mat I} (h : Skew A) (k : Skew B) (t : ℝ) :
   dsimp only at hc
   rw [mul_sub,Matrix.mul_smul] at hc
   simp only [Matrix.mul_assoc] at hc ⊢
-  exact eq_sub_of_sub_eq' hc
+  rw [←hc]
+  abel
 
 end UV.SlabPhoton.FiniteHop
 
@@ -1001,7 +1004,9 @@ theorem integrated_bound {K : Table I} (hp : Paid M a P u) (hs : Mirror P)
   obtain ⟨h₃,b₃⟩ := average hp hr hs' h
   simp only [limitTable,Matrix.add_apply]
   refine ⟨(h₁.add (h₂.add h₃)).add (h₂.add h₃),?_⟩
-  rw [integral_add (h₁.add (h₂.add h₃)) (h₂.add h₃),integral_add h₁ (h₂.add h₃),
+  have hi : Integrable (fun y => (P*K*P*Q y*P) o o + (P*Q y*(P*K*P)) o o) ν := h₂.add h₃
+  have hj : Integrable (fun y => (P*Q y*P) o o + ((P*K*P*Q y*P) o o + (P*Q y*(P*K*P)) o o)) ν := h₁.add hi
+  rw [integral_add hj hi,integral_add h₁ hi,
     integral_add h₂ h₃]
   unfold bill
   linarith
@@ -1081,7 +1086,9 @@ theorem mirror_dressed : Mirror (dressed D M) := by
   intro i j
   simp only [dressed,resolvent,Matrix.add_apply,Matrix.smul_apply,shell_symm M D.s i j,
     Matrix.one_apply]
-  rw [eq_comm (a:=j)]
+  by_cases h : i=j
+  · subst j;rfl
+  rw [if_neg h.symm,if_neg h]
 
 theorem mirror_pair : Mirror (dressed D M*bare D M*dressed D M) := by
   let S := dressed D M
@@ -1159,7 +1166,6 @@ theorem one_shift (hp : ν ≠ 0) (hH : Row M (D.s/2) D.H)
   rw [←Finset.mul_sum,hs]
   have hn : ν.real univ ≠ 0 := measureReal_univ_ne_zero
   field_simp
-  ring
 
 theorem shift_estimate (hp : ν ≠ 0) (hK : Row M 1 D.K) (hH : Row M (D.s/2) D.H)
     (hs : (∑ i,M.r i^2)=4*ν.real univ) (hw : ∀ i, Budget ν M (D.s/2) i L (W i))
@@ -1209,7 +1215,7 @@ theorem sep_le (x y : V) (w : Net b) :
 
 theorem short (x y : V) : ∃ w : Net b,sep b x y=‖(w:V)+(y-x)‖ := by
   have hc : IsClosed ((Net b) : Set V) :=
-    AddSubgroup.isClosed_of_discrete (Net b).toAddSubgroup
+    by change IsClosed ((Net b).toAddSubgroup : Set V); exact AddSubgroup.isClosed_of_discrete
   obtain ⟨w,hw,he⟩ := hc.exists_infDist_eq_dist ⟨0,Submodule.zero_mem _⟩ (x-y)
   refine ⟨⟨w,hw⟩,he.trans ?_⟩
   rw [dist_comm,dist_eq_norm]
@@ -1234,6 +1240,281 @@ theorem sep_tri (x y z : V) : sep b x z≤sep b x y+sep b y z := by
   apply (sep_le b x z (u+v)).trans
   rw [Submodule.coe_add,show (u:V)+v+(z-x)=((u:V)+(y-x))+((v:V)+(z-y)) by abel]
   exact norm_add_le ..
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! The normalized preparation uses the full physical volume. Unfolding and shifting this cell are exact measure identities. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+variable (b : Frame)
+
+theorem unfold_cell (f : V → ℝ≥0∞) (hf : Measurable f) (d : V) :
+    (∫⁻ x, ∑' w : Net b,f ((w:V)+x+d) ∂cellVolume b)=∫⁻ z,f z := by
+  rw [lintegral_tsum (f:=fun (w : Net b) (x : V) => f ((w:V)+x+d))
+    (fun w => (hf.comp ((measurable_const.add measurable_id).add_const d)).aemeasurable)]
+  letI : MeasurableVAdd (Net b) V :=
+    inferInstanceAs (MeasurableVAdd (Net b).toAddSubgroup V)
+  letI : VAddInvariantMeasure (Net b) V volume :=
+    inferInstanceAs (VAddInvariantMeasure (Net b).toAddSubgroup V volume)
+  exact ((ZSpan.isAddFundamentalDomain b volume).lintegral_eq_tsum''
+    (fun z => f (z+d))).symm.trans (lintegral_add_right_eq_self _ d)
+
+theorem cell_ne : cellVolume b≠0 := by
+  letI : VAddInvariantMeasure (Net b) V volume :=
+    inferInstanceAs (VAddInvariantMeasure (Net b).toAddSubgroup V volume)
+  intro h
+  have he := congrArg (fun ν : Measure V => ν univ) h
+  simp only [cellVolume,Measure.restrict_apply_univ,Measure.coe_zero,Pi.zero_apply] at he
+  exact (ZSpan.isAddFundamentalDomain b volume).measure_ne_zero
+    (NeZero.ne (volume : Measure V)) he
+
+theorem cell_pos : 0 < (cellVolume b).real univ := by
+  haveI : NeZero (cellVolume b) := ⟨cell_ne b⟩
+  exact measureReal_univ_pos
+
+theorem cell_hit (x : V) (w : Net b) :
+    ((w:V)+x ∈ ZSpan.fundamentalDomain b) ↔ w= -ZSpan.floor b x :=
+  ZSpan.vadd_mem_fundamentalDomain b w x
+
+theorem select_image (x : V) : (((-ZSpan.floor b x : Net b) : V)+x)=ZSpan.fract b x := by
+  rw [ZSpan.fract_apply,Submodule.coe_neg];abel
+
+theorem fold_cell (f : V → ℝ≥0∞) (x : V) :
+    (∑' w : Net b,(ZSpan.fundamentalDomain b).indicator f ((w:V)+x)) = f (ZSpan.fract b x) := by
+  rw [tsum_eq_single (-ZSpan.floor b x)]
+  · rw [select_image,indicator_of_mem (ZSpan.fract_mem_fundamentalDomain b x)]
+  intro w hw
+  exact indicator_of_notMem (mt (cell_hit b x w).mp hw) _
+
+theorem fract_meas : Measurable (ZSpan.fract b) := by
+  intro S hs
+  change MeasurableSet S at hs
+  have he : (ZSpan.fract b) ⁻¹' S =
+      ⋃ w : Net b,(fun x => (w:V)+x) ⁻¹' (ZSpan.fundamentalDomain b ∩ S) := by
+    ext x
+    simp only [mem_preimage,mem_iUnion,mem_inter_iff,cell_hit,exists_eq_left,select_image]
+  rw [he]
+  exact MeasurableSet.iUnion fun _ => ((ZSpan.fundamentalDomain_measurableSet b).inter hs).preimage
+    (measurable_const.add measurable_id)
+
+theorem roll (d : V) :
+    MeasurePreserving (fun x => ZSpan.fract b (x+d)) (cellVolume b) (cellVolume b) := by
+  have hm : Measurable (fun x : V => ZSpan.fract b (x+d)) := (fract_meas b).comp (measurable_id.add_const d)
+  refine ⟨hm,?_⟩
+  ext S hs
+  let f := S.indicator (fun _ : V => (1:ℝ≥0∞))
+  have hf : Measurable f := measurable_const.indicator hs
+  have hh := unfold_cell b ((ZSpan.fundamentalDomain b).indicator f)
+    (hf.indicator (ZSpan.fundamentalDomain_measurableSet b)) d
+  simp_rw [add_assoc,fold_cell] at hh
+  rw [lintegral_indicator (ZSpan.fundamentalDomain_measurableSet b)] at hh
+  change (∫⁻ x,f (ZSpan.fract b (x+d)) ∂cellVolume b)=∫⁻ x,f x ∂cellVolume b at hh
+  rw [←lintegral_map hf hm] at hh
+  simpa [f,lintegral_indicator hs] using hh
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! One integrable radial majorant for every spatial period. Unfolding bounds a row by a full-cover integral independently of the volume. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+def fade (s : ℝ) (x : V) := Real.exp (-s*‖x‖)
+def mass (s : ℝ) := ∫ x,fade s x
+theorem mass_nonneg (s : ℝ) : 0≤mass s := integral_nonneg fun _ => (Real.exp_pos _).le
+theorem fade_cont (s : ℝ) : Continuous (fade s) := by unfold fade;fun_prop
+theorem fade_int {s : ℝ} (hs : 0<s) : Integrable (fade s) := by
+  apply (integrable_fun_norm_addHaar (E:=V) volume (f:=fun r => Real.exp (-s*r))).mpr
+  simpa only [V,OSFourSpace,finrank_euclideanSpace,Fintype.card_fin,Nat.reduceSub,smul_eq_mul,
+    Real.rpow_natCast,Real.rpow_one] using
+    (integrableOn_rpow_mul_exp_neg_mul_rpow (p:=1) (s:=((3:ℕ):ℝ)) (by norm_num)
+      (by norm_num) hs)
+
+variable (b : Frame)
+theorem sep_shift {s : ℝ} (hs : 0<s) (x : V) :
+    Integrable (fun y => Real.exp (-s*sep b x y)) (cellVolume b) ∧
+    (∫ y,Real.exp (-s*sep b x y) ∂cellVolume b) ≤ mass s := by
+  have hm : Continuous (fun y => Real.exp (-s*sep b x y)) :=
+    (continuous_const.mul ((sep_cont b).comp (continuous_const.prodMk continuous_id))).rexp
+  have hi : Integrable (fun y => Real.exp (-s*sep b x y)) (cellVolume b) :=
+    (integrable_const (1:ℝ)).mono' hm.aestronglyMeasurable (ae_of_all _ (fun y => by
+      rw [Real.norm_of_nonneg (Real.exp_pos _).le]
+      exact Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by linarith) (sep_pos b x y))))
+  refine ⟨hi,?_⟩
+  apply (ENNReal.ofReal_le_ofReal_iff (mass_nonneg _)).mp
+  rw [mass,ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun _ => (Real.exp_pos _).le),
+    ofReal_integral_eq_lintegral_ofReal (fade_int hs) (ae_of_all _ fun _ => (Real.exp_pos _).le),
+    ←unfold_cell b _ (fade_cont s).measurable.ennreal_ofReal (-x)]
+  apply lintegral_mono
+  intro y
+  obtain ⟨w,hw⟩ := short b x y
+  apply le_trans _ (ENNReal.le_tsum _ w)
+  simp only [hw,fade,sub_eq_add_neg,add_assoc,le_refl]
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! Packing of disjoint unit balls gives a uniform sum at every translated lattice center, independent of the cell or mesh. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+open Metric
+def Spaced (b : Frame) := ∀ w : Net b,w≠0 → 2≤‖(w:V)‖
+def ballMass := (volume : Measure V).real (ball 0 1)
+def ceiling (s : ℝ) := (Real.exp s*mass s)/ballMass
+theorem ball_pos : 0<ballMass := measureReal_ball_pos _ _ (by norm_num)
+theorem ceiling_nonneg (s : ℝ) : 0≤ceiling s :=
+  div_nonneg (mul_nonneg (Real.exp_pos _).le (mass_nonneg _)) ball_pos.le
+
+variable {b : Frame} (hb : Spaced b) {s : ℝ} (hs : 0<s) (z : V)
+def piece (s : ℝ) (p : V) := (ball p 1).indicator (fun _ => fade s p)
+
+theorem piece_int (p : V) : Integrable (piece s p) :=
+  (integrableOn_const (measure_ball_lt_top p (1:ℝ)).ne).indicator measurableSet_ball
+theorem piece_value (p : V) : (∫ x,piece s p x)=fade s p*ballMass := by
+  rw [piece,integral_indicator measurableSet_ball,setIntegral_const,smul_eq_mul,mul_comm]
+  unfold ballMass
+  rw [measureReal_def,measureReal_def,measure_ball_center]
+
+include hb hs
+theorem packing (S : Finset (Net b)) : (∑ w∈S,fade s ((w:V)+z)) ≤ ceiling s := by
+  classical
+  let p := fun w : Net b => (w:V)+z
+  have h (x : V) : (∑ w∈S, piece s (p w) x) ≤ Real.exp s*fade s x := by
+    by_cases hh : ∃ w∈S,x∈ball (p w) 1
+    · obtain ⟨w,hw,hx⟩ := hh
+      rw [Finset.sum_eq_single_of_mem w hw]
+      · rw [piece,indicator_of_mem hx,fade,fade,←Real.exp_add,Real.exp_le_exp]
+        have ht := norm_le_norm_add_dist x (p w)
+        nlinarith [mem_ball.mp hx]
+      intro v _ hv
+      apply indicator_of_notMem
+      intro hy
+      have hd := hb (w-v) (sub_ne_zero.mpr (Ne.symm hv))
+      have he : dist (p w) (p v)=‖((w-v : Net b):V)‖ := by
+        rw [dist_eq_norm,Submodule.coe_sub]
+        unfold p;rw [add_sub_add_right_eq_sub]
+      have ht := dist_triangle (p w) x (p v)
+      rw [he,dist_comm (p w)] at ht
+      linarith [mem_ball.mp hy,mem_ball.mp hx]
+    push Not at hh
+    rw [Finset.sum_eq_zero fun w hw => indicator_of_notMem (hh w hw) _]
+    exact mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le
+  have ha := integral_mono
+    (integrable_finset_sum S fun w _ => piece_int (s:=s) (p w)) ((fade_int hs).const_mul _) h
+  rw [integral_finset_sum S (fun w _ => piece_int _),integral_const_mul] at ha
+  simp_rw [piece_value] at ha
+  rw [ceiling,le_div_iff₀ ball_pos,Finset.sum_mul]
+  exact ha
+
+theorem packed :
+    Summable (fun w : Net b => fade s ((w:V)+z)) ∧
+    (∑' w : Net b,fade s ((w:V)+z))≤ceiling s := by
+  have h := summable_of_sum_le (f:=fun w : Net b => fade s ((w:V)+z))
+    (fun _ => (Real.exp_pos _).le) (packing hb hs z)
+  exact ⟨h,le_of_tendsto h.hasSum (Eventually.of_forall (packing hb hs z))⟩
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! A Gaussian row and its displacement moments are summable over all winding images. The envelope preserves the physical width in the determinant. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+open Real UV.BoundedHop
+variable {b : Frame} {a : ℝ}
+def peak (a : ℝ) := exp (25*a^2) / ((4*π*a^2)^2*a^2)
+def pixels (a : ℝ) := peak a * ceiling 1
+
+theorem peak_nonneg (a : ℝ) : 0≤peak a := by unfold peak;positivity
+theorem pixels_nonneg (a : ℝ) : 0≤pixels a := mul_nonneg (peak_nonneg _) (ceiling_nonneg _)
+
+theorem lift_nn (a : ℝ) (v : V) : 0≤liftSize a v := by
+  rw [liftSize,density_eq];positivity
+
+theorem fade_major (ha : 0<a) (v : V) : liftSize a v≤peak a*fade 4 v := by
+  let x := ‖v‖
+  have h : x + -x^2/(4*a^2) ≤ 25*a^2 + -4*x := by
+    field_simp
+    nlinarith [sq_nonneg (x-10*a^2)]
+  have hh : x * exp (-x^2/(4*a^2)) ≤ exp (25*a^2)*exp (-4*x) := by
+    apply (mul_le_mul_of_nonneg_right (show x ≤ exp x by linarith [Real.add_one_le_exp x])
+      (exp_pos _).le).trans
+    rw [←exp_add,←exp_add]
+    exact exp_le_exp.mpr h
+  have hc : 0< (4*π*a^2)^2*a^2 := by positivity
+  rw [liftSize,density_eq,peak,fade]
+  convert div_le_div_of_nonneg_right hh hc.le using 1 <;> dsimp [x] <;> ring
+
+def path (x y : V) (w : Net b) := (w:V)+(y-x)
+
+theorem folded (hb : Spaced b) (ha : 0<a) (x y : V) :
+    (∑' w : Net b, liftSize a (path x y w))≤pixels a * exp (-3*sep b x y) := by
+  obtain ⟨hi,hv⟩ := packed hb (show (0:ℝ)<1 by norm_num) (y-x)
+  let c := peak a*exp (-3*sep b x y)
+  have hc : 0≤c := mul_nonneg (peak_nonneg _) (exp_pos _).le
+  apply le_trans _ ((mul_le_mul_of_nonneg_left hv hc).trans_eq ?_)
+  · rw [←tsum_mul_left]
+    refine (lift_sum b ha (y-x)).tsum_le_tsum (fun w => ?_) (hi.mul_left c)
+    apply (fade_major ha _).trans
+    dsimp only [c]
+    rw [mul_assoc,fade,fade,←exp_add]
+    refine mul_le_mul_of_nonneg_left (exp_le_exp.mpr ?_) (peak_nonneg _)
+    unfold path
+    linarith [sep_le b x y w]
+  unfold pixels c
+  ring
+
+theorem folded_moment (hb : Spaced b) (ha : 0<a) (x y : V) (j : ℕ) :
+    Summable (fun w : Net b => ‖path x y w‖^j*liftSize a (path x y w)) ∧
+    (∑' w : Net b, ‖path x y w‖^j*liftSize a (path x y w))≤liftCost a j*pixels (2*a) := by
+  have hh := (lift_sum b (wider ha) (y-x)).mul_left (liftCost a j)
+  have hp := hh.of_nonneg_of_le
+    (fun w => mul_nonneg (pow_nonneg (norm_nonneg (path x y w)) j) (lift_nn a (path x y w)))
+    (fun w => lift_moment ha j (path x y w))
+  refine ⟨hp,(hp.tsum_le_tsum (fun w => lift_moment ha j (path x y w)) hh).trans ?_⟩
+  rw [tsum_mul_left]
+  apply mul_le_mul_of_nonneg_left _ (lift_cost_pos ..)
+  exact (folded hb (wider ha) x y).trans (mul_le_of_le_one_right (pixels_nonneg _)
+    (exp_le_one_iff.mpr (by nlinarith [sep_pos b x y])))
 
 end UV.SlabPhoton.Periodic
 

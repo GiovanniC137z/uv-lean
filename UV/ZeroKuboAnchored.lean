@@ -61,7 +61,6 @@ theorem one_shift (hp : ν ≠ 0) (hH : Row M (D.s/2) D.H)
   rw [←Finset.mul_sum,hs]
   have hn : ν.real univ ≠ 0 := measureReal_univ_ne_zero
   field_simp
-  ring
 
 theorem shift_estimate (hp : ν ≠ 0) (hK : Row M 1 D.K) (hH : Row M (D.s/2) D.H)
     (hs : (∑ i,M.r i^2)=4*ν.real univ) (hw : ∀ i, Budget ν M (D.s/2) i L (W i))

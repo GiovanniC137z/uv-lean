@@ -69,6 +69,7 @@ theorem response_expand {A B : Mat I} (h : Skew A) (k : Skew B) (t : ℝ) :
   dsimp only at hc
   rw [mul_sub,Matrix.mul_smul] at hc
   simp only [Matrix.mul_assoc] at hc ⊢
-  exact eq_sub_of_sub_eq' hc
+  rw [←hc]
+  abel
 
 end UV.SlabPhoton.FiniteHop

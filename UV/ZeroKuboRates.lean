@@ -71,7 +71,9 @@ theorem mirror_dressed : Mirror (dressed D M) := by
   intro i j
   simp only [dressed,resolvent,Matrix.add_apply,Matrix.smul_apply,shell_symm M D.s i j,
     Matrix.one_apply]
-  rw [eq_comm (a:=j)]
+  by_cases h : i=j
+  · subst j;rfl
+  rw [if_neg h.symm,if_neg h]
 
 theorem mirror_pair : Mirror (dressed D M*bare D M*dressed D M) := by
   let S := dressed D M

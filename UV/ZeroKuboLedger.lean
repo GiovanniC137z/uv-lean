@@ -66,7 +66,9 @@ theorem integrated_bound {K : Table I} (hp : Paid M a P u) (hs : Mirror P)
   obtain ⟨h₃,b₃⟩ := average hp hr hs' h
   simp only [limitTable,Matrix.add_apply]
   refine ⟨(h₁.add (h₂.add h₃)).add (h₂.add h₃),?_⟩
-  rw [integral_add (h₁.add (h₂.add h₃)) (h₂.add h₃),integral_add h₁ (h₂.add h₃),
+  have hi : Integrable (fun y => (P*K*P*Q y*P) o o + (P*Q y*(P*K*P)) o o) ν := h₂.add h₃
+  have hj : Integrable (fun y => (P*Q y*P) o o + ((P*K*P*Q y*P) o o + (P*Q y*(P*K*P)) o o)) ν := h₁.add hi
+  rw [integral_add hj hi,integral_add h₁ hi,
     integral_add h₂ h₃]
   unfold bill
   linarith
