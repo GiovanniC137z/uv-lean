@@ -1577,17 +1577,25 @@
       "status": "partial",
       "lean": [
         "UV.RelativeSoft.Chord.rapid",
-        "UV.RelativeSoft.Chord.rapid_column"
+        "UV.RelativeSoft.Chord.rapid_column",
+        "UV.RelativeSpectrum.shifted_spin_norm",
+        "UV.RelativeSpectrum.spin_decay",
+        "UV.RelativeSpectrum.trial_cost"
       ],
-      "scope": "Arbitrary polynomial decay is proved uniformly in the initial point for the lifted transform and on the cubic torus for each spin component of the incoming Fourier column. The general skew cell and estimates uniform in the random depth are separate."
+      "scope": "Arbitrary polynomial column decay holds for the lifted transform and the cubic spin components. On the general period cell the twisted and untwisted incoming estimates with integrable constants now include the power required by the charged spectral test. Uniform integrable bounds for every power on that cell remain open."
     },
     "unnumbered-243": {
       "status": "partial",
       "lean": [
         "UV.RelativeSoft.Chord.rapid_column",
-        "UV.RelativeSpectrum.skew_shift_resolvent_energy"
+        "UV.RelativeSpectrum.skew_shift_resolvent_energy",
+        "UV.RelativeSpectrum.trial_cost",
+        "UV.RelativeSoft.FlatPhoton.tilted_moment",
+        "UV.RelativeSpectrum.weighted_moment",
+        "UV.RelativeSpectrum.twist_controlled",
+        "UV.RelativeSpectrum.line_asymptotic"
       ],
-      "scope": "Pointwise Fourier column decay and the skew mass bound are available. Integrable constants at all orders for the weighted relative resolvent asymptotic have not been established."
+      "scope": "The actual normalized joint law at fixed widths and strict radial widths now gives the fourth-power error on the tested unit carrier eigenspinor for both grids. All orders of the matrix estimate remain separate."
     },
     "unnumbered-244": {
       "status": "verified",

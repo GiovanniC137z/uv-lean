@@ -60,7 +60,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | partial |
 | [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | verified |
 | [prop:spec-uv-soft-variance](../paper/current/UV.tex#L10105) | verified |
-| [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | partial |
+| [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | verified |
 | [prop:closing-uv-positive-boundary](../paper/current/UV.tex#L10429) | verified |
 | [prop:final-uv-charge-rigidity](../paper/current/UV.tex#L10689) | verified |
 | [prop:final-uv-gauss-frequency](../paper/current/UV.tex#L10781) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-706 of 758 labels have an individual mapping, including 539 verified, 40 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+706 of 758 labels have an individual mapping, including 540 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -333,7 +333,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:spec-uv-four-photon](../paper/current/UV.tex#L10085) | verified |
 | [eq:spec-uv-soft-variance](../paper/current/UV.tex#L10116) | verified |
 | [eq:closure-uv-depth-spectrum](../paper/current/UV.tex#L10191) | No separate equation mapping |
-| [eq:uv-relative-spectral-law](../paper/current/UV.tex#L10293) | partial |
+| [eq:uv-relative-spectral-law](../paper/current/UV.tex#L10293) | verified |
 | [eq:closing-uv-temporal-mark](../paper/current/UV.tex#L10451) | verified |
 | [eq:closing-uv-optical-ward](../paper/current/UV.tex#L10603) | verified |
 | [eq:closing-uv-density-hard](../paper/current/UV.tex#L10637) | verified |

@@ -4,7 +4,48 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 153 proved named results, 31 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 154 proved named results, 30 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+
+### The charged open covariance on both carrier grids
+
+For [the relative spectral test](../paper/current/UV.tex#L10265-L10376), use the actual
+inverse on the retained spinor space. On each momentum fibre the free inverse is
+$(m+i\gamma\cdot q)^{-1}$. The [Cayley construction](../UV/ZeroFreeRotation.lean)
+and [bounded skew perturbation](../UV/ZeroRelativeInverse.lean) give the
+open line $R=R_0(1+Y R_0)^{-1}$ and
+$\operatorname{Re}\langle f,Rf\rangle=m\|Rf\|^2$.
+Here $Y$ is the difference of the two chord operators with and without
+the fluctuating phase. The shift of the charged grid is the same in both terms.
+
+* The [weak matrix test](../UV/ZeroRestLaw.lean) puts the carrier gamma
+  matrix on the right. It even allows different scalar measures for different
+  test spinors. One unit spinor with carrier eigenvalue $+1$ suffices.
+  [A fourth-power bound](../UV/ZeroSpinMoment.lean) on $Y R_0 f$
+  has integrable coefficient under the positive joint law. The resulting
+  free asymptotics fix the mass and first two moments of a hypothetical
+  positive measure on the entire real line. Zero variance forces the
+  atom at $m$. This argument needs only the indicated finite rate.
+* [Resolvent variance](../UV/ZeroLineMoment.lean) then forces
+  $Y R_0 f=0$ almost surely at one carrier frequency.
+  [Support in the uniform norm](../UV/ZeroProfileSupport.lean) and
+  [a real transverse cosine](../UV/ZeroMaxwellPulse.lean) transfer that
+  equality to a family of deterministic fields. The two Fourier
+  sidebands are orthogonal. The [actual first variation](../UV/ZeroBandOrthogonal.lean)
+  contains a nonzero transverse Clifford entry times a strictly positive
+  Gaussian chord average. This contradicts the equality whenever the
+  real phase coupling and its fixed scale are both nonzero.
+* The [periodic law](../UV/ZeroPeriodicRest.lean) uses the same normalized
+  density as the measured photon. For [antiperiodic spinors](../UV/ZeroAntiRest.lean),
+  the half-grid trace is compared with **two** neighboring periodic
+  traces using [an exact inverse identity](../UV/ZeroHalfStep.lean).
+  Its three-inverse remainder is square summable. This yields the
+  [ordinary determinant bound](../UV/ZeroTwistDet.lean)
+  $\exp(C/\sigma^4)$, with positivity from [chiral pairing](../UV/ZeroTwistPositive.lean).
+  Both laws cover fixed widths and the [strict radial tip](../UV/ZeroStrictDepth.lean).
+
+This is an obstruction for the specified charged source at rest and the
+unsubtracted positive spectral test. It makes no inference about the
+spectral law of an arbitrary dressed observable or a different completion.
 
 ### Spectral rigidity of the measured transverse photon
 
@@ -308,7 +349,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 539 verified entries, 40 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 532 verified displays, 208 partial proofs, 263 definitions or hypotheses, two external dependencies and 112 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 540 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 532 verified displays, 208 partial proofs, 263 definitions or hypotheses, two external dependencies and 112 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
@@ -780,7 +821,7 @@ The [restored-source calculation](../UV/RestoredResponse.lean) differentiates th
 
 The [one-line Gaussian estimate](../UV/HeatLineCoincidence.lean) attains the Gamma budget exactly in the massless case. The same file proves divergence of the massless coincidence average for the zero-winding half-order selector, with the value $1/(32\pi^2r^2)$ at fixed positive depth.
 
-For the positive spectral-weight obstruction, Lean shows that matching the free carrier pole up to inverse-cubic little-o error forces a positive scalar spectral measure to be the free atom on a unit axial eigenspinor. The same eigenspinor obeys the exact two-frequency inequality for a positive probability representation. In the charged Hilbert-space comparison, the resolvent variance identity and the effect of strictly positive reweighting give the conditional contradiction with a nontrivial transverse perturbation. The explicit Gaussian cosine coefficient is nonzero after the actual free inverse. The differentiated kernel estimates and the positive-probability support step for the interacting source remain open. [Manuscript proposition](../paper/expanded/UV.tex#L10154) · [Scalar rigidity](../UV/ContinueRelativeSpectralMoment.lean) · [Two-frequency test](../UV/ContinueRelativeSpectralTest.lean) · [Conditional exclusion](../UV/ContinueRelativeSpectralObstruction.lean) · [Cosine coefficient](../UV/ContinueRelativeSpectralMark.lean)
+For the positive spectral-weight obstruction, Lean shows that matching the free carrier pole up to inverse-cubic little-o error forces a positive scalar spectral measure to be the free atom on a unit axial eigenspinor. The same eigenspinor obeys the exact two-frequency inequality for a positive probability representation. In the charged Hilbert-space comparison, the resolvent variance identity and the effect of strictly positive reweighting give the conditional contradiction with a nontrivial transverse perturbation. The explicit Gaussian cosine coefficient is nonzero after the actual free inverse. For the [charged open covariance on both carrier grids](#the-charged-open-covariance-on-both-carrier-grids), the interacting kernel estimate and support argument now give the required contradiction. [Manuscript proposition](../paper/expanded/UV.tex#L10154) · [Scalar rigidity](../UV/ContinueRelativeSpectralMoment.lean) · [Two-frequency test](../UV/ContinueRelativeSpectralTest.lean) · [Conditional exclusion](../UV/ContinueRelativeSpectralObstruction.lean) · [Cosine coefficient](../UV/ContinueRelativeSpectralMark.lean)
 
 The directional-power theorem now gives a necessary and sufficient test for the literal absolute momentum integral. It covers nonzero complex polynomial insertions, positive real line exponents and arbitrary fixed affine route shifts. The real symmetric precision must be positive semidefinite, the drift must vanish on its kernel, and the common kernel of the precision and all routes must be zero. For every subset `S` with `dim K_S > 0`, the strict inequality is `2∑_{e∈S}νₑ > dim K_S+n_{K_S}(P)`. The degree is attained on a nonzero restriction to an actual real affine ray. The proof preserves the complete polynomial under the absolute value, accounts for all simultaneous scales by ordered Schwinger sectors, and shows that equality forces divergence. The theorem applies to source terms whose absolute integrands have the displayed model form. [Original-model criterion](../UV/ContinueNetworkPowerCriterion.lean) · [Ordered Schwinger sectors](../UV/ContinueNetworkOrderedFlags.lean) · [Polynomial degree](../UV/ContinueNetworkPrecisionDegreeChart.lean) · [Manuscript theorem](../paper/expanded/UV.tex#L3275)
 

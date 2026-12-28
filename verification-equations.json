@@ -1045,13 +1045,20 @@
     ]
   },
   "eq:uv-relative-spectral-law": {
-    "status": "partial",
-    "scope": "Checks the consequences of the proposed positive spectral representation on the unit axial eigenspinor, with the exact iω+E denominator and both signs of E. The given high-frequency free asymptotic forces the scalar measure to be an atom, and the exact two-frequency inequality detects a deviation. A separate conditional Hilbert-space theorem rules it out for the averaged resolvent when the nontrivial perturbation hypothesis and the asymptotic hold. The representation is the premise under test.",
+    "status": "verified",
+    "scope": "This formula is the positive matrix representation being tested. Its weak scalar consequences, with the exact iω+E denominator on both signs, contradict the actual charged rest covariance for either spin structure at any nonzero real transverse coupling, for fixed widths and in the strict radial regime. A positive matrix measure would in particular give the excluded positive measure on the unit positive eigenspinor.",
     "lean": [
       "UV.ContinueRelativeSpectralMoment.measure_eq_dirac_of_resolvent_error",
       "UV.RelativeSoft.carrierSpectralDefect_eq_integral",
       "UV.RelativeSoft.carrierSpectral_two_frequency_bound",
-      "UV.RelativeSpectrum.no_positive_rest_fibre_of_weighted_resolvent"
+      "UV.RelativeSpectrum.no_positive_rest_fibre_of_weighted_resolvent",
+      "UV.RelativeSpectrum.no_rest_law",
+      "UV.RelativeSpectrum.periodic_rest",
+      "UV.RelativeSpectrum.strict_rest",
+      "UV.RelativeSpectrum.fixed_rest",
+      "UV.RelativeSpectrum.thermal_rest",
+      "UV.RelativeSpectrum.strict_thermal",
+      "UV.RelativeSpectrum.fixed_thermal"
     ]
   },
   "eq:closure-native-flux-uv": {
