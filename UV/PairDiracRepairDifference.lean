@@ -45,7 +45,7 @@ theorem mark_step (hf : ContDiff ℝ ∞ f) (u : Directions n) (v : UnitVector S
   have he : mark f (Fin.cons v u) (k+t • (r • v.val)) =
       (evalAt E u) (fderiv ℝ (iteratedFDeriv ℝ n f) (k+t • (r • v.val)) v.val) := by
     rw [mark,iteratedFDeriv_succ_apply_left]
-    simp only [Fin.cons_zero,Fin.tail,Fin.cons_succ]
+    simp only [Fin.cons_zero]
     rfl
   rw [he]
   exact hg

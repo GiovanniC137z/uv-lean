@@ -1,5 +1,5 @@
 import UV.PairDiracRepairTemporal
-import UV.PairDiracRepairHopping
+import UV.PairDiracRepairShift
 
 /-! All the labels on one straight lifted chord. The real interpolation parameters are independent for different insertions. Polarizations are unit vectors in the fixed spatial plane. -/
 
@@ -46,13 +46,13 @@ theorem shift_meas (l : Chord X n) : Measurable (shift l) :=
   Finset.measurable_fun_sum _ fun i _ => (l i).fraction_meas.smul (kick_meas _)
 
 theorem transfer_meas (l : Chord X n) : Measurable (transfer l) :=
-  Finset.measurable_fun_sum _ fun i _ => kick_meas _
+  Finset.measurable_fun_sum _ fun i _ => kick_meas (l i)
 
 theorem size_one (l : Chord X n) (x : X) : 1 ≤ size l x :=
-  Finset.one_le_prod' fun i _ => le_add_of_nonneg_right (norm_nonneg _)
+  Finset.one_le_prod fun i _ => le_add_of_nonneg_right (norm_nonneg (kick (l i) x))
 
 theorem bill_pos (a : ℝ) (l : Chord X n) (x : X) : 0 < bill a l x :=
-  Finset.prod_pos fun i _ => end_pos ..
+  Finset.prod_pos fun i _ => end_pos a (l i).kind ((l i).freq x) (kick (l i) x)
 
 theorem phase_meas (a : ℝ) (l : Chord X n) :
     Measurable (fun z : X × ℝ => phases a l z.1 z.2) := by
