@@ -15,7 +15,8 @@ set_option maxHeartbeats 1500000
 
 open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
 open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
-open UV.RevisionCurvatureDeterminant (latticeFrequency) UV.FurtherCurvatureShell
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
 open Real UV.SlabPhoton.Periodic
 open scoped RealInnerProductSpace ContDiff
 
@@ -64,6 +65,6 @@ theorem horizontal_bound {R : ℝ} (hr : 0<R) (d : V) (k : MeanZeroMode) :
 theorem vertical_bound {R : ℝ} (hr : 0<R) (d : V) (k : MeanZeroMode) :
     |vertical R d k|≤latticeFrequency k*(‖d‖/R) := by
   rw [vertical,abs_neg]
-  exact (Real.abs_sin_le_abs _).trans (turn_size hr d k)
+  exact Real.abs_sin_le_abs.trans (turn_size hr d k)
 
 end UV.SlabPhoton.Harmonics

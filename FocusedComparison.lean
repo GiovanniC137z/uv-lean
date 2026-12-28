@@ -1,3 +1,15 @@
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Tactic
+import Mathlib.MeasureTheory.Integral.Pi
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Probability.ProductMeasure
+import Mathlib.MeasureTheory.Function.L2Space
 import UV.ContinueCompressedModesDeterminant
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Calculus.MeanValue
@@ -20,6 +32,1266 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import UV.HeatLinkMaxwellCovariance
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import UV.ContinueCurvatureGaussian
+
+/-! A direct one-dimensional transport proof for the comparison of
+Gaussian projections. Use strictly positive continuous densities,
+as is the case for the exponential of a real loop logarithm. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+structure Density (f : ℝ → ℝ) : Prop where
+  cont : Continuous f
+  pos : ∀ x,0<f x
+  int : Integrable f
+
+def prim (f : ℝ → ℝ) (x : ℝ) := (∫ t in Iic (0:ℝ),f t)+(∫ t in (0:ℝ)..x,f t)
+
+variable {f : ℝ → ℝ} (h : Density f)
+include h
+
+theorem prim_step (x : ℝ) : HasDerivAt (prim f) (f x) x :=
+  (intervalIntegral.integral_hasDerivAt_right (h.cont.intervalIntegrable _ _)
+    (h.cont.stronglyMeasurableAtFilter _ _) h.cont.continuousAt).const_add _
+
+theorem prim_strict : StrictMono (prim f) :=
+  strictMono_of_hasDerivAt_pos (prim_step h) h.pos
+
+theorem prim_lower : Tendsto (prim f) atBot (𝓝 0) := by
+  have ht := intervalIntegral_tendsto_integral_Iic (0:ℝ) (h.int.integrableOn)
+    (show Tendsto (fun x : ℝ => x) atBot atBot from tendsto_id)
+  have he (x : ℝ) : prim f x=(∫ t in Iic (0:ℝ),f t)-(∫ t in x..0,f t) := by
+    rw [prim,intervalIntegral.integral_symm,sub_eq_add_neg]
+  rw [funext he]
+  simpa only [sub_self] using (tendsto_const_nhds (x:=∫ t in Iic (0:ℝ),f t)).sub ht
+
+theorem prim_upper : Tendsto (prim f) atTop (𝓝 (∫ t,f t)) := by
+  have ht := intervalIntegral_tendsto_integral_Ioi (0:ℝ) h.int.integrableOn
+    (show Tendsto (fun x : ℝ => x) atTop atTop from tendsto_id)
+  have hh := integral_add_compl (measurableSet_Iic (a:=(0:ℝ))) h.int
+  rw [compl_Iic] at hh
+  rw [←hh]
+  exact tendsto_const_nhds.add ht
+
+theorem prim_range (x : ℝ) : prim f x∈Ioo 0 (∫ t,f t) := by
+  have hl : 0≤prim f (x-1) := le_of_tendsto (prim_lower h)
+    ((eventually_le_atBot (x-1)).mono fun _ hy => (prim_strict h).monotone hy)
+  have hr : prim f (x+1)≤∫ t,f t := ge_of_tendsto (prim_upper h)
+    ((eventually_ge_atTop (x+1)).mono fun _ hy => (prim_strict h).monotone hy)
+  exact ⟨hl.trans_lt (prim_strict h (by linarith)),(prim_strict h (by linarith)).trans_le hr⟩
+
+theorem total_pos : 0<∫ t,f t :=
+  (prim_range h 0).1.trans (prim_range h 0).2
+
+theorem onto {x : ℝ} (hx : x∈Ioo 0 (∫ t,f t)) : x∈range (prim f) := by
+  obtain ⟨u,hu⟩ := ((prim_lower h).eventually (eventually_lt_nhds hx.1)).exists
+  obtain ⟨v,hv⟩ := ((prim_upper h).eventually (eventually_gt_nhds hx.2)).exists
+  exact intermediate_value_univ u v (continuous_iff_continuousAt.mpr
+    fun y => (prim_step h y).continuousAt) ⟨hu.le,hv.le⟩
+
+end UV.SlabPhoton
+
+end
+
+/-! Quantile map for two positive densities. Work only in the open
+range of the cumulative integral, where its inverse is differentiable. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open Function
+variable {f g : ℝ → ℝ}
+
+theorem inverse_step (h : Density f) {x : ℝ} (hx : x∈Ioo 0 (∫ t,f t)) :
+    HasDerivAt (invFun (prim f)) (f (invFun (prim f) x))⁻¹ x := by
+  have he : ∀ᶠ y in 𝓝 x,prim f (invFun (prim f) y)=y :=
+    (eventually_mem_set.mpr (Ioo_mem_nhds hx.1 hx.2)).mono fun _ hy => invFun_eq (onto h hy)
+  have hc : ContinuousAt (invFun (prim f)) x := by
+    apply tendsto_order.mpr
+    constructor
+    · intro a ha
+      have ha' := prim_strict h ha
+      rw [he.self_of_nhds] at ha'
+      filter_upwards [he,eventually_gt_nhds ha'] with y hy hy'
+      apply (prim_strict h).lt_iff_lt.mp
+      rwa [hy]
+    · intro a ha
+      have ha' := prim_strict h ha
+      rw [he.self_of_nhds] at ha'
+      filter_upwards [he,eventually_lt_nhds ha'] with y hy hy'
+      apply (prim_strict h).lt_iff_lt.mp
+      rwa [hy]
+  exact HasDerivAt.of_local_left_inverse hc (prim_step h _) (h.pos _).ne' he
+
+def ratio (f g : ℝ → ℝ) := (∫ x,g x)/(∫ x,f x)
+def push (f g : ℝ → ℝ) (x : ℝ) := invFun (prim g) (ratio f g*prim f x)
+
+theorem ratio_pos (hf : Density f) (hg : Density g) : 0<ratio f g :=
+  div_pos (total_pos hg) (total_pos hf)
+
+theorem ratio_id (hf : Density f) (g : ℝ → ℝ) :
+    ratio f g*(∫ x,f x)=(∫ x,g x) := div_mul_cancel₀ _ (total_pos hf).ne'
+
+theorem push_step (hf : Density f) (hg : Density g) (x : ℝ) :
+    HasDerivAt (push f g) (ratio f g*f x/g (push f g x)) x := by
+  have hp := ratio_pos hf hg
+  have hy : ratio f g * prim f x ∈ Ioo 0 (∫ t,g t) :=
+    ⟨mul_pos hp (prim_range hf x).1,(mul_lt_mul_of_pos_left
+      (prim_range hf x).2 hp).trans_eq (ratio_id hf g)⟩
+  have hd := (inverse_step hg hy).comp x ((prim_step hf x).const_mul (ratio f g))
+  rw [div_eq_mul_inv,mul_comm]
+  exact hd
+
+end UV.SlabPhoton
+
+end
+
+/-! The one-dimensional midpoint inequality. Compare the cumulative
+integral at the transported midpoint by its derivative. This avoids
+any appeal to an external variance or convexity theorem. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+theorem mean_slope {a b c r : ℝ} (ha : 0<a) (hb : 0<b) (hc : 0<c)
+    (hr : 0<r) (h : a*b≤c^2) :
+    Real.sqrt r*a ≤ c*((1+r*a/b)/2) := by
+  apply le_of_sq_le_sq _ (by positivity)
+  calc
+    _ = a*b*(r*a/b) := by rw [mul_pow,Real.sq_sqrt hr.le];field_simp
+    _ ≤ c^2*(r*a/b) := mul_le_mul_of_nonneg_right h (by positivity)
+    _ ≤ _ := by
+      rw [mul_pow]
+      exact mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg (1-r*a/b)]) (sq_nonneg _)
+
+variable {f g h : ℝ → ℝ} (hf : Density f) (hg : Density g) (hh : Density h)
+    (hm : ∀ x y,f x*g y≤h ((x+y)/2)^2)
+
+def excess (f g h : ℝ → ℝ) (x : ℝ) :=
+  prim h ((x+push f g x)/2)-Real.sqrt (ratio f g)*prim f x
+
+include hf hg hh hm
+theorem excess_mono : Monotone (excess f g h) := by
+  have hd (x : ℝ) : HasDerivAt (excess f g h)
+      (h ((x+push f g x)/2)*((1+ratio f g*f x/g (push f g x))/2)-
+        Real.sqrt (ratio f g)*f x) x :=
+    ((prim_step hh _).comp x (((hasDerivAt_id' x).fun_add (push_step hf hg x)).div_const 2)).fun_sub
+      ((prim_step hf x).const_mul _)
+  apply monotone_of_hasDerivAt_nonneg hd
+  intro x
+  exact sub_nonneg.mpr (mean_slope (hf.pos _) (hg.pos _) (hh.pos _) (ratio_pos hf hg) (hm _ _))
+
+theorem midpoint_line : (∫ x,f x)*(∫ x,g x)≤(∫ x,h x)^2 := by
+  have he (x : ℝ) : 0≤excess f g h x := by
+    have ht := (prim_lower hf).const_mul (Real.sqrt (ratio f g))
+    rw [mul_zero] at ht
+    have hz := ht.neg
+    rw [neg_zero] at hz
+    apply le_of_tendsto hz
+    filter_upwards [eventually_le_atBot x] with y hy
+    apply le_trans _ (excess_mono hf hg hh hm hy)
+    simp only [excess,sub_eq_add_neg]
+    exact le_add_of_nonneg_left (prim_range hh _).1.le
+  have hu : Real.sqrt (ratio f g)*(∫ x,f x) ≤ ∫ x,h x := by
+    refine le_of_tendsto ((prim_upper hf).const_mul _) (.of_forall fun x => ?_)
+    exact (sub_nonneg.mp (he x)).trans (prim_range hh _).2.le
+  have hc := pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (total_pos hf).le) hu 2
+  rw [mul_pow,Real.sq_sqrt (ratio_pos hf hg).le,pow_two,←mul_assoc,ratio_id hf g,mul_comm] at hc
+  exact hc
+
+end UV.SlabPhoton
+
+end
+
+/-! Finite Gaussian coordinates. The class of densities bounded by
+a multiple of the broader Gaussian is closed under marginalization.
+All integral comparisons below use Lebesgue measure. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open MeasureTheory.Measure
+abbrev Cube (n : ℕ) := Fin n → ℝ
+def broad (x : ℝ) := Real.exp (-(1/4:ℝ)*x^2)
+variable {n : ℕ}
+
+def wide (x : Cube n) := ∏ i,broad (x i)
+
+theorem broad_int : Integrable broad := integrable_exp_neg_mul_sq (by norm_num : (0:ℝ)<1/4)
+theorem wide_int (n : ℕ) : Integrable (wide (n:=n)) :=
+  Integrable.fintype_prod (fun _ => broad_int)
+
+theorem wide_pos (x : Cube n) : 0<wide x := Finset.prod_pos (fun _ _ => Real.exp_pos _)
+
+theorem wide_le (x : Cube n) : wide x≤1 := by
+  exact Finset.prod_le_one (fun _ _ => (Real.exp_pos _).le) fun _ _ =>
+    Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (sq_nonneg _))
+
+structure Light (f : Cube n → ℝ) : Prop where
+  cont : Continuous f
+  pos : ∀ x,0<f x
+  dom : ∃ C : ℝ,0≤C ∧ ∀ x,f x≤C*wide x
+
+theorem light_int {f : Cube n → ℝ} (h : Light f) : Integrable f := by
+  obtain ⟨C,_,hc⟩ := h.dom
+  exact ((wide_int _).const_mul C).mono' h.cont.aestronglyMeasurable (ae_of_all _ fun x => by
+    rw [Real.norm_of_nonneg (h.pos x).le]
+    exact hc x)
+
+def splice (p : ℝ × Cube n) : Cube (n+1) := Fin.cons p.1 p.2
+
+theorem splice_cont (n : ℕ) : Continuous (splice (n:=n)) := by
+  apply continuous_pi
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · simp [splice]
+    exact continuous_fst
+  · simp [splice]
+    fun_prop
+
+theorem splice_preserve (n : ℕ) : MeasurePreserving (splice (n:=n)) := by
+  have h := (volume_preserving_piFinSuccAbove (fun _ : Fin (n+1) => ℝ) 0).symm
+  have he : ⇑(MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n+1) => ℝ) 0).symm =
+      (splice (n:=n) : ℝ × Cube n → Cube (n+1)) := by
+    funext p
+    simp only [MeasurableEquiv.piFinSuccAbove_symm_apply,Fin.insertNthEquiv,
+      Fin.insertNth_zero,Equiv.coe_fn_mk,Fin.zero_succAbove,cast_eq,splice]
+  rw [←he]
+  exact h
+
+theorem splice_wide (x : Cube n) (t : ℝ) : wide (splice (t,x))=broad t*wide x := by
+  simp only [wide,Fin.prod_univ_succ,splice,Fin.cons_zero,Fin.cons_succ]
+
+def marg (f : Cube (n+1) → ℝ) (x : Cube n) := ∫ t,f (splice (t,x))
+
+variable {f : Cube (n+1) → ℝ} (h : Light f)
+include h
+
+theorem slice_density (x : Cube n) : Density (fun t => f (splice (t,x))) := by
+  have hc : Continuous (fun t => f (splice (t,x))) :=
+    h.cont.comp ((splice_cont n).comp (continuous_id.prodMk continuous_const))
+  obtain ⟨C,hC,hb⟩ := h.dom
+  refine ⟨hc,fun _ => h.pos _,((broad_int.const_mul C).mul_const (wide x)).mono'
+    hc.aestronglyMeasurable (ae_of_all _ fun t => ?_)⟩
+  rw [Real.norm_of_nonneg (h.pos _).le, mul_assoc,← splice_wide]
+  exact hb _
+
+end UV.SlabPhoton
+
+end
+
+/-! A midpoint comparison survives each integration of one coordinate.
+The Gaussian domination justifies all passages to these marginals. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {f : Cube (n+1) → ℝ} (hf : Light f)
+
+include hf
+theorem marg_cont : Continuous (marg f) := by
+  obtain ⟨C,hC,hb⟩ := hf.dom
+  rw [continuous_iff_continuousAt]
+  intro x
+  refine continuousAt_of_dominated (F:=fun y t => f (splice (t,y))) (bound:=fun t => C*broad t)
+    (.of_forall fun y => (slice_density hf y).cont.aestronglyMeasurable)
+    (.of_forall fun y => ae_of_all _ fun t => ?_) (broad_int.const_mul _) ?_
+  · rw [Real.norm_of_nonneg (hf.pos _).le]
+    apply (hb _).trans
+    rw [splice_wide,←mul_assoc]
+    exact mul_le_of_le_one_right (mul_nonneg hC (Real.exp_pos _).le) (wide_le _)
+  exact ae_of_all _ fun t => (hf.cont.comp ((splice_cont n).comp
+    ((continuous_const (y:=t)).prodMk continuous_id))).continuousAt
+
+theorem marg_light : Light (marg f) := by
+  obtain ⟨C,hC,hb⟩ := hf.dom
+  refine ⟨marg_cont hf,fun x => total_pos (slice_density hf x),
+    C*(∫ t,broad t),mul_nonneg hC (integral_nonneg fun _ => (Real.exp_pos _).le),fun x => ?_⟩
+  rw [←integral_const_mul,←integral_mul_const]
+  apply integral_mono (slice_density hf x).int ((broad_int.const_mul C).mul_const (wide x))
+  intro t
+  dsimp only
+  rw [mul_assoc,←splice_wide]
+  exact hb _
+
+theorem marg_integral : (∫ x,marg f x)=∫ x,f x := by
+  have hp := splice_preserve n
+  have hi : Integrable (fun p : ℝ × Cube n => f (splice p)) :=
+    hp.integrable_comp_of_integrable (light_int hf)
+  unfold marg
+  rw [← integral_prod_symm _ hi]
+  have he := integral_map hp.measurable.aemeasurable
+    (hf.cont.aestronglyMeasurable (μ:=Measure.map splice (volume (α:=ℝ × Cube n))))
+  rw [hp.map_eq] at he
+  exact he.symm
+
+omit hf
+def midpoint {n : ℕ} (x y : Cube n) := fun i => (x i+y i)/2
+
+theorem splice_mid (x y : Cube n) (r s : ℝ) :
+    midpoint (splice (r,x)) (splice (s,y))=splice ((r+s)/2,midpoint x y) := by
+  funext i
+  refine Fin.cases ?_ (fun _ => ?_) i <;> simp [midpoint,splice]
+
+theorem mass_empty (f : Cube 0 → ℝ) : (∫ x,f x)=f 0 := by
+  have he : f=fun _ => f 0 := funext fun _ => congrArg f (Subsingleton.elim _ _)
+  calc
+    _ = ∫ _ : Cube 0,f 0 := congrArg (fun g : Cube 0 → ℝ => ∫ x,g x) he
+    _ = f 0 := by
+      have hh : (volume : Measure (Cube 0)) univ=1 :=
+        Measure.pi_empty_univ (fun _ : Fin 0 => (volume : Measure ℝ))
+      simp only [integral_const,measureReal_def,hh,ENNReal.toReal_one,one_smul]
+
+theorem midpoint_cube {n : ℕ} {f g h : Cube n → ℝ} (hf : Light f) (hg : Light g)
+    (hh : Light h) (hm : ∀ x y,f x*g y ≤ h (midpoint x y)^2) :
+    (∫ x,f x)*(∫ x,g x)≤(∫ x,h x)^2 := by
+  induction n with
+  | zero =>
+    rw [mass_empty,mass_empty,mass_empty]
+    simpa only [show midpoint (0:Cube 0) 0=0 from Subsingleton.elim _ _] using hm 0 0
+  | succ n ih =>
+    rw [←marg_integral hf,←marg_integral hg,←marg_integral hh]
+    apply ih (marg_light hf) (marg_light hg) (marg_light hh)
+    intro x y
+    exact midpoint_line (slice_density hf x) (slice_density hg y)
+      (slice_density hh (midpoint x y)) fun r s => by simpa only [splice_mid] using hm (splice (r,x)) (splice (s,y))
+
+end UV.SlabPhoton
+
+end
+
+/-! Real coordinates in the free Gaussian metric. The mixed estimate
+will use the joint metric of the horizontal transverse block and
+the instantaneous temporal block. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ}
+def quad (u : Cube n) := ∑ i,u i^2
+def probe (u x : Cube n) := ∑ i,u i*x i
+
+theorem quad_nonneg (u : Cube n) : 0≤quad u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem probe_cont (u : Cube n) : Continuous (probe u) := by unfold probe;fun_prop
+theorem quad_cont (n) : Continuous (quad (n:=n)) := by unfold quad;fun_prop
+
+theorem quad_smul (u : Cube n) (s : ℝ) : quad (s • u)=s^2 * quad u := by
+  simp only [quad,Pi.smul_apply,smul_eq_mul,mul_pow,Finset.mul_sum]
+
+theorem even_quad (x h : Cube n) :
+    quad (x+h)+quad (x-h)=2*quad x+2*quad h := by
+  simp only [quad,Finset.mul_sum,←Finset.sum_add_distrib,Pi.add_apply,Pi.sub_apply]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem pair_diff (u x h : Cube n) : probe u (x+h)-probe u (x-h)=2*probe u h := by
+  simp only [probe,Finset.mul_sum,←Finset.sum_sub_distrib,Pi.add_apply,Pi.sub_apply]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem pair_scale (u : Cube n) (s : ℝ) : probe u (s • u)=s*quad u := by
+  simp only [probe,quad,Finset.mul_sum,Pi.smul_apply,smul_eq_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem quad_gap (x u : Cube n) (r : ℝ) :
+    quad (x-r • u)=quad x-2*r*probe u x+r^2*quad u := by
+  simp only [quad,probe,Finset.mul_sum,←Finset.sum_add_distrib,←Finset.sum_sub_distrib,
+    Pi.smul_apply,Pi.sub_apply,smul_eq_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+def freePrice (u : Cube n) (t a : ℝ) := t^2*quad u/a
+
+theorem optimized (u h : Cube n) (t : ℝ) {a : ℝ} (ha : 0<a) :
+    2*t*probe u h-a*quad h ≤ freePrice u t a := by
+  have hn := quad_nonneg (h-(t/a) • u)
+  rw [quad_gap] at hn
+  have he : freePrice u t a-(2*t*probe u h-a*quad h)=
+      a*(quad h-2*(t/a)*probe u h+(t/a)^2*quad u) := by
+    unfold freePrice
+    field_simp
+    ring
+  exact sub_nonneg.mp (he.symm ▸ mul_nonneg ha.le hn)
+
+theorem optimum (u : Cube n) (t : ℝ) {a : ℝ} (ha : 0<a) :
+    2*t*probe u ((t/a) • u)-a*quad ((t/a) • u)=freePrice u t a := by
+  rw [pair_scale,quad_smul,freePrice]
+  field_simp
+  ring
+
+theorem wide_eq (x : Cube n) : wide x=Real.exp (-(1/4:ℝ)*quad x) := by
+  rw [wide,quad,Finset.mul_sum,Real.exp_sum]
+  rfl
+
+end UV.SlabPhoton
+
+end
+
+/-! The logarithm is bounded at each finite volume. Only its
+central second difference will have to be uniform in volume.
+Every real linear tilt is integrable. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ}
+structure BoundedLog (V : Cube n → ℝ) : Prop where
+  cont : Continuous V
+  top : ∃ A : ℝ,∀ x,V x≤A
+
+def Curvature (V : Cube n → ℝ) (δ : ℝ) :=
+  ∀ x h, |V (x+h)+V (x-h)-2*V x| ≤ δ*quad h
+
+def exponent (V : Cube n → ℝ) (u : Cube n) (t : ℝ) (x : Cube n) :=
+  V x-quad x/2+t*probe u x
+def tilt (V : Cube n → ℝ) (u : Cube n) (t : ℝ) (x : Cube n) :=
+  Real.exp (exponent V u t x)
+def Z (V : Cube n → ℝ) (u : Cube n) (t : ℝ) := ∫ x,tilt V u t x
+
+theorem exponent_pair (V : Cube n → ℝ) (u x h : Cube n) (t : ℝ) :
+    exponent V u t (x+h)+exponent V u (-t) (x-h) =
+      2*exponent V u 0 x+(V (x+h)+V (x-h)-2*V x)+(2*t*probe u h-quad h) := by
+  unfold exponent
+  linear_combination -1/2 * even_quad x h + t * pair_diff u x h
+
+variable {V : Cube n → ℝ} (hv : BoundedLog V)
+include hv
+theorem tilt_light (u : Cube n) (t : ℝ) : Light (tilt V u t) := by
+  obtain ⟨A,hA⟩ := hv.top
+  refine ⟨((hv.cont.sub ((quad_cont n).div_const _)).add
+    (continuous_const.mul (probe_cont u))).rexp,fun _ => Real.exp_pos _,
+    Real.exp (A+t^2*quad u),(Real.exp_pos _).le,fun x => ?_⟩
+  rw [tilt,exponent,wide_eq,←Real.exp_add,Real.exp_le_exp]
+  have h := quad_nonneg (x-(2*t) • u)
+  rw [quad_gap] at h
+  linarith [hA x]
+
+theorem Z_pos (u : Cube n) (t : ℝ) : 0<Z V u t := by
+  have h := tilt_light hv u t
+  exact integral_pos_of_integrable_nonneg_nonzero h.cont (light_int h)
+    (fun x => (h.pos x).le) (h.pos 0).ne'
+
+omit hv
+theorem light_scale {f : Cube n → ℝ} (h : Light f) {c : ℝ} (hc : 0<c) :
+    Light (fun x => c*f x) := by
+  obtain ⟨A,ha,hA⟩ := h.dom
+  exact ⟨continuous_const.mul h.cont,fun _ => mul_pos hc (h.pos _),
+    c*A,mul_nonneg hc.le ha,fun x => by rw [mul_assoc];exact mul_le_mul_of_nonneg_left (hA x) hc.le⟩
+
+end UV.SlabPhoton
+
+end
+
+/-! The product of opposite source tilts satisfies two sharp
+Gaussian bounds. The lower bound uses only a translation and an
+integrated arithmetic-geometric mean inequality. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {V : Cube n → ℝ} {δ : ℝ}
+
+theorem weighted_mean {a b c r s : ℝ} (hr : 0<r) (hs : 0<s)
+    (ha : 0<a) (hb : 0<b) (hc : c^2≤a*b) :
+    2*Real.sqrt (r*s)*c ≤ s*a+r*b := by
+  apply le_of_sq_le_sq _ (by positivity)
+  rw [mul_pow,mul_pow,Real.sq_sqrt (mul_nonneg hr.le hs.le)]
+  nlinarith [sq_nonneg (s*a-r*b),mul_le_mul_of_nonneg_left hc (mul_pos hr hs).le]
+
+theorem integrated_mean {f g h : Cube n → ℝ} (hf : Light f) (hg : Light g)
+    (hh : Light h) (p : Cube n) (he : ∀ x,h x^2≤f (x+p)*g (x-p)) :
+    (∫ x,h x)^2 ≤ (∫ x,f x)*(∫ x,g x) := by
+  let r := ∫ x,f x
+  let s := ∫ x,g x
+  have hr : 0<r := integral_pos_of_integrable_nonneg_nonzero hf.cont (light_int hf)
+    (fun x => (hf.pos x).le) (hf.pos 0).ne'
+  have hs : 0<s := integral_pos_of_integrable_nonneg_nonzero hg.cont (light_int hg)
+    (fun x => (hg.pos x).le) (hg.pos 0).ne'
+  have hi := (light_int hf).comp_add_right p
+  have hj := (light_int hg).comp_sub_right p
+  have h₁ := integral_mono ((light_int hh).const_mul (2*Real.sqrt (r*s)))
+    ((hi.const_mul s).add (hj.const_mul r))
+    (fun x => weighted_mean hr hs (hf.pos _) (hg.pos _) (he x))
+  simp only [Pi.add_apply] at h₁
+  rw [integral_add (hi.const_mul s) (hj.const_mul r),integral_const_mul,
+    integral_const_mul,integral_const_mul,integral_add_right_eq_self,integral_sub_right_eq_self] at h₁
+  have h₂ : 2*Real.sqrt (r*s)*(∫ x,h x)≤s*r+r*s := h₁
+  have ht := Real.sqrt_pos.mpr (mul_pos hr hs)
+  have hu : (∫ x,h x)≤Real.sqrt (r*s) := by
+    apply le_of_mul_le_mul_left _ ht
+    nlinarith [Real.sq_sqrt (mul_pos hr hs).le]
+  exact (pow_le_pow_left₀ (integral_nonneg fun _ => (hh.pos _).le) hu 2).trans_eq
+    (Real.sq_sqrt (mul_pos hr hs).le)
+
+variable (hv : BoundedLog V) (hd : Curvature V δ) (u : Cube n) (t : ℝ)
+def comparison (V : Cube n → ℝ) (u : Cube n) (t a : ℝ) :=
+  Real.exp (freePrice u t a)*Z V u 0 ^2
+def twoTilts (V : Cube n → ℝ) (u : Cube n) (t : ℝ) := Z V u t*Z V u (-t)
+
+theorem price_eq (a : ℝ) :
+    comparison V u t a=(∫ x,Real.exp (freePrice u t a/2)*tilt V u 0 x)^2 := by
+  rw [comparison,integral_const_mul,mul_pow,← Real.exp_nat_mul,Z]
+  norm_num
+  left
+  ring
+
+include hv hd
+theorem tilt_upper (hδ : δ<1) : twoTilts V u t≤comparison V u t (1-δ) := by
+  rw [price_eq]
+  apply midpoint_cube (tilt_light hv u t) (tilt_light hv u (-t))
+    (light_scale (tilt_light hv u 0) (Real.exp_pos _))
+  intro x y
+  let p : Cube n := fun i => (x i-y i)/2
+  have hx : midpoint x y+p=x := by ext; simp only [Pi.add_apply,midpoint,p];ring
+  have hy : midpoint x y-p=y := by ext; simp only [Pi.sub_apply,midpoint,p];ring
+  simp only [tilt,←Real.exp_add,←Real.exp_nat_mul,Real.exp_le_exp,Nat.cast_ofNat]
+  have he := exponent_pair V u (midpoint x y) p t
+  rw [hx,hy] at he
+  have hu := (abs_le.mp (hd (midpoint x y) p)).2
+  rw [hx,hy] at hu
+  linarith [optimized u p t (sub_pos.mpr hδ)]
+
+theorem tilt_lower (hδ : 0≤δ) : comparison V u t (1+δ)≤twoTilts V u t := by
+  rw [price_eq]
+  let p := (t/(1+δ)) • u
+  apply integrated_mean (tilt_light hv u t) (tilt_light hv u (-t))
+    (light_scale (tilt_light hv u 0) (Real.exp_pos _)) p
+  intro x
+  simp only [tilt,←Real.exp_add,←Real.exp_nat_mul,Real.exp_le_exp,Nat.cast_ofNat]
+  have ht : 2*t*probe u p-(1+δ)*quad p=freePrice u t (1+δ) :=
+    optimum u t (by positivity)
+  linarith [exponent_pair V u x p t,(abs_le.mp (hd x p)).1]
+
+end UV.SlabPhoton
+
+end
+
+/-! Differentiate a real exponential tilt under the integral. The
+dominant consists of two fixed tilts of the same density, one in
+each direction, and controls every prescribed polynomial order. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {V : Cube n → ℝ} (hv : BoundedLog V) (u : Cube n)
+def inserted (V : Cube n → ℝ) (u : Cube n) (j : ℕ) (t : ℝ) (x : Cube n) :=
+  (probe u x)^j*tilt V u t x
+
+theorem cost_exp (y : ℝ) (j : ℕ) : |y|^j≤Real.exp (j*|y|) := by
+  rw [Real.exp_nat_mul]
+  exact pow_le_pow_left₀ (abs_nonneg _) (by linarith [Real.add_one_le_exp |y|]) _
+
+theorem tilt_dom (V : Cube n → ℝ) (j : ℕ) {t s : ℝ} (hs : |t|+j≤s) (x : Cube n) :
+    ‖inserted V u j t x‖≤tilt V u s x+tilt V u (-s) x := by
+  have hp := Real.exp_pos (exponent V u t x)
+  rw [inserted,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_pos (show 0<tilt V u t x from hp)]
+  apply (mul_le_mul_of_nonneg_right (cost_exp _ _) hp.le).trans
+  rw [←Real.exp_add]
+  have ht := mul_le_mul_of_nonneg_right hs (abs_nonneg (probe u x))
+  have hq := le_abs_self (t*probe u x)
+  rw [abs_mul] at hq
+  rcases le_total 0 (probe u x) with h|h
+  · apply le_add_of_le_of_nonneg _ (Real.exp_pos _).le
+    apply Real.exp_le_exp.mpr
+    rw [abs_of_nonneg h] at ht hq ⊢
+    unfold exponent
+    linarith
+  · apply le_add_of_nonneg_of_le (Real.exp_pos _).le
+    apply Real.exp_le_exp.mpr
+    rw [abs_of_nonpos h] at ht hq ⊢
+    unfold exponent
+    linarith
+
+theorem insert_step (V : Cube n → ℝ) (j : ℕ) (x : Cube n) (t : ℝ) :
+    HasDerivAt (fun s => inserted V u j s x) (inserted V u (j+1) t x) t := by
+  have he : HasDerivAt (fun s => exponent V u s x) (probe u x) t := by
+    simpa only [one_mul,exponent] using
+      ((hasDerivAt_id' t).mul_const (probe u x)).const_add (V x-quad x/2)
+  convert he.exp.const_mul ((probe u x)^j) using 1
+  unfold inserted tilt
+  ring
+
+include hv
+theorem inserted_cont (j : ℕ) (t : ℝ) : Continuous (inserted V u j t) :=
+  ((probe_cont u).pow j).mul (tilt_light hv u t).cont
+
+theorem inserted_int (j : ℕ) (t : ℝ) : Integrable (inserted V u j t) :=
+  ((light_int (tilt_light hv u (|t|+j))).add (light_int (tilt_light hv u (-(|t|+j))))).mono'
+    (inserted_cont hv u j t).aestronglyMeasurable (ae_of_all _ (tilt_dom u V j le_rfl))
+
+def moment (V : Cube n → ℝ) (u : Cube n) (j : ℕ) (t : ℝ) := ∫ x,inserted V u j t x
+
+theorem moment_step (j : ℕ) (t : ℝ) :
+    HasDerivAt (moment V u j) (moment V u (j+1) t) t := by
+  let s := |t|+1+((j+1:ℕ):ℝ)
+  have hh (r) (hr : r∈Metric.ball t 1) : |r|+((j+1:ℕ):ℝ)≤s := by
+    have h := Metric.mem_ball.mp hr
+    rw [Real.dist_eq] at h
+    unfold s
+    linarith [abs_sub_abs_le_abs_sub r t]
+  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F:=inserted V u j) (F':=inserted V u (j+1)) (μ:=volume) (x₀:=t)
+    (bound:=fun x => tilt V u s x+tilt V u (-s) x) zero_lt_one
+    (.of_forall fun r => (inserted_cont hv u j r).aestronglyMeasurable)
+    (inserted_int hv u j t) (inserted_cont hv u (j+1) t).aestronglyMeasurable
+    (ae_of_all _ fun x r hr => tilt_dom u V _ (hh r hr) x)
+    ((light_int (tilt_light hv u s)).add (light_int (tilt_light hv u (-s))))
+    (ae_of_all _ fun x r _ => insert_step u V j x r)).2
+
+theorem Z_step (t : ℝ) : HasDerivAt (Z V u) (moment V u 1 t) t := by
+  have h : moment V u 0=Z V u := by ext; simp [moment,inserted,Z]
+  rw [←h]
+  exact moment_step hv u 0 t
+
+end UV.SlabPhoton
+
+end
+
+/-! Turn an inequality of two source functions with second-order
+contact at zero into an inequality for their second derivatives.
+The comparison is non-strict and needs no uniform cubic remainder. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+theorem minimum_slope {F G : ℝ → ℝ} {c : ℝ}
+    (h : ∀ t,HasDerivAt F (G t) t) (h' : HasDerivAt G c 0)
+    (hz : G 0=0) (hm : ∀ t,F 0≤F t) : 0≤c := by
+  by_contra! hn
+  have ht := (hasDerivAt_iff_tendsto_slope.mp h').eventually (eventually_lt_nhds hn)
+  obtain ⟨r,hr,hb⟩ := Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp ht)
+  obtain ⟨t,ht',he⟩ := exists_hasDerivAt_eq_slope F G hr
+    (continuous_iff_continuousAt.mpr (fun x => (h x).continuousAt)).continuousOn (fun x _ => h x)
+  have hc := hb (y:=t) (by rw [Real.dist_eq,sub_zero,abs_of_pos ht'.1];exact ht'.2)
+    (show t∈({0}ᶜ : Set ℝ) from ht'.1.ne')
+  rw [slope_def_field,hz,sub_zero,sub_zero] at hc
+  have hp : 0≤G t := he.symm ▸ div_nonneg (sub_nonneg.mpr (hm _)) (sub_nonneg.mpr hr.le)
+  exact (not_lt.mpr (div_nonneg hp ht'.1.le)) hc
+
+theorem compare_slope {F G U W : ℝ → ℝ} {c d : ℝ}
+    (hf : ∀ t,HasDerivAt F (U t) t) (hg : ∀ t,HasDerivAt G (W t) t)
+    (hu : HasDerivAt U c 0) (hw : HasDerivAt W d 0)
+    (hz : F 0=G 0) (hz' : U 0=W 0) (hm : ∀ t,F t≤G t) : c≤d := by
+  apply sub_nonneg.mp
+  refine minimum_slope (G:=fun t => W t-U t) (fun t => (hg t).fun_sub (hf t))
+    (hw.fun_sub hu) (sub_eq_zero.mpr hz'.symm) (fun t => ?_)
+  rw [hz,sub_self]
+  exact sub_nonneg.mpr (hm t)
+
+variable {n : ℕ} {V : Cube n → ℝ} (hv : BoundedLog V) (u : Cube n)
+
+def oppositeStep (V : Cube n → ℝ) (u : Cube n) (t : ℝ) :=
+  moment V u 1 t*Z V u (-t)+Z V u t*(moment V u 1 (-t)*(-1))
+def gaussianStep (V : Cube n → ℝ) (u : Cube n) (a t : ℝ) :=
+  Real.exp (freePrice u t a)*(2*t*quad u/a)*Z V u 0^2
+
+theorem price_step (a t : ℝ) :
+    HasDerivAt (fun t => freePrice u t a) (2*t*quad u/a) t := by
+  simpa only [freePrice,Nat.cast_ofNat,Nat.reduceSub,pow_one,mul_one] using
+    ((((hasDerivAt_id' t).pow 2).mul_const (quad u)).div_const a)
+
+theorem comparison_step (V : Cube n → ℝ) (a t : ℝ) :
+    HasDerivAt (fun t => comparison V u t a) (gaussianStep V u a t) t :=
+  (price_step u a t).exp.mul_const _
+
+theorem second_price (V : Cube n → ℝ) (a : ℝ) :
+    HasDerivAt (gaussianStep V u a) (2*quad u/a*Z V u 0^2) 0 := by
+  have hd := ((((hasDerivAt_id' (0:ℝ)).const_mul 2).mul_const (quad u)).div_const a)
+  convert (((price_step u a 0).exp.fun_mul hd).mul_const (Z V u 0^2)) using 1
+  simp [freePrice]
+
+include hv
+
+theorem opposite_step (t : ℝ) : HasDerivAt (twoTilts V u) (oppositeStep V u t) t :=
+  (Z_step hv u t).fun_mul ((Z_step hv u (-t)).comp t (hasDerivAt_id' t).neg)
+
+theorem second_tilt : HasDerivAt (oppositeStep V u)
+    (2*(moment V u 2 0*Z V u 0-(moment V u 1 0)^2)) 0 := by
+  have hm := moment_step hv u 1 0
+  have hz := Z_step hv u 0
+  have h₁ := (Z_step hv u (-0)).comp 0 (hasDerivAt_id' (0:ℝ)).neg
+  have h₂ := (moment_step hv u 1 (-0)).comp 0 (hasDerivAt_id' (0:ℝ)).neg
+  convert (hm.fun_mul h₁).fun_add (hz.fun_mul (h₂.mul_const (-1))) using 1
+  simp only [Function.comp_apply,neg_zero,Nat.reduceAdd]
+  ring
+
+end UV.SlabPhoton
+
+end
+
+/-! The finite-dimensional susceptibility comparison. It applies to
+an arbitrary continuous bounded interaction with the stated central
+second difference, even when the projected mean is nonzero. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {V : Cube n → ℝ} (hv : BoundedLog V) (u : Cube n)
+    {δ : ℝ} (hd : Curvature V δ)
+
+def connected (V : Cube n → ℝ) (u : Cube n) :=
+  moment V u 2 0/Z V u 0-(moment V u 1 0/Z V u 0)^2
+
+theorem compare_zero (V : Cube n → ℝ) (a : ℝ) :
+    comparison V u 0 a=twoTilts V u 0 := by simp [comparison,twoTilts,freePrice,sq]
+
+theorem steps_zero (V : Cube n → ℝ) (a : ℝ) :
+    gaussianStep V u a 0=oppositeStep V u 0 := by
+  simp [gaussianStep,oppositeStep]
+  ring
+
+include hv
+theorem centered_product :
+    2*connected V u*(Z V u 0)^2 =
+      2*(moment V u 2 0*Z V u 0-(moment V u 1 0)^2) := by
+  have h := (Z_pos hv u 0).ne'
+  unfold connected
+  field_simp
+
+include hd
+theorem comparison_lower (hδ : 0≤δ) : quad u/(1+δ) ≤ connected V u := by
+  have hi := compare_slope (comparison_step u V (1+δ)) (opposite_step hv u)
+    (second_price u V _) (second_tilt hv u) (compare_zero u V _) (steps_zero u V _)
+    (tilt_lower hv hd u · hδ)
+  rw [←centered_product hv, mul_div_assoc] at hi
+  exact le_of_mul_le_mul_left
+    (le_of_mul_le_mul_right hi (sq_pos_of_pos (Z_pos hv u 0))) (by norm_num : (0:ℝ)<2)
+
+theorem comparison_upper (hδ : δ<1) : connected V u ≤ quad u/(1-δ) := by
+  have hi := compare_slope (opposite_step hv u) (comparison_step u V (1-δ))
+    (second_tilt hv u) (second_price u V _) (compare_zero u V _).symm (steps_zero u V _).symm
+    (tilt_upper hv hd u · hδ)
+  rw [←centered_product hv, mul_div_assoc] at hi
+  exact le_of_mul_le_mul_left
+    (le_of_mul_le_mul_right hi (sq_pos_of_pos (Z_pos hv u 0))) (by norm_num : (0:ℝ)<2)
+
+end UV.SlabPhoton
+
+end
+
+/-! The free law in the whitened coordinates, including its exact normalizing constant in every dimension. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open ProbabilityTheory Real
+open scoped ENNReal
+
+variable {n : ℕ}
+def normal (n : ℕ) : Measure (Cube n) := Measure.pi (fun _ : Fin n => gaussianReal 0 1)
+instance (n : ℕ) : IsProbabilityMeasure (normal n) := by unfold normal; infer_instance
+
+def amplitude (n : ℕ) := (Real.sqrt (2*Real.pi))⁻¹ ^ n
+
+theorem amplitude_pos (n : ℕ) : 0 < amplitude n := by unfold amplitude; positivity
+
+theorem free_density (n : ℕ) :
+    normal n = volume.withDensity
+      (fun x => ENNReal.ofReal (amplitude n * Real.exp (-(quad x)/2))) := by
+  let f := gaussianPDFReal 0 1
+  have h0 : ∀ x, 0 ≤ f x := gaussianPDFReal_nonneg _ _
+  have he (x : Cube n) : amplitude n * Real.exp (-(quad x)/2)=∏ i,f (x i) := by
+    simp only [f,gaussianPDFReal,NNReal.coe_one,sub_zero,mul_one,Finset.prod_mul_distrib,
+      Finset.prod_const,Finset.card_univ,Fintype.card_fin,←Real.exp_sum,quad,
+      ←Finset.sum_div,Finset.sum_neg_distrib,amplitude]
+  apply Measure.pi_eq
+  intro s hs
+  rw [withDensity_apply _ (MeasurableSet.univ_pi hs)]
+  simp_rw [he]
+  change (∫⁻ x, ENNReal.ofReal (∏ i,f (x i)) ∂
+    (Measure.pi (fun _ : Fin n => (volume : Measure ℝ))).restrict (univ.pi s)) = _
+  rw [Measure.restrict_pi_pi]
+  have hi : ∀ i, Integrable f (volume.restrict (s i)) := fun i =>
+    (integrable_gaussianPDFReal _ _).restrict
+  rw [←ofReal_integral_eq_lintegral_ofReal (Integrable.fintype_prod (f:=fun _ => f) hi)
+    (ae_of_all _ (fun _ => Finset.prod_nonneg fun i _ => h0 _)),
+    integral_fintype_prod_eq_prod (fun _ => f),
+    ENNReal.ofReal_prod_of_nonneg (fun i _ => integral_nonneg (fun x => h0 x))]
+  refine Finset.prod_congr rfl (fun i _ => ?_)
+  rw [gaussianReal_of_var_ne_zero _ one_ne_zero,withDensity_apply _ (hs i)]
+  exact ofReal_integral_eq_lintegral_ofReal (hi i) (ae_of_all _ h0)
+
+theorem normal_integral (g : Cube n → ℝ) :
+    (∫ x,g x ∂normal n)=amplitude n * ∫ x,g x*Real.exp (-(quad x)/2) := by
+  have hc : Continuous (fun x : Cube n => amplitude n * Real.exp (-(quad x)/2)) :=
+    continuous_const.mul (((quad_cont n).neg.div_const _).rexp)
+  rw [free_density,integral_withDensity_eq_integral_toReal_smul hc.measurable.ennreal_ofReal
+    (ae_of_all _ fun _ => ENNReal.ofReal_lt_top),←integral_const_mul]
+  apply integral_congr_ae
+  refine ae_of_all _ (fun x => ?_)
+  dsimp only
+  rw [ENNReal.toReal_ofReal (mul_nonneg (amplitude_pos n).le (Real.exp_pos _).le),smul_eq_mul]
+  ring
+
+end UV.SlabPhoton
+
+end
+
+/-! Connected moments of the tilted probability. Under pullback only the finite Gaussian marginal is used. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+
+def testMoment (W Y : Ω → ℝ) (j : ℕ) := ∫ x, Y x^j*W x ∂μ
+
+def variance (W Y : Ω → ℝ) :=
+  testMoment μ W Y 2/testMoment μ W Y 0 - (testMoment μ W Y 1/testMoment μ W Y 0)^2
+
+theorem test_at_zero (W Y : Ω → ℝ) : testMoment μ W Y 0=∫ x,W x ∂μ := by simp [testMoment]
+
+variable {μ} {V : Cube n → ℝ} {X : Ω → Cube n} (h : MeasurePreserving X μ (normal n))
+    (hv : BoundedLog V) (u : Cube n)
+
+include h hv
+theorem projected_moment (j : ℕ) :
+    testMoment μ (fun z => Real.exp (V (X z))) (fun z => probe u (X z)) j =
+      amplitude n * moment V u j 0 := by
+  let f := fun x => (probe u x)^j*Real.exp (V x)
+  have hf : Continuous f := ((probe_cont u).pow _).mul hv.cont.rexp
+  change (∫ z,f (X z) ∂μ)=_
+  rw [←integral_map h.measurable.aemeasurable
+    (hf.aestronglyMeasurable (μ:=μ.map X)),h.map_eq,normal_integral]
+  congr 1
+  apply integral_congr_ae
+  refine ae_of_all _ fun x => ?_
+  simp only [f,inserted,tilt,exponent,zero_mul,add_zero,mul_assoc,← Real.exp_add,
+    sub_eq_add_neg,neg_div]
+
+theorem projected_variance :
+    variance μ (fun z => Real.exp (V (X z))) (fun z => probe u (X z)) = connected V u := by
+  have he : moment V u 0 0 = Z V u 0 := by simp [moment,inserted,Z]
+  simp only [variance,projected_moment h hv,he,connected,
+    mul_div_mul_left _ _ (amplitude_pos n).ne']
+
+theorem projected_comparison {δ : ℝ} (hc : Curvature V δ) (hδ : 0≤δ) :
+    let z := variance μ (fun z => Real.exp (V (X z))) (fun z => probe u (X z))
+    quad u/(1+δ)≤z ∧ (δ<1 → z≤quad u/(1-δ)) := by
+  rw [projected_variance h hv]
+  exact ⟨comparison_lower hv u hc hδ,comparison_upper hv u hc⟩
+
+end UV.SlabPhoton
+
+end
+
+/-! Pullback to an arbitrary finite set of independent modes. Coordinates with a vanishing projected interaction also stay in the probability measure. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open ProbabilityTheory
+variable {I : Type} {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+def white (I : Type) : Measure (I → ℝ) := Measure.infinitePi (fun _ : I => gaussianReal 0 1)
+
+instance (I : Type) : IsProbabilityMeasure (white I) := by unfold white; infer_instance
+
+def iid (I : Type) [Fintype I] : Measure (I → ℝ) := Measure.pi (fun _ : I => gaussianReal 0 1)
+
+theorem restriction (s : Finset I) : MeasurePreserving s.restrict (white I) (iid s) :=
+  ⟨Finset.measurable_restrict _,Measure.infinitePi_map_restrict _⟩
+
+variable [Fintype I]
+
+def relabel {J : Type} (e : I ≃ J) (x : I → ℝ) : J → ℝ := fun j => x (e.symm j)
+
+theorem relabel_preserving {J : Type} [Fintype J] (e : I ≃ J) :
+    MeasurePreserving (relabel e) (iid I) (iid J) := by
+  have h := measurePreserving_piCongrLeft (fun _ : J => gaussianReal 0 1) e
+  have he : relabel e = ⇑(MeasurableEquiv.piCongrLeft (fun _ : J => ℝ) e) := by
+    funext x j
+    obtain ⟨i,rfl⟩ := e.surjective j
+    simp [relabel,MeasurableEquiv.coe_piCongrLeft,Equiv.piCongrLeft_apply_apply]
+  rw [he]
+  exact h
+
+def pairing (u x : I → ℝ) := ∑ i,u i*x i
+def power (u : I → ℝ) := ∑ i,u i^2
+
+def Between (δ M v : ℝ) := M/(1+δ)≤v ∧ (δ<1 → v≤M/(1-δ))
+
+theorem finite_comparison {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (iid I))
+    {V : (I → ℝ) → ℝ} (hc : Continuous V) (hb : ∃ C : ℝ,∀ x,V x≤C)
+    {δ : ℝ} (hd : 0≤δ)
+    (hv : ∀ x h, |V (x+h)+V (x-h)-2*V x|≤δ*power h) (u : I → ℝ) :
+    Between δ (power u) (variance μ (fun z => Real.exp (V (X z))) (fun z => pairing u (X z))) := by
+  let e := Fintype.equivFin I
+  let T := relabel e.symm
+  have ht : Continuous T := continuous_pi fun i => continuous_apply _
+  have he (x : I → ℝ) : T (relabel e x)=x := by ext i; simp [T,relabel]
+  have hr (x : Cube (Fintype.card I)) : power (T x)=quad x :=
+    e.sum_comp (fun i => x i ^ 2)
+  have h : BoundedLog (V ∘ T) :=
+    ⟨hc.comp ht,hb.imp fun _ h x => h (T x)⟩
+  have hq : Curvature (V ∘ T) δ := fun x y => by
+    rw [←hr]
+    exact hv (T x) (T y)
+  have ha := projected_comparison ((relabel_preserving e).comp hx) h (relabel e u) hq hd
+  have hu : quad (relabel e u)=power u := by rw [←hr,he]
+  have hp (x : I → ℝ) : probe (relabel e u) (relabel e x) = pairing u x :=
+    e.symm.sum_comp (fun i => u i*x i)
+  simpa only [Between,Function.comp_apply,he,hu,hp] using ha
+
+end UV.SlabPhoton
+
+end
+
+/-! Removing the projections for a fixed physical test. No assumption on the one-point function. The normalization and both moments are taken through the same limit. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {α : Type*} {l : Filter α} [l.IsCountablyGenerated] [l.NeBot]
+
+omit [l.IsCountablyGenerated] in
+theorem between_limit {δ : ℝ} {M v : α → ℝ} {b c : ℝ}
+    (hb : Tendsto M l (𝓝 b)) (hc : Tendsto v l (𝓝 c))
+    (h : ∀ᶠ i in l,Between δ (M i) (v i)) : Between δ b c :=
+  ⟨le_of_tendsto_of_tendsto (hb.div_const _) hc (h.mono fun _ hi => hi.1),
+    fun hd => le_of_tendsto_of_tendsto hc (hb.div_const _) (h.mono fun _ hi => hi.2 hd)⟩
+
+omit [IsProbabilityMeasure μ] [l.NeBot] in
+theorem weight_limit {W : α → Ω → ℝ} {w Y : Ω → ℝ}
+    (hy : ∀ j : ℕ,j≤2 → Integrable (fun x => Y x^j) μ)
+    {C : ℝ} (hw : ∀ i,AEStronglyMeasurable (W i) μ)
+    (hb : ∀ i, ∀ᵐ x ∂μ, ‖W i x‖≤C) (hp : (∫ x,w x ∂μ)≠0)
+    (he : ∀ᵐ x ∂μ,Tendsto (fun i => W i x) l (𝓝 (w x))) :
+    Tendsto (fun i => variance μ (W i) Y) l (𝓝 (variance μ w Y)) := by
+  have h (j : ℕ) (hj : j≤2) :
+      Tendsto (fun i => testMoment μ (W i) Y j) l (𝓝 (testMoment μ w Y j)) := by
+    apply tendsto_integral_filter_of_dominated_convergence (fun x => ‖Y x ^ j‖*C)
+      (Eventually.of_forall fun i => (hy j hj).aestronglyMeasurable.mul (hw i))
+      _ ((hy j hj).norm.mul_const C)
+    · exact he.mono fun x hx => tendsto_const_nhds.mul hx
+    exact Eventually.of_forall fun i => (hb i).mono fun x hx =>
+      (norm_mul _ _).le.trans (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
+  have hz : testMoment μ w Y 0≠0 := by rwa [test_at_zero]
+  exact ((h 2 le_rfl).div (h 0 (by decide)) hz).sub
+    (((h 1 (by decide)).div (h 0 (by decide)) hz).pow 2)
+
+theorem normed_weight {w : Ω → ℝ} (hi : Integrable w μ) (hp : ∀ᵐ x ∂μ, 1 ≤ w x) :
+    (∫ x,w x ∂μ) ≠ 0 := by
+  have h := integral_mono_ae (integrable_const 1) hi hp
+  exact ne_of_gt ((show (0:ℝ)<∫ _ : Ω,(1:ℝ) ∂μ by simp).trans_le h)
+
+end UV.SlabPhoton
+
+end
+
+/-! A finite test of the untruncated Gaussian sample. Any injection of the observed real mode slots is allowed. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open ProbabilityTheory
+open scoped ENNReal
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {I J : Type}
+
+theorem coordinates [Fintype J] (e : J → I) (he : Function.Injective e) :
+    MeasurePreserving (fun x : I → ℝ => fun j => x (e j)) (white I) (iid J) := by
+  classical
+  let s := Finset.univ.image e
+  let f : J → s := fun j => ⟨e j,Finset.mem_image_of_mem e (Finset.mem_univ j)⟩
+  let b := Equiv.ofBijective f (show Function.Bijective f by
+    refine ⟨fun j k h => he (congrArg Subtype.val h),?_⟩
+    rintro ⟨i,hi⟩
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hi
+    exact ⟨j,rfl⟩)
+  exact (relabel_preserving b.symm).comp (restriction s)
+
+def cylinder (s : Finset I) (u : I → ℝ) (x : I → ℝ) := ∑ i∈s,u i*x i
+def cost (s : Finset I) (u : I → ℝ) := ∑ i∈s,u i^2
+
+theorem cylinder_restrict (s : Finset I) (u x : I → ℝ) :
+    cylinder s u x=pairing (s.restrict u) (s.restrict x) :=
+  (Finset.sum_attach s (fun i => u i*x i)).symm
+
+theorem power_restrict (s : Finset I) (u : I → ℝ) : power (s.restrict u)=cost s u :=
+  Finset.sum_attach s (fun i => u i^2)
+
+variable {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (white I))
+include hx
+theorem slot_lp (i : I) : MemLp (fun x => X x i) 2 μ := by
+  have hi : MeasurePreserving (fun x => X x i) μ (gaussianReal 0 1) :=
+    (measurePreserving_eval_infinitePi (μ:=fun _ : I => gaussianReal 0 1) i).comp hx
+  exact (memLp_id_gaussianReal' 2 (by norm_num)).comp_measurePreserving hi
+
+theorem cylinder_lp (s : Finset I) (u : I → ℝ) : MemLp (fun x => cylinder s u (X x)) 2 μ := by
+  unfold cylinder
+  exact memLp_finset_sum _ (fun i _ => (slot_lp hx i).const_mul _)
+
+theorem slot_mean (i : I) : (∫ x,X x i ∂μ)=0 := by
+  have hi : MeasurePreserving (fun x => X x i) μ (gaussianReal 0 1) :=
+    (measurePreserving_eval_infinitePi (μ:=fun _ : I => gaussianReal 0 1) i).comp hx
+  have h := integral_id_gaussianReal (μ:=0) (v:=1)
+  rw [←hi.map_eq,integral_map hi.measurable.aemeasurable (show Measurable (fun x : ℝ => x) from measurable_id).aestronglyMeasurable] at h
+  exact h
+
+variable [IsProbabilityMeasure μ]
+
+theorem cylinder_centered (s : Finset I) (u : I → ℝ) : (∫ x,cylinder s u (X x) ∂μ)=0 := by
+  unfold cylinder
+  rw [integral_finset_sum _ (fun i _ => ((slot_lp hx i).integrable (by norm_num)).const_mul _)]
+  simp [integral_const_mul,slot_mean hx]
+
+theorem energy_cylinder (s : Finset I) (u : I → ℝ) :
+    (∫ x,cylinder s u (X x)^2 ∂μ) = cost s u := by
+  have hv := finite_comparison ((restriction s).comp hx) (V:=fun _ => 0)
+    continuous_const ⟨0,fun _ => le_rfl⟩ (le_refl 0)
+    (fun x h => by simp) (s.restrict u)
+  have he (x : Ω) : pairing (s.restrict u) (s.restrict (X x))=cylinder s u (X x) :=
+    (cylinder_restrict ..).symm
+  simp only [Function.comp_apply,he,Between,power_restrict,variance,testMoment,
+    Real.exp_zero,mul_one,pow_zero,pow_one,cylinder_centered hx,integral_const,
+    measureReal_univ_eq_one,one_smul,div_one,zero_pow (by decide : 2 ≠ 0),sub_zero,
+    add_zero] at hv
+  exact le_antisymm (hv.2 zero_lt_one) hv.1
+
+end UV.SlabPhoton
+
+end
+
+/-! The full isonormal linear probe. Square summability of the free covariance coefficients suffices for convergence in mean square. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {I : Type} {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (white I))
+  (u : I → ℝ)
+open scoped RealInnerProductSpace
+
+def summand (i : I) : Lp ℝ 2 μ :=
+  ((slot_lp hx i).const_mul (u i)).toLp (fun x => u i*X x i)
+
+def isonormal : Lp ℝ 2 μ := ∑' i,summand hx u i
+
+omit [IsProbabilityMeasure μ] in
+theorem partial_ae (s : Finset I) :
+    (⇑(∑ i∈s,summand hx u i)) =ᵐ[μ] fun x => cylinder s u (X x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa [cylinder] using (Lp.coeFn_zero ℝ 2 μ)
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi]
+    have he : (summand hx u i : Ω → ℝ) =ᵐ[μ] fun x => u i*X x i :=
+      MemLp.coeFn_toLp _
+    filter_upwards [Lp.coeFn_add (summand hx u i) (∑ j∈s,summand hx u j),he,ih] with x h₁ h₂ h₃
+    rw [h₁,Pi.add_apply,h₂,h₃,cylinder,cylinder,Finset.sum_insert hi]
+
+theorem partial_sq (s : Finset I) : ‖∑ i∈s,summand hx u i‖^2=cost s u := by
+  rw [←real_inner_self_eq_norm_sq,L2.inner_def,←energy_cylinder hx]
+  apply integral_congr_ae
+  filter_upwards [partial_ae hx u s] with x h
+  rw [h,real_inner_self_eq_norm_sq,Real.norm_eq_abs,sq_abs]
+
+theorem summand_summable (hu : Summable (fun i => u i^2)) : Summable (summand hx u) := by
+  rw [summable_iff_vanishing_norm]
+  intro ε he
+  obtain ⟨s,hs⟩ := summable_iff_vanishing_norm.mp hu (ε^2) (by positivity)
+  refine ⟨s,fun t ht => ?_⟩
+  have hh := (le_abs_self _).trans_lt (hs t ht)
+  exact lt_of_pow_lt_pow_left₀ 2 he.le ((partial_sq hx u t).trans_lt hh)
+
+theorem isonormal_sq (hu : Summable (fun i => u i^2)) :
+    ‖isonormal hx u‖^2 = ∑' i,u i^2 :=
+  tendsto_nhds_unique (((summand_summable hx u hu).hasSum.norm.pow 2).congr
+    (partial_sq hx u)) hu.hasSum
+
+end UV.SlabPhoton
+
+end
+
+/-! Continuity of the connected covariance in the free L² norm for bounded weights. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open scoped RealInnerProductSpace
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {W : Ω → ℝ} {C : ℝ} (hw : AEStronglyMeasurable W μ)
+    (hb : ∀ᵐ x ∂μ, ‖W x‖≤C)
+
+omit [IsProbabilityMeasure μ] in
+theorem variance_ae (W : Ω → ℝ) {Y Z : Ω → ℝ} (h : Y=ᵐ[μ] Z) :
+    variance μ W Y=variance μ W Z := by
+  have he (j : ℕ) : testMoment μ W Y j=testMoment μ W Z j :=
+    integral_congr_ae (h.mono fun _ hh => by simp only [hh])
+  simp only [variance,he]
+
+include hw hb
+omit [IsProbabilityMeasure μ] in
+theorem multiply_lp (Y : Lp ℝ 2 μ) : MemLp (fun x => W x*Y x) 2 μ := by
+  apply MemLp.of_le_mul (c:=C) (Lp.memLp Y) (hw.mul (Lp.aestronglyMeasurable _))
+  exact hb.mono fun x hx => (norm_mul ..).le.trans (mul_le_mul_of_nonneg_right hx (norm_nonneg _))
+
+def multiply (Y : Lp ℝ 2 μ) : Lp ℝ 2 μ :=
+  (multiply_lp hw hb Y).toLp (fun x => W x*Y x)
+
+omit [IsProbabilityMeasure μ] in
+theorem multiply_ae (Y : Lp ℝ 2 μ) :
+    (multiply hw hb Y : Ω → ℝ) =ᵐ[μ] (fun x => W x*Y x) :=
+  (multiply_lp hw hb Y).coeFn_toLp
+
+omit [IsProbabilityMeasure μ] in
+theorem multiply_cont : Continuous (multiply hw hb) := by
+  refine (LipschitzWith.of_dist_le_mul (K:=⟨max C 0,le_max_right _ _⟩) (f:=multiply hw hb) ?_).continuous
+  intro X Y
+  rw [dist_eq_norm,dist_eq_norm]
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [hb,multiply_ae hw hb X,multiply_ae hw hb Y,
+    Lp.coeFn_sub (multiply hw hb X) (multiply hw hb Y),Lp.coeFn_sub X Y] with x h h₁ h₂ h₃ h₄
+  rw [h₃,h₄,Pi.sub_apply,Pi.sub_apply,h₁,h₂,←mul_sub,norm_mul]
+  exact mul_le_mul_of_nonneg_right (h.trans (le_max_left _ _)) (norm_nonneg _)
+
+theorem variance_cont : Continuous (fun Y : Lp ℝ 2 μ => variance μ W Y) := by
+  let U := (MemLp.of_bound (p:=2) hw C hb).toLp W
+  have he (Y : Lp ℝ 2 μ) :
+      variance μ W Y = ⟪Y,multiply hw hb Y⟫/(∫ x,W x ∂μ) -
+        (⟪Y,U⟫/(∫ x,W x ∂μ))^2 := by
+    have h₁ : testMoment μ W Y 1=⟪Y,U⟫ := by
+      rw [L2.inner_def,testMoment]
+      apply integral_congr_ae
+      filter_upwards [(MemLp.of_bound (p:=2) hw C hb).coeFn_toLp] with x h
+      simp [U,h,RCLike.inner_apply,mul_comm]
+    have h₂ : testMoment μ W Y 2=⟪Y,multiply hw hb Y⟫ := by
+      rw [L2.inner_def,testMoment]
+      apply integral_congr_ae
+      filter_upwards [multiply_ae hw hb Y] with x h
+      simp [h,RCLike.inner_apply]
+      ring
+    rw [variance,h₁,h₂,test_at_zero]
+  simp_rw [he]
+  exact ((continuous_id.inner (𝕜:=ℝ) (multiply_cont hw hb)).div_const _).sub
+    (((continuous_id.inner (𝕜:=ℝ) continuous_const).div_const _).pow 2)
+
+end UV.SlabPhoton
+
+end
+
+/-! Extension of a uniform covariance estimate on cylinder tests to all linear probes of finite free covariance. The weight stays fixed in the L² extension. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {I : Type} {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (white I))
+    {W : Ω → ℝ} {C δ : ℝ} (hw : AEStronglyMeasurable W μ)
+    (hb : ∀ᵐ x ∂μ, ‖W x‖≤C)
+
+include hw hb in
+theorem comparison_closure {u : I → ℝ} (hu : Summable (fun i => u i^2))
+    (h : ∀ s, Between δ (cost s u) (variance μ W (fun x => cylinder s u (X x)))) :
+    Between δ (∑' i,u i^2) (variance μ W (isonormal hx u)) := by
+  apply between_limit hu.hasSum
+    (((variance_cont hw hb).tendsto (isonormal hx u)).comp (summand_summable hx u hu).hasSum)
+  refine Eventually.of_forall fun s => ?_
+  change Between δ (cost s u) (variance μ W (∑ i∈s,summand hx u i : Lp ℝ 2 μ))
+  rw [variance_ae W (partial_ae hx u s)]
+  exact h s
+
+theorem moments_le_two {Y : Ω → ℝ} (h : MemLp Y 2 μ) :
+    ∀ j : ℕ, j≤2 → Integrable (fun x => Y x^j) μ := by
+  intro j hj
+  interval_cases j
+  · simp
+  · simpa using h.integrable (by norm_num)
+  simp_rw [sq]
+  exact h.integrable_mul h
+
+variable {α : Type*} {l : Filter α} [l.NeBot] [l.IsCountablyGenerated]
+
+include hx in
+theorem cut_test {W' : α → Ω → ℝ} (h' : ∀ i,AEStronglyMeasurable (W' i) μ)
+    (b' : ∀ i, ∀ᵐ x ∂μ, ‖W' i x‖≤C)
+    (hp : (∫ x,W x ∂μ) ≠ 0)
+    (he : ∀ᵐ x ∂μ,Tendsto (fun i => W' i x) l (𝓝 (W x)))
+    (s : Finset I) (u : I → ℝ)
+    (h : ∀ᶠ i in l, Between δ (cost s u) (variance μ (W' i) (fun x => cylinder s u (X x)))) :
+    Between δ (cost s u) (variance μ W (fun x => cylinder s u (X x))) :=
+  between_limit tendsto_const_nhds
+    (weight_limit (moments_le_two (cylinder_lp hx s u)) h' b' hp he) h
+
+end UV.SlabPhoton
+
+end
 
 /-! The real part of the normalized pencil of a skew kernel is exactly the free square norm. We also need the perturbed coercivity constant one half. -/
 
@@ -3183,7 +4455,7 @@ theorem meter_sum {b : Frame} (hb : Spaced b) (ha : 0<a) :
   obtain ⟨ht,hv⟩ := folded_moment hb ha x u 4
   refine ⟨(hs.mul_right _).add ht,?_⟩
   unfold meter
-  rw [tsum_add (hs.mul_right _) ht,tsum_mul_right]
+  rw [(hs.mul_right _).tsum_add ht,tsum_mul_right]
   exact add_le_add (mul_le_mul_of_nonneg_right hu (sq_nonneg _)) hv
 
 include hB
@@ -3192,8 +4464,11 @@ theorem mark_integral (a : ℝ) (v : Net (frame hr)) :
     (∫ y,price B e o x u a v y ∂cellVolume (frame hr)) ≤
       8*e^2*U*meter (frame hr) a o x u v := by
   obtain ⟨hi,hh⟩ := mark_price hB o x u v
-  simp only [price,mul_pow]
-  refine ⟨(hi.const_mul (e^2)).const_mul _,?_⟩
+  have he : price B e o x u a v = fun y =>
+      liftSize a (path x u v)*(e^2*link R B.A o x u (path x u v) y^2) := by
+    funext y;rw [price,mul_pow]
+  rw [he]
+  refine ⟨(hi.const_mul (e^2)).const_mul (liftSize a (path x u v)),?_⟩
   rw [integral_const_mul,integral_const_mul]
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hh (sq_nonneg _))
     (lift_nn a (path x u v))).trans_eq
@@ -3527,7 +4802,8 @@ set_option maxHeartbeats 1500000
 
 open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
 open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
-open UV.RevisionCurvatureDeterminant (latticeFrequency) UV.FurtherCurvatureShell
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
 open Real UV.SlabPhoton.Periodic
 open scoped RealInnerProductSpace ContDiff
 
@@ -3583,7 +4859,8 @@ set_option maxHeartbeats 1500000
 
 open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
 open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
-open UV.RevisionCurvatureDeterminant (latticeFrequency) UV.FurtherCurvatureShell
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
 open Real UV.SlabPhoton.Periodic
 open scoped RealInnerProductSpace ContDiff
 
@@ -3601,7 +4878,7 @@ theorem cell_haar (f : ContinuousField) :
     obtain ⟨y,rfl⟩ := chart_onto hr X
     simp_rw [←chart_add]
     exact invariant (b:=frame hr) (fun x => f (chart R x)) (f.continuous.comp (chart_cont _))
-      (fun w x => by rw [chart_period hr]) y
+      (fun w x => by simp only [chart_period hr]) y
   have hi : Integrable (Function.uncurry (fun x X => f (chart R x+X))) (μ.prod ν) := by
     have hc : Continuous (fun p : V × Torus => f (chart R p.1+p.2)) :=
       f.continuous.comp (((chart_cont _).comp continuous_fst).add continuous_snd)
@@ -3644,7 +4921,8 @@ set_option maxHeartbeats 1500000
 
 open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
 open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
-open UV.RevisionCurvatureDeterminant (latticeFrequency) UV.FurtherCurvatureShell
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
 open Real UV.SlabPhoton.Periodic
 open scoped RealInnerProductSpace ContDiff
 
@@ -3693,7 +4971,768 @@ theorem horizontal_bound {R : ℝ} (hr : 0<R) (d : V) (k : MeanZeroMode) :
 theorem vertical_bound {R : ℝ} (hr : 0<R) (d : V) (k : MeanZeroMode) :
     |vertical R d k|≤latticeFrequency k*(‖d‖/R) := by
   rw [vertical,abs_neg]
-  exact (Real.abs_sin_le_abs _).trans (turn_size hr d k)
+  exact Real.abs_sin_le_abs.trans (turn_size hr d k)
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Parseval for arbitrary finite sets of real vector-valued Fourier modes with respect to the actual, unnormalized volume. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
+variable {R : ℝ} (hr : 0<R) {I : Type} [Fintype I]
+    (k : I → MeanZeroMode) (Z : I → V)
+
+def wave (R : ℝ) (k : I → MeanZeroMode) (Z : I → V) (x : V) :=
+  ∑ i,shape R (k i) x • Z i
+def vpower (Z : I → V) := ∑ i,‖Z i‖^2
+
+theorem shape_product (i j : I) :
+    Integrable (fun x => shape R (k i) x*shape R (k j) x) (cellVolume (frame hr)) := by
+  apply bounded_int _ ((shape_cont _ _).mul (shape_cont _ _)).aestronglyMeasurable
+    (B:=‖realTorusMode (k i)‖*‖realTorusMode (k j)‖)
+  intro x
+  rw [abs_mul]
+  exact mul_le_mul (shape_bound ..) (shape_bound ..) (abs_nonneg _) (norm_nonneg _)
+
+theorem wave_expand (R : ℝ) (x : V) :
+    ‖wave R k Z x‖^2 = ∑ i,∑ j,(shape R (k i) x*shape R (k j) x)*⟪Z i,Z j⟫ := by
+  rw [←real_inner_self_eq_norm_sq,wave,sum_inner]
+  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,mul_assoc]
+
+theorem wave_integral (hk : Function.Injective k) :
+    Integrable (fun x => ‖wave R k Z x‖^2) (cellVolume (frame hr)) ∧
+    (∫ x,‖wave R k Z x‖^2 ∂cellVolume (frame hr)) = vol hr*vpower Z := by
+  classical
+  let f (i j : I) (x : V) := shape R (k i) x*shape R (k j) x*⟪Z i,Z j⟫
+  have hi (i j) : Integrable (f i j) (cellVolume (frame hr)) :=
+    (shape_product hr k i j).mul_const _
+  have hj (i) : Integrable (fun x => ∑ j, f i j x) (cellVolume (frame hr)) :=
+    integrable_finset_sum _ fun j _ => hi i j
+  simp_rw [wave_expand]
+  refine ⟨integrable_finset_sum _ (fun i _ => hj i),?_⟩
+  rw [integral_finset_sum _ (fun i _ => hj i),vpower,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [integral_finset_sum _ (fun j _ => hi i j)]
+  simp only [integral_mul_const,shape_sq,hk.eq_iff]
+  rw [Finset.sum_eq_single i]
+  · rw [if_pos rfl,mul_one,real_inner_self_eq_norm_sq]
+  · intro j _ h
+    rw [if_neg (Ne.symm h),mul_zero,zero_mul]
+  · simp
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! An L² translation bound with a harmless absolute factor four. Both rotated real slots are included even for an asymmetric Fourier truncation. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+open private frequency_ge_one from UV.HeatLinkMaxwellModes
+variable {R : ℝ} (hr : 0<R) {I : Type} [Fintype I] (k : I → MeanZeroMode) (Z : I → V)
+def strength (k : I → MeanZeroMode) (Z : I → V) :=
+  ∑ i,(latticeFrequency (k i)*‖Z i‖)^2
+
+theorem power_le : vpower Z≤strength k Z := by
+  apply Finset.sum_le_sum
+  intro i _
+  exact pow_le_pow_left₀ (norm_nonneg _) (le_mul_of_one_le_left (norm_nonneg _)
+    (frequency_ge_one (k i))) _
+
+def planePart (k : I → MeanZeroMode) (Z : I → V) (f : MeanZeroMode → ℝ) :=
+  fun i => f (k i) • Z i
+
+theorem rotated (R : ℝ) (d x : V) :
+    diff (wave R k Z) x d =
+      wave R k (planePart k Z (horizontal R d)) x +
+        wave R (mate ∘ k) (planePart k Z (vertical R d)) x := by
+  rw [diff,wave,wave,wave,wave,←Finset.sum_sub_distrib,←Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [←sub_smul,sideband,planePart,Function.comp_apply,smul_smul,add_smul]
+  rw [mul_comm (horizontal ..),mul_comm (vertical ..)]
+
+theorem rotated_power {d : V} {f : MeanZeroMode → ℝ}
+    (hf : ∀ i,|f i|≤latticeFrequency i*(‖d‖/R)) :
+    vpower (planePart k Z f)≤(‖d‖/R)^2*strength k Z := by
+  rw [vpower,strength,Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [planePart,norm_smul,Real.norm_eq_abs,← mul_pow]
+  apply pow_le_pow_left₀ (mul_nonneg (abs_nonneg _) (norm_nonneg _))
+  exact (mul_le_mul_of_nonneg_right (hf (k i)) (norm_nonneg _)).trans_eq (by ring)
+
+theorem translation_price (hk : Function.Injective k) (d : V) :
+    (∫ x,‖diff (wave R k Z) x d‖^2 ∂cellVolume (frame hr)) ≤
+      4*vol hr*(‖d‖/R)^2*strength k Z := by
+  let A := planePart k Z (horizontal R d)
+  let B := planePart k Z (vertical R d)
+  obtain ⟨ha,he⟩ := wave_integral hr k A hk
+  obtain ⟨hb,hf⟩ := wave_integral hr (mate ∘ k) B (mate_injective.comp hk)
+  apply le_trans (integral_mono_of_nonneg (ae_of_all _ (fun _ => sq_nonneg _))
+    ((ha.add hb).const_mul 2) ?_)
+  · simp only [Pi.add_def,integral_const_mul,integral_add ha hb,he,hf]
+    have h₁ : vpower A≤_ := rotated_power k Z (horizontal_bound hr d)
+    have h₂ : vpower B≤_ := rotated_power k Z (vertical_bound hr d)
+    have h := mul_le_mul_of_nonneg_left (add_le_add h₁ h₂) (vol_pos hr).le
+    linarith
+  refine ae_of_all _ fun x => ?_
+  rw [rotated]
+  apply (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le ..) 2).trans
+  change (‖wave R k A x‖+‖wave R (mate ∘ k) B x‖)^2≤
+    2*(‖wave R k A x‖^2+‖wave R (mate ∘ k) B x‖^2)
+  nlinarith [sq_nonneg (‖wave R k A x‖-‖wave R (mate ∘ k) B x‖)]
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The finite harmonic readout is a smooth periodic connection on the original sector plane. The preparation uses the transverse orthogonal projection and the fixed positive readout depth. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
+variable {R : ℝ} (hr : 0<R) {I : Type} [Fintype I]
+    (k : I → MeanZeroMode) (Z : I → V)
+theorem wave_smooth (R : ℝ) : ContDiff ℝ ∞ (wave R k Z) := by
+  apply ContDiff.sum
+  intro i _
+  have hs : ContDiff ℝ ∞ (shape R (k i)) := by
+    simp only [shape,chart,realTorusMode_cover_eq]
+    exact (modeOnCover_contDiff (k i) ∞).comp (contDiff_const.smul contDiff_id)
+  exact hs.smul contDiff_const
+
+def waves : Connection (frame hr) where
+  A := wave R k Z
+  ha := (wave_smooth k Z R).continuous
+  M := ∑ i, ‖realTorusMode (k i)‖*‖Z i‖
+  hm := Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  hb x := by
+    apply (norm_sum_le ..).trans
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [norm_smul,Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_right (shape_bound ..) (norm_nonneg _)
+  smooth := wave_smooth k Z R
+  periodic w x := by simp only [wave,shape_period hr]
+
+def normalize (hr : 0<R) := R / √(vol hr)
+theorem normalizing : vol hr*normalize hr^2=R^2 := by
+  rw [normalize,div_pow,Real.sq_sqrt (vol_pos hr).le]
+  have hv := vol_pos hr
+  field_simp
+
+abbrev Slots (I : Type) := I × Fin 2 × Fin 4
+def input (X : Slots I → ℝ) (i : I) : V :=
+  WithLp.toLp 2 (fun j => X (i,0,j))
+def transverse (k : MeanZeroMode) := (ℝ ∙ phaseVector k)ᗮ.starProjection
+def screen (a R : ℝ) (k : MeanZeroMode) := exp (-(a/R)*latticeFrequency k)
+def loadMode (hr : 0<R) (a : ℝ) (k : MeanZeroMode) (x : V) :=
+  (normalize hr * screen a R k / latticeFrequency k) • transverse k x
+def feeds (hr : 0<R) (a : ℝ) (k : I → MeanZeroMode) (X : Slots I → ℝ) :=
+  fun i => loadMode hr a (k i) (input X i)
+def finiteField (hr : 0<R) (a : ℝ) (k : I → MeanZeroMode) (X : Slots I → ℝ) :=
+  waves hr k (feeds hr a k X)
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The four unit axes give the physical Maxwell norm. The unused slots do not contribute to the connection. No scale grows with the number of modes. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+open private frequency_ge_one from UV.HeatLinkMaxwellModes
+variable {R a : ℝ} (hr : 0<R) (ha : 0<a) {I : Type} [Fintype I]
+    (k : I → MeanZeroMode) (X : Slots I → ℝ)
+
+theorem input_price : vpower (input X)≤power X := by
+  rw [vpower,power,Fintype.sum_prod_type]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [Fintype.sum_prod_type]
+  apply le_trans _ (Finset.single_le_sum (f:=fun j : Fin 2 => ∑ l,X (i,j,l)^2)
+    (fun j _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ 0))
+  simp only [input,EuclideanSpace.norm_sq_eq,PiLp.toLp_apply,Real.norm_eq_abs,sq_abs,le_refl]
+
+theorem norm_transverse (p : MeanZeroMode) (x : V) : ‖transverse p x‖≤‖x‖ :=
+  ((transverse p).le_opNorm x).trans ((mul_le_mul_of_nonneg_right
+    (ℝ ∙ phaseVector p)ᗮ.starProjection_norm_le (norm_nonneg x)).trans_eq (one_mul _))
+
+include ha
+theorem feed_bound (p : MeanZeroMode) (x : V) :
+    latticeFrequency p*‖loadMode hr a p x‖ ≤ normalize hr*‖x‖ := by
+  have hp := zero_lt_one.trans_le (frequency_ge_one p)
+  have hv := vol_pos hr
+  have hn : 0<normalize hr := by unfold normalize;positivity
+  have hs : 0≤screen a R p := (exp_pos _).le
+  have hu : screen a R p≤1 := exp_le_one_iff.mpr
+    (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) hp.le)
+  rw [loadMode,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity :
+    0≤normalize hr*screen a R p/latticeFrequency p),←mul_assoc,
+    mul_div_cancel₀ _ hp.ne']
+  exact mul_le_mul (mul_le_of_le_one_right hn.le hu) (norm_transverse p x)
+    (norm_nonneg _) hn.le
+
+theorem strength_bound : vol hr * strength k (feeds hr a k X) ≤ R^2*power X := by
+  have h : strength k (feeds hr a k X) ≤ normalize hr^2*vpower (input X) := by
+    rw [strength,vpower,Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    rw [← mul_pow]
+    have ht := zero_lt_one.trans_le (frequency_ge_one (k i))
+    exact pow_le_pow_left₀ (mul_nonneg ht.le (norm_nonneg _)) (feed_bound hr ha _ _) _
+  apply (mul_le_mul_of_nonneg_left h (vol_pos hr).le).trans
+  rw [←mul_assoc,normalizing]
+  exact mul_le_mul_of_nonneg_left (input_price X) (sq_nonneg _)
+
+theorem controlled (hk : Function.Injective k) :
+    Controlled (finiteField hr a k X) (4*power X) := by
+  let Z := feeds hr a k X
+  have h := strength_bound hr ha k X
+  have hX : 0≤power X := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  refine ⟨by positivity,?_,?_⟩
+  · change (∫ x,‖wave R k Z x‖^2 ∂cellVolume (frame hr)) ≤ _
+    rw [(wave_integral hr k Z hk).2]
+    apply (mul_le_mul_of_nonneg_left (power_le k Z) (vol_pos hr).le).trans
+    exact h.trans (mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _))
+  intro d
+  apply (translation_price hr k Z hk d).trans
+  apply le_trans _ ((mul_le_mul_of_nonneg_left h
+    (show 0≤4*(‖d‖/R)^2 by positivity)).trans_eq ?_)
+  · unfold Z;exact le_of_eq (by ring)
+  field_simp
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Uniform control of the background implies convergence of the same Fredholm weight. This step is at fixed volume and does not truncate the winding series. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+open UV.BoundedHop UV.RelativeSoft.Chord UV.CellSpectrum Cells UV.WilsonCharge
+variable {b : Frame} {a c : ℝ} {F G : Connection b}
+   (h : ∀ x,‖F.A x-G.A x‖ ≤ c)
+include h
+
+theorem phase_gap (e : ℝ) (x z : V) :
+    ‖chordPhase e F.A x z-chordPhase e G.A x z‖ ≤ |e| * (c*‖z‖) := by
+  let B := fun x => F.A x-G.A x
+  have he : line F.A x z-line G.A x z = line B x z := by
+    simp only [line,B,inner_sub_right]
+    exact (intervalIntegral.integral_sub (line_int F x z) (line_int G x z)).symm
+  let t := e*line B x z
+  have hh : chordPhase e F.A x z-chordPhase e G.A x z =
+      (unit t-1)*unit (e*line G.A x z) := by
+    rw [sub_mul,one_mul,←unit_add,show t+e*line G.A x z=e*line F.A x z by
+      unfold t; rw [←he];ring]
+    rfl
+  rw [hh,norm_mul,unit_size,mul_one]
+  apply (unit_lip t).trans
+  unfold t
+  rw [abs_mul]
+  exact mul_le_mul_of_nonneg_left (line_size (A:=B) h x z) (abs_nonneg _)
+
+theorem kernel_gap (hb : Spaced b) (ha : 0<a) (e : ℝ) (p q : SpinPoint) :
+    ‖(UV.BoundedHop.kernel b ha F.toField 0 e).val p q -
+      (UV.BoundedHop.kernel b ha G.toField 0 e).val p q‖ ≤
+      |e| * c * expense a 1 := by
+  have hc : 0≤c := (norm_nonneg _).trans (h 0)
+  obtain ⟨hs,ht⟩ := folded_moment hb ha p.1 q.1 1
+  let v := path (b:=b) p.1 q.1
+  let f (A : V → V) (w : Net b) := liftedEntry a e A p.1 (v w) p.2 q.2
+  have he (w) : ‖f F.A w-f G.A w‖ ≤ |e| * c * (‖v w‖^1*liftSize a (v w)) := by
+    simp only [f,liftedEntry,← sub_mul,norm_mul,pow_one]
+    have hk : ‖spinKernel a (v w) p.2 q.2‖ ≤ liftSize a (v w) := by
+      rw [←spinHS_norm ha]
+      exact PiLp.norm_apply_le (spinHS a (v w)) (p.2,q.2)
+    exact (mul_le_mul (phase_gap h e p.1 (v w)) hk (norm_nonneg _) (by positivity)).trans_eq
+      (by ring)
+  have hh := (endpoint_entry_limit b ha e F.A p.1 q.1 p.2 q.2).sub
+    (endpoint_entry_limit b ha e G.A p.1 q.1 p.2 q.2)
+  simp only [UV.BoundedHop.kernel,entry_zero b ha]
+  apply le_trans _ (mul_le_mul_of_nonneg_left ht (show 0≤|e| *c by positivity))
+  rw [←tsum_mul_left,←hh.tsum_eq]
+  have hz := (hs.mul_left (|e| *c)).of_nonneg_of_le
+    (fun w => norm_nonneg (f F.A w-f G.A w)) he
+  exact (norm_tsum_le_tsum_norm hz).trans (hz.tsum_le_tsum he (hs.mul_left _))
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! Strong convergence of real harmonic samples on a fixed torus suffices for the unexpanded weight and its ordinary logarithm. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+open UV.BoundedHop UV.CellSpectrum Cells
+variable {b : Frame} {a : ℝ} (hb : Spaced b) (ha : 0<a) (e m : ℝ)
+    {α : Type} {l : Filter α} {F : α → Connection b} {G : Connection b}
+def UniformField (F : α → Connection b) (l : Filter α) (G : Connection b) :=
+  ∀ c : ℝ,0<c → ∀ᶠ t in l,∀ x,‖(F t).A x-G.A x‖≤c
+
+include hb
+theorem weight_limit (h : UniformField F l G) :
+    Tendsto (fun t => weightAt ha e m (F t)) l (𝓝 (weightAt ha e m G)) := by
+  let K (U : Connection b) := UV.BoundedHop.kernel b ha U.toField 0 e
+  have hh : ∀ c : ℝ,0<c → ∀ᶠ t in l,∀ x y,‖(K (F t)).val x y-(K G).val x y‖≤c := by
+    intro c hc
+    have hg := expense_nn a 1
+    let u := c/(1+|e| *expense a 1)
+    have hu : 0<u := by unfold u;positivity
+    filter_upwards [h u hu] with t ht
+    intro x y
+    apply (kernel_gap ht hb ha e x y).trans
+    have he : u*(1+|e| *expense a 1)=c := div_mul_cancel₀ _ (by positivity)
+    linarith
+  have h' : Tendsto (fun t => (weightAt ha e m (F t):ℂ)) l (𝓝 (weightAt ha e m G:ℂ)) := by
+    simp_rw [exact_weight]
+    exact restored_limit (spinVolume b) m (blockBasis (position b)) _ _ hh
+  exact (Complex.continuous_re.tendsto _).comp h'
+
+theorem log_limit (h : UniformField F l G) :
+    Tendsto (fun t => logAt ha e m (F t)) l (𝓝 (logAt ha e m G)) :=
+  (weight_limit hb ha e m h).log (weight_pos ha e m G).ne'
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! The finite readout is real-linear in the original Gaussian coordinates and continuous in the uniform spatial norm. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R : ℝ} (hr : 0<R) (a : ℝ) {I : Type} [Fintype I]
+    (k : I → MeanZeroMode) (X Y : Slots I → ℝ)
+
+theorem input_add (i : I) : input (X+Y) i=input X i+input Y i := by ext;rfl
+theorem input_sub (i : I) : input (X-Y) i=input X i-input Y i := by ext;rfl
+
+theorem finite_add (p : V) :
+    (finiteField hr a k (X+Y)).A p = (finiteField hr a k X).A p + (finiteField hr a k Y).A p := by
+  simp only [finiteField,waves,wave,feeds,input_add,loadMode,map_add,smul_add,Finset.sum_add_distrib]
+
+theorem finite_sub (p : V) :
+    (finiteField hr a k (X-Y)).A p = (finiteField hr a k X).A p - (finiteField hr a k Y).A p := by
+  simp only [finiteField,waves,wave,feeds,input_sub,loadMode,map_sub,smul_sub,Finset.sum_sub_distrib]
+
+theorem feed_cont (i : I) : Continuous (fun Z => feeds hr a k Z i) := by
+  have h : Continuous (fun Z => input Z i) := by
+    unfold input
+    fun_prop
+  unfold feeds loadMode
+  exact continuous_const.smul ((transverse (k i)).continuous.comp h)
+
+theorem finite_uniform :
+    UniformField (finiteField hr a k) (𝓝 X) (finiteField hr a k X) := by
+  let Z := feeds hr a k
+  let g (Y : Slots I → ℝ) := ∑ i, ‖realTorusMode (k i)‖*‖Z Y i-Z X i‖
+  have hg : Continuous g :=
+    continuous_finset_sum _ fun i _ =>
+      continuous_const.mul (((feed_cont hr a k i).sub continuous_const).norm)
+  have hx : g X=0 := by simp [g]
+  intro c hc
+  filter_upwards [(hg.tendsto X).eventually (gt_mem_nhds (hx.trans_lt hc))] with Y hY
+  intro x
+  apply le_trans _ hY.le
+  change ‖wave R k (Z Y) x - wave R k (Z X) x‖≤_
+  rw [wave,wave,←Finset.sum_sub_distrib]
+  apply (norm_sum_le ..).trans
+  apply Finset.sum_le_sum
+  intro i _
+  rw [←smul_sub,norm_smul,Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (shape_bound ..) (norm_nonneg _)
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The source preparation has variance 1/2 in each coordinate. The √2 rescaling restores the ordinary Maxwell normalization exactly on the same infinite product. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+open ProbabilityTheory UV.FurtherCurvatureLine UV.ContinueCurvatureGaussian
+open scoped NNReal
+
+def standardized (X : Sample) (i : ModeSlot 4) := sqrt 2 * X i
+
+theorem source_scale :
+    sourceGaussianBase.map (fun x : ℝ => sqrt 2*x) = gaussianReal 0 1 := by
+  rw [sourceGaussianBase_eq_gaussianReal,gaussianReal_map_const_mul,mul_zero]
+  congr 1
+  ext
+  norm_num
+
+theorem normalized_law :
+    MeasurePreserving standardized (commonGaussian 4) (white (ModeSlot 4)) := by
+  refine ⟨measurable_pi_lambda _ (fun i => measurable_const.mul (measurable_pi_apply i)),?_⟩
+  haveI : IsProbabilityMeasure sourceGaussianBase := by
+    rw [sourceGaussianBase_eq_gaussianReal]
+    infer_instance
+  apply Eq.trans (Measure.infinitePi_map_pi
+    (μ:=fun _ : ModeSlot 4 => sourceGaussianBase)
+    (f:=fun _ x => sqrt 2*x) (fun _ => by fun_prop))
+  unfold white
+  congr 1
+  exact funext (fun _ => source_scale)
+
+def embed (s : Finset MeanZeroMode) (i : Slots s) : ModeSlot 4 := (i.1.1,i.2)
+theorem embed_inj (s : Finset MeanZeroMode) : Function.Injective (embed s) := by
+  intro i j h
+  exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg Prod.snd h)
+
+def cut (s : Finset MeanZeroMode) (X : Sample) := fun i => standardized X (embed s i)
+theorem cut_law (s : Finset MeanZeroMode) :
+    MeasurePreserving (cut s) (commonGaussian 4) (iid (Slots s)) :=
+  (coordinates (embed s) (embed_inj s)).comp normalized_law
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The uncut connection is the smooth harmonic lift from the common Maxwell sample, pulled back to the physical chart at the original positive depth. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
+variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (X : Sample)
+def actual (hr : 0<R) (a : ℝ) (X : Sample) :=
+  fun x : V => field (normalize hr) (a/R) X (R⁻¹ • x)
+def seriesComponent (a R : ℝ) (X : Sample) (i : Fin 4) :=
+  UV.HeatLinkMaxwell.component (a/R) (osAxis i) X
+
+theorem actual_read (a : ℝ) (x : V) (i : Fin 4) :
+    actual hr a X x i = normalize hr * seriesComponent a R X i (chart R x) := rfl
+
+include ha in
+theorem actual_smooth : ContDiff ℝ ∞ (actual hr a X) :=
+  (field_smooth _ (div_pos ha hr) X).comp (contDiff_const.smul contDiff_id)
+
+def realField (hr : 0<R) (ha : 0<a) (X : Sample) : Connection (frame hr) where
+  A := actual hr a X
+  ha := (actual_smooth hr ha X).continuous
+  M := ∑ i, |normalize hr| * ‖seriesComponent a R X i‖
+  hm := Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (norm_nonneg _)
+  hb x := by
+    apply le_of_sq_le_sq _ (Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (norm_nonneg _))
+    rw [EuclideanSpace.norm_sq_eq]
+    apply le_trans _ (Finset.sum_sq_le_sq_sum_of_nonneg (fun _ _ =>
+      mul_nonneg (abs_nonneg _) (norm_nonneg _)))
+    apply Finset.sum_le_sum
+    intro i _
+    apply pow_le_pow_left₀ (norm_nonneg _)
+    rw [actual_read,norm_mul,Real.norm_eq_abs (normalize hr)]
+    exact mul_le_mul_of_nonneg_left ((seriesComponent a R X i).norm_coe_le_norm _) (abs_nonneg _)
+  smooth := actual_smooth hr ha X
+  periodic w x := by ext i;rw [actual_read,actual_read,chart_period hr]
+
+theorem actual_zero (a : ℝ) (ha : 0<a) (i : Fin 4) :
+    (∫ x,actual hr a X x i ∂cellVolume (frame hr))=0 := by
+  simp_rw [actual_read]
+  rw [integral_const_mul,cell_haar hr (seriesComponent a R X i),
+    seriesComponent,component_mean_zero (div_pos ha hr),mul_zero,mul_zero]
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! These finite fields are exactly the signed real Fourier partial sums of the uncut connection. The same samples, axes and scale occur on the two sides. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
+variable {R : ℝ} (hr : 0<R) (a : ℝ) (X : Sample) (s : Finset MeanZeroMode)
+
+def truncated (hr : 0<R) (a : ℝ) (s : Finset MeanZeroMode) (X : Sample) :=
+  finiteField hr a (fun k : s => k.val) (cut s X)
+
+theorem axis_read (i : Fin 4) (x : V) : ⟪(osAxis i).val,x⟫=x i := by
+  simp [osAxis,PiLp.inner_apply,RCLike.inner_apply,EuclideanSpace.single_apply,ite_mul,mul_ite]
+
+theorem input_scaled (k : s) :
+    input (cut s X) k =
+      sqrt 2 • (WithLp.toLp 2 (fun j => X (slot k j)) : V) := by
+  ext j
+  rfl
+
+theorem load_scaled (k : s) :
+    loadMode hr a k (input (cut s X) k) =
+    (normalize hr * screen a R k) • boundaryVector k X := by
+  rw [input_scaled,loadMode,map_smul,smul_smul,boundaryVector,frequency_norm,smul_smul]
+  congr 1
+  ring
+
+theorem read_scaled (hX : X∈regularSet) (k : s) (i : Fin 4) :
+    loadMode hr a k (input (cut s X) k) i =
+    normalize hr * readCoefficient (a/R) k (osAxis i) X := by
+  rw [load_scaled,PiLp.smul_apply,smul_eq_mul,readCoefficient,
+    polarization_mode,axis_read,screen]
+  simp only [UV.HeatLinkMaxwell.sample,if_pos hX,mul_assoc]
+
+def partial (a R : ℝ) (X : Sample) (i : Fin 4) (s : Finset MeanZeroMode) :=
+  ∑ k∈s,term (a/R) (osAxis i) X k
+
+theorem finite_read (hX : X∈regularSet) (x : V) (i : Fin 4) :
+    (truncated hr a s X).A x i = normalize hr * partial a R X i s (chart R x) := by
+  change EuclideanSpace.proj (𝕜:=ℝ) i
+    (∑ k : s,shape R k x • loadMode hr a k (input (cut s X) k)) = _
+  rw [map_sum,partial,←Finset.sum_attach]
+  simp only [ContinuousMap.sum_apply,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  change (shape R k.1 x • loadMode hr a k.1 (input (cut s X) k)) i = _
+  rw [PiLp.smul_apply,smul_eq_mul,read_scaled hr a X s hX]
+  simp only [term,ContinuousMap.smul_apply,smul_eq_mul,shape]
+  ring
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Uniform convergence of the actual filtered fields almost surely. Taking the determinant uses all spatial modes and the entire smooth charge dependence. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
+variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (X : Sample)
+
+include ha in
+theorem partial_limit (i : Fin 4) :
+    Tendsto (partial a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
+  (term_summable (div_pos ha hr) (osAxis i) X).of_norm.hasSum
+
+theorem physical_limit (hX : X∈regularSet) :
+    UniformField (fun s => truncated hr a s X) atTop (realField hr ha X) := by
+  let f (s : Finset MeanZeroMode) (i : Fin 4) :=
+    |normalize hr| * ‖partial a R X i s-seriesComponent a R X i‖
+  have h (i : Fin 4) : Tendsto (fun s => f s i) atTop (𝓝 0) := by
+    simpa only [sub_self,norm_zero,mul_zero] using
+      ((partial_limit hr ha X i).sub (tendsto_const_nhds (x:=seriesComponent a R X i))).norm.const_mul
+        |normalize hr|
+  have hs : Tendsto (fun s => ∑ i,f s i) atTop (𝓝 0) := by
+    simpa only [Finset.sum_const_zero] using tendsto_finset_sum Finset.univ (fun i _ => h i)
+  intro c hc
+  filter_upwards [hs.eventually (gt_mem_nhds hc)] with s hs'
+  intro x
+  apply le_trans _ hs'.le
+  apply le_of_sq_le_sq _ (Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (norm_nonneg _))
+  rw [EuclideanSpace.norm_sq_eq]
+  apply le_trans _ (Finset.sum_sq_le_sq_sum_of_nonneg (fun _ _ =>
+    mul_nonneg (abs_nonneg _) (norm_nonneg _)))
+  apply Finset.sum_le_sum
+  intro i _
+  apply pow_le_pow_left₀ (norm_nonneg _)
+  rw [PiLp.sub_apply,finite_read hr a X s hX]
+  change ‖_ - actual hr a X x i‖≤_
+  rw [actual_read,←mul_sub,norm_mul,Real.norm_eq_abs (normalize hr)]
+  exact mul_le_mul_of_nonneg_left
+    ((partial a R X i s-seriesComponent a R X i).norm_coe_le_norm _) (abs_nonneg _)
+
+def exactWeight (hr : 0<R) (ha : 0<a) (e m : ℝ) (X : Sample) :=
+  weightAt ha e m (realField hr ha X)
+def projectedWeight (hr : 0<R) (ha : 0<a) (e m : ℝ) (s : Finset MeanZeroMode) (X : Sample) :=
+  weightAt ha e m (truncated hr a s X)
+
+theorem projected_limit (hR : 1≤R) (e m : ℝ) :
+    ∀ᵐ X ∂commonGaussian 4,
+      Tendsto (fun s => projectedWeight hr ha e m s X) atTop (𝓝 (exactWeight hr ha e m X)) :=
+  regular_ae.mono fun X hX =>
+    Periodic.weight_limit (period_gap hr hR) ha e m (physical_limit hr ha X hX)
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Unexpanded finite-mode comparison for the determinant itself. The curvature coefficient works simultaneously for every torus, every finite projection and every real background. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R a m : ℝ} (hr : 0<R) (hR : 1≤R) (ha : 0<a) (hm : 0<m)
+  (e : ℝ) {I : Type} [Fintype I] (k : I → MeanZeroMode)
+
+def coefficient (a : ℝ) (hm : 0<m) := 1+4*fullConstant a hm
+theorem coeff_pos : 0<coefficient a hm :=
+  add_pos_of_pos_of_nonneg one_pos (mul_nonneg (by norm_num) (full_nn a hm))
+def logProjected (hr : 0<R) (ha : 0<a) (e m : ℝ) (k : I → MeanZeroMode) (X : Slots I → ℝ) :=
+  logAt ha e m (finiteField hr a k X)
+
+include hR
+theorem projected_cont (m : ℝ) : Continuous (logProjected hr ha e m k) :=
+  continuous_iff_continuousAt.mpr fun X =>
+    log_limit (period_gap hr hR) ha e m (finite_uniform hr a k X)
+
+theorem projected_second (hk : Function.Injective k) (X Y : Slots I → ℝ) :
+    |logProjected hr ha e m k (X+Y)+logProjected hr ha e m k (X-Y)-
+      2*logProjected hr ha e m k X|≤coefficient a hm*e^2*power Y := by
+  have h := exact_second_difference hR ha hm (finite_add hr a k X Y) (finite_sub hr a k X Y)
+    (controlled hr ha k Y hk) e
+  apply h.trans
+  unfold coefficient
+  have hp : 0≤power Y := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  linarith [mul_nonneg (sq_nonneg e) hp]
+
+theorem cutoff_susceptibility (s : Finset MeanZeroMode) (u : Slots s → ℝ) :
+    Between (coefficient a hm*e^2) (power u)
+      (variance (commonGaussian 4) (projectedWeight hr ha e m s)
+        (fun X => pairing u (cut s X))) := by
+  let j := fun i : s => i.val
+  have h : ∃ C : ℝ,∀ x,logProjected hr ha e m j x≤C :=
+    ⟨Real.log (maxWeight ha m (frame hr)),fun x =>
+      Real.log_le_log (weight_pos ha e m _) (weight_interval ha e m (finiteField hr a j x)).2⟩
+  have ht := finite_comparison (cut_law s) (projected_cont hr hR ha e j m) h
+    (mul_nonneg (coeff_pos hm (a:=a)).le (sq_nonneg e))
+    (projected_second hr hR ha hm e j Subtype.val_injective) u
+  simpa only [logProjected,logAt,Real.exp_log (weight_pos ..),projectedWeight,truncated,j]
+    using ht
 
 end UV.SlabPhoton.Harmonics
 

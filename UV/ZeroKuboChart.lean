@@ -13,7 +13,8 @@ set_option maxHeartbeats 1500000
 
 open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
 open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
-open UV.RevisionCurvatureDeterminant (latticeFrequency) UV.FurtherCurvatureShell
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
 open Real UV.SlabPhoton.Periodic
 open scoped RealInnerProductSpace ContDiff
 

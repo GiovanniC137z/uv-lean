@@ -13,7 +13,8 @@ set_option maxHeartbeats 1500000
 
 open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
 open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
-open UV.RevisionCurvatureDeterminant (latticeFrequency) UV.FurtherCurvatureShell
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
 open Real UV.SlabPhoton.Periodic
 open scoped RealInnerProductSpace ContDiff
 
@@ -31,7 +32,7 @@ theorem cell_haar (f : ContinuousField) :
     obtain ⟨y,rfl⟩ := chart_onto hr X
     simp_rw [←chart_add]
     exact invariant (b:=frame hr) (fun x => f (chart R x)) (f.continuous.comp (chart_cont _))
-      (fun w x => by rw [chart_period hr]) y
+      (fun w x => by simp only [chart_period hr]) y
   have hi : Integrable (Function.uncurry (fun x X => f (chart R x+X))) (μ.prod ν) := by
     have hc : Continuous (fun p : V × Torus => f (chart R p.1+p.2)) :=
       f.continuous.comp (((chart_cont _).comp continuous_fst).add continuous_snd)

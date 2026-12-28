@@ -33,7 +33,7 @@ theorem meter_sum {b : Frame} (hb : Spaced b) (ha : 0<a) :
   obtain ⟨ht,hv⟩ := folded_moment hb ha x u 4
   refine ⟨(hs.mul_right _).add ht,?_⟩
   unfold meter
-  rw [tsum_add (hs.mul_right _) ht,tsum_mul_right]
+  rw [(hs.mul_right _).tsum_add ht,tsum_mul_right]
   exact add_le_add (mul_le_mul_of_nonneg_right hu (sq_nonneg _)) hv
 
 include hB
@@ -42,8 +42,11 @@ theorem mark_integral (a : ℝ) (v : Net (frame hr)) :
     (∫ y,price B e o x u a v y ∂cellVolume (frame hr)) ≤
       8*e^2*U*meter (frame hr) a o x u v := by
   obtain ⟨hi,hh⟩ := mark_price hB o x u v
-  simp only [price,mul_pow]
-  refine ⟨(hi.const_mul (e^2)).const_mul _,?_⟩
+  have he : price B e o x u a v = fun y =>
+      liftSize a (path x u v)*(e^2*link R B.A o x u (path x u v) y^2) := by
+    funext y;rw [price,mul_pow]
+  rw [he]
+  refine ⟨(hi.const_mul (e^2)).const_mul (liftSize a (path x u v)),?_⟩
   rw [integral_const_mul,integral_const_mul]
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hh (sq_nonneg _))
     (lift_nn a (path x u v))).trans_eq
