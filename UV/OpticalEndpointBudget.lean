@@ -21,7 +21,7 @@ variable (M : Model)
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {n : ℕ} {l r : List (Fin n)} {ν : Measure Y} [SFinite ν]
 
-abbrev carriers (n : ℕ) (ν : Measure Y) := (tuples photonLaw n).prod ν
+abbrev carriers (n : ℕ) (ν : Measure Y) := (tuples beamLaw n).prod ν
 
 omit [SFinite ν] in
 theorem paired_cost {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)

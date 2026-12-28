@@ -21,6 +21,13 @@ attribute [local instance] RadialCut.lawProb radial_stationary
 
 open UV.FixedShell
 
+instance finitePolar {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
+    (n : ℕ) (μ : Measure X) (ν : Measure Y) [IsFiniteMeasure μ] [SFinite ν] :
+    SFinite (M.polarLaw n μ ν) := by
+  letI : SigmaFinite (tuples beamLaw n) := inferInstance
+  letI : SFinite (carriers n ν) := inferInstance
+  exact inferInstance
+
 structure Shifting where
   n : ℕ
   aux : Type

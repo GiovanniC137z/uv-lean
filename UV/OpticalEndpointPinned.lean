@@ -23,16 +23,16 @@ def pinned (τ : M.Path × X→ℝ) (A B : Bundle n) (q : M.Point X Unit n) : �
   let t:=M.clip (τ (q.1.1,q.1.2.1))
   M.tips false A q.1.1 t q.1.2.2*M.tips true B q.1.1 t q.1.2.2
 
-def pinSide (e : Bool) (A : Bundle n) (p : M.Path) (t : ℝ) : Side Photon Unit n where
+def pinSide (e : Bool) (A : Bundle n) (p : M.Path) (t : ℝ) : Side Beam Unit n where
   labels := A.ids
-  d _ i z := ‖M.face e p t z (A.tip i)‖ₑ^2
-  meas i := (M.face_m (p:=fun _=>p) (t:=fun _=>t) (z:=fun q : Unit × Photon=>q.2)
+  d _ i z := ‖M.beamEnd e p t z (A.tip i)‖ₑ^2
+  meas i := (M.beam_m (p:=fun _=>p) (t:=fun _=>t) (z:=fun q : Unit × Beam=>q.2)
     measurable_const measurable_const measurable_snd (A.tip i) e).enorm.pow_const (2:ℕ)
 
 theorem pin_small (e : Bool) (A : Bundle n) {p : M.Path} (hp : M.inside p)
     {t : ℝ} (ht : t∈Icc (0:ℝ) M.T) :
-    (M.pinSide e A p t).small photonLaw (Measure.dirac ()) (M.pay M.lineCost p) :=
-  ae_of_all _ fun _ i _=>M.face_cost hp ht (A.tip i) e
+    (M.pinSide e A p t).small beamLaw (Measure.dirac ()) (M.pay M.lineCost p) :=
+  ae_of_all _ fun _ i _=>M.beam_cost hp ht (A.tip i) e
 
 theorem endpoints {τ : M.Path × X→ℝ} (h : Measurable τ) (A B : Bundle n) :
     M.Block false A.ids B.ids (Measure.dirac ()) (M.pinned τ A B) := by

@@ -63,7 +63,7 @@ theorem elementary (v w : Profile) (a b : M.Translation X n) :
     (measurable_of_countable v.f).comp (a.m.comp (measurable_fst.prodMk measurable_snd.snd))
   refine ⟨(m v a).mul (m w b),P,?_⟩
   intro p _ x
-  have h:=(empty_word photonLaw (M.pay M.lineCost p) n).fixed (M.pay P p)
+  have h:=(empty_word beamLaw (M.pay M.lineCost p) n).fixed (M.pay P p)
   rw [mul_one] at h
   refine ⟨_,h,fun z=>ae_of_all _ fun y=>?_⟩
   rw [show M.pay P p=ENNReal.ofReal (v.mass+w.mass) from M.pay_const p]

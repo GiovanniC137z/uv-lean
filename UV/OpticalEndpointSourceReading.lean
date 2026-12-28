@@ -31,13 +31,17 @@ theorem constrained_primitive (p : M.Path) (t : ℝ) (z : Photon) :
   rw [M.delta_read]
   exact M.gauge_derivative p z t
 
+def boundaryPower : Tip→ℕ
+  | .space=>1
+  | _=>0
+
 def boundaryEnd (e : Bool) (p : M.Path) (t : ℝ) (z : Photon) (a : Tip) :=
-  (M.adjust w z:ℂ)^(multiplicity a)*M.oriented e p t z a
+  (M.adjust w z:ℂ)^(boundaryPower a)*M.oriented e p t z a
 
 theorem transverse_weight (p : M.Path) (s t : ℝ) (z : Photon) :
     M.boundaryEnd w false p s z .space*M.boundaryEnd w true p t z .space =
       M.spaceEnd p s z*conj (M.spaceEnd p t z)*(M.boundaryLine w z:ℂ) := by
-  simp only [boundaryEnd,multiplicity,pow_one]
+  simp only [boundaryEnd,boundaryPower,pow_one]
   rw [mul_mul_mul_comm,M.transverse_pair,←(M.adjust_band w z).2.2]
   push_cast
   ring
@@ -45,7 +49,7 @@ theorem transverse_weight (p : M.Path) (s t : ℝ) (z : Photon) :
 theorem gauss_weight (p : M.Path) (s t : ℝ) (z : Photon) :
     M.boundaryEnd w false p s z .gauss*M.boundaryEnd w true p t z .gauss =
       (if z.1=0 then 0 else M.primitive p s z * conj (M.primitive p t z)/(‖M.momentum z.1‖:ℂ)^2) := by
-  simp only [boundaryEnd,multiplicity,pow_zero,one_mul,M.instantaneous_pair]
+  simp only [boundaryEnd,boundaryPower,pow_zero,one_mul,M.instantaneous_pair]
 
 end Model
 

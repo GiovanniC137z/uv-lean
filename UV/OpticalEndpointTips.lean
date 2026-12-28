@@ -1,3 +1,4 @@
+import UV.OpticalEndpointBulkPacket
 import UV.OpticalEndpointReadout
 import UV.OpticalEndpointPower
 import UV.OpticalEndpointPaired
@@ -24,6 +25,7 @@ inductive Tip where
   | space
   | gauss
   | test (f : Packet)
+  | bulk (f : NormalPacket)
 
 namespace Model
 variable (M : Model)
@@ -37,7 +39,7 @@ def lineCost : Power := Power.linear M.capacity (zero_le_one.trans M.capacity_on
 def halfG (p : M.Path) (t : ℝ) (z : Photon) : ℂ :=
   if z.1=0 then 0 else M.primitive p t z / (‖M.momentum z.1‖:ℂ)
 def tip (p : M.Path) (t : ℝ) (z : Photon) : Tip→ℂ
-  | space => (M.trans (p.val t) z:ℂ)*UV.openingFourierWave z.2 t
+  | space | bulk _ => (M.trans (p.val t) z:ℂ)*UV.openingFourierWave z.2 t
   | gauss => M.halfG p t z
   | test f => f.f z
 def face (e : Bool) (p : M.Path) (t : ℝ) (z : Photon) (a : Tip) : ℂ :=
@@ -64,7 +66,7 @@ theorem face_m {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {t : Ω→ℝ
     Measurable (fun u=>M.face e (p u) (t u) (z u) a) := by
   have h : Measurable (fun u=>M.tip (p u) (t u) (z u) a) := by
     cases a with
-    | space =>
+    | space | bulk _ =>
       exact (Complex.continuous_ofReal.measurable.comp (M.trans_m hp ht hz)).mul
         (wave_m hz.snd ht)
     | gauss =>
@@ -85,7 +87,8 @@ theorem face_cost {p : M.Path} (hp : M.inside p) {t : ℝ} (ht : t∈Icc (0:ℝ)
   have h:=M.AT_pos
   have g:=M.AC_pos
   cases a with
-  | space =>
+  | space | bulk _ =>
+    change (∫⁻ z,‖M.face e p t z space‖ₑ^2 ∂photonLaw)≤_
     simp only [←ofReal_norm_eq_enorm,face_norm,space_norm,←ENNReal.ofReal_pow (M.trans_nn _ _)]
     refine (M.transverse _ ⟨p.property t ht,hp t ht⟩).trans (ENNReal.ofReal_le_ofReal ?_)
     exact ((le_add_of_nonneg_left zero_le_one).trans

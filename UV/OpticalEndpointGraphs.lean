@@ -46,7 +46,7 @@ theorem multiplier {F : M.Base X n × Y→ℂ} [SFinite ν] (h : M.Diagram l r �
       H.value ((p,x,q.1),q.2)*F ((p,x,q.1),q.2)) :=
     f.comp ((measurable_const.prodMk (measurable_const.prodMk measurable_fst)).prodMk measurable_snd)
   refine ⟨u,?_⟩
-  have w := (simple_bound photonLaw (M.pay M.lineCost p) (M.pay H.order p) n).mul a.2
+  have w := (simple_bound beamLaw (M.pay M.lineCost p) (M.pay H.order p) n).mul a.2
   refine w.mono u.enorm.lintegral_prod_right' (fun z=>?_) le_rfl
   rw [←lintegral_const_mul' (M.pay H.order p) _ ENNReal.ofReal_ne_top]
   apply lintegral_mono
