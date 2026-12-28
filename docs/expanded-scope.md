@@ -4,7 +4,87 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 156 proved named results, 28 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 157 proved named results, 27 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+
+### Covariant scattering on the full channel space
+
+The [invariant mass proposition](../paper/current/UV.tex#L25737-L25809) puts
+the interaction in the rest mass before defining boosts. Its Hilbert space
+contains all spinless rest channels. In the code, channel index $j$ has
+$j+2$ constituents and $j+1$ independent relative momenta. The
+[prepared vector](../UV/ZeroShellWave.lean) has norm one with the ordinary
+Lebesgue measures, even if some of the $c_n$ vanish. The argument works
+for scalar Jacobi combinations and any rotation-invariant unit packet.
+
+Let $D=D_0+\lambda|\chi\rangle\langle\chi|$ with $\lambda\ge0$. The
+[graph construction](../UV/ZeroMassGraph.lean) treats $D_0$ and $D$ as
+unbounded operators. Surjectivity of $D+t$ for $t\ge0$ and the gap
+$4m^2$ give bounded injective inverses with dense range and the adjoint
+identity on the exact domain. On the inverse spectrum the frequency
+at a nonzero point $z$ is $\mu=|z|^{-1/2}$. Multiplying the translation
+phase by $z$ first makes a continuous function at zero. Its isometric
+action on the range of the inverse [extends by density](../UV/ZeroMassCharacter.lean).
+
+For a future unit velocity $v$ write $J_v$ for the involution exchanging
+rest and $v$. On a rest vector the induced rotation $W(A,v)$ is the
+spatial part of $J_{Av} A J_v$. Writing $S(R)$ for pullback by $R$ on
+every Jacobi momentum, the [induced action](../UV/ZeroShellAction.lean) is
+
+$$
+ (U(a,A)f)(v)=e^{i(a\cdot v)\sqrt D}
+ S\!\left(W(A^{-1},v)\right) f(A^{-1}v).
+$$
+
+The dot is the Lorentz form [pulled back from the sector plane](../UV/ZeroShellMotion.lean).
+The Hilbert measure on the unit sheet is the pushforward of four-volume
+on a fixed future radial band. Its overall normalization is immaterial.
+[Frame composition](../UV/ZeroShellRotation.lean), rotational invariance
+of the interacting inverse and the translation law imply the group
+law and two-sided inverses. [Strong continuity](../UV/ZeroShellStrong.lean)
+holds in joint parameter charts, also for varying packets.
+For each spectral point the physical four-momentum is $k=\mu v$, so
+$k^2=\mu^2\ge4m^2$ and $k^0=\sqrt{|\mathbf k|^2+\mu^2}$.
+The [joint spectrum test](../UV/ZeroShellSupport.lean) shows that every
+integrable test whose Fourier transform vanishes on this future region
+annihilates every translation matrix coefficient.
+[The synthesis theorem](../UV/ZeroShellInduce.lean) instantiates these
+facts for the actual interacting channel graph.
+
+For $\zeta<4m^2$, the [full inverse](../UV/ZeroShellBelow.lean) is the
+free inverse minus its rank-one correction with denominator
+$1+\lambda B(\zeta)$. The $N$ independent internal factors integrate
+to $B(\zeta)^N$ with absolute bound $(4m^2-\zeta)^{-N}$. Off the real
+axis the corresponding bound uses $|\operatorname{Im}\zeta|^{-N}$.
+The [boundary calculation](../UV/ZeroShellAbsorption.lean) is separate.
+In the distinguishable two-body channel with $w=|c_2|^2$ the
+[density in squared mass](../UV/ZeroShellDensity.lean) is
+$w\,3\,\mathrm{vol}(B_1)\,r\,\widehat f(r)^2/8$ for
+$r=\sqrt{s/4-m^2}$ and is zero below threshold. At every $s>4m^2$
+the real part has its symmetric principal value and the imaginary
+part is $\pi$ times that density. For positive weight and coupling the
+imaginary part of $\lambda/(1+\lambda B)$ is strictly negative.
+The scalar mass resolvent does not change the charged vectorial pole
+prescription.
+
+Finally take $q=|\mathbf q|^2$ and $E_3=\sqrt{m_3^2+q}$.
+[Subtracting the roots on their common mass domain](../UV/ZeroMassSubtract.lean)
+cancels the large terms before integrating. The resulting operator
+$K_q=\sqrt{D+q}-\sqrt{D_0+q}$ extends to a positive bounded operator.
+For any finite orthonormal family $(u_i)$, the
+[trace estimate](../UV/ZeroMassBessel.lean) and the
+[recoil estimate](../UV/ZeroMassBudget.lean) give
+
+$$
+ \sum_i \langle u_i,K_q u_i\rangle
+ \le \frac{\lambda}{2\sqrt{4m^2+q}},\qquad
+ 2 E_3\sum_i\langle u_i,K_q u_i\rangle
+ \le \lambda\left(1+\frac{m_3}{2m}\right).
+$$
+
+[Squaring the cluster generator](../UV/ZeroMassCluster.lean) gives the
+extra term $2E_3 K_q$ exactly. This is one separated partition. Combining
+several interacting partitions, identifying a local Gauss generator and
+constructing a crossed charged vacuum remain separate physical questions.
 
 ### A common soft coefficient for the continuum and the torus
 
@@ -451,7 +531,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 532 verified displays, 208 partial proofs, 263 definitions or hypotheses, two external dependencies and 112 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 534 verified displays, 207 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

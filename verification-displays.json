@@ -3707,12 +3707,20 @@
       "scope": "The resolvent of the rank-one mass perturbation is computed from the free inverse and scalar denominator on the tested domain."
     },
     "unnumbered-563": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.InvariantMass.massive_rank_inverse",
-        "UV.InvariantMass.spectator_trace_bound"
+        "UV.InvariantMass.spectator_trace_bound",
+        "UV.MassShell.Massive.radical_integral",
+        "UV.MassShell.Massive.subtract_core",
+        "UV.MassShell.Massive.rank_change",
+        "UV.MassShell.Massive.kernel_int",
+        "UV.MassShell.Massive.square_difference",
+        "UV.MassShell.Massive.recoil_nonnegative",
+        "UV.MassShell.Massive.trace_bound",
+        "UV.MassShell.Massive.cluster_trace"
       ],
-      "scope": "The inverse update produces the displayed rank-one resolvent denominator and the trace estimate controls the integral. The operator square-root difference identity remains open."
+      "scope": "The positive root is obtained by an inverse spectral calculus and Stieltjes integration. Subtraction on the mass domain gives the integral of the rank-one resolvent difference with its actual denominator. This integral converges in operator norm, is positive, and its trace estimate holds for all finite orthonormal sums, including the uniform spectator factor."
     },
     "unnumbered-564": {
       "status": "definition_or_hypothesis",
@@ -7172,6 +7180,17 @@
         "UV.RelativeSoft.FlatPhoton.photon_rapid",
         "UV.RelativeSoft.FlatPhoton.fixed_width_photon",
         "UV.RelativeSoft.FlatPhoton.minimizing_photon"
+      ]
+    },
+    "unnumbered-562": {
+      "status": "verified",
+      "scope": "On the domain of the free squared mass, compose the free and interacting positive roots with the spectator frequency and square both graphs. The difference after the unspectated rank-one interaction is exactly twice that frequency times the recoil operator. Its norm is uniformly bounded in spectator momentum.",
+      "lean": [
+        "UV.MassShell.Massive.root_square",
+        "UV.MassShell.Massive.square_difference",
+        "UV.MassShell.Massive.sum_square",
+        "UV.MassShell.Massive.one_partition",
+        "UV.MassShell.Massive.cluster_cost"
       ]
     }
   }

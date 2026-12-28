@@ -159,7 +159,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | pending |
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | pending |
 | [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | verified |
-| [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | partial |
+| [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | verified |
 | [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | verified |
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
 | [prop:carrier-holonomy-uv](../paper/current/UV.tex#L26070) | verified |
