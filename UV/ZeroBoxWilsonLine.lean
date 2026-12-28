@@ -3,7 +3,7 @@ import UV.ZeroBoxWilsonJet
 /-! The directional derivative passes through the full fraction integral. Bounds are uniform in the base shift and all incident photons. -/
 
 noncomputable section
-open MeasureTheory Filter Set UV.SectorPlane UV.CommonSink
+open MeasureTheory Filter Set UV.SectorPlane
 open scoped Topology
 namespace UV.BoxLimit
 

@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 /-! Differentiating a translated Wilson mark introduces a unit-direction slot at zero transfer. Its extra chord coordinate integrates to one under the actual path law. -/
 
 noncomputable section
-open MeasureTheory Filter Set UV.SectorPlane UV.CommonSink
+open MeasureTheory Filter Set UV.SectorPlane
 open scoped Topology
 namespace UV.BoxLimit
 
