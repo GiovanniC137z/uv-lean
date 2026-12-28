@@ -27,9 +27,13 @@ theorem cut_int (p : Fibre) (ht : t∈Icc 0 T) (hs : s∈Icc 0 T) :
   have hi := (resolvent_identity (empty p) p ht hs).1
   have hh : generator (empty p) - generator p = -mixing p := by
     rw [unperturbed,generator_split]; abel
-  simp only [insertion,hh,mul_neg,neg_mul] at hi
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (ht.1.trans ht.2)] at hi
-  simpa only [neg_neg] using hi.neg
+  have he : (fun u => green (empty p) T t u * mixing p * green p T u s) =
+      -insertion (empty p) p T t s := by
+    funext u
+    rw [Pi.neg_apply,insertion,hh,mul_neg,neg_mul,neg_neg]
+  rw [he]
+  exact hi.neg
 
 theorem difference_entry (p : Fibre) (ht : t∈Icc 0 T) (hs : s∈Icc 0 T)
     (V : Spin) (i j : Slot) :

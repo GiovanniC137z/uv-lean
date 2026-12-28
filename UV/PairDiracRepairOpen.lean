@@ -49,7 +49,7 @@ theorem run_bound (c : Fin n → X → ℝ) (hc : ∀ i,BoundedSite (D i).source
     Absolute (Measure.count.prod ν) (runOpen M D s f g x)
       (ν.real univ*(f.test.cost+g.test.cost) * ∏ i,2*c i x) := by
   have hn (i : Fin n) := ((D i).source.nonneg x 0).trans (hc i x 0)
-  refine two_tests f.test g.test (f.shift x) (g.shift x)
+  refine two_tests (A:=runOpen M D s f g x) f.test g.test (f.shift x) (g.shift x)
     ((run_meas M D s f g).comp (measurable_const.prodMk measurable_id)) _
     (Finset.prod_nonneg (fun i _ => mul_nonneg (by norm_num) (hn i))) (fun j y => ?_)
   unfold runOpen

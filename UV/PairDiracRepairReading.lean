@@ -44,7 +44,7 @@ theorem specification :
 def segment : Segment X p.T where
   source := d.source p
   site x j := j + d.translation.move x
-  site_meas j := measurable_const.add d.translation.meas
+  site_meas _ := measurable_const.add d.translation.meas
   full := d.active
   pre := d.pre
   left := d.left

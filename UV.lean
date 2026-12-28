@@ -3035,6 +3035,7 @@ import UV.PairDiracRepairCauchy
 import UV.PairDiracRepairCausal
 import UV.PairDiracRepairCertificates
 import UV.PairDiracRepairChart
+import UV.PairDiracRepairChords
 import UV.PairDiracRepairClosed
 import UV.PairDiracRepairCoefficient
 import UV.PairDiracRepairContact
@@ -3061,12 +3062,14 @@ import UV.PairDiracRepairLayer
 import UV.PairDiracRepairLight
 import UV.PairDiracRepairLoop
 import UV.PairDiracRepairMatch
+import UV.PairDiracRepairNormalize
 import UV.PairDiracRepairOpen
 import UV.PairDiracRepairParseval
 import UV.PairDiracRepairPath
 import UV.PairDiracRepairPorts
 import UV.PairDiracRepairPulses
 import UV.PairDiracRepairReading
+import UV.PairDiracRepairRecursion
 import UV.PairDiracRepairRemoval
 import UV.PairDiracRepairResolvent
 import UV.PairDiracRepairReturn
@@ -3076,6 +3079,8 @@ import UV.PairDiracRepairScale
 import UV.PairDiracRepairSeparation
 import UV.PairDiracRepairSew
 import UV.PairDiracRepairShift
+import UV.PairDiracRepairSlabTests
+import UV.PairDiracRepairSpaceTests
 import UV.PairDiracRepairSpin
 import UV.PairDiracRepairSquare
 import UV.PairDiracRepairTails

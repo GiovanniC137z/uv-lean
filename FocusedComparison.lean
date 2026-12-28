@@ -13,6 +13,8 @@ import Mathlib.MeasureTheory.Integral.Pi
 import UV.ContinueTwoBandDeterminantSeries
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import UV.ContinueTwoBandFourierWilsonPath
+import Mathlib.Analysis.Fourier.AddCircleMulti
 
 /-! A compact smooth chart for the order-one-half kinetic square root. The added boundary s = 0 represents large spatial momentum. It does not change the temporal component of the sector plane. -/
 
@@ -3107,7 +3109,7 @@ theorem run_bound (c : Fin n → X → ℝ) (hc : ∀ i,BoundedSite (D i).source
     Absolute (Measure.count.prod ν) (runOpen M D s f g x)
       (ν.real univ*(f.test.cost+g.test.cost) * ∏ i,2*c i x) := by
   have hn (i : Fin n) := ((D i).source.nonneg x 0).trans (hc i x 0)
-  refine two_tests f.test g.test (f.shift x) (g.shift x)
+  refine two_tests (A:=runOpen M D s f g x) f.test g.test (f.shift x) (g.shift x)
     ((run_meas M D s f g).comp (measurable_const.prodMk measurable_id)) _
     (Finset.prod_nonneg (fun i _ => mul_nonneg (by norm_num) (hn i))) (fun j y => ?_)
   unfold runOpen
@@ -3342,7 +3344,7 @@ theorem specification :
 def segment : Segment X p.T where
   source := d.source p
   site x j := j + d.translation.move x
-  site_meas j := measurable_const.add d.translation.meas
+  site_meas _ := measurable_const.add d.translation.meas
   full := d.active
   pre := d.pre
   left := d.left
@@ -4126,6 +4128,134 @@ end UV.FixedShell
 
 end
 
+/-! The same finite recurrence implements exponentiation of a connected source and formal division by a nonzero vacuum series. Every product still has the joint product measure. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+namespace Coeff
+
+theorem flatten_good {u : List Coeff} (h : ∀ v ∈ u,Good v) : Good u.flatten := by
+  intro t ht
+  obtain ⟨v,hv,he⟩ := List.mem_flatten.mp ht
+  exact h v hv t he
+
+theorem flatten_sum (u : List Coeff) : sum u.flatten = (u.map sum).sum := by
+  induction u with
+  | nil => rfl
+  | cons v u ih =>
+    rw [List.flatten_cons,sum_append,ih,List.map_cons,List.sum_cons]
+
+def solve (a : ℕ → Coeff) (b : ℕ → ℕ → Coeff) (n : ℕ) : Coeff :=
+  a n ++ (List.ofFn (fun i : Fin n => times (b n i.val) (solve a b i.val))).flatten
+termination_by n
+decreasing_by exact i.isLt
+
+theorem solve_good {a : ℕ → Coeff} {b : ℕ → ℕ → Coeff} (ha : ∀ n,Good (a n))
+    (hb : ∀ n i, i<n → Good (b n i)) (n : ℕ) : Good (solve a b n) := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    rw [solve]
+    refine append (ha n) (flatten_good (fun v hv => ?_))
+    obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hv
+    exact good_times (hb _ _ i.isLt) (ih _ i.isLt)
+
+theorem solve_value (a : ℕ → Coeff) (b : ℕ → ℕ → Coeff) (n : ℕ) :
+    sum (solve a b n) = sum (a n)+∑ i : Fin n,sum (b n i.val)*sum (solve a b i.val) := by
+  rw [solve a b n,sum_append,flatten_sum,List.map_ofFn,Fin.sum_ofFn]
+  congr 1
+  exact Finset.sum_congr rfl fun _ _ => sum_times _ _
+
+def quotient (c : ℂ) (A D : ℕ → Coeff) :=
+  solve (fun n => scale c⁻¹ (A n)) (fun n i => scale (-c⁻¹) (D (n-i)))
+
+theorem quotient_good (c : ℂ) {A D : ℕ → Coeff} (ha : ∀ n,Good (A n))
+    (hd : ∀ n,Good (D n)) (n : ℕ) : Good (quotient c A D n) :=
+  solve_good (fun r => good_scale _ (ha r)) (fun _ _ _ => good_scale _ (hd _)) n
+
+theorem quotient_value {c : ℂ} (hc : c≠0) (A D : ℕ → Coeff) (n : ℕ) :
+    c*sum (quotient c A D n) + (∑ i : Fin n,sum (D (n-i.val))*sum (quotient c A D i.val)) =
+      sum (A n) := by
+  conv_lhs =>
+    lhs
+    rhs
+    unfold quotient
+    rw [solve_value]
+  simp only [sum_scale,neg_mul,mul_assoc,Finset.sum_neg_distrib,←Finset.mul_sum]
+  unfold quotient
+  rw [←sub_eq_add_neg,←mul_sub,mul_inv_cancel_left₀ hc,sub_add_cancel]
+
+end Coeff
+
+end UV.FixedShell
+
+end
+
+/-! Exponentiate the relative vacuum logarithm, then compare a tested source and its full vacuum normalization. These are equalities of finite-order coefficients. They need no assumption on convergence in electric charge. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+namespace Coeff
+
+def exponential (c : ℂ) (L : ℕ → Coeff) :=
+  solve (fun n => if n = 0 then [Term.constant c] else [])
+    (fun n i => scale ((n:ℂ)⁻¹ * ((n-i:ℕ):ℂ)) (L (n-i)))
+
+theorem exponential_good (c : ℂ) {L : ℕ → Coeff} (hl : ∀ n,Good (L n)) (n : ℕ) :
+    Good (exponential c L n) := by
+  apply solve_good _ (fun _ _ _ => good_scale _ (hl _))
+  intro k
+  split
+  · exact singleton (Term.good_const c)
+  · simp [Good]
+
+theorem exponential_zero (c : ℂ) (L : ℕ → Coeff) :
+    sum (exponential c L 0) = c := by
+  unfold exponential
+  rw [solve_value]
+  simp [sum,Term.value_const]
+
+theorem exponential_step (c : ℂ) (L : ℕ → Coeff) (n : ℕ) :
+    ((n+1:ℕ):ℂ)*sum (exponential c L (n+1)) =
+      ∑ i : Fin (n+1),((n+1-i.val:ℕ):ℂ)*sum (L (n+1-i.val))*sum (exponential c L i.val) := by
+  unfold exponential
+  rw [solve_value,if_neg (Nat.succ_ne_zero _),show sum [] = 0 from rfl,
+    zero_add,Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hn : ((n+1:ℕ):ℂ) ≠ 0 := by simp
+  rw [sum_scale,←mul_assoc,←mul_assoc,←mul_assoc,mul_inv_cancel₀ hn,one_mul]
+
+def derivative (D : ℕ → Coeff) (n : ℕ) := scale ((n+1:ℕ):ℂ) (D (n+1))
+
+theorem normalize_source (p : Parameters)
+    {D A : ℕ → Coeff} (hd : ∀ n,Good (D n)) (ha : ∀ n,Good (A n)) (n : ℕ) :
+    let c := (zeroChargeVacuum p.model p.T:ℂ)
+    c ≠ 0 ∧ Good (quotient c A D n) ∧ Good (quotient c (derivative D) D n) ∧
+      c * sum (quotient c A D n) +
+        (∑ i : Fin n,sum (D (n-i.val))*sum (quotient c A D i.val)) = sum (A n) := by
+  intro c
+  have hc : c ≠ 0 := Complex.ofReal_ne_zero.mpr
+    (zero_lt_one.trans_le (vacuum_product p.model p.ht.le).1).ne'
+  exact ⟨hc,quotient_good c ha hd _,quotient_good c
+    (fun _ => good_scale _ (hd _)) hd _,quotient_value hc A D n⟩
+
+end Coeff
+
+end UV.FixedShell
+
+end
+
 /-! Vacuum source at finitely many marked times. The strictly retarded Volterra matrix has identity determinant after any instantaneous insertion. Eliminating the interior gives exactly the mixed-boundary Green determinant. -/
 
 noncomputable section
@@ -4488,9 +4618,13 @@ theorem cut_int (p : Fibre) (ht : t∈Icc 0 T) (hs : s∈Icc 0 T) :
   have hi := (resolvent_identity (empty p) p ht hs).1
   have hh : generator (empty p) - generator p = -mixing p := by
     rw [unperturbed,generator_split]; abel
-  simp only [insertion,hh,mul_neg,neg_mul] at hi
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (ht.1.trans ht.2)] at hi
-  simpa only [neg_neg] using hi.neg
+  have he : (fun u => green (empty p) T t u * mixing p * green p T u s) =
+      -insertion (empty p) p T t s := by
+    funext u
+    rw [Pi.neg_apply,insertion,hh,mul_neg,neg_mul,neg_neg]
+  rw [he]
+  exact hi.neg
 
 theorem difference_entry (p : Fibre) (ht : t∈Icc 0 T) (hs : s∈Icc 0 T)
     (V : Spin) (i j : Slot) :
@@ -4563,6 +4697,188 @@ theorem expansion (V : J → A) (order : J → ℕ) (z : ℂ) (n : ℕ) :
     change jet V order z j * (z^(electricDegree order w) • chainWord V w) =
       z^(electricDegree order (Fin.cons j w)) • chainWord V (Fin.cons j w)
     rw [jet,degree_cons,word_cons,pow_add,mul_smul,smul_mul_assoc,mul_smul_comm]
+
+end UV.FixedShell
+
+end
+
+/-! The undifferentiated kinetic and hopping symbols, the translated straight-link jet and the exact temporal difference on the composite channel. The two terms share their intermediate momentum. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {n m : ℕ} {f : K → E}
+
+theorem zeroth (f : K → E) (u : Directions 0) (k : K) : mark f u k = f k := by
+  rw [mark,iteratedFDeriv_zero_apply]
+
+theorem chord_derivative (hf : ContDiff ℝ ∞ f) (u : Directions n)
+    (v : UnitVector Spatial) (k p : K) (s : ℝ) :
+    HasDerivAt (fun r : ℝ => mark f u (k+s • p+r • v.val))
+      (mark f (Fin.cons v u) (k+s • p)) 0 := by
+  simpa only [one_smul,zero_smul,add_zero] using mark_step hf u v (k+s • p) 1 0
+
+theorem folded_difference (M : Model) (u : Directions n) (w : Directions m)
+    (v : UnitVector Spatial) (k b p : K) (hp : p=‖p‖ • v.val) :
+    let f := repairKineticRoot M.m M.τ
+    mark f u (k+p)*mark f w (b+p) - mark f u k * mark f w b =
+      (∫ t in (0:ℝ)..1,‖p‖ • mark f (Fin.cons v u) (k+t • p)) * mark f w (b+p) +
+      mark f u k * (∫ t in (0:ℝ)..1,‖p‖ • mark f (Fin.cons v w) (b+t • p)) := by
+  intro f
+  have hf : ContDiff ℝ ∞ f := repair_kinetic_root_contDiff M.hm M.ht
+  rw [←endpoint_difference hf u v k p hp,←endpoint_difference hf w v b p hp]
+  ring
+
+variable {X : Type} [MeasurableSpace X]
+
+def restRoute (X : Type) [MeasurableSpace X] : Route X :=
+  ⟨fun _ => 0,measurable_const⟩
+
+theorem no_mark (M : Model) (a : ℝ) (l : Chord X 0) (x : X) (j : Site) (t : ℝ) :
+    let b := restRoute X
+    let p := atSite M j
+    offVertex M a b l x j t = mixing p ∧
+    (M.m:ℂ) • beta + onVertex M a b l l x j t = (kinetic p:ℂ) • beta := by
+  intro b p
+  have hs : shift l x = 0 := by simp [shift]
+  have hf : transfer l x = 0 := by simp [transfer]
+  have hh : phases a l x t = 1 := by simp [phases]
+  constructor
+  · rw [offVertex,hh,one_smul,paired,hopMark,zeroth,hs]
+    simp only [b,restRoute,add_zero]
+    rfl
+  rw [onVertex,hh,mul_one,one_smul]
+  simp only [squareSpin,rootAt,lmark,zeroth,b,restRoute,stepRoute,hf,hs,add_zero]
+  rw [←add_smul,←Complex.ofReal_add,←sq,repair_kinetic_square M.hm M.ht.le]
+  rfl
+
+theorem exact_split (M : Model) (a : ℝ) (l : Chord X 0) (x : X) (j : Site) (t : ℝ) :
+    (M.m:ℂ) • beta + onVertex M a (restRoute X) l l x j t +
+      offVertex M a (restRoute X) l x j t = generator (atSite M j) := by
+  rw [(no_mark M a l x j t).2,(no_mark M a l x j t).1,←generator_split]
+
+end UV.FixedShell
+
+end
+
+/-! Fourier tests come from genuine fields. Any L² charged endpoint and any continuous slab path of spatial L² photon tests are allowed. These include smooth tests on the compact slab and rectangular spatial torus after taking unit-period coordinates. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+abbrev Space := Lp ℂ 2 (volume : Measure (UnitAddTorus (Fin 3)))
+def basis (j : Site) : Space := UnitAddTorus.mFourierBasis j
+
+theorem basis_orthogonal : Orthonormal ℂ basis := UnitAddTorus.mFourierBasis.orthonormal
+
+def sampled (f : Space) : Test where
+  val j := inner ℂ (basis j) f
+  square := basis_orthogonal.inner_products_summable f
+
+theorem sampled_value (f : Space) (j : Site) :
+    (sampled f).val j = UnitAddTorus.mFourierCoeff f j := by
+  rw [←UnitAddTorus.mFourierBasis_repr,HilbertBasis.repr_apply_apply]
+  rfl
+
+theorem sampled_cost (f : Space) : (sampled f).cost ≤ ‖f‖^2 :=
+  basis_orthogonal.tsum_inner_products_le f
+
+variable {f : ℝ → Space} {T : ℝ}
+def history (f : ℝ → Space) (j : Site) (t : ℝ) := inner ℂ (basis j) (f t)
+
+theorem history_cont (hf : Continuous f) (j : Site) :
+    Continuous (history f j) := continuous_const.inner hf
+
+theorem history_sum (hf : Continuous f) (T : ℝ) :
+    Summable (fun j => ∫ t,‖history f j t‖^2 ∂spanTime T) := by
+  have hi (j : Site) : Integrable (fun t => ‖history f j t‖^2) (spanTime T) :=
+    ((history_cont hf j).norm.pow 2).integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  have hk : Integrable (fun t => ‖f t‖^2) (spanTime T) :=
+    (hf.norm.pow 2).integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  have hb (s : Finset Site) : (∑ j ∈ s,∫ t,‖history f j t‖^2 ∂spanTime T) ≤
+      ∫ t,‖f t‖^2 ∂spanTime T := by
+    rw [←integral_finset_sum s (fun j _ => hi j)]
+    exact integral_mono (integrable_finset_sum _ fun j _ => hi j) hk
+      (fun t => basis_orthogonal.sum_inner_products_le (f t))
+  exact summable_of_sum_le (fun _ => integral_nonneg fun _ => sq_nonneg _) hb
+
+theorem bounded_history (hf : Continuous f) (T : ℝ) (j : Site) :
+    ∃ C : ℝ, 0≤C ∧ ∀ t ∈ Icc 0 T, ‖history f j t‖ ≤ C := by
+  obtain ⟨B,h⟩ := (isCompact_Icc : IsCompact (Icc 0 T)).exists_bound_of_continuousOn
+    (history_cont hf j).continuousOn
+  exact ⟨max 0 B,le_max_left _ _,fun t ht => (h t ht).trans (le_max_right _ _)⟩
+
+end UV.FixedShell
+
+end
+
+/-! Angular Plancherel with the physical 2π normalization constructs the entire joint Fourier photon test. No hypothesis of absolute Fourier summability is required. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+variable {f : ℝ → Space} {T : ℝ}
+
+def clippedTest (f : ℝ → Space) (T : ℝ) (j : Site) :=
+  (Icc 0 T).indicator (history f j)
+
+def probeMap (f : ℝ → Space) (T : ℝ) (q : Photon) :=
+  angular T (clippedTest f T q.1) q.2
+
+theorem clipped_meas (hf : Continuous f) (T : ℝ) (j : Site) :
+    Measurable (clippedTest f T j) :=
+  (history_cont hf j).measurable.indicator measurableSet_Icc
+
+theorem probe_meas (hf : Continuous f) (T : ℝ) : Measurable (probeMap f T) := by
+  apply measurable_from_prod_countable_right
+  intro j
+  have h : Measurable (fun z : ℝ × ℝ =>
+      clippedTest f T j z.2 * openingFourierWave z.1 z.2) :=
+    ((clipped_meas hf T j).comp measurable_snd).mul wave_meas
+  exact h.stronglyMeasurable.integral_prod_right'.measurable
+
+theorem photon_parseval (ht : 0≤T) (hf : Continuous f) (j : Site) :
+    Integrable (fun u => ‖probeMap f T (j,u)‖^2) ∧
+    (∫ u,‖probeMap f T (j,u)‖^2) = 2*π*(∫ t,‖history f j t‖^2 ∂spanTime T) := by
+  obtain ⟨C,hC,h⟩ := bounded_history hf T j
+  have hb (t : ℝ) : ‖clippedTest f T j t‖ ≤ C := by
+    by_cases hx : t∈Icc 0 T
+    · rw [clippedTest,Set.indicator_of_mem hx]; exact h _ hx
+    rw [clippedTest,Set.indicator_of_notMem hx,norm_zero]; exact hC
+  obtain ⟨hi,he⟩ := angular_square ht _ (clipped_meas hf T j) C hb
+  refine ⟨hi,he.trans ?_⟩
+  congr 1
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioc (a:=0) (b:=T))] with t ht
+  rw [clippedTest,Set.indicator_of_mem (Ioc_subset_Icc_self ht)]
+
+theorem probe_finite (ht : 0≤T) (hf : Continuous f) :
+    Integrable (fun q => ‖probeMap f T q‖^2) photonLaw := by
+  refine (integrable_prod_iff ((probe_meas hf T).norm.pow_const 2).aestronglyMeasurable).mpr
+    ⟨ae_of_all _ fun j => (photon_parseval ht hf j).1,?_⟩
+  simp only [Real.norm_of_nonneg (sq_nonneg _),(photon_parseval ht hf _).2]
+  exact integrable_count_iff.mpr ((history_sum hf T).mul_left (2*π)).norm
+
+def photonTest (ht : 0≤T) (hf : Continuous f) : Probe :=
+  ⟨probeMap f T,probe_meas hf T,probe_finite ht hf⟩
 
 end UV.FixedShell
 
