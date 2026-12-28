@@ -47,7 +47,7 @@ theorem Guard.near (h : Guard z D) : ∀ᶠ w in 𝓝 z,Guard w (2*D) := by
   filter_upwards [hc.eventually (gt_mem_nhds (by simp : D*‖z-z‖<1/2))] with w hw
   refine ⟨by positivity,fun v hv => ?_⟩
   have hs : ‖z+v‖≤‖z-w‖+‖w+v‖ := by
-    simpa using norm_add_le (z-w) (w+(v:ℂ))
+    simpa only [←add_assoc,sub_add_cancel] using norm_add_le (z-w) (w+(v:ℂ))
   linarith [mul_le_mul_of_nonneg_left hs hd.le,h.2 v hv]
 
 theorem pair_guard (hz : Guard z D) (hw : Guard w E) {v : ℝ} (hv : 0<v) :

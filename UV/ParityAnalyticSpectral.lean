@@ -52,9 +52,9 @@ theorem axis_cont {x : ℝ} (hx : 0<x) : ContinuousAt (paritySymbol G) (x:ℂ) :
   have hs : Positive (G.G (sheet x)) := by
     rw [lower_branch G hl]
     exact adjoint_positive _ (G.sign _ (by simpa using hl))
-  have hr := (trace_cont (clear_sign (.inr hs))).comp
+  have hr := (trace_cont (clear_sign (.inr hs))).comp (f:=G.G ∘ sheet)
     ((lower_cont G hl).comp (f:=sheet) sheet_cont.continuousAt)
-  have hp := (trace_cont (clear_sign (.inl (G.sign _ hu)))).comp
+  have hp := (trace_cont (clear_sign (.inl (G.sign _ hu)))).comp (f:=G.G ∘ fun z => -sheet z)
     ((upper_cont G hu).comp (f:=fun z => -sheet z) sheet_cont.neg.continuousAt)
   exact (hr.add hp).div_const 2
 

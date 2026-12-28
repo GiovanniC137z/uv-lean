@@ -11,6 +11,8 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.Analysis.Calculus.Rademacher
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.Analysis.Complex.OpenMapping
+import UV.ParityFinishOptical
 
 /-! Analytic matrix trace logarithm through repeated eigenvalues.
 The enumeration used to compute the trace need not vary continuously.
@@ -942,9 +944,9 @@ theorem axis_cont {x : ℝ} (hx : 0<x) : ContinuousAt (paritySymbol G) (x:ℂ) :
   have hs : Positive (G.G (sheet x)) := by
     rw [lower_branch G hl]
     exact adjoint_positive _ (G.sign _ (by simpa using hl))
-  have hr := (trace_cont (clear_sign (.inr hs))).comp
+  have hr := (trace_cont (clear_sign (.inr hs))).comp (f:=G.G ∘ sheet)
     ((lower_cont G hl).comp (f:=sheet) sheet_cont.continuousAt)
-  have hp := (trace_cont (clear_sign (.inl (G.sign _ hu)))).comp
+  have hp := (trace_cont (clear_sign (.inl (G.sign _ hu)))).comp (f:=G.G ∘ fun z => -sheet z)
     ((upper_cont G hu).comp (f:=fun z => -sheet z) sheet_cont.neg.continuousAt)
   exact (hr.add hp).div_const 2
 
@@ -1049,7 +1051,7 @@ theorem Guard.near (h : Guard z D) : ∀ᶠ w in 𝓝 z,Guard w (2*D) := by
   filter_upwards [hc.eventually (gt_mem_nhds (by simp : D*‖z-z‖<1/2))] with w hw
   refine ⟨by positivity,fun v hv => ?_⟩
   have hs : ‖z+v‖≤‖z-w‖+‖w+v‖ := by
-    simpa using norm_add_le (z-w) (w+(v:ℂ))
+    simpa only [←add_assoc,sub_add_cancel] using norm_add_le (z-w) (w+(v:ℂ))
   linarith [mul_le_mul_of_nonneg_left hs hd.le,h.2 v hv]
 
 theorem pair_guard (hz : Guard z D) (hw : Guard w E) {v : ℝ} (hv : 0<v) :
@@ -1201,7 +1203,7 @@ theorem phase_full (z : ℂ) (a : ℝ) :
     (∫ v in Ioi (0:ℝ),(resolvent G.phase z a v).im)=∫ v,(resolvent G.phase z a v).im := by
   rw [←integral_indicator measurableSet_Ioi]
   apply integral_congr_ae
-  filter_upwards [show ∀ᵐ v : ℝ,v≠0 from ae_neq _ _] with v hv
+  filter_upwards [show ∀ᵐ v : ℝ,v≠0 by simp [ae_iff]] with v hv
   rcases lt_or_gt_of_ne hv with h|h
   · rw [indicator_of_notMem (show v∉Ioi (0:ℝ) from not_lt.mpr h.le)]
     simp [resolvent,phase_negative G h]
@@ -1224,6 +1226,336 @@ theorem physical_im (ha : Holomorphic G) {a : ℝ} (ha' : 0<a) {z : ℂ} (hz : 0
   simp only [Complex.imCLM_apply]
   rw [phase_full]
   linarith
+
+end UV.ParityFinish
+
+end
+
+/-! An analytic function with a real image on the upper half-plane
+is constant there. Continuity fixes this constant at any strictly
+positive reference point. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+theorem vertical_approach (z : ℂ) :
+    Tendsto (fun t : ℝ => z+t*I) (𝓝[>] 0) (𝓝 z) := by
+  have h : ContinuousAt (fun t : ℝ => z+t*I) 0 := by fun_prop
+  simpa using h.continuousWithinAt (s:=Ioi (0:ℝ))
+
+theorem upper_rigid {F : ℂ → ℂ} (hf : UpperAnalytic F) (hr : ∀ z : ℂ,0<z.im → (F z).im=0) :
+    ∃ c : ℂ,∀ z : ℂ,0<z.im → F z=c := by
+  let U := {z : ℂ | 0<z.im}
+  have hopen : IsOpen U := isOpen_lt continuous_const Complex.continuous_im
+  have hconv : Convex ℝ U := convex_halfSpace_gt Complex.imLm.isLinear 0
+  have hd : DifferentiableOn ℂ F U := fun z hz => (hf z hz).differentiableWithinAt
+  rcases (hd.analyticOnNhd hopen).is_constant_or_isOpen hconv.isPreconnected with h|h
+  · exact h
+  have hi : I∈U := by simp [U]
+  have ht := (vertical_approach (F I)).eventually
+    ((h U (Subset.refl _) hopen).mem_nhds (mem_image_of_mem F hi))
+  obtain ⟨t,⟨z,hz,he⟩,ht'⟩ := (ht.and self_mem_nhdsWithin).exists
+  have h0 := hr z hz
+  rw [he] at h0
+  simp [hr I hi] at h0
+  exact False.elim ((ne_of_gt (show 0<t from ht')) h0)
+
+theorem vertical_value {F : ℂ → ℂ} {x : ℝ} {c : ℂ}
+    (hf : ContinuousAt F (x:ℂ)) (hc : ∀ z : ℂ,0<z.im → F z=c) : F x=c := by
+  refine tendsto_nhds_unique (hf.tendsto.comp (vertical_approach x))
+    (tendsto_const_nhds.congr' ?_)
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  exact (hc ((x:ℂ)+t*I) (by simpa using (show 0<t from ht))).symm
+
+end UV.ParityFinish
+
+end
+
+/-! Subtracted spectral identity for the actual trace logarithm.
+Only differences are used. The proof assigns no finite value to the
+unsubtracted vacuum integral. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+variable {n : ℕ} (G : Covariance n) {a : ℝ} (ha : 0<a) (hg : Holomorphic G)
+
+def remainder (a : ℝ) (z : ℂ) := paritySymbol G z-transform G.phase a z/2
+
+include ha in
+theorem remainder_cont {x : ℝ} (hx : 0<x) : ContinuousAt (remainder G a) (x:ℂ) := by
+  obtain ⟨_,hc⟩ := guard_real ha
+  obtain ⟨_,hd⟩ := guard_real hx
+  exact (axis_cont G hx).sub
+    ((transform_deriv G.measurable G.bound hc hd).continuousAt.div_const 2)
+
+include ha hg
+
+theorem symbol_constant : ∀ z : ℂ,0<z.im → remainder G a z=paritySymbol G a := by
+  obtain ⟨_,hc⟩ := guard_real ha
+  have hf : UpperAnalytic (remainder G a) := by
+    intro z hz
+    obtain ⟨_,hd⟩ := guard_upper hz
+    exact (symbol_diff G hg hz).sub
+      ((transform_deriv G.measurable G.bound hc hd).differentiableAt.div_const 2)
+  have hr (z : ℂ) (hz : 0<z.im) : (remainder G a z).im=0 := by
+    rw [remainder,sub_im,Complex.div_ofNat_im,physical_im G hg ha hz]
+    ring
+  obtain ⟨c,hc'⟩ := upper_rigid hf hr
+  have he := vertical_value (remainder_cont G ha ha) hc'
+  simp [remainder,transform,resolvent] at he
+  exact fun z hz => (hc' z hz).trans he.symm
+
+theorem dispersion_upper {z : ℂ} (hz : 0<z.im) :
+    paritySymbol G z-paritySymbol G a=transform G.phase a z/2 := by
+  have h := symbol_constant G ha hg z hz
+  unfold remainder at h
+  linear_combination h
+
+theorem dispersion_axis {x : ℝ} (hx : 0<x) :
+    paritySymbol G x-paritySymbol G a=transform G.phase a x/2 := by
+  have h := vertical_value (remainder_cont G ha hx) (symbol_constant G ha hg)
+  unfold remainder at h
+  linear_combination h
+
+end UV.ParityFinish
+
+end
+
+/-! A dilation by a strictly interior Feynman fraction. Its Jacobian
+cancels the scale in the resolvent. The transverse Hessian retains
+one copy of h. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+theorem dilate_transform (b : ℝ → ℝ) (x z : ℂ) {h : ℝ} (hh : 0<h) :
+    transform b (h*x) (h*z)=transform (fun v => b (h*v)) x z := by
+  have he : (h:ℂ)≠0 := by exact_mod_cast hh.ne'
+  have hchange := integral_comp_mul_left_Ioi (resolvent b (h*z) (h*x)) 0 hh
+  rw [mul_zero,Complex.real_smul,Complex.ofReal_inv] at hchange
+  unfold transform
+  rw [←mul_inv_cancel_left₀ he (∫ v in Ioi (0:ℝ),resolvent b (h*z) (h*x) v),
+    ←hchange,←integral_const_mul]
+  refine integral_congr_ae (.of_forall fun v => ?_)
+  simp only [resolvent,Complex.ofReal_mul,←mul_add,mul_inv]
+  field_simp
+  ring
+
+def layer (b : ℝ → ℝ) (u v : ℝ) := parityFeynman u*b (parityFeynman u*v)
+def panel (b : ℝ → ℝ) (a z : ℂ) (u : ℝ) := transform (layer b u) a z
+
+theorem panel_scale (b : ℝ → ℝ) (a z : ℂ) {u : ℝ} (hu : u∈Ioo (0:ℝ) 1) :
+    panel b a z u=parityFeynman u*
+      transform b (parityFeynman u*a) (parityFeynman u*z) := by
+  rw [dilate_transform b a z (parity_feynman_bounds hu).1,panel,transform,transform,
+    ←integral_const_mul]
+  apply integral_congr_ae
+  exact .of_forall fun v => by simp [resolvent,layer,mul_assoc]
+
+variable {b : ℝ → ℝ} {M D E : ℝ} {a z : ℂ}
+
+theorem layer_bound (hb : ∀ v,|b v|≤M) {u : ℝ} (hu : u∈Ioo (0:ℝ) 1) (v : ℝ) :
+    |layer b u v|≤M := by
+  obtain ⟨hh,h1⟩ := parity_feynman_bounds hu
+  rw [layer,abs_mul,abs_of_pos hh]
+  exact (mul_le_of_le_one_left (abs_nonneg _) h1).trans (hb _)
+
+theorem layer_measurable (hb : Measurable b) (u : ℝ) : Measurable (layer b u) := by
+  unfold layer; fun_prop
+
+theorem panel_bound (hb : ∀ v,|b v|≤M) (ha : Guard a D) (hz : Guard z E)
+    {u v : ℝ} (hu : u∈Ioo (0:ℝ) 1) (hv : v∈Ioi (0:ℝ)) :
+    ‖resolvent (layer b u) z a v‖≤cauchy v*(M*(E*D)*‖a-z‖) := by
+  rw [resolvent_pair _ hz ha hv,norm_mul]
+  exact (mul_le_mul_of_nonneg_left (pair_bound (layer_bound hb hu) hz ha hv)
+    (norm_nonneg _)).trans_eq (by ring)
+
+end UV.ParityFinish
+
+end
+
+/-! Absolute Fubini for the subtracted transverse density and
+holomorphy of its continuation with the same reference. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+open MeasureTheory.Measure
+variable {b : ℝ → ℝ} {M D E : ℝ} {a z : ℂ}
+  (hb : Measurable b) (hm : ∀ v,|b v|≤M)
+include hb hm
+
+theorem panel_joint (ha : Guard a D) (hz : Guard z E) :
+    Integrable (fun p : ℝ×ℝ => resolvent (layer b p.1) z a p.2)
+      ((volume.restrict (Ioo 0 1)).prod (volume.restrict (Ioi 0))) := by
+  have hd := (integrable_const (1:ℝ) (μ:=volume.restrict (Ioo (0:ℝ) 1))).mul_prod
+    ((cauchy_int.mul_const (M*(E*D)*‖a-z‖)).integrableOn (s:=Ioi (0:ℝ)))
+  apply hd.mono'
+  · apply Measurable.aestronglyMeasurable
+    unfold resolvent layer parityFeynman
+    fun_prop
+  have h : ∀ᵐ p ∂(volume.restrict (Ioo (0:ℝ) 1)).prod (volume.restrict (Ioi (0:ℝ))),
+      p∈Ioo (0:ℝ) 1 ×ˢ Ioi (0:ℝ) := by
+    rw [ae_prod_mem_iff_ae_ae_mem (measurableSet_Ioo.prod measurableSet_Ioi)]
+    filter_upwards [ae_restrict_mem (μ:=volume) measurableSet_Ioo] with _ hu
+    filter_upwards [ae_restrict_mem (μ:=volume) measurableSet_Ioi] with _ hv using ⟨hu,hv⟩
+  filter_upwards [h] with p hp
+  simp only [one_mul]
+  exact panel_bound hm ha hz hp.1 hp.2
+
+theorem panel_int (ha : Guard a D) (hz : Guard z E) :
+    IntegrableOn (panel b a z) (Ioo 0 1) := (panel_joint hb hm ha hz).integral_prod_left
+
+theorem panel_identity (ha : Guard a D) (hz : Guard z E) :
+    transform (parityPhaseCut b) a z=∫ u in Ioo 0 1,panel b a z u := by
+  simp only [panel,transform]
+  rw [integral_integral_swap (panel_joint hb hm ha hz)]
+  apply integral_congr_ae
+  exact .of_forall fun v => by
+    simp only [resolvent,parityPhaseCut,layer,integral_mul_const,Complex.ofReal_integral]
+
+def continuation (b : ℝ → ℝ) (a z : ℂ) := transform (parityPhaseCut b) a z
+
+theorem continuation_diff (ha : Guard a D) (hz : Guard z E) :
+    DifferentiableAt ℂ (continuation b a) z :=
+  (transform_deriv (parity_phase_cut_measurable hb) (parity_phase_cut_bound hm)
+    ha hz).differentiableAt
+
+end UV.ParityFinish
+
+end
+
+/-! Null sets in the spectral variable remain null for almost
+every shell and almost every fraction. The exceptional set of
+the vertical limit need not be Borel. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+open MeasureTheory.Measure
+theorem fraction_transfer {P : ℝ → Prop} (h : ∀ᵐ x,P x) :
+    ∀ᵐ S ∂volume.restrict (Ioi (0:ℝ)),∀ᵐ u ∂volume.restrict (Ioo (0:ℝ) 1),
+      P (parityFeynman u*S) := by
+  obtain ⟨T,hs,hm,ht⟩ := exists_measurable_superset_of_null (ae_iff.mp h)
+  have hb : ∀ᵐ x : ℝ,x∉T := by simpa [ae_iff] using ht
+  have hj : MeasurableSet {p : ℝ×ℝ | parityFeynman p.2*p.1∉T} :=
+    hm.compl.preimage (show Measurable (fun p : ℝ×ℝ => parityFeynman p.2*p.1) by
+      unfold parityFeynman; fun_prop)
+  have hh : ∀ᵐ S : ℝ,∀ᵐ u ∂volume.restrict (Ioo (0:ℝ) 1), parityFeynman u*S∉T := by
+    rw [Measure.ae_ae_comm (p:=fun S u => parityFeynman u*S∉T) hj]
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+    exact (quasiMeasurePreserving_smul volume (parity_feynman_bounds hu).1.ne').ae hb
+  filter_upwards [ae_restrict_of_ae hh] with S hS
+  filter_upwards [hS] with u hu
+  exact of_not_not (fun hP => hu (hs hP))
+
+theorem inward {h : ℝ} (hh : 0<h) :
+    Tendsto (fun y : ℝ => h*y) (𝓝[>] 0) (𝓝[>] 0) := by
+  apply tendsto_nhdsWithin_iff.mpr
+  constructor
+  · simpa using (show ContinuousAt (fun y : ℝ => h*y) 0 by fun_prop).continuousWithinAt
+      (s:=Ioi (0:ℝ))
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  exact mul_pos hh hy
+
+variable {n : ℕ} (G : Covariance n) (hg : Holomorphic G) {a y : ℝ}
+include hg
+
+theorem rim_identity (ha : 0<a) (hy : 0<y) (S : ℝ) {u : ℝ} (hu : u∈Ioo (0:ℝ) 1) :
+    (panel G.phase a (rim (-S) y) u).im=
+      -Real.pi*(parityFeynman u*G.interior (parityFeynman u*S) (parityFeynman u*y)) := by
+  have hh := (parity_feynman_bounds hu).1
+  have he : (parityFeynman u:ℂ)*rim (-S) y=rim (-(parityFeynman u*S)) (parityFeynman u*y) :=
+    by simp [rim];ring
+  have hz : 0<(rim (-(parityFeynman u*S)) (parityFeynman u*y)).im :=
+    by simpa [rim] using mul_pos hh hy
+  rw [panel_scale G.phase _ _ hu,he,←Complex.ofReal_mul,mul_im,ofReal_im,zero_mul,add_zero,
+    ofReal_re,physical_im G hg (mul_pos hh ha) hz]
+  simp only [paritySymbol,rim,add_re,add_im,ofReal_re,ofReal_im,mul_im,mul_re,I_im,I_re,
+    zero_mul,mul_zero,add_zero,sub_zero,mul_one,zero_add,neg_neg,Covariance.interior]
+  field_simp
+  <;> ring
+
+end UV.ParityFinish
+
+end
+
+/-! The absorptive part is derived from the analytic upper rim. The
+reference term is real and the readout has yet to be applied. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+variable {n : ℕ} (G : Covariance n) (hg : Holomorphic G) {a y : ℝ}
+include hg
+
+theorem rim_average (ha : 0<a) (hy : 0<y) (S : ℝ) :
+    (continuation G.phase a (rim (-S) y)).im= -Real.pi*
+      ∫ u in Ioo 0 1,parityFeynman u*G.interior (parityFeynman u*S) (parityFeynman u*y) := by
+  obtain ⟨_,hc⟩ := guard_real ha
+  obtain ⟨_,hd⟩ := guard_upper (show 0<(rim (-S) y).im by simpa [rim] using hy)
+  have hi := panel_int G.measurable G.bound hc hd
+  rw [continuation,panel_identity G.measurable G.bound hc hd,←integral_const_mul]
+  rw [←Complex.imCLM_apply,←Complex.imCLM.integral_comp_comm hi]
+  exact integral_congr_ae ((ae_restrict_mem measurableSet_Ioo).mono
+    fun _ hu => rim_identity G hg ha hy S hu)
+
+theorem physical_jump (ha : 0<a) :
+    ∀ᵐ S ∂volume.restrict (Ioi (0:ℝ)),
+      Tendsto (fun y => (continuation G.phase a (rim (-S) y)).im) (𝓝[>] 0)
+        (𝓝 (-Real.pi*parityPhaseCut G.phase S)) := by
+  filter_upwards [fraction_transfer (phase_ae G hg)] with S hS
+  let F := fun y u => parityFeynman u*G.interior (parityFeynman u*S) (parityFeynman u*y)
+  have ht : Tendsto (fun y => ∫ u in Ioo 0 1,F y u) (𝓝[>] 0)
+      (𝓝 (parityPhaseCut G.phase S)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun _ => (n:ℝ))
+      ?_ ?_ (integrable_const _) ?_
+    · filter_upwards [self_mem_nhdsWithin] with y hy
+      obtain ⟨_,hc⟩ := guard_real ha
+      obtain ⟨_,hd⟩ := guard_upper (show 0<(rim (-S) y).im by
+        simpa [rim] using (show 0<y from hy))
+      have hm := (panel_int G.measurable G.bound hc hd).aestronglyMeasurable
+      apply ((Complex.continuous_im.comp_aestronglyMeasurable hm).const_mul
+        (-Real.pi)⁻¹).congr
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+      simp only [Function.comp_apply,rim_identity G hg ha hy S hu,F]
+      field_simp
+    · filter_upwards [self_mem_nhdsWithin] with y hy
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
+      obtain ⟨hh,h1⟩ := parity_feynman_bounds hu
+      rw [Real.norm_eq_abs]
+      simp only [F,abs_mul,abs_of_pos hh]
+      exact (mul_le_of_le_one_left (abs_nonneg _) h1).trans (G.interior_bound _ (mul_pos hh hy))
+    filter_upwards [hS,ae_restrict_mem measurableSet_Ioo] with u hu hh
+    exact tendsto_const_nhds.mul (hu.comp (inward (parity_feynman_bounds hh).1))
+  refine (tendsto_const_nhds.mul ht).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  exact (rim_average G hg ha hy S).symm
 
 end UV.ParityFinish
 

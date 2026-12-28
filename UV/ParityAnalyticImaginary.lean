@@ -38,7 +38,7 @@ theorem phase_full (z : ℂ) (a : ℝ) :
     (∫ v in Ioi (0:ℝ),(resolvent G.phase z a v).im)=∫ v,(resolvent G.phase z a v).im := by
   rw [←integral_indicator measurableSet_Ioi]
   apply integral_congr_ae
-  filter_upwards [show ∀ᵐ v : ℝ,v≠0 from ae_neq _ _] with v hv
+  filter_upwards [show ∀ᵐ v : ℝ,v≠0 by simp [ae_iff]] with v hv
   rcases lt_or_gt_of_ne hv with h|h
   · rw [indicator_of_notMem (show v∉Ioi (0:ℝ) from not_lt.mpr h.le)]
     simp [resolvent,phase_negative G h]
