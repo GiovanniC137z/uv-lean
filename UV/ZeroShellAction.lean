@@ -11,7 +11,7 @@ open MeasureTheory Filter Set UV.SectorPlane
 open scoped Topology ComplexConjugate RealInnerProductSpace
 namespace UV.MassShell
 
-set_option maxHeartbeats 900000
+set_option maxHeartbeats 1800000
 
 abbrev Packets := Lp Internal 2 shellMeasure
 
@@ -31,18 +31,22 @@ theorem Massive.exchangeRotation (h : D.scalarSpin) (R : Rot) (t : ℝ) (x : Int
     internal R (D.U t x) = D.U t (internal R x) :=
   DFunLike.congr_fun (D.commute t (h R)).eq.symm x
 
+theorem rotate_state_cont (A : Lorentz) :
+    Continuous (fun p : Vel × Internal => internal (rotation A p.1) p.2) := by
+  have hp : Continuous (fun p : (Vel × Internal) × Spatial => roll A p.1.1 p.2) :=
+    (roll_cont A).comp (show Continuous (fun p : (Vel × Internal) × Spatial =>
+      (p.1.1,p.2)) from (continuous_fst.comp continuous_fst).prodMk continuous_snd)
+  exact internal_cont (fun p : Vel × Internal => rotation A p.1) hp (f:=Prod.snd) continuous_snd
+
 def Massive.boost (a : W) (A : Lorentz) : Family Vel Internal where
   op v := (D.U (form a v.val)).comp (internal (rotation A.back v)).toContinuousLinearMap
   norm v x := by
     change ‖D.U _ (internal _ x)‖=_
     rw [D.isometry,LinearIsometry.norm_map]
   continuous := by
-    have hc : Continuous (fun p : Vel × Internal =>
-        internal (rotation A.back p.1) p.2) := by
-      apply internal_cont (fun p : Vel × Internal => rotation A.back p.1) _ continuous_snd
-      exact (roll_cont A.back).comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
-    exact D.action_cont.comp ((form_cont.comp (continuous_const.prodMk
-      (continuous_subtype_val.comp continuous_fst))).prodMk hc)
+    have ht : Continuous (fun p : Vel × Internal => form a p.1.val) :=
+      form_cont.comp (show Continuous (fun p : Vel × Internal => (a,p.1.val)) by fun_prop)
+    exact D.action_cont.comp (ht.prodMk (rotate_state_cont A.back))
 
 def Massive.act (a : W) (A : Lorentz) : Packets →ₗᵢ[ℂ] Packets :=
   ((D.boost a A).lift shellMeasure).comp (shift A)

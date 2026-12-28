@@ -27,7 +27,7 @@ theorem Massive.sum_square (h : D.graph x y) (hu : D.root q x u) :
   have hh : D.graph x (y+(q:ℂ) • x-(q:ℂ) • x) := by rw [add_sub_cancel_right]; exact h
   obtain ⟨v,hv,hv'⟩ := (D.root_square hq _ _).mpr hh
   have he : v=u := D.radical_inj _ (hv.trans hu.symm)
-  subst v
+  rw [he] at hv'
   refine ⟨u+(a:ℂ) • x,by rw [sumRoot,add_sub_cancel_right]; exact hu,?_⟩
   have hw :
       y+(q:ℂ) • x+(2*(a:ℂ)) • u+(a:ℂ)^2 • x-(a:ℂ) • (u+(a:ℂ) • x) =

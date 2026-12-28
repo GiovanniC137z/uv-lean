@@ -38,7 +38,9 @@ theorem independent_chart : Jacobi independent := fun _ _ _ => rfl
 
 theorem invariant_free {J : RestChart} (hJ : Jacobi J) (R : Rot) (m : ℝ) (k : Channels) :
     massSq J m (inside R k) = massSq J m k := by
-  simp only [massSq,inside,hJ,restEnergy,Function.comp_apply,←map_sum,←map_neg,
+  change restEnergy m (J k.1 (R ∘ k.2)) ^ 2 = _
+  rw [hJ k.1 R k.2]
+  simp only [massSq,restEnergy,Function.comp_apply,←map_sum,←map_neg,
     constituentEnergy,R.norm_map]
 
 variable {J : RestChart} (hJ : Jacobi J) (hm : 0<m) (hg : 0≤g)
@@ -76,7 +78,8 @@ theorem spin_graph (R : Rot) {x y : Internal} (h : (interacting J hm χ hg).grap
 theorem spin_resolvent (R : Rot) :
     Commute (interacting J hm χ hg).base (internal R).toContinuousLinearMap := by
   change _ * _ = _ * _
-  ext x
+  apply ContinuousLinearMap.ext
+  intro x
   exact (interacting J hm χ hg).base_unique
     (spin_graph hJ hm hg hχ R ((interacting J hm χ hg).at_base x))
 

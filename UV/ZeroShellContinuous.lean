@@ -14,7 +14,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [TopologicalSpace.PseudoMetrizableSpace X]
 
-omit [TopologicalSpace X] [BorelSpace X] [SecondCountableTopology X] [TopologicalSpace.PseudoMetrizableSpace X] in
+omit [InnerProductSpace ℂ E] [TopologicalSpace X] [BorelSpace X] [SecondCountableTopology X] [TopologicalSpace.PseudoMetrizableSpace X] in
 theorem pairing_bound {μ : Measure X} (g f : Lp E 2 μ) :
     Integrable (fun x => ‖g x‖*‖f x‖) μ := by
   have hg := (Lp.memLp g).norm
@@ -69,7 +69,7 @@ theorem Family.strong {f : Z → Lp E 2 μ} (hf : Continuous f) :
   filter_upwards [Metric.tendsto_nhds.mp (hf.tendsto z) _ (half_pos hε),
     Metric.tendsto_nhds.mp ht _ (half_pos hε)] with y h₁ h₂
   refine (dist_triangle _ ((F y).lift μ (f z)) _).trans_lt ?_
-  rw [LinearIsometry.dist_eq]
+  rw [((F y).lift μ).isometry.dist_eq]
   exact (add_lt_add h₁ h₂).trans_eq (add_halves ε)
 
 end UV.MassShell
