@@ -48,6 +48,7 @@ theorem splice_cont (n : ℕ) : Continuous (splice (n:=n)) := by
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
   · simp [splice]
+    exact continuous_fst
   · simp [splice]
     fun_prop
 

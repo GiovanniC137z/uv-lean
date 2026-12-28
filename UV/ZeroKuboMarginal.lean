@@ -34,13 +34,14 @@ theorem marg_light : Light (marg f) := by
   rw [←integral_const_mul,←integral_mul_const]
   apply integral_mono (slice_density hf x).int ((broad_int.const_mul C).mul_const (wide x))
   intro t
+  dsimp only
   rw [mul_assoc,←splice_wide]
   exact hb _
 
 theorem marg_integral : (∫ x,marg f x)=∫ x,f x := by
   have hp := splice_preserve n
   have hi : Integrable (fun p : ℝ × Cube n => f (splice p)) :=
-    (light_int hf).comp_measurePreserving hp
+    hp.integrable_comp_of_integrable (light_int hf)
   unfold marg
   rw [← integral_prod_symm _ hi]
   have he := integral_map hp.measurable.aemeasurable
@@ -60,7 +61,10 @@ theorem mass_empty (f : Cube 0 → ℝ) : (∫ x,f x)=f 0 := by
   have he : f=fun _ => f 0 := funext fun _ => congrArg f (Subsingleton.elim _ _)
   calc
     _ = ∫ _ : Cube 0,f 0 := congrArg (fun g : Cube 0 → ℝ => ∫ x,g x) he
-    _ = f 0 := by simp [measureReal_def,Cube]
+    _ = f 0 := by
+      have hh : (volume : Measure (Cube 0)) univ=1 :=
+        Measure.pi_empty_univ (fun _ : Fin 0 => (volume : Measure ℝ))
+      simp only [integral_const,measureReal_def,hh,ENNReal.toReal_one,one_smul]
 
 theorem midpoint_cube {n : ℕ} {f g h : Cube n → ℝ} (hf : Light f) (hg : Light g)
     (hh : Light h) (hm : ∀ x y,f x*g y ≤ h (midpoint x y)^2) :
@@ -74,7 +78,6 @@ theorem midpoint_cube {n : ℕ} {f g h : Cube n → ℝ} (hf : Light f) (hg : Li
     apply ih (marg_light hf) (marg_light hg) (marg_light hh)
     intro x y
     exact midpoint_line (slice_density hf x) (slice_density hg y)
-      (slice_density hh (midpoint x y)) fun r s => by simpa only [splice_mid] using
-        hm (splice (r,x)) (splice (s,y))
+      (slice_density hh (midpoint x y)) fun r s => by simpa only [splice_mid] using hm (splice (r,x)) (splice (s,y))
 
 end UV.SlabPhoton

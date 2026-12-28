@@ -3029,5 +3029,9 @@ import UV.ZeroFieldProduct
 import UV.ZeroKuboInverse
 import UV.ZeroKuboLine
 import UV.ZeroKuboMarginal
+import UV.ZeroKuboMetric
+import UV.ZeroKuboMoments
 import UV.ZeroKuboPrimitive
+import UV.ZeroKuboSandwich
 import UV.ZeroKuboSlice
+import UV.ZeroKuboTilt

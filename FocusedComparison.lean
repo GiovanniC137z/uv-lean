@@ -5,6 +5,7 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-! A direct one-dimensional transport proof for the comparison of
 Gaussian projections. Use strictly positive continuous densities,
@@ -234,6 +235,7 @@ theorem splice_cont (n : ℕ) : Continuous (splice (n:=n)) := by
   intro i
   refine Fin.cases ?_ (fun j => ?_) i
   · simp [splice]
+    exact continuous_fst
   · simp [splice]
     fun_prop
 
@@ -302,13 +304,14 @@ theorem marg_light : Light (marg f) := by
   rw [←integral_const_mul,←integral_mul_const]
   apply integral_mono (slice_density hf x).int ((broad_int.const_mul C).mul_const (wide x))
   intro t
+  dsimp only
   rw [mul_assoc,←splice_wide]
   exact hb _
 
 theorem marg_integral : (∫ x,marg f x)=∫ x,f x := by
   have hp := splice_preserve n
   have hi : Integrable (fun p : ℝ × Cube n => f (splice p)) :=
-    (light_int hf).comp_measurePreserving hp
+    hp.integrable_comp_of_integrable (light_int hf)
   unfold marg
   rw [← integral_prod_symm _ hi]
   have he := integral_map hp.measurable.aemeasurable
@@ -328,7 +331,10 @@ theorem mass_empty (f : Cube 0 → ℝ) : (∫ x,f x)=f 0 := by
   have he : f=fun _ => f 0 := funext fun _ => congrArg f (Subsingleton.elim _ _)
   calc
     _ = ∫ _ : Cube 0,f 0 := congrArg (fun g : Cube 0 → ℝ => ∫ x,g x) he
-    _ = f 0 := by simp [measureReal_def,Cube]
+    _ = f 0 := by
+      have hh : (volume : Measure (Cube 0)) univ=1 :=
+        Measure.pi_empty_univ (fun _ : Fin 0 => (volume : Measure ℝ))
+      simp only [integral_const,measureReal_def,hh,ENNReal.toReal_one,one_smul]
 
 theorem midpoint_cube {n : ℕ} {f g h : Cube n → ℝ} (hf : Light f) (hg : Light g)
     (hh : Light h) (hm : ∀ x y,f x*g y ≤ h (midpoint x y)^2) :
@@ -342,8 +348,306 @@ theorem midpoint_cube {n : ℕ} {f g h : Cube n → ℝ} (hf : Light f) (hg : Li
     apply ih (marg_light hf) (marg_light hg) (marg_light hh)
     intro x y
     exact midpoint_line (slice_density hf x) (slice_density hg y)
-      (slice_density hh (midpoint x y)) fun r s => by simpa only [splice_mid] using
-        hm (splice (r,x)) (splice (s,y))
+      (slice_density hh (midpoint x y)) fun r s => by simpa only [splice_mid] using hm (splice (r,x)) (splice (s,y))
+
+end UV.SlabPhoton
+
+end
+
+/-! Real coordinates in the free Gaussian metric. The mixed estimate
+will use the joint metric of the horizontal transverse block and
+the instantaneous temporal block. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ}
+def quad (u : Cube n) := ∑ i,u i^2
+def probe (u x : Cube n) := ∑ i,u i*x i
+
+theorem quad_nonneg (u : Cube n) : 0≤quad u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem probe_cont (u : Cube n) : Continuous (probe u) := by unfold probe;fun_prop
+theorem quad_cont (n) : Continuous (quad (n:=n)) := by unfold quad;fun_prop
+
+theorem quad_smul (u : Cube n) (s : ℝ) : quad (s • u)=s^2 * quad u := by
+  simp only [quad,Pi.smul_apply,smul_eq_mul,mul_pow,Finset.mul_sum]
+
+theorem even_quad (x h : Cube n) :
+    quad (x+h)+quad (x-h)=2*quad x+2*quad h := by
+  simp only [quad,Finset.mul_sum,←Finset.sum_add_distrib,Pi.add_apply,Pi.sub_apply]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem pair_diff (u x h : Cube n) : probe u (x+h)-probe u (x-h)=2*probe u h := by
+  simp only [probe,Finset.mul_sum,←Finset.sum_sub_distrib,Pi.add_apply,Pi.sub_apply]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem pair_scale (u : Cube n) (s : ℝ) : probe u (s • u)=s*quad u := by
+  simp only [probe,quad,Finset.mul_sum,Pi.smul_apply,smul_eq_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem quad_gap (x u : Cube n) (r : ℝ) :
+    quad (x-r • u)=quad x-2*r*probe u x+r^2*quad u := by
+  simp only [quad,probe,Finset.mul_sum,←Finset.sum_add_distrib,←Finset.sum_sub_distrib,
+    Pi.smul_apply,Pi.sub_apply,smul_eq_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+def freePrice (u : Cube n) (t a : ℝ) := t^2*quad u/a
+
+theorem optimized (u h : Cube n) (t : ℝ) {a : ℝ} (ha : 0<a) :
+    2*t*probe u h-a*quad h ≤ freePrice u t a := by
+  have hn := quad_nonneg (h-(t/a) • u)
+  rw [quad_gap] at hn
+  have he : freePrice u t a-(2*t*probe u h-a*quad h)=
+      a*(quad h-2*(t/a)*probe u h+(t/a)^2*quad u) := by
+    unfold freePrice
+    field_simp
+    ring
+  exact sub_nonneg.mp (he.symm ▸ mul_nonneg ha.le hn)
+
+theorem optimum (u : Cube n) (t : ℝ) {a : ℝ} (ha : 0<a) :
+    2*t*probe u ((t/a) • u)-a*quad ((t/a) • u)=freePrice u t a := by
+  rw [pair_scale,quad_smul,freePrice]
+  field_simp
+  ring
+
+theorem wide_eq (x : Cube n) : wide x=Real.exp (-(1/4:ℝ)*quad x) := by
+  rw [wide,quad,Finset.mul_sum,Real.exp_sum]
+  rfl
+
+end UV.SlabPhoton
+
+end
+
+/-! The logarithm is bounded at each finite volume. Only its
+central second difference will have to be uniform in volume.
+Every real linear tilt is integrable. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ}
+structure BoundedLog (V : Cube n → ℝ) : Prop where
+  cont : Continuous V
+  top : ∃ A : ℝ,∀ x,V x≤A
+
+def Curvature (V : Cube n → ℝ) (δ : ℝ) :=
+  ∀ x h, |V (x+h)+V (x-h)-2*V x| ≤ δ*quad h
+
+def exponent (V : Cube n → ℝ) (u : Cube n) (t : ℝ) (x : Cube n) :=
+  V x-quad x/2+t*probe u x
+def tilt (V : Cube n → ℝ) (u : Cube n) (t : ℝ) (x : Cube n) :=
+  Real.exp (exponent V u t x)
+def Z (V : Cube n → ℝ) (u : Cube n) (t : ℝ) := ∫ x,tilt V u t x
+
+theorem exponent_pair (V : Cube n → ℝ) (u x h : Cube n) (t : ℝ) :
+    exponent V u t (x+h)+exponent V u (-t) (x-h) =
+      2*exponent V u 0 x+(V (x+h)+V (x-h)-2*V x)+(2*t*probe u h-quad h) := by
+  unfold exponent
+  linear_combination -1/2 * even_quad x h + t * pair_diff u x h
+
+variable {V : Cube n → ℝ} (hv : BoundedLog V)
+include hv
+theorem tilt_light (u : Cube n) (t : ℝ) : Light (tilt V u t) := by
+  obtain ⟨A,hA⟩ := hv.top
+  refine ⟨((hv.cont.sub ((quad_cont n).div_const _)).add
+    (continuous_const.mul (probe_cont u))).rexp,fun _ => Real.exp_pos _,
+    Real.exp (A+t^2*quad u),(Real.exp_pos _).le,fun x => ?_⟩
+  rw [tilt,exponent,wide_eq,←Real.exp_add,Real.exp_le_exp]
+  have h := quad_nonneg (x-(2*t) • u)
+  rw [quad_gap] at h
+  linarith [hA x]
+
+theorem Z_pos (u : Cube n) (t : ℝ) : 0<Z V u t := by
+  have h := tilt_light hv u t
+  exact integral_pos_of_integrable_nonneg_nonzero h.cont (light_int h)
+    (fun x => (h.pos x).le) (h.pos 0).ne'
+
+omit hv
+theorem light_scale {f : Cube n → ℝ} (h : Light f) {c : ℝ} (hc : 0<c) :
+    Light (fun x => c*f x) := by
+  obtain ⟨A,ha,hA⟩ := h.dom
+  exact ⟨continuous_const.mul h.cont,fun _ => mul_pos hc (h.pos _),
+    c*A,mul_nonneg hc.le ha,fun x => by rw [mul_assoc];exact mul_le_mul_of_nonneg_left (hA x) hc.le⟩
+
+end UV.SlabPhoton
+
+end
+
+/-! The product of opposite source tilts satisfies two sharp
+Gaussian bounds. The lower bound uses only a translation and an
+integrated arithmetic-geometric mean inequality. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {V : Cube n → ℝ} {δ : ℝ}
+
+theorem weighted_mean {a b c r s : ℝ} (hr : 0<r) (hs : 0<s)
+    (ha : 0<a) (hb : 0<b) (hc : c^2≤a*b) :
+    2*Real.sqrt (r*s)*c ≤ s*a+r*b := by
+  apply le_of_sq_le_sq _ (by positivity)
+  rw [mul_pow,mul_pow,Real.sq_sqrt (mul_nonneg hr.le hs.le)]
+  nlinarith [sq_nonneg (s*a-r*b),mul_le_mul_of_nonneg_left hc (mul_pos hr hs).le]
+
+theorem integrated_mean {f g h : Cube n → ℝ} (hf : Light f) (hg : Light g)
+    (hh : Light h) (p : Cube n) (he : ∀ x,h x^2≤f (x+p)*g (x-p)) :
+    (∫ x,h x)^2 ≤ (∫ x,f x)*(∫ x,g x) := by
+  let r := ∫ x,f x
+  let s := ∫ x,g x
+  have hr : 0<r := integral_pos_of_integrable_nonneg_nonzero hf.cont (light_int hf)
+    (fun x => (hf.pos x).le) (hf.pos 0).ne'
+  have hs : 0<s := integral_pos_of_integrable_nonneg_nonzero hg.cont (light_int hg)
+    (fun x => (hg.pos x).le) (hg.pos 0).ne'
+  have hi := (light_int hf).comp_add_right p
+  have hj := (light_int hg).comp_sub_right p
+  have h₁ := integral_mono ((light_int hh).const_mul (2*Real.sqrt (r*s)))
+    ((hi.const_mul s).add (hj.const_mul r))
+    (fun x => weighted_mean hr hs (hf.pos _) (hg.pos _) (he x))
+  simp only [Pi.add_apply] at h₁
+  rw [integral_add (hi.const_mul s) (hj.const_mul r),integral_const_mul,
+    integral_const_mul,integral_const_mul,integral_add_right_eq_self,integral_sub_right_eq_self] at h₁
+  have h₂ : 2*Real.sqrt (r*s)*(∫ x,h x)≤s*r+r*s := h₁
+  have ht := Real.sqrt_pos.mpr (mul_pos hr hs)
+  have hu : (∫ x,h x)≤Real.sqrt (r*s) := by
+    apply le_of_mul_le_mul_left _ ht
+    nlinarith [Real.sq_sqrt (mul_pos hr hs).le]
+  exact (pow_le_pow_left₀ (integral_nonneg fun _ => (hh.pos _).le) hu 2).trans_eq
+    (Real.sq_sqrt (mul_pos hr hs).le)
+
+variable (hv : BoundedLog V) (hd : Curvature V δ) (u : Cube n) (t : ℝ)
+def comparison (V : Cube n → ℝ) (u : Cube n) (t a : ℝ) :=
+  Real.exp (freePrice u t a)*Z V u 0 ^2
+def twoTilts (V : Cube n → ℝ) (u : Cube n) (t : ℝ) := Z V u t*Z V u (-t)
+
+theorem price_eq (a : ℝ) :
+    comparison V u t a=(∫ x,Real.exp (freePrice u t a/2)*tilt V u 0 x)^2 := by
+  rw [comparison,integral_const_mul,mul_pow,← Real.exp_nat_mul,Z]
+  norm_num
+
+include hv hd
+theorem tilt_upper (hδ : δ<1) : twoTilts V u t≤comparison V u t (1-δ) := by
+  rw [price_eq]
+  apply midpoint_cube (tilt_light hv u t) (tilt_light hv u (-t))
+    (light_scale (tilt_light hv u 0) (Real.exp_pos _))
+  intro x y
+  let p : Cube n := fun i => (x i-y i)/2
+  have hx : midpoint x y+p=x := by ext; simp only [Pi.add_apply,midpoint,p];ring
+  have hy : midpoint x y-p=y := by ext; simp only [Pi.sub_apply,midpoint,p];ring
+  simp only [tilt,←Real.exp_add,←Real.exp_nat_mul,Real.exp_le_exp,Nat.cast_ofNat]
+  have he := exponent_pair V u (midpoint x y) p t
+  rw [hx,hy] at he
+  have hu := (abs_le.mp (hd (midpoint x y) p)).2
+  rw [hx,hy] at hu
+  linarith [optimized u p t (sub_pos.mpr hδ)]
+
+theorem tilt_lower (hδ : 0≤δ) : comparison V u t (1+δ)≤twoTilts V u t := by
+  rw [price_eq]
+  let p := (t/(1+δ)) • u
+  apply integrated_mean (tilt_light hv u t) (tilt_light hv u (-t))
+    (light_scale (tilt_light hv u 0) (Real.exp_pos _)) p
+  intro x
+  simp only [tilt,←Real.exp_add,←Real.exp_nat_mul,Real.exp_le_exp,Nat.cast_ofNat]
+  have ht : 2*t*probe u p-(1+δ)*quad p=freePrice u t (1+δ) :=
+    optimum u t (by positivity)
+  linarith [exponent_pair V u x p t,(abs_le.mp (hd x p)).1]
+
+end UV.SlabPhoton
+
+end
+
+/-! Differentiate a real exponential tilt under the integral. The
+dominant consists of two fixed tilts of the same density, one in
+each direction, and controls every prescribed polynomial order. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {n : ℕ} {V : Cube n → ℝ} (hv : BoundedLog V) (u : Cube n)
+def inserted (V : Cube n → ℝ) (u : Cube n) (j : ℕ) (t : ℝ) (x : Cube n) :=
+  (probe u x)^j*tilt V u t x
+
+theorem cost_exp (y : ℝ) (j : ℕ) : |y|^j≤Real.exp (j*|y|) := by
+  rw [Real.exp_nat_mul]
+  exact pow_le_pow_left₀ (abs_nonneg _) (by linarith [Real.add_one_le_exp |y|]) _
+
+theorem tilt_dom (V : Cube n → ℝ) (j : ℕ) {t s : ℝ} (hs : |t|+j≤s) (x : Cube n) :
+    ‖inserted V u j t x‖≤tilt V u s x+tilt V u (-s) x := by
+  have hp := Real.exp_pos (exponent V u t x)
+  rw [inserted,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_pos (show 0<tilt V u t x from hp)]
+  apply (mul_le_mul_of_nonneg_right (cost_exp _ _) hp.le).trans
+  rw [←Real.exp_add]
+  have ht := mul_le_mul_of_nonneg_right hs (abs_nonneg (probe u x))
+  have hq := le_abs_self (t*probe u x)
+  rw [abs_mul] at hq
+  rcases le_total 0 (probe u x) with h|h
+  · apply le_add_of_le_of_nonneg _ (Real.exp_pos _).le
+    apply Real.exp_le_exp.mpr
+    rw [abs_of_nonneg h] at ht hq ⊢
+    unfold exponent
+    linarith
+  · apply le_add_of_nonneg_of_le (Real.exp_pos _).le
+    apply Real.exp_le_exp.mpr
+    rw [abs_of_nonpos h] at ht hq ⊢
+    unfold exponent
+    linarith
+
+theorem insert_step (V : Cube n → ℝ) (j : ℕ) (x : Cube n) (t : ℝ) :
+    HasDerivAt (fun s => inserted V u j s x) (inserted V u (j+1) t x) t := by
+  have he : HasDerivAt (fun s => exponent V u s x) (probe u x) t := by
+    simpa only [one_mul,exponent] using
+      ((hasDerivAt_id' t).mul_const (probe u x)).const_add (V x-quad x/2)
+  convert he.exp.const_mul ((probe u x)^j) using 1
+  unfold inserted tilt
+  ring
+
+include hv
+theorem inserted_cont (j : ℕ) (t : ℝ) : Continuous (inserted V u j t) :=
+  ((probe_cont u).pow j).mul (tilt_light hv u t).cont
+
+theorem inserted_int (j : ℕ) (t : ℝ) : Integrable (inserted V u j t) :=
+  ((light_int (tilt_light hv u (|t|+j))).add (light_int (tilt_light hv u (-(|t|+j))))).mono'
+    (inserted_cont hv u j t).aestronglyMeasurable (ae_of_all _ (tilt_dom u V j le_rfl))
+
+def moment (V : Cube n → ℝ) (u : Cube n) (j : ℕ) (t : ℝ) := ∫ x,inserted V u j t x
+
+theorem moment_step (j : ℕ) (t : ℝ) :
+    HasDerivAt (moment V u j) (moment V u (j+1) t) t := by
+  let s := |t|+1+((j+1:ℕ):ℝ)
+  have hh (r) (hr : r∈Metric.ball t 1) : |r|+((j+1:ℕ):ℝ)≤s := by
+    have h := Metric.mem_ball.mp hr
+    rw [Real.dist_eq] at h
+    unfold s
+    linarith [abs_sub_abs_le_abs_sub r t]
+  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F:=inserted V u j) (F':=inserted V u (j+1)) (μ:=volume) (x₀:=t)
+    (bound:=fun x => tilt V u s x+tilt V u (-s) x) zero_lt_one
+    (.of_forall fun r => (inserted_cont hv u j r).aestronglyMeasurable)
+    (inserted_int hv u j t) (inserted_cont hv u (j+1) t).aestronglyMeasurable
+    (ae_of_all _ fun x r hr => tilt_dom u V _ (hh r hr) x)
+    ((light_int (tilt_light hv u s)).add (light_int (tilt_light hv u (-s))))
+    (ae_of_all _ fun x r _ => insert_step u V j x r)).2
+
+theorem Z_step (t : ℝ) : HasDerivAt (Z V u) (moment V u 1 t) t := by
+  have h : moment V u 0=Z V u := by ext; simp [moment,inserted,Z]
+  rw [←h]
+  exact moment_step hv u 0 t
 
 end UV.SlabPhoton
 
