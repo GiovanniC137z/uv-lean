@@ -3028,6 +3028,9 @@ import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.PairDiracRepairChart
 import UV.PairDiracRepairContact
+import UV.PairDiracRepairHopping
 import UV.PairDiracRepairScale
+import UV.PairDiracRepairShift
+import UV.PairDiracRepairTails
 import UV.PairDiracRepairWeight
 import UV.PairDiracRepairZoom

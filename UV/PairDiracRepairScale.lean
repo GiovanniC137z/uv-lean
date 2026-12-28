@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -68,7 +68,7 @@ theorem zoom_radius {m τ s : ℝ} (hτ : 0 < τ) (hs : 0 < s) (k : K) :
     rw [attenuation,pow_two (Real.exp _),←Real.exp_add]
     congr 1
     field_simp
-    <;> ring
+    ring
   rw [he]
   simp only [zoom,norm_smul,Real.norm_of_nonneg hs.le]
   ring

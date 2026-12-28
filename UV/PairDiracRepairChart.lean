@@ -4,7 +4,7 @@ import UV.PairDiracRepairScale
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 

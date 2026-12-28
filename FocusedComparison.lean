@@ -8,7 +8,7 @@ import UV.ContinueOrderedTorusMarks
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -69,7 +69,7 @@ theorem zoom_radius {m τ s : ℝ} (hτ : 0 < τ) (hs : 0 < s) (k : K) :
     rw [attenuation,pow_two (Real.exp _),←Real.exp_add]
     congr 1
     field_simp
-    <;> ring
+    ring
   rw [he]
   simp only [zoom,norm_smul,Real.norm_of_nonneg hs.le]
   ring
@@ -91,7 +91,7 @@ end
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -165,7 +165,7 @@ end
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -182,7 +182,7 @@ theorem zoom_ext {k : K} (hk : 1 ≤ ‖k‖) :
     zoom ‖k‖⁻¹ k ∈ rim := by
   have h : 0 < ‖k‖ := zero_lt_one.trans_le hk
   refine ⟨⟨(inv_pos.mpr h).le,inv_le_one_of_one_le₀ hk⟩,?_⟩
-  simp [zoom,Metric.mem_sphere,norm_smul,Real.norm_of_nonneg (inv_pos.mpr h).le,h.ne']
+  simp [zoom,norm_smul,Real.norm_of_nonneg (inv_pos.mpr h).le,h.ne']
 
 theorem kinetic_rescale {m τ s : ℝ} (hm : 0<m) (hτ : 0<τ) (hs : 0<s)
     (k : K) (n : ℕ) :
@@ -208,7 +208,7 @@ theorem high_kinetic {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (n : ℕ) :
       funext (shell_zoom hm hτ hs)
     rw [he]
     exact contDiff_const.mul (repair_kinetic_root_contDiff hm hτ)
-  have hu (i : ℕ) (hi : 1≤i) (_ : i ≤ n) :
+  have hu (i : ℕ) (hi : 1 ≤ i) (_ : i ≤ n) :
       ‖iteratedFDerivWithin ℝ i (zoom s) ({0}ᶜ : Set K) k‖ ≤ s^i := by
     rw [iteratedFDerivWithin_eq_iteratedFDeriv ho
       ((zoom_smooth s).of_le (all_orders i)).contDiffAt hx]
@@ -228,7 +228,7 @@ end
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -299,7 +299,7 @@ end
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -361,7 +361,7 @@ theorem pair_right {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (i j : ℕ) (hj : 0<j) :
     _ ≤ _ := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left ((hv v y).2 hj) hB.le) (by positivity)
 
-theorem kinetic_contact {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (i j : ℕ) (hij : 0<i+j) :
+theorem kinetic_contact {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (i j : ℕ) (hij : 0 < i+j) :
     ∃ C : ℝ, 0<C ∧ ∀ (u : Directions i) (v : Directions j) (x y k : K),
     ‖lmark m τ u (k+x)‖ * ‖lmark m τ v (k+y)‖ ≤ C*(2+‖x-y‖) := by
   by_cases hj : 0<j
@@ -371,6 +371,185 @@ theorem kinetic_contact {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (i j : ℕ) (hij : 
   refine ⟨C,hC,fun u v x y k => ?_⟩
   rw [mul_comm,norm_sub_rev]
   simpa only [add_sub_add_left_eq_sub] using h v u (k+y) (k+x)
+
+end UV.FixedShell
+
+end
+
+/-! Absorb the polynomial cost of Wilson transfers in a strictly positive fraction of the optical width, and Gaussian momentum powers in half of a charged lapse. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+theorem polynomial_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n ≤ C*exp (a*x) := by
+  refine ⟨a⁻¹^n * n.factorial * exp a,by positivity,fun x hx => ?_⟩
+  have hf : 0<(n.factorial:ℝ) := by positivity
+  have h := (div_le_iff₀ hf).mp (pow_div_factorial_le_exp (a*(1+x)) (by positivity) n)
+  calc
+    _ = a⁻¹^n * (a*(1+x))^n := by rw [←mul_pow,←mul_assoc,inv_mul_cancel₀ ha.ne',one_mul]
+    _ ≤ a⁻¹^n * (exp (a*(1+x))*n.factorial) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = _ := by rw [mul_add,mul_one,exp_add]; ring
+
+theorem gaussian_loss {τ : ℝ} (hτ : 0<τ) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n * exp (-(τ*x^2)) ≤ C*exp (-(τ/2*x^2)) := by
+  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos hτ) n
+  refine ⟨2^n*C,by positivity,fun x hx => ?_⟩
+  have hr : 1+x ≤ 2*(1+x^2) := by nlinarith [sq_nonneg (x-1/4)]
+  have hv := (pow_le_pow_left₀ (by positivity) hr n)
+  rw [mul_pow] at hv
+  have hu := hv.trans (mul_le_mul_of_nonneg_left (h (x^2) (sq_nonneg x)) (by positivity))
+  refine (mul_le_mul_of_nonneg_right hu (exp_pos _).le).trans_eq ?_
+  rw [←mul_assoc, mul_assoc (_ * C),←exp_add]
+  ring_nf
+
+theorem temporal_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
+    ∃ B : ℝ, 0<B ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n * exp (-(a*x)) ≤ B*exp (-(a/2*x)) := by
+  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos ha) n
+  refine ⟨C,hC,fun x hx => ?_⟩
+  refine (mul_le_mul_of_nonneg_right (h x hx) (exp_pos _).le).trans_eq ?_
+  rw [mul_assoc,←exp_add]
+  ring_nf
+
+end UV.FixedShell
+
+end
+
+/-! The heat-damped Clifford vector differentiated on a Wilson chord. All orders retain a Gaussian with half the original lapse. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+def vhop (g τ : ℝ) (k : K) : K := twoBandSpatialHop g (Real.sqrt τ) k • k
+
+theorem vhop_apply {τ : ℝ} (hτ : 0<τ) (g : ℝ) (x : K) :
+    vhop g τ x = (g*attenuation τ x) • x := by
+  simp only [vhop,twoBandSpatialHop,attenuation,sq_sqrt hτ.le,neg_mul]
+
+theorem vhop_smooth (g τ : ℝ) : ContDiff ℝ ∞ (vhop g τ) :=
+  (twoBand_gaussian_hop_smooth g _).smul contDiff_id
+
+theorem index_derivative (n : ℕ) (x : K) :
+    ‖iteratedFDeriv ℝ n (id : K → K) x‖ ≤ 1+‖x‖ := by
+  cases n with
+  | zero => rw [norm_iteratedFDeriv_zero,id]; linarith
+  | succ i =>
+    have he : fderiv ℝ (id : K → K) = fun _ => ContinuousLinearMap.id ℝ K :=
+      funext fun x => (hasFDerivAt_id x).fderiv
+    rw [← norm_iteratedFDeriv_fderiv,he]
+    cases i with
+    | zero =>
+      rw [norm_iteratedFDeriv_zero]
+      refine (ContinuousLinearMap.opNorm_le_bound _ zero_le_one ?_).trans
+        (le_add_of_nonneg_right (norm_nonneg _))
+      intro y
+      simp
+    | succ i =>
+      rw [iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]
+      positivity
+
+theorem heating {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
+    ∃ C : ℝ, 0≤C ∧ ∀ k : K,
+      ‖iteratedFDeriv ℝ n (twoBandSpatialHop g (sqrt τ)) k‖*(1+‖k‖) ≤
+        C * exp (-(τ/2*‖k‖^2)) := by
+  obtain ⟨C,hC,hh⟩ := gaussian_loss hτ (n+1)
+  let A := |g|*n.factorial*(1+2*τ)^n
+  have ha : 0 ≤ A := by unfold A; positivity
+  refine ⟨A*C,by positivity,fun k => ?_⟩
+  have h := twoBand_gaussian_hop_derivative_norm g (sqrt τ) n k
+  rw [sq_sqrt hτ.le,mul_pow] at h
+  refine (mul_le_mul_of_nonneg_right h (show 0≤1+‖k‖ by positivity)).trans ?_
+  calc
+    _ = A*((1+‖k‖)^(n+1)*exp (-(τ*‖k‖^2))) := by unfold A; rw [pow_succ]; ring
+    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hh _ (norm_nonneg _)) ha
+
+theorem hop_derivatives {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
+    ∃ B : ℝ, 0≤B ∧ ∀ k : K,
+      ‖iteratedFDeriv ℝ n (vhop g τ) k‖ ≤ B * exp (-(τ/2*‖k‖^2)) := by
+  choose C hc using fun i => heating hτ g i
+  refine ⟨∑ i ∈ Finset.range (n+1),(n.choose i:ℝ)*C i,
+    Finset.sum_nonneg (fun i _ => mul_nonneg (by positivity) (hc i).1),fun k => ?_⟩
+  have h := norm_iteratedFDeriv_smul_le (twoBand_gaussian_hop_smooth g (sqrt τ))
+    (contDiff_id (E := K)) k (all_orders n)
+  refine h.trans ?_
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i _
+  rw [mul_assoc,mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  exact (mul_le_mul_of_nonneg_left (index_derivative _ k) (norm_nonneg _)).trans ((hc i).2 k)
+
+end UV.FixedShell
+
+end
+
+/-! Absolute reciprocal sums for the marked vector hop, uniform in its real translation. No truncation of the reciprocal fibre. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+abbrev Site := OrderedHopWinding
+
+theorem translated_gaussian {δ : Fin 3 → ℝ} (hδ : ∀ i,0<δ i) {τ : ℝ} (hτ : 0<τ) :
+    ∃ D : ℝ, 0≤D ∧ ∀ y : K,
+      let G := fun k : Site => exp (-(τ/2*‖orderedTorusMomentum δ k+y‖^2))
+      Summable G ∧ (∑' k,G k) ≤ D := by
+  obtain ⟨D,hD,he⟩ := ordered_torus_gaussian_shift hδ (half_pos hτ)
+  refine ⟨D,hD,fun y => ?_⟩
+  simpa only [mul_one,neg_mul,sqrt_one,inv_one,one_pow] using he 1 zero_lt_one le_rfl y
+
+def hopMark (g τ : ℝ) {n : ℕ} (u : Directions n) (y : K) (δ : Fin 3 → ℝ) (k : Site) :=
+  mark (vhop g τ) u (orderedTorusMomentum δ k+y)
+
+theorem hop_sum {δ : Fin 3 → ℝ} (hδ : ∀ i,0<δ i) {τ : ℝ} (hτ : 0<τ)
+    (g : ℝ) (n : ℕ) :
+    ∃ C : ℝ, 0≤C ∧ ∀ (u : Directions n) (y : K),
+      Summable (fun k => ‖hopMark g τ u y δ k‖) ∧
+      (∑' k, ‖hopMark g τ u y δ k‖) ≤ C := by
+  obtain ⟨D,hD,he⟩ := translated_gaussian hδ hτ
+  obtain ⟨B,hB,hh⟩ := hop_derivatives hτ g n
+  refine ⟨B*D,by positivity,fun u y => ?_⟩
+  obtain ⟨hs,hg⟩ := he y
+  have hp (k : Site) := (mark_norm (vhop g τ) u (orderedTorusMomentum δ k+y)).trans (hh _)
+  have hi := (hs.mul_left B).of_nonneg_of_le (fun k => norm_nonneg _) hp
+  refine ⟨hi,(hi.tsum_le_tsum hp (hs.mul_left B)).trans ?_⟩
+  rw [tsum_mul_left]
+  exact mul_le_mul_of_nonneg_left hg hB
+
+theorem hop_square_sum {δ : Fin 3 → ℝ} (hδ : ∀ i,0<δ i) {τ : ℝ} (hτ : 0<τ)
+    (g : ℝ) (n : ℕ) :
+    ∃ C : ℝ, 0≤C ∧ ∀ (u : Directions n) (y : K),
+      Summable (fun k => ‖hopMark g τ u y δ k‖^2) ∧
+      (∑' k, ‖hopMark g τ u y δ k‖^2) ≤ C := by
+  obtain ⟨D,hD,he⟩ := hop_sum hδ hτ g n
+  refine ⟨D^2,sq_nonneg _,fun u y => ?_⟩
+  obtain ⟨hs,h⟩ := he u y
+  have hp (k : Site) : ‖hopMark g τ u y δ k‖^2 ≤ D*‖hopMark g τ u y δ k‖ := by
+    rw [sq]
+    exact mul_le_mul_of_nonneg_right ((hs.le_tsum k fun _ _ => norm_nonneg _).trans h)
+      (norm_nonneg _)
+  have hi := (hs.mul_left D).of_nonneg_of_le (fun _ => sq_nonneg _) hp
+  refine ⟨hi,(hi.tsum_le_tsum hp (hs.mul_left D)).trans ?_⟩
+  rw [tsum_mul_left,sq]
+  exact mul_le_mul_of_nonneg_left h hD
 
 end UV.FixedShell
 

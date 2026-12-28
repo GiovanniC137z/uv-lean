@@ -4,7 +4,7 @@ import UV.PairDiracRepairChart
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace ENNReal
+open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
@@ -21,7 +21,7 @@ theorem zoom_ext {k : K} (hk : 1 ≤ ‖k‖) :
     zoom ‖k‖⁻¹ k ∈ rim := by
   have h : 0 < ‖k‖ := zero_lt_one.trans_le hk
   refine ⟨⟨(inv_pos.mpr h).le,inv_le_one_of_one_le₀ hk⟩,?_⟩
-  simp [zoom,Metric.mem_sphere,norm_smul,Real.norm_of_nonneg (inv_pos.mpr h).le,h.ne']
+  simp [zoom,norm_smul,Real.norm_of_nonneg (inv_pos.mpr h).le,h.ne']
 
 theorem kinetic_rescale {m τ s : ℝ} (hm : 0<m) (hτ : 0<τ) (hs : 0<s)
     (k : K) (n : ℕ) :
@@ -47,7 +47,7 @@ theorem high_kinetic {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (n : ℕ) :
       funext (shell_zoom hm hτ hs)
     rw [he]
     exact contDiff_const.mul (repair_kinetic_root_contDiff hm hτ)
-  have hu (i : ℕ) (hi : 1≤i) (_ : i ≤ n) :
+  have hu (i : ℕ) (hi : 1 ≤ i) (_ : i ≤ n) :
       ‖iteratedFDerivWithin ℝ i (zoom s) ({0}ᶜ : Set K) k‖ ≤ s^i := by
     rw [iteratedFDerivWithin_eq_iteratedFDeriv ho
       ((zoom_smooth s).of_le (all_orders i)).contDiffAt hx]
