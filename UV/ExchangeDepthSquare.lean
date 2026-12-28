@@ -1,5 +1,5 @@
 import UV.ExchangeDirectMass
-import UV.SwitchedFinishResult
+import UV.SwitchedFinishIntegrable
 
 /-! A square-integrable time and radial majorant. The two returns may share the entire radial path. -/
 

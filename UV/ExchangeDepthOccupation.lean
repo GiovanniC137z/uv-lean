@@ -1,4 +1,4 @@
-import UV.ExchangeDepthTwin
+import UV.SwitchedFinishWindow
 
 /-! Occupied-interval integrals for a common trajectory. The angular weight uses the square of the total count. -/
 
