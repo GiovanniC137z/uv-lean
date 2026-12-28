@@ -64,7 +64,7 @@ theorem response_expand {A B : Mat I} (h : Skew A) (k : Skew B) (t : ℝ) :
   rw [show A-B= -(B-A) by abel,mul_neg,neg_mul,smul_neg,neg_smul,neg_neg] at hh
   rw [response_diff h k]
   unfold double
-  rw [mul_sub,sub_mul,Matrix.mul_smul,smul_mul_assoc]
+  conv_rhs => rw [mul_sub,sub_mul,Matrix.mul_smul,smul_mul_assoc]
   have hc := congrArg (fun x : Mat I => inverseAt A t*(B-A)*x) hh
   dsimp only at hc
   rw [mul_sub,Matrix.mul_smul] at hc

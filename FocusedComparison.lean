@@ -1,6 +1,10 @@
 import UV.ContinueCompressedModesDeterminant
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Average
+import UV.HeatLinkChiralKernel
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-! The real part of the normalized pencil of a skew kernel is exactly the free square norm. We also need the perturbed coercivity constant one half. -/
 
@@ -532,7 +536,7 @@ theorem row_square {v : I → ℂ} {i : I} (h : ∀ j, ‖v j‖≤B*shell M 1 i
   exact Finset.sum_le_sum fun j _ => (pow_le_pow_left₀ (norm_nonneg _) (h j) 2).trans_eq (mul_pow ..)
 
 variable [DecidableEq I]
-include hK
+include hK hB
 
 theorem middle_bound {A G : Mat I} (hh : Firm (1+A)) (hg : (1+A)*G=1)
     (hi : G*(1+A)=1) (h : ∀ i j, ‖A i j‖≤B*shell M 1 i j) (i j : I) :
@@ -555,7 +559,7 @@ theorem middle_bound {A G : Mat I} (hh : Firm (1+A)) (hg : (1+A)*G=1)
   rw [split_inverse hg hi,Matrix.add_apply,Matrix.neg_apply,reserve,add_mul]
   exact (norm_add_le ..).trans (add_le_add (by rwa [norm_neg]) ha)
 
-include hs hu hc hB
+include hs hu hc
 theorem inverse_bound {A : Mat I} (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
     (h : Skew A) {t : ℝ} (ht : t∈Icc (0:ℝ) 1) (i j : I) :
     ‖(inverseAt A t -1) i j‖ ≤ reserve B K * shell M s i j := by
@@ -573,7 +577,7 @@ theorem inverse_bound {A : Mat I} (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
     exact (mul_le_of_le_one_left (norm_nonneg _) ht.2).trans (conjugate_row M hs hu hB ha j k l)
   have hh : ‖twist p (inverseAt A t-1) i j‖ ≤ reserve B K * (M.r i*M.r j) := by
     rw [twist_sub,twist_one,twist_inverse p h t hf]
-    exact middle_bound M hK hr hf hg hi hb i j
+    exact middle_bound M hK hr hB hf hg hi hb i j
   rw [twist_norm] at hh
   simp only [p,weight,Complex.ofReal_re,M.diag,mul_zero,sub_zero] at hh
   rw [shell_eq,decay,neg_mul,Real.exp_neg,←mul_assoc,←div_eq_mul_inv,le_div_iff₀ (Real.exp_pos _),mul_comm]
@@ -647,7 +651,7 @@ theorem response_expand {A B : Mat I} (h : Skew A) (k : Skew B) (t : ℝ) :
   rw [show A-B= -(B-A) by abel,mul_neg,neg_mul,smul_neg,neg_smul,neg_neg] at hh
   rw [response_diff h k]
   unfold double
-  rw [mul_sub,sub_mul,Matrix.mul_smul,smul_mul_assoc]
+  conv_rhs => rw [mul_sub,sub_mul,Matrix.mul_smul,smul_mul_assoc]
   have hc := congrArg (fun x : Mat I => inverseAt A t*(B-A)*x) hh
   dsimp only at hc
   rw [mul_sub,Matrix.mul_smul] at hc
@@ -929,6 +933,309 @@ theorem paid_shell {s : ℝ} (hc : 0≤c) (h : Row M (s-a) c) :
     ring
 
 end UV.SlabPhoton.FiniteHop
+
+end
+
+/-! Average a marked matrix between two charged strings. The direction is always measured in the same volume convention as the kinetic form. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.FiniteHop
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped ComplexConjugate
+
+variable {I Y : Type} [Fintype I] [MeasurableSpace Y]
+   {ν : Measure Y} {M : Mesh I} {a : ℝ} {o : I} {C : ℝ}
+   {P R : Table I} {u v : ℝ} {Q : Y → Table I}
+def Mirror (S : Table I) := ∀ i j,S j i=S i j
+
+structure Budget (ν : Measure Y) (M : Mesh I) (a : ℝ) (o : I) (C : ℝ)
+    (Q : Y → Table I) : Prop where
+  pos : 0≤C
+  int : ∀ i j, Integrable (fun y => Q y i j) ν
+  price : ∀ i j,(∫ y,Q y i j ∂ν)≤C*reach M a o i*reach M a o j
+
+theorem sandwich_expand (P Q R : Table I) (o : I) :
+    (P*Q*R) o o=∑ j,∑ i, (P o i*Q i j)*R j o := by
+  simp only [Matrix.mul_apply,Finset.sum_mul]
+
+theorem average (hp : Paid M a P u) (hr : Paid M a R v) (hs : Mirror R)
+    (h : Budget ν M a o C Q) :
+    Integrable (fun y => (P*Q y*R) o o) ν ∧
+    (∫ y,(P*Q y*R) o o ∂ν)≤u*v*C*M.r o^2 := by
+  have hi (j i : I) : Integrable (fun y => (P o i*Q y i j)*R j o) ν :=
+    ((h.int i j).const_mul _).mul_const _
+  have hj (j : I) : Integrable (fun y => ∑ i,(P o i*Q y i j)*R j o) ν :=
+    integrable_finset_sum _ fun i _ => hi j i
+  simp only [sandwich_expand]
+  refine ⟨integrable_finset_sum _ fun j _ => hj j,?_⟩
+  rw [integral_finset_sum _ (fun j _ => hj j)]
+  have hc : 0≤C := h.pos
+  have hr0 : 0≤∑ i,R o i*reach M a o i := Finset.sum_nonneg fun i _ =>
+    mul_nonneg (hr.nn o i) (mul_nonneg (Real.exp_pos _).le (M.r0 _))
+  have hprod := mul_le_mul_of_nonneg_right
+    (mul_le_mul (hp.pay o) (hr.pay o) hr0 (mul_nonneg hp.pos (M.r0 _))) hc
+  apply le_trans _ (hprod.trans_eq (by ring))
+  rw [Finset.mul_sum,Finset.sum_mul]
+  refine Finset.sum_le_sum fun j _ => ?_
+  rw [integral_finset_sum _ (fun i _ => hi j i),Finset.sum_mul,Finset.sum_mul]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [integral_mul_const,integral_const_mul,hs o j]
+  apply (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (h.price i j) (hp.nn o i)) (hr.nn o j)).trans_eq
+  ring
+
+def bill (u v : ℝ) := u*u+(v*u+u*v)+(v*u+u*v)
+
+theorem integrated_bound {K : Table I} (hp : Paid M a P u) (hs : Mirror P)
+    (hr : Paid M a (P*K*P) v) (hs' : Mirror (P*K*P))
+    (h : Budget ν M a o C Q) :
+    Integrable (fun y => limitTable P K (Q y) o o) ν ∧
+    (∫ y,limitTable P K (Q y) o o ∂ν)≤bill u v*C*M.r o^2 := by
+  obtain ⟨h₁,b₁⟩ := average hp hp hs h
+  obtain ⟨h₂,b₂⟩ := average hr hp hs h
+  obtain ⟨h₃,b₃⟩ := average hp hr hs' h
+  simp only [limitTable,Matrix.add_apply]
+  refine ⟨(h₁.add (h₂.add h₃)).add (h₂.add h₃),?_⟩
+  rw [integral_add (h₁.add (h₂.add h₃)) (h₂.add h₃),integral_add h₁ (h₂.add h₃),
+    integral_add h₂ h₃]
+  unfold bill
+  linarith
+
+end UV.SlabPhoton.FiniteHop
+
+end
+
+/-! Uniform constants for the radial argument. The Schur exponent is chosen from the kernel and mass alone. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.FiniteHop
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped ComplexConjugate
+
+variable {I : Type} [Fintype I] [DecidableEq I]
+
+structure Rates where
+  b : ℝ
+  K : ℝ
+  s : ℝ
+  H : ℝ
+  b0 : 0≤b
+  K0 : 0≤K
+  s0 : 0<s
+  s1 : s≤1
+  pert : s*b*K ≤ 1/2
+  H0 : 0≤H
+
+def scaleRate (b K : ℝ) := (2*(1+b*K))⁻¹
+omit [Fintype I] [DecidableEq I] in
+theorem exists_rate {b K : ℝ} (hb : 0≤b) (hK : 0≤K) :
+    0<scaleRate b K ∧ scaleRate b K≤1 ∧ scaleRate b K*b*K≤1/2 := by
+  unfold scaleRate
+  refine ⟨by positivity,inv_le_one_of_one_le₀ (by nlinarith),?_⟩
+  rw [mul_assoc,mul_comm (2*(1+b*K))⁻¹,←div_eq_mul_inv,div_le_iff₀ (by positivity)]
+  linarith
+
+variable (D : Rates) (M : Mesh I)
+def bare := D.b • shell M 3
+def dressed := resolvent M D.s D.b D.K
+def single := 1+reserve D.b D.K*D.H
+def pair := single D*(D.b*D.H)*single D
+def rate := bill (single D) (pair D)
+
+omit [Fintype I] [DecidableEq I] in
+theorem rate_nonneg : 0≤rate D := by
+  have h₁ := reserve_pos D.b0 D.K0
+  have h₂ := D.b0
+  have h₃ := D.H0
+  unfold rate bill pair single
+  positivity
+
+omit [DecidableEq I] in
+theorem paid_bare (hH : Row M (D.s/2) D.H) :
+    Paid M (D.s/2) (bare D M) (D.b*D.H) :=
+  (paid_shell D.H0 (row_weaken M hH (show D.s/2 ≤ 3-D.s/2 by linarith [D.s1]))).scale D.b0
+
+theorem paid_dressed (hH : Row M (D.s/2) D.H) :
+    Paid M (D.s/2) (dressed D M) (single D) :=
+  (paid_one M _).add ((paid_shell D.H0
+    (row_weaken M hH (show D.s/2≤D.s-D.s/2 by linarith))).scale
+      (reserve_pos D.b0 D.K0))
+
+theorem paid_pair (hH : Row M (D.s/2) D.H) :
+    Paid M (D.s/2) (dressed D M*bare D M*dressed D M) (pair D) := by
+  have h := paid_dressed D M hH
+  have h' := half_pos D.s0
+  exact (h.mul (paid_bare D M hH) h'.le).mul h h'.le
+
+theorem mirror_dressed : Mirror (dressed D M) := by
+  intro i j
+  simp only [dressed,resolvent,Matrix.add_apply,Matrix.smul_apply,shell_symm M D.s i j,
+    Matrix.one_apply]
+  rw [eq_comm (a:=j)]
+
+theorem mirror_pair : Mirror (dressed D M*bare D M*dressed D M) := by
+  let S := dressed D M
+  let P := bare D M
+  have h : Sᵀ=S := by ext i j;exact mirror_dressed D M i j
+  have k : Pᵀ=P := by
+    ext i j
+    simp only [P,bare,Matrix.transpose_apply,Matrix.smul_apply,shell_symm M 3 i j]
+  have he : (S*P*S)ᵀ=S*P*S := by
+    rw [transpose_mul,transpose_mul,h,k,Matrix.mul_assoc]
+  intro i j
+  exact congrArg (fun x : Table I => x i j) he
+
+end UV.SlabPhoton.FiniteHop
+
+end
+
+/-! The finite proof chooses one translate of each cubature. The determinant applies to a single common translate, while conjugations may depend on the root. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.FiniteHop
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped ComplexConjugate
+
+variable {I : Type} [Fintype I] [DecidableEq I] {D : Rates} {M : Mesh I}
+    {A B C : Mat I}
+
+structure Sized (D : Rates) (M : Mesh I) (A : Mat I) : Prop where
+  skew : Skew A
+  below : Below A (bare D M)
+
+def pureGauge (p : I → ℂ) := ∀ i, conj (p i)= -p i
+
+def Anchored (D : Rates) (M : Mesh I) (A B C : Mat I) (Q : Table I) :=
+  ∃ p : I → ℂ, pureGauge p ∧
+    (∀ i j,‖(twist p B-A) i j‖^2≤bare D M i j*Q i j) ∧
+    (∀ i j,‖(twist (-p) C-A) i j‖^2≤bare D M i j*Q i j) ∧
+    Below ((twist p B-A)+(twist (-p) C-A)) Q
+
+theorem rooted_gap (hK : Row M 1 D.K) (ha : Sized D M A)
+    (hb : Sized D M B) (hc : Sized D M C) {Q : Table I}
+    (h : Anchored D M A B C Q) (o : I) {t : ℝ} (ht : t∈Icc (0:ℝ) 1) :
+    ‖gap A B C t o o‖≤limitTable (dressed D M) (bare D M) Q o o := by
+  obtain ⟨p,hp,h₁,h₂,h₃⟩ := h
+  have hq : pureGauge (-p) := fun i => by rw [Pi.neg_apply,map_neg,hp i]
+  have ia := below_R M D.K0 hK D.b0 D.s0.le D.s1 D.pert ha.below ha.skew ht
+  have ib := phase_budget M D.K0 hK D.b0 D.s0.le D.s1 D.pert hb.below hb.skew hp ht
+  have ic := phase_budget M D.K0 hK D.b0 D.s0.le D.s1 D.pert hc.below hc.skew hq ht
+  rw [←gap_twist hb.skew hc.skew p (-p) hp hq]
+  exact bound_gap ha.skew (twist_skew p hb.skew hp) (twist_skew (-p) hc.skew hq)
+    ht ia ib ic ha.below.nonneg h₁ h₂ h₃ o o
+
+variable {Y : Type} [MeasurableSpace Y] {ν : Measure Y} [IsFiniteMeasure ν]
+    {L : ℝ} {W : I → Y → Table I}
+theorem one_shift (hp : ν ≠ 0) (hH : Row M (D.s/2) D.H)
+    (hs : (∑ i,M.r i^2)=4*ν.real univ)
+    (hw : ∀ i, Budget ν M (D.s/2) i L (W i)) :
+    ∃ y,(∑ i,limitTable (dressed D M) (bare D M) (W i y) i i)≤4*rate D*L := by
+  let f (i : I) (y : Y) := limitTable (dressed D M) (bare D M) (W i y) i i
+  have h (i : I) : Integrable (f i) ν ∧ (∫ y,f i y ∂ν)≤ rate D*L*M.r i^2 :=
+    integrated_bound (paid_dressed D M hH) (mirror_dressed D M)
+      (paid_pair D M hH) (mirror_pair D M) (hw i)
+  obtain ⟨y,hy⟩ := exists_le_average hp (integrable_finset_sum Finset.univ
+    (f:=f) (fun i _ => (h i).1))
+  refine ⟨y,hy.trans ?_⟩
+  rw [average_eq,smul_eq_mul,integral_finset_sum _ (fun i _ => (h i).1)]
+  haveI : NeZero ν := ⟨hp⟩
+  apply (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun i _ => (h i).2))
+    (inv_nonneg.mpr measureReal_nonneg)).trans_eq
+  rw [←Finset.mul_sum,hs]
+  have hn : ν.real univ ≠ 0 := measureReal_univ_ne_zero
+  field_simp
+  ring
+
+theorem shift_estimate (hp : ν ≠ 0) (hK : Row M 1 D.K) (hH : Row M (D.s/2) D.H)
+    (hs : (∑ i,M.r i^2)=4*ν.real univ) (hw : ∀ i, Budget ν M (D.s/2) i L (W i))
+    {U V X : Y → Mat I}
+    (h : ∀ y,Sized D M (U y) ∧ Sized D M (V y) ∧ Sized D M (X y) ∧
+      ∀ i, Anchored D M (U y) (V y) (X y) (W i y)) :
+    ∃ y, |radial (V y) 1+radial (X y) 1-2*radial (U y) 1|≤4*rate D*L := by
+  obtain ⟨y,hy⟩ := one_shift hp hH hs hw
+  obtain ⟨ha,hb,hc,hh⟩ := h y
+  exact ⟨y,(reduce_central ha.skew hb.skew hc.skew
+    (fun _ ht i => rooted_gap hK ha hb hc (hh i) i ht)).trans hy⟩
+
+end UV.SlabPhoton.FiniteHop
+
+end
+
+/-! Physical periodic distance on the four-dimensional locked chart. Lifts need not stay inside the chosen cell. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+abbrev V := OSFourSpace
+abbrev Frame := NormalReciprocalBasis
+abbrev Net (b : Frame) := NormalReciprocalLattice b
+variable (b : Frame)
+def sep (x y : V) := Metric.infDist (x-y) ((Net b) : Set V)
+
+theorem sep_pos (x y : V) : 0≤sep b x y := Metric.infDist_nonneg
+theorem sep_self (x : V) : sep b x x=0 := by
+  exact Metric.infDist_zero_of_mem (by rw [sub_self]; exact Submodule.zero_mem _)
+theorem sep_cont : Continuous (fun p : V × V => sep b p.1 p.2) :=
+  (Metric.continuous_infDist_pt _).comp (continuous_fst.sub continuous_snd)
+
+theorem sep_le (x y : V) (w : Net b) :
+    sep b x y ≤ ‖(w:V)+(y-x)‖ := by
+  apply (Metric.infDist_le_dist_of_mem (x:=x-y) (s:=(Net b : Set V)) w.property).trans_eq
+  rw [dist_comm,dist_eq_norm]
+  congr 1
+  abel
+
+theorem short (x y : V) : ∃ w : Net b,sep b x y=‖(w:V)+(y-x)‖ := by
+  have hc : IsClosed ((Net b) : Set V) :=
+    AddSubgroup.isClosed_of_discrete (Net b).toAddSubgroup
+  obtain ⟨w,hw,he⟩ := hc.exists_infDist_eq_dist ⟨0,Submodule.zero_mem _⟩ (x-y)
+  refine ⟨⟨w,hw⟩,he.trans ?_⟩
+  rw [dist_comm,dist_eq_norm]
+  congr 1
+  change w-(x-y)=w+(y-x)
+  abel
+
+theorem sep_symm (x y : V) : sep b x y=sep b y x := by
+  have h (a c : V) : sep b a c ≤ sep b c a := by
+    obtain ⟨w,hw⟩ := short b c a
+    rw [hw,←norm_neg]
+    apply (sep_le b a c (-w)).trans_eq
+    rw [Submodule.coe_neg]
+    congr 1
+    abel
+  exact le_antisymm (h x y) (h y x)
+
+theorem sep_tri (x y z : V) : sep b x z≤sep b x y+sep b y z := by
+  obtain ⟨u,hu⟩ := short b x y
+  obtain ⟨v,hv⟩ := short b y z
+  rw [hu,hv]
+  apply (sep_le b x z (u+v)).trans
+  rw [Submodule.coe_add,show (u:V)+v+(z-x)=((u:V)+(y-x))+((v:V)+(z-y)) by abel]
+  exact norm_add_le ..
+
+end UV.SlabPhoton.Periodic
 
 end
 

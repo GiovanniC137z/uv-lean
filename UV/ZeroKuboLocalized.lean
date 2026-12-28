@@ -28,7 +28,7 @@ theorem row_square {v : I → ℂ} {i : I} (h : ∀ j, ‖v j‖≤B*shell M 1 i
   exact Finset.sum_le_sum fun j _ => (pow_le_pow_left₀ (norm_nonneg _) (h j) 2).trans_eq (mul_pow ..)
 
 variable [DecidableEq I]
-include hK
+include hK hB
 
 theorem middle_bound {A G : Mat I} (hh : Firm (1+A)) (hg : (1+A)*G=1)
     (hi : G*(1+A)=1) (h : ∀ i j, ‖A i j‖≤B*shell M 1 i j) (i j : I) :
@@ -51,7 +51,7 @@ theorem middle_bound {A G : Mat I} (hh : Firm (1+A)) (hg : (1+A)*G=1)
   rw [split_inverse hg hi,Matrix.add_apply,Matrix.neg_apply,reserve,add_mul]
   exact (norm_add_le ..).trans (add_le_add (by rwa [norm_neg]) ha)
 
-include hs hu hc hB
+include hs hu hc
 theorem inverse_bound {A : Mat I} (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
     (h : Skew A) {t : ℝ} (ht : t∈Icc (0:ℝ) 1) (i j : I) :
     ‖(inverseAt A t -1) i j‖ ≤ reserve B K * shell M s i j := by
@@ -69,7 +69,7 @@ theorem inverse_bound {A : Mat I} (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
     exact (mul_le_of_le_one_left (norm_nonneg _) ht.2).trans (conjugate_row M hs hu hB ha j k l)
   have hh : ‖twist p (inverseAt A t-1) i j‖ ≤ reserve B K * (M.r i*M.r j) := by
     rw [twist_sub,twist_one,twist_inverse p h t hf]
-    exact middle_bound M hK hr hf hg hi hb i j
+    exact middle_bound M hK hr hB hf hg hi hb i j
   rw [twist_norm] at hh
   simp only [p,weight,Complex.ofReal_re,M.diag,mul_zero,sub_zero] at hh
   rw [shell_eq,decay,neg_mul,Real.exp_neg,←mul_assoc,←div_eq_mul_inv,le_div_iff₀ (Real.exp_pos _),mul_comm]
