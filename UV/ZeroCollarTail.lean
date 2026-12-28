@@ -59,7 +59,8 @@ theorem reservoir_bounds (h : Control F) (ha : 0≤a) (hb : a≤1) (hj : 1≤j) 
     rw [←slope_id F hp.le]
     apply (mul_le_mul (show 2*j+1≤3*j by linarith) (slope_rate h hj)
       (slope_nn h hp.le) (by positivity)).trans_eq
-    field_simp <;> ring
+    field_simp
+    ring
   apply (add_le_add ((mul_le_of_le_one_left (gap_nn h hp.le) hb).trans hg)
     (le_refl (480/√j))).trans_eq
   ring
@@ -69,6 +70,8 @@ theorem tail_step (h : Control F) (ha : 0≤a) (hb : a≤1) (hj : 1≤j) :
   have hp := pair_bound h ha hb (show 1≤j+1 by linarith)
   rw [add_sub_cancel_right] at hp
   unfold reservoir
-  linarith only [hp,next_slope h hj,(slope_rate h hj).trans (root_step hj)]
+  have hu := (slope_rate h hj).trans (root_step hj)
+  simp only [div_eq_mul_inv] at hu ⊢
+  linarith only [hp,next_slope h hj,hu]
 
 end UV.QuarticTrace

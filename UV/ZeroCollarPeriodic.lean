@@ -15,7 +15,7 @@ open UV.ExpandedNormalWord UV.ExpandedNeutralRadial UV.ExpandedRadialOperator
 
 def shiftedGreen (d : ℝ) : RealRadialL2 →L[ℝ] RealRadialL2 :=
   if h : d=0 then neutralGreenOperator else
-    greenOperator (by have := abs_pos.mpr h;positivity : 0<|d|/3)
+    greenOperator (by have := abs_pos.mpr h;positivity : 0 < |d| / 3)
 
 abbrev Channel (d : ℝ) := RadialGreenBasis (shiftedGreen d)
 
@@ -25,7 +25,7 @@ theorem real_channels (d : ℝ) : Nonempty (Channel d) := by
   · obtain ⟨ι,b,e,_,he,_⟩ := neutralOperator_eigenbasis
     exact ⟨⟨ι,b,e,he⟩⟩
   next h =>
-    have hc : 0<|d|/3 := div_pos (abs_pos.mpr h) (by norm_num)
+    have hc : 0 < |d| / 3 := div_pos (abs_pos.mpr h) (by norm_num)
     obtain ⟨ι,b,e,he⟩ := greenOperator_eigenbasis hc
     exact ⟨⟨ι,b,e,he⟩⟩
 
@@ -42,7 +42,7 @@ theorem channel_modes (B : Channel d) :
     rw [shiftedGreen,dif_pos h] at he
     exact neutral_tower B.basis B.eigenvalue
       (fun i => neutralGreen_eigenvalue_pos (B.basis.orthonormal.ne_zero i) (he i)) he
-  have hc : 0<|d|/3 := div_pos (abs_pos.mpr h) (by norm_num)
+  have hc : 0 < |d| / 3 := div_pos (abs_pos.mpr h) (by norm_num)
   rw [shiftedGreen,dif_neg h] at he
   have hk := charged_tower hc B.basis B.eigenvalue he
   rw [mul_div_cancel₀ _ (by norm_num : (3:ℝ)≠0),sq_abs] at hk

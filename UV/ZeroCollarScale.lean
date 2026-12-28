@@ -1,4 +1,5 @@
 import UV.ZeroCollarProxy
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! At time s⁸ use the ceiling of s⁻² subdivisions. The scaled error is at most 9s, simultaneously at every real angular shift. -/
 
@@ -53,14 +54,16 @@ theorem scaled_error (B : Tower x) (hx : 0≤x) (hs : 0<s) (hu : s≤1) :
     apply (mul_le_mul hf (mul_le_mul_of_nonneg_left hw (by norm_num : (0:ℝ)≤2))
       (by positivity) (by positivity)).trans_eq
     field_simp
+    norm_num
   have hg := (abs_sub_le (B.trace (s^8)) (simpleTrace x (s^8)) (proxy x (s^8))).trans
     (add_le_add (bracket B hx hpTime hn) ((abs_sub_comm ..).trans_le
       (drop_inverse_square hx hpTime)))
   have h₀ : |B.trace (s^8)-proxy x (s^8)|≤5/s^2+4 := by
+    simp only [div_eq_mul_inv] at hg hm hhi hb ⊢
     linarith only [hg,hm,hhi,hb]
   rw [←mul_sub,abs_mul,abs_of_pos (pow_pos hs 3)]
   apply (mul_le_mul_of_nonneg_left h₀ (by positivity : 0≤s^3)).trans
-  rw [show s^3*(5/s^2+4)=5*s+4*s^3 by field_simp;ring]
+  rw [show s^3*(5/s^2+4)=5*s+4*s^3 by field_simp]
   have hs₂ : s^2≤1 := pow_le_one₀ hs.le hu
   nlinarith [mul_le_mul_of_nonneg_left hs₂ hs.le]
 

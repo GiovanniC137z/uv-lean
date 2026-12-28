@@ -1,2 +1,1 @@
-import UV.ZeroCollarHolonomy
-import UV.ZeroCollarRectangle
+import UV.ZeroCollarMultiplicity

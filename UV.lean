@@ -3014,3 +3014,6 @@ import UV.ZeroCollarAsymptotic
 import UV.ZeroCollarPeriodic
 import UV.ZeroCollarHolonomy
 import UV.ZeroCollarRectangle
+import UV.ZeroCollarArea
+import UV.ZeroCollarEnvelope
+import UV.ZeroCollarMultiplicity
