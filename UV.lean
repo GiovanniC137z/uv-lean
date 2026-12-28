@@ -2998,3 +2998,4 @@ import UV.ZeroCollarBracket
 import UV.ZeroCollarDeficit
 import UV.ZeroCollarProxy
 import UV.ZeroCollarScale
+import UV.ZeroCollarSlope

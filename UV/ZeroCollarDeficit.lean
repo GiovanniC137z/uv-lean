@@ -27,6 +27,7 @@ theorem inv_square (hz : 0<z) (hz' : z≤1) :
   have he := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hz'
     (continuousOn_const.div continuousOn_id (fun _ h => (hz.trans_le h.1).ne')) hd hi
   refine ⟨hi,he.trans_le ?_⟩
+  change -(z^2)/1- (-(z^2)/z) ≤ z
   rw [div_one,show -(z^2)/z= -z by field_simp]
   linarith [sq_nonneg z]
 

@@ -20,7 +20,7 @@ theorem kernel_comparison (hx : 0≤x) (hxy : x≤y) (ht : 0≤t)
   have h := test_lower hx hxy W hf
   have hk := W.test zero_lt_one le_rfl hx (by simpa using hxy)
   apply le_trans _ (mul_le_mul_of_nonneg_left (jensen_test A hx ht hk hf) (exp_nonneg _))
-  rw [←exp_add,exp_le_exp]
+  rw [←exp_add,Tower.kernel,exp_le_exp]
   exact (mul_le_mul_of_nonpos_left h (neg_nonpos.mpr ht)).trans_eq (by ring)
 
 theorem kernel_convex (hx : 0≤x) (hy : 0≤y) (ht : 0≤t)
@@ -36,7 +36,7 @@ theorem kernel_convex (hx : 0≤x) (hy : 0≤y) (ht : 0≤t)
   apply le_trans _ (add_le_add (mul_le_mul_of_nonneg_left (jensen_test A hx ht h₁ hf) ha.le)
     (mul_le_mul_of_nonneg_left (jensen_test U hy ht h₂ hf) hb.le))
   unfold Tower.kernel
-  rw [←he]
+  apply (congrArg (fun z => exp (-t*z)) he.symm).trans_le
   convert convexOn_exp.2 (mem_univ (-t*(∫ r in (0:ℝ)..1,quad x V.u V.g r)))
     (mem_univ (-t*(∫ r in (0:ℝ)..1,quad y V.u V.g r))) ha.le hb.le hab using 1
   simp only [smul_eq_mul]
