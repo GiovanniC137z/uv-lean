@@ -71,7 +71,7 @@ def momentLoss (b M t : ℝ) (n : ℕ) :=
 
 theorem loss_sum (b : ℝ) (ht : 0<t) (hy : |y|<M) :
     HasSum (fun n => y^n*momentLoss b M t n) (scalarMagneticLoss b (t*(M-y))) := by
-  simp only [momentLoss,mul_sub,scalarMagneticLoss]
+  simp only [momentLoss,mul_sub (y^_),scalarMagneticLoss]
   exact (moment_sum (horizontal 0) ht hy).sub (moment_sum (horizontal b) ht hy)
 
 end UV.HorizontalField

@@ -903,15 +903,19 @@
       "scope": "The neutral eigenfunction at the first frequency has a quadratic lower bound near zero and a finite positive normalization, providing the divergent contribution of the ground-state square against r⁻⁸. The passage to the heat diagonal and the bridge occupation identity are open."
     },
     "unnumbered-145": {
-      "status": "partial",
-      "scope": "The winding constant and the rescaled bridge reduction are formalized. The trace-to-bridge input is outstanding.",
+      "status": "verified",
+      "scope": "The actual shifted scalar traces have the displayed short-time difference and positive winding coefficient. A uniform paired angular remainder controls the infinite sum after radial bracketing.",
       "lean": [
         "UV.ContinueNormalHolonomy.normalTheta_poisson",
         "UV.ContinueNormalHolonomy.relativeNormalTheta_integer",
         "UV.ContinueNormalHolonomy.quarticHolonomyProfile_integral",
         "UV.ContinueNormalHolonomy.quarticHolonomyConstant_positive",
         "UV.ContinueNormalHolonomy.quarticRelativeTrace_of_bridge_law",
-        "UV.ContinueNormalHolonomy.quarticRelativeProperTime_not_integrable"
+        "UV.ContinueNormalHolonomy.quarticRelativeProperTime_not_integrable",
+        "UV.QuarticTrace.channel_trace",
+        "UV.QuarticTrace.relative_comparison",
+        "UV.QuarticTrace.full_sum",
+        "UV.QuarticTrace.quartic_holonomy"
       ]
     },
     "unnumbered-146": {
@@ -938,14 +942,17 @@
     },
     "unnumbered-150": {
       "status": "partial",
-      "scope": "Magnetic scalar coefficient and endpoint pairing for the represented path measure. Identification of the differential operator remains open.",
+      "scope": "The coefficient holds in operator norm for the endpoint representation and directly for constant positive diffusivity. The Banach-valued spectral moment calculation also recovers it under a geometric bound on the normal coefficients. The identification for variable radial diffusivity remains open.",
       "lean": [
         "UV.ContinueNormalHolonomy.scalarMagneticDiagonal_landau",
         "UV.ContinueNormalHolonomy.scalarMagneticLoss_uniform",
         "UV.ContinueNormalHolonomy.scalarMagnetic_endpoint_bound",
         "UV.ContinueNormalHolonomy.scalarMagnetic_endpoint_quadratic",
         "UV.ContinueNormalHolonomy.preparedMagneticProperTime_not_integrable",
-        "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable"
+        "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable",
+        "UV.ContinueNormalHolonomy.product_quadratic",
+        "UV.HorizontalField.Expansion.lift",
+        "UV.HorizontalField.moment_quadratic"
       ]
     },
     "unnumbered-151": {
@@ -1097,11 +1104,19 @@
       "lean": []
     },
     "unnumbered-172": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.RelativeSoft.Chord.rapid"
+        "UV.RelativeSoft.Chord.rapid",
+        "UV.CellSpectrum.column_rapid",
+        "UV.CellSpectrum.full_column_sum",
+        "UV.CellSpectrum.rows_square",
+        "UV.CellSpectrum.spectral_rows",
+        "UV.CellSpectrum.elliptic_sum",
+        "UV.CellSpectrum.weighted_full",
+        "UV.CellSpectrum.laplacian_factorization",
+        "UV.CellSpectrum.nuclear_hop"
       ],
-      "scope": "All incoming Fourier powers are controlled for a smooth periodic background by repeated integration by parts in the lifted spin kernel. The two explicit Hilbert–Schmidt factors and the displayed operator identity remain open."
+      "scope": "For every positive width, real charge and smooth periodic Wilson field, the physical spinor Fourier basis gives the two bounded operators with rows (1+‖k‖²)⁻² times the input and (1+‖k‖²)² times the output of the hop. The column square sums are finite for both operators. Their composition equals the original full heat hop on every spinor."
     },
     "unnumbered-173": {
       "status": "verified",
@@ -1113,12 +1128,15 @@
       "scope": "Lattice photon integrability is proved directly for heights at most one. On the integer lattice the nonzero momentum gap bounds the inverse squared factor by one, leaving a summable Poisson series for every height 2a > 0."
     },
     "unnumbered-174": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.HeatLinkMarks.anchored_wave_increment",
-        "UV.HeatLinkMarks.anchored_link_bound"
+        "UV.HeatLinkMarks.anchored_link_bound",
+        "UV.HeatLinkMarks.soft_insertion_bound",
+        "UV.HeatLinkMarks.hard_insertion_bound",
+        "UV.HeatLinkMarks.anchored_readout"
       ],
-      "scope": "The anchor-subtracted phase increment is bounded by the momentum times the distance. The combined hard and soft link estimate includes an additional one in the distance factor. The sharper soft-only link bound as printed remains to be isolated."
+      "scope": "After removing the common charge and exponential readout, a unit-polarized anchored soft insertion is bounded by ‖p‖ ‖z−y‖ (‖y−x‖+‖z−x‖), with no extra constant in the distance factor. A hard insertion costs only the length of the link."
     },
     "unnumbered-175": {
       "status": "verified",
@@ -1508,16 +1526,32 @@
     "unnumbered-235": {
       "status": "verified",
       "lean": [
-        "UV.SectorPlane.chord_laplace_b_positive"
+        "UV.SectorPlane.chord_laplace_b_positive",
+        "UV.OutsideNormalization.density_pos",
+        "UV.OutsideNormalization.a_formula",
+        "UV.OutsideNormalization.b_formula",
+        "UV.OutsideNormalization.laplace_chordA",
+        "UV.OutsideNormalization.laplace_chordB",
+        "UV.OutsideNormalization.mass_a",
+        "UV.OutsideNormalization.mass_b"
       ],
-      "scope": "The displayed rational density b is strictly positive throughout the nonnegative half-line. This display specifies the formulas, while identifying the Laplace transforms with A and B is separate."
+      "scope": "Both rational densities give the stated Laplace transforms A and B for x positive. The second density is strictly positive on the nonnegative half-line. The two masses are one and four respectively for b and a."
     },
     "unnumbered-236": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.SectorPlane.chord_single_outside_average_neg"
+        "UV.SectorPlane.chord_single_outside_average_neg",
+        "UV.OutsideNormalization.laplace_chordA",
+        "UV.OutsideNormalization.laplace_chordB",
+        "UV.OutsideNormalization.A_decreasing",
+        "UV.OutsideNormalization.signed_mass",
+        "UV.OutsideNormalization.tail_difference",
+        "UV.OutsideNormalization.crossing",
+        "UV.OutsideNormalization.radial_gap",
+        "UV.OutsideNormalization.ordered_pair",
+        "UV.OutsideNormalization.outside_chain"
       ],
-      "scope": "The strict sign of the single outside normalization is proved by separate bounds on A and B. The intermediate chain involving the covariance with the exact weight w remains open."
+      "scope": "The density a minus the unit translation of b has total mass three and changes sign at seven. Its exponential tilt gives Bₓ − exp(−x) Aₓ ≥ 3 exp(−7x). The weights σ⁻² Aₓ and exp(−x) are ordered in the same direction, so the two-copy product yields the middle covariance comparison. The final inequality follows from the common outside charge normalization. All three inequalities hold for bounded almost everywhere positive widths with integrable inverse square and m > 0."
     },
     "unnumbered-237": {
       "status": "definition_or_hypothesis",
@@ -1530,28 +1564,45 @@
       "scope": "Defines the vacuum coefficient and the contracted fourth-order loop kernel with the stated volume conventions and the zero mode removed."
     },
     "unnumbered-239": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.RelativeSoft.relative_chord_polarization_width_bound",
-        "UV.RelativeSoft.softRay_third_difference_of_contDiff"
+        "UV.RelativeSoft.softRay_third_difference_of_contDiff",
+        "UV.RelativeSoft.packet_per_volume",
+        "UV.RelativeSoft.photon_moment_per_volume",
+        "UV.MarkedRay.double_sum",
+        "UV.MarkedRay.volume_response",
+        "UV.MarkedRay.volume_vacuum",
+        "UV.MarkedRay.extension_agrees",
+        "UV.MarkedRay.uniform_jets",
+        "UV.MarkedRay.simultaneous_bound",
+        "UV.MarkedRay.supremum_bound"
       ],
-      "scope": "The soft polarization has a width-dependent majorant, and a third-difference estimate is available for smooth ray functions. The simultaneous uniform bound for the stated three families is still required."
+      "scope": "On the fixed Euclidean sector plane the positive-ray extension agrees with the actual charged lattice sum at every nonnegative transfer. Uniform convergence of the differentiated series through order three and the full marked photon sum give the displayed joint bound on u, the absolute vacuum term divided by V and the maximum of the four derivative suprema on [0,4]. The bound is independent of R ≥ 1 and has a single inverse depth power."
     },
     "unnumbered-242": {
       "status": "partial",
       "lean": [
         "UV.RelativeSoft.Chord.rapid",
-        "UV.RelativeSoft.Chord.rapid_column"
+        "UV.RelativeSoft.Chord.rapid_column",
+        "UV.RelativeSpectrum.shifted_spin_norm",
+        "UV.RelativeSpectrum.spin_decay",
+        "UV.RelativeSpectrum.trial_cost"
       ],
-      "scope": "Arbitrary polynomial decay is proved uniformly in the initial point for the lifted transform and on the cubic torus for each spin component of the incoming Fourier column. The general skew cell and estimates uniform in the random depth are separate."
+      "scope": "Arbitrary polynomial column decay holds for the lifted transform and the cubic spin components. On the general period cell the twisted and untwisted incoming estimates with integrable constants now include the power required by the charged spectral test. Uniform integrable bounds for every power on that cell remain open."
     },
     "unnumbered-243": {
       "status": "partial",
       "lean": [
         "UV.RelativeSoft.Chord.rapid_column",
-        "UV.RelativeSpectrum.skew_shift_resolvent_energy"
+        "UV.RelativeSpectrum.skew_shift_resolvent_energy",
+        "UV.RelativeSpectrum.trial_cost",
+        "UV.RelativeSoft.FlatPhoton.tilted_moment",
+        "UV.RelativeSpectrum.weighted_moment",
+        "UV.RelativeSpectrum.twist_controlled",
+        "UV.RelativeSpectrum.line_asymptotic"
       ],
-      "scope": "Pointwise Fourier column decay and the skew mass bound are available. Integrable constants at all orders for the weighted relative resolvent asymptotic have not been established."
+      "scope": "The actual normalized joint law at fixed widths and strict radial widths now gives the fourth-power error on the tested unit carrier eigenspinor for both grids. All orders of the matrix estimate remain separate."
     },
     "unnumbered-244": {
       "status": "verified",
@@ -3663,12 +3714,20 @@
       "scope": "The resolvent of the rank-one mass perturbation is computed from the free inverse and scalar denominator on the tested domain."
     },
     "unnumbered-563": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.InvariantMass.massive_rank_inverse",
-        "UV.InvariantMass.spectator_trace_bound"
+        "UV.InvariantMass.spectator_trace_bound",
+        "UV.MassShell.Massive.radical_integral",
+        "UV.MassShell.Massive.subtract_core",
+        "UV.MassShell.Massive.rank_change",
+        "UV.MassShell.Massive.kernel_int",
+        "UV.MassShell.Massive.square_difference",
+        "UV.MassShell.Massive.recoil_nonnegative",
+        "UV.MassShell.Massive.trace_bound",
+        "UV.MassShell.Massive.cluster_trace"
       ],
-      "scope": "The inverse update produces the displayed rank-one resolvent denominator and the trace estimate controls the integral. The operator square-root difference identity remains open."
+      "scope": "The positive root is obtained by an inverse spectral calculus and Stieltjes integration. Subtraction on the mass domain gives the integral of the rank-one resolvent difference with its actual denominator. This integral converges in operator norm, is positive, and its trace estimate holds for all finite orthonormal sums, including the uniform spectator factor."
     },
     "unnumbered-564": {
       "status": "definition_or_hypothesis",
@@ -7114,6 +7173,31 @@
         "UV.PairPlane.scale_contact",
         "UV.PairPlane.reduced_limit",
         "UV.PairPlane.contact_constant"
+      ]
+    },
+    "unnumbered-364": {
+      "status": "verified",
+      "scope": "At fixed positive widths and on the minimizing surface, the exact connected photon covariance, averaged over the two normalized real carrier quadratures of a transverse spatial standing wave, differs from 1/(x+a) by O(x^(-N)) at every real N>0. Independence and the full real-charge determinant difference control the first and second moments with one partition.",
+      "lean": [
+        "UV.RelativeSoft.FlatPhoton.gibbs_comparison",
+        "UV.RelativeSoft.FlatPhoton.centered_subtraction",
+        "UV.RelativeSoft.FlatPhoton.measured_power",
+        "UV.RelativeSoft.FlatPhoton.sample_formula",
+        "UV.RelativeSoft.FlatPhoton.carrier_shape",
+        "UV.RelativeSoft.FlatPhoton.photon_rapid",
+        "UV.RelativeSoft.FlatPhoton.fixed_width_photon",
+        "UV.RelativeSoft.FlatPhoton.minimizing_photon"
+      ]
+    },
+    "unnumbered-562": {
+      "status": "verified",
+      "scope": "On the domain of the free squared mass, compose the free and interacting positive roots with the spectator frequency and square both graphs. The difference after the unspectated rank-one interaction is exactly twice that frequency times the recoil operator. Its norm is uniformly bounded in spectator momentum.",
+      "lean": [
+        "UV.MassShell.Massive.root_square",
+        "UV.MassShell.Massive.square_difference",
+        "UV.MassShell.Massive.sum_square",
+        "UV.MassShell.Massive.one_partition",
+        "UV.MassShell.Massive.cluster_cost"
       ]
     }
   }

@@ -34,7 +34,9 @@ omit [Nonempty ι] [Fintype L] in
 theorem expression_jet (hm : 0<m) (h : Expression H m r F) (n : ℕ) :
     Varies step (ctLoop H m (r ∘ Prod.fst)) n F := by
   induction h with
-  | word w hw => exact loop_varies H hm (fun _ _ _ => rfl) n hw
+  | word w hw =>
+    exact loop_varies H hm (Q:=Args) (r:=r ∘ Prod.fst)
+      (τ:=step (L:=L) (S:=S)) (fun _ _ _ => rfl) n hw
   | zero => exact Varies.zero ..
   | add _ _ h k => exact h.add k
   | weight c hc hC _ ih =>

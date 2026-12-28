@@ -29,7 +29,7 @@ theorem both_decay (hs : 0<s) (hu : s≤1) (hx : 0≤x) :
   obtain ⟨hp,hb⟩ := proxy_bounds ht hx
   have h := heat_decay S ht le_rfl hx
   rw [sub_zero] at h
-  rw [←abs_of_pos (pow_pos hs 4),←abs_mul,mul_sub,abs_le,abs_of_pos (pow_pos hs 4)]
+  rw [←abs_of_pos (pow_pos hs 4),←abs_mul,mul_sub,abs_le]
   constructor
   · have hh : s^4*proxy x (s^8) ≤ 10*exp (-(s^8)*x) := by
       apply (mul_le_mul_of_nonneg_left hb (pow_nonneg hs.le 4)).trans

@@ -32,8 +32,7 @@ theorem reverse_field (b s : ℝ) : scalarMagneticLoss (-b) s=scalarMagneticLoss
     apply tsum_congr
     intro n
     simp only [cardinalTerm,neg_mul,pow_mul,neg_sq]
-  rw [scalarMagneticLoss,scalarMagneticLoss,scalarMagneticDiagonal (-b),
-    scalarMagneticDiagonal b,he]
+  simp only [scalarMagneticLoss,scalarMagneticDiagonal,he]
 
 theorem reduced_even (x : ℝ) : reduced (-x)=reduced x := by
   by_cases h : x=0

@@ -34,7 +34,7 @@ theorem shift_mass {M K : ℝ} (hM : 0≤M) (_hK : 0≤K) (k : ℕ) :
   ring
 
 theorem finite_row {E : Type*} [AddCommGroup E] [TopologicalSpace E] [T2Space E]
-    {f : ℕ → E} {k : ℕ} (h : ∀ i,k<i → f i=0) :
+    {f : ℕ → E} {k : ℕ} (h : ∀ i,k < i → f i=0) :
     HasSum f (∑ n∈Finset.range (k+1),f n) :=
   hasSum_sum_of_ne_finset_zero (fun i hi => h i (by simpa using hi))
 

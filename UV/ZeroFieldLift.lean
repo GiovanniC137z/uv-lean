@@ -22,7 +22,6 @@ theorem block_column (hK : 0<K) (hs : Summable (budget M K w)) (n : ℕ) :
   have h : Summable (fun k => |block M w k n| * K^n) := hs.prod_symm.prod_factor n
   have hi : Summable (fun k => |block M w k n|) :=
     (h.mul_right (K^n)⁻¹).congr fun k => by
-      dsimp
       rw [mul_assoc,mul_inv_cancel₀ (pow_ne_zero n hK.ne'),mul_one]
   exact (Summable.of_norm (by simpa only [Real.norm_eq_abs] using hi :
     Summable (fun k => ‖block M w k n‖))).hasSum
@@ -48,7 +47,7 @@ theorem lift_identity (hK : 0<K) (hs : Summable (budget M K w))
   intro k
   rw [word,Finset.smul_sum]
   simp only [←mul_smul]
-  exact finite_row (k:=k) fun n hn => by simp [shift_zero hn]
+  exact finite_row (k:=k) fun n hn => by simp [block,shift_zero hn]
 
 theorem scalar_translation (hK : 0<K) (hs : Summable (budget M K w)) {y : ℝ} (hy : |y|≤K) :
     HasSum (fun n => y^n*translate M w n) (∑' k,w k*(M-y)^k) := by

@@ -29,7 +29,7 @@ variable [FirstCountableTopology Z] (U : CTRootedSource Z P K) (H : RootedHoppin
 omit [FirstCountableTopology Z] in
 theorem temporal_jet (w : CTRootedVertex Z P) (v : P) (vs : List P) :
     Continuous (fun s => ctJet (v::vs) (w.V (ι:=ι) s (x s)) 0) := by
-  cases w <;> exact continuous_const
+  cases w <;> simp only [CTRootedVertex.V] <;> exact continuous_const
 
 include hw hf hx hx'
 

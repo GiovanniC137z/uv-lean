@@ -31,7 +31,7 @@ theorem close (hs : 0<s) (hu : s≤1) (x : ℝ) (hx : 0≤x) :
   exact scaled_error (S x hx) hx hs hu
 
 theorem scaled_control (hs : 0<s) (hu : s≤1) : Control (scaled S s) := by
-  refine ⟨fun _ _ h k => scaled_decreases S hs h k,scaled_bend S hs,?_⟩
+  refine ⟨fun h k => scaled_decreases S hs h k,scaled_bend S hs,?_⟩
   intro j hj
   have h₀ := abs_le.mp (close S hs hu 0 le_rfl)
   have h₁ := abs_le.mp (close S hs hu _ (sq_nonneg j))
@@ -39,7 +39,7 @@ theorem scaled_control (hs : 0<s) (hu : s≤1) : Control (scaled S s) := by
   linarith only [h₀.2,h₁.1,hj',hu,approx_deficit hs hj]
 
 theorem approx_control (hs : 0<s) : Control (approx s) := by
-  refine ⟨fun _ _ h k => mul_le_mul_of_nonneg_left
+  refine ⟨fun h k => mul_le_mul_of_nonneg_left
     (proxy_decreases (by positivity : 0<s^8) h k) (pow_nonneg hs.le 3),approx_bend hs,?_⟩
   intro j hj
   exact (approx_deficit hs hj).trans (mul_le_mul_of_nonneg_right (by norm_num) (sqrt_nonneg _))

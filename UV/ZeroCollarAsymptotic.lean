@@ -35,8 +35,7 @@ theorem root_time :
     Tendsto (fun t : ℝ => t^(1/8:ℝ)) (𝓝[>] 0) (𝓝[>] 0) := by
   have h := (Real.continuous_rpow_const (by norm_num : (0:ℝ)≤1/8)).tendsto 0
   rw [Real.zero_rpow (by norm_num : (1/8:ℝ)≠0)] at h
-  refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_mem
-    (h.mono_left nhdsWithin_le_nhds) ?_
+  refine tendsto_nhdsWithin_iff.mpr ⟨h.mono_left nhdsWithin_le_nhds,?_⟩
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact Real.rpow_pos_of_pos ht _
 

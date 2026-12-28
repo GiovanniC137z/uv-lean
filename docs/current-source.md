@@ -41,16 +41,16 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:g5N-fibre](../paper/current/UV.tex#L6187) | verified |
 | [thm:uv-normal-word](../paper/current/UV.tex#L6612) | verified |
 | [cor:rough-curvature-uv](../paper/current/UV.tex#L6750) | disproved |
-| [prop:quartic-holonomy-uv](../paper/current/UV.tex#L6961) | partial |
+| [prop:quartic-holonomy-uv](../paper/current/UV.tex#L6961) | verified |
 | [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | verified |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
-| [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | partial |
+| [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | verified |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | verified |
-| [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
-| [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | pending |
-| [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | pending |
+| [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | verified |
+| [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | partial |
+| [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | partial |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | verified |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | verified |
@@ -59,8 +59,8 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | partial |
 | [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | partial |
 | [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | verified |
-| [prop:spec-uv-soft-variance](../paper/current/UV.tex#L10105) | partial |
-| [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | partial |
+| [prop:spec-uv-soft-variance](../paper/current/UV.tex#L10105) | verified |
+| [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | verified |
 | [prop:closing-uv-positive-boundary](../paper/current/UV.tex#L10429) | verified |
 | [prop:final-uv-charge-rigidity](../paper/current/UV.tex#L10689) | verified |
 | [prop:final-uv-gauss-frequency](../paper/current/UV.tex#L10781) | verified |
@@ -107,11 +107,11 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:physical-inclusive-opening-uv](../paper/current/UV.tex#L17253) | verified |
 | [prop:closure-native-uv](../paper/current/UV.tex#L17502) | verified |
 | [prop:closure-native-perimeter-uv](../paper/current/UV.tex#L17600) | verified |
-| [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | partial |
-| [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | partial |
-| [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | pending |
+| [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | verified |
+| [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | verified |
+| [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | partial |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
-| [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | pending |
+| [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | partial |
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | verified |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | verified |
@@ -159,7 +159,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | pending |
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | pending |
 | [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | verified |
-| [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | partial |
+| [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | verified |
 | [prop:carrier-reflect-uv](../paper/current/UV.tex#L25844) | verified |
 | [prop:carrier-bridge-uv](../paper/current/UV.tex#L25949) | verified |
 | [prop:carrier-holonomy-uv](../paper/current/UV.tex#L26070) | verified |
@@ -184,10 +184,10 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:ct-uv-gauged-graphs](../paper/current/UV.tex#L43440) | verified |
 | [prop:ct-uv-rooted-soft](../paper/current/UV.tex#L43599) | verified |
 | [thm:seam-uv-open](../paper/current/UV.tex#L43765) | verified |
-| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | pending |
+| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | partial |
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
-| [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | pending |
+| [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | partial |
 | [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | partial |
 | [prop:uv-rigid-spectral-atom](../paper/current/UV.tex#L44513) | verified |
 | [prop:entire-bubble-remainder](../paper/current/UV.tex#L45163) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-706 of 758 labels have an individual mapping, including 536 verified, 43 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+707 of 758 labels have an individual mapping, including 541 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -315,7 +315,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:s6-zero](../paper/current/UV.tex#L8004) | verified |
 | [eq:s6-eachleg](../paper/current/UV.tex#L8035) | verified |
 | [eq:s6-massres](../paper/current/UV.tex#L8049) | verified |
-| [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | No separate equation mapping |
+| [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | verified |
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | No separate equation mapping |
 | [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | No separate equation mapping |
 | [eq:softward-anisotropic-uv](../paper/current/UV.tex#L8571) | No separate equation mapping |
@@ -329,11 +329,11 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:geom-uv-paired-schur](../paper/current/UV.tex#L9683) | verified |
 | [eq:phys-uv-relative-chord](../paper/current/UV.tex#L9732) | verified |
 | [eq:phys-uv-relative-chord-bound](../paper/current/UV.tex#L9792) | verified |
-| [eq:spec-uv-four-chord](../paper/current/UV.tex#L10057) | partial |
-| [eq:spec-uv-four-photon](../paper/current/UV.tex#L10085) | partial |
-| [eq:spec-uv-soft-variance](../paper/current/UV.tex#L10116) | partial |
+| [eq:spec-uv-four-chord](../paper/current/UV.tex#L10057) | verified |
+| [eq:spec-uv-four-photon](../paper/current/UV.tex#L10085) | verified |
+| [eq:spec-uv-soft-variance](../paper/current/UV.tex#L10116) | verified |
 | [eq:closure-uv-depth-spectrum](../paper/current/UV.tex#L10191) | No separate equation mapping |
-| [eq:uv-relative-spectral-law](../paper/current/UV.tex#L10293) | partial |
+| [eq:uv-relative-spectral-law](../paper/current/UV.tex#L10293) | verified |
 | [eq:closing-uv-temporal-mark](../paper/current/UV.tex#L10451) | verified |
 | [eq:closing-uv-optical-ward](../paper/current/UV.tex#L10603) | verified |
 | [eq:closing-uv-density-hard](../paper/current/UV.tex#L10637) | verified |

@@ -35,10 +35,10 @@ include hm hr hI
 omit [Fintype L] in
 theorem closed_zero (h : Expression H m r F) {q : L → V} {p : Probe} (hp : p.regular)
     (hi : Insertions H m p (collapsed μ F q)) : total μ F q=0 := by
-  obtain ⟨hu,_,hC⟩ := ct_loop_bounds hm (hr.comp measurable_fst)
+  obtain ⟨hu,_,hC⟩ := ct_loop_bounds (H:=H) (r:=r ∘ Prod.fst) (f:=F) hm (hr.comp measurable_fst)
     (fun x => hI x.1) (expression_jet hm h 0).base
   unfold total full
-  rw [integral_integral_swap (f:=fun s x => F (s,q) x) (uniform_joint μ hu hC q)]
+  rw [integral_integral_swap (f:=fun s x => F (s,q) x) (uniform_joint μ (F:=F) hu hC q)]
   exact (integrated_zero H hm hp hi).2
 
 theorem closed_gains (h : Expression H m r F) (hc : Complete H m μ l F) :
@@ -46,7 +46,7 @@ theorem closed_gains (h : Expression H m r F) (hc : Complete H m μ l F) :
   obtain ⟨A,hA,hx⟩ := total_mixed hm μ hr hI h (Finset.univ : Finset L).card
   have hz (i : L) :
       Cancels i (l i).price (fun z : Unit × (L → V) => total μ F z.2) := by
-    apply role_zero
+    apply role_zero (f:=total μ F) i (l i)
     · exact fun hi q hq => closed_zero hm μ hr hI h (p:=.constant) trivial ((hc i).1 hi q hq)
     intro hi q hq
     exact extend_temporal (total_cont hm μ hr hI h) i (fun y hy hn =>

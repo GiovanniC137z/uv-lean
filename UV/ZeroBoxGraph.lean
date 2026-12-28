@@ -28,7 +28,7 @@ variable {v a : ℝ} (g : GradedGaugeCutoff v) (hv : 0<v) (ha : 0<a)
   (hc : ∀ c,Vertex H m (chargeRole G L c) (F c) (f c))
   {d : ℕ → ℝ}
 
-variable {X : Type} [TopologicalSpace X] [SecondCountableTopology X]
+variable {X : Type} [TopologicalSpace X]
   [MeasurableSpace X] [BorelSpace X]
 local notation "Active" => (X × (Fin n → V)) × Chart R
 
