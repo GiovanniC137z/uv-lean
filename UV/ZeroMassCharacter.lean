@@ -51,9 +51,8 @@ theorem Massive.unit (x : E) : D.U 0 x = x := by
   have h : D.U 0 = 1 := by
     apply D.clm_law
     intro y
-    rw [D.core_action,folded]
-    simp only [damp,charM,zero_mul,Complex.ofReal_zero,Complex.exp_zero,mul_one,
-      cfc_id' ℂ _ D.base_star.isStarNormal,ContinuousLinearMap.one_apply]
+    have hz : damp 0 = (fun z : ℂ => z) := by funext z; simp [damp,charM]
+    rw [D.core_action,folded,hz,cfc_id' ℂ _ D.base_star.isStarNormal,ContinuousLinearMap.one_apply]
   rw [h,ContinuousLinearMap.one_apply]
 
 theorem Massive.product (a b : ℝ) :
@@ -62,7 +61,7 @@ theorem Massive.product (a b : ℝ) :
   unfold folded
   rw [←cfc_mul _ _ _ (damp_each _).continuousOn (damp_each _).continuousOn]
   simp_rw [damp_add]
-  rw [cfc_mul _ _ _ (damp_each _).continuousOn continuousOn_id,he]
+  rw [cfc_mul (damp (a+b)) (fun x => x) _ (damp_each _).continuousOn continuousOn_id,he]
 
 theorem Massive.translation (a b : ℝ) (x : E) :
     D.U a (D.U b x) = D.U (a+b) x := by

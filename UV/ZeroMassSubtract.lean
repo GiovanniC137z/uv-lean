@@ -28,7 +28,10 @@ theorem Massive.resolve_vector {t : ℝ} (ht : 0<t) :
   have hx : y+(q:ℂ) • x = (y+((q+t:ℝ):ℂ) • x)-(t:ℂ) • x := by
     rw [Complex.ofReal_add,add_smul,←add_assoc,add_sub_cancel_right]
   rw [vector_integrand,hx,map_sub,he,map_smul,Complex.coe_smul,smul_sub,smul_smul,
-    show (√t)⁻¹*t = √t from inv_mul_eq_iff₀ (sqrt_pos.mpr ht).ne' |>.mpr (mul_self_sqrt ht.le).symm]
+    show (√t)⁻¹*t = √t by
+      calc
+        _ = (√t)⁻¹ * (√t*√t) := by rw [mul_self_sqrt ht.le]
+        _ = √t := inv_mul_cancel_left₀ (sqrt_pos.mpr ht).ne' _]
 
 include hg
 
