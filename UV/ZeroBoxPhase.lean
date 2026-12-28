@@ -29,20 +29,20 @@ omit [MeasurableSpace Z] in
 theorem measured_cont {ν : Z → ℝ} {p : Z → Spatial} (hn : Continuous ν)
     (hp : Continuous p) (x : ThinCurrentPlane) (z : P →L[ℝ] ℂ) (y : P) :
     Continuous (fun s => g.measuredFunctional a (ν s) (p s) x z y) := by
-  have chart : Continuous (fun q : ℝ × Spatial => thinSpatialPoint q.1 q.2) := by
+  have chart : Continuous (fun s => thinSpatialPoint (ν s) (p s)) := by
     apply (PiLp.continuous_toLp 2 (fun _ : Fin 4 => ℝ)).comp
     apply continuous_pi
     intro i
     cases i using Fin.cases with
-    | zero => exact continuous_fst
-    | succ j => exact (PiLp.continuous_apply 2 _ j).comp continuous_snd
-  have wave : Continuous (fun q : ℝ × Spatial => thinPlaneWave (thinSpatialPoint q.1 q.2) x) := by
+    | zero => exact hn
+    | succ j => exact (PiLp.continuous_apply 2 _ j).comp hp
+  have hw : Continuous (fun s => thinPlaneWave (thinSpatialPoint (ν s) (p s)) x) := by
     unfold thinPlaneWave
     fun_prop
-  have hw : Continuous (fun s => thinPlaneWave (thinSpatialPoint (ν s) (p s)) x) :=
-    wave.comp (hn.prodMk hp)
   have hd : Continuous (fun s => g.theta (ν s)/ν s) := (divided_cont g hv).comp hn
-  simp only [GradedGaugeCutoff.measuredFunctional_apply,GradedGaugeCutoff.measuredMode]
+  simp only [GradedGaugeCutoff.measuredFunctional_apply]
+  change Continuous (fun s => Complex.I * (((-Complex.I*(g.theta (ν s)/ν s:ℝ)*
+    (Real.exp (-(a*‖p s‖)):ℝ)*z y) * thinPlaneWave (thinSpatialPoint (ν s) (p s)) x).re:ℂ))
   fun_prop
 
 include hv ha in
@@ -54,7 +54,8 @@ theorem endpoint_jets (e : CTEnds Z P) (hn : ∀ i,Continuous (e.frequency i))
     simp only [CTEnds.exponent,ContinuousLinearMap.sum_apply,ContinuousLinearMap.sub_apply]
     exact continuous_finset_sum _ fun i _ =>
       (measured_cont g hv (hn i) (hp i) _ _ _).sub (measured_cont g hv (hn i) (hp i) _ _ _)
-  simp only [CTEnds.phase,ct_exp_linear,map_zero,Complex.exp_zero,one_mul]
+  change ContinuousAt (fun s => ctJet us (fun y => Complex.exp (e.exponent g a s y)) 0) z
+  simp only [ct_exp_linear,map_zero,Complex.exp_zero,one_mul]
   induction us with
   | nil => exact continuousAt_const
   | cons v us ih =>

@@ -26,7 +26,7 @@ open scoped SchwartzMap
 variable {v a : ℝ} (g : GradedGaugeCutoff v) (hv : 0<v) (ha : 0<a)
   {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   (M : GradedMatterModel ι)
-  {F : Corner → ℝ → (Leg → V) → ℂ} {f : Corner → (Leg → V) → ℂ}
+  {F : Option (Fin n) → ℝ → (((E × Bool) ⊕ T) → OSFourSpace) → ℂ} {f : Option (Fin n) → (((E × Bool) ⊕ T) → OSFourSpace) → ℂ}
   (hc : ∀ c,Components M (chargeRole G L c) (F c) (f c))
   {d : ℕ → ℝ}
 

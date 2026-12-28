@@ -43,7 +43,7 @@ theorem price_all (q : E → V) (t : T → V) :
   have ht (j : T) : (∏ c : Corner, (chargeRole G L c (Sum.inr j)).price
       (momenta q t (Sum.inr j)))=1 := by simp [chargeRole,Role.price]
   rw [Finset.prod_eq_one (fun j _ => ht j),mul_one]
-  have he (j : End) : (∏ c : Corner,(chargeRole G L c (Sum.inl j)).price
+  have he (j : End) : (∏ c : Corner,(chargeRole G L (T:=T) c (Sum.inl j)).price
       (momenta q t (Sum.inl j))) =
       soft (L j.1) (G.openEnd (corner G j)) (q j.1) j.2 := by
     rw [Finset.prod_eq_single (corner G j)]

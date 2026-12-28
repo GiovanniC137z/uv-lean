@@ -17,13 +17,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   {H : RootedHopping ι} {m : ℝ} (hm : 0<m)
 local notation "Args" => S × (L → V)
 variable (μ : Measure S) [IsProbabilityMeasure μ] {r : S → ℝ}
-  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField Args ℂ}
+  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField (S × (L → OSFourSpace)) ℂ}
 
-def collapsed (μ : Measure S) (F : CTField Args ℂ) (q : L → V) :=
+def collapsed (μ : Measure S) (F : CTField (S × (L → OSFourSpace)) ℂ) (q : L → V) :=
   fun z => ∫ s,F (s,q) z ∂μ
 
 def Complete (H : RootedHopping ι) (m : ℝ) (μ : Measure S) (l : L → Role)
-    (F : CTField Args ℂ) :=
+    (F : CTField (S × (L → OSFourSpace)) ℂ) :=
   ∀ i : L,(l i=.transverse → ∀ q : L → V,q i=0 →
     Insertions H m .constant (collapsed μ F q)) ∧
     (l i=.temporal → ∀ q : L → V,point (q i)=0 → q i 0≠0 →

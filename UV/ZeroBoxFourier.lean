@@ -17,7 +17,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   {H : RootedHopping ι} {m : ℝ} (hm : 0<m)
 local notation "Args" => S × (L → V)
 variable (μ : Measure S) [IsProbabilityMeasure μ] {r : S → ℝ}
-  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField Args ℂ}
+  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField (S × (L → OSFourSpace)) ℂ}
 
 omit [Fintype L] in
 include hm hI in

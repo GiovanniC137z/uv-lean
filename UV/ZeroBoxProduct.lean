@@ -25,14 +25,14 @@ local notation "Leg" => (E × Bool) ⊕ T
 variable {Z : Type} [MeasurableSpace Z] [TopologicalSpace Z] [BorelSpace Z]
   {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   {H : RootedHopping ι} {m : ℝ} {q : Z → E → V} {t : Z → T → V}
-  {F : Corner → ℝ → (Leg → V) → ℂ} {f : Corner → (Leg → V) → ℂ} {u : Z → ℂ}
+  {F : Option (Fin n) → ℝ → (((E × Bool) ⊕ T) → OSFourSpace) → ℂ} {f : Option (Fin n) → (((E × Bool) ⊕ T) → OSFourSpace) → ℂ} {u : Z → ℂ}
 
 def charged (q : Z → E → V) (t : Z → T → V) (u : Z → ℂ)
-    (f : Corner → (Leg → V) → ℂ) (z : Z) :=
+    (f : Option (Fin n) → (((E × Bool) ⊕ T) → OSFourSpace) → ℂ) (z : Z) :=
   u z*∏ c,f c (momenta (q z) (t z))
 
 def chargedBox (q : Z → E → V) (t : Z → T → V) (u : Z → ℂ)
-    (F : Corner → ℝ → (Leg → V) → ℂ) (d : ℝ) :=
+    (F : Option (Fin n) → ℝ → (((E × Bool) ⊕ T) → OSFourSpace) → ℂ) (d : ℝ) :=
   charged q t u (fun c => F c d)
 
 theorem charged_estimates (hm : 0<m) (hq : Continuous q) (ht : Continuous t)

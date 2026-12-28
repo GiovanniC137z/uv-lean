@@ -2997,3 +2997,4 @@ import UV.ZeroBoxThermodynamic
 import UV.ZeroCollarBracket
 import UV.ZeroCollarDeficit
 import UV.ZeroCollarProxy
+import UV.ZeroCollarScale

@@ -62,7 +62,9 @@ theorem contact_cont [FirstCountableTopology Z] (H : RootedHopping ι)
     (hx : Continuous x) (_hm : Measurable x) (v : P) (vs : List P) :
     Continuous (fun s => ctJet (v::vs) (w.W H s (x s)) 0) := by
   cases w with
-  | temporal => exact continuous_const
+  | temporal =>
+    simp only [CTRootedVertex.W,ctJet_const]
+    exact continuous_const
   | straight w a ha =>
     have he (s : Z) :
         (CTRootedVertex.straight w a ha).W H s (x s) =

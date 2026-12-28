@@ -19,9 +19,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   {H : RootedHopping ι} {m : ℝ} (hm : 0<m)
 local notation "Args" => S × (L → V)
 variable (μ : Measure S) [IsProbabilityMeasure μ] {r : S → ℝ}
-  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField Args ℂ}
+  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField (S × (L → OSFourSpace)) ℂ}
 
-inductive Expression (H : RootedHopping ι) (m : ℝ) (r : S → ℝ) : CTField Args ℂ → Prop
+inductive Expression (H : RootedHopping ι) (m : ℝ) (r : S → ℝ) : CTField (S × (L → OSFourSpace)) ℂ → Prop
   | word (w : RootedClosedWord Args) (hw : LoopAffine step w) :
       Expression H m r (ctLoop H m (r ∘ Prod.fst) w)
   | zero : Expression H m r (fun _ _ => 0)

@@ -19,11 +19,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   {H : RootedHopping ι} {m : ℝ} (hm : 0<m)
 local notation "Args" => S × (L → V)
 variable (μ : Measure S) [IsProbabilityMeasure μ] {r : S → ℝ}
-  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField Args ℂ}
+  (hr : Measurable r) (hI : ∀ s,|r s|≤1) {F : CTField (S × (L → OSFourSpace)) ℂ}
 
-def total (F : CTField Args ℂ) (q : L → V) := ∫ s,full F (s,q) ∂μ
+def total (F : CTField (S × (L → OSFourSpace)) ℂ) (q : L → V) := ∫ s,full F (s,q) ∂μ
 
-def imageSum (F : CTField Args ℂ) (d : ℝ) (q : L → V) :=
+def imageSum (F : CTField (S × (L → OSFourSpace)) ℂ) (d : ℝ) (q : L → V) :=
   ∫ s,boxIntegral d (F (s,q)) ∂μ
 
 omit [DecidableEq L] [Fintype L] in

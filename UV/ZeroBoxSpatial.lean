@@ -84,7 +84,7 @@ theorem spatial_cancellation (hr : |r|≤1) (i : Fin 3) (w : Cycle) :
     exact hd.unique hh
   rw [h]
   refine ⟨(hB ()).joint,?_⟩
-  rw [integral_prod_symm _ (hB ()).joint]
+  apply (show (∫ z,b () z)=∫ p,freq (b ()) p from integral_prod_symm _ (hB ()).joint).trans
   exact slope_zero (hA ()).sampled.1 (hB ()).sampled.1 (hB ()).sampled.2
     ((hA ()).continuous_slope (hB ()) i (he ()))
 
