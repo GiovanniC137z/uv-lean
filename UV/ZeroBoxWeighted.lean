@@ -52,7 +52,7 @@ theorem shifted_jet (f : 𝓢(Spatial,Mat)) (n : ℕ) :
     (f.smooth (n:ℕ∞)).continuous_iteratedFDeriv').norm.measurable.comp
     ((floor_meas d).add_const s)
   have ht := hi.mono' hm.aestronglyMeasurable
-    (ae_of_all _ fun p => by rw [Real.norm_of_nonneg (norm_nonneg _)]; exact hx p)
+    (ae_of_all _ fun p => by simp only [Function.comp_apply,Real.norm_eq_abs,abs_norm]; exact hx p)
   refine ⟨ht,(integral_mono ht hi hx).trans_eq ?_⟩
   simp only [integral_const_mul,integral_add_right_eq_self gradedSamplingWeight]
 

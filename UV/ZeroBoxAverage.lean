@@ -37,7 +37,7 @@ theorem Sampled.add (h : Sampled A f) (k : Sampled B g) :
       (∫ p,‖f p+g p‖)≤A+B := by
     apply (integral_mono (hf.add hg).norm (hf.norm.add hg.norm)
       (fun x => norm_add_le _ _)).trans
-    rw [integral_add hf.norm hg.norm]
+    simp only [Pi.add_apply,integral_add hf.norm hg.norm]
     exact add_le_add ha hb
   refine ⟨h.meas.add k.meas,h.int.add k.int,bound h.int k.int h.cost k.cost,?_⟩
   intro d hd hd' a
@@ -75,7 +75,7 @@ theorem Sampled.average :
   rw [← (tile_series hd h.int).tsum_eq]
   apply tsum_congr
   intro k
-  exact integral_congr_ae (ae_of_all _ fun y => by rw [add_comm])
+  exact integral_congr_ae (ae_of_all _ fun y => congrArg f (add_comm _ _))
 
 theorem Sampled.error (ht : ∀ y ∈ tile d,‖sumAt d f 0-sumAt d f y‖≤B) :
     ‖sumAt d f 0 - ∫ x,f x‖ ≤ B := by
@@ -86,6 +86,7 @@ theorem Sampled.error (ht : ∀ y ∈ tile d,‖sumAt d f 0-sumAt d f y‖≤B) 
   have hn := norm_integral_le_of_norm_le_const hh
   rw [integral_sub (integrable_const _) hi,integral_const,(h.average hd hd').2,tile_real hd,
     ←smul_sub,norm_smul,Real.norm_of_nonneg (by positivity)] at hn
-  exact le_of_mul_le_mul_left hn (by positivity)
+  rw [mul_comm B] at hn
+  exact le_of_mul_le_mul_left hn (show 0<d^3 by positivity)
 
 end UV.BoxLimit

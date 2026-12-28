@@ -30,7 +30,8 @@ theorem packetLine_cont {z : ℕ → G.Free R} {y : G.Free R} (hy : Tendsto z at
     (h : ∀ i,point (G.liftFlow R y i)≠0) :
     Tendsto (fun i => packetLine G R g L (z i) (a:=a)) atTop
       (𝓝 (packetLine G R g L y (a:=a))) :=
-  photon_cont G R g L hv (((injection_cont G).tendsto _).comp hy.fst) hy.snd
+  photon_cont G R g L hv (((injection_cont G).tendsto _).comp ((continuous_fst.tendsto y).comp hy))
+    ((continuous_snd.tendsto y).comp hy)
     (fun e => h (Sum.inl e))
 
 include hv ha D in

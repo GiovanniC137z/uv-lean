@@ -20,6 +20,7 @@ variable {J : Type} [Fintype J]
 def readCell (d : ℝ) (x : G.PacketSpace R J) : G.PacketSpace R J :=
   (sample d ∘ x.1,cell G R d x.2)
 
+omit [Fintype E] [DecidableEq E] [Fintype J] in
 theorem read_meas (d : ℝ) : Measurable (readCell G R (J:=J) d) :=
   (measurable_pi_lambda _ (fun i => (sample_meas d).comp
     ((measurable_pi_apply i).comp measurable_fst))).prodMk
@@ -38,6 +39,7 @@ def packetMeasure (J : Type) [Fintype J] (d : ℝ) : Measure (Indices G R J) :=
 def emitPacket (d : ℝ) (x : Indices G R J) : G.PacketSpace R J :=
   (emit d ∘ x.1,emit d ∘ x.2.1,emit d ∘ x.2.2)
 
+omit [Fintype E] [DecidableEq E] [Fintype J] in
 theorem emit_packet_meas (d : ℝ) : Measurable (emitPacket G R (J:=J) d) :=
   (measurable_pi_lambda _ (fun i => (emit_meas d).comp
     ((measurable_pi_apply i).comp measurable_fst))).prodMk
@@ -48,11 +50,15 @@ theorem emit_packet_meas (d : ℝ) : Measurable (emitPacket G R (J:=J) d) :=
 
 theorem packet_sum {d : ℝ} (hd : 0<d) {F : G.PacketSpace R J → ℂ} (hF : Measurable F) :
     (∫ z,F (emitPacket G R d z) ∂packetMeasure G R J d) = ∫ z,F (readCell G R d z) := by
+  classical
+  haveI : SFinite ((volume : Measure G.Transfers).prod (volume : Measure (Chart R))) :=
+    Measure.prod.instSFinite
+  have hm : Measurable (fun z => F (emitPacket G R d z)) := hF.comp (emit_packet_meas G R d)
   let h := (independent_ticks (I:=J) hd).prod ((independent_ticks (I:=↥G.marked) hd).prod
     (independent_ticks (I:=R.Chord) hd))
   unfold packetMeasure
   rw [←h.map_eq,integral_map h.aemeasurable
-    (hF.comp (emit_packet_meas G R d)).aestronglyMeasurable]
+    hm.aestronglyMeasurable]
   rfl
 
 end UV.BoxLimit

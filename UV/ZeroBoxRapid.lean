@@ -47,7 +47,7 @@ theorem cell_envelope (ψ : 𝓢(G.Transfers × (J → V),ℂ)) :
   change C * (1 + ‖sample d ∘ y‖) ^ (-(N:ℝ)) ≤ C*5^N * (1+‖y‖)^(-(N:ℝ))
   rw [Real.rpow_neg (by positivity),Real.rpow_neg (by positivity),
     Real.rpow_natCast,Real.rpow_natCast,←div_eq_mul_inv,←div_eq_mul_inv,
-    div_le_div_iff₀ (by positivity) (by positivity),mul_assoc,←mul_pow]
+    div_le_div_iff₀ (by positivity) (by positivity),mul_assoc C,←mul_pow (5:ℝ)]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) ht _) hC
 
 end UV.BoxLimit

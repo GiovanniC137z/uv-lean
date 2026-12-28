@@ -23,16 +23,16 @@ theorem along_wilson (w : RootWilsonRoute Q) (f : 𝓢(Spatial,Mat))
   let μ := twoBandPathFractions w.order
   let y := fun z : Fin w.order → ℝ => w.base s+∑ j,z j • w.photon j s
   have hy : Continuous y := by unfold y; fun_prop
-  let V := Fin.cons v w.direction
+  let dirs : Fin (w.order+1) → UnitVector Spatial := Fin.cons v w.direction
   let F := fun b : ℝ => fun z => jet f w.direction (x+b • v.val+y z)
-  let D := fun b : ℝ => fun z => jet f V (x+b • v.val+y z)
+  let D := fun b : ℝ => fun z => jet f dirs (x+b • v.val+y z)
   have hm b : Continuous (F b) := (jet_cont _ _).comp (continuous_const.add hy)
   have hd b : Continuous (D b) := (jet_cont _ _).comp (continuous_const.add hy)
   have hi : Integrable (F t) μ :=
     (integrable_const (SchwartzMap.seminorm ℝ 0 w.order f)).mono'
       (hm t).aestronglyMeasurable (ae_of_all _ fun _ => jet_bound _ _ _)
   have hw (z) (b) : HasDerivAt (fun a => F a z) (D b z) b := by
-    simpa only [F,D,V,add_right_comm x (y z)] using jet_step f w.direction v (x+y z) b
+    simpa only [F,D,dirs,add_right_comm x (y z)] using jet_step f w.direction v (x+y z) b
   rw [more_eq]
   exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F:=F) (F':=D) (μ:=μ)
     (x₀:=t) (bound:=fun _ => SchwartzMap.seminorm ℝ 0 (w.order+1) f) zero_lt_one
