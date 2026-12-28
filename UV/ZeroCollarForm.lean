@@ -20,6 +20,7 @@ def cross (x : ℝ) (u g v h : ℝ → ℝ) (r : ℝ) :=
 def quad (x : ℝ) (u g : ℝ → ℝ) (r : ℝ) := g r^2+wall x r*u r^2
 
 theorem diag_cross (x : ℝ) (v h : ℝ → ℝ) : cross x v h v h=quad x v h := by
+  funext r
   simp only [cross,quad,pow_two]
 
 theorem radial_inner {u v : ℝ → ℝ} {f g : RealRadialL2}

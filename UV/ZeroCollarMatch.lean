@@ -1,5 +1,4 @@
 import UV.ZeroCollarModes
-import
 
 /-! Finite rank inequalities imply a heat-sum bound by matching from the largest cost down. This avoids choosing or sorting a global enumeration of a Hilbert basis. -/
 

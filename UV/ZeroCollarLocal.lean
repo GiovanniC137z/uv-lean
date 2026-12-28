@@ -50,7 +50,7 @@ theorem local_inner (ha : 0≤a) (hab : a<b) (hb : b≤1) (j k : ℕ) :
   split
   · subst k
     simpa only [sq] using (sine_norm hab j).1
-  exact sine_orthogonal hab ‹_›
+  exact sine_orthogonal hab (by assumption)
 
 theorem local_disjoint {c d : ℝ} (h : b≤c ∨ d≤a) (j k : ℕ) :
     ⟪localMode a b j,localMode c d k⟫_ℝ=0 := by
