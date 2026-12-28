@@ -28,7 +28,10 @@ theorem above_budget (hn : 0<n) (w V : ℝ) : w<price n V (budget n w V) := by
     exact Nat.lt_floor_add_one _
   have hs := pow_lt_pow_left₀ h (sqrt_nonneg _) (by decide : (2:ℕ)≠0)
   unfold price
-  linarith [Real.le_sq_sqrt (w-V)]
+  by_cases h₀ : 0≤w-V
+  · rw [Real.sq_sqrt h₀] at hs
+    linarith
+  linarith [sq_nonneg (π*n*(budget n w V:ℝ))]
 
 theorem below_budget (hn : 0<n) {V : ℝ} {k : ℕ} (hk : k+1<budget n w V) :
     price n V (k+1)≤w := by
@@ -60,7 +63,9 @@ theorem counting (B : Tower x) (hx : 0≤x) (hn : 0<n) : Ranks B.rate (right_cos
   let p : Nodes k ↪ Fin n × ℕ := ⟨fun a => (a.1,a.2.val),by
     rintro ⟨i,j⟩ ⟨l,m⟩ he
     obtain ⟨e,h'⟩ := Prod.mk.inj he
+    change i=l at e
     subst l
+    change j.val=m.val at h'
     rw [Fin.ext h']⟩
   refine ⟨Finset.univ.map p,by simpa only [Finset.card_map,Finset.card_univ] using h,?_⟩
   intro a ha

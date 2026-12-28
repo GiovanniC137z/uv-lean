@@ -103,7 +103,7 @@ theorem sine_orthogonal (h : a<b) {j k : ℕ} (hk : j≠k) :
     change waveNumber a b i^2<waveNumber a b l^2
     unfold waveNumber
     exact pow_lt_pow_left₀ (div_lt_div_of_pos_right (mul_lt_mul_of_pos_right
-      (add_lt_add_left (Nat.cast_lt.mpr hil) 1) pi_pos) hp) (by positivity) (by decide)
+      (show (i:ℝ)+1<(l:ℝ)+1 by gcongr) pi_pos) hp) (by positivity) (by decide : (2:ℕ)≠0)
   exact (mul_eq_mul_right_iff.mp he).resolve_left (hm.injective.ne hk)
 
 end UV.QuarticTrace

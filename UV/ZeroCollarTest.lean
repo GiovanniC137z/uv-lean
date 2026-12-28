@@ -57,8 +57,8 @@ theorem test_lower (hx : 0≤x) (hy : x≤y) {E : ℝ} (W : Solution y E f) (hf 
     rw [radial_inner W.rep W.rep,real_inner_self_eq_norm_sq,hf,one_pow]
   conv_lhs => rhs;rw [←mul_one (y-x),←hu]
   rw [←intervalIntegral.integral_const_mul,
-    ←intervalIntegral.integral_add hi.integrable (((W.cont.pow 2).intervalIntegrable 0 1).const_mul _),
-    ←W.own hf]
+    ←intervalIntegral.integral_add hi.integrable (((W.cont.pow 2).intervalIntegrable 0 1).const_mul _)]
+  apply le_trans _ (W.own hf).le
   apply intervalIntegral.integral_mono_on_of_le_Ioo zero_le_one
     (hi.integrable.add (((W.cont.pow 2).intervalIntegrable 0 1).const_mul _)) W.quad_integrable
   intro r hr
