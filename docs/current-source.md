@@ -42,7 +42,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:uv-normal-word](../paper/current/UV.tex#L6612) | verified |
 | [cor:rough-curvature-uv](../paper/current/UV.tex#L6750) | disproved |
 | [prop:quartic-holonomy-uv](../paper/current/UV.tex#L6961) | verified |
-| [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | verified |
+| [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | verified |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | verified |
@@ -184,7 +184,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:ct-uv-gauged-graphs](../paper/current/UV.tex#L43440) | verified |
 | [prop:ct-uv-rooted-soft](../paper/current/UV.tex#L43599) | verified |
 | [thm:seam-uv-open](../paper/current/UV.tex#L43765) | verified |
-| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | verified |
+| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | partial |
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
 | [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | partial |
