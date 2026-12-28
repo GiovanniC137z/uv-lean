@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 160 proved named results, 25 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 161 proved named results, 24 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -509,7 +509,30 @@ For the [matched weak-charge expansion](../paper/current/UV.tex#L9503), the [cho
 
 #### Optical logarithm
 
-For the [optical logarithm](../paper/current/UV.tex#L28355), the [phase and response estimates](../UV/ParityFinish.lean) establish the logarithmic obstruction from the displayed spectral and heat formulas, including the rank factor and the zero-test exception. A general matrix determinant still needs the boundary-value, Poisson representation and differentiation arguments that identify those formulas with its actual response.
+The [optical logarithm proposition](../paper/current/UV.tex#L28355-L28446) gives an obstruction. Suppose one analytic matrix covariance generates both the open particles and the parity-even determinant, with minimal coupling on the same sector plane. A normalized rank-$r$ signed mass pole contributes $r$ orthogonal charge-one pair channels. If the inclusive physical cut contains them above threshold, is nonnegative elsewhere and has the same almost-everywhere nonzero shell readout, the bare transverse response diverges. A single such charged particle is enough. The inclusivity condition has to be checked for a proposed completion.
+
+**From the matrix to the phase.** The [trace logarithm](../UV/ParityAnalyticTrace.lean) counts eigenvalues with algebraic multiplicity, even when roots merge. Its local analytic branches use the nonvanishing determinant and the strict matrix sign. With the [fourth-quadrant root](../UV/ParityAnalyticBranch.lean) $z=-i\sqrt{x}$, the two traces are adjoints on $x>0$. The imaginary part of their half-sum $\Psi$ is bounded in the upper half-plane. The proof [maps a disc to a half-plane](../UV/ParityAnalyticLine.lean), takes a common subsequence of horizontal primitives and uses differentiability almost everywhere of the Lipschitz limit to get [vertical limits](../UV/ParityAnalyticFatou.lean). The resulting [phase](../UV/ParityAnalyticSpectral.lean) $b(v)=-2\operatorname{Im}\Psi(-v+i0)/\pi$ vanishes on $v<0$ and has $|b|\le N$. The Poisson formula and analytic uniqueness give the [anchored identity](../UV/ParityAnalyticDispersion.lean)
+
+$$
+\Psi(x)-\Psi(a)=\frac12\int_0^\infty b(v)
+  \left(\frac1{x+v}-\frac1{a+v}\right)\,dv,\qquad a>0.
+$$
+
+This fixes the additive real constant. The difference is absolutely integrable. No common eigenbasis of the flavor matrices is needed.
+
+**Differentiating the determinant.** The [spectral calculation](../UV/ParityAnalyticFiniteSpectrum.lean) gives the signed heat representation on finite Hermitian sections with nonzero eigenvalues. On every compact positive heat interval the [mixed derivative](../UV/ParityAnalyticDiracSource.lean) of the integrated, zero-background-relative trace has an exact sum over Fourier pairs $k,k+Q$. The [operator calculation](../UV/ParityAnalyticHessian.lean) differentiates the minimally gauged square itself. It produces both the ordered pair and the direct contact. The latter has both orders of the two connection matrices. For a unit vector $u$ transverse to $Q$, the separated spin trace is $4((2u\cdot k)^2+|Q|^2)$. Each pair coefficient [stabilizes as soon as both modes are present](../UV/ParityAnalyticSection.lean).
+
+The [momentum integration](../UV/ParityAnalyticCoefficient.lean) is absolute at each $t>0$. With $X=|Q|^2>0$, its trace is $16\pi^2X\int_0^1h e^{-thX}\,ds$ where $h=s(1-s)$. Dividing by $2(2\pi)^4 X$ and restoring $\int b(v)e^{-tv}\,dv$ yields the [bare coefficient](../UV/ParityAnalyticDeterminant.lean) integrated from $\epsilon$ to infinity. Only a difference of responses at two transfers has been continued through the common endpoint. Its [upper-rim limit](../UV/ParityAnalyticOptical.lean) gives the physical density $\int_0^1 h b(hS)\,ds/(2\pi^2)$ before the common shell norm squared. No finite value is assigned to either bare response.
+
+**What the lower bound says.** The [sharp shell average](../UV/ParityAnalyticSharpAverage.lean) has a uniform error for arbitrary positive lower endpoints. The [rank bound](../UV/ParityAnalyticSharpLower.lean) forces $\int_{v_*}^R b(v)\,dv/v\ge r\log(R/v_*)-O(1)$. The [source theorem](../UV/ParityAnalyticObstruction.lean) gives
+
+$$
+\Pi_X(\epsilon)\ \ge\ \frac{r}{12\pi^2}\log\frac{1}{4m^2\epsilon}-C,
+\qquad
+|\Pi_X(\epsilon)|\ \le\ \frac{N}{2\pi^2}\log\frac1\epsilon+|\Pi_X(1)|
+$$
+
+for all sufficiently small positive $\epsilon$. The lower coefficient is a bound, with no assertion of an exact asymptotic slope. At a fixed spacelike readout the response is multiplied by its squared norm. A zero there gives zero. This is a perturbative determinant result for the specified common covariance, and leaves the status of other interaction laws open.
 
 #### Zero modes of the normal transfer
 
@@ -571,7 +594,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 536 verified displays, 205 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 540 verified displays, 201 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
