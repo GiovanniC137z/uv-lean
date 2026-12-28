@@ -1,286 +1,447 @@
-import UV.MagneticRateBands
-import UV.MagneticRateBudget
-import UV.MagneticRateComparison
-import UV.MagneticRateCorrection
-import UV.MagneticRateFree
-import UV.MagneticRateGenerator
-import UV.MagneticRateHeat
-import UV.MagneticRateIdentification
-import UV.MagneticRateLandau
-import UV.MagneticRateMild
-import UV.MagneticRateMoments
-import UV.MagneticRatePhysical
-import UV.MagneticRatePreparation
-import UV.MagneticRateRadial
-import UV.MagneticRateResponse
-import UV.MagneticRateRows
-import UV.MagneticRateState
-import UV.MagneticRateSum
-import UV.MagneticRateTail
-import UV.MagneticRateTrace
-import UV.MagneticRateUnique
-import UV.PairDiracAllOrders
-import UV.PairDiracAssembly
-import UV.PairDiracBasepoint
-import UV.PairDiracCancel
-import UV.PairDiracCarrier
-import UV.PairDiracChords
-import UV.PairDiracCirculation
-import UV.PairDiracClosed
-import UV.PairDiracCoefficients
-import UV.PairDiracComplete
-import UV.PairDiracComposition
-import UV.PairDiracConservation
-import UV.PairDiracContourHeat
-import UV.PairDiracData
-import UV.PairDiracDecay
-import UV.PairDiracDeletion
-import UV.PairDiracDiagonalize
-import UV.PairDiracDifferentiate
-import UV.PairDiracDominator
-import UV.PairDiracDuration
-import UV.PairDiracEstimate
-import UV.PairDiracExponential
-import UV.PairDiracExtensional
-import UV.PairDiracExternal
-import UV.PairDiracExtract
-import UV.PairDiracFiber
-import UV.PairDiracFullGraph
-import UV.PairDiracGaussian
-import UV.PairDiracGraph
-import UV.PairDiracGrid
-import UV.PairDiracIdentification
-import UV.PairDiracJacobian
-import UV.PairDiracKinetic
-import UV.PairDiracLineWeight
-import UV.PairDiracLogDet
-import UV.PairDiracMajorant
-import UV.PairDiracMatrixElements
-import UV.PairDiracMaxwell
-import UV.PairDiracModes
-import UV.PairDiracMultilinear
-import UV.PairDiracNormalized
-import UV.PairDiracOpenBoundary
-import UV.PairDiracOpenChain
-import UV.PairDiracOpenContour
-import UV.PairDiracOpenCost
-import UV.PairDiracOpenSource
-import UV.PairDiracOpenSymbol
-import UV.PairDiracOperator
-import UV.PairDiracOrders
-import UV.PairDiracPacket
-import UV.PairDiracPackets
-import UV.PairDiracPhysical
-import UV.PairDiracPolarDerivative
-import UV.PairDiracPolarize
-import UV.PairDiracPole
-import UV.PairDiracPrescription
-import UV.PairDiracProduct
-import UV.PairDiracRectangle
-import UV.PairDiracRegular
-import UV.PairDiracResponse
-import UV.PairDiracRight
-import UV.PairDiracRim
-import UV.PairDiracRoute
-import UV.PairDiracScalar
-import UV.PairDiracScale
-import UV.PairDiracSections
-import UV.PairDiracSector
-import UV.PairDiracSew
-import UV.PairDiracSoft
-import UV.PairDiracSource
-import UV.PairDiracSpectral
-import UV.PairDiracSpectrum
-import UV.PairDiracStrip
-import UV.PairDiracSubtract
-import UV.PairDiracSymbol
-import UV.PairDiracTadpole
-import UV.PairDiracTelescoping
-import UV.PairDiracTemperature
-import UV.PairDiracTests
-import UV.PairDiracTranslate
-import UV.PairDiracTransverse
-import UV.PairDiracTwoPoint
-import UV.PairDiracUniform
-import UV.PairDiracVary
-import UV.PairDiracWalls
-import UV.PairDiracWard
-import UV.PairDiracWords
-import UV.ParityAnalyticAnchor
-import UV.ParityAnalyticAverage
-import UV.ParityAnalyticBand
-import UV.ParityAnalyticBranch
-import UV.ParityAnalyticCayley
-import UV.ParityAnalyticCircle
-import UV.ParityAnalyticClifford
-import UV.ParityAnalyticCoefficient
-import UV.ParityAnalyticCompact
-import UV.ParityAnalyticContrast
-import UV.ParityAnalyticCurrent
-import UV.ParityAnalyticDeterminant
-import UV.ParityAnalyticDilation
-import UV.ParityAnalyticDiracSource
-import UV.ParityAnalyticDispersion
-import UV.ParityAnalyticDuhamel
-import UV.ParityAnalyticFatou
-import UV.ParityAnalyticFiniteSpectrum
-import UV.ParityAnalyticFlatten
-import UV.ParityAnalyticFourSpin
-import UV.ParityAnalyticGaussian
-import UV.ParityAnalyticHeatFunctional
-import UV.ParityAnalyticHessian
-import UV.ParityAnalyticImaginary
-import UV.ParityAnalyticIntegrate
-import UV.ParityAnalyticIntegrated
-import UV.ParityAnalyticIntervals
-import UV.ParityAnalyticJump
-import UV.ParityAnalyticLine
-import UV.ParityAnalyticLocalLog
-import UV.ParityAnalyticObstruction
-import UV.ParityAnalyticOptical
-import UV.ParityAnalyticPairs
-import UV.ParityAnalyticPanel
-import UV.ParityAnalyticPlane
-import UV.ParityAnalyticPoisson
-import UV.ParityAnalyticPrimitive
-import UV.ParityAnalyticRescale
-import UV.ParityAnalyticRigidity
-import UV.ParityAnalyticRim
-import UV.ParityAnalyticSection
-import UV.ParityAnalyticSharp
-import UV.ParityAnalyticSharpAverage
-import UV.ParityAnalyticSharpLower
-import UV.ParityAnalyticShield
-import UV.ParityAnalyticSpectral
-import UV.ParityAnalyticTrace
-import UV.ParityAnalyticTransform
-import UV.ParityAnalyticWeight
-import UV.ParityAnalyticWindow
-import UV.ZeroBoxDerivedAssembly
-import UV.ZeroBoxDerivedAverage
-import UV.ZeroBoxDerivedBlocks
-import UV.ZeroBoxDerivedComponent
-import UV.ZeroBoxDerivedContact
-import UV.ZeroBoxDerivedCoordinates
-import UV.ZeroBoxDerivedCube
-import UV.ZeroBoxDerivedDouble
-import UV.ZeroBoxDerivedElementary
-import UV.ZeroBoxDerivedEndpoints
-import UV.ZeroBoxDerivedEstimate
-import UV.ZeroBoxDerivedFreeze
-import UV.ZeroBoxDerivedImages
-import UV.ZeroBoxDerivedIncidence
-import UV.ZeroBoxDerivedInsertion
-import UV.ZeroBoxDerivedIntegral
-import UV.ZeroBoxDerivedIntertwine
-import UV.ZeroBoxDerivedJacobi
-import UV.ZeroBoxDerivedJets
-import UV.ZeroBoxDerivedLinear
-import UV.ZeroBoxDerivedMeasure
-import UV.ZeroBoxDerivedMonomials
-import UV.ZeroBoxDerivedNormalization
-import UV.ZeroBoxDerivedOrder
-import UV.ZeroBoxDerivedPencil
-import UV.ZeroBoxDerivedRestriction
-import UV.ZeroBoxDerivedRoute
-import UV.ZeroBoxDerivedSeries
-import UV.ZeroBoxDerivedShift
-import UV.ZeroBoxDerivedSupport
-import UV.ZeroBoxDerivedTrace
-import UV.ZeroBoxDerivedTravel
-import UV.ZeroKuboAccretive
-import UV.ZeroKuboAnchored
-import UV.ZeroKuboAngular
-import UV.ZeroKuboAverageLink
-import UV.ZeroKuboBackground
-import UV.ZeroKuboBudget
-import UV.ZeroKuboCell
-import UV.ZeroKuboCentral
-import UV.ZeroKuboChart
-import UV.ZeroKuboClosure
-import UV.ZeroKuboComparison
-import UV.ZeroKuboContinuity
-import UV.ZeroKuboCouple
-import UV.ZeroKuboCovariance
-import UV.ZeroKuboCurvature
-import UV.ZeroKuboCylinder
-import UV.ZeroKuboDensity
-import UV.ZeroKuboDiagonal
-import UV.ZeroKuboDistanceBudget
-import UV.ZeroKuboExponential
-import UV.ZeroKuboFieldPrice
-import UV.ZeroKuboFiniteProof
-import UV.ZeroKuboFourierLimit
-import UV.ZeroKuboFull
-import UV.ZeroKuboHaar
-import UV.ZeroKuboIdentity
-import UV.ZeroKuboImages
-import UV.ZeroKuboInfinite
-import UV.ZeroKuboInverse
-import UV.ZeroKuboIsonormal
-import UV.ZeroKuboLaplacian
-import UV.ZeroKuboLedger
-import UV.ZeroKuboLine
-import UV.ZeroKuboLineNorm
-import UV.ZeroKuboLinear
-import UV.ZeroKuboLink
-import UV.ZeroKuboLinkSeries
-import UV.ZeroKuboLocal
-import UV.ZeroKuboLocalized
-import UV.ZeroKuboLogBound
-import UV.ZeroKuboMarginal
-import UV.ZeroKuboMarkCost
-import UV.ZeroKuboMesh
-import UV.ZeroKuboMetric
-import UV.ZeroKuboMoments
-import UV.ZeroKuboMonochromatic
-import UV.ZeroKuboMoves
-import UV.ZeroKuboNormal
-import UV.ZeroKuboObserve
-import UV.ZeroKuboPacking
-import UV.ZeroKuboPartition
-import UV.ZeroKuboPeriod
-import UV.ZeroKuboPerturb
-import UV.ZeroKuboPhase
-import UV.ZeroKuboPhaseSum
-import UV.ZeroKuboPhysicalModes
-import UV.ZeroKuboPhysicalRates
-import UV.ZeroKuboPointwise
-import UV.ZeroKuboPositions
-import UV.ZeroKuboPrepare
-import UV.ZeroKuboPrimitive
-import UV.ZeroKuboPrimitiveGauge
-import UV.ZeroKuboProbe
-import UV.ZeroKuboProduct
-import UV.ZeroKuboQuadrature
-import UV.ZeroKuboRadial
-import UV.ZeroKuboRates
-import UV.ZeroKuboRecover
-import UV.ZeroKuboRegularity
-import UV.ZeroKuboRemove
-import UV.ZeroKuboRestrict
-import UV.ZeroKuboRooted
-import UV.ZeroKuboSampleKernel
-import UV.ZeroKuboSandwich
-import UV.ZeroKuboSandwiched
-import UV.ZeroKuboSchur
-import UV.ZeroKuboSegment
-import UV.ZeroKuboSensor
-import UV.ZeroKuboSeries
-import UV.ZeroKuboSideband
-import UV.ZeroKuboSlice
-import UV.ZeroKuboSpinMass
-import UV.ZeroKuboSpread
-import UV.ZeroKuboStandard
-import UV.ZeroKuboStepDet
-import UV.ZeroKuboStepOperator
-import UV.ZeroKuboSusceptibility
-import UV.ZeroKuboTilt
-import UV.ZeroKuboTiltedTest
-import UV.ZeroKuboTorus
-import UV.ZeroKuboTranslate
-import UV.ZeroKuboTwist
-import UV.ZeroKuboUnwrap
-import UV.ZeroKuboVariations
-import UV.ZeroKuboWeighted
-import UV.ZeroKuboWound
+import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Group.Integral
+
+/-! The carrier-time white noise has a complete orthonormal system with continuous representatives. This makes each projected Coulomb potential a genuine continuous input of the slab determinant. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open TopologicalSpace InnerProductSpace
+abbrev Signal := Lp ℝ 2 (volume : Measure ℝ)
+
+def regular : Submodule ℝ Signal where
+  carrier := {h | ∃ f : ℝ → ℝ, Continuous f ∧ f =ᵐ[volume] h}
+  zero_mem' := ⟨0,continuous_zero,(Lp.coeFn_zero ℝ 2 volume).symm⟩
+  add_mem' := by
+    rintro x y ⟨f,hf,ef⟩ ⟨g,hg,eg⟩
+    refine ⟨f+g,hf.add hg,?_⟩
+    exact (ef.add eg).trans (Lp.coeFn_add x y).symm
+  smul_mem' := by
+    rintro c x ⟨f,hf,ef⟩
+    refine ⟨fun t => c*f t,continuous_const.mul hf,?_⟩
+    filter_upwards [Lp.coeFn_smul c x,ef] with t h ht
+    simp [h,ht]
+
+theorem regular_dense : Dense (regular:Set Signal) := by
+  apply (Lp.boundedContinuousFunction_dense ℝ (volume : Measure ℝ)
+    (p:=2) (by norm_num)).mono
+  intro x hx
+  obtain ⟨f,hf⟩ := Lp.mem_boundedContinuousFunction_iff.mp hx
+  have h := (f.toContinuousMap.coeFn_toAEEqFun volume).symm
+  rw [hf] at h
+  exact ⟨f,f.continuous,h⟩
+
+open scoped ENNReal
+local instance : Fact ((2:ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
+
+def seq (j : ℕ) : Signal := (denseSeq regular j).val
+theorem seq_dense : DenseRange seq := by
+  have h : DenseRange (fun x : regular => (x.val : Signal)) := by
+    exact regular_dense.mono (by intro x hx; exact ⟨⟨x,hx⟩,rfl⟩)
+  exact h.comp (denseRange_denseSeq _) continuous_subtype_val
+
+def steps := gramSchmidtNormed ℝ seq
+abbrev Tone := {j : ℕ // steps j≠0}
+
+theorem step_span : Submodule.span ℝ (range steps) = Submodule.span ℝ (range seq) :=
+  (span_gramSchmidtNormed_range (𝕜:=ℝ) seq).trans (span_gramSchmidt ℝ seq)
+
+theorem steps_regular (j : ℕ) : steps j ∈ regular := by
+  have h : Submodule.span ℝ (range steps) ≤ regular := by
+    rw [step_span]
+    exact Submodule.span_le.mpr (by rintro _ ⟨i,rfl⟩; exact (denseSeq regular i).property)
+  exact h (Submodule.subset_span (mem_range_self j))
+
+def tone (j : Tone) := steps j.val
+theorem tone_orthogonal : Orthonormal ℝ tone :=
+  gramSchmidtNormed_orthonormal' (𝕜:=ℝ) seq
+
+theorem tone_complete :
+    ⊤ ≤ (Submodule.span ℝ (range tone)).topologicalClosure := by
+  have h : Submodule.span ℝ (range seq) ≤ Submodule.span ℝ (range tone) := by
+    rw [← step_span]
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨j,rfl⟩
+    by_cases hj : steps j=0
+    · rw [hj]; exact Submodule.zero_mem _
+    exact Submodule.subset_span ⟨⟨j,hj⟩,rfl⟩
+  intro x _
+  exact closure_mono (show range seq ⊆ (Submodule.span ℝ (range tone) : Set Signal) from
+    fun _ hx => h (Submodule.subset_span hx)) (seq_dense x)
+
+def clockBasis : HilbertBasis Tone ℝ Signal :=
+  HilbertBasis.mk tone_orthogonal tone_complete
+
+theorem regular_basis (j : Tone) : clockBasis j ∈ regular := by
+  rw [clockBasis,HilbertBasis.coe_mk]
+  exact steps_regular j.val
+
+def sound (j : Tone) : ℝ → ℝ := (regular_basis j).choose
+theorem sound_cont (j : Tone) : Continuous (sound j) := (regular_basis j).choose_spec.1
+theorem sound_ae (j : Tone) : sound j =ᵐ[volume] clockBasis j := (regular_basis j).choose_spec.2
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The full-line oscillator. The overlap of the two one-sided impulse responses is the two-sided Maxwell Green function. No time circle or carrier-time damping is introduced. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open Real
+open scoped RealInnerProductSpace
+
+def pulse (k t s : ℝ) : ℝ := if s ≤ t then exp (k*(s-t)) else 0
+variable {k : ℝ} (hk : 0<k) (t u : ℝ)
+
+theorem pulse_measurable (k t : ℝ) : Measurable (pulse k t) :=
+  Measurable.ite measurableSet_Iic (by fun_prop) measurable_const
+
+theorem pulse_nn (k t s : ℝ) : 0 ≤ pulse k t s := by
+  unfold pulse
+  split <;> positivity
+
+theorem pulse_factor (k t : ℝ) :
+    pulse k t = (Iic t).indicator (fun s => exp (-k*t)*exp (k*s)) := by
+  ext s
+  simp only [pulse,indicator,mem_Iic,← exp_add]
+  ring_nf
+
+include hk
+theorem pulse_int : Integrable (pulse k t) := by
+  rw [pulse_factor]
+  rw [integrable_indicator_iff measurableSet_Iic]
+  exact (integrableOn_exp_mul_Iic hk t).const_mul _
+
+theorem pulse_area : (∫ s,pulse k t s)=1/k := by
+  rw [pulse_factor,integral_indicator measurableSet_Iic,integral_const_mul,
+    integral_exp_mul_Iic hk,←mul_div_assoc,←exp_add]
+  ring_nf
+  simp
+
+theorem pulse_le (s : ℝ) : pulse k t s ≤ 1 := by
+  unfold pulse
+  split
+  · exact exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos hk.le (by linarith))
+  norm_num
+
+theorem pulse_mem : MemLp (pulse k t) 2 (volume : Measure ℝ) := by
+  apply (memLp_two_iff_integrable_sq (pulse_measurable k t).aestronglyMeasurable).mpr
+  refine (pulse_int hk t).mono' ((pulse_measurable k t).pow_const 2).aestronglyMeasurable ?_
+  refine ae_of_all _ fun s => ?_
+  rw [Real.norm_of_nonneg (sq_nonneg _)]
+  nlinarith [pulse_nn k t s,pulse_le hk t s]
+
+def source (hk : 0<k) (t : ℝ) : Signal := (pulse_mem hk t).toLp _
+theorem source_ae : ⇑(source hk t) =ᵐ[volume] pulse k t := (pulse_mem hk t).coeFn_toLp
+
+theorem pulse_overlap (h : t≤u) :
+    ⟪source hk t,source hk u⟫=exp (k*(t-u))/(2*k) := by
+  rw [L2.inner_def]
+  calc
+    _ = ∫ s,pulse (2*k) t s*exp (k*(t-u)) := by
+      apply integral_congr_ae
+      filter_upwards [source_ae hk t,source_ae hk u] with s ht hu
+      rw [ht,hu,RCLike.inner_apply,conj_trivial]
+      by_cases hs : s≤t
+      · simp only [pulse,if_pos hs,if_pos (hs.trans h),←exp_add]
+        ring_nf
+      simp [pulse,hs]
+    _ = _ := by
+      rw [integral_mul_const,pulse_area (by positivity)]
+      ring
+
+theorem green :
+    ⟪source hk t,source hk u⟫=exp (-k*|t-u|)/(2*k) := by
+  rcases le_total t u with h|h
+  · rw [pulse_overlap hk t u h,abs_of_nonpos (sub_nonpos.mpr h)]
+    ring_nf
+  rw [real_inner_comm,pulse_overlap hk u t h,abs_of_nonneg (sub_nonneg.mpr h)]
+  ring_nf
+
+theorem source_sq : ‖source hk t‖^2=1/(2*k) := by
+  rw [← real_inner_self_eq_norm_sq,green]
+  simp
+
+theorem source_cont : Continuous (source hk) := by
+  refine continuous_iff_continuousAt.mpr fun x => ?_
+  have hd (y) : dist (source hk y) (source hk x) =
+      √(1/(2*k)-2*(exp (-k*|y-x|)/(2*k))+1/(2*k)) := by
+    rw [dist_eq_norm,←Real.sqrt_sq (norm_nonneg _),norm_sub_sq_real,source_sq,source_sq,green]
+  rw [ContinuousAt,tendsto_iff_dist_tendsto_zero]
+  simp_rw [hd]
+  have hc : Continuous (fun y : ℝ => √(1/(2*k)-2*(exp (-k*|y-x|)/(2*k))+1/(2*k))) := by fun_prop
+  have h : √(1/(2*k)-2*(exp (-k*|x-x|)/(2*k))+1/(2*k))=0 := by
+    rw [sub_self,abs_zero,mul_zero,exp_zero,show 1/(2*k)-2*(1/(2*k))+1/(2*k)=0 by ring,
+      Real.sqrt_zero]
+  exact h ▸ hc.continuousAt (x:=x)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! A weighted square inequality on the full time line. This form also applies to the signed difference of two oscillator responses. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+variable {X : Type} [MeasurableSpace X] {μ : Measure X}
+theorem discriminant {m a b : ℝ} (hm : 0≤m)
+    (h : ∀ t : ℝ, 2*t*a ≤ t^2*m+b) : a^2≤m*b := by
+  rcases hm.eq_or_lt with he|hp
+  · subst m
+    by_cases ha : a=0
+    · simp [ha]
+    have hx := h ((b+1)/(2*a))
+    have eq : 2*((b+1)/(2*a))*a=b+1 := by field_simp
+    linarith
+  have hx := h (a/m)
+  field_simp at hx
+  nlinarith
+
+theorem weighted {k f : X → ℝ} (hk : Integrable k μ)
+    (hf : Integrable (fun x => |k x|*f x^2) μ) :
+    (∫ x,k x*f x ∂μ)^2 ≤ (∫ x,|k x| ∂μ)*(∫ x,|k x|*f x^2 ∂μ) := by
+  by_cases hv : Integrable (fun x => k x*f x) μ
+  · apply discriminant (integral_nonneg fun x => abs_nonneg _)
+    intro t
+    rw [←integral_const_mul,←integral_const_mul,← integral_add (hk.abs.const_mul _) hf]
+    apply integral_mono (hv.const_mul _) ((hk.abs.const_mul _).add hf)
+    intro x
+    simp only
+    by_cases h : 0≤k x
+    · rw [abs_of_nonneg h]
+      nlinarith [mul_nonneg h (sq_nonneg (t-f x))]
+    rw [abs_of_neg (not_le.mp h)]
+    nlinarith [mul_nonneg (neg_nonneg.mpr (not_le.mp h).le) (sq_nonneg (t+f x))]
+  rw [integral_undef hv]
+  simp only [ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow]
+  exact mul_nonneg (integral_nonneg (fun x => abs_nonneg _))
+    (integral_nonneg fun x => mul_nonneg (abs_nonneg _) (sq_nonneg _))
+
+def Budget (μ : Measure X) (f : X → ℝ) (a : ℝ) :=
+  Integrable (fun x => f x^2) μ ∧ (∫ x,f x^2 ∂μ)≤a
+
+theorem Budget.weaken {a b : ℝ} {f : X → ℝ} (h : Budget μ f a) (hab : a≤b) :
+    Budget μ f b := ⟨h.1,h.2.trans hab⟩
+
+theorem Budget.congr {a : ℝ} {f g : X → ℝ} (h : Budget μ f a)
+    (e : ∀ x,f x=g x) : Budget μ g a := funext e ▸ h
+
+theorem Budget.scale {a : ℝ} {f : X → ℝ} (h : Budget μ f a) (c : ℝ) :
+    Budget μ (fun x => c*f x) (c^2*a) := by
+  simp only [Budget,mul_pow,integral_const_mul]
+  exact ⟨h.1.const_mul _,mul_le_mul_of_nonneg_left h.2 (sq_nonneg _)⟩
+
+theorem Budget.add {a b : ℝ} {f g : X → ℝ} (h : Budget μ f a) (k : Budget μ g b)
+    (hf : Measurable f) (hg : Measurable g) :
+    Budget μ (fun x => f x+g x) (2*(a+b)) := by
+  have hm (x) : ‖(f x+g x)^2‖≤2*(f x^2+g x^2) := by
+    rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
+    nlinarith [sq_nonneg (f x-g x)]
+  have hi := (h.1.add k.1).const_mul 2
+  have hs := hi.mono' (f:=fun x => (f x+g x)^2)
+    ((hf.add hg).pow_const 2).aestronglyMeasurable (ae_of_all _ hm)
+  refine ⟨hs,(integral_mono hs hi (fun x => (le_abs_self _).trans (hm x))).trans ?_⟩
+  simp only [Pi.add_apply,integral_const_mul,integral_add h.1 k.1]
+  linarith [h.2,k.2]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Time translation preserves Lebesgue measure on the line. Cauchy–Schwarz and Fubini give the needed L¹ to L² convolution estimate, including a proof of integrability. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+variable {F K f : ℝ → ℝ} {M : ℝ}
+
+theorem Budget.shift (hf : Budget volume f M) (u : ℝ) :
+    Budget volume (fun t => f (t+u)) M := by
+  refine ⟨hf.1.comp_measurePreserving (measurePreserving_add_right _ u),?_⟩
+  exact (integral_add_right_eq_self (fun s => f s^2) u).le.trans hf.2
+
+theorem young (hk : Integrable K) (hm : Measurable K) (hf : Measurable f)
+    (hs : Budget volume f M) (hF : Measurable F)
+    (he : ∀ t,F t=∫ s,K s*f (t+s)) :
+    Budget volume F ((∫ s,|K s|)^2*M) := by
+  let W (t s : ℝ) := |K s|*f (t+s)^2
+  have h (s) : (∫ t,W t s)=|K s|*(∫ t,f t^2) := by
+    rw [show W = (fun t s => |K s|*f (t+s)^2) from rfl]
+    rw [integral_const_mul,integral_add_right_eq_self (fun s => f s^2)]
+  have hw : Integrable (Function.uncurry W) (volume.prod volume) := by
+    apply (integrable_prod_iff' (by unfold Function.uncurry W; fun_prop)).mpr
+    refine ⟨ae_of_all _ fun s => (hs.shift s).1.const_mul _,?_⟩
+    have hh (t s) : ‖W t s‖=W t s :=
+      Real.norm_of_nonneg (mul_nonneg (abs_nonneg _) (sq_nonneg _))
+    simp only [Function.uncurry_apply_pair,hh,h]
+    exact hk.abs.mul_const _
+  let A := ∫ s, |K s|
+  have hj : ∀ᵐ t : ℝ, ‖F t ^ 2‖ ≤ A * ∫ s,W t s := by
+    filter_upwards [hw.prod_right_ae] with t ht
+    rw [Real.norm_of_nonneg (sq_nonneg _),he]
+    exact weighted (f:=fun s => f (t+s)) hk ht
+  have hi := hw.integral_prod_left.const_mul A
+  have ht := hi.mono' (hF.pow_const 2).aestronglyMeasurable hj
+  refine ⟨ht,(integral_mono_ae ht hi ?_).trans ?_⟩
+  · filter_upwards [hj] with t hv
+    exact (le_abs_self _).trans hv
+  simp only [Function.uncurry_apply_pair,integral_const_mul,integral_integral_swap hw,h,
+    integral_mul_const,A]
+  rw [←mul_assoc,←sq]
+  exact mul_le_mul_of_nonneg_left hs.2 (sq_nonneg _)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The total variation of the moving oscillator response is at most twice the time lag. This removes the inverse frequency in the carrier translation estimate. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open Real
+open scoped RealInnerProductSpace
+variable {k : ℝ} (hk : 0<k) (t u : ℝ)
+
+include hk
+theorem pulse_lag_le (h : t≤u) :
+    (∫ s,|pulse k t s-pulse k u s|) ≤ 2*(u-t) := by
+  let c := exp (k*(t-u))
+  have hc : c≤1 := exp_le_one_iff.mpr
+    (mul_nonpos_of_nonneg_of_nonpos hk.le (sub_nonpos.mpr h))
+  have he (s) : |pulse k t s-pulse k u s|=pulse k t s+pulse k u s-2*c*pulse k t s := by
+    by_cases hs : s≤t
+    · have hh : pulse k u s=c*pulse k t s := by
+        simp only [pulse,if_pos hs,if_pos (hs.trans h),c,←exp_add]
+        ring_nf
+      rw [hh,abs_of_nonneg (sub_nonneg.mpr (mul_le_of_le_one_left (pulse_nn ..) hc))]
+      ring
+    rw [show pulse k t s=0 by simp [pulse,hs]]
+    simp [abs_of_nonneg (pulse_nn k u s)]
+  simp_rw [he]
+  rw [integral_sub ((pulse_int hk t).add (pulse_int hk u)) ((pulse_int hk t).const_mul _),
+    integral_add (pulse_int hk t) (pulse_int hk u),integral_const_mul,
+    pulse_area hk,pulse_area hk]
+  have hc' : k*(t-u)+1≤c := Real.add_one_le_exp _
+  field_simp
+  linarith
+
+theorem pulse_lag :
+    (∫ s,|pulse k t s-pulse k u s|) ≤ 2*|t-u| := by
+  rcases le_total t u with h|h
+  · rw [abs_sub_comm t u,abs_of_nonneg (sub_nonneg.mpr h)]
+    exact pulse_lag_le hk _ _ h
+  simp_rw [abs_sub_comm (pulse k t _) (pulse k u _)]
+  rw [abs_of_nonneg (sub_nonneg.mpr h)]
+  exact pulse_lag_le hk _ _ h
+
+def response (hk : 0<k) (x : Signal) (t : ℝ) := ⟪x,source hk t⟫
+theorem response_cont (x : Signal) : Continuous (response hk x) :=
+  continuous_const.inner (source_cont hk)
+
+theorem response_pair (x : Signal) :
+    Integrable (fun s => pulse k t s*x s) ∧ response hk x t = ∫ s,pulse k t s*x s := by
+  have he : (fun s => ⟪x s,source hk t s⟫) =ᵐ[volume] fun s => pulse k t s*x s := by
+    filter_upwards [source_ae hk t] with s hs
+    rw [hs,RCLike.inner_apply,conj_trivial]
+  exact ⟨(L2.integrable_inner (𝕜:=ℝ) x (source hk t)).congr he,
+    (L2.inner_def x (source hk t)).trans (integral_congr_ae he)⟩
+
+theorem response_rotate (x : Signal) :
+    Integrable (fun s => pulse k t s*x (u+s)) ∧
+      response hk x (u+t)=∫ s,pulse k t s*x (u+s) := by
+  have he : (fun s => pulse k t s*x (u+s))=
+      (fun s => pulse k (u+t) (u+s)*x (u+s)) := by
+    ext s
+    simp only [pulse,add_le_add_iff_left,add_sub_add_left_eq_sub]
+  rw [he]
+  exact ⟨(response_pair hk (u+t) x).1.comp_measurePreserving
+    (measurePreserving_add_left _ u),
+    (response_pair hk (u+t) x).2.trans
+      (integral_add_left_eq_self (fun s => pulse k (u+t) s*x s) u).symm⟩
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The translation and size estimates in the white metric. The latter costs one inverse spatial frequency, while the former is uniform down to the gap. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open scoped RealInnerProductSpace
+
+theorem signal_square (x : Signal) : (∫ t,x t^2)=‖x‖^2 := by
+  rw [←real_inner_self_eq_norm_sq,L2.inner_def]
+  exact integral_congr_ae (ae_of_all _ fun s => by
+    rw [real_inner_self_eq_norm_sq,Real.norm_eq_abs,sq_abs])
+
+theorem signal_budget (x : Signal) : Budget volume x (‖x‖^2) :=
+  ⟨(Lp.memLp x).integrable_sq,(signal_square x).le⟩
+
+variable {k : ℝ} (hk : 0<k) (x : Signal)
+theorem response_size :
+    Budget volume (response hk x) ((1/k)^2*‖x‖^2) := by
+  have hv (t : ℝ) : response hk x t=∫ s,pulse k 0 s*x (t+s) := by
+    simpa only [add_zero] using (response_rotate hk 0 t x).2
+  have h := young (pulse_int hk 0) (pulse_measurable k 0) (Lp.stronglyMeasurable x).measurable
+    (signal_budget x) (response_cont hk x).measurable hv
+  simpa only [abs_of_nonneg (pulse_nn k 0 _),pulse_area hk] using h
+
+theorem response_move (u v : ℝ) :
+    Budget volume (fun t => response hk x (t+u) - response hk x (t+v))
+      ((2*|u-v|)^2*‖x‖^2) := by
+  let K (s) := pulse k u s - pulse k v s
+  have he (t : ℝ) : response hk x (t+u)-response hk x (t+v) = ∫ s,K s*x (t+s) := by
+    simp only [K,sub_mul]
+    rw [integral_sub (response_rotate hk u t x).1 (response_rotate hk v t x).1,
+      (response_rotate hk u t x).2,(response_rotate hk v t x).2]
+  have hm : Measurable (fun t => response hk x (t+u) - response hk x (t+v)) := by
+    have hc := response_cont hk x
+    fun_prop
+  have h := young (K:=K) ((pulse_int hk u).sub (pulse_int hk v))
+    ((pulse_measurable k u).sub (pulse_measurable k v))
+    (Lp.stronglyMeasurable x).measurable (signal_budget x) hm he
+  exact h.weaken (mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (integral_nonneg fun _ => abs_nonneg _) (pulse_lag hk u v) 2) (sq_nonneg _))
+
+end UV.SlabPhoton.Vacuum
+
+end
+
