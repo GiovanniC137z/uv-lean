@@ -39,7 +39,7 @@ theorem regular_boundary :
     exact h.comp 0 ((differentiableAt_fun_id (𝕜:=ℝ) (x:=(0:ℝ))).add_const s)
   have hi : Integrable f := by
     apply Integrable.of_integral_ne_zero
-    exact ((integral_add_right_eq_self (massDensity L m w) volume s).trans
+    exact ((integral_add_right_eq_self (massDensity L m w) s (μ:=volume)).trans
       (density_normal hL m w)).trans_ne hw.ne'
   obtain ⟨C,hC⟩ := density_bound hL m w
   have hr := local_pv_limit hc hd hi

@@ -35,7 +35,7 @@ theorem frame_family (v : Vel) :
 theorem shift_family {f : Z → Packets} (hf : Continuous f) :
     Continuous (fun z => shift (A z) (f z)) := by
   have hg : Continuous (fun z => (⟨(A z).back.act,(A z).back.act_cont⟩ : C(Vel,Vel))) :=
-    ContinuousMap.continuous_of_continuous_uncurry (velocity_family A hA)
+    ContinuousMap.continuous_of_continuous_uncurry _ (velocity_family A hA)
   exact hf.compMeasurePreservingLp hg (fun z => (A z).back.invariant) (by norm_num)
 
 variable {gap : ℝ} (D : Massive Internal gap)
@@ -46,7 +46,9 @@ theorem Massive.boost_family (v : Vel) (x : Internal) :
     Continuous (fun z => (D.boost (a z) (A z)).op v x) := by
   have hs : Continuous (fun z => internal (rotation (A z).back v) x) :=
     internal_cont (fun z => rotation (A z).back v) (frame_family A hA v) continuous_const
-  exact D.action_cont.comp ((form_cont.comp (ha.prodMk continuous_const)).prodMk hs)
+  have ht : Continuous (fun z => form (a z) v.val) := form_cont.comp (ha.prodMk continuous_const)
+  change Continuous (fun z => D.U (form (a z) v.val) (internal (rotation (A z).back v) x))
+  exact continuous_apply_pair (fun t u => D.U t u) D.action_cont ht hs
 
 theorem Massive.strong_action [FirstCountableTopology Z] {f : Z → Packets}
     (hf : Continuous f) :

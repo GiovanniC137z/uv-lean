@@ -54,7 +54,7 @@ theorem two_transformed (F : ℝ → ℝ) :
       ∫ D,F D*massDensity L m w (D+s) := by
   rw [two_density L m w (fun r => F (r-s))]
   simpa only [add_sub_cancel_right,mul_comm] using
-    (integral_add_right_eq_self (fun r => massDensity L m w r * F (r-s)) volume s).symm
+    (integral_add_right_eq_self (fun r => massDensity L m w r * F (r-s)) s (μ:=volume)).symm
 
 theorem compression_pair :
     (twoCompression L m w s ε).re = (∫ D,polePV ε D*massDensity L m w (D+s)) ∧

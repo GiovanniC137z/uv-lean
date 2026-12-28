@@ -28,16 +28,16 @@ theorem Massive.poincare (a b : W) (A B : Lorentz) (f : Packets) :
   filter_upwards [D.act_eval a A (D.act b B f),D.act_eval (a+A.L b) (A.after B) f,
     A.back.invariant.quasiMeasurePreserving.ae (D.act_eval b B f)] with v h k h'
   rw [h,k,h',D.exchangeRotation hD,D.translation,translated_form]
-  rw [pull_product _ _ (rotation (A.after B).back v) (fun x =>
-    (roll_after B.back A.back v x).symm)]
-  rfl
+  exact congrArg (D.U (form (a+A.L b) v.val)) (pull_product (rotation A.back v)
+    (rotation B.back (A.back.act v)) (rotation (A.after B).back v)
+    (fun x => (roll_after B.back A.back v x).symm) (f (B.back.act (A.back.act v))))
 
 omit hD in
 theorem Lorentz.ext {A B : Lorentz} (h : ∀ w,A.L w=B.L w) : A=B := by
   cases A
   cases B
   congr
-  exact ContinuousLinearEquiv.ext h
+  exact ContinuousLinearEquiv.ext (funext h)
 
 theorem Massive.backwards (a : W) (A : Lorentz) (f : Packets) :
     D.act (-(A.back.L a)) A.back (D.act a A f) = f := by
