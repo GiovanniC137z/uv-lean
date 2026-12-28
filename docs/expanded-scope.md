@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 158 proved named results, 27 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 167 proved named results, 18 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -34,9 +34,17 @@ For variable $\kappa(r)$, the [spectral moment expansion](../UV/ZeroFieldExpansi
 
 ### Thermodynamic limit of completed Euclidean coefficients
 
-The [box-limit corollary](../paper/current/UV.tex#L43905-L43918) is partial. The [three convergence theorems](../UV/ZeroBoxThermodynamic.lean) cover moving nonexceptional external momenta, an unmarked two-point specialization and joint Schwartz packets for graphs in the [specified class](../UV/ZeroBoxAction.lean). Spatial momenta lie on the reciprocal grid, geometric-time momentum stays continuous and the spatial photon harmonic is omitted. The [Fourier normalization](../UV/ZeroBoxFourier.lean) gives the factor $(2\pi R)^{-3}$ in the box. The [image estimate](../UV/ZeroBoxWinding.lean) bounds the error by $C_N R^{-N}$ at any fixed power.
+The [box-limit corollary](../paper/current/UV.tex#L43905-L43918) treats a fixed positive mass and width, the same Schwartz hopping and the same harmonic multiplier in every box. The spatial photon zero mode is absent. The three [limits for the source coefficients](../UV/ZeroBoxDerivedEndpoints.lean) cover moving nonexceptional transfers, the elementary charged two-point function at every real external momentum, and joint Schwartz packets. The order in the electric charge is arbitrary and finite.
 
-The source-level issue is the order of the operations. With interpolation and chord fractions fixed, each closed component must admit affine momentum routing and the sum over every insertion position for each varied incident leg. The [placement proof](../UV/ZeroBoxCollapse.lean) derives the required cancellations from this representation. Lean still needs to derive that representation from every closed derivative of the specified action and match the simultaneous lifts of products of Wilson contacts to the periodic source. The estimates alone do not supply those identities.
+**From the action to the closed derivative.** Give the two ends of each photon separate [labels](../UV/ZeroBoxDerivedIncidence.lean), including the ends of a self-edge. To extract this mixed derivative, keep the product of the source coordinates on each subset of labels. [Differentiation at zero](../UV/ZeroBoxDerivedMonomials.lean) selects the specified subset with coefficient one. Subsets carrying the same momentum contribute to the same entry of the [Fourier pencil](../UV/ZeroBoxDerivedPencil.lean). This preserves multiplicity when two transfers agree. After extraction of the external factors, a low temporal mark contributes $-I$ to the inverse pencil. Each ordinary spatial hopping contact carries the interpolation parameter. The distinguished final hop is differentiated with respect to that parameter and carries no such factor. It may have no photon mark.
+
+Write $Q(B)=\sum_{i\in B}q_i$ in the chosen Euclidean sector plane. If $A$ labels a contact and $B$ labels the remaining factors to its right, the [carrier shift](../UV/ZeroBoxDerivedTravel.lean) is $Q(A)+Q(B)$. The spatial hopping symbol sees the spatial part of $Q(B)+\sum_{i\in A}s_iq_i$, where each $s_i$ is a chord fraction. These identities follow from the operator multiplication. At conserved total transfer the output row equals the input column. [Stabilization](../UV/ZeroBoxDerivedTrace.lean) identifies the traced density with the based derivative of the logarithm of the determinant divided by its onsite determinant. The [required finite restriction](../UV/ZeroBoxDerivedRestriction.lean) can be taken entirely on the reciprocal grid.
+
+**Why the order of the operations matters.** Fix all the fractions and distinguish one photon. Differentiating the inverses, differentiating each eligible Wilson contact and translating every preceding carrier give [all the insertion positions](../UV/ZeroBoxDerivedInsertion.lean). Symmetry of mixed derivatives allows any incident label to be distinguished. It never interchanges matrices in the word. Thus both [affine routing](../UV/ZeroBoxDerivedLinear.lean) and [assembly](../UV/ZeroBoxDerivedAssembly.lean) follow before applying the soft cancellation.
+
+Integrating over one [product of uniform fractions](../UV/ZeroBoxDerivedAverage.lean) gives the ordered product of Wilson multipliers. Each spatial contact uses its own lifted displacement with transport attached before summation. The [joint sum over the lifts](../UV/ZeroBoxDerivedImages.lean) is absolutely convergent at each sampled charged momentum. The [joint integral bounds](../UV/ZeroBoxDerivedMeasure.lean) justify interchanging the fraction and charged integrations for the continuum and the sampled word. In the [normalized formula](../UV/ZeroBoxDerivedNormalization.lean), spatial integration $(2\pi)^{-3}\int d^3 k$ becomes $(2\pi R)^{-3}\sum_k$. The geometric-time momentum remains continuous.
+
+Finally the [image estimate](../UV/ZeroBoxWinding.lean) gives a uniform $C_N R^{-N}$ correction for each chosen power. The [graph limit](../UV/ZeroBoxThermodynamic.lean) controls the remaining soft photon regions and tails. The new source theorems take the marked graph data and the stated external tests as inputs. No integrated Ward bound or convergence of a closed component is assumed. This is a result about Euclidean coefficients. Construction of a limiting interacting state and continuation to a physical mass shell are separate questions.
 
 ### Covariant scattering on the full channel space
 
@@ -167,8 +175,244 @@ $p_R/|p_R|\to v$, the continuum expression and the torus expression on its
 reciprocal grid converge after division by $|p_R|^2$ to the same
 $c_j(I-vv^{\mathsf T})$ on the transverse space. The
 [first-mode specialization](../UV/ZeroRotationCoordinate.lean) includes
-each coordinate axis. The argument neither sums the electric series nor
-establishes a uniform susceptibility estimate at finite charge.
+each coordinate axis. That coefficientwise argument leaves summability in the electric charge open.
+The next result compares the exact weights directly.
+
+### Massless susceptibility at real charge
+
+For the [two susceptibility theorems](../paper/current/UV.tex#L8338-L8445)
+the observable is the **unsampled** real transverse boundary field of zero mean
+on the torus of side $2\pi R$. Only the connection in the determinant receives
+the harmonic factor $e^{-a|p|}$. For a square-summable real transverse Fourier
+probe $f$ put
+
+$$
+M_R(f)=\sum_{k\ne0}\frac{\|f_k\|^2}{|k/R|^2}, \qquad
+V_R(f)=\operatorname{Var}_{e,R}\langle f,A^T\rangle .
+$$
+
+The [joint conclusion](../UV/ZeroKuboSusceptibility.lean) fixes one
+$C(a,m)>0$ for $a,m>0$ **before** choosing $R\ge1$, the real charge $e$ or $f$.
+Writing $\delta=C(a,m)e^2$, it gives
+
+$$
+V_R(f)\ge\frac{M_R(f)}{1+\delta}
+\quad\text{for all real }e,\qquad
+V_R(f)\le\frac{M_R(f)}{1-\delta}\quad\text{if }\delta<1.
+$$
+
+For a unit transverse polarization at the first mode the numerator is exactly
+$R^2$. The proof also [evaluates the spin-kernel integral](../UV/ZeroKuboSpinMass.lean)
+in operator norm, $A_0=3\sqrt\pi/(4a)$. The assertion for $m>A_0$
+then follows by specialization.
+
+**Controlling the unexpanded determinant.** The alternate proof works with
+[finite matrices of weighted samples](../UV/ZeroKuboStepDet.lean). Their
+determinants converge to the [same charged determinant](../UV/ZeroKuboBackground.lean)
+used for the positive heat-link measure. The chiral diagonal vanishes.
+[Convergence of the logarithms](../UV/ZeroKuboRecover.lean) holds even when
+the common shift of the sample sites changes with the partition.
+
+For a skew matrix $A$ the derivative of $\log|\det(I+tA)|$ is
+$\operatorname{Re}\operatorname{tr}((I+tA)^{-1}A)$. Exponential weights
+and the [inverse estimate](../UV/ZeroKuboLocalized.lean) control the rows
+and columns uniformly for $0\le t\le1$. At each trace root $x_i$ a periodic
+primitive with components $R\sin((x_j-x_{i,j})/R)$ removes the constant
+part of a perturbation there by a diagonal change of phase. Its
+[residual on the lifted link](../UV/ZeroKuboLink.lean) includes the mismatch
+between a displacement and its periodic primitive. [Averaging the square](../UV/ZeroKuboMarkCost.lean)
+over a common shift uses translation and zero-mean bounds. Periodized
+Gaussian estimates retain every winding. The shift average controls the
+full trace without a growing volume factor. A [choice of shift](../UV/ZeroKuboAnchored.lean)
+on each mesh suffices because the determinant limit is independent of it.
+
+The resulting [centered second difference](../UV/ZeroKuboLogBound.lean) of
+the log determinant is bounded in absolute value by a constant times $e^2$
+times the translation and zero-mean budget. In [standard normal coordinates](../UV/ZeroKuboFiniteProof.lean)
+this gives $|L(x+h)+L(x-h)-2L(x)|\le\delta\|h\|^2$ for the log weight
+on every finite set of modes.
+
+**From curvature to the measured field.** A [one-dimensional transport argument](../UV/ZeroKuboLine.lean)
+and [induction on dimension](../UV/ZeroKuboMarginal.lean) prove the midpoint
+integral inequality needed for the upper estimate. Opposite linear tilts
+give bounds on $Z(t)Z(-t)/Z(0)^2$ with exponents
+$t^2\|u\|^2/(1\pm\delta)$. The lower estimate uses a translation and
+an integrated arithmetic–geometric mean inequality and requires no small-charge condition. Taking the
+[second derivatives at zero](../UV/ZeroKuboComparison.lean) of these
+generating functions yields the centered variance. This route avoids
+assuming a score identity, a range approximation or a continuum Hessian bound.
+
+The [projected weights converge](../UV/ZeroKuboFourierLimit.lean) almost surely.
+The fixed-volume determinant bound and positive normalization pass the comparison
+to [all square-summable Gaussian tests](../UV/ZeroKuboFull.lean).
+Lean checks [orthonormality and the sampling factor](../UV/ZeroKuboPhysicalModes.lean),
+the [negative Laplacian eigenvalue](../UV/ZeroKuboLaplacian.lean) and the
+[limit of the finite boundary readings](../UV/ZeroKuboObserve.lean).
+These bounds concern finite-volume Euclidean susceptibility. A thermodynamic
+limit and a positive physical spectral representation would require further results.
+
+### Susceptibility for a neutral two-band slab
+
+The [neutral preparation](../paper/current/UV.tex#L44193-L44218) has two
+different free covariances. The transverse photon lives on the full carrier
+line. The instantaneous scalar Gaussian implements the zero-mean Coulomb
+inverse. For each nonzero spatial mode $p=k/R$, write $\kappa=|p|$.
+The [oscillator source](../UV/ZeroKuboVacOscillator.lean)
+$h_t(s)=\mathbf 1_{s\le t}e^{\kappa(s-t)}$ satisfies
+
+$$
+\langle h_t,h_u\rangle
+=\frac{\exp(-\kappa|t-u|)}{2\kappa}.
+$$
+
+The Coulomb source of a vertical leg is instead its [signed time interval](../UV/ZeroKuboVacGate.lean).
+Each segment goes first along that interval at the departure position and
+then along the lifted straight spatial segment at the arrival time. Both
+readouts entering a link have spatial factor $e^{-a\kappa}$. The external
+transverse test has no such suppression. The [Fourier identification](../UV/ZeroKuboVacTransverse.lean)
+uses the physical cell of side $2\pi R$, both real quadratures, both signs
+of the momentum and the orthogonal projections of the three unit axes.
+
+For $a,\sigma>0$ and $2|g|<m$, the [uniform theorem](../UV/ZeroKuboVacUniformForm.lean)
+chooses one $c>0$ before the charge $q$, the slab, $R\ge 1$ and the probe.
+For $\delta=cq^2$ and free quadratic form $M=\langle f,C_T f\rangle$ it proves
+
+$$
+\frac{M}{1+\delta} \le \operatorname{Var}_{q,g;R,L} A_T(f),
+\qquad
+\operatorname{Var}_{q,g;R,L} A_T(f) \le \frac{M}{1-\delta}
+\quad(\delta<1).
+$$
+
+Only the second inequality needs small charge. The proof gives both
+estimates on the whole Gaussian Hilbert space of probes with finite free
+variance. For ordinary test functions Lean [integrates the actual projected field](../UV/ZeroKuboVacSmear.lean)
+and identifies the [double time integral](../UV/ZeroKuboVacMaxwell.lean)
+against this Green kernel for integrable time coefficients and summable
+free quadratic form. The scalar test components vanish.
+
+**Why the constant stays bounded.** In a closed charged word, subtracting
+the scalar potential at the same carrier time and the root spatial position
+gives a telescoping time primitive. Subtracting the vector potential at the
+root leaves the [total spatial winding](../UV/ZeroKuboVacCurrent.lean).
+On a winding path of length $\ell$, the nonzero lift has length at least
+$2\pi R$ and at most $\ell$. The zero-mean estimate therefore absorbs the
+factor of $R$ into a length moment. The [joint measure change](../UV/ZeroKuboVacUnroll.lean)
+retains all lifts and the [two-insertion estimate](../UV/ZeroKuboVacBounds.lean)
+pays a finite polynomial length moment instead of a growing slab volume.
+The cosine inequality
+$|\cos(t+h)+\cos(t-h)-2\cos(t)|\le h^2$
+gives the [centered second-difference bound](../UV/ZeroKuboVacCurvature.lean)
+directly at real charge.
+
+**Which weight is compared.** The oriented signs and phases recover the
+[ordinary relative determinant](../UV/ZeroKuboVacDeterminant.lean) in each
+projected background. Each limiting current is [jointly measurable](../UV/ZeroKuboVacJoint.lean)
+and the projection converges in mean square for every polygon.
+[Gaussian integration](../UV/ZeroKuboVacCharges.lean) of any finite
+collection of phases gives the factor
+$\exp[-q^2\sum_{k\ne0,r}\|\rho_{k,r}\|_{L^2}^2/(2|k/R|^2)]$,
+where $\rho$ combines all the signed, sampled intervals before squaring.
+This includes the [self and cross terms](../UV/ZeroKuboVacNeutral.lean).
+The [logarithms converge in mean](../UV/ZeroKuboVacRemove.lean) at fixed
+volume. A [common subsequence of actual determinants](../UV/ZeroKuboVacPreparation.lean)
+then converges almost surely to the positive weight used to take
+[normalized centered moments](../UV/ZeroKuboVacSusceptibility.lean).
+The comparison passes to every limit in which the two tested forms
+converge. The [bulk corollary](../paper/current/UV.tex#L44350) also asks
+for stationary limits, time-reflection positivity and a positive spectral
+representation. Those claims remain separate.
+
+### Fixed-width Dirac graphs
+
+The [fixed-width proposition](../paper/current/UV.tex#L23965-L24113)
+uses a prescribed harmonic mode on a finite spatial torus and the particle,
+hole and photon vacuum boundary conditions on a slab of duration $T>0$.
+Keep $a,\tau,m>0$ fixed. On the selected sector plane the spatial mode $k$
+enters the Hamiltonian through
+
+$$
+ h_g(k)=\beta c(k)+g\boldsymbol\alpha\cdot k\, e^{-\tau |k|^2},
+ \qquad c(k)^2=m^2+|k|^2\bigl(1-e^{-2\tau |k|^2}\bigr).
+$$
+
+[Unit hopping](../UV/PairDiracRepairAllOrders.lean) gives
+$h_1(k)^2=(m^2+|k|^2)I$. The convergence proof works for every finite
+real $g$. The Clifford entries in this formula are Hamiltonian coefficients.
+The real angular frequency conjugate to carrier time remains independent
+of $k$. The Euclidean estimate uses no deformation of the pole prescription.
+
+**Which terms occur in the vacuum?** The
+[slab evolution](../UV/PairDiracRepairEvolution.lean) yields the exact
+[compressed determinant](../UV/PairDiracRepairVacuum.lean). Its logarithm
+after division by the empty evolution is nonnegative, bounded at each mode
+by twice $T$ times the hopping norm, and summable over the full lattice.
+Consequently the zero-charge vacuum factor is finite and at least one.
+For marked times the [retarded transfer](../UV/PairDiracRepairPulses.lean)
+has triangular interior elimination. The
+[boundary determinant](../UV/PairDiracRepairTransfer.lean) splits into
+the background determinant and the determinant of the Green matrix with
+the insertions. This calculation fixes the value just before a jump.
+
+Write $D,S$ for the full and empty slab Green functions and $C,P$ for
+the nonempty kinetic and off-diagonal contacts. The
+[relative source](../UV/PairDiracRepairVariationSeries.lean)
+has the Taylor germ of $\det(1+D(C+P))/\det(1+SC)$ on finite sections.
+[Expanding into ordered words](../UV/PairDiracRepairElectric.lean) gives
+only finitely many lengths at a fixed electric degree. Before integrating,
+[telescope](../UV/PairDiracRepairRemoval.lean) the two trace powers with
+
+$$
+ D(C+P)-SC=(D-S)(C+P)+SP.
+$$
+
+The single $SP$ term has zero spin trace. The [resolvent
+identity](../UV/PairDiracRepairSplit.lean) replaces $D-S$ by $-S K_0 D$
+with a genuine time integral and an unmarked pair hop $K_0$. The jump is
+identical in both inverses. Every surviving closed word therefore has at
+least two segments and a summable hop. This removal of pure diagonal
+cycles uses the empty particle–hole normalization in the action.
+
+**Why the integration is absolute.** The derivative estimates on
+$l=\sqrt{c-m}$ include the small-momentum extension and the
+[order-one-half symbol bound](../UV/PairDiracRepairWeight.lean).
+The [kinetic contact](../UV/PairDiracRepairChords.lean) uses both halves of
+$l_A^*l_A$ with their common intermediate momentum. Each temporal difference
+is integrated along a straight segment with a unit direction and a separate
+factor $|p|$. The [contact bounds](../UV/PairDiracRepairCertificates.lean)
+absorb these transfer costs into half of the optical width. Translated
+vector Gaussian derivatives supply a summable hop even at order zero.
+
+For a closed word of length $r\ge2$, [angular Parseval and
+Cauchy–Schwarz](../UV/PairDiracRepairCycle.lean) retain all $r$ real
+carrier integrations. The signed integral divided by $(2\pi)^r$ is the
+[sewn operator trace](../UV/PairDiracRepairSew.lean). For
+[open words](../UV/PairDiracRepairPath.lean) the two square-summable
+endpoint amplitudes suffice even when every marked vertex is diagonal.
+The endpoint scalar phase keeps its own time primitive. A
+[spatial torus basis](../UV/PairDiracRepairSpaceTests.lean) and
+[slab Parseval](../UV/PairDiracRepairSlabTests.lean) include smooth tests.
+
+In the [graph theorem](../UV/PairDiracRepairWiring.lean) the input is
+a finite [diagram](../UV/PairDiracRepairDiagrams.lean) with a matching of
+its individual ends to the two ends of each Wick pair. The matching records
+mode, orientation up to sign in the norms, frequency and photon kind.
+It supplies no integrability bound. After the two matter ends are attached,
+the [line majorants](../UV/PairDiracRepairLight.lean) at $p\ne0$ are
+
+$$
+ \frac{e^{-a|p|}}{\nu^2+|p|^2},\qquad
+ \frac{e^{-a|p|}}{|p|^2(1+|\nu|)^2}.
+$$
+
+Pairs involving one or two photon tests use the same positive covariances
+and an $L^2$ estimate. The [coefficient result](../UV/PairDiracRepairAllOrders.lean)
+takes finite lists of these contractions, with all carrier and photon
+variables still present. It also proves absolute bounds after formal
+vacuum division and for the logarithmic derivative. The small variation
+used to extract the finite-section Taylor coefficients places no
+smallness condition on $g$. Neither a uniform limit as a width vanishes
+nor convergence of the infinite electric series follows from this result.
 
 ### An observable change in the magnetic channel
 
@@ -344,7 +588,7 @@ The unboundedness is a soft, growing-volume effect at a fixed perturbative order
 
 ### Susceptibility and the magnetic spectral obstruction
 
-The [score and Bochner comparison](../UV/ZeroMeanSusceptibility.lean) separates two different uses of the Hessian estimates in the [massive heat link](../paper/current/UV.tex#L8338), [arbitrary positive mass](../paper/current/UV.tex#L8438) and [neutral slab](../paper/current/UV.tex#L44205) results. In free covariance coordinates, let $f$ be the centered observable, $u$ its constant gradient and $s$ its score. The identities $\langle f,s\rangle=\|u\|^2$ and $\|s\|^2\le(1+\delta)\|u\|^2$ imply the lower bound for every $\delta\ge0$. For the upper bound, approximate $f$ by weighted Laplacians $g_n$ with corresponding gradients $p_n$. Integration by parts and the integrated Bochner identity give $(1-\delta)\langle f,g_n\rangle^2\le\|u\|^2\|g_n\|^2$. Taking the limit and treating the zero observable separately gives the other inequality when $\delta<1$. The actual densities still have to supply those identities and estimates.
+The [score and Bochner comparison](../UV/ZeroMeanSusceptibility.lean) separates two different uses of the Hessian estimates in the [massive heat link](../paper/current/UV.tex#L8338), [arbitrary positive mass](../paper/current/UV.tex#L8438) and [neutral slab](../paper/current/UV.tex#L44205) results. In free covariance coordinates, let $f$ be the centered observable, $u$ its constant gradient and $s$ its score. The identities $\langle f,s\rangle=\|u\|^2$ and $\|s\|^2\le(1+\delta)\|u\|^2$ imply the lower bound for every $\delta\ge0$. For the upper bound, approximate $f$ by weighted Laplacians $g_n$ with corresponding gradients $p_n$. Integration by parts and the integrated Bochner identity give $(1-\delta)\langle f,g_n\rangle^2\le\|u\|^2\|g_n\|^2$. Taking the limit and treating the zero observable separately gives the other inequality when $\delta<1$. For both heat-link and neutral slab susceptibilities the proofs above use a direct comparison of exponential tilts. They avoid assuming these score identities for the interacting densities.
 
 The [magnetic test](../UV/ZeroMagneticObstruction.lean) uses only the three resolvents at $x,y,2y$. Write $a=y/(y+s)$ and $b=2y/(2y+s)$ for squared carrier spectral parameter $s\ge0$. Then $0\le a\le b$ and $(x+s)ab=x(2a-b)+2y(b-a)$. Completing a square gives $(x+s)^{-1}\ge 2ta-t^2(x+s)ab$ for every real $t$. After integration, $yG(y)\to1$ and $y(1-yG(y))\to B$ give $G(x)\ge1/(x+B)$ by choosing $t=1/(x+B)$. This contradicts the annular bound in the [bulk theorem](../paper/current/UV.tex#L17862) when the spread is smaller than the stated deficit. The bulk estimates and the construction of the limit remain separate obligations.
 
@@ -421,7 +665,27 @@ The [paired representation](../paper/current/UV.tex#L27408-L27452) has two indep
 * **Optical test.** The [argument bound](../UV/PairPlaneArgument.lean) controls the upper half-plane. The [boundary limit](../UV/PairPlaneRim.lean) yields the [absorptive density](../UV/PairPlaneCut.lean) for the stated scalar polarization before the external multipliers. For $m,L>0$ and $S>4m^2$, [strict comparison](../UV/PairPlaneStrict.lean) gives $0<\rho_{\rm pair}(S)<\rho_{\rm D}(S)$. If a proposed inclusive cut must contain a unit Dirac pole pair with this same readout, this scalar density falls short. The calculation does not identify the physical channel or establish a complete Stieltjes measure for the open propagator.
 * **Order of integration.** In the [unshifted routing](../paper/current/UV.tex#L27721-L27736), [differentiation of the Stieltjes integral](../UV/PairPlaneAsymptotic.lean) gives the leading Hessian on every unit ray. On balls centered at $r e_i$ of radius $r/8$, the [diagonal lower bound](../UV/PairPlaneObstruction.lean) gives a fixed positive absolute cost at arbitrarily large $r$. Each diagonal component fails absolute integrability.
 * **Rooted terms.** The [Gaussian derivative estimate](../UV/PairPlaneGaussian.lean) includes derivatives hitting an orbital numerator. For a placement of marks with $j$ insertions and $c$ contacts, the [simplex integral](../UV/PairPlaneSimplex.lean) and [momentum estimate](../UV/PairPlaneRoot.lean) give $t^{j+c-2}$ uniformly in all translations. The [proper-time bound](../UV/PairPlaneTime.lean) integrates these terms for $N=j+c\ge 2$. The [photon estimate](../UV/PairPlanePhoton.lean) integrates the squared rank-four shell factors on independent chords and bounds the remaining routed factors by one. The locked sector-plane and vectorial pole prescription are unchanged.
-* **Scope.** The [complete-graph proposition](../paper/current/UV.tex#L27595-L27602) is partial. Passing from the action to the rooted terms requires the exact gauge replacement in the diagonal heat kernel and the full expansion with spin and contact weights. The physical open chains and the directional limit leading to the transverse pole still need proofs. Termwise convergence of the ordinary unrooted expansion would conflict with the Hessian result above.
+* **Complete coefficients.** The [graph proposition](../paper/current/UV.tex#L27595-L27602) is proved by an alternative integral representation. It keeps the spin matrix, a charged circulation on each closed component and one independent proper time for each such component. This avoids any inference from absolute convergence of a selected placement to convergence of the full source.
+
+#### From the charged operator to a diagonal root
+
+Write $D=-i d_B$, so $H_B=m^2+D^2$. On each Hermitian Fourier section the [determinant identity](../UV/PairDiracLogDet.lean) recovers the trace of $\Phi(H_B)$ and the [open inverse](../UV/PairDiracKinetic.lean) from one and the same kinetic matrix. The parameter called `halfMass` is $m/2=1/(2L)$. Lean [differentiates along real directions](../UV/PairDiracDifferentiate.lean) under the full proper-time integral, then [polarizes in each label](../UV/PairDiracOrders.lean). Differentiating $D^2$ includes $UV+VU$ for two variations $U,V$. Distinct labels can have identical momentum or polarization.
+
+For each labelled derivative it suffices to include the starting row and all its translates by subset sums of the column increments. The [entry is then exact](../UV/PairDiracSector.lean) on every larger Fourier section. An incoming plane with exponent $+iQ\cdot y$ has column increment $q=-Q$. The [diagonal identity](../UV/PairDiracBasepoint.lean) takes out the character at the root and replaces each relative plane factor by its difference from one. It follows by [integrating a constant insertion](../UV/PairDiracWard.lean) at fixed positive time. The Fourier transfer at the root is unchanged. A one-leg closed vertex has zero transfer and vanishes.
+
+#### Why the absolute integral is finite
+
+For the dimensionless matrix $\sqrt t\,D$ the [strip formula](../UV/PairDiracContourHeat.lean) uses the weight $(i-z)^5 e^{-z^2}$, one resolvent on $z=w\pm i$ and five resolvents at $i$. All six vary with the background. These auxiliary Euclidean spectral lines leave the physical vectorial pole prescription unchanged. Telescoping the [subtracted walks](../UV/PairDiracNormalized.lean) extracts one signed transfer length per label. The five fixed factors give a [uniform absolute integral](../UV/PairDiracUniform.lean) in four dimensions even when their translates separate.
+
+For $N\ge2$, the $N$ source variations supply $t^{N/2}$, the $N$ differences supply another $t^{N/2}$ and the [charged change of variables](../UV/PairDiracJacobian.lean) supplies $t^{-2}$. The resulting [fixed-time estimate](../UV/PairDiracEstimate.lean) is bounded by
+
+$$ C_N e^{-m^2t}t^{N-2}\prod_i \|q_i\|\,|c_L(q_i)|. $$
+
+The [joint density](../UV/PairDiracClosed.lean) includes $W(t)/(2t)$ and is integrable down to zero. In a closed graph the two gains cancel the Maxwell denominator on each internal line. The [product over chords](../UV/PairDiracChords.lean) includes self-loops and controls simultaneous hard regions. The [incidence equations](../UV/PairDiracConservation.lean) restore every original balance, including the omitted row. The [mixed estimate](../UV/PairDiracPackets.lean) retains square-integrable endpoint tests. A fixed infrared prescription may bound the soft photon factor in this case. For example, $1/\max(r,\|q\|)^2$ agrees with the Maxwell denominator for $\|q\|\ge r>0$. Closed graphs use the massless line itself.
+
+#### The perturbative pole
+
+For a proper two-point graph, deleting any edge leaves a connected graph. Thus internal projectors have well-defined [limits almost everywhere](../UV/PairDiracRoute.lean) in chord momentum at zero external momentum. On a fixed unit ray $Q=r e$, both external factors survive. Each [proper contraction](../UV/PairDiracTwoPoint.lean) is $r^2$ times a function continuous at zero. After any finite sum at each order, the [three-component transverse matrix](../UV/PairDiracMaxwell.lean) divided by $r^2$ has tree coefficient $I$. Its two-sided formal inverse has finite directional coefficients and unit tree residue. This establishes the massless pole coefficient by coefficient. It makes no claim of convergence of the coupling series, positivity of all cuts or absolute integrability of the unrooted Hessian.
 
 The adjacent tests include the [integrable optical tail](../UV/PairPlaneTail.lean), [Pauli spin trace](../UV/PairPlanePauli.lean), [shared-record Hilbert–Schmidt inequality](../UV/PairPlanePort.lean) and [Maxwell probe tensor](../UV/PairPlaneMaxwell.lean). The Pauli trace is a matrix identity. The full local heat expansion for a background field remains open.
 
@@ -501,7 +765,30 @@ For the [matched weak-charge expansion](../paper/current/UV.tex#L9503), the [cho
 
 #### Optical logarithm
 
-For the [optical logarithm](../paper/current/UV.tex#L28355), the [phase and response estimates](../UV/ParityFinish.lean) establish the logarithmic obstruction from the displayed spectral and heat formulas, including the rank factor and the zero-test exception. A general matrix determinant still needs the boundary-value, Poisson representation and differentiation arguments that identify those formulas with its actual response.
+The [optical logarithm proposition](../paper/current/UV.tex#L28355-L28446) gives an obstruction. Suppose one analytic matrix covariance generates both the open particles and the parity-even determinant, with minimal coupling on the same sector plane. A normalized rank-$r$ signed mass pole contributes $r$ orthogonal charge-one pair channels. If the inclusive physical cut contains them above threshold, is nonnegative elsewhere and has the same almost-everywhere nonzero shell readout, the bare transverse response diverges. A single such charged particle is enough. The inclusivity condition has to be checked for a proposed completion.
+
+**From the matrix to the phase.** The [trace logarithm](../UV/ParityAnalyticTrace.lean) counts eigenvalues with algebraic multiplicity, even when roots merge. Its local analytic branches use the nonvanishing determinant and the strict matrix sign. With the [fourth-quadrant root](../UV/ParityAnalyticBranch.lean) $z=-i\sqrt{x}$, the two traces are adjoints on $x>0$. The imaginary part of their half-sum $\Psi$ is bounded in the upper half-plane. The proof [maps a disc to a half-plane](../UV/ParityAnalyticLine.lean), takes a common subsequence of horizontal primitives and uses differentiability almost everywhere of the Lipschitz limit to get [vertical limits](../UV/ParityAnalyticFatou.lean). The resulting [phase](../UV/ParityAnalyticSpectral.lean) $b(v)=-2\operatorname{Im}\Psi(-v+i0)/\pi$ vanishes on $v<0$ and has $|b|\le N$. The Poisson formula and analytic uniqueness give the [anchored identity](../UV/ParityAnalyticDispersion.lean)
+
+$$
+\Psi(x)-\Psi(a)=\frac12\int_0^\infty b(v)
+  \left(\frac1{x+v}-\frac1{a+v}\right)\,dv,\qquad a>0.
+$$
+
+This fixes the additive real constant. The difference is absolutely integrable. No common eigenbasis of the flavor matrices is needed.
+
+**Differentiating the determinant.** The [spectral calculation](../UV/ParityAnalyticFiniteSpectrum.lean) gives the signed heat representation on finite Hermitian sections with nonzero eigenvalues. On every compact positive heat interval the [mixed derivative](../UV/ParityAnalyticDiracSource.lean) of the integrated, zero-background-relative trace has an exact sum over Fourier pairs $k,k+Q$. The [operator calculation](../UV/ParityAnalyticHessian.lean) differentiates the minimally gauged square itself. It produces both the ordered pair and the direct contact. The latter has both orders of the two connection matrices. For a unit vector $u$ transverse to $Q$, the separated spin trace is $4((2u\cdot k)^2+|Q|^2)$. Each pair coefficient [stabilizes as soon as both modes are present](../UV/ParityAnalyticSection.lean).
+
+The [momentum integration](../UV/ParityAnalyticCoefficient.lean) is absolute at each $t>0$. With $X=|Q|^2>0$, its trace is $16\pi^2X\int_0^1h e^{-thX}\,ds$ where $h=s(1-s)$. Dividing by $2(2\pi)^4 X$ and restoring $\int b(v)e^{-tv}\,dv$ yields the [bare coefficient](../UV/ParityAnalyticDeterminant.lean) integrated from $\epsilon$ to infinity. Only a difference of responses at two transfers has been continued through the common endpoint. Its [upper-rim limit](../UV/ParityAnalyticOptical.lean) gives the physical density $\int_0^1 h b(hS)\,ds/(2\pi^2)$ before the common shell norm squared. No finite value is assigned to either bare response.
+
+**What the lower bound says.** The [sharp shell average](../UV/ParityAnalyticSharpAverage.lean) has a uniform error for arbitrary positive lower endpoints. The [rank bound](../UV/ParityAnalyticSharpLower.lean) forces $\int_{v_*}^R b(v)\,dv/v\ge r\log(R/v_*)-O(1)$. The [source theorem](../UV/ParityAnalyticObstruction.lean) gives
+
+$$
+\Pi_X(\epsilon)\ \ge\ \frac{r}{12\pi^2}\log\frac{1}{4m^2\epsilon}-C,
+\qquad
+|\Pi_X(\epsilon)|\ \le\ \frac{N}{2\pi^2}\log\frac1\epsilon+|\Pi_X(1)|
+$$
+
+for all sufficiently small positive $\epsilon$. The lower coefficient is a bound, with no assertion of an exact asymptotic slope. At a fixed spacelike readout the response is multiplied by its squared norm. A zero there gives zero. This is a perturbative determinant result for the specified common covariance, and leaves the status of other interaction laws open.
 
 #### Zero modes of the normal transfer
 
@@ -563,7 +850,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 535 verified displays, 206 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 543 verified displays, 199 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
@@ -807,7 +1094,13 @@ The full two-pair scalar cost can be used in this comparison. Lean sums the squa
 
 For the retraced histories, the winding-summed unmarked two-link mass is bounded by a constant times `u^(−3/2)` using just one endpoint depth `u`. Two such masses have integrable product to the power `p` for `1 < p < 5/3` when one endpoint from each pair has the neutral stationary marginal. This includes correlated endpoints. Lean also checks the two positive and two negative pairings in the product of the particle and hole determinants. If a normalized raw partition has a second hopping coefficient `a` and a fourth coefficient `b`, the fourth coefficient of its logarithm is `b − a²/2`. [Retraced masses](../UV/ExchangeDirectMass.lean) · [Pairing signs and logarithm](../UV/ExchangeConnectedLog.lean)
 
-The proposition remains partial. A proof of the stated divergences at `g⁴e¹¹⁰` and `g⁴e¹²⁰` still requires the path representation of the switched Hamiltonian with the physical source insertions and signed hopping weights. It must also control every electrically marked direct history and the lower-order products entering the connected subtraction. [Manuscript statement and proof](../paper/current/UV.tex#L20632)
+**The divergence survives the signed sum and the vacuum subtraction.** The [four-hop result](../UV/ExchangeDepthConclusion.lean) covers the [switched scalar action](../paper/current/UV.tex#L20632) for any nonzero integer angular shift ℓ. The proof starts from the two allowed vacuum words. The alternating word gives one direct history. In the two-pair word the two equal permutations retrace the original pairs, while each unequal permutation gives a negatively signed quadrilateral. The [occupied-site formulas](../UV/ExchangeDepthWords.lean) track which particle and hole remain after the first annihilation. The [angular multipliers](../UV/ExchangeDepthStages.lean) use the charges ℓ, 0, ℓ or ℓ, 2ℓ, ℓ. In particular, the two-pair interval pays **four** times the angular cost of a single pair.
+
+The [ordered times](../UV/ExchangeDepthTimeVolume.lean) have unit Jacobian in the three gaps. [Unfolding the four heat links](../UV/ExchangeDepthCell.lean) leaves three independent relative displacements and one net winding. The [joint Maxwell readout](../UV/ExchangeDepthCommon.lean) uses all four timed currents in one Gaussian field. Its half-variance and the integrated squared total charge form a single nonnegative cost `Y`. The [signed Wilson integral](../UV/ExchangeDepthPathValue.lean) agrees with the sum of the sourced charts. The [dyadic slice limits](../UV/ExchangeDepthGridWord.lean) use one continuous radial history for each term, including both pairs when they overlap.
+
+At small scale ρ the neutral ground law gives mass at least `c ρ⁵` to a starting depth in `(ρ, 3ρ/2]` and confinement in `[ρ/2, 2ρ]` over the three short gaps. Lean obtains this on the [stationary path law itself](../UV/ExchangeDepthBand.lean) from its dyadic increment moments. The three gap integrations cost `ρ²⁴`, the spatial change of variables `ρ^(9/2)` and the densities contribute `ρ⁻⁶`. With `j` probe factors and `n` powers of `Y`, a shell therefore contributes at least a constant times `ρ^(55/2 + j − n/2)`. It pays a fixed positive amount at `n = 55 + 2j`. Summing disjoint shells proves the [logarithmic lower bound](../UV/ExchangeDepthLogFloor.lean), including the factorial in the coefficient. Zero net winding already suffices.
+
+The [direct estimate](../UV/ExchangeDepthDirect.lean) handles all marked orders even for overlapping pairs. In the [logarithm](../UV/ExchangeDepthLog.lean) the term `Z₂²/2` instead uses two independent copies. Its moments are finite as well. The vacuum case has `j = 0` and `n = 55`. Differentiating twice in a [smooth transverse source](../UV/ExchangeDepthSineSource.lean) contributes `−e² L²`, so the response uses `j = 2`, `n = 59` and electric order `2·59 + 2 = 120`. The [finite differences](../UV/ExchangeDepthObstruction.lean) do not require finiteness of all earlier moments. The [two-sided test in e](../UV/ExchangeDepthChargeJet.lean) also excludes a finite Taylor expansion through those orders. Neither estimate locates the first divergent order or settles the resummed theory at fixed nonzero hopping.
 
 ### Curvature contact on radial singlets
 
@@ -1076,7 +1369,17 @@ The [direct spectral proof](#flat-normal-holonomy-and-the-magnetic-trace) gives 
 
 [Constant diffusivity](../UV/MagneticNormalSpectrum.lean) admits a direct spectral calculation. Lean uses the reciprocal eigenvalues of the canonical radial Green operators, including the neutral mode and all charged modes. The resulting complex heat operator is a strongly continuous contraction. The horizontal Landau sum at the specified degeneracy converges in operator norm. At every constant $\kappa>0$, this gives the quadratic response and the fixed-preparation divergence without a path representation.
 
-**Remaining step for variable radial diffusivity.** Identify the variable-coefficient endpoint and full trace with the path formulas or construct and bound the corresponding [normal spectral moments](../UV/ZeroFieldExpansion.lean). The [constant-diffusivity trace](../UV/ZeroFieldProduct.lean) and its higher-order integrals are checked directly. The general proposition remains partial.
+**Variable radial diffusivity.** The direct proof works in the complete complex normal mode space. Let $x$ denote a horizontal eigenvalue, $M=\kappa_+$ and $W=M-\kappa$. In [each radial channel](../UV/MagneticRatePhysical.lean), $M-W$ acts as multiplication by $\kappa(r)$ almost everywhere. In general it does not commute with $H$. The [time-ordered series](../UV/MagneticRateMoments.lean) retains that order. With $E(t)=e^{-tH}$ and $A_0(t)=E(t)$, its recurrence is
+
+$$
+A_{n+1}(t)=(n+1)\int_0^1 u^n E(t-tu)\,W A_n(tu)\,du,
+\qquad
+U_x(t)=e^{-tMx}\sum_{n=0}^{\infty}\frac{(tx)^n}{n!} A_n(t).
+$$
+
+The [generator proof](../UV/MagneticRateGenerator.lean) identifies the right derivative at zero on its full domain. The [uniqueness proof](../UV/MagneticRateIdentification.lean) compares two strongly continuous contraction semigroups on each normal eigenvector and then on their dense span. Thus $U_x(t)$ is the heat evolution for $H+x\kappa$. The [Landau and free-plane integrations](../UV/MagneticRateLandau.lean) use the same per-unit-volume normalization as the scalar comparison. The [operator series](../UV/MagneticRateBands.lean) gives $qE(t)$ as the coefficient of $b^2$ before tracing either normal endpoint. For a [positive trace-class operator](../UV/MagneticRateState.lean) $\rho\ne0$ with any nuclear decomposition, the proof first pairs the loss with $\rho$ and takes the field limit in the complex trace. Only then does the diagonal action of $E(t)$ reduce the result to nonnegative weights in the normal eigenbasis. The [proper-time logarithm](../UV/MagneticRateResponse.lean) has coefficient $q\,\mathrm{Tr}(\rho)>0$. The preparation may have off-diagonal entries in that basis.
+
+For the unweighted trace one heat interval in every ordered product has length at least $t/(n+1)$. The [absolute trace estimate](../UV/MagneticRateTrace.lean) costs at most $T_{t/(n+1)}(0)\lVert W\rVert^n$. Since $\lVert W\rVert\le M-\kappa_-<M$, the linear factor $n+1$ fits within a geometric bound with ratio strictly below $M$. This justifies exchanging the [normal and insertion sums](../UV/MagneticRateSum.lean) in every countable orthonormal basis. The [short-time limit and higher-order integrals](../UV/MagneticRateTail.lean) follow for the actual variable-rate evolution. The proof of the named result uses no identification of a conditional bridge law.
 
 For a rough angular curvature profile, the full sum of absolute cyclic Green terms satisfies the stated bound with constant `(2/3)√(1+π²/12)` per vertex. The critical angular cancellation is the zero Fourier coefficient between two consecutive neutral intervals. The radial substitution derives the exact weighted measure. The independent-duration form follows when the positive heat kernels have the displayed Green integrals. Identifying those kernels for the singular Friedrichs generator remains open. [Angular Parseval bound](../UV/ContinueRoughCurvatureAngular.lean) · [Joint Green estimate](../UV/ContinueRoughCurvatureBound.lean) · [Independent-duration identity](../UV/ContinueRoughCurvatureDuration.lean)
 
