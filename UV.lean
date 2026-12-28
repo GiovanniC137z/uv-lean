@@ -3035,9 +3035,11 @@ import UV.PairDiracCirculation
 import UV.PairDiracClosed
 import UV.PairDiracCoefficients
 import UV.PairDiracComplete
+import UV.PairDiracConservation
 import UV.PairDiracContourHeat
 import UV.PairDiracData
 import UV.PairDiracDecay
+import UV.PairDiracDeletion
 import UV.PairDiracDiagonalize
 import UV.PairDiracDifferentiate
 import UV.PairDiracDominator
@@ -3047,6 +3049,7 @@ import UV.PairDiracExtensional
 import UV.PairDiracExternal
 import UV.PairDiracExtract
 import UV.PairDiracFiber
+import UV.PairDiracFullGraph
 import UV.PairDiracGaussian
 import UV.PairDiracGraph
 import UV.PairDiracGrid
@@ -3065,6 +3068,7 @@ import UV.PairDiracOpenCost
 import UV.PairDiracOpenSymbol
 import UV.PairDiracOperator
 import UV.PairDiracPacket
+import UV.PairDiracPhysical
 import UV.PairDiracPolarDerivative
 import UV.PairDiracPolarize
 import UV.PairDiracPole
@@ -3072,12 +3076,14 @@ import UV.PairDiracPrescription
 import UV.PairDiracProduct
 import UV.PairDiracRectangle
 import UV.PairDiracRegular
+import UV.PairDiracResponse
 import UV.PairDiracRight
 import UV.PairDiracRim
 import UV.PairDiracRoute
 import UV.PairDiracScalar
 import UV.PairDiracSections
 import UV.PairDiracSew
+import UV.PairDiracSoft
 import UV.PairDiracSource
 import UV.PairDiracSpectral
 import UV.PairDiracStrip

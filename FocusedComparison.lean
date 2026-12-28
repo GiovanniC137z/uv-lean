@@ -4553,3 +4553,341 @@ end UV.PairPlane.Diagonal
 
 end
 
+/-! Two opposite plane transfers with fixed unit directions. The
+proper graph, divided by the Maxwell square, extends continuously
+to zero on each ray. No projector is evaluated by a limiting choice
+on an exceptional internal set of positive measure. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {E Ω δ : Type} [Fintype E] [DecidableEq E] [Fintype δ] {n : ℕ}
+    {A : E → Fin n → ℝ} (T : OSFourSpace →ₗᵢ[ℝ] WilsonBallSpace δ)
+    (R : WilsonIncidenceBasis A) (a b : E → Direction)
+    [MeasurableSpace Ω] {ν : Measure Ω} [SFinite ν]
+    {F : Data (Leg E Bool) → Ω → ℂ} {L : ℝ}
+    (e u v : Direction)
+
+def opposite (e : Direction) : Direction := ⟨-e.val,by rw [norm_neg,e.property]⟩
+
+def beam (r : ℝ) : Data Bool :=
+  (fun j => if j then v else u,fun j => if j then opposite e else e,fun _ => r)
+
+theorem beam_cont : Continuous (beam e u v) :=
+  continuous_const.prodMk (continuous_const.prodMk (continuous_pi fun _ => continuous_id))
+
+theorem beam_momenta (r : ℝ) :
+    transfers (beam e u v r) false = r • e.val ∧
+    transfers (beam e u v r) true = -(r • e.val) ∧ ‖r • e.val‖^2 = r^2 := by
+  refine ⟨rfl,?_,by rw [norm_smul,e.property,mul_one,Real.norm_eq_abs,sq_abs]⟩
+  exact smul_neg r e.val
+
+theorem beam_probes (L : ℝ) : Continuous (fun r => probes T L (beam e u v r)) := by
+  refine continuous_finset_prod _ (fun i _ => (shell_cont T L).comp ?_)
+  change Continuous (fun r => r • (if i then opposite e else e).val)
+  exact continuous_id.smul continuous_const
+
+def Quadratic (f : ℝ → ℂ) :=
+  ∃ g : RayValue,∀ r : ℝ,f r=(r:ℂ)^2*g.val r
+
+theorem soft_limit (hL : 0<L) (h : Bound ν F) (hc : Limit ν F)
+    (hg : ProperGraph A) {d : ℝ → Fin n → OSFourSpace} (hd : Continuous d) :
+    Quadratic (fun r => ∫ p,density T R a b L F (fun _ => true) maxwell
+      (beam e u v r) (d r) p ∂(freeMeasure R).prod ν) := by
+  have hq := graph_limit T R a b hL h hc hg (beam_cont e u v).continuousAt hd
+  refine ⟨⟨_,(beam_probes T e u v L).continuousAt.mul hq⟩,fun r => ?_⟩
+  rw [closed_formula,integral_const_mul,Fintype.prod_bool]
+  simp only [beam,lengthAt,Complex.ofReal_mul]
+  ring
+
+theorem quadratic_limit {f : ℝ → ℂ} (h : Quadratic f) :
+    f 0=0 ∧ ∃ z : ℂ,Tendsto (fun r : ℝ => f r/(r:ℂ)^2) (𝓝[>] 0) (𝓝 z) := by
+  obtain ⟨g,hg⟩ := h
+  refine ⟨by simp [hg],g.val 0,?_⟩
+  have hc : ContinuousAt g.val 0 := g.property
+  apply (hc.continuousWithinAt (s:=Ioi 0)).congr'
+  filter_upwards [self_mem_nhdsWithin] with r hr
+  rw [hg,mul_div_cancel_left₀ _ (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr
+    (ne_of_gt (mem_Ioi.mp hr))))]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Finite sums of graph contractions remain quadratic. They can be
+assembled at any order into the transverse Maxwell inverse, without
+assuming the different perturbative matrices commute. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+theorem local_sum {ι : Type} (U : Finset ι) {f : ι → ℝ → ℂ}
+    (h : ∀ e∈U,ContinuousAt (f e) 0) : ContinuousAt (fun r => ∑ e∈U,f e r) 0 := by
+  classical
+  induction U using Finset.induction_on with
+  | empty => simp only [Finset.sum_empty];exact continuousAt_const
+  | @insert e S he ih =>
+    simp only [Finset.sum_insert he]
+    exact (h e (Finset.mem_insert_self _ _)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+theorem quadratic_sum {ι : Type} [Fintype ι] (c : ι → ℂ) {f : ι → ℝ → ℂ}
+    (h : ∀ i,Quadratic (f i)) : Quadratic (fun r => ∑ i,c i*f i r) := by
+  choose g hg using h
+  have hc (i) : ContinuousAt (g i).val 0 := (g i).property
+  let q := fun r => ∑ i,c i*(g i).val r
+  have ht : ContinuousAt q 0 := by
+    unfold q
+    exact local_sum (f:=fun i r => c i * (g i).val r) Finset.univ (fun i _ => continuousAt_const.mul (hc i))
+  refine ⟨⟨q,ht⟩,fun r => ?_⟩
+  change _=(r:ℂ)^2*∑ i,c i*(g i).val r
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by rw [hg i];ring
+
+theorem massless (Πt : ℕ → Fin 3 → Fin 3 → ℝ → ℂ)
+    (h : ∀ n i j,Quadratic (Πt n i j)) :
+    ∃ J : ℕ → Transverse,
+      (∀ n i j r,Πt n i j r=(r:ℂ)^2*(J n i j).val r) ∧
+      treeSeries J*inverseSeries J=1 ∧ inverseSeries J*treeSeries J=1 ∧
+      (∀ i,(diagonalResidue J 0 i i).val 0=1) ∧
+      ∀ n i j,Tendsto (fun r : ℝ => (r:ℂ)^2*transversePole J n i j r)
+        (𝓝[>] 0) (𝓝 ((diagonalResidue J n i j).val 0)) := by
+  choose g hg using h
+  let J := fun n => Matrix.of (g n)
+  exact ⟨J,hg,(formal_inverse J).1,(formal_inverse J).2.1,tree_residue J,pole_limit J⟩
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The physical graph is a product of complete integrated source
+coefficients, multiplied by the Maxwell contractions and external
+readouts. The rooted density recovers that product by integrating
+just its auxiliary and charged variables, at every photon routing. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {E X V δ : Type} [Fintype E] [DecidableEq E] [Fintype X] [DecidableEq X]
+  [Fintype V] [DecidableEq V] [Fintype δ] {n : ℕ} {A : E → Fin n → ℝ}
+  (T : OSFourSpace →ₗᵢ[ℝ] WilsonBallSpace δ) (R : WilsonIncidenceBasis A)
+  (a b : E → Direction) {L m : ℝ}
+  (d : ℕ) (hL : 0<L) (hm : 0<m) (P : V → Spin →L[ℂ] ℂ)
+  (home : Leg E X → V) (s : V → Bool)
+
+def physical (D : OSFourSpace → ℝ) (x : Data X) (p : V → Momentum)
+    (β : Fin n → OSFourSpace) (z : Chords R) :=
+  let q := R.flow β z
+  probes T L x * ((∏ e,(D (q e):ℂ)*link T L (a e) (b e) (q e))*
+    productValue d hL hm P home s (sockets a b x q) p)
+
+abbrev Model (E X V : Type) (s : V → Bool) :=
+  Data (Leg E X) × (V → Momentum) → Charges s → ℂ
+
+def fixedEnds (F : Model E X V s) (p : V → Momentum) (y : Data (Leg E X)) := F (y,p)
+
+variable {F : Model E X V s}
+    (h : realizesAll d hL hm P home s F)
+
+include h
+theorem endpoint_bound (p : V → Momentum) :
+    Bound (chargedMeasure s) (fixedEnds s F p) :=
+  bound_pull h.1 (measurable_id.prodMk measurable_const)
+
+theorem fixed_limit (hc : ∀ v,s v=true) (p : V → Momentum) :
+    Limit (chargedMeasure s) (fixedEnds s F p) :=
+  Continuous.comp (h.2.1 hc) (continuous_id.prodMk continuous_const)
+
+theorem assemble_value (D : OSFourSpace → ℝ) (x : Data X) (p : V → Momentum)
+    (β : Fin n → OSFourSpace) (z : Chords R) :
+    physical T R a b d hL hm P home s D x p β z =
+      ∫ y,density T R a b L (fixedEnds s F p) (s ∘ home) D x β (z,y) ∂chargedMeasure s := by
+  simp only [physical,density,h.2.2,factors,Function.comp_apply,integral_const_mul,fixedEnds]
+  ring
+
+theorem assemble_int (D : OSFourSpace → ℝ) (x : Data X) (p : V → Momentum)
+    (β : Fin n → OSFourSpace)
+    (hi : Integrable (density T R a b L (fixedEnds s F p) (s ∘ home) D x β)
+      ((freeMeasure R).prod (chargedMeasure s))) :
+    Integrable (physical T R a b d hL hm P home s D x p β) (freeMeasure R) ∧
+      (∫ z,physical T R a b d hL hm P home s D x p β z ∂freeMeasure R)=
+        ∫ w,density T R a b L (fixedEnds s F p) (s ∘ home) D x β w
+          ∂(freeMeasure R).prod (chargedMeasure s) := by
+  have he := funext (assemble_value T R a b d hL hm P home s h D x p β)
+  rw [he,integral_prod _ hi]
+  exact ⟨hi.integral_prod_left,rfl⟩
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Rooted joint absolute convergence and soft behavior for the actual
+closed coefficients. The mixed result admits the prescribed infrared
+regularization of open charged states only in the photon factor. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {E X V δ : Type} [Fintype E] [DecidableEq E] [Fintype X] [DecidableEq X]
+  [Fintype V] [DecidableEq V] [Fintype δ] {n : ℕ} {A : E → Fin n → ℝ}
+  (T : OSFourSpace →ₗᵢ[ℝ] WilsonBallSpace δ) (R : WilsonIncidenceBasis A)
+  (a b : E → Direction) {L m : ℝ}
+  (d : ℕ) (hL : 0<L) (hm : 0<m) (P : V → Spin →L[ℂ] ℂ)
+  (home : Leg E X → V) (s : V → Bool)
+
+def Rooted (D : OSFourSpace → ℝ) :=
+  ∃ F : Model E X V s, realizesAll d hL hm P home s F ∧
+    ∀ x p β,Integrable (density T R a b L (fixedEnds s F p) (s ∘ home) D x β)
+        ((freeMeasure R).prod (chargedMeasure s)) ∧
+      Integrable (physical T R a b d hL hm P home s D x p β) (freeMeasure R) ∧
+      (∫ z,physical T R a b d hL hm P home s D x p β z ∂freeMeasure R)=
+        ∫ w,density T R a b L (fixedEnds s F p) (s ∘ home) D x β w
+          ∂(freeMeasure R).prod (chargedMeasure s)
+
+theorem mixed_graphs (hn : ∀ v,enough (s v) (labels home v))
+    {D : OSFourSpace → ℝ} {C : ℝ} (hD : IRBound D C) :
+    Rooted T R a b d hL hm P home s D := by
+  obtain ⟨F,h⟩ := completion d hL hm P home s hn
+  refine ⟨F,h,fun x p β => ?_⟩
+  have hi := open_graph T R a b hL (endpoint_bound d hL hm P home s h p) (s ∘ home) hD x β
+  exact ⟨hi,assemble_int T R a b d hL hm P home s h D x p β hi⟩
+
+theorem maxwell_graphs (hn : ∀ v,2≤(labels home v).card) :
+    Rooted T R a b d hL hm P home (fun _ => true) maxwell := by
+  obtain ⟨F,h⟩ := completion d hL hm P home (fun _ => true) hn
+  refine ⟨F,h,fun x p β => ?_⟩
+  have hi := closed_graph T R a b hL (endpoint_bound d hL hm P home _ h p) x β
+  exact ⟨hi,assemble_int T R a b d hL hm P home _ h maxwell x p β hi⟩
+
+theorem proper_graphs (home : Leg E Bool → V) (hn : ∀ v,2≤(labels home v).card)
+    (e u v : Direction) (p : V → Momentum) {β : ℝ → Fin n → OSFourSpace}
+    (hg : ProperGraph A) (hb : Continuous β) :
+    Quadratic (fun r => ∫ z,physical T R a b d hL hm P home (fun _ => true) maxwell
+      (beam e u v r) p (β r) z ∂freeMeasure R) := by
+  obtain ⟨F,h,hj⟩ := maxwell_graphs T R a b d hL hm P home hn
+  have he (r : ℝ) := (hj (beam e u v r) p (β r)).2.2
+  simp_rw [he]
+  exact soft_limit T R a b e u v hL (endpoint_bound d hL hm P home _ h p)
+    (fixed_limit d hL hm P home _ h (fun _ => rfl) p) hg hb
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Grounded incidence routing imposes the original transfers,
+including a prescribed column increment for each open chain. The
+last balance equation follows from total momentum conservation. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {E X : Type} [Fintype E] [DecidableEq E] [Fintype X] {n : ℕ}
+    (src dst : E → Option (Fin n)) (ext : X → Option (Fin n))
+    (R : WilsonIncidenceBasis (groundedNetworkIncidence src dst).row)
+    (a b : E → Direction) (x : Data X)
+
+def attachLeg : Leg E X → Option (Fin n) :=
+  Sum.elim ext (fun j => if j.2 then src j.1 else dst j.1)
+
+def imbalance (y : Option (Fin n)) := ∑ i,if ext i=y then transfers x i else 0
+def loads (J : Option (Fin n) → Momentum) (v : Fin n) := J (some v)-imbalance ext x (some v)
+def incoming (q : E → Momentum) (v : Option (Fin n)) :=
+  ∑ i∈labels (attachLeg src dst ext) v,transfers (sockets a b x q) i
+
+omit [DecidableEq E] in
+theorem at_node (q : E → Momentum) (v : Fin n) :
+    incoming src dst ext a b x q (some v) =
+      imbalance ext x (some v)+∑ e,groundedNetworkIncidence src dst e v • q e := by
+  rw [incoming,labels,Finset.sum_filter,Fintype.sum_sum_type,Fintype.sum_prod_type]
+  simp only [attachLeg,Sum.elim_inl,Sum.elim_inr,socket_external,socket_internal,
+    Fintype.sum_bool,Bool.false_eq_true,if_false,if_true,orient]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases h : src j=some v <;> by_cases k : dst j=some v <;>
+    simp [groundedNetworkIncidence,h,k]
+
+omit [DecidableEq E] in
+theorem node_total (q : E → Momentum) :
+    (∑ v,incoming src dst ext a b x q v)=∑ i,transfers x i := by
+  unfold incoming labels
+  rw [Finset.sum_fiberwise,Fintype.sum_sum_type,Fintype.sum_prod_type]
+  simp only [socket_external,socket_internal,Fintype.sum_bool,orient,
+    Bool.false_eq_true,if_false,if_true,neg_add_cancel,Finset.sum_const_zero,add_zero]
+
+theorem node_flow (β : Fin n → Momentum) (z : Chords R) (v : Fin n) :
+    (∑ e,groundedNetworkIncidence src dst e v • R.flow β z e)=β v := by
+  ext k
+  have he := congrFun (R.balance β z k) v
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Matrix.row_apply] at he
+  simpa only [PiLp.sum_apply,PiLp.smul_apply,smul_eq_mul,mul_comm] using he
+
+theorem all_balances (J : Option (Fin n) → Momentum)
+    (hJ : ∑ v,J v=∑ i,transfers x i) (z : Chords R) (v : Option (Fin n)) :
+    incoming src dst ext a b x (R.flow (loads ext x J) z) v=J v := by
+  have e (v : Fin n) : incoming src dst ext a b x
+      (R.flow (loads ext x J) z) (some v)=J (some v) := by
+    rw [at_node,node_flow,loads]
+    abel
+  cases v
+  · have ht := (node_total src dst ext a b x (R.flow (loads ext x J) z)).trans hJ.symm
+    rw [Fintype.sum_option,Fintype.sum_option] at ht
+    simp_rw [e] at ht
+    exact add_right_cancel ht
+  · exact e _
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Pass directly from graph connectivity after each edge deletion to
+regularity almost everywhere in the chord momenta. Parallel edges
+and loops remain separate incidence labels. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {E : Type} [Fintype E] {n : ℕ} (src dst : E → Option (Fin n))
+
+def connectedAfter (e : E) :=
+  ∃ G' : SimpleGraph (Option (Fin n)),G'.Connected ∧
+    NetworkOrientationCovers G' (fun j : {j : E // j≠e} => src j) (fun j => dst j)
+
+theorem no_bridges (h : ∀ e,connectedAfter src dst e) :
+    ProperGraph (groundedNetworkIncidence src dst).row := by
+  intro e
+  obtain ⟨G',hc,ho⟩ := h e
+  exact wilson_incidence_nonbridge src dst e G' hc ho
+
+theorem ir_exact {r : ℝ} {q : OSFourSpace} (hq : r≤‖q‖) : cap r q=(‖q‖^2)⁻¹ := by
+  rw [cap,max_eq_right hq]
+
+end UV.PairPlane.Diagonal
+
+end
+
