@@ -1,3 +1,2 @@
 import UV.ZeroSpatialMagnetic
-import UV.ZeroCellError
-import UV.ZeroGridPolarization
+import UV.ZeroTorusComparison

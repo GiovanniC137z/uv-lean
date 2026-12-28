@@ -61,6 +61,7 @@ def magneticCircle (R : ℝ) (j : ℕ) : CarrierCircle (boxCell R) where
   spatial := fun h => by
     have he := congrFun h 1
     simp [rayMode] at he
+    omega
   perpendicular := by
     rw [space_mesh,time_mesh,real_inner_smul_left,real_inner_smul_right]
     simp [osAxis,EuclideanSpace.inner_single_left]

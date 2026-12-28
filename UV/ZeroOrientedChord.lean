@@ -34,6 +34,7 @@ theorem axial_chord (σ : ℝ) {n : ℕ} (c : ℝ) (a : Fin (n+1) → ℝ) (r : 
   apply integral_congr_ae
   apply ae_of_all
   intro x
+  dsimp only
   rw [←width_local_mark]
   have he : E (k+(r+path c a x*t) • u₁) =
       E (k+r • u₁) + chordShift (c • E (t • u₁)) (fun i => a i • E (t • u₁)) x := by
@@ -49,7 +50,7 @@ theorem axial_forward :
       (E (k+(-t/2) • u₁)) = spinLift (heatWidthFirstChord σ k t) := by
   rw [axial_chord,←centered_lift hs,←forward_fraction]
   refine integral_congr_ae (ae_of_all _ fun x => ?_)
-  simp only [path,Fin.sum_univ_one]
+  simp only [path,show (0:ℕ)+1=1 from rfl,Fin.sum_univ_one]
   rw [show -t/2+(0+x 0*1)*t = (x 0-1/2)*t by ring]
 
 theorem axial_backward :
@@ -57,7 +58,7 @@ theorem axial_backward :
       (E (k+(-t/2) • u₁)) = spinLift (heatWidthFirstChord σ k t) := by
   rw [axial_chord,←centered_lift hs,←backward_fraction]
   refine integral_congr_ae (ae_of_all _ fun x => ?_)
-  simp only [path,Fin.sum_univ_one]
+  simp only [path,show (0:ℕ)+1=1 from rfl,Fin.sum_univ_one]
   rw [show -t/2+(1+x 0*(-1))*t = (1/2-x 0)*t by ring]
 
 theorem axial_twice :

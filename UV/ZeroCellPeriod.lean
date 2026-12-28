@@ -27,7 +27,7 @@ theorem grid_period (d : ℝ) (f : V → ℂ) (x : V) (i : Fin 4) :
     · subst j
       simp [a,boxMomentum,ChargedDirichlet.modeVector,osAxis,mul_add]
     · simp [a,boxMomentum,ChargedDirichlet.modeVector,osAxis,Pi.single_apply,
-        EuclideanSpace.single_apply,he,Ne.symm he]
+        EuclideanSpace.single_apply,he]
   unfold lineAt series
   congr 1
   rw [← (Equiv.addRight a).tsum_eq (fun k => f (boxMomentum d k+(x+t • (osAxis i).val)))]

@@ -37,7 +37,7 @@ theorem second_wave (i : Beam) (k : Γ) :
   rw [chord_form hs,hu]
   simp only [frequency,Fin.sum_univ_one,Vertex.block,transferVertex,Vertex.contact,
     neg_smul,one_smul,Submodule.coe_add,Function.comp_def,oneChoice,Equiv.coe_fn_mk,
-    chordShift,zero_add]
+    contactAverage,chordShift,zero_add,add_assoc]
 
 theorem contact_wave (i : Beam) (k : Γ) :
     propagator m σ k *

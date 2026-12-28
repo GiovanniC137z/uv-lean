@@ -44,7 +44,9 @@ theorem spin_trace :
   · rw [Matrix.trace,Fintype.sum_prod_type,Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro k _
-    simp only [Matrix.diag,Matrix.mul_apply,A,Fintype.sum_prod_type,step_entry,pair,Matrix.trace]
+    simp only [Matrix.diag,Matrix.mul_apply,Fintype.sum_prod_type]
+    simp only [A,step_entry,pair,Matrix.trace,Matrix.diag]
+    simp only [Matrix.mul_apply]
     conv_rhs => rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
 

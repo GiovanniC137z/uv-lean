@@ -50,7 +50,7 @@ theorem Box.add (h : Box b C f) (j : Box b D g) : Box b (C+D) (f+g) := by
   exact le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum
     (fun _ _ => norm_add_le ..)) (by positivity)) e
 
-theorem Box.scale (h : Box b C f) (u : ℝ) : Box b (|u|*C) (u • f) := by
+theorem Box.scale (h : Box b C f) (u : ℝ) : Box b (|u| *C) (u • f) := by
   refine ⟨h.base.scale u,fun hb d hd hd' a s => ?_⟩
   simp only [Pi.smul_apply,norm_smul,Real.norm_eq_abs,←Finset.mul_sum,
     mul_left_comm (d^4) |u|]
@@ -64,7 +64,7 @@ theorem Box.mul (h : Box b C f) (j : Box c D g) : Box (b || c) (C*D) (f*g) := by
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum ?_) (by positivity)) e
     exact fun _ _ => (norm_mul_le ..).trans (mul_le_mul_of_nonneg_left (j.base.bd _) (norm_nonneg _))
   · have e := mul_le_mul_of_nonneg_left (j.grid hh d hd hd' a s) h.nn
-    rw [mul_left_comm,Finset.mul_sum C] at e
+    rw [mul_left_comm,Finset.mul_sum] at e
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum ?_) (by positivity)) e
     exact fun _ _ => (norm_mul_le ..).trans (mul_le_mul_of_nonneg_right (h.base.bd _) (norm_nonneg _))
 

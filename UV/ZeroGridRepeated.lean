@@ -61,7 +61,7 @@ theorem Repeated.neg (h : Repeated b n C f) : Repeated b n C (-f) := by
     rw [show diff x (-f) = -diff x f by funext q; simp only [diff,Pi.sub_apply,Pi.neg_apply]; abel]
     exact ih (h.2 x)
 
-theorem Repeated.scale (h : Repeated b n C f) (a : ℝ) : Repeated b n (|a|*C) (a • f) := by
+theorem Repeated.scale (h : Repeated b n C f) (a : ℝ) : Repeated b n (|a| *C) (a • f) := by
   induction n generalizing f C with
   | zero => exact h.box.scale _
   | succ n ih =>
