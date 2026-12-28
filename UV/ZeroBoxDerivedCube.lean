@@ -75,11 +75,11 @@ variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 omit [Fintype K] in
 theorem cube_integrable {F : (L → ℝ) → A} (h : Continuous F) :
     Integrable F (cube L) := by
-  have hc : IsCompact {t : L → ℝ | ∀ i,t i∈Icc (0:ℝ) 1} :=
+  have hc : IsCompact (Set.pi univ (fun _ : L => Icc (0:ℝ) 1)) :=
     isCompact_univ_pi fun _ => isCompact_Icc
   obtain ⟨B,hB⟩ := hc.bddAbove_image h.norm.continuousOn
   exact (integrable_const B).mono' h.aestronglyMeasurable
-    (cube_ae.mono fun t ht => hB (mem_image_of_mem _ ht))
+    (cube_ae.mono fun t ht => hB (mem_image_of_mem _ (show t∈Set.pi univ (fun _ : L => Icc (0:ℝ) 1) from fun i _ => ht i)))
 
 theorem cube_restrict {F : (K → ℝ) → A} (h : Continuous F)
     {j : K → L} (hj : Function.Injective j) :
@@ -99,14 +99,15 @@ theorem split_contacts (g : L → Prop) [DecidablePred g]
       ∫ z,F z.1*G z.2 ∂(cube L).prod (cube L) := by
     calc
       _ = ∫ z,F (splice g z)*G (splice g z) ∂(cube L).prod (cube L) := by
-        rw [←hp.map_eq,integral_map hp.measurable.aemeasurable
+        conv_lhs => rw [←hp.map_eq]
+        rw [integral_map hp.measurable.aemeasurable
           (hf.mul hg).aestronglyMeasurable]
       _ = _ := by
         apply integral_congr_ae
         filter_upwards with z
-        rw [hF _ z.1 (fun i hi => if_pos hi),hG _ z.2 (fun i hi => if_neg hi)]
+        rw [hF (splice g z) z.1 (fun i hi => if_pos hi),hG (splice g z) z.2 (fun i hi => if_neg hi)]
   rw [he,integral_prod _ ((cube_integrable hf).mul_prod (cube_integrable hg))]
   simp_rw [integral_const_mul_of_integrable (cube_integrable hg)]
-  exact integral_mul_const_of_integrable (cube_integrable hf) _
+  exact integral_mul_const_of_integrable (cube_integrable hf)
 
 end UV.BoxLimit.Source

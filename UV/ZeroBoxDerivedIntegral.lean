@@ -66,7 +66,7 @@ theorem closed_average {us : List L} (hn : us.Nodup) :
     continuous_const.smul (atWord_cont H m u r q x l)
   refine ⟨tr.continuous.comp hc,?_⟩
   change (∫ t,tr (raw H m r.val u (r,t) q x l) ∂cube L)=tr (coefficient H m u r q x l)
-  rw [← tr.integral_comp_comm (cube_integrable hc),raw_average H m u r q x
+  rw [tr.integral_comp_comm (cube_integrable hc),raw_average H m u r q x
     (show l.sum.Nodup by rw [hl.mass];exact hn),coefficient]
 
 open UV.CommonSink in
@@ -76,6 +76,7 @@ theorem closed_images {d : ℝ} (hd : 0<d) (hq : ∀ i,Grid d (point (q i)))
       (collect (fun l => bill u r.val l • (∑' j,windingTerm H m u r q x d l j))
         (.mixed us)).trace := by
   rw [closed_average H m u r q x hn]
-  simp only [(word_images H m u r q x hd hq hx _).tsum_eq,coefficient]
+  simp only [(word_images H m u r q x hd hq hx _).tsum_eq]
+  rfl
 
 end UV.BoxLimit.Source

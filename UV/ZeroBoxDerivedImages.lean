@@ -58,11 +58,12 @@ include hd hq hx
 theorem lifted_sum (a b : Multiset L) :
     HasSum (lifted H u q x d a b) (link H u q x a b) := by
   classical
+  unfold lifted
   by_cases ha : spatial u a
-  · simp only [lifted,link,if_pos ha]
+  · simp only [link,if_pos ha]
     exact periodized_contact hd H.symbol (dirs u a.toList) (point (flux q b))
       (fun i => point (q (coord a i))) (hx.add (total_grid q hq b))
-  simp only [lifted,link,if_neg ha]
+  simp only [link,if_neg ha]
   exact hasSum_ite_eq (0:Mode) (1:Mat)
 
 theorem word_images (l : Word L) :
@@ -70,7 +71,7 @@ theorem word_images (l : Word L) :
   induction l with
   | nil =>
     change HasSum (fun _ : Unit => (1:Mat)) 1
-    simpa using (hasSum_fintype (fun _ : Unit => (1:Mat)))
+    simp
   | cons a l ih =>
     let F := fun j => H.inverse m r.val (x+drift q a l.sum) * lifted H u q x d a l.sum j
     let G := windingTerm H m u r q x d l

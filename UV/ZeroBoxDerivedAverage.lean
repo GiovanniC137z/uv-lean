@@ -38,11 +38,12 @@ def integrated : Word L → Mat
   | a::l => H.inverse m r.val (x+drift q a l.sum) * link H u q x a l.sum * integrated l
 
 theorem atCell_cont (a b : Multiset L) : Continuous (atCell H m u r q x a b) := by
+  unfold atCell
   by_cases ha : spatial u a
-  · simp only [atCell,blockValue,cell,if_pos ha,Block.vtx,frozen_value,symbol_eq]
+  · simp only [blockValue,cell,if_pos ha,Block.vtx,frozen_value,symbol_eq]
     exact continuous_const.mul ((jet_cont _ _).comp (continuous_const.add
       (position_cont q r a b)))
-  simp only [atCell,blockValue,cell,if_neg ha,Block.vtx]
+  simp only [blockValue,cell,if_neg ha,Block.vtx]
   exact continuous_const
 
 theorem atCell_congr {a : Multiset L} (b : Multiset L) {t v : L → ℝ}

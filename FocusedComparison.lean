@@ -9,6 +9,11 @@ import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import UV.CTRootedSource
+import Mathlib.Analysis.Complex.RealDeriv
+import UV.CTFinishPrepared
+import UV.ZeroBoxThermodynamic
+import UV.ZeroBoxFourier
 
 /-! Mixed source variations with labelled incident legs. A contact is
 an unordered multiset of labels. The sequence of contacts is ordered,
@@ -1316,11 +1321,11 @@ variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 omit [Fintype K] in
 theorem cube_integrable {F : (L → ℝ) → A} (h : Continuous F) :
     Integrable F (cube L) := by
-  have hc : IsCompact {t : L → ℝ | ∀ i,t i∈Icc (0:ℝ) 1} :=
+  have hc : IsCompact (Set.pi univ (fun _ : L => Icc (0:ℝ) 1)) :=
     isCompact_univ_pi fun _ => isCompact_Icc
   obtain ⟨B,hB⟩ := hc.bddAbove_image h.norm.continuousOn
   exact (integrable_const B).mono' h.aestronglyMeasurable
-    (cube_ae.mono fun t ht => hB (mem_image_of_mem _ ht))
+    (cube_ae.mono fun t ht => hB (mem_image_of_mem _ (show t∈Set.pi univ (fun _ : L => Icc (0:ℝ) 1) from fun i _ => ht i)))
 
 theorem cube_restrict {F : (K → ℝ) → A} (h : Continuous F)
     {j : K → L} (hj : Function.Injective j) :
@@ -1340,15 +1345,16 @@ theorem split_contacts (g : L → Prop) [DecidablePred g]
       ∫ z,F z.1*G z.2 ∂(cube L).prod (cube L) := by
     calc
       _ = ∫ z,F (splice g z)*G (splice g z) ∂(cube L).prod (cube L) := by
-        rw [←hp.map_eq,integral_map hp.measurable.aemeasurable
+        conv_lhs => rw [←hp.map_eq]
+        rw [integral_map hp.measurable.aemeasurable
           (hf.mul hg).aestronglyMeasurable]
       _ = _ := by
         apply integral_congr_ae
         filter_upwards with z
-        rw [hF _ z.1 (fun i hi => if_pos hi),hG _ z.2 (fun i hi => if_neg hi)]
+        rw [hF (splice g z) z.1 (fun i hi => if_pos hi),hG (splice g z) z.2 (fun i hi => if_neg hi)]
   rw [he,integral_prod _ ((cube_integrable hf).mul_prod (cube_integrable hg))]
   simp_rw [integral_const_mul_of_integrable (cube_integrable hg)]
-  exact integral_mul_const_of_integrable (cube_integrable hf) _
+  exact integral_mul_const_of_integrable (cube_integrable hf)
 
 end UV.BoxLimit.Source
 
@@ -1472,11 +1478,12 @@ def integrated : Word L → Mat
   | a::l => H.inverse m r.val (x+drift q a l.sum) * link H u q x a l.sum * integrated l
 
 theorem atCell_cont (a b : Multiset L) : Continuous (atCell H m u r q x a b) := by
+  unfold atCell
   by_cases ha : spatial u a
-  · simp only [atCell,blockValue,cell,if_pos ha,Block.vtx,frozen_value,symbol_eq]
+  · simp only [blockValue,cell,if_pos ha,Block.vtx,frozen_value,symbol_eq]
     exact continuous_const.mul ((jet_cont _ _).comp (continuous_const.add
       (position_cont q r a b)))
-  simp only [atCell,blockValue,cell,if_neg ha,Block.vtx]
+  simp only [blockValue,cell,if_neg ha,Block.vtx]
   exact continuous_const
 
 theorem atCell_congr {a : Multiset L} (b : Multiset L) {t v : L → ℝ}
@@ -1596,11 +1603,12 @@ include hd hq hx
 theorem lifted_sum (a b : Multiset L) :
     HasSum (lifted H u q x d a b) (link H u q x a b) := by
   classical
+  unfold lifted
   by_cases ha : spatial u a
-  · simp only [lifted,link,if_pos ha]
+  · simp only [link,if_pos ha]
     exact periodized_contact hd H.symbol (dirs u a.toList) (point (flux q b))
       (fun i => point (q (coord a i))) (hx.add (total_grid q hq b))
-  simp only [lifted,link,if_neg ha]
+  simp only [link,if_neg ha]
   exact hasSum_ite_eq (0:Mode) (1:Mat)
 
 theorem word_images (l : Word L) :
@@ -1608,7 +1616,7 @@ theorem word_images (l : Word L) :
   induction l with
   | nil =>
     change HasSum (fun _ : Unit => (1:Mat)) 1
-    simpa using (hasSum_fintype (fun _ : Unit => (1:Mat)))
+    simp
   | cons a l ih =>
     let F := fun j => H.inverse m r.val (x+drift q a l.sum) * lifted H u q x d a l.sum j
     let G := windingTerm H m u r q x d l
@@ -1698,7 +1706,7 @@ theorem closed_average {us : List L} (hn : us.Nodup) :
     continuous_const.smul (atWord_cont H m u r q x l)
   refine ⟨tr.continuous.comp hc,?_⟩
   change (∫ t,tr (raw H m r.val u (r,t) q x l) ∂cube L)=tr (coefficient H m u r q x l)
-  rw [← tr.integral_comp_comm (cube_integrable hc),raw_average H m u r q x
+  rw [tr.integral_comp_comm (cube_integrable hc),raw_average H m u r q x
     (show l.sum.Nodup by rw [hl.mass];exact hn),coefficient]
 
 open UV.CommonSink in
@@ -1708,7 +1716,775 @@ theorem closed_images {d : ℝ} (hd : 0<d) (hq : ∀ i,Grid d (point (q i)))
       (collect (fun l => bill u r.val l • (∑' j,windingTerm H m u r q x d l j))
         (.mixed us)).trace := by
   rw [closed_average H m u r q x hn]
-  simp only [(word_images H m u r q x hd hq hx _).tsum_eq,coefficient]
+  simp only [(word_images H m u r q x hd hq hx _).tsum_eq]
+  rfl
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Labelled multilinear source coefficients. Extracting any mixed
+jet at zero selects exactly its own contact, even if two independent
+labels carry identical Fourier transfers. No factorial is missing. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped ContDiff
+variable {L : Type} [Fintype L] [DecidableEq L]
+
+def pulse (i : L) : L → ℝ := Pi.single i 1
+
+def mon (A : Finset L) (y : L → ℝ) : ℂ := ↑(∏ i ∈ A,y i)
+
+omit [DecidableEq L] in
+theorem mon_smooth (A : Finset L) : ContDiff ℝ ∞ (mon A) := by
+  apply Complex.ofRealCLM.contDiff.comp
+  exact ContDiff.prod (fun i _ => contDiff_apply ℝ ℝ i)
+
+omit [Fintype L] [DecidableEq L] in
+theorem mon_zero {A : Finset L} (ha : A≠∅) : mon A 0=0 := by
+  obtain ⟨i,hi⟩ := Finset.nonempty_iff_ne_empty.mpr ha
+  simp only [mon,Pi.zero_apply,Finset.prod_eq_zero hi (show (0:ℝ)=0 from rfl),Complex.ofReal_zero]
+
+omit [Fintype L] in
+theorem fixed_monomial {A : Finset L} {i : L} (hi : i∉A) (y : L → ℝ) (t : ℝ) :
+    mon A (y+t • pulse i)=mon A y := by
+  unfold mon
+  congr 1
+  apply Finset.prod_congr rfl
+  intro j hj
+  have h : j≠i := fun h => hi (h ▸ hj)
+  simp [pulse,h]
+
+theorem mon_line (i : L) (A : Finset L) :
+    ctJet [pulse i] (mon A) = if i∈A then mon (A.erase i) else fun _ => 0 := by
+  funext y
+  by_cases hi : i∈A
+  · rw [if_pos hi]
+    have hm (z : L → ℝ) : mon A z = (z i:ℂ)*mon (A.erase i) z := by
+      rw [mon,mon,← Finset.mul_prod_erase _ _ hi,Complex.ofReal_mul]
+    have h (t : ℝ) : mon A (y+t • pulse i)=((y i+t:ℝ):ℂ)*mon (A.erase i) y := by
+      rw [hm,fixed_monomial (Finset.notMem_erase _ _)]
+      simp [pulse]
+    change deriv (fun t : ℝ => mon A (y+t • pulse i)) 0=_
+    simp only [h]
+    simpa using (((hasDerivAt_id' (0:ℝ)).const_add (y i)).ofReal_comp.mul_const
+      (mon (A.erase i) y)).deriv
+  rw [if_neg hi]
+  simp only [ctJet,fixed_monomial hi,deriv_const']
+
+theorem mon_jet (l : List L) (A : Finset L) :
+    ctJet (l.map pulse) (mon A) 0 = if (l:Multiset L)=A.val then 1 else 0 := by
+  induction l generalizing A with
+  | nil =>
+    by_cases h : A=∅
+    · simp [h,ctJet,mon]
+    have hv : (0:Multiset L)≠A.val := fun he => h (Finset.val_inj.mp he.symm)
+    simp [ctJet,mon_zero h,hv]
+  | cons i l ih =>
+    have hp : (pulse i :: l.map pulse).Perm (l.map pulse ++ [pulse i]) := by
+      simpa using (List.perm_append_comm (l₁:=[pulse i]) (l₂:=l.map pulse))
+    rw [List.map_cons,jet_perm (mon_smooth A) hp,ctJet_append,mon_line]
+    by_cases hi : i∈A
+    · have hh : i ::ₘ (A.erase i).val=A.val := by
+        rw [←Finset.insert_val_of_notMem (Finset.notMem_erase i A),Finset.insert_erase hi]
+      rw [if_pos hi,ih,←hh,←Multiset.cons_coe,Multiset.cons_inj_right]
+    have he : (↑(i::l):Multiset L)≠A.val :=
+      fun h => hi (show i∈A.val by rw [←h];simp)
+    rw [if_neg hi,if_neg he]
+    cases l.map pulse with
+    | nil => rfl
+    | cons => exact ctJet_const _ _ _ _
+
+end UV.BoxLimit.Source
+
+end
+
+/-! All derivative orders of a given labelled source are obtained
+from a single smooth pencil. Repeated labels are absent from the
+square-free source projection, whereas repeated transfers are allowed. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped ContDiff Matrix.Norms.L2Operator
+variable {L ι : Type} [Fintype L] [DecidableEq L] [Fintype ι] [DecidableEq ι]
+local notation "Mat" => Matrix ι ι ℂ
+
+def mon₀ (A : Finset L) (y : L → ℝ) := mon A y-mon A 0
+
+omit [DecidableEq L] in
+theorem mon₀_smooth (A : Finset L) : ContDiff ℝ ∞ (mon₀ A) :=
+  (mon_smooth A).sub contDiff_const
+
+theorem mon₀_jet (i : L) (l : List L) (A : Finset L) :
+    ctJet ((i::l).map pulse) (mon₀ A) 0 =
+      if (↑(i::l):Multiset L)=A.val then 1 else 0 := by
+  rw [←mon_jet]
+  have he : mon₀ A=fun y => mon A y+(-mon A 0) := funext fun _ => sub_eq_add_neg _ _
+  rw [he,ctJet_add (mon_smooth A) contDiff_const,List.map_cons,ctJet_const,add_zero]
+
+def series (C : Multiset L → Mat) (y : L → ℝ) : Mat :=
+  ∑ A : Finset L,mon₀ A y • C A.val
+
+theorem series_jet (C : Multiset L → Mat) {i : L} {l : List L} (hn : (i::l).Nodup) :
+    ctJet ((i::l).map pulse) (series C) 0 = C (↑(i::l)) := by
+  let B : Finset L := ⟨↑(i::l),hn⟩
+  let f := fun (A : Finset L) (y : L → ℝ) => mon₀ A y • C A.val
+  have h (A : Finset L) : ContDiff ℝ ∞ (f A) :=
+    ((ContinuousLinearMap.toSpanSingleton ℂ (C A.val)).restrictScalars ℝ).contDiff.comp
+      (mon₀_smooth A)
+  unfold series
+  rw [ctJet_sum Finset.univ f h,Finset.sum_eq_single B]
+  · dsimp only [f]
+    rw [ctJet_amp (mon₀_smooth B),mon₀_jet,if_pos (show (↑(i::l):Multiset L)=B.val from rfl),one_smul]
+  · intro A _ he
+    dsimp only [f]
+    rw [ctJet_amp (mon₀_smooth A),mon₀_jet,if_neg (show (↑(i::l):Multiset L)≠A.val from
+      fun hh => he (Finset.val_inj.mp hh.symm)),zero_smul]
+  simp
+
+theorem series_contacts {B : Type} {F : B → CTField Unit (Matrix ι ι ℂ)}
+    (C : Multiset L → RootMomentum → Mat)
+    (hc : ∀ a,(∀ x,C a x=0) ∨ ∃ b z,∀ x,C a x=(z:ℂ) • F b () x) :
+    CTContacts F (fun _ x => series (fun a => C a x)) := by
+  apply CTContacts.finite_sum Finset.univ
+    (fun (A : Finset L) _ x y => mon₀ A y • C A.val x)
+  intro A
+  rcases hc A.val with h|⟨b,z,h⟩
+  · simp only [h,smul_zero];exact .zero
+  have he : (fun (_ : Unit) x y => mon₀ A y • C A.val x)=
+      fun (s : Unit) x y => z • (mon₀ A y • F b s x) := by
+    funext s x y
+    rw [h,smul_comm]
+  rw [he]
+  exact (CTContacts.mark b _ (mon₀_smooth A) (sub_self _)).scale
+    (fun _ => z) measurable_const ‖z‖ (fun _ => le_rfl)
+
+end UV.BoxLimit.Source
+
+end
+
+/-! A concrete Fourier action with a single source variable per label.
+All subsets contribute to the same entry when their transfers agree.
+The temporal primitive has been factored out, leaving −1 on each
+singleton temporal vertex. The spatial part is the straight Wilson
+multiplier, with the column momentum as its base. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator
+open Classical
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι]
+local notation "Mat" => Matrix ι ι ℂ
+variable (H : RootedHopping ι) (u : Kind L) (q : L → V)
+
+def momentum (a : Multiset L) := orderedPhotonChart (flux q a)
+def chord (j : RootMomentum) (a : Multiset L) : RootWilsonRoute Unit :=
+  ⟨a.toList.length,dirs u a.toList,fun _ => j.2,fun k _ => point (q (coord a k)),
+   measurable_const,fun _ => measurable_const⟩
+
+def incoming (i : RootMomentum) (a : Multiset L) := i-momentum q a
+
+def onContact (i j : RootMomentum) (a : Multiset L) (_ : RootMomentum) : Mat :=
+  if incoming q i a=j then
+    if spatial u a then 0 else if a.card=1 then (-1:ℂ) • (1:Mat) else 0
+  else 0
+
+def hopContact (i j : RootMomentum) (a : Multiset L) (x : RootMomentum) : Mat :=
+  if incoming q i a=j then
+    if spatial u a then ctRoot H (chord u q j a) () x else 0
+  else 0
+
+variable [Fintype L] [DecidableEq L]
+
+def targets (i : RootMomentum) : Finset RootMomentum :=
+  Finset.univ.image (fun A : Finset L => incoming q i A.val)
+
+def action : CTAction H Unit (L → ℝ) RootMomentum where
+  shift i _ := i
+  measurable _ := measurable_const
+  V i j _ x := series (fun a => onContact (ι:=ι) u q i j a x)
+  W i j _ x := series (fun a => hopContact H u q i j a x)
+  temporal := by
+    intro i j
+    apply series_contacts (onContact (ι:=ι) u q i j)
+    intro a
+    by_cases hi : incoming q i a=j
+    · by_cases ha : spatial u a
+      · left;simp [onContact,hi,ha]
+      by_cases ht : a.card=1
+      · right;exact ⟨(),-1,fun x => by simp [onContact,hi,ha,ht,ctTemporal,ctVertex]⟩
+      left;simp [onContact,hi,ha,ht]
+    left;simp [onContact,hi]
+  spatial := by
+    intro i j
+    apply series_contacts (hopContact H u q i j)
+    intro a
+    by_cases hi : incoming q i a=j
+    · by_cases ha : spatial u a
+      · right;exact ⟨chord u q j a,1,fun x => by simp [hopContact,hi,ha]⟩
+      left;simp [hopContact,hi,ha]
+    left;simp [hopContact,hi]
+  steps := targets q
+  support := by
+    intro i j hj _ x y
+    have hh (A : Finset L) : incoming q i A.val≠j :=
+      fun h => hj (Finset.mem_image.mpr ⟨A,Finset.mem_univ _,h⟩)
+    simp only [series,onContact,hopContact,hh,if_false,smul_zero,Finset.sum_const_zero,and_self]
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Elementary jets of the interpolated action. The signs of the
+primitive and the exact power of the interpolation parameter are
+fixed at the operator level. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator
+open Classical
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι]
+local notation "Mat" => Matrix ι ι ℂ
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) (q : L → V) (x : RootMomentum)
+
+theorem momentum_zero : momentum q 0=0 := by
+  have he := chart_sum 0 0
+  rw [add_zero] at he
+  exact (show momentum q 0=orderedPhotonChart 0 by simp [momentum,flux]).trans
+    (add_left_cancel ((add_zero _).trans he)).symm
+
+theorem suffix (a b : Multiset L) :
+    incoming q (momentum q (a+b)) a=momentum q b := by
+  rw [incoming,momentum,flux_add,chart_sum,add_comm,add_sub_cancel_right]
+  rfl
+
+def valueAt (a : Multiset L) (j : RootMomentum) (x : RootMomentum) : Mat :=
+  if spatial u a then ctRoot H (chord u q j a) () x else 1
+
+theorem valueAt_link (a b : Multiset L) :
+    valueAt H u q a (momentum q b) x=link H u q x a b := by
+  unfold valueAt link
+  split_ifs <;> rfl
+
+theorem valueAt_zero : valueAt H u q 0 0 x=H.symbol x.2 := by
+  simp [valueAt,spatial,ctRoot,chord,RootWilsonRoute.value,gradedWilsonMark,iteratedFDeriv_zero_apply]
+
+variable [Fintype L] [DecidableEq L]
+
+theorem reached (i : RootMomentum) {a : Multiset L} (ha : a.Nodup) :
+    incoming q i a∈targets q i :=
+  Finset.mem_image.mpr ⟨⟨a,ha⟩,Finset.mem_univ _,rfl⟩
+
+theorem operator_step (r : ℝ) (i j : RootMomentum) {k : L} {ks : List L}
+    (hn : (k::ks).Nodup) {l : Word L} (hl : l≠[]) :
+    ctJet ((k::ks).map pulse) ((action H u q).operator m (fun _ => r) i j () x) 0 =
+      if incoming q i (↑(k::ks))=j then factor u r (↑(k::ks)) l •
+        valueAt H u q (↑(k::ks)) j x else 0 := by
+  let a : Multiset L := ↑(k::ks)
+  rw [List.map_cons,CTAction.operator_jet]
+  have ht := series_jet (fun b => onContact (ι:=ι) u q i j b x) hn
+  have hw := series_jet (fun b => hopContact H u q i j b x) hn
+  change ctJet ((k::ks).map pulse) (series (fun b => onContact (ι:=ι) u q i j b x)) 0 +
+    (r:ℂ) • ctJet ((k::ks).map pulse) (series (fun b => hopContact H u q i j b x)) 0=_
+  rw [ht,hw]
+  by_cases hij : incoming q i a=j
+  · by_cases ha : spatial u a
+    · dsimp only [a] at hij ha
+      simp [onContact,hopContact,hij,ha,factor,hl,valueAt]
+    dsimp only [a] at hij ha
+    simp only [onContact,hopContact,hij,if_true,ha,if_false,smul_zero,add_zero,factor,hl,
+      valueAt,ne_eq,not_false_eq_true,true_and]
+    split_ifs <;> simp
+  dsimp only [a] at hij
+  simp only [onContact,hopContact,hij,if_false,smul_zero,add_zero]
+
+theorem root_step (r : ℝ) {ks : List L} (hn : ks.Nodup) :
+    ctJet (ks.map pulse) ((action H u q).hop (momentum q ks) 0 () x) 0 =
+      factor u r ks [] • link H u q x ks 0 := by
+  rw [←valueAt_link,momentum_zero]
+  cases ks with
+  | nil =>
+    rw [List.map_nil,ctJet,CTAction.hop,CTContacts.unmarked ((action H u q).spatial _ _)]
+    simp [momentum_zero,valueAt_zero,factor,spatial,action]
+  | cons k ks =>
+    rw [List.map_cons,CTAction.hop_jet]
+    change ctJet ((k::ks).map pulse) (series
+      (fun b => hopContact H u q (momentum q (↑(k::ks))) 0 b x)) 0=_
+    rw [series_jet _ hn]
+    simp only [hopContact,incoming,sub_self,if_true,factor,valueAt]
+    split_ifs <;> simp_all
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Exact travel of every marked inverse and contact through the
+actual Fourier action. The induction follows the operator product
+from the input column. Its index is the sum of the downstream
+momenta, including temporal components. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator
+open Classical
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι]
+local notation "Mat" => Matrix ι ι ℂ
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) (r : Time)
+  (q : L → V) (x : RootMomentum)
+
+def lead (a b : Multiset L) : Mat :=
+  H.inverse m r.val (x+drift q a b) * (factor u r.val a [0] • link H u q x a b)
+
+theorem step_coeff (a : Multiset L) {l : Word L} {b} (h : Valid l b) :
+    lead H m u r q x a b * coefficient H m u r q x l=coefficient H m u r q x (a::l) := by
+  have hf : factor u r.val a [0]=factor u r.val a l := by simp [factor,h.ne]
+  rw [lead,hf,coefficient,coefficient,bill,integrated,h.mass]
+  simp only [smul_mul_assoc,mul_smul_comm,←mul_smul,mul_comm (bill u r.val l) (factor u r.val a l)]
+
+theorem step_collect (a : Multiset L) {p : CTVariation L} {b} (h : Uses p b) :
+    lead H m u r q x a b * collect (coefficient H m u r q x) p =
+      collect (before a (coefficient H m u r q x)) p :=
+  h.map (act (lead H m u r q x a b)) _ _ fun _ hl => step_coeff H m u r q x a hl
+
+variable [Fintype L] [DecidableEq L]
+
+def pencil := (action H u q).source m (r:=fun _ => r.val) measurable_const
+  (fun _ => abs_le.mpr r.property)
+
+theorem route_start {ks : List L} (hn : ks.Nodup) :
+    (pencil H m u r q).route () x (tag pulse (.root ks)) (momentum q ks) 0 =
+      coefficient H m u r q x [ks] := by
+  rw [tag,CTShift.route]
+  change H.inverse m r.val (x+momentum q ks) *
+    ctJet (ks.map pulse) ((action H u q).hop (momentum q ks) 0 () x) 0=_
+  rw [root_step H u q x r.val hn]
+  simp [coefficient,bill,integrated,mul_smul_comm,drift,momentum]
+
+theorem route_insert {ks : List L} {k : L} (hn : (k::ks).Nodup) (b : Multiset L)
+    (p : CTVariation L) :
+    (pencil H m u r q).route () x (tag pulse (.insert k ks p))
+      (momentum q ((↑(k::ks):Multiset L)+b)) 0 =
+      lead H m u r q x (↑(k::ks)) b *
+        (pencil H m u r q).route () x (tag pulse p) (momentum q b) 0 := by
+  let a : Multiset L := ↑(k::ks)
+  let i := momentum q (a+b)
+  have hs : incoming q i a=momentum q b := suffix q a b
+  have hj (j : RootMomentum) : ctJet (pulse k::ks.map pulse)
+      ((pencil H m u r q).D i j () x) 0 =
+      if momentum q b=j then factor u r.val a [0] • valueAt H u q a j x else 0 := by
+    rw [←hs]
+    exact operator_step H m u q x r.val i j hn (l:=[0]) (by simp)
+  rw [tag,CTShift.route,Finset.sum_eq_single (momentum q b)]
+  · rw [hj,if_pos rfl,valueAt_link]
+    rfl
+  · intro j _ h
+    rw [hj,if_neg h.symm,mul_zero,zero_mul]
+  intro h
+  exact False.elim (h (hs ▸ reached q i (a:=a) hn))
+
+theorem routed_variation {p : CTVariation L} {b} (h : Uses p b) (hn : b.Nodup) :
+    (pencil H m u r q).route () x (tag pulse p) (momentum q b) 0 =
+      collect (coefficient H m u r q x) p := by
+  induction h with
+  | root vs => exact route_start H m u r q x hn
+  | insert v vs h ih =>
+    obtain ⟨ha,hb,_⟩ := Multiset.nodup_add.mp hn
+    rw [collect,←step_collect H m u r q x _ h,←ih hb]
+    exact route_insert H m u r q x (k:=v) (ks:=vs) ha _ _
+  | add _ _ ih hk => rw [tag,CTShift.route,collect,ih hn,hk hn]
+  | neg _ ih => rw [tag,CTShift.route,collect,ih hn]
+
+end UV.BoxLimit.Source
+
+end
+
+/-! The source density before extraction of the translation delta
+is a matrix element from the input column to the transferred row.
+On the conserving surface this is a based derivative of the
+normalized logarithm. No infinite determinant is needed. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator
+open Classical
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι] [Fintype L] [DecidableEq L]
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) (us : List L)
+  (q : L → V) (x : RootMomentum)
+
+def radiate (r : Time) :=
+  ((pencil H m u r q).route () x (CTVariation.mixed (us.map pulse))
+    (momentum q us) 0).trace
+
+def clamp (t : ℝ) : Time := ⟨fraction t,abs_le.mp (by simpa only [Real.norm_eq_abs] using fraction_bound t)⟩
+
+theorem clamp_meas : Measurable clamp := by
+  unfold clamp fraction
+  fun_prop
+
+theorem clamp_unit {t : ℝ} (ht : t∈Icc (0:ℝ) 1) : (clamp t).val=t := by
+  simp [clamp,fraction,max_eq_right ht.1,min_eq_right ht.2]
+
+def density := ∫ t,radiate H m u us q x (clamp t) ∂segment
+
+variable {us}
+
+theorem radiate_eq (hn : us.Nodup) (r : Time) :
+    radiate H m u us q x r=(∫ t,closed H m u us ((r,t),q) x ∂cube L) := by
+  rw [radiate,←tag_mixed,routed_variation H m u r q x (uses_mixed us) hn,
+    closed_average H m u r q x hn]
+
+open UV.CommonSink in
+theorem radiate_grid {d : ℝ} (hd : 0<d) (hq : ∀ i,Grid d (point (q i)))
+    (hx : Grid d x.2) (hn : us.Nodup) (r : Time) :
+    radiate H m u us q x r =
+      (collect (fun l => bill u r.val l • (∑' j,windingTerm H m u r q x d l j))
+        (.mixed us)).trace := by
+  rw [radiate_eq H m u q x hn,closed_images H m u r q x hd hq hx hn]
+
+theorem traced {t : ℝ} (ht : t∈Icc (0:ℝ) 1) (hq : momentum q us=0) :
+    (action H u q).rootDensity m (us.map pulse) 0 () x t =
+      radiate H m u us q x (clamp t) := by
+  rw [radiate,hq,CTAction.rootDensity,dif_pos ht]
+  unfold CTShift.density pencil
+  have h : clamp t=⟨t,by exact ⟨le_trans (by norm_num) ht.1,ht.2⟩⟩ := Subtype.ext (clamp_unit ht)
+  rw [h]
+  rfl
+
+theorem log_jet (hm : 0<m) (hq : momentum q us=0) (S : Finset RootMomentum) (h0 : 0∈S)
+    (hs : (action H u q).reach m (us.map pulse) 0 ⊆ S) :
+    ctJet (us.map pulse) ((action H u q).basedLog m S () x ⟨0,h0⟩) 0 =
+      density H m u us q x := by
+  rw [CTAction.based_jet _ hm _ S _ hs,density,segment]
+  exact setIntegral_congr_fun measurableSet_Icc fun _ ht => traced H m u q x ht hq
+
+theorem stable_log (hm : 0<m) (hq : momentum q us=0) :
+    ∀ᶠ S : Finset RootMomentum in atTop,∀ h0 : (0:RootMomentum)∈S,
+      ctJet (us.map pulse) ((action H u q).basedLog m S () x ⟨0,h0⟩) 0 =
+        density H m u us q x :=
+  (eventually_ge_atTop _).mono fun S hs h0 => log_jet H m u q x hm hq S h0 hs
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Interchange the common fraction law with the charged integral,
+including the piecewise-constant extension of a sampled loop.
+The needed Fubini hypotheses follow from the absolute raw estimates
+before the frequency integration, for both measures. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open UV.CommonSink
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι] [Fintype L] [DecidableEq L]
+
+def interpolation : Measure Time := segment.map clamp
+
+instance interpolation_prob : IsProbabilityMeasure interpolation :=
+  Measure.isProbabilityMeasure_map clamp_meas.aemeasurable
+
+def law (L : Type) [Fintype L] := interpolation.prod (cube L)
+
+instance law_prob : IsProbabilityMeasure (law L) := by
+  unfold law
+  infer_instance
+
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) {us : List L} (q : L → V)
+
+theorem law_average (x : RootMomentum) (hn : us.Nodup)
+    (hf : Integrable (fun s => closed H m u us (s,q) x) (law L)) :
+    (∫ s,closed H m u us (s,q) x ∂law L)=density H m u us q x := by
+  unfold law at hf ⊢
+  rw [integral_prod _ hf]
+  let g := fun r : Time => ∫ t,closed H m u us ((r,t),q) x ∂cube L
+  have hg : AEStronglyMeasurable g (segment.map clamp) :=
+    hf.integral_prod_left.aestronglyMeasurable
+  change (∫ r,g r ∂segment.map clamp)=_
+  rw [integral_map clamp_meas.aemeasurable hg,density]
+  exact integral_congr_ae (.of_forall fun t => (radiate_eq H m u q x hn (clamp t)).symm)
+
+variable {m} (hm : 0<m) [Nonempty ι]
+include hm
+
+theorem source_control (us : List L) :
+    Measurable (fun z : Args L × RootMomentum => closed H m u us z.1 z.2) ∧
+      ∃ A : ℝ,∀ s,Raw A (closed H m u us s) := by
+  have h := (expression_jet hm (expression u H m us) 0).base
+  exact ⟨(ct_loop_bounds (H:=H) (r:=lapse ∘ Prod.fst) (f:=closed H m u us)
+    hm (lapse_meas.comp measurable_fst) (fun z => lapse_abs z.1) h).1,
+    raw_control H hm (r:=lapse ∘ Prod.fst) (fun z => lapse_abs z.1) h⟩
+
+theorem measured_loop (hn : us.Nodup) (f : RootMomentum → RootMomentum)
+    (hf : Measurable f) (hcost : ∀ (A : ℝ) (F : RootMomentum → ℂ),Raw A F →
+      Integrable (fun y => F (f y)) ∧ (∫ y,‖F (f y)‖)≤A) :
+    Integrable (fun y => density H m u us q (f y)) ∧
+    (∫ s,∫ y,closed H m u us (s,q) (f y) ∂volume ∂law L)=∫ y,density H m u us q (f y) := by
+  obtain ⟨he,A,ha⟩ := source_control H u hm us
+  let F : CTField (Args L) ℂ := fun z y => closed H m u us z (f y)
+  have hf' : Measurable (fun z : Args L × RootMomentum => F z.1 z.2) :=
+    he.comp (measurable_fst.prodMk (hf.comp measurable_snd))
+  have hi := uniform_joint (law L) (F:=F) hf' (fun z => hcost A _ (ha z)) q
+  have heq : (fun y => ∫ s,F (s,q) y ∂law L)=ᵐ[volume]
+      fun y => density H m u us q (f y) :=
+    hi.prod_left_ae.mono fun y hy => law_average H m u q (f y) hn hy
+  exact ⟨hi.integral_prod_right.congr heq,(integral_integral_swap hi).trans (integral_congr_ae heq)⟩
+
+theorem continuum_law (hn : us.Nodup) :
+    total (law L) (closed H m u us) q=∫ x,density H m u us q x :=
+  (measured_loop H u q hm hn id measurable_id (fun _ _ h => ⟨h.joint,h.total⟩)).2
+
+theorem box_law {d : ℝ} (hd : 0<d) (hs : d≤1) (hn : us.Nodup) :
+    imageSum (law L) (closed H m u us) d q=boxIntegral d (density H m u us q) := by
+  let f : RootMomentum → RootMomentum := fun y => (y.1,floorAt d y.2+0)
+  have hf : Measurable f := measurable_fst.prodMk
+    (((floor_meas d).comp measurable_snd).add measurable_const)
+  obtain ⟨hi,he⟩ := measured_loop H u q hm hn f hf (fun _ _ h => h.grid d hd hs 0)
+  obtain ⟨_,_,ha⟩ := source_control H u hm us
+  rw [show boxIntegral d (density H m u us q)=∫ y,density H m u us q (f y) from
+    (integral_prod_symm _ hi).symm,←he]
+  exact integral_congr_ae (.of_forall fun s =>
+    (integral_prod_symm _ ((ha (s,q)).grid d hd hs 0).1).symm)
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Inputs to the limit theorem are raw marked actions. For a loop,
+the only combinatorial data are the list of distinct legs, the kind
+of each mark and incidence at the corner. The winding and continuum
+coefficients use the very same derivative. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι] [Fintype L] [DecidableEq L]
+  (M : GradedMatterModel ι) {k : L → Role}
+
+inductive CornerData (k : L → Role) where
+  | external (h : ∀ i,k i=.free)
+  | loop (u : Kind L) (us : List L) (hn : us.Nodup) (h : Incident u us k)
+
+def CornerData.limitValue : CornerData k → (L → V) → ℂ
+  | .external _ => fun _ => 1
+  | .loop u us _ _ => fun q => ∫ x,density M.rooted M.mass u us q x
+
+def CornerData.boxValue : CornerData k → ℝ → (L → V) → ℂ
+  | .external _ => fun _ _ => 1
+  | .loop u us _ _ => fun d q => boxIntegral d (density M.rooted M.mass u us q)
+
+def CornerData.envelope : CornerData k → ℝ → (L → V) → ℂ
+  | .external _ => fun _ _ => 1
+  | .loop u us _ _ => imageSum (law L) (closed M.rooted M.mass u us)
+
+variable [Nonempty ι]
+
+theorem CornerData.components (D : CornerData k) :
+    Components M k (D.envelope M) (D.limitValue M) := by
+  cases D with
+  | external h => exact .openLine h
+  | loop u us hn h =>
+    have he : (fun q => ∫ x,density M.rooted M.mass u us q x)=
+        total (law L) (closed M.rooted M.mass u us) :=
+      funext fun q => (continuum_law M.rooted u q M.mass_pos hn).symm
+    rw [limitValue,he]
+    exact .cycle (law L) lapse_meas lapse_abs (expression u M.rooted M.mass us)
+      (assembled M.rooted M.mass u hn h)
+
+theorem CornerData.on_grid (D : CornerData k) {d : ℝ} (hd : 0<d) (hs : d≤1) :
+    D.envelope M d=D.boxValue M d := by
+  cases D with
+  | external h => rfl
+  | loop u us hn h => exact funext fun q => box_law M.rooted u q M.mass_pos hd hs hn
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Thermodynamic limit at fixed nonexceptional transfers, with joint
+external packets, and at arbitrary charged two-point momenta. All
+three limits start at the concrete Fourier source. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open UV.CommonSink
+local notation "V" => OSFourSpace
+
+open UV.SectorPlane.CTPacketGraph
+variable {E : Type} {n : ℕ} [Fintype E] [DecidableEq E]
+  (G : CTPacketGraph E n) (R : WilsonIncidenceBasis G.Row)
+variable (L : E → CTPhoton) {T : Type} [Fintype T] [DecidableEq T]
+local notation "Corner" => Option (Fin n)
+local notation "End" => E × Bool
+local notation "Leg" => (E × Bool) ⊕ T
+
+open scoped SchwartzMap
+variable {v a : ℝ} (g : GradedGaugeCutoff v) (hv : 0<v) (ha : 0<a)
+  {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (M : GradedMatterModel ι)
+  (D : (c : Option (Fin n)) → CornerData (chargeRole G L c (T:=T)))
+  {d : ℕ → ℝ}
+
+
+variable {X : Type} [TopologicalSpace X] [SecondCountableTopology X]
+  [MeasurableSpace X] [BorelSpace X]
+local notation "Active" => (X × (Fin n → V)) × Chart R
+
+local notation "values" => (fun c => CornerData.limitValue M (D c))
+local notation "boxes" => (fun c => CornerData.boxValue M (D c))
+
+theorem box_eq {δ : ℝ} (hd : 0<δ) (hs : δ≤1) :
+    (fun c => (D c).envelope M δ)=fun c => (D c).boxValue M δ :=
+  funext fun c => (D c).on_grid M hd hs
+
+include hv ha
+
+theorem source_fixed {b : ℕ → Fin n → V} {t : Fin n → V}
+    (h : MeshData G d b t) {x : ℕ → X} {u : X} (hu : Tendsto x atTop (𝓝 u))
+    {y : Active → T → V} (hy : Continuous y) {w : Active → ℂ}
+    (hw : Amplitude M g a (transfer G R) w) :
+    Tendsto (fun i => ∫ z,chargedBox (transfer G R) y w boxes (d i) ((x i,b i),emit (d i) ∘ z) *
+        (direct G g L a (R.flow (b i) (emit (d i) ∘ z)) : ℂ)
+      ∂Measure.pi (fun _ : R.Chord => ticks (d i))) atTop
+      (𝓝 (∫ z,charged (transfer G R) y w values ((u,t),z) * (direct G g L a (R.flow t z) : ℂ))) := by
+  refine (thermodynamic_fixed G R L g hv ha M (fun c => (D c).components M) h hu hy hw).congr' ?_
+  filter_upwards with i
+  simp only [chargedBox,box_eq G L M D (h.positive i) (h.small i)]
+
+theorem source_packets {J : Type} [Fintype J] (ψ : 𝓢(G.Transfers × (J → V),ℂ))
+    (hd : ∀ i,0<d i) (hs : ∀ i,d i≤1) (ht : Tendsto d atTop (𝓝 0))
+    {y : G.PacketSpace R J → T → V} (hy : Continuous y)
+    {w : G.PacketSpace R J → ℂ} (hw : Amplitude M g a (readFlow G R) w) :
+    Tendsto (fun i => ∫ z,tested G R g L ψ
+        (chargedBox (readFlow G R) y w boxes (d i)) (emitPacket G R (d i) z) (a:=a)
+      ∂packetMeasure G R J (d i)) atTop
+      (𝓝 (∫ z,tested G R g L ψ (charged (readFlow G R) y w values) z (a:=a))) := by
+  refine (thermodynamic_packets G R L g hv ha M (fun c => (D c).components M) ψ hd hs ht hy hw).congr' ?_
+  filter_upwards with i
+  simp only [chargedBox,box_eq G L M D (hd i) (hs i)]
+
+theorem source_two_point (h : G.marked=∅) {ρ : ℕ → ℝ} (hp : ∀ i,1≤ρ i)
+    (ht : Tendsto ρ atTop atTop)
+    {x : ℕ → V} {u : V} (hu : Tendsto x atTop (𝓝 u))
+    {y : ((V × (Fin n → V)) × Chart R) → T → V} (hy : Continuous y) {w : ((V × (Fin n → V)) × Chart R) → ℂ}
+    (hw : Amplitude M g a (transfer G R) w) :
+    let δ := fun i => reciprocal (ρ i)
+    Tendsto (fun i => ∫ z,chargedBox (transfer G R) y w boxes (δ i) ((x i,0),emit (δ i) ∘ z) *
+        (direct G g L a (R.flow 0 (emit (δ i) ∘ z)) : ℂ)
+      ∂Measure.pi (fun _ : R.Chord => ticks (δ i))) atTop
+      (𝓝 (∫ z,charged (transfer G R) y w values ((u,0),z) * (direct G g L a (R.flow 0 z) : ℂ))) := by
+  intro δ
+  refine (thermodynamic_two_point G R L g hv ha M (fun c => (D c).components M) h hp ht hu hy hw).congr' ?_
+  filter_upwards with i
+  simp only [chargedBox,box_eq G L M D ((reciprocal_positive (hp i)).1) ((reciprocal_positive (hp i)).2)]
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Evaluate the physical spatial Fourier normalization directly on
+the source jet, after integrating all mark fractions. For each sampled
+charged mode the lifts can be taken before the joint trace, while the
+geometric-time momentum always remains continuous. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open UV.CommonSink
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι] [Fintype L] [DecidableEq L]
+  (H : RootedHopping ι) {m : ℝ} (u : Kind L) {us : List L} (q : L → V)
+
+theorem density_grid {d : ℝ} (hd : 0<d) (hq : ∀ i,Grid d (point (q i)))
+    (hn : us.Nodup) (j : Mode) (t : ℝ) :
+    density H m u us q (t,node d j)=∫ r : ℝ,
+      (collect (fun l => bill u (clamp r).val l •
+        (∑' w,windingTerm H m u (clamp r) q (t,node d j) d l w))
+        (.mixed us)).trace ∂segment := by
+  have hj : Grid d (node d j) := fun i => ⟨j i,rfl⟩
+  exact integral_congr_ae (.of_forall fun r => radiate_grid H m u q (t,node d j) hd hq hj hn _)
+
+variable [Nonempty ι] (hm : 0<m)
+include hm
+
+theorem normalized_box {R : ℝ} (hR : 1≤R) (hn : us.Nodup) :
+    ((2*Real.pi)⁻¹ ^ 3 : ℝ) • boxIntegral (reciprocal R) (density H m u us q) =
+      ((2*Real.pi*R)⁻¹ ^ 3 : ℝ) •
+      (∑' j : Mode,∫ t : ℝ,density H m u us q (t,node (reciprocal R) j)) := by
+  obtain ⟨hd,hs⟩ := reciprocal_positive hR
+  let d := reciprocal R
+  let f : RootMomentum → RootMomentum := fun y => (y.1,floorAt d y.2+0)
+  have hf : Measurable f := measurable_fst.prodMk
+    (((floor_meas d).comp measurable_snd).add measurable_const)
+  have hi := (measured_loop H u q hm hn f hf (fun _ _ h => h.grid d hd hs 0)).1
+  have hg : Integrable (fun y => freq (density H m u us q) (floorAt d y+0)) :=
+    hi.integral_prod_right
+  simp only [add_zero] at hg
+  have he : boxIntegral d (density H m u us q) =
+      d^3 • (∑' j : Mode,∫ t : ℝ,density H m u us q (t,node d j)) := by
+    simp only [boxIntegral,sumAt,add_zero]
+    exact floor_sum hd _ hg
+  rw [he,smul_smul,reciprocal_volume]
+
+theorem normalized_space (hn : us.Nodup) :
+    ((2*Real.pi)⁻¹ ^ 3 : ℝ) • (∫ x,density H m u us q x)=
+      ((2*Real.pi)⁻¹ ^ 3 : ℝ) • (∫ p,∫ t : ℝ,density H m u us q (t,p)) :=
+  congrArg (fun z : ℂ => ((2*Real.pi)⁻¹ ^ 3 : ℝ) • z)
+    (integral_prod_symm _ (measured_loop H u q hm hn id measurable_id
+      (fun _ _ h => ⟨h.joint,h.total⟩)).1)
 
 end UV.BoxLimit.Source
 
