@@ -25,17 +25,17 @@ def uniformRow (p:M.Path) (k:Site) : ℝ≥0∞ :=
 
 def scalarCover (p:M.Path) (h:Gap.envelope p≠⊤) (z:Photon) :=
   if z.1=0 then (0:ℝ≥0∞) else
-    ceiling (M.harmonic p h z.1) z.2 * ENNReal.ofReal ((‖M.momentum z.1‖^2)⁻¹)
+    ceiling (M.carrierWindow p h z.1) z.2 * ENNReal.ofReal ((‖M.momentum z.1‖^2)⁻¹)
 
 theorem harmonic_end (p:M.Path) (h:Gap.envelope p≠⊤) (z:Photon)
     {t:ℝ} (a:t∈Icc 0 M.T) :
-    M.primitive p t z=intervalAmplitude 0 t (M.harmonic p h z.1).f z.2 := by
+    M.primitive p t z=intervalAmplitude 0 t (M.carrierWindow p h z.1).f z.2 := by
   unfold primitive scalarEnd intervalAmplitude
   apply intervalIntegral.integral_congr
   rw [uIcc_of_le a.1]
   intro s hs
   have u:s∈Icc 0 M.T:=⟨hs.1,hs.2.trans a.2⟩
-  simp only [harmonic,wave,M.clip_self u,aperture,(M.moving_readout (p.property _ u)).2,
+  simp only [carrierWindow,wave,M.clip_self u,aperture,(M.moving_readout (p.property _ u)).2,
     neg_mul]
 
 theorem uniform_scalar (p:M.Path) (h:Gap.envelope p≠⊤) (z:Photon)
@@ -63,11 +63,11 @@ theorem uniform_carrier (p:M.Path) (h:Gap.envelope p≠⊤) (k:Site) :
   · simp [scalarCover,e]
   simp only [scalarCover,uniformRow,if_neg e]
   rw [lintegral_mul_const _ (ceiling_m _)]
-  refine (mul_le_mul' (maximal M.ht (M.harmonic p h k)) le_rfl).trans ?_
+  refine (mul_le_mul' (maximal M.ht (M.carrierWindow p h k)) le_rfl).trans ?_
   have b:=maximal_nn
   have t:=M.ht
   rw [←ENNReal.ofReal_mul (by positivity),←ENNReal.ofReal_mul (by positivity)]
-  simp only [harmonic,waveLimit]
+  simp only [carrierWindow,waveLimit]
   apply le_of_eq
   congr 1
   rw [mul_pow,←exp_nat_mul]

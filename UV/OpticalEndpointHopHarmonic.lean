@@ -76,7 +76,7 @@ theorem wave_change (p:M.Path) (h:Gap.envelope p≠⊤) (k:Site)
       apply mul_le_mul_of_nonneg_right _ (by positivity)
       exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (exp_nonneg _)
 
-def harmonic (p:M.Path) (h:Gap.envelope p≠⊤) (k:Site) : Window.Data M.T where
+def carrierWindow (p:M.Path) (h:Gap.envelope p≠⊤) (k:Site) : Window.Data M.T where
   f:=M.wave p k
   c:=by
     unfold wave clip
