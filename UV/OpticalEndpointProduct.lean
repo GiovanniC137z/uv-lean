@@ -16,7 +16,7 @@ set_option maxHeartbeats 1600000
 open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def determinant (N : ℕ) (p : M.Path) (φ : ℝ→ℂ) : ℂ := (∏' k,M.factor p φ k)^N
 

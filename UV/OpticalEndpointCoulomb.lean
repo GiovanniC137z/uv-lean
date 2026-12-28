@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 open private UV.MovingChargedDepth.scalar_end_square from UV.MovingIntervalFourier
 namespace Model
 
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def primitive (p : M.Path) (t : ℝ) (z : Photon) :=
   scalarEnd (M.aperture p) 0 t z.2 (M.momentum z.1)
@@ -90,7 +90,7 @@ theorem row_sum (p : M.Path) {s : ℝ} (hs : s∈Ioc (0:ℝ) M.T) :
   apply ENNReal.ofReal_le_ofReal
   calc
     _ = 26/M.d^2/(2*M.d)*(M.width (p.val s))⁻¹ := by field_simp
-    _ ≤ 26/M.d^2/(2*M.d)*(M.a⁻¹*M.E.cost.V (p.val s)) :=
+    _ ≤ 26/M.d^2/(2*M.d)*(M.a⁻¹*M.E.rate (p.val s)) :=
       mul_le_mul_of_nonneg_left (M.inverse_width r) (by positivity)
     _ = _ := by rw [AC,demand,mul_assoc]
 

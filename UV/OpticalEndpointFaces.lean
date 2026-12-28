@@ -23,7 +23,7 @@ structure Bundle (n : ℕ) where
   tip : Fin n→Tip
 
 namespace Model
-variable (M : Model) {n : ℕ}
+variable {cal : Bool} (M : Model cal) {n : ℕ}
 
 theorem width_c : Continuous M.width := continuous_const.mul
   (continuous_abs.rpow_const (p:=M.E.γ) (fun _=>Or.inr M.E.hg.le))

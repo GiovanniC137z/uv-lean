@@ -17,7 +17,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 namespace Model
 open UV.OpticalPairVolume.Tensor UV.OpticalPairVolume.Tensor.Occupation
 
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def onsite (p : M.Path) (k : Site) (t : ℝ) := M.symbol (p.val t) (M.charged k)
 def bare (p : M.Path) (k : Site) := M.field p (fun _=>1) k

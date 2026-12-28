@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 theorem curve_m {D : Type} [MeasurableSpace D] {f : D→Curve} (m : ∀ u, Measurable (fun p=>f p u)) :
     Measurable f := by

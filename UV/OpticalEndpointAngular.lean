@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def read (v : RadialL2) (r : ℝ) := v r / (unitWave r:ℂ)
 
@@ -45,6 +45,30 @@ theorem clock_c (p : M.Path) :
 
 theorem clock_pos (p : M.Path) : 0≤M.clock p M.T :=
   intervalIntegral.integral_nonneg M.ht.le fun t _=>by positivity
+
+theorem speed (p : M.Path) : ContinuousOn (fun t=>(p.val t)⁻¹^8) (Icc (0:ℝ) M.T) :=
+  (p.val.continuous.continuousOn.inv₀ (fun t h=>(p.property t h).ne')).pow _
+
+theorem speed_int (p : M.Path) {u v : ℝ} (hu : u∈Icc (0:ℝ) M.T) (hv : v∈Icc (0:ℝ) M.T) :
+    IntervalIntegrable (fun t=>(p.val t)⁻¹^8) volume u v :=
+  ((M.speed p).mono (uIcc_subset_Icc hu hv)).intervalIntegrable
+
+theorem cycle (p : M.Path) : 0<M.clock p M.T := by
+  have a : 0<p.val 0 := p.property _ (left_mem_Icc.mpr M.ht.le)
+  exact intervalIntegral.integral_pos M.ht (M.speed p) (fun _ _=>by positivity)
+    ⟨0,left_mem_Icc.mpr M.ht.le,by positivity⟩
+
+theorem clock_order (p : M.Path) : MonotoneOn (M.clock p) (Icc (0:ℝ) M.T) := by
+  intro u hu v hv huv
+  exact intervalIntegral.integral_mono_interval le_rfl hu.1 huv (ae_of_all _ fun t=>by positivity)
+    (M.speed_int p (left_mem_Icc.mpr M.ht.le) hv)
+
+theorem clock_zero (p : M.Path) : M.clock p 0=0 := by rw [clock,intervalIntegral.integral_same]
+
+theorem clock_range (p : M.Path) {t : ℝ} (ht : t∈Icc (0:ℝ) M.T) :
+    M.clock p t ∈ Icc (0:ℝ) (M.clock p M.T) :=
+  ⟨(M.clock_zero p).symm.le.trans (M.clock_order p (left_mem_Icc.mpr M.ht.le) ht ht.1),
+    M.clock_order p ht (right_mem_Icc.mpr M.ht.le) ht.2⟩
 
 theorem angular_m (j : ℤ) : Measurable (M.angular j) :=
   (measurable_const.add (measurable_const.mul

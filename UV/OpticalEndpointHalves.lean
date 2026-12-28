@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y] {n : ℕ}
 
@@ -61,13 +61,13 @@ theorem bounded (e : Bool) (q : M.Point X Y n) (h : M.inside q.1.1) :
   let f (u : ℝ) := M.price H.power q.1.1*M.demand q.1.1 u*
     ‖M.tips e H.ends q.1.1 u q.1.2.2‖^2
   have c : ContinuousOn f (Icc 0 M.T) :=
-    (continuousOn_const.mul (sampled_cont M.E.cost q.1.1)).mul
+    (continuousOn_const.mul (M.E.rate_c q.1.1)).mul
       (((M.tips_c e H.ends q.1.1 q.1.2.2).norm.pow 2).continuousOn)
   obtain ⟨B,b⟩:=isCompact_Icc.exists_bound_of_continuousOn c
   refine ⟨sqrt B,fun t=>?_⟩
   apply le_sqrt_of_sq_le
   refine le_trans (b:=f (M.clip t)) ?_ ((le_abs_self _).trans (b _ (M.clip_in t)))
-  have d:=M.E.cost.nn (q.1.1.val (M.clip t))
+  have d:=M.E.rate_nn (q.1.1.val (M.clip t))
   refine (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (mul_nonneg (M.price_nn _ _) d)
     (sq_nonneg _))).mp ?_
   rw [ENNReal.ofReal_pow (norm_nonneg _),ofReal_norm_eq_enorm]

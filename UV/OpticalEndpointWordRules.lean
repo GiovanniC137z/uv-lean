@@ -20,7 +20,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
   {n : ℕ} {l r : List (Fin n)} {a : Bool} {ν : Measure Y} [SFinite ν]
@@ -31,7 +31,7 @@ inductive Route (X : Type) [MeasurableSpace X] (n : ℕ) :
   | visit (H : Option (M.Vertex X n)) (A B : Bundle n) :
       Route X n false A.ids B.ids M.slab (M.unsplit H A B)
   | neutral {V : ℝ→ℂ} (m : Measurable V) {C : ℝ} (hC : 0≤C)
-      (cost : ∀ r∈Ioc (0:ℝ) 1,‖V r‖≤C*M.E.cost.V r) (A B : Bundle n) :
+      (cost : ∀ r∈Ioc (0:ℝ) 1,‖V r‖≤C*M.E.rate r) (A B : Bundle n) :
       Route X n false A.ids B.ids M.slab (M.meeting V A B)
   | retained (H : M.Vertex X n) (A B : Bundle n) :
       Route X n true A.ids B.ids M.slab (M.unsplit (some H) A B)

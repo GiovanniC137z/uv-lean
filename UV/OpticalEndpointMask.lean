@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 abbrev Base (X : Type) (n : ℕ) := M.Path × X × Modes4 n
 abbrev Point (X Y : Type) (n : ℕ) := M.Base X n × Y × Site
@@ -41,7 +41,7 @@ def fixed (p : Ω→M.Path) (f : Ω→ℂ) (m : Measurable f)
     rw [pay_const,←ofReal_norm_eq_enorm]
     exact ENNReal.ofReal_le_ofReal (b u)
 
-def one (M : Model) (p : Ω→M.Path) : M.Mask p :=
+def one {cal : Bool} (M : Model cal) (p : Ω→M.Path) : M.Mask p :=
   fixed p (fun _=>1) measurable_const zero_le_one (fun _=>norm_one.le)
 
 def mul (f g : M.Mask p) : M.Mask p where

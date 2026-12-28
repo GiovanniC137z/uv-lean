@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 def cut (r : Bool) (p : M.Path) : M.half.Path := portion M.ht r p
 theorem cut_m (r : Bool) : Measurable (M.cut r) := portion_m M.ht r

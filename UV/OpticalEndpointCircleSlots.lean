@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 variable (l : ℤ) (k : Site)
 def driveAt (q : M.History) := M.field q.1 (M.shift l q) k

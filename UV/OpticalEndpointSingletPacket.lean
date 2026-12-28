@@ -21,7 +21,7 @@ structure MovingPacket where
   small : ∀ r∈Ioc (0:ℝ) 1, ∀ t,(∫⁻ z,‖value r t z‖ₑ^2 ∂photonLaw)≤1
 
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def packed (U : MovingPacket) (d : ℕ) (p : M.Path) (t : ℝ) (z : Photon) :=
   (M.pulse (p.val t):ℂ)^d*U.value (p.val t) t z

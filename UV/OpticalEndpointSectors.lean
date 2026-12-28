@@ -15,11 +15,11 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {n : ℕ} {l r : List (Fin n)} {ν : Measure Y}
 
-theorem one_channel {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
+theorem one_channel (M : Model) {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
     (u : exactList l) (z : exactList r) (μ : Measure X) [IsFiniteMeasure μ] (N : ℕ) :
     ∃ D : ℝ,0≤D ∧ ∀ φ : M.Phase X,∀ v w : RadialL2,∀ j : ℤ,
       Integrable (M.integrand (M.weight N φ v w j) F) (M.ensemble n μ ν) ∧
@@ -44,7 +44,7 @@ def superposition (N : ℕ) (φ : M.Phase X) (v w : ℤ→RadialL2)
 
 def packet (v : ℤ→RadialL2) := Summable (fun j=>‖v j‖^2)
 
-theorem all_channels [SFinite ν] {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
+theorem all_channels (M : Model) [SFinite ν] {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
     (u : exactList l) (z : exactList r) (μ : Measure X) [IsFiniteMeasure μ]
     (N : ℕ) (φ : M.Phase X) {v w : ℤ→RadialL2} (f : packet v) (g : packet w) :
     Integrable (M.superposition N φ v w F) (M.fullLaw n μ ν) := by

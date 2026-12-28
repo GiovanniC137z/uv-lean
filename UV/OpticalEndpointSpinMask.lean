@@ -16,13 +16,13 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 open UV.FixedShell Clifford
 open scoped Matrix Matrix.Norms.L2Operator
 variable {Ω : Type} [MeasurableSpace Ω] {p : Ω→M.Path}
 
-def Mask.add {M : Model} {p : Ω→M.Path} (f g : M.Mask p) : M.Mask p where
+def Mask.add {cal : Bool} {M : Model cal} {p : Ω→M.Path} (f g : M.Mask p) : M.Mask p where
   value u:=f.value u+g.value u
   m:=f.m.add g.m
   order:=(Power.const 2 (by norm_num)).times (f.order.cover g.order)

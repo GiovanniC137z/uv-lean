@@ -17,7 +17,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 open private UV.OpticalPairVolume.scaled_envelope from UV.OpticalVolumeFull
 
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 theorem symbol_bound :
     ∃ L : ℝ,0≤L ∧ ∀ r>0,∀ x : Spatial, |M.symbol r x|≤L*M.envelope r x := by
@@ -65,10 +65,10 @@ theorem accumulated :
   refine ⟨L^2,sq_nonneg _,?_⟩
   intro p hp x φ u v
   have c:=M.drive_c p x u
-  unfold Flow.accum B occupy neutralRadialOccupation
+  unfold Flow.accum B neutralRadialOccupation
   rw [←intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_mono_on M.ht.le ((c.norm.pow 2).intervalIntegrable _ _)
-    (((sampled_cont M.E.cost p).intervalIntegrable_of_Icc M.ht.le).const_mul _)
+    (((M.E.rate_c p).intervalIntegrable_of_Icc M.ht.le).const_mul _)
   intro t ht
   have r:=M.inside_point hp ht
   rw [M.drive_norm p x v]

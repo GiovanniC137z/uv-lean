@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 attribute [local instance] RadialCut.lawProb radial_stationary
 
@@ -39,8 +39,9 @@ theorem cutTerm_bound :
   have e : M.cutTerm l N v s q=M.reflected (M.half.entrance v) q*M.reflected y q := by
     simp only [cutTerm,retainedCut,reflected,map_mul,y]
     ring
-  rw [e,M.both_ends,entrance,norm_mul,norm_mul,Complex.norm_conj,roof,reflected,norm_mul,Complex.norm_conj]
-  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  rw [e,M.both_ends]
+  apply M.under_roof
+  rw [reflected,norm_mul,Complex.norm_conj]
   rw [←M.B_halves q.1,mul_add,exp_add]
   exact mul_le_mul (b (M.segment false q) (M.cut_inside q.1 h false) s)
     (b (M.segment true q) (M.cut_inside q.1 h true) s) (norm_nonneg _) (exp_nonneg _)
@@ -50,8 +51,8 @@ theorem wholeTerm_bound :
       ‖M.wholeTerm l N v s q‖≤M.roof v v C q := by
   obtain ⟨C,_,b⟩:=M.chain_bound l N
   refine ⟨C,fun s q h=>?_⟩
-  rw [wholeTerm,sewn,M.both_ends,entrance,norm_mul,norm_mul,Complex.norm_conj,roof]
-  exact mul_le_mul_of_nonneg_left (b q h s) (by positivity)
+  rw [wholeTerm,sewn,M.both_ends]
+  exact M.under_roof v v C q (b q h s)
 
 theorem wholeTerm_lim (q : M.History) (h : M.inside q.1) :
     Tendsto (fun s=>M.wholeTerm l N v s q) atTop (𝓝 (M.amplitude l N v v q)) := by

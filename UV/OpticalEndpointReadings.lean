@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def spaceEnd (p : M.Path) (t : ℝ) (z : Photon) :=
   (exp (-(M.aperture p t*‖M.momentum z.1‖)):ℂ)*UV.openingFourierWave z.2 t

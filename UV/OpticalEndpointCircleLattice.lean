@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 attribute [local instance] RadialCut.lawProb radial_stationary
 
@@ -83,8 +83,8 @@ theorem amplitude_bound :
   refine ⟨D,d,fun v w=>?_⟩
   have h : ∀ᵐ q ∂M.geometry,‖M.amplitude l N v w q‖≤M.roof v w C q := by
     filter_upwards [M.good_geo] with q hq
-    rw [amplitude,halfAmp,entrance,norm_mul,norm_mul,Complex.norm_conj,roof,mul_right_comm]
-    exact mul_le_mul_of_nonneg_left (c q hq) (by positivity)
+    rw [amplitude,halfAmp,mul_right_comm]
+    exact M.under_roof v w C q (c q hq)
   have i := (b v w).1.mono' (M.amplitude_m l N v w).aestronglyMeasurable h
   exact ⟨i,(integral_mono_ae i.norm (b v w).1 h).trans (b v w).2⟩
 

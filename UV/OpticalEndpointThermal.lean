@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 namespace Model
 
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def loss (r : ℝ) := (M.pulse r)⁻¹^M.E.b
 def heat (r : ℝ) (x : Spatial) := exp (-(M.κ/2*M.pulse r^2)*‖x‖^2)
@@ -26,8 +26,8 @@ def symbol (r : ℝ) (x : Spatial) := M.g * ‖x‖^M.E.b * exp (-(M.κ*M.pulse 
 theorem pulse_cont : Continuous M.pulse :=
   continuous_abs.rpow_const (p:=M.E.α/2) fun _ => Or.inr (half_pos M.E.ha).le
 
-theorem cost_one {r : ℝ} (h : 0<r) : 1≤M.E.cost.V r := by
-  rw [M.E.formula h]
+theorem cost_one {r : ℝ} (h : 0<r) : 1≤M.E.rate r := by
+  rw [M.E.rate_formula h]
   exact ((le_add_of_nonneg_right (rpow_nonneg h.le _)).trans
     (le_add_of_nonneg_right (rpow_nonneg h.le _))).trans
     (le_add_of_nonneg_right (rpow_nonneg h.le _))
@@ -44,7 +44,7 @@ theorem local_bound (r : ℝ) (x : Spatial) : M.envelope r x≤M.loss r :=
 
 theorem price_power {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) (n : ℕ)
     (hn : (n:ℝ)*M.E.α/2≤M.E.detPower) :
-    (M.pulse r)⁻¹^n≤M.E.cost.V r := by
+    (M.pulse r)⁻¹^n≤M.E.rate r := by
   have e : (M.pulse r)⁻¹^n=r^(-((n:ℝ)*M.E.α/2)) := by
     rw [pulse,abs_of_pos hr.1,←rpow_neg hr.1.le,←rpow_mul_natCast hr.1.le]
     congr 1
@@ -52,10 +52,10 @@ theorem price_power {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) (n : ℕ)
   rw [e]
   exact (le_add_of_nonneg_left zero_le_one).trans (M.E.dominates hr.1 hr.2 hn)
 
-theorem loss_le {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r≤M.E.cost.V r :=
+theorem loss_le {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r≤M.E.rate r :=
   M.price_power hr _ M.E.powers.2.2.2.1
 
-theorem loss_square {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r^2≤M.E.cost.V r := by
+theorem loss_square {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r^2≤M.E.rate r := by
   rw [loss,←pow_mul]
   apply M.price_power hr
   unfold Exponents.detPower
@@ -63,7 +63,7 @@ theorem loss_square {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r^2≤M.E.cost.V
   linarith [M.E.ha]
 
 theorem loss_trace {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) :
-    M.loss r*(M.pulse r)⁻¹^3≤M.E.cost.V r := by
+    M.loss r*(M.pulse r)⁻¹^3≤M.E.rate r := by
   rw [loss,←pow_add]
   apply M.price_power hr
   push_cast
@@ -73,7 +73,7 @@ theorem loss_trace {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) :
 theorem trace_price :
     ∃ C : ℝ,0≤C ∧ ∀ r∈Ioc (0:ℝ) 1,∀ y : Spatial,
       Summable (fun k=>M.envelope r (M.momentum k+y)) ∧
-      (∑' k,M.envelope r (M.momentum k+y)) ≤ C*M.E.cost.V r := by
+      (∑' k,M.envelope r (M.momentum k+y)) ≤ C*M.E.rate r := by
   obtain ⟨C,h,b⟩:=ordered_torus_gaussian_shift M.spacings (half_pos M.hk)
   refine ⟨C,h,?_⟩
   intro r hr y

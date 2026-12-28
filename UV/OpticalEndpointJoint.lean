@@ -19,7 +19,7 @@ open scoped Classical
 
 namespace Model
 
-variable (M : Model) {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {s t : Ω→ℝ}
+variable {cal : Bool} (M : Model cal) {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {s t : Ω→ℝ}
     {k : Ω→Site} {φ : Ω→ℝ→ℂ}
 
 theorem field_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Function.uncurry φ)) :
