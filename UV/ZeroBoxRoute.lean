@@ -61,7 +61,7 @@ theorem carrier_affine : CarrierAffine step p.carrier := by
   rw [p.vec_move]
   apply Prod.ext
   · simp only [ordered_photon_chart_time,PiLp.add_apply,PiLp.smul_apply,
-      Prod.fst_add,Prod.smul_fst,e]
+      Prod.fst_add,Prod.smul_fst,e,PathData.carrier]
   change spaceProjection _ = spaceProjection _ + _ • spaceProjection _
   rw [map_add,map_smul]
 

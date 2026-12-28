@@ -42,8 +42,9 @@ theorem mixed_cont {A : ℝ} (ha : 0≤A) {f : S × (L → V) → ℂ}
           Nat.cast_add,Nat.cast_one,add_mul,one_mul,add_comm _ (A*_)]
         exact (norm_sub_le_norm_sub_add_norm_sub _ (f (s,x)) _).trans (add_le_add hu ih)
     simpa only [hs,show q+(p-q)=p by abel,Finset.card_univ,mul_assoc] using hd Finset.univ
-  apply (lipschitzWith_iff_dist_le_mul.mpr (K:=⟨(Fintype.card (L × Fin 4):ℝ)*A,
-    by positivity⟩) ?_).continuous
+  suffices LipschitzWith ⟨(Fintype.card (L × Fin 4):ℝ)*A,by positivity⟩
+      (fun q => f (s,q)) from this.continuous
+  apply lipschitzWith_iff_dist_le_mul.mpr
   intro x y
   rw [dist_eq_norm,dist_eq_norm]
   exact he x y

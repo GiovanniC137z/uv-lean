@@ -10,7 +10,6 @@ namespace UV.BoxLimit
 
 set_option maxHeartbeats 1200000
 
-local notation "V" => OSFourSpace
 
 open scoped SchwartzMap Matrix.Norms.L2Operator
 variable {Q ι : Type*} [MeasurableSpace Q] [Fintype ι] [DecidableEq ι]

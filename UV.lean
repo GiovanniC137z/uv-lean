@@ -2971,3 +2971,7 @@ import UV.ZeroBoxCollapse
 import UV.ZeroCollarModes
 import UV.ZeroCollarCharged
 import UV.ZeroCollarNeutral
+import UV.ZeroBoxPolarization
+import UV.ZeroBoxFourier
+import UV.ZeroCollarForm
+import UV.ZeroCollarTrial
