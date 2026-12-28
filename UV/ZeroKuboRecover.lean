@@ -24,7 +24,7 @@ variable {b : Frame} {a : ℝ} (hb : Spaced b) (ha : 0<a)
 include hb hε
 theorem recover_kernel (c : ℝ) (hc : 0<c) :
     ∀ᶠ n in atTop, ∀ x z,‖(step (P n) (y n) ha e F.A).val x z -
-      (kernel b ha F.toField 0 e).val x z‖≤c := by
+      (UV.BoundedHop.kernel b ha F.toField 0 e).val x z‖≤c := by
   have h (i j : Fin 4) : ∀ᶠ n in atTop,∀ p q : V × V,dist p q ≤ ε n →
       dist (endpointSpin b a e F.A p.1 p.2 (i,j))
         (endpointSpin b a e F.A q.1 q.2 (i,j)) < c := by
@@ -42,7 +42,7 @@ theorem recover_kernel (c : ℝ) (hc : 0<c) :
   dsimp only at H
   rw [cell_rebase F.periodic ha e,dist_comm,dist_eq_norm] at H
   rw [step_value]
-  simp only [kernel,entry_zero b ha]
+  simp only [UV.BoundedHop.kernel,entry_zero b ha]
   exact H.le
 
 variable [∀ n,DecidableEq (I n)]

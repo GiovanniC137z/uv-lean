@@ -31,7 +31,7 @@ theorem cos_distance (x : ℝ) : |cos x-1| ≤ |x| := by
 
 include hr
 theorem component_price (d z : ℝ) :
-    |z-(R*sin ((d+z)/R)-R*sin (d/R))| ≤ |z|*((|d|+|z|)/R) := by
+    |z-(R*sin ((d+z)/R)-R*sin (d/R))| ≤ |z| *((|d|+|z|)/R) := by
   let f := fun t : ℝ => t*z-R*sin ((d+t*z)/R)
   let g := fun t : ℝ => z*(1-cos ((d+t*z)/R))
   have h (t : ℝ) : HasDerivAt f (g t) t := by
@@ -40,7 +40,7 @@ theorem component_price (d z : ℝ) :
     convert he using 1
     unfold g
     field_simp
-  have hh : ‖f 1-f 0‖ ≤ |z|*((|d|+|z|)/R) := by
+  have hh : ‖f 1-f 0‖ ≤ |z| *((|d|+|z|)/R) := by
     refine norm_image_sub_le_of_norm_deriv_le_segment_01'
       (f':=g) (fun t _ => (h t).hasDerivWithinAt) ?_
     intro t ht

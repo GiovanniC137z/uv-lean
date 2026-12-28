@@ -35,7 +35,9 @@ theorem step_zero (k : HalfIndex ⊕ HalfIndex) :
   have hh (p q : V) : (step P y ha e F.A).val (p,i) (q,i) = (0:ℂ) * L.val p q := by
     rw [zero_mul,step_same]
   rw [block_vector,spinVector,inject_inner]
-  rw [component D _ L i i 0 hh,zero_smul,inner_zero_right]
+  have he := component D _ L i i 0 hh (cellBasis D (blockOrder k).2)
+  rw [zero_smul] at he
+  exact (congrArg (fun v => inner ℂ (cellBasis D (blockOrder k).2) v) he).trans (inner_zero_right _)
 
 theorem step_det [DecidableEq I] :
     restoredHS (traceData (spinVolume b) m (blockBasis (position b)) (step P y ha e F.A)) =

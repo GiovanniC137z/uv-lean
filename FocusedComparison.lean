@@ -15,6 +15,8 @@ import Mathlib.Topology.UniformSpace.HeineCantor
 import UV.ZeroHeatRestore
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! The real part of the normalized pencil of a skew kernel is exactly the free square norm. We also need the perturbed coercivity constant one half. -/
 
@@ -1974,6 +1976,7 @@ theorem sensor_read (i : I) (f : Lp ℂ 2 μ) :
     ⟪sensor μ q i,f⟫ = ∫ x in {x | q.site x=i},f x ∂μ := by
   rw [sensor,L2.inner_indicatorConstLp_one]
 
+omit [IsFiniteMeasure μ] in
 theorem finite_coe (v : I → Lp ℂ 2 μ) (s : Finset I) :
     ∀ᵐ x ∂μ,(∑ i∈s, v i : Lp ℂ 2 μ) x = ∑ i∈s,v i x := by
   classical
@@ -2060,54 +2063,6 @@ def sampled {C : ℝ} (hc : 0≤C) (h : ∀ i j,‖M i j‖≤C) : SlabKernel.Bo
   bounded _ _ := h _ _
 
 end UV.SlabPhoton.Cells
-
-end
-
-/-! Lifting the position cells to the four physical spin coordinates preserves each spatial mass exactly. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology
-namespace UV.SlabPhoton.Periodic
-
-set_option maxHeartbeats 1500000
-
-open UV.SectorPlane UV.HeatLinkMarks
-open scoped ENNReal RealInnerProductSpace
-
-
-open Cells
-variable {I : Type} {b : Frame} {ε a : ℝ} (P : Partition b ε I)
-    (y : V) (ha : 0<a) (e : ℝ) (A : V → V)
-def sites : Labelling SpinPoint (I × Fin 4) where
-  site p := (shifted P y p.1,p.2)
-  measurable k := by
-    simp only [Prod.mk.injEq]
-    exact (shifted_meas P y k.1).prod (measurableSet_singleton k.2)
-
-theorem site_mass (i : I × Fin 4) :
-    (mesh P).r i ^2 = weight (spinVolume b) (sites P y) i := by
-  have he : {x | (sites P y).site x=i} =
-      {u | shifted P y u=i.1} ×ˢ ({i.2} : Set (Fin 4)) := by
-    ext p
-    simp [sites,Prod.ext_iff]
-  rw [weight,he,spinVolume,measureReal_prod_prod,shifted_amount]
-  simp [mesh,Real.sq_sqrt (amount_nn ..),measureReal_def,amount]
-
-def data (a : ℝ) : Matrix (I × Fin 4) (I × Fin 4) ℂ :=
-  Matrix.of fun i j => endpointSpin b a e A (sample P y i.1) (sample P y j.1) (i.2,j.2)
-def model (a m : ℝ) := weightedData (data P y e A a) m (mesh P).r
-
-variable [Fintype I]
-def step : SlabKernel.Bounded SpinPoint :=
-  sampled (sites P y) (data P y e A a) (endpoint_entry_bound b ha).choose_spec.1
-    (fun i j => (endpoint_entry_bound b ha).choose_spec.2 e A _ _ i.2 j.2)
-
-theorem step_value (x z : SpinPoint) :
-    (step P y ha e A).val x z = endpointSpin b a e A
-      (sample P y (shifted P y x.1)) (sample P y (shifted P y z.1)) (x.2,z.2) := rfl
-
-end UV.SlabPhoton.Periodic
 
 end
 
@@ -2291,6 +2246,54 @@ end UV.SlabPhoton.Cells
 
 end
 
+/-! Lifting the position cells to the four physical spin coordinates preserves each spatial mass exactly. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+open Cells
+variable {I : Type} {b : Frame} {ε a : ℝ} (P : Partition b ε I)
+    (y : V) (ha : 0<a) (e : ℝ) (A : V → V)
+def sites : Labelling SpinPoint (I × Fin 4) where
+  site p := (shifted P y p.1,p.2)
+  measurable k := by
+    simp only [Prod.ext_iff]
+    exact (shifted_meas P y k.1).prod (measurableSet_singleton k.2)
+
+theorem site_mass (i : I × Fin 4) :
+    (mesh P).r i ^2 = weight (spinVolume b) (sites P y) i := by
+  have he : {x | (sites P y).site x=i} =
+      {u | shifted P y u=i.1} ×ˢ ({i.2} : Set (Fin 4)) := by
+    ext p
+    simp [sites,Prod.ext_iff]
+  rw [weight,he,spinVolume,measureReal_prod_prod,shifted_amount]
+  simp [mesh,measureReal_def,amount]
+
+def data (a : ℝ) : Matrix (I × Fin 4) (I × Fin 4) ℂ :=
+  Matrix.of fun i j => endpointSpin b a e A (sample P y i.1) (sample P y j.1) (i.2,j.2)
+def model (a m : ℝ) := weightedData (data P y e A a) m (mesh P).r
+
+variable [Fintype I]
+def step : SlabKernel.Bounded SpinPoint :=
+  sampled (sites P y) (data P y e A a) (endpoint_entry_bound b ha).choose_spec.1
+    (fun i j => (endpoint_entry_bound b ha).choose_spec.2 e A _ _ i.2 j.2)
+
+theorem step_value (x z : SpinPoint) :
+    (step P y ha e A).val x z = endpointSpin b a e A
+      (sample P y (shifted P y x.1)) (sample P y (shifted P y z.1)) (x.2,z.2) := rfl
+
+end UV.SlabPhoton.Periodic
+
+end
+
 /-! Smooth periodic backgrounds use the same slab determinant and massive hopping as the source. The finite-volume weight is uniformly bounded for all real backgrounds. -/
 
 noncomputable section
@@ -2375,7 +2378,9 @@ theorem step_zero (k : HalfIndex ⊕ HalfIndex) :
   have hh (p q : V) : (step P y ha e F.A).val (p,i) (q,i) = (0:ℂ) * L.val p q := by
     rw [zero_mul,step_same]
   rw [block_vector,spinVector,inject_inner]
-  rw [component D _ L i i 0 hh,zero_smul,inner_zero_right]
+  have he := component D _ L i i 0 hh (cellBasis D (blockOrder k).2)
+  rw [zero_smul] at he
+  exact (congrArg (fun v => inner ℂ (cellBasis D (blockOrder k).2) v) he).trans (inner_zero_right _)
 
 theorem step_det [DecidableEq I] :
     restoredHS (traceData (spinVolume b) m (blockBasis (position b)) (step P y ha e F.A)) =
@@ -2411,7 +2416,7 @@ variable {b : Frame} {a : ℝ} (hb : Spaced b) (ha : 0<a)
 include hb hε
 theorem recover_kernel (c : ℝ) (hc : 0<c) :
     ∀ᶠ n in atTop, ∀ x z,‖(step (P n) (y n) ha e F.A).val x z -
-      (kernel b ha F.toField 0 e).val x z‖≤c := by
+      (UV.BoundedHop.kernel b ha F.toField 0 e).val x z‖≤c := by
   have h (i j : Fin 4) : ∀ᶠ n in atTop,∀ p q : V × V,dist p q ≤ ε n →
       dist (endpointSpin b a e F.A p.1 p.2 (i,j))
         (endpointSpin b a e F.A q.1 q.2 (i,j)) < c := by
@@ -2429,7 +2434,7 @@ theorem recover_kernel (c : ℝ) (hc : 0<c) :
   dsimp only at H
   rw [cell_rebase F.periodic ha e,dist_comm,dist_eq_norm] at H
   rw [step_value]
-  simp only [kernel,entry_zero b ha]
+  simp only [UV.BoundedHop.kernel,entry_zero b ha]
   exact H.le
 
 variable [∀ n,DecidableEq (I n)]
@@ -2548,7 +2553,7 @@ theorem cos_distance (x : ℝ) : |cos x-1| ≤ |x| := by
 
 include hr
 theorem component_price (d z : ℝ) :
-    |z-(R*sin ((d+z)/R)-R*sin (d/R))| ≤ |z|*((|d|+|z|)/R) := by
+    |z-(R*sin ((d+z)/R)-R*sin (d/R))| ≤ |z| *((|d|+|z|)/R) := by
   let f := fun t : ℝ => t*z-R*sin ((d+t*z)/R)
   let g := fun t : ℝ => z*(1-cos ((d+t*z)/R))
   have h (t : ℝ) : HasDerivAt f (g t) t := by
@@ -2557,7 +2562,7 @@ theorem component_price (d z : ℝ) :
     convert he using 1
     unfold g
     field_simp
-  have hh : ‖f 1-f 0‖ ≤ |z|*((|d|+|z|)/R) := by
+  have hh : ‖f 1-f 0‖ ≤ |z| *((|d|+|z|)/R) := by
     refine norm_image_sub_le_of_norm_deriv_le_segment_01'
       (f':=g) (fun t _ => (h t).hasDerivWithinAt) ?_
     intro t ht
@@ -2615,6 +2620,445 @@ theorem miss_norm (x z : V) : ‖miss R x z‖≤‖z‖*((‖x‖+‖z‖)/R) :
     component_price hr (x j) (z j)
   exact h.trans (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right
     (add_le_add (PiLp.norm_apply_le x j) (PiLp.norm_apply_le z j)) hr.le) (norm_nonneg _))
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! A direct L² estimate for line sampling. The averaging law has total mass one and the second moment comparison is proved before exchanging the integrals. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+def segmentLaw : Measure ℝ := volume.restrict (Ioc 0 1)
+instance : IsProbabilityMeasure segmentLaw := by
+  constructor
+  simp [segmentLaw,Real.volume_Ioc]
+
+theorem bounded_int {Y : Type} [MeasurableSpace Y] (μ : Measure Y) [IsFiniteMeasure μ]
+    {f : Y → ℝ} (hf : AEStronglyMeasurable f μ) {B : ℝ} (h : ∀ y, |f y|≤B) :
+    Integrable f μ :=
+  (integrable_const B).mono' hf (ae_of_all _ fun y => (Real.norm_eq_abs _).le.trans (h y))
+
+theorem average_square {f : ℝ → ℝ} (hf : Integrable f segmentLaw)
+    (hg : Integrable (fun t => f t^2) segmentLaw) :
+    (∫ t,f t ∂segmentLaw)^2≤∫ t,f t^2 ∂segmentLaw := by
+  let c := ∫ t,f t ∂segmentLaw
+  have h := integral_mono ((hf.const_mul (2*c)).sub (integrable_const (c^2))) hg
+    (show (fun t => 2*c*f t)-(fun _ => c^2) ≤ fun t => f t^2 from
+      fun t => by simp only [Pi.sub_apply];nlinarith [sq_nonneg (c-f t)])
+  simp only [Pi.sub_def,integral_sub (hf.const_mul _) (integrable_const _),
+    integral_const_mul,integral_const,probReal_univ,one_smul] at h
+  change 2*c*c-c^2 ≤ _ at h
+  exact le_trans (show c^2≤2*c*c-c^2 by linarith) h
+
+theorem segment_bound {Y : Type} [MeasurableSpace Y] (μ : Measure Y) [IsFiniteMeasure μ]
+    (f : Y → ℝ → ℝ) (hm : Measurable (Function.uncurry f))
+    {B C : ℝ} (hb : ∀ y t, |f y t|≤B)
+    (hc : ∀ t ∈ Ioc (0:ℝ) 1,(∫ y,f y t^2 ∂μ)≤C) :
+    Integrable (fun y => (∫ t,f y t ∂segmentLaw)^2) μ ∧
+      (∫ y,(∫ t,f y t ∂segmentLaw)^2 ∂μ)≤C := by
+  have h (y t) : |f y t^2|≤B^2 := by
+    rw [abs_pow]
+    exact pow_le_pow_left₀ (abs_nonneg _) (hb y t) _
+  have hi : Integrable (Function.uncurry (fun y t => f y t^2)) (μ.prod segmentLaw) :=
+    bounded_int _ (hm.pow_const 2).aestronglyMeasurable (fun p => h p.1 p.2)
+  have hj (y) : (∫ t,f y t ∂segmentLaw)^2 ≤ ∫ t,f y t^2 ∂segmentLaw := by
+    have hx : Measurable (f y) := hm.comp (measurable_const.prodMk measurable_id)
+    exact average_square (bounded_int _ hx.aestronglyMeasurable (hb y))
+      (bounded_int _ (hx.pow_const 2).aestronglyMeasurable (h y))
+  have hp : Integrable (fun y => (∫ t,f y t ∂segmentLaw)^2) μ :=
+    hi.integral_prod_left.mono'
+      (hm.stronglyMeasurable.integral_prod_right'.measurable.pow_const 2).aestronglyMeasurable
+      (ae_of_all _ fun y => (Real.norm_of_nonneg (sq_nonneg _)).le.trans (hj y))
+  refine ⟨hp,(integral_mono hp hi.integral_prod_left hj).trans ?_⟩
+  rw [integral_integral_swap hi]
+  apply le_trans (integral_mono_ae hi.integral_prod_right (integrable_const C)
+    ((ae_restrict_mem measurableSet_Ioc).mono hc))
+  simp
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! Real slab directions are controlled in the physical L² measure. Translation of the fundamental cell does not change either quadratic bound. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+variable {R : ℝ} {hr : 0<R} {b : Frame} {U : ℝ}
+
+theorem invariant {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (f : V → E) (hf : Continuous f)
+    (hp : ∀ w : Net b,∀ x : V, f ((w:V)+x)=f x) (d : V) :
+    (∫ x,f (x+d) ∂cellVolume b) = ∫ x,f x ∂cellVolume b := by
+  have h (x : V) : f (ZSpan.fract b (x+d))=f (x+d) := by
+    rw [←select_image,hp]
+  simp_rw [← h]
+  rw [←integral_map (roll b d).measurable.aemeasurable hf.aestronglyMeasurable,
+    (roll b d).map_eq]
+
+def diff (B : V → V) (x d : V) := B (x+d)-B x
+structure Controlled (B : Connection (frame hr)) (U : ℝ) : Prop where
+  nonneg : 0≤U
+  base : (∫ x,‖B.A x‖^2 ∂cellVolume (frame hr))≤R^2*U
+  move : ∀ d,(∫ x,‖diff B.A x d‖^2 ∂cellVolume (frame hr))≤‖d‖^2*U
+
+variable {B : Connection (frame hr)} (hB : Controlled B U)
+
+theorem diff_bound (F : Connection b) (x d : V) : ‖diff F.A x d‖≤2*F.M :=
+  (norm_sub_le ..).trans ((add_le_add (F.hb _) (F.hb _)).trans_eq (two_mul _).symm)
+
+theorem base_int (F : Connection b) (d : V) :
+    Integrable (fun x => ‖F.A (x+d)‖^2) (cellVolume b) := by
+  apply bounded_int _ ((F.ha.comp (continuous_id.add continuous_const)).norm.pow 2).aestronglyMeasurable
+    (B:=F.M^2)
+  intro x
+  rw [abs_of_nonneg (sq_nonneg _)]
+  exact pow_le_pow_left₀ (norm_nonneg _) (F.hb _) _
+
+theorem diff_int (F : Connection b) (o d : V) :
+    Integrable (fun x => ‖diff F.A (x+o) d‖^2) (cellVolume b) := by
+  have hc := F.ha
+  apply bounded_int _ (B:=(2*F.M)^2)
+  · unfold diff;fun_prop
+  intro x
+  rw [abs_of_nonneg (sq_nonneg _)]
+  exact pow_le_pow_left₀ (norm_nonneg _) (diff_bound ..) _
+
+include hB
+
+theorem control_at (o : V) : (∫ x,‖B.A (x+o)‖^2 ∂cellVolume (frame hr)) ≤ R^2*U :=
+  le_trans (invariant (b:=frame hr) (fun x => ‖B.A x‖^2) (B.ha.norm.pow _)
+    (fun w x => by rw [B.periodic w]) o).le hB.base
+
+theorem control_diff (o d : V) :
+    (∫ x,‖diff B.A (x+o) d‖^2 ∂cellVolume (frame hr)) ≤ ‖d‖^2*U := by
+  have hc := B.ha
+  apply le_trans _ (hB.move d)
+  exact (invariant (b:=frame hr) (fun x => ‖diff B.A x d‖^2) (by unfold diff;fun_prop)
+    (fun w x => by simp only [diff,add_assoc (w:V) x,B.periodic w]) o).le
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! The real sampled line after subtracting the field at its root. The displacement to the beginning of the link can be any periodic representative. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+variable {R : ℝ} {hr : 0<R} {b : Frame} {U : ℝ}
+
+def slope (B : V → V) (o d z y : V) (t : ℝ) := ⟪z,diff B (y+o) (d+t • z)⟫
+def residual (B : V → V) (o d z y : V) := ∫ t,slope B o d z y t ∂segmentLaw
+
+theorem slope_cont (F : Connection b) (o d z : V) :
+    Continuous (Function.uncurry (slope F.A o d z)) := by
+  have h := F.ha
+  unfold Function.uncurry slope diff
+  fun_prop
+
+theorem slope_bound (F : Connection b) (o d z y : V) (t : ℝ) :
+    |slope F.A o d z y t| ≤ ‖z‖*(2*F.M) :=
+  (abs_real_inner_le_norm ..).trans (mul_le_mul_of_nonneg_left
+    (diff_bound F _ _) (norm_nonneg _))
+
+theorem short_step (d z : V) {t : ℝ} (ht : t∈Ioc (0:ℝ) 1) :
+    ‖d+t • z‖≤‖d‖+‖z‖ := by
+  apply (norm_add_le ..).trans
+  rw [norm_smul,Real.norm_eq_abs,abs_of_pos ht.1]
+  exact add_le_add le_rfl (mul_le_of_le_one_left (norm_nonneg _) ht.2)
+
+variable {B : Connection (frame hr)} (hB : Controlled B U)
+include hB
+theorem slope_price (o d z : V) {t : ℝ} (ht : t∈Ioc (0:ℝ) 1) :
+    (∫ y,slope B.A o d z y t^2 ∂cellVolume (frame hr)) ≤
+      ‖z‖^2*((‖d‖+‖z‖)^2*U) := by
+  have hi : Integrable (fun y => slope B.A o d z y t^2) (cellVolume (frame hr)) := by
+    have hc : Continuous (fun y => slope B.A o d z y t) :=
+      (slope_cont B o d z).comp (continuous_id.prodMk continuous_const)
+    apply bounded_int _ (hc.pow 2).aestronglyMeasurable (B:=(‖z‖*(2*B.M))^2)
+    intro y
+    rw [abs_pow]
+    exact pow_le_pow_left₀ (abs_nonneg _) (slope_bound ..) _
+  apply le_trans _ (mul_le_mul_of_nonneg_left ((control_diff hB o (d+t • z)).trans
+    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (short_step d z ht) 2)
+      hB.nonneg)) (sq_nonneg ‖z‖))
+  rw [←integral_const_mul]
+  apply integral_mono hi ((diff_int B o (d+t • z)).const_mul _)
+  intro y
+  rw [←mul_pow,←sq_abs]
+  exact pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm ..) _
+
+theorem residual_price (o d z : V) :
+    Integrable (fun y => residual B.A o d z y^2) (cellVolume (frame hr)) ∧
+    (∫ y,residual B.A o d z y^2 ∂cellVolume (frame hr)) ≤ ‖z‖^2*((‖d‖+‖z‖)^2*U) :=
+  segment_bound _ _ (slope_cont B o d z).measurable (slope_bound B o d z)
+    (fun _ ht => slope_price hB o d z ht)
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! Exact marked Wilson phase. The periodic coboundary keeps every lattice image and leaves the trace invariant. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+open UV.RelativeSoft.Chord
+variable {R : ℝ} {hr : 0<R} {B : Connection (frame hr)}
+
+def anchor (R : ℝ) (B : V → V) (o x y : V) := ⟪arm R (x-o),B (y+o)⟫
+def link (R : ℝ) (B : V → V) (o x u z y : V) :=
+  line B (x+y) z + (anchor R B o x y-anchor R B o u y)
+
+def offset (R : ℝ) (B : V → V) (o d z y : V) :=
+  ⟪miss R d z,B (y+o)⟫
+
+theorem link_cont (B : Connection (frame hr)) (o x u z : V) :
+    Continuous (link R B.A o x u z) := by
+  have h := B.ha
+  have hc : Continuous (fun y => line B.A (x+y) z) := by
+    unfold line
+    apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+    unfold Function.uncurry
+    fun_prop
+  unfold link anchor
+  fun_prop
+
+theorem residual_eq (B : Connection (frame hr)) (o x z y : V)
+    (w : Net (frame hr)) :
+    residual B.A o ((w:V)+(x-o)) z y = line B.A (x+y) z - ⟪z,B.A (y+o)⟫ := by
+  have h (t : ℝ) : slope B.A o ((w:V)+(x-o)) z y t =
+      ⟪z,B.A (x+y+t • z)⟫ - ⟪z,B.A (y+o)⟫ := by
+    rw [slope,diff,show y+o+(w+(x-o)+t • z)=(w:V)+(x+y+t • z) by abel,
+      B.periodic w,inner_sub_right]
+  have hc := B.ha
+  have ht : Continuous (fun t : ℝ => ⟪z,B.A (x+y+t • z)⟫) := by fun_prop
+  have hi : Integrable (fun t : ℝ => ⟪z,B.A (x+y+t • z)⟫) segmentLaw :=
+    ht.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  rw [residual,line,intervalIntegral.integral_of_le zero_le_one]
+  simp_rw [h]
+  rw [integral_sub hi (integrable_const _),integral_const,probReal_univ,one_smul]
+  rfl
+
+theorem link_formula (B : Connection (frame hr)) (o x u y : V) (w v : Net (frame hr)) :
+    link R B.A o x u (path x u v) y =
+      residual B.A o (path o x w) (path x u v) y + offset R B.A o (path o x w) (path x u v) y := by
+  have he : path o x w + path x u v=((w+v:Net (frame hr)):V)+(u-o) := by
+    rw [path,path,Submodule.coe_add]
+    abel
+  rw [link,offset,miss,he,arm_period hr]
+  unfold path
+  rw [arm_period hr,residual_eq,inner_sub_left,inner_sub_left,anchor,anchor]
+  ring
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! The exact winding mark has a volume independent integrated square after subtracting the periodic root gauge. Its constant term is paid for by the first nonzero Maxwell mode. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+variable {R U : ℝ} {hr : 0<R} {B : Connection (frame hr)} (hB : Controlled B U)
+
+theorem offset_point (B : Connection (frame hr)) (o d z y : V) :
+    offset R B.A o d z y ^2 ≤ ‖miss R d z‖^2*‖B.A (y+o)‖^2 := by
+  rw [←mul_pow,←sq_abs]
+  exact pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm ..) 2
+
+include hB
+theorem offset_price (o d z : V) :
+    Integrable (fun y => offset R B.A o d z y^2) (cellVolume (frame hr)) ∧
+    (∫ y,offset R B.A o d z y^2 ∂cellVolume (frame hr)) ≤ ‖z‖^2*((‖d‖+‖z‖)^2*U) := by
+  have hi := (base_int B o).const_mul (‖miss R d z‖^2)
+  have hc := B.ha
+  have hg : Integrable (fun y => offset R B.A o d z y^2) (cellVolume (frame hr)) :=
+    hi.mono' (by unfold offset;fun_prop)
+      (ae_of_all _ fun y => (Real.norm_of_nonneg (sq_nonneg _)).le.trans (offset_point ..))
+  refine ⟨hg,(integral_mono hg hi (offset_point B o d z)).trans ?_⟩
+  rw [integral_const_mul]
+  apply (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (miss_norm hr d z) 2)
+    (control_at hB o) (integral_nonneg fun _ => sq_nonneg _) (sq_nonneg _)).trans_eq
+  field_simp
+
+theorem mark_price (o x u : V) (v : Net (frame hr)) :
+    let z := path x u v
+    let f := fun y => link R B.A o x u z y ^2
+    Integrable f (cellVolume (frame hr)) ∧
+      (∫ y,f y ∂cellVolume (frame hr))≤
+        8*U*(‖z‖^2*sep (frame hr) o x^2+‖z‖^4) := by
+  intro z f
+  obtain ⟨w,hw⟩ := short (frame hr) o x
+  let d := path o x w
+  let α := residual B.A o d z
+  let β := offset R B.A o d z
+  obtain ⟨h₁,h₂⟩ := residual_price hB o d z
+  obtain ⟨h₃,h₄⟩ := offset_price hB o d z
+  have h (y) : f y≤ 2*(α y^2+β y^2) := by
+    unfold f z
+    rw [link_formula B o x u y w v]
+    change (α y+β y)^2 ≤ _
+    nlinarith [sq_nonneg (α y-β y)]
+  have hi := (h₁.add h₃).const_mul 2
+  have hf : Integrable f (cellVolume (frame hr)) :=
+    hi.mono' ((link_cont B o x u z).pow 2).aestronglyMeasurable
+      (ae_of_all _ fun y => (Real.norm_of_nonneg (sq_nonneg _)).le.trans (h y))
+  refine ⟨hf,(integral_mono hf hi h).trans ?_⟩
+  simp only [Pi.add_def,integral_const_mul,integral_add h₁ h₃]
+  rw [hw]
+  change _ ≤ 8*U*(‖z‖^2*‖d‖^2+‖z‖^4)
+  nlinarith [mul_nonneg (mul_nonneg (sq_nonneg ‖z‖) hB.nonneg)
+    (sq_nonneg (‖d‖-‖z‖))]
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! Exact finite Wilson differences at arbitrary phase. The symmetric difference gains two marks without any small phase assumption. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+def unit (x : ℝ) := Complex.exp ((x:ℂ)*Complex.I)
+theorem unit_size (x : ℝ) : ‖unit x‖=1 := Complex.norm_exp_ofReal_mul_I x
+theorem unit_add (x y : ℝ) : unit (x+y)=unit x*unit y := by
+  rw [unit,Complex.ofReal_add,add_mul,Complex.exp_add]
+  rfl
+
+theorem unit_lip (x : ℝ) : ‖unit x-1‖≤|x| := by
+  let z := (x:ℂ)*Complex.I
+  let f (t : ℝ) := Complex.exp ((t:ℂ)*z)
+  have h (t : ℝ) : HasDerivAt f (f t*(1*z)) t :=
+    ((Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const z).cexp
+  have hs (t : ℝ) : ‖f t‖=1 := by
+    rw [f,show (t:ℂ)*z=((t*x:ℝ):ℂ)*Complex.I by simp [z,mul_assoc]]
+    exact unit_size _
+  have hh := norm_image_sub_le_of_norm_deriv_le_segment_01' (f:=f)
+    (f':=fun t => f t*(1*z)) (C:=|x|) (fun t _ => (h t).hasDerivWithinAt)
+    (fun t _ => by simp [norm_mul,hs,z])
+  simpa [f,z,unit] using hh
+
+theorem unit_second (x : ℝ) : ‖(unit x-1)+(unit (-x)-1)‖≤x^2 := by
+  have he : unit x * unit (-x)=1 := by rw [←unit_add,add_neg_cancel];simp [unit]
+  have h : (unit x-1)+(unit (-x)-1) = -((unit x-1)*(unit (-x)-1)) := by
+    linear_combination he
+  rw [h,norm_neg,norm_mul]
+  apply (mul_le_mul (unit_lip _) (unit_lip _) (norm_nonneg _) (abs_nonneg _)).trans_eq
+  rw [abs_neg,←pow_two,sq_abs]
+
+end UV.SlabPhoton.Periodic
+
+end
+
+/-! Cauchy–Schwarz at a single link pays only the phase square. The two marked lines in the resolvent need no independence assumption. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Periodic
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks
+open scoped ENNReal RealInnerProductSpace
+
+
+variable {W : Type} {k : W → ℝ} {f : W → ℂ} {J : W → ℝ} 
+    (hn : ∀ w,0≤k w) (hb : ∀ w,‖f w‖≤k w)
+
+include hn hb
+theorem difference_aux {g : W → ℂ} (hg : ∀ w,‖g w-1‖≤|J w|) (s : Finset W) :
+    ‖(∑ w∈s,g w*f w) - (∑ w∈s,f w)‖^2 ≤ (∑ w∈s,k w)*(∑ w∈s,k w*J w^2) := by
+  apply le_trans _ (Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul s
+    (r:=fun w => k w*|J w|) (fun w _ => hn w)
+    (fun w _ => mul_nonneg (hn w) (sq_nonneg _))
+    (fun w _ => by rw [mul_pow,sq_abs];ring))
+  apply pow_le_pow_left₀ (norm_nonneg _)
+  rw [← Finset.sum_sub_distrib]
+  apply (norm_sum_le ..).trans
+  apply Finset.sum_le_sum
+  intro w _
+  rw [show g w*f w-f w=(g w-1)*f w by ring,norm_mul,mul_comm]
+  exact mul_le_mul (hb w) (hg w) (norm_nonneg _) (hn w)
+
+theorem combined_aux (J : W → ℝ) (s : Finset W) :
+    ‖((∑ w∈s,unit (J w)*f w) - (∑ w∈s,f w))+
+      ((∑ w∈s,unit (-J w)*f w) - (∑ w∈s,f w))‖ ≤ ∑ w∈s,k w*J w^2 := by
+  rw [← Finset.sum_sub_distrib,← Finset.sum_sub_distrib,← Finset.sum_add_distrib]
+  apply (norm_sum_le ..).trans
+  apply Finset.sum_le_sum
+  intro w _
+  rw [show unit (J w)*f w-f w+(unit (-J w)*f w-f w)=
+    f w*((unit (J w)-1)+(unit (-J w)-1)) by ring,norm_mul]
+  exact mul_le_mul (hb w) (unit_second _) (norm_nonneg _) (hn w)
+
+theorem winding_bounds {A B C : ℂ} (hk : Summable k) (hj : Summable (fun w => k w*J w^2))
+    (ha : HasSum f A) (hp : HasSum (fun w => unit (J w)*f w) B)
+    (hm : HasSum (fun w => unit (-J w)*f w) C) :
+    let D := ∑' w,k w
+    let L := ∑' w,k w*J w^2
+    ‖B-A‖^2 ≤ D*L ∧ ‖C-A‖^2 ≤ D*L ∧ ‖(B-A)+(C-A)‖≤L := by
+  intro D L
+  have hu := hk.hasSum.mul hj.hasSum
+  have ht := hp.sub ha
+  have hs := hm.sub ha
+  exact ⟨le_of_tendsto_of_tendsto' (ht.norm.pow 2) hu
+      (difference_aux hn hb (fun w => unit_lip (J w))),
+    le_of_tendsto_of_tendsto' (hs.norm.pow 2) hu (difference_aux hn hb
+      (fun w => (unit_lip (-J w)).trans_eq (abs_neg _))),
+    le_of_tendsto_of_tendsto' (ht.add hs).norm hj.hasSum (combined_aux hn hb J)⟩
 
 end UV.SlabPhoton.Periodic
 

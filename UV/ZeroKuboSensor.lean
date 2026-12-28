@@ -30,6 +30,7 @@ theorem sensor_read (i : I) (f : Lp ℂ 2 μ) :
     ⟪sensor μ q i,f⟫ = ∫ x in {x | q.site x=i},f x ∂μ := by
   rw [sensor,L2.inner_indicatorConstLp_one]
 
+omit [IsFiniteMeasure μ] in
 theorem finite_coe (v : I → Lp ℂ 2 μ) (s : Finset I) :
     ∀ᵐ x ∂μ,(∑ i∈s, v i : Lp ℂ 2 μ) x = ∑ i∈s,v i x := by
   classical

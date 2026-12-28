@@ -1,5 +1,6 @@
 import UV.ZeroKuboQuadrature
 import UV.ZeroKuboSampleKernel
+import UV.ZeroKuboStepDet
 
 /-! Lifting the position cells to the four physical spin coordinates preserves each spatial mass exactly. -/
 
@@ -20,7 +21,7 @@ variable {I : Type} {b : Frame} {ε a : ℝ} (P : Partition b ε I)
 def sites : Labelling SpinPoint (I × Fin 4) where
   site p := (shifted P y p.1,p.2)
   measurable k := by
-    simp only [Prod.mk.injEq]
+    simp only [Prod.ext_iff]
     exact (shifted_meas P y k.1).prod (measurableSet_singleton k.2)
 
 theorem site_mass (i : I × Fin 4) :
@@ -30,7 +31,7 @@ theorem site_mass (i : I × Fin 4) :
     ext p
     simp [sites,Prod.ext_iff]
   rw [weight,he,spinVolume,measureReal_prod_prod,shifted_amount]
-  simp [mesh,Real.sq_sqrt (amount_nn ..),measureReal_def,amount]
+  simp [mesh,measureReal_def,amount]
 
 def data (a : ℝ) : Matrix (I × Fin 4) (I × Fin 4) ℂ :=
   Matrix.of fun i j => endpointSpin b a e A (sample P y i.1) (sample P y j.1) (i.2,j.2)
