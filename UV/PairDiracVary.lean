@@ -42,6 +42,7 @@ theorem block_cont (s : Bool) : Continuous (fun x => blockR (x,s) B) := by
   intro x
   have hu : IsUnit (blockGap (x,s) B) := ⟨gapUnit h (x,s),rfl⟩
   simp only [blockR,Matrix.nonsing_inv_eq_ringInverse]
-  exact (differentiableAt_inverse (𝕜:=ℝ) hu).continuousAt.comp (hf.continuousAt (x:=x))
+  exact (differentiableAt_inverse (𝕜:=ℝ) hu).continuousAt.comp
+    (f:=fun w => blockGap (w,s) B) (hf.continuousAt (x:=x))
 
 end UV.PairPlane.Diagonal

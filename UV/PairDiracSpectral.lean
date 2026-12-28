@@ -40,7 +40,6 @@ theorem diag_smul (f : J → ℂ) (a : ℂ) :
 
 theorem diag_sub (f g : J → ℂ) :
     diagMap h f-diagMap h g=diagMap h (fun i => f i-g i) := by
-  change _ = diagMap h (f-g)
   rw [diagMap,diagMap,diagMap,←diagonal_sub,mul_sub,sub_mul]
 
 theorem diag_matrix : B=diagMap h (fun i => ↑(h.eigenvalues i)) := h.spectral_theorem

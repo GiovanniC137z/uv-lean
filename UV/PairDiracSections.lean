@@ -43,7 +43,7 @@ theorem response_cont {B : Mat J} (h : IsHermitian B) (V : ι → Mat J)
     have hc : Continuous (fun w => blockR (chooseLine (w,s) c) B) := by
       cases c
       · exact block_cont h s
-      · exact continuous_const
+      · exact continuous_const (y:=blockR fixed B)
     conv => arg 1;ext w;rw [response_cons]
     exact hc.mul (ih.add (continuous_finset_sum _ fun i hi => continuous_const.mul (jf i hi)))
 
@@ -66,6 +66,7 @@ theorem response_fresh (z : Line) (V : ι → Mat J) (cs : List Bool)
       fun i hi => Finset.erase_insert_of_ne (by rintro rfl; contradiction)
     rw [Finset.sum_congr rfl (fun i hi => congrArg
       (fun R => V i*response z (P t) V (c::cs) R) (e i hi))]
+    rw [response_cons z (P t) V c cs S]
     simp only [mul_add,Matrix.mul_assoc,Finset.mul_sum]
     abel
 

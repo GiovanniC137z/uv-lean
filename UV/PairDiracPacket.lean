@@ -24,6 +24,7 @@ decreasing_by
   all_goals simp only [List.length_cons]
   all_goals first | omega | exact Nat.add_lt_add_left (Finset.card_erase_lt_of_mem i.property) _
 
+omit [Nonempty J] in
 theorem packet_cons (V : ι → Mat J) (c : Bool) (cs : List Bool) (S : Finset ι) :
     costPacket V (c::cs) S=costPacket V cs S +
       ∑ i∈S,‖V i‖*costPacket V (c::cs) (S.erase i) := by
@@ -45,10 +46,11 @@ theorem response_bound {B : Mat J} (h : IsHermitian B) (V : ι → Mat J)
     intro i hi
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left (jf i hi) (norm_nonneg _))
 
+omit [Nonempty J] in
 theorem response_singleton (B : Mat J) (V : ι → Mat J) (z : Line) :
     response z B V [false] ∅ = blockR z B := by
   rw [response_cons]
-  simp [response,chooseLine]
+  simp [response.eq_1,chooseLine]
 
 theorem single_bound {B : Mat J} (h : IsHermitian B) (V : ι → Mat J)
     (z : Line) (S : Finset ι) :
@@ -69,7 +71,7 @@ theorem open_bound {B : Mat J} (h : IsHermitian B) (V : ι → Mat J)
   have he : ‖response z B V [false] S‖ ≤ ‖blockR z B‖^2*costPacket V [false] S := by
     rw [response_cons,packet_cons]
     simp only [response.eq_1,costPacket.eq_1,if_neg hs,zero_add]
-    rw [sq,mul_assoc,Finset.mul_sum]
+    conv_rhs => rw [sq,mul_assoc,Finset.mul_sum]
     apply (norm_mul_le _ _).trans
     refine mul_le_mul_of_nonneg_left ((norm_sum_le _ _).trans (Finset.sum_le_sum ?_))
       (norm_nonneg _)
