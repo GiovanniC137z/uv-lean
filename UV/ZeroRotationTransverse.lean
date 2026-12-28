@@ -26,7 +26,7 @@ theorem frame_inner (B : Motion) (i j : Fin 4) :
   by_cases hi : i=j
   · subst j
     rw [real_inner_self_eq_norm_sq,(osAxis i).property,one_pow,if_pos rfl]
-  · simp [osAxis,EuclideanSpace.inner_single_left,EuclideanSpace.single_apply,hi,Ne.symm hi]
+  · simp [osAxis,EuclideanSpace.inner_single_left,EuclideanSpace.single_apply,hi]
 
 theorem transverse_projection (B : Motion) (i j : Fin 4) (hj : j≠0) :
     wilsonTransverseEntry (frameUnit B i) (frameUnit B j) (frameUnit B 0).val =
@@ -64,7 +64,8 @@ theorem basic_tensor (i j : Fin 4) (hi : i ≠ 0) (x : ℝ) :
       (fun k => by unfold s; split <;> norm_num) hf i j (x • (osAxis 0).val)
     rw [map_smul,flip_other hi,show s i= -1 from if_pos rfl,show s j=1 from if_neg h,
       Complex.ofReal_neg,Complex.ofReal_one,mul_one,neg_one_mul] at hh
-    exact eq_zero_of_neg_eq hh.symm
+    simp only [Equiv.refl_apply] at hh
+    linear_combination (1/2:ℂ)*hh
 
 theorem transverse_tensor (B : Motion) (i j : Fin 4) (hi : i≠0) (hj : j≠0) (x : ℝ) :
     tensor G a m e B i j (x • (frameUnit B 0).val) T 0 =
@@ -74,6 +75,6 @@ theorem transverse_tensor (B : Motion) (i j : Fin 4) (hi : i≠0) (hj : j≠0) (
     (fun _ => by norm_num) (fun _ => by rw [one_smul];rfl) i j (x • (osAxis 0).val)
   rw [map_smul,basic_tensor G hm ha e hT i j hi] at h
   rw [transverse_projection _ _ _ hj]
-  split <;> simpa [frameUnit,*] using h
+  by_cases he : i=j <;> simpa [frameUnit,he] using h
 
 end UV.HeatRotation
