@@ -3030,13 +3030,16 @@ import UV.PairDiracRepairAbsolute
 import UV.PairDiracRepairAction
 import UV.PairDiracRepairBare
 import UV.PairDiracRepairBoundary
+import UV.PairDiracRepairBridge
 import UV.PairDiracRepairCauchy
 import UV.PairDiracRepairCausal
 import UV.PairDiracRepairCertificates
 import UV.PairDiracRepairChart
 import UV.PairDiracRepairClosed
+import UV.PairDiracRepairCoefficient
 import UV.PairDiracRepairContact
 import UV.PairDiracRepairCycle
+import UV.PairDiracRepairDiagrams
 import UV.PairDiracRepairDifference
 import UV.PairDiracRepairDressing
 import UV.PairDiracRepairElectric
@@ -3052,6 +3055,7 @@ import UV.PairDiracRepairHopping
 import UV.PairDiracRepairInsertions
 import UV.PairDiracRepairIntegral
 import UV.PairDiracRepairJoint
+import UV.PairDiracRepairLabels
 import UV.PairDiracRepairLattice
 import UV.PairDiracRepairLayer
 import UV.PairDiracRepairLight
@@ -3076,6 +3080,7 @@ import UV.PairDiracRepairSpin
 import UV.PairDiracRepairSquare
 import UV.PairDiracRepairTails
 import UV.PairDiracRepairTemporal
+import UV.PairDiracRepairTerm
 import UV.PairDiracRepairTrace
 import UV.PairDiracRepairTransfer
 import UV.PairDiracRepairVacuum
@@ -3085,4 +3090,5 @@ import UV.PairDiracRepairWaves
 import UV.PairDiracRepairWeight
 import UV.PairDiracRepairWick
 import UV.PairDiracRepairWilson
+import UV.PairDiracRepairWiring
 import UV.PairDiracRepairZoom

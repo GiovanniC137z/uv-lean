@@ -3538,6 +3538,128 @@ end UV.FixedShell
 
 end
 
+/-! Count all the physical ends, including several insertions at a single kinetic contact and every leftover endpoint phase. Only a permutation is allowed between these ends and the Wick pairs. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+variable {X : Type} [MeasurableSpace X] {n : ℕ}
+
+def cost (a : ℝ) (l : List (Leg X)) (x : X) :=
+  (l.map (fun d => endPrice a d x)).prod
+
+theorem cost_append (a : ℝ) (l d : List (Leg X)) (x : X) :
+    cost a (l++d) x = cost a l x * cost a d x := by
+  rw [cost,List.map_append,List.prod_append]; rfl
+
+theorem cost_join (a : ℝ) (L : List (List (Leg X))) (x : X) :
+    cost a L.flatten x = (L.map (fun l => cost a l x)).prod := by
+  induction L with
+  | nil => rfl
+  | cons l L ih => rw [List.flatten_cons,cost_append,ih,List.map_cons,List.prod_cons]
+
+theorem chord_cost (a : ℝ) (l : Chord X n) (x : X) :
+    cost a (List.ofFn l) x = bill a l x := by
+  rw [cost,List.map_ofFn,Fin.prod_ofFn]; rfl
+
+def labels : Event X → List (Leg X)
+  | .diagonal _ l d _ => List.ofFn l ++ List.ofFn d
+  | .pair _ l => List.ofFn l
+  | .unmarked _ | .endpoint => []
+
+theorem label_cost (a : ℝ) (e : Event X) (x : X) : cost a (labels e) x = e.price a x := by
+  cases e with
+  | diagonal => rw [labels,cost_append,chord_cost,chord_cost,Event.price]
+  | pair => rw [labels,chord_cost,Event.price]
+  | unmarked | endpoint => rfl
+
+def chainEnds (D : Fin n → Reading X) :=
+  (List.ofFn (fun i => labels (D i).event)).flatten
+
+theorem chain_cost (p : Parameters) (D : Fin n → Reading X) (x : X) :
+    cost p.a (chainEnds D) x = pathPrice p D x := by
+  rw [chainEnds,cost_join,List.map_ofFn,Fin.prod_ofFn,pathPrice]
+  exact Finset.prod_congr rfl fun i _ => label_cost p.a (D i).event x
+
+def loopEnds (n : ℕ) (D : ℕ → Reading X) :=
+  chainEnds (fun i : Fin (n+2) => D i.val)
+
+theorem loop_cost (p : Parameters) (n : ℕ) (D : ℕ → Reading X) (x : X) :
+    cost p.a (loopEnds n D) x = loopPrice p n D x := by
+  rw [loopEnds,chain_cost,pathPrice,loopPrice]
+  exact Fin.prod_univ_eq_prod_range (fun i => (D i).event.price p.a x) (n+2)
+
+theorem cost_perm (a : ℝ) {l d : List (Leg X)} (h : l.Perm d) (x : X) :
+    cost a l x = cost a d x := (h.map _).prod_eq
+
+end UV.FixedShell
+
+end
+
+/-! Terms of the finite electric expansion. The constructors encode the two classes of reduced words, their contacts, charge endpoint phases, balance masks, Wick products and finite spin contractions. Convergence is a conclusion for all such terms. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+variable {X : Type} [MeasurableSpace X]
+
+inductive Diagram (p : Parameters) : {Y : Type} → [MeasurableSpace Y] →
+    Measure Y → (X → Y → ℂ) → List (Leg X) → Prop where
+  | unit : Diagram p (Measure.dirac ()) (fun (_ : X) (_ : Unit) => 1) []
+  | loop (n : ℕ) (D : ℕ → Reading X) {r : ℕ} (hr : r<n+2) (hh : (D r).event.hop) :
+      Diagram p (traceLaw n) (loopValue p n D) (loopEnds n D)
+  | path {Y : Type} [MeasurableSpace Y] {n : ℕ} (D : Fin n → Reading X)
+      (s : Times Y n) (f g : Packet X) (ν : Measure Y) [IsFiniteMeasure ν] :
+      Diagram p (Measure.count.prod ν) (pathValue p D s f g) (chainEnds D)
+  | phase {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {A l}
+      (d : Leg X) (hd : d.kind = .coulomb) {t : ℝ} (ht : t∈Icc 0 p.T)
+      (h : Diagram p μ A l) :
+      Diagram p μ (fun x y => gauss p.a d t x*A x y) (d :: l)
+  | mask {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {A l}
+      {b : X → ℂ} (hm : Measurable b) (hb : ∀ x,‖b x‖ ≤ 1)
+      (h : Diagram p μ A l) :
+      Diagram p μ (fun x y => b x*A x y) l
+  | scalar {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {A l}
+      (z : ℂ) (h : Diagram p μ A l) : Diagram p μ (fun x y => z*A x y) l
+  | append {Y Z : Type} [MeasurableSpace Y] [MeasurableSpace Z]
+      {μ : Measure Y} {ν : Measure Z} [SFinite μ] [SFinite ν] {A B l d}
+      (h : Diagram p μ A l) (k : Diagram p ν B d) :
+      Diagram p (μ.prod ν) (fun x y => A x y.1 * B x y.2) (l++d)
+  | add {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {A B l}
+      (h : Diagram p μ A l) (k : Diagram p μ B l) :
+      Diagram p μ (fun x y => A x y + B x y) l
+  | rotate {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {A l d}
+      (hp : List.Perm l d) (h : Diagram p μ A l) : Diagram p μ A d
+
+theorem Diagram.estimate {p : Parameters} {Y : Type} [MeasurableSpace Y] {μ : Measure Y}
+    {A : X → Y → ℂ} {l} (h : Diagram p μ A l) : Estimate μ A (cost p.a l) := by
+  induction h with
+  | unit => exact Estimate.unit X
+  | loop n D hr hh =>
+    exact (physical_loop p n D hr hh).same (fun x => (loop_cost p n D x).symm)
+  | path D s f g ν =>
+    exact (physical_path p D s f g ν).same (fun x => (chain_cost p D x).symm)
+  | phase d hd ht _ ih => exact attach_phase p.ha d hd ht ih
+  | mask hm hb _ ih => exact attach_mask ih hm hb
+  | scalar z _ ih => exact ih.scale z
+  | append _ _ ih ik => exact (ih.mult ik).same (fun x => (cost_append p.a _ _ x).symm)
+  | add _ _ ih ik => exact ih.plus ik
+  | rotate hp _ ih => exact ih.same (cost_perm p.a hp)
+
+end UV.FixedShell
+
+end
+
 /-! The bare transverse and instantaneous Coulomb covariances, with the harmonic mode prescribed. Two matter ends supply the exact integrable positive-width line, including both factors in the time frequency. -/
 
 noncomputable section
@@ -3783,6 +3905,222 @@ theorem joint_graph (ha : 0<a) {A : PhaseSpace J X → Y → ℂ}
   have h := (hc z).scale (wickValue M L z.1)
   rw [matchEnds] at h
   exact h
+
+end UV.FixedShell
+
+end
+
+/-! Wick matching is purely discrete. A tested end consumes no matter mark. An internal end consumes exactly one mark on the indicated mode and frequency up to orientation. This derives the entire joint majorant. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+variable {n : ℕ} {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
+abbrev Sample (n : ℕ) (X : Type) := PhaseSpace (Fin n) X
+
+inductive Wired (M : Model) (i : Fin n) (b : Kind) :
+    Option Probe → List (Leg (Sample n X)) → Prop where
+  | probe (f : Probe) : Wired M i b (some f) []
+  | mark (d : Leg (Sample n X)) (hk : d.kind=b)
+      (hp : ∀ z, ‖kick d z‖ = ‖orderedTorusMomentum M.δ (z.1 i).1‖)
+      (ht : ∀ z, |d.freq z| = |(z.1 i).2|) : Wired M i b none [d]
+
+theorem Wired.payment {M : Model} {i : Fin n} {b : Kind} {f l}
+    (h : Wired (X:=X) M i b f l) (a : ℝ) (z : Sample n X) :
+    cost a l z = face M b a f (z.1 i) := by
+  cases h with
+  | probe => rfl
+  | mark d hk hp ht =>
+    rw [cost,List.map_singleton,List.prod_singleton,endPrice,hk,face,matter,endCost,endCost,hp]
+    cases b with
+    | transverse => rfl
+    | coulomb => rw [timeCost,timeCost,scalarWidth,scalarWidth,ht]
+
+def Matched (M : Model) (L : Fin n → Line) (l : List (Leg (Sample n X))) :=
+  ∃ u v : Fin n → List (Leg (Sample n X)),
+    (∀ i, Wired M i (L i).kind (L i).left (u i)) ∧
+    (∀ i, Wired M i (L i).kind (L i).right (v i)) ∧
+    l.Perm (List.ofFn (fun i => u i ++ v i)).flatten
+
+theorem Matched.payment {M : Model} {L : Fin n → Line} {l : List (Leg (Sample n X))}
+    (h : Matched M L l) (a : ℝ) (z : Sample n X) :
+    cost a l z = wickPay M a L z.1 := by
+  obtain ⟨u,v,hu,hv,hp⟩ := h
+  rw [cost_perm a hp z,cost_join,List.map_ofFn,Fin.prod_ofFn,wickPay]
+  refine Finset.prod_congr rfl (fun i _ => ?_)
+  exact (cost_append a (u i) (v i) z).trans
+    (congrArg₂ (· * ·) ((hu i).payment a z) ((hv i).payment a z))
+
+theorem graph_bound (p : Parameters) (L : Fin n → Line) (ρ : Measure X)
+    [IsFiniteMeasure ρ] {μ : Measure Y} [SFinite μ] {A : Sample n X → Y → ℂ} {l}
+    (h : Diagram p μ A l) (hw : Matched p.model L l) :
+    ∃ B : ℝ, Absolute (((photons (Fin n)).prod ρ).prod μ)
+      (combined p.model L A) B :=
+  joint_graph p.model L ρ p.ha h.estimate (hw.payment p.a)
+
+end UV.FixedShell
+
+end
+
+/-! A single Wick-contracted coefficient can retain any finite array of independent real and lattice variables. Products below use product measures and preserve the actual integrands. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+structure Term where
+  base : Type
+  [ms : MeasurableSpace base]
+  μ : Measure base
+  [sf : SFinite μ]
+  val : base → ℂ
+
+attribute [instance] Term.ms Term.sf
+
+namespace Term
+
+def good (u : Term) := Integrable u.val u.μ
+def value (u : Term) := ∫ z,u.val z ∂u.μ
+def mass (u : Term) := ∫ z,‖u.val z‖ ∂u.μ
+def constant (c : ℂ) : Term where
+  base := Unit
+  μ := Measure.dirac ()
+  val _ := c
+
+def scale (c : ℂ) (u : Term) : Term where
+  base := u.base
+  μ := u.μ
+  val z := c*u.val z
+
+def mul (u v : Term) : Term where
+  base := u.base × v.base
+  μ := u.μ.prod v.μ
+  val z := u.val z.1 * v.val z.2
+
+theorem good_mul {u v : Term} (hu : u.good) (hv : v.good) : (u.mul v).good :=
+  Integrable.mul_prod hu hv
+
+theorem value_mul (u v : Term) : (u.mul v).value = u.value*v.value :=
+  integral_prod_mul u.val v.val
+
+theorem mass_mul (u v : Term) : (u.mul v).mass = u.mass*v.mass := by
+  simp only [mul,mass,norm_mul]
+  exact integral_prod_mul (fun x => ‖u.val x‖) (fun y => ‖v.val y‖)
+
+theorem value_scale (c : ℂ) (u : Term) : (u.scale c).value = c*u.value :=
+  integral_const_mul _ _
+
+theorem good_scale {u : Term} (hu : u.good) (c : ℂ) : (u.scale c).good :=
+  Integrable.const_mul hu c
+
+theorem good_const (c : ℂ) : (constant c).good := by
+  change Integrable (fun _ : Unit => c) (Measure.dirac ())
+  exact integrable_const _
+
+theorem value_const (c : ℂ) : (constant c).value=c := by simp [value,constant]
+
+variable {n : ℕ} {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
+    (p : Parameters) (L : Fin n → Line) (ρ : Measure X) [IsFiniteMeasure ρ]
+    (μ : Measure Y) [SFinite μ] (A : Sample n X → Y → ℂ)
+
+def graph : Term where
+  base := Sample n X × Y
+  μ := ((photons (Fin n)).prod ρ).prod μ
+  val := combined p.model L A
+
+theorem graph_good {l} (h : Diagram p μ A l) (hw : Matched p.model L l) :
+    (graph p L ρ μ A).good := by
+  obtain ⟨_,hi,_⟩ := graph_bound p L ρ h hw
+  exact hi
+end Term
+
+end UV.FixedShell
+
+end
+
+/-! Finite sums of joint integrands, possibly on different spaces for different contractions. Multiplication is the Cartesian product of lists. All summands have absolute integrals separately. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+abbrev Coeff := List Term
+namespace Coeff
+
+def Good (u : Coeff) := ∀ t ∈ u, Term.good t
+def sum (u : Coeff) := (u.map Term.value).sum
+def weight (u : Coeff) := (u.map Term.mass).sum
+def times (u v : Coeff) := u.flatMap (fun a => v.map (Term.mul a))
+def scale (c : ℂ) (u : Coeff) := u.map (Term.scale c)
+
+variable {u v : Coeff}
+
+theorem singleton {a : Term} (h : a.good) : Good [a] := by
+  simpa [Good] using h
+
+theorem append (h : Good u) (k : Good v) : Good (u++v) := by
+  intro a ha
+  exact (List.mem_append.mp ha).elim (h a) (k a)
+
+theorem good_times (h : Good u) (k : Good v) : Good (times u v) := by
+  intro c hc
+  obtain ⟨a,ha,hd⟩ := List.mem_flatMap.mp hc
+  obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hd
+  exact Term.good_mul (h _ ha) (k _ hb)
+
+theorem good_scale (c : ℂ) (h : Good u) : Good (scale c u) := by
+  intro a ha
+  obtain ⟨b,hb,rfl⟩ := List.mem_map.mp ha
+  exact Term.good_scale (h _ hb) _
+
+theorem sum_cons (x : Term) (u : Coeff) : sum (x::u) = x.value+sum u := by
+  rw [sum,List.map_cons,List.sum_cons]; rfl
+
+theorem sum_append (u v : Coeff) : sum (u++v) = sum u + sum v := by
+  rw [sum,List.map_append,List.sum_append]; rfl
+
+theorem sum_scale (c : ℂ) (u : Coeff) : sum (scale c u) = c*sum u := by
+  induction u with
+  | nil => simp [sum,scale]
+  | cons x u ih =>
+    change sum ((x.scale c)::scale c u) = c*sum (x::u)
+    rw [sum_cons,sum_cons,Term.value_scale,ih,mul_add]
+
+theorem sum_row (t : Term) (v : Coeff) :
+    sum (v.map (Term.mul t)) = t.value*sum v := by
+  induction v with
+  | nil => simp [sum]
+  | cons x v ih =>
+    rw [List.map_cons,sum_cons,sum_cons,Term.value_mul,ih,mul_add]
+
+theorem sum_times (u v : Coeff) : sum (times u v) = sum u*sum v := by
+  induction u with
+  | nil => simp [sum,times]
+  | cons x u ih =>
+    change sum (v.map (Term.mul x) ++ times u v) = sum (x::u)*sum v
+    rw [sum_append,sum_cons,sum_row,ih,add_mul]
+
+theorem abs_sum (u : Coeff) : ‖sum u‖ ≤ weight u := by
+  induction u with
+  | nil => simp [sum,weight]
+  | cons x u ih =>
+    rw [sum_cons,weight,List.map_cons,List.sum_cons]
+    exact (norm_add_le _ _).trans (add_le_add (norm_integral_le_integral_norm _) ih)
+
+end Coeff
 
 end UV.FixedShell
 
@@ -4119,6 +4457,55 @@ theorem linear_removal (p : Fibre) {T : ℝ} (ht : 0≤T) (t : ℝ) (C : Spin)
       (before p T t t - before (empty p) T t t) * (C+u • alpha x) +
       before (empty p) T t t * (u • alpha x) by rw [sub_mul,mul_add (before (empty p) T t t)]; abel,
     trace_add,mul_smul_comm,trace_smul,before_off p ht,smul_zero,add_zero]
+
+end UV.FixedShell
+
+end
+
+/-! Resolve the distinguished full-minus-empty kernel before a contact, including a time on the diagonal. The right side is an ordinary mixed-slot product with one additional elementary charged segment. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable {T t s : ℝ}
+
+def through (i j : Slot) (V : Spin) : Spin →L[ℂ] ℂ :=
+  LinearMap.toContinuousLinearMap
+    ({ toFun := fun A => (A*V) i j
+       map_add' := fun A B => by rw [add_mul]; rfl
+       map_smul' := fun z A => by rw [smul_mul_assoc]; rfl } : Spin →ₗ[ℂ] ℂ)
+
+theorem cut_int (p : Fibre) (ht : t∈Icc 0 T) (hs : s∈Icc 0 T) :
+    Integrable (fun u => green (empty p) T t u * mixing p * green p T u s)
+      (spanTime T) := by
+  have hi := (resolvent_identity (empty p) p ht hs).1
+  have hh : generator (empty p) - generator p = -mixing p := by
+    rw [unperturbed,generator_split]; abel
+  simp only [insertion,hh,mul_neg,neg_mul] at hi
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (ht.1.trans ht.2)] at hi
+  simpa only [neg_neg] using hi.neg
+
+theorem difference_entry (p : Fibre) (ht : t∈Icc 0 T) (hs : s∈Icc 0 T)
+    (V : Spin) (i j : Slot) :
+    ((before p T t s - before (empty p) T t s)*V) i j =
+      -(∫ u, ∑ k : Slot, (green (empty p) T t u * mixing p) i k *
+        (green p T u s * V) k j ∂spanTime T) := by
+  have h := congrArg (through i j V) (before_difference p ht hs)
+  rw [map_neg,intervalIntegral.integral_of_le (ht.1.trans ht.2),
+    ←(through i j V).integral_comp_comm (cut_int p ht hs)] at h
+  refine h.trans ?_
+  apply congrArg Neg.neg
+  apply integral_congr_ae
+  filter_upwards with u
+  change (green (empty p) T t u * mixing p * green p T u s * V) i j = _
+  rw [mul_assoc _ (green p T u s) V,Matrix.mul_apply]
 
 end UV.FixedShell
 
