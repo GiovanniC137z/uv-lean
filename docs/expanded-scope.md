@@ -4,7 +4,39 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 157 proved named results, 27 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 158 proved named results, 27 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+
+### Flat normal holonomy and the magnetic trace
+
+The [relative heat-trace proposition](../paper/current/UV.tex#L6960-L6973) is verified for the periodic scalar Friedrichs realization. An integer shift just relabels the angular modes. For a fixed noninteger shift $a$, write $D_t(a)=T_t(0)-T_t(a)$. Lean proves
+
+$$
+\lim_{t\downarrow 0} t^{3/8}D_t(a)
+=\frac{\Gamma(5/8)}{8\pi^{5/4}}
+  \sum_{w=1}^{\infty}\frac{1-\cos(2\pi wa)}{w^{5/4}}>0.
+$$
+
+The [improper integral proof](../UV/ZeroCollarImproper.lean) gives the sign of the divergence. For every $T>0$, the integral of $D_t(a)/t$ from $\varepsilon$ to $T$ tends to $+\infty$ as $\varepsilon\downarrow0$. This is a scalar determinant response to a flat normal connection. Applying it to a physical photon would require the source to vary that holonomy and would require accounting for the other terms of the coupled action.
+
+The proof works directly with the spectrum. For $x=(j-a)^2$, the [radial channels](../UV/ZeroCollarPeriodic.lean) use the neutral and charged Green inverses of the Dirichlet operator with potential $2/r^2+x/r^8$. Each channel has a complete eigenbasis. The trace is independent of that choice, and the sum over all signed angular modes converges absolutely for each positive duration.
+
+The main difficulty is taking a limit after summing over infinitely many modes. Write $t=s^8$ and let $K_t(x)$ be the radial trace. The [bracketing estimate](../UV/ZeroCollarScale.lean) gives, for $0<s\leq1$ and every $x\geq0$,
+
+$$
+s^3\left|K_t(x)-\frac{1}{\sqrt{4\pi t}}\int_0^1 e^{-tx/r^8}\,dr\right|\leq 9s.
+$$
+
+Summing this bound over all integers would give an infinite upper bound. Instead, [convexity in the squared shift](../UV/ZeroCollarConvex.lean) controls successive differences. After reducing $a$ modulo one, the [paired tail estimate](../UV/ZeroCollarAngular.lean) bounds the remainder of each scaled relative trace after $N$ pairs by $540/\sqrt N$, uniformly in $s$. The finite part can now be compared before sending $N$ to infinity. [Rescaling the radial variable](../UV/ZeroCollarRescale.lean) and using the winding integral gives the coefficient in [quartic_holonomy](../UV/ZeroCollarHolonomy.lean). No Brownian bridge identity is a premise of this proof.
+
+For the absolute trace, combining the spectral error with a Gaussian bound allows the full angular sum. The [multiplicity theorem](../UV/ZeroCollarMultiplicity.lean) proves $tT_t(0)\to\tfrac{1}{2}\int_0^1 r^4\,dr=1/10$. The [canonical mode calculation](../UV/ZeroFieldCanonical.lean) identifies that sum with the heat trace in the complex mode space. For every constant $\kappa>0$ and fixed magnetic parameter $b$, the [field calculation](../UV/ZeroFieldProduct.lean) gives the limit $b^2/[60(4\pi)^2]$ for the heat loss multiplied by $t$. It also proves a convergent expansion near $b=0$ with all terms of degree four and above individually integrable against $dt/t$ at zero.
+
+For variable $\kappa(r)$, the [spectral moment expansion](../UV/ZeroFieldExpansion.lean) identifies the quadratic norm limit for any Banach-valued sequence with $\lVert A_n\rVert\le C K^n$ and $0<K<M$. Applying this result requires constructing the normal coefficients for the specified evolution, proving the bound and controlling their full trace. The [horizontal magnetic proposition](../paper/current/UV.tex#L7077-L7094) stays partial.
+
+### Thermodynamic limit of completed Euclidean coefficients
+
+The [box-limit corollary](../paper/current/UV.tex#L43905-L43918) is partial. The [three convergence theorems](../UV/ZeroBoxThermodynamic.lean) cover moving nonexceptional external momenta, an unmarked two-point specialization and joint Schwartz packets for graphs in the [specified class](../UV/ZeroBoxAction.lean). Spatial momenta lie on the reciprocal grid, geometric-time momentum stays continuous and the spatial photon harmonic is omitted. The [Fourier normalization](../UV/ZeroBoxFourier.lean) gives the factor $(2\pi R)^{-3}$ in the box. The [image estimate](../UV/ZeroBoxWinding.lean) bounds the error by $C_N R^{-N}$ at any fixed power.
+
+The source-level issue is the order of the operations. With interpolation and chord fractions fixed, each closed component must admit affine momentum routing and the sum over every insertion position for each varied incident leg. The [placement proof](../UV/ZeroBoxCollapse.lean) derives the required cancellations from this representation. Lean still needs to derive that representation from every closed derivative of the specified action and match the simultaneous lifts of products of Wilson contacts to the periodic source. The estimates alone do not supply those identities.
 
 ### Covariant scattering on the full channel space
 
@@ -531,7 +563,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 534 verified displays, 207 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 535 verified displays, 206 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
@@ -1035,7 +1067,7 @@ For the fluctuating-depth photon at nonzero spatial momentum, the two-readout di
 
 At a two-angle seam the diagonal Gauss average selects the integral weights `(q,−q)`. Lean differentiates the actual character and gives its energy as `q² uᵀMu/det M`, with `u=(1,1)`. The two positive metrics built from the normalized diagonal and relative axes share the same volume factor and single-leg energies, while their neutral-pair energies are `2q²/r⁸` and `2q²`. The latter potential multiplies the slab integral by a positive factor bounded above and below. The model radial power first fails integrability at the tenth variance moment. The [charged marginal](../UV/SelectionFinishMarginal.lean) and [slab transfer](../UV/SelectionFinishAmplitude.lean) prove the distinction for the actual one-hop response, including the Gauss cost. For nonzero q the singular pair preparation has all moments and the constant pair preparation first fails at electric order twenty. [Manuscript proposition](../paper/expanded/UV.tex#L19394) · [Angular metrics and unit axes](../UV/ContinueSeamAngularMetric.lean) · [Character energy](../UV/ContinueSeamAngularCharacter.lean) · [Slab and moment bounds](../UV/ContinueSeamAngularTransfer.lean)
 
-For the flat normal holonomy, Lean proves the shifted Poisson identity and computes the Gamma-weighted winding constant. From the stated rescaled bridge trace identity and a sub-Gaussian bridge bound it proves the short-time limit and the resulting proper-time divergence. [Holonomy bridge limit](../UV/ContinueNormalHolonomyBridgeLaw.lean)
+The [direct spectral proof](#flat-normal-holonomy-and-the-magnetic-trace) gives the relative heat-trace limit and divergence for the periodic Friedrichs operator. The [bridge calculation](../UV/ContinueNormalHolonomyBridgeLaw.lean) remains an independent conditional derivation.
 
 **Horizontal magnetic comparison** ([manuscript](../paper/current/UV.tex#L7078)). Summing the stated Landau levels gives the [scalar coefficient](../UV/ContinueNormalHolonomyMagnetic.lean) $q=1/[6(4\pi)^2]$ and a uniform fourth-order remainder. Two distinct traces enter the proposition.
 
@@ -1044,7 +1076,7 @@ For the flat normal holonomy, Lean proves the shifted Poisson identity and compu
 
 [Constant diffusivity](../UV/MagneticNormalSpectrum.lean) admits a direct spectral calculation. Lean uses the reciprocal eigenvalues of the canonical radial Green operators, including the neutral mode and all charged modes. The resulting complex heat operator is a strongly continuous contraction. The horizontal Landau sum at the specified degeneracy converges in operator norm. At every constant $\kappa>0$, this gives the quadratic response and the fixed-preparation divergence without a path representation.
 
-**Remaining step.** Show that the heat semigroups generated by the manuscript's singular Friedrichs operators have these endpoint and diagonal representations, with the same boundary conditions and normalization. Universality of the short-time integral over continuous fluctuation laws does not establish that identification. The proposition remains partial.
+**Remaining step for variable radial diffusivity.** Identify the variable-coefficient endpoint and full trace with the path formulas or construct and bound the corresponding [normal spectral moments](../UV/ZeroFieldExpansion.lean). The [constant-diffusivity trace](../UV/ZeroFieldProduct.lean) and its higher-order integrals are checked directly. The general proposition remains partial.
 
 For a rough angular curvature profile, the full sum of absolute cyclic Green terms satisfies the stated bound with constant `(2/3)√(1+π²/12)` per vertex. The critical angular cancellation is the zero Fourier coefficient between two consecutive neutral intervals. The radial substitution derives the exact weighted measure. The independent-duration form follows when the positive heat kernels have the displayed Green integrals. Identifying those kernels for the singular Friedrichs generator remains open. [Angular Parseval bound](../UV/ContinueRoughCurvatureAngular.lean) · [Joint Green estimate](../UV/ContinueRoughCurvatureBound.lean) · [Independent-duration identity](../UV/ContinueRoughCurvatureDuration.lean)
 

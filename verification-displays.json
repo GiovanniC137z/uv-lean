@@ -903,15 +903,19 @@
       "scope": "The neutral eigenfunction at the first frequency has a quadratic lower bound near zero and a finite positive normalization, providing the divergent contribution of the ground-state square against r⁻⁸. The passage to the heat diagonal and the bridge occupation identity are open."
     },
     "unnumbered-145": {
-      "status": "partial",
-      "scope": "The winding constant and the rescaled bridge reduction are formalized. The trace-to-bridge input is outstanding.",
+      "status": "verified",
+      "scope": "The actual shifted scalar traces have the displayed short-time difference and positive winding coefficient. A uniform paired angular remainder controls the infinite sum after radial bracketing.",
       "lean": [
         "UV.ContinueNormalHolonomy.normalTheta_poisson",
         "UV.ContinueNormalHolonomy.relativeNormalTheta_integer",
         "UV.ContinueNormalHolonomy.quarticHolonomyProfile_integral",
         "UV.ContinueNormalHolonomy.quarticHolonomyConstant_positive",
         "UV.ContinueNormalHolonomy.quarticRelativeTrace_of_bridge_law",
-        "UV.ContinueNormalHolonomy.quarticRelativeProperTime_not_integrable"
+        "UV.ContinueNormalHolonomy.quarticRelativeProperTime_not_integrable",
+        "UV.QuarticTrace.channel_trace",
+        "UV.QuarticTrace.relative_comparison",
+        "UV.QuarticTrace.full_sum",
+        "UV.QuarticTrace.quartic_holonomy"
       ]
     },
     "unnumbered-146": {
@@ -938,14 +942,17 @@
     },
     "unnumbered-150": {
       "status": "partial",
-      "scope": "Magnetic scalar coefficient and endpoint pairing for the represented path measure. Identification of the differential operator remains open.",
+      "scope": "The coefficient holds in operator norm for the endpoint representation and directly for constant positive diffusivity. The Banach-valued spectral moment calculation also recovers it under a geometric bound on the normal coefficients. The identification for variable radial diffusivity remains open.",
       "lean": [
         "UV.ContinueNormalHolonomy.scalarMagneticDiagonal_landau",
         "UV.ContinueNormalHolonomy.scalarMagneticLoss_uniform",
         "UV.ContinueNormalHolonomy.scalarMagnetic_endpoint_bound",
         "UV.ContinueNormalHolonomy.scalarMagnetic_endpoint_quadratic",
         "UV.ContinueNormalHolonomy.preparedMagneticProperTime_not_integrable",
-        "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable"
+        "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable",
+        "UV.ContinueNormalHolonomy.product_quadratic",
+        "UV.HorizontalField.Expansion.lift",
+        "UV.HorizontalField.moment_quadratic"
       ]
     },
     "unnumbered-151": {

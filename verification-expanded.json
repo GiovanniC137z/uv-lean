@@ -2397,20 +2397,37 @@
     ]
   },
   "prop:quartic-holonomy-uv": {
-    "status": "partial",
-    "scope": "For the actual shifted angular series, proves Poisson summation, exact equality at integer holonomy, and the positive Gamma-weighted winding constant. From the specified rescaled bridge trace identity, a sub-Gaussian bridge supremum bound, and the measurability premises, derives the path and radial limit and the proper-time divergence. Constructing the Brownian bridge and proving the trace identity for the singular Friedrichs operator remain open.",
+    "status": "verified",
+    "scope": "For the periodic scalar Friedrichs realization, the shifted radial Green bases exist for every real shift and define basis-independent heat traces. The angular series is absolutely convergent at each positive duration. Integer holonomies give equal traces. For noninteger a, t^(3/8) times T_t(0)−T_t(a) tends to the strictly positive Gamma-weighted winding sum in the manuscript. The proper-time integral on [ε,T] tends to positive infinity as ε decreases to zero for every T>0. The proof uses spectral bracketing, convexity and paired angular tails. It requires no path measure or assumed heat-trace formula.",
     "lean": [
       "UV.ContinueNormalHolonomy.normalTheta_poisson",
       "UV.ContinueNormalHolonomy.relativeNormalTheta_integer",
       "UV.ContinueNormalHolonomy.quarticHolonomyProfile_integral",
       "UV.ContinueNormalHolonomy.quarticHolonomyConstant_positive",
       "UV.ContinueNormalHolonomy.quarticRelativeTrace_of_bridge_law",
-      "UV.ContinueNormalHolonomy.quarticRelativeProperTime_not_integrable"
+      "UV.ContinueNormalHolonomy.quarticRelativeProperTime_not_integrable",
+      "UV.QuarticTrace.dirichlet_cores",
+      "UV.QuarticTrace.real_channels",
+      "UV.QuarticTrace.channel_modes",
+      "UV.QuarticTrace.fixed_heat",
+      "UV.QuarticTrace.channel_trace",
+      "UV.QuarticTrace.trace_convex",
+      "UV.QuarticTrace.bracket",
+      "UV.QuarticTrace.scaled_error",
+      "UV.QuarticTrace.angular_tail",
+      "UV.QuarticTrace.relative_comparison",
+      "UV.QuarticTrace.proxy_loss",
+      "UV.QuarticTrace.rescale_loss",
+      "UV.QuarticTrace.relative_limit",
+      "UV.QuarticTrace.full_sum",
+      "UV.QuarticTrace.integral_holonomy",
+      "UV.QuarticTrace.quartic_holonomy",
+      "UV.QuarticTrace.proper_time_infinite"
     ]
   },
   "prop:horizontal-magnetic-word-uv": {
     "status": "partial",
-    "scope": "Sums the stated Landau levels and proves the uniform fourth-order estimate. From a complex endpoint representation with contracting marginals, Lean extracts the quadratic coefficient in operator norm and against a positive summable mixture of unit vectors. Strong continuity at zero gives the prepared limit and proper-time divergence, with a quantitative logarithmic estimate for measurable matrix elements. In complex spectral coordinates for the canonical radial Green bases at all integer modes, strong continuity, contraction and the prepared logarithmic estimate are derived. For constant positive diffusivity the full Landau sum converges in operator norm and yields the prepared result directly. For the killed radial bridge integral with the full angular sum and bounded positive measurable diffusion rate, Lean proves the scaled normal limit 1/10, the scaled magnetic limit b²/[60(4π)²], and a convergent integrated expansion with proper-time integrability from degree four onward. The endpoint and diagonal representations still need to be derived for the specified singular heat operators.",
+    "scope": "Sums the stated Landau levels and proves the uniform fourth-order estimate. From a complex endpoint representation with contracting marginals, Lean extracts the quadratic coefficient in operator norm and against a positive summable mixture of unit vectors. Strong continuity at zero gives the prepared limit and proper-time divergence, with a quantitative logarithmic estimate for measurable matrix elements. In complex spectral coordinates for the canonical radial Green bases at all integer modes, strong continuity, contraction and the prepared logarithmic estimate are derived. For constant positive diffusivity the full Landau sum converges in operator norm and yields the prepared result directly. For the killed radial bridge integral with the full angular sum and bounded positive measurable diffusion rate, Lean proves the scaled normal limit 1/10, the scaled magnetic limit b²/[60(4π)²], and a convergent integrated expansion with proper-time integrability from degree four onward. Direct spectral summation now gives t T_t(0) → 1/10 for the actual normal operator. For every constant positive diffusivity Lean also proves the leading full magnetic trace and integrability of all higher orders directly on that spectrum. The horizontal spectral moments give the quadratic norm limit for any Banach-valued expansion satisfying the stated geometric bound. For spatially varying radial diffusivity it remains to identify the evolution and full trace with the expansion or the endpoint and path formulas and prove their bounds.",
     "lean": [
       "UV.ContinueNormalHolonomy.scalarMagneticDiagonal_landau",
       "UV.ContinueNormalHolonomy.scalarMagneticLoss_uniform",
@@ -2435,7 +2452,20 @@
       "UV.ContinueNormalHolonomy.normalMode_log_estimate",
       "UV.ContinueNormalHolonomy.product_landau_sum",
       "UV.ContinueNormalHolonomy.product_quadratic",
-      "UV.ContinueNormalHolonomy.product_prepared"
+      "UV.ContinueNormalHolonomy.product_prepared",
+      "UV.QuarticTrace.envelope",
+      "UV.QuarticTrace.model_multiplicity",
+      "UV.QuarticTrace.multiplicity_error",
+      "UV.QuarticTrace.multiplicity",
+      "UV.HorizontalField.canonical_trace",
+      "UV.HorizontalField.product_trace",
+      "UV.HorizontalField.product_short_time",
+      "UV.HorizontalField.product_series",
+      "UV.HorizontalField.product_higher_orders",
+      "UV.HorizontalField.moment_sum",
+      "UV.HorizontalField.Expansion.translate_eq",
+      "UV.HorizontalField.Expansion.lift",
+      "UV.HorizontalField.moment_quadratic"
     ]
   },
   "prop:closing-uv-positive-boundary": {
@@ -6701,5 +6731,26 @@
       "UV.MobilePhoton.variance_pos",
       "UV.MobilePhoton.no_vacuum_eigenvalue"
     ]
+  },
+  "cor:seam-uv-open-boxlimit": {
+    "status": "partial",
+    "lean": [
+      "UV.BoxLimit.bare_winding",
+      "UV.BoxLimit.winding",
+      "UV.BoxLimit.reciprocal_hop",
+      "UV.BoxLimit.normalized_image",
+      "UV.BoxLimit.normalized_integral",
+      "UV.BoxLimit.actual_completion",
+      "UV.BoxLimit.actual_vertex",
+      "UV.BoxLimit.source_contact",
+      "UV.BoxLimit.Components.toVertex",
+      "UV.BoxLimit.amplitude_regular",
+      "UV.BoxLimit.moving_polarization",
+      "UV.BoxLimit.thermodynamic_fixed",
+      "UV.BoxLimit.thermodynamic_two_point",
+      "UV.BoxLimit.thermodynamic_packets",
+      "UV.BoxLimit.coefficient_limit"
+    ],
+    "scope": "Lean proves coefficientwise convergence for the formalized completed graph class. The lattice winding error is controlled at every power, and convergence holds for nonexceptional moving transfers, the unmarked two-point specialization and joint Schwartz packets. The hypotheses include affine routing and a common representation of all insertion positions for each incident leg before integration. It remains to derive these structural identities for every closed source derivative in the manuscript, including the simultaneous fraction and periodization identity for products of contacts."
   }
 }
