@@ -49,8 +49,8 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | verified |
 | [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | verified |
-| [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | partial |
-| [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | partial |
+| [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | verified |
+| [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | verified |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | verified |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | verified |

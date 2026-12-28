@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 162 proved named results, 23 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 164 proved named results, 21 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -175,8 +175,81 @@ $p_R/|p_R|\to v$, the continuum expression and the torus expression on its
 reciprocal grid converge after division by $|p_R|^2$ to the same
 $c_j(I-vv^{\mathsf T})$ on the transverse space. The
 [first-mode specialization](../UV/ZeroRotationCoordinate.lean) includes
-each coordinate axis. The argument neither sums the electric series nor
-establishes a uniform susceptibility estimate at finite charge.
+each coordinate axis. That coefficientwise argument leaves summability in the electric charge open.
+The next result compares the exact weights directly.
+
+### Massless susceptibility at real charge
+
+For the [two susceptibility theorems](../paper/current/UV.tex#L8338-L8445)
+the observable is the **unsampled** real transverse boundary field of zero mean
+on the torus of side $2\pi R$. Only the connection in the determinant receives
+the harmonic factor $e^{-a|p|}$. For a square-summable real transverse Fourier
+probe $f$ put
+
+$$
+M_R(f)=\sum_{k\ne0}\frac{\|f_k\|^2}{|k/R|^2}, \qquad
+V_R(f)=\operatorname{Var}_{e,R}\langle f,A^T\rangle .
+$$
+
+The [joint conclusion](../UV/ZeroKuboSusceptibility.lean) fixes one
+$C(a,m)>0$ for $a,m>0$ **before** choosing $R\ge1$, the real charge $e$ or $f$.
+Writing $\delta=C(a,m)e^2$, it gives
+
+$$
+V_R(f)\ge\frac{M_R(f)}{1+\delta}
+\quad\text{for all real }e,\qquad
+V_R(f)\le\frac{M_R(f)}{1-\delta}\quad\text{if }\delta<1.
+$$
+
+For a unit transverse polarization at the first mode the numerator is exactly
+$R^2$. The proof also [evaluates the spin-kernel integral](../UV/ZeroKuboSpinMass.lean)
+in operator norm, $A_0=3\sqrt\pi/(4a)$. The assertion for $m>A_0$
+then follows by specialization.
+
+**Controlling the unexpanded determinant.** The alternate proof works with
+[finite matrices of weighted samples](../UV/ZeroKuboStepDet.lean). Their
+determinants converge to the [same charged determinant](../UV/ZeroKuboBackground.lean)
+used for the positive heat-link measure. The chiral diagonal vanishes.
+[Convergence of the logarithms](../UV/ZeroKuboRecover.lean) holds even when
+the common shift of the sample sites changes with the partition.
+
+For a skew matrix $A$ the derivative of $\log|\det(I+tA)|$ is
+$\operatorname{Re}\operatorname{tr}((I+tA)^{-1}A)$. Exponential weights
+and the [inverse estimate](../UV/ZeroKuboLocalized.lean) control the rows
+and columns uniformly for $0\le t\le1$. At each trace root $x_i$ a periodic
+primitive with components $R\sin((x_j-x_{i,j})/R)$ removes the constant
+part of a perturbation there by a diagonal change of phase. Its
+[residual on the lifted link](../UV/ZeroKuboLink.lean) includes the mismatch
+between a displacement and its periodic primitive. [Averaging the square](../UV/ZeroKuboMarkCost.lean)
+over a common shift uses translation and zero-mean bounds. Periodized
+Gaussian estimates retain every winding. The shift average controls the
+full trace without a growing volume factor. A [choice of shift](../UV/ZeroKuboAnchored.lean)
+on each mesh suffices because the determinant limit is independent of it.
+
+The resulting [centered second difference](../UV/ZeroKuboLogBound.lean) of
+the log determinant is bounded in absolute value by a constant times $e^2$
+times the translation and zero-mean budget. In [standard normal coordinates](../UV/ZeroKuboFiniteProof.lean)
+this gives $|L(x+h)+L(x-h)-2L(x)|\le\delta\|h\|^2$ for the log weight
+on every finite set of modes.
+
+**From curvature to the measured field.** A [one-dimensional transport argument](../UV/ZeroKuboLine.lean)
+and [induction on dimension](../UV/ZeroKuboMarginal.lean) prove the midpoint
+integral inequality needed for the upper estimate. Opposite linear tilts
+give bounds on $Z(t)Z(-t)/Z(0)^2$ with exponents
+$t^2\|u\|^2/(1\pm\delta)$. The lower estimate uses a translation and
+Cauchy–Schwarz and requires no small-charge condition. Taking the
+[second derivatives at zero](../UV/ZeroKuboComparison.lean) of these
+generating functions yields the centered variance. This route avoids
+assuming a score identity, a range approximation or a continuum Hessian bound.
+
+The [projected weights converge](../UV/ZeroKuboFourierLimit.lean) almost surely.
+The fixed-volume determinant bound and positive normalization pass the comparison
+to [all square-summable Gaussian tests](../UV/ZeroKuboFull.lean).
+Lean checks [orthonormality and the sampling factor](../UV/ZeroKuboPhysicalModes.lean),
+the [negative Laplacian eigenvalue](../UV/ZeroKuboLaplacian.lean) and the
+[limit of the finite boundary readings](../UV/ZeroKuboObserve.lean).
+These bounds concern finite-volume Euclidean susceptibility. A thermodynamic
+limit and a positive physical spectral representation would require further results.
 
 ### An observable change in the magnetic channel
 
