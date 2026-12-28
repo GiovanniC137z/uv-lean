@@ -81,7 +81,7 @@ theorem generic_free : ∀ᵐ x : G.Free R,∀ i,point (R.flow (G.injection x.1)
   have hc (i) : Continuous (fun x : G.Free R => point (R.flow (G.injection x.1) x.2 i)) :=
     spatial_continuous.comp ((flow_cont R i).comp
       (((injection_cont G).comp continuous_fst).prodMk continuous_snd))
-  apply (ae_prod_iff_ae_ae ?_).mpr
+  apply (Measure.ae_prod_iff_ae_ae ?_).mpr
   · filter_upwards [generic_injection G] with x hx
     exact ae_nonzero G R hx
   rw [setOf_forall]

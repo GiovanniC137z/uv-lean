@@ -51,7 +51,9 @@ theorem chart_cont {q : E → V} (h : ∀ i,point (q i)≠0) :
   · simp only [chartCap,if_pos hi]
     exact continuousAt_const
   simp only [chartCap,if_neg hi,enlarged]
-  exact continuousAt_const.mul ((W_cont v a (h i)).comp (continuous_apply i).continuousAt)
+  have hu : ContinuousAt (fun p : E → V => W v a (p i)) q :=
+    (W_cont v a (h i)).tendsto.comp ((continuous_apply i).tendsto q)
+  exact continuousAt_const.mul hu
 
 omit ha in
 theorem chart_compare {q r : E → V} (hb : 0≤B)

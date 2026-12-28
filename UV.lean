@@ -2926,3 +2926,9 @@ import UV.ZeroBoxUniform
 import UV.ZeroBoxClosure
 import UV.ZeroBoxChainRule
 import UV.ZeroBoxWinding
+import UV.ZeroBoxGains
+import UV.ZeroBoxFactors
+import UV.ZeroBoxDivide
+import UV.ZeroBoxApprox
+import UV.ZeroBoxPrice
+import UV.ZeroBoxAtPoint

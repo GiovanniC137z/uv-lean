@@ -26,7 +26,7 @@ theorem forget_fraction {n : ℕ} (f : (Fin n → ℝ) → Mat) :
   have hp : MeasurePreserving e (twoBandPathFractions (n+1)) (μ.prod (twoBandPathFractions n)) :=
     measurePreserving_piFinSuccAbove (fun _ => μ) 0
   have hh := hp.integral_comp e.measurableEmbedding (fun y => f y.2)
-  rw [integral_fun_snd,probReal_univ,one_smul] at hh
+  rw [integral_fun_snd,Measure.real,measure_univ,ENNReal.toReal_one,one_smul] at hh
   refine Eq.trans ?_ hh
   apply integral_congr_ae
   filter_upwards with x
@@ -47,7 +47,7 @@ def more (w : RootWilsonRoute Q) (v : UnitVector Spatial) : RootWilsonRoute Q wh
 
 variable (f : 𝓢(Spatial,Mat)) {n : ℕ} (u : Fin n → UnitVector Spatial) (v : UnitVector Spatial)
 
-def jet (x : Spatial) := iteratedFDeriv ℝ n f x (fun i => (u i).val)
+def jet (x : Spatial) : Mat := iteratedFDeriv ℝ n f x (fun i => (u i).val)
 
 theorem jet_cont : Continuous (jet f u) :=
   (ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => Spatial) Mat
@@ -82,8 +82,9 @@ theorem more_eq (w : RootWilsonRoute Q) (s : Q) (x : Spatial) :
       ∫ t,jet f (Fin.cons v w.direction)
         (x+(w.base s+∑ j,t j • w.photon j s)) ∂twoBandPathFractions w.order := by
   rw [←forget_fraction]
+  unfold RootWilsonRoute.value gradedWilsonMark
   apply integral_congr_ae
   filter_upwards with t
-  simp [RootWilsonRoute.value,gradedWilsonMark,more,Fin.sum_univ_succ,jet]
+  simp [more,Fin.sum_univ_succ,jet]
 
 end UV.BoxLimit

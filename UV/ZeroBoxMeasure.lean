@@ -18,6 +18,9 @@ def ticks (d : ℝ) : Measure Tick :=
   (volume : Measure ℝ).prod (ENNReal.ofReal (d^3) • (Measure.count : Measure Mode))
 
 instance ticks_finite (d : ℝ) : SigmaFinite (ticks d) := by
+  haveI : SigmaFinite (ENNReal.ofReal (d^3) • (Measure.count : Measure Mode)) := by
+    change SigmaFinite ((d^3).toNNReal • (Measure.count : Measure Mode))
+    infer_instance
   unfold ticks
   infer_instance
 
@@ -65,7 +68,7 @@ theorem ticks_map : MeasurePreserving (collect d) volume (ticks d) := by
     ordered_photon_chart_preserving
   have he : collect d = (Prod.map id (index d)) ∘ orderedPhotonChart := by
     funext x
-    simp [collect,point]
+    simp [collect,point,Prod.map,ordered_photon_chart_time]
   rw [he]
   exact h
 

@@ -61,7 +61,7 @@ theorem slope_zero : (∫ x,g x)=0 := by
   have hw := integral_congr_ae (μ:=(volume : Measure Spatial)) (ae_of_all _ hs)
   rw [integral_sub (h.int.comp_add_right _) h.int,integral_add_right_eq_self,sub_self,
     integral_integral_swap (f:=fun x t => g (x+t • v)) hi] at hw
-  simpa only [integral_add_right_eq_self g,integral_const,probReal_univ,one_smul] using hw.symm
+  simpa only [integral_add_right_eq_self g,integral_const,Measure.real,measure_univ,ENNReal.toReal_one,one_smul] using hw.symm
 
 include h k hb he in
 theorem mesh_increment (hd : 0<d) (hd' : d≤1) (a : Spatial) (s : ℝ) :
