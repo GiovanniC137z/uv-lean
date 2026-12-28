@@ -42,7 +42,7 @@ include hs in
 theorem field_budget (n : ℕ) (e : ℝ) (x y : V) (i j : Fin 4) :
     HasSum (fun w : NormalReciprocalLattice b => dressed F G offset n σ e x ((w:V)+(y-x)) i j)
       (fieldEntry b F G offset n σ e x y i j) ∧
-    ‖fieldEntry b F G offset n σ e x y i j‖ ≤ F.M^n * cost b hs n := by
+    ‖fieldEntry b F G offset n σ e x y i j‖ ≤ F.M^n * UV.BoundedHop.cost b hs n := by
   obtain ⟨hsu,hb⟩ := (uniform_lift_sum b (wider hs)).choose_spec.2 (y-x)
   have hn := F.hm
   have hc := lift_cost_pos σ n
@@ -51,14 +51,14 @@ theorem field_budget (n : ℕ) (e : ℝ) (x y : V) (i j : Fin 4) :
     (fun w : NormalReciprocalLattice b => dressed_bound hs F G offset n e x ((w:V)+(y-x)) i j)
   refine ⟨h.of_norm.hasSum, (norm_tsum_le_tsum_norm h).trans ?_⟩
   apply (h.tsum_le_tsum (fun w : NormalReciprocalLattice b => dressed_bound hs F G offset n e x ((w:V)+(y-x)) i j) hg).trans
-  rw [tsum_mul_left,cost,← mul_assoc (F.M^n) (liftCost σ n) (liftSum b hs)]
+  rw [tsum_mul_left,UV.BoundedHop.cost,← mul_assoc (F.M^n) (liftCost σ n) (liftSum b hs)]
   exact mul_le_mul_of_nonneg_left hb (by positivity)
 
 include hs in
 theorem field_error (n : ℕ) (e h : ℝ) (x y : V) (i j : Fin 4) :
     ‖fieldEntry b F G offset n σ (e+h) x y i j - fieldEntry b F G offset n σ e x y i j -
       h • fieldEntry b F G offset (n+1) σ e x y i j‖ ≤
-      (3 * F.M^(n+2) * cost b hs (n+2)) * ‖h‖^2 := by
+      (3 * F.M^(n+2) * UV.BoundedHop.cost b hs (n+2)) * ‖h‖^2 := by
   obtain ⟨hsu,hb⟩ := (uniform_lift_sum b (wider hs)).choose_spec.2 (y-x)
   let f := fun n e (w : NormalReciprocalLattice b) => dressed F G offset n σ e x ((w:V)+(y-x)) i j
   let g := fun w => f n (e+h) w - f n e w - h • f (n+1) e w
@@ -76,7 +76,7 @@ theorem field_error (n : ℕ) (e h : ℝ) (x y : V) (i j : Fin 4) :
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb
     (show 0 ≤ F.M^(n+2) * liftCost σ (n+2) by positivity))
       (show 0 ≤ 3*‖h‖^2 by positivity)).trans_eq
-  unfold cost liftSum
+  unfold UV.BoundedHop.cost liftSum
   ring
 
 theorem dressed_continuous (n : ℕ) (σ t : ℝ) (i j : Fin 4) :
@@ -109,8 +109,8 @@ def fieldKernel (n : ℕ) (e : ℝ) : SlabKernel.Bounded SpinPoint where
     have hg : Measurable g := (measurable_fst.fst.prodMk measurable_snd.fst).prodMk
       (measurable_fst.snd.prodMk measurable_snd.snd)
     exact Measurable.comp (g := f) (f := g) h hg
-  bound := F.M^n * cost b hs n
-  nonneg := mul_nonneg (pow_nonneg F.hm _) (cost_nonneg b hs n)
+  bound := F.M^n * UV.BoundedHop.cost b hs n
+  nonneg := mul_nonneg (pow_nonneg F.hm _) (UV.BoundedHop.cost_nonneg b hs n)
   bounded x y := (field_budget b hs F G offset n e x.1 y.1 x.2 y.2).2
 
 end UV.PhysicalShift

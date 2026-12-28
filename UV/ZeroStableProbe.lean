@@ -25,7 +25,7 @@ theorem secant_error (f : ℝ → E) (hf : Differentiable ℝ f)
       (hf t).hasDerivAt.sub (((hasDerivAt_id' t).sub_const x).smul_const (deriv f x))
   have hp (t : ℝ) (ht : t ∈ Icc x (x+h)) : ‖deriv g t‖ ≤ C*h := by
     rw [(hg t).deriv]
-    refine ((convex_univ ℝ ℝ).norm_image_sub_le_of_norm_deriv_le
+    refine ((convex_univ : Convex ℝ (Set.univ : Set ℝ)).norm_image_sub_le_of_norm_deriv_le
       (fun u _ => hd u) (fun u _ => hb u) (mem_univ x) (mem_univ t)).trans ?_
     rw [Real.norm_of_nonneg (sub_nonneg.mpr ht.1)]
     exact mul_le_mul_of_nonneg_left (by linarith [ht.2]) hc

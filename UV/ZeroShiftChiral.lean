@@ -18,8 +18,24 @@ variable (D : ChordFrame) {σ : ℝ} (hs : σ ∈ Set.Ioc (0:ℝ) 1) (a : V) (e 
   {A : V → V} (ha : Continuous A)
 
 open private gamma_same from UV.HeatLinkChiralKernel
-open private UV.RelativeSoft.Chiral.odd from UV.ChordFlip
 open Chiral
+
+def gradingSign (i : Fin 4) : ℂ := if i=0 ∨ i=3 then 1 else -1
+
+theorem grading_flip (D : DiracMatrix) (h : ∀ u i j,D (spinSlot u i) (spinSlot u j)=0)
+    (i j : Fin 4) : gradingSign i * D i j * gradingSign j = -D i j := by
+  have a := h true 0 0
+  have b := h true 0 1
+  have c := h true 1 0
+  have d := h true 1 1
+  have e := h false 0 0
+  have f := h false 0 1
+  have g := h false 1 0
+  have k := h false 1 1
+  simp [spinSlot] at a b c d e f g k
+  have cases4 (r : Fin 4) : r=0 ∨ r=1 ∨ r=2 ∨ r=3 := by omega
+  rcases cases4 i with rfl|rfl|rfl|rfl <;> rcases cases4 j with rfl|rfl|rfl|rfl <;>
+    simp [gradingSign,a,b,c,d,e,f,g,k,show (1:Fin 4) ≠ 3 by decide,show (2:Fin 4) ≠ 3 by decide]
 
 def kineticShift (s : Finset TorusMode) : Matrix (Fin 4 × s) (Fin 4 × s) ℂ :=
   blockDiagonal fun k => Complex.I • diracSlash (D.mom k.val+a)
@@ -36,7 +52,7 @@ theorem shifted_kinetic (s : Finset TorusMode) :
   · ext i j
     rw [handed,mul_diagonal,diagonal_mul,neg_apply,kineticShift,blockDiagonal_apply]
     split
-    · apply odd
+    · apply grading_flip
       intro u x y
       simp [diracSlash,Matrix.sum_apply,gamma_same]
     · simp

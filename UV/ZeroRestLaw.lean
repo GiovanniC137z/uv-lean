@@ -53,7 +53,8 @@ def samples {shift : ℝ} (h : 0 ≤ shift) : AxisSamples D (twist D C shift) wh
       | succ n ih =>
         rw [succ_nsmul,momentum_add,ih,Nat.cast_succ]
         simp only [add_smul,one_smul]
-    simp only [hn,C.axial,twist,axis,spinFrequency,smul_smul,add_mul,add_smul]
+    rw [hn,C.axial,twist,spinFrequency,axis,axis,axis,smul_smul,
+      add_mul (n+1:ℝ) shift,add_smul]
 
 variable {m : ℝ} (hm : 0 < m) (A : AxisSamples D θ) (P : Measure Draw)
 
@@ -75,7 +76,7 @@ theorem no_rest_law [IsProbabilityMeasure P] (μ : Measure DepthPoint) [IsProbab
     ¬ PositiveRest D hL θ s e hm A P := by
   intro pos
   have ht := strict_spin D hL θ s e hm A μ C.t _ C.first C.axial hs he
-  apply open_exclusion D hL θ s e hm A P hi (fun h => ht (hd.ae h))
+  apply open_exclusion D hL θ s e hm A P hi (fun h => ht (hd.ae_le h))
   obtain ⟨ρ,hρ,hw⟩ := pos restSpin
   refine ⟨ρ,hρ,fun n => ?_⟩
   have hv := hw n

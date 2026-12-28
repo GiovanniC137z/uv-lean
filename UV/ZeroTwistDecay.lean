@@ -63,6 +63,5 @@ theorem tail_summable {m : ℝ} (hm : 0 < m) :
   refine (pow_le_pow_left₀ (norm_nonneg _) (tail_decay hm (D.mom k) a) 2).trans_eq ?_
   unfold normalPacketWeight
   rw [div_pow,←pow_mul,div_eq_mul_inv]
-  rfl
 
 end UV.RelativeSpectrum.Twist

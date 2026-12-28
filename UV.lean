@@ -2764,3 +2764,10 @@ import UV.ZeroBackgroundMarks
 import UV.ZeroDressedTable
 import UV.ZeroPhysicalTranslation
 import UV.ZeroStableProbe
+import UV.ZeroStableJet
+import UV.ZeroAveragedProbe
+import UV.ZeroShiftScore
+import UV.ZeroScoreCovariance
+import UV.ZeroWaveScore
+import UV.ZeroWaveShift
+import UV.ZeroWaveTranslated

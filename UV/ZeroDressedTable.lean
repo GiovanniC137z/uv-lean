@@ -24,8 +24,8 @@ theorem dressed_deriv (n : ℕ) (e : ℝ) :
   have ht := differentiate (table (spinVolume b) d) ((spinVolume b).real Set.univ)
     (fun K => table_bound (spinVolume b) d K)
     (table_difference (spinVolume b) d) (fieldKernel b hs F G w n) (fieldKernel b hs F G w (n+1) e) e
-    (3 * F.M^(n+2) * cost b hs (n+2))
-    (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg F.hm _)) (cost_nonneg ..))
+    (3 * F.M^(n+2) * UV.BoundedHop.cost b hs (n+2))
+    (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg F.hm _)) (UV.BoundedHop.cost_nonneg ..))
     (fun a x y => field_error b hs F G w n e a x.1 y.1 x.2 y.2)
   exact (hasDerivAt_const e (0:ℂ)).prodMk (ht.const_smul (m:ℂ)⁻¹)
 
