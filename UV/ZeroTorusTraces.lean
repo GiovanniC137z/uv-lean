@@ -75,7 +75,7 @@ theorem normalized_density (ha : 0<a) (hm : 0<m) (e : ℝ) (U : Tests h t (Fin 2
   apply congrArg (_ * ·)
   apply Finset.prod_congr rfl
   intro v _
-  simp only [polarizedLogVertex,continuumBlock,light,Complex.ofReal_mul,Complex.ofReal_neg]
+  simp only [polarizedLogVertex,continuumBlock,light,Complex.ofReal_mul]
   ring
 
 end UV.HeatLinkMarks.HeatSewing

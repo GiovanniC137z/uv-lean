@@ -8,8 +8,8 @@ open UV.RelativeSoft UV.FurtherCurvatureShell
 open scoped Matrix.Norms.L2Operator Topology RealInnerProductSpace ContDiff
 namespace UV.ThermalTrace
 
-local instance : MeasurableSpace DiracMatrix := borel _
-local instance : BorelSpace DiracMatrix := ⟨rfl⟩
+local instance instZeroThermalRiemannMeasurableSpaceDiracMatrix : MeasurableSpace DiracMatrix := borel _
+local instance instZeroThermalRiemannBorelSpaceDiracMatrix : BorelSpace DiracMatrix := ⟨rfl⟩
 
 local notation "V" => OSFourSpace
 
@@ -42,8 +42,8 @@ theorem shifted_grid {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
   simp only [sub_add_cancel,zero_add] at he
   exact he
 
-local instance : MeasurableSpace EuclideanPlaneMomentum := borel _
-local instance : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
+local instance instZeroThermalRiemannMeasurableSpaceEuclideanPlaneMomentum : MeasurableSpace EuclideanPlaneMomentum := borel _
+local instance instZeroThermalRiemannBorelSpaceEuclideanPlaneMomentum : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
 
 theorem positive_pair {m σ : ℝ} (hm : 0<m) (hs : 0<σ) :
     ∃ t : ℝ, 0<t ∧ (0 < ∫ k,heatWidthNativeResponse m σ k t) ∧

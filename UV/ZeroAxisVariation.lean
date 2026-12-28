@@ -10,8 +10,8 @@ open UV.RelativeSoft UV.FurtherCurvatureShell
 open scoped Matrix.Norms.L2Operator Topology RealInnerProductSpace ContDiff
 namespace UV.ThermalTrace
 
-local instance : MeasurableSpace DiracMatrix := borel _
-local instance : BorelSpace DiracMatrix := ⟨rfl⟩
+local instance instZeroAxisVariationMeasurableSpaceDiracMatrix : MeasurableSpace DiracMatrix := borel _
+local instance instZeroAxisVariationBorelSpaceDiracMatrix : BorelSpace DiracMatrix := ⟨rfl⟩
 
 local notation "V" => OSFourSpace
 
@@ -22,8 +22,8 @@ local notation "E" => heatSectorCoordinates
 local notation "u₁" => softLongitudinal.val
 local notation "u₂" => softTransverse.val
 
-local instance : MeasurableSpace EuclideanPlaneMomentum := borel _
-local instance : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
+local instance instZeroAxisVariationMeasurableSpaceEuclideanPlaneMomentum : MeasurableSpace EuclideanPlaneMomentum := borel _
+local instance instZeroAxisVariationBorelSpaceEuclideanPlaneMomentum : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
 
 def spinLift : W →L[ℝ] DiracMatrix :=
   compressedCliffordVertex.comp heatSectorCoordinates.toContinuousLinearEquiv.toContinuousLinearMap

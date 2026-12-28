@@ -21,8 +21,8 @@ open UV.ContinueCurvatureGaussian UV.MaxwellTranslation UV.ResumeCurvatureRawIde
 
 open UV.MarkedRay UV.HeatMaxwell UV.ThermalTrace UV.CellSpectrum
 
-local instance : MeasurableSpace EuclideanPlaneMomentum := borel _
-local instance : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
+local instance instZeroSpatialMagneticMeasurableSpaceEuclideanPlaneMomentum : MeasurableSpace EuclideanPlaneMomentum := borel _
+local instance instZeroSpatialMagneticBorelSpaceEuclideanPlaneMomentum : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
 
 variable {a m : ℝ} (ha : 0<a) (hm : 0<m)
 include ha hm

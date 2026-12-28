@@ -9,8 +9,8 @@ open UV.RelativeSoft UV.FurtherCurvatureShell
 open scoped Matrix.Norms.L2Operator Topology RealInnerProductSpace ContDiff
 namespace UV.ThermalTrace
 
-local instance : MeasurableSpace DiracMatrix := borel _
-local instance : BorelSpace DiracMatrix := ⟨rfl⟩
+local instance instZeroThermalPacketMeasurableSpaceDiracMatrix : MeasurableSpace DiracMatrix := borel _
+local instance instZeroThermalPacketBorelSpaceDiracMatrix : BorelSpace DiracMatrix := ⟨rfl⟩
 
 local notation "V" => OSFourSpace
 

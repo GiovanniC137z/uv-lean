@@ -54,9 +54,9 @@ theorem slope_estimate (ha : 0≤A) (h : SlopeData A f) {r t : ℝ} (hr : 0<r)
   rw [show x+n*r=t by simp [x]] at he
   have hk : (t:ℂ)≠0 := Complex.ofReal_ne_zero.mpr ht.ne'
   have hj : (r:ℂ)≠0 := Complex.ofReal_ne_zero.mpr hr.ne'
-  rw [show f t/(t:ℂ) - f r/(r:ℂ) = (f t-(t:ℂ)/r*f r)/t by field_simp <;> ring,
+  rw [show f t/(t:ℂ) - f r/(r:ℂ) = (f t-(t:ℂ)/r*f r)/t by field_simp,
     norm_div,Complex.norm_real,Real.norm_of_nonneg ht.le]
-  exact (div_le_div_of_nonneg_right he ht.le).trans_eq (by field_simp <;> ring)
+  exact (div_le_div_of_nonneg_right he ht.le).trans_eq (by field_simp)
 
 theorem slope_compare (ha : 0≤A) (h : SlopeData A f) {s t : ℝ} (hs : 0<s)
     (ht : 0<t) : ‖f t/t-f s/s‖ ≤ A*(t+s) := by

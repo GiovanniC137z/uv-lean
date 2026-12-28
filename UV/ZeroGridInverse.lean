@@ -12,8 +12,8 @@ local notation "V" => OSFourSpace
 
 open UV.HeatLinkMarks UV.HeatLinkMarks.Soft
 open scoped Classical Matrix.Norms.L2Operator
-local instance : MeasurableSpace DiracMatrix := borel _
-local instance : BorelSpace DiracMatrix := ⟨rfl⟩
+local instance instZeroGridInverseMeasurableSpaceDiracMatrix : MeasurableSpace DiracMatrix := borel _
+local instance instZeroGridInverseBorelSpaceDiracMatrix : BorelSpace DiracMatrix := ⟨rfl⟩
 
 variable {b c : Bool} {C D : ℝ} {f g : K → M} {n : ℕ}
 

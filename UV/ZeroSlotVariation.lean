@@ -74,7 +74,8 @@ theorem osc_const (r n : ℕ) (z : ℂ) : Osc n ‖z‖ (fun _ : Q r => z) := by
   | zero => exact fun _ => le_rfl
   | succ n ih =>
     refine ⟨fun _ => le_rfl,fun i x => ?_⟩
-    simp only [vary,sub_self]
+    change Osc n (‖z‖*‖x‖) (fun _ : Q r => z-z)
+    rw [sub_self]
     exact (ih 0).mono (by rw [norm_zero]; positivity)
 
 theorem osc_product {V : Type} (s : Finset V) (F : V → Q r → ℂ)

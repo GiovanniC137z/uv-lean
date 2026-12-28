@@ -40,7 +40,7 @@ theorem cut_trace :
   have eq (i : Beam) : (∑' k, cutoff C n u q m σ i k) =
       ∑ k : q, (contactTerm m σ u (beams C n i) (D.mom k.val) -
         if nextMode C n i k.val ∈ q then bubbleTerm m σ u (beams C n i) (D.mom k.val) else 0) := by
-    rw [tsum_eq_sum (s:=q) (fun k hk => if_neg hk),← Finset.sum_attach]
+    rw [tsum_eq_sum (f:=cutoff C n u q m σ i) (s:=q) (fun k hk => if_neg hk),← Finset.sum_attach]
     exact Finset.sum_congr rfl fun k _ => if_pos k.property
   simp_rw [eq,Finset.mul_sum]
   conv_rhs => rw [Finset.sum_comm]
