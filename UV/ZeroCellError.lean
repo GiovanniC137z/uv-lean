@@ -24,6 +24,7 @@ theorem coordinate_small {y : V} (hy : y ∈ ZSpan.fundamentalDomain unitGrid) (
   exact (Real.norm_of_nonneg hi.1).le.trans hi.2.le
 
 theorem grid_error {d A : ℝ} (hd : 0 < d) (ha : 0≤A) {f : V → ℂ} (hf : Integrable f)
+    (hsum : ∀ a : V,Summable (fun k => f (boxMomentum d k+a)))
     {n : ℕ} (hb : ∀ x i, Ladder (n+1) (lineAt (series d f) x i) A) :
     ‖series d f 0 - ∫ z,f z‖ ≤ 4 * A * d^(n+1) := by
   let μ := cellVolume unitGrid
@@ -42,7 +43,12 @@ theorem grid_error {d A : ℝ} (hd : 0 < d) (ha : 0≤A) {f : V → ℂ} (hf : I
     have hf' (k : TorusMode) : AEStronglyMeasurable
         (fun y => f (boxMomentum d k + d • y)) μ :=
       (((hf.comp_add_left (boxMomentum d k)).comp_smul hd.ne').aestronglyMeasurable.restrict)
-    exact aestronglyMeasurable_const.sub ((aestronglyMeasurable_tsum hf').const_smul (d^4))
+    have ht : AEStronglyMeasurable (fun y => ∑' k,f (boxMomentum d k + d • y)) μ :=
+      aestronglyMeasurable_of_tendsto_ae (atTop : Filter (Finset TorusMode))
+        (f:=fun s y => ∑ k∈s,f (boxMomentum d k+d • y))
+        (fun s => (Finset.aemeasurable_fun_sum s (fun i _ => (hf' i).aemeasurable)).aestronglyMeasurable)
+        (ae_of_all _ fun y => (hsum (d • y)).hasSum)
+    exact aestronglyMeasurable_const.sub (ht.const_smul (d^4))
   have hg : Integrable g μ := (integrable_const _).mono' hmeas he
   have hh : Integrable (fun y => series d f (d • y)) μ := by
     simpa only [g,sub_sub_cancel,Pi.sub_def] using

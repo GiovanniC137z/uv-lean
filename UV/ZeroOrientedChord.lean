@@ -50,7 +50,8 @@ theorem axial_forward :
       (E (k+(-t/2) • u₁)) = spinLift (heatWidthFirstChord σ k t) := by
   rw [axial_chord,←centered_lift hs,←forward_fraction]
   refine integral_congr_ae (ae_of_all _ fun x => ?_)
-  simp only [path,show (0:ℕ)+1=1 from rfl,Fin.sum_univ_one]
+  have one (f : Fin (0+1) → ℝ) : ∑ i,f i = f 0 := Fin.sum_univ_one f
+  simp only [path,one]
   rw [show -t/2+(0+x 0*1)*t = (x 0-1/2)*t by ring]
 
 theorem axial_backward :
@@ -58,7 +59,8 @@ theorem axial_backward :
       (E (k+(-t/2) • u₁)) = spinLift (heatWidthFirstChord σ k t) := by
   rw [axial_chord,←centered_lift hs,←backward_fraction]
   refine integral_congr_ae (ae_of_all _ fun x => ?_)
-  simp only [path,show (0:ℕ)+1=1 from rfl,Fin.sum_univ_one]
+  have one (f : Fin (0+1) → ℝ) : ∑ i,f i = f 0 := Fin.sum_univ_one f
+  simp only [path,one]
   rw [show -t/2+(1+x 0*(-1))*t = (1/2-x 0)*t by ring]
 
 theorem axial_twice :

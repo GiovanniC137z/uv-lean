@@ -18,6 +18,7 @@ def light (a : ℝ) (p : K) := exp (-(a*‖p‖))
 theorem light_le (ha : 0<a) (p : K) : light a p ≤ 1 :=
   exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg ha.le (norm_nonneg _)))
 
+omit [Fintype V] in
 theorem light_product (v : V) (a : ℝ) (q : Flow h t) (p : Fin 2→K) :
     (∏ i, light a (G.momenta v q p i)) =
       (∏ i with G.src i=v,light a (q i)) * (∏ i with G.dst i=v,light a (q i)) *
@@ -61,7 +62,7 @@ theorem photon_gap (hd : 0<d) (U : Tests h t (Fin 2)) (q : Flow h t)
     rcases hq i with hz|hz
     · rw [hz,barePhoton,norm_zero,zero_pow (by decide : 2≠0),div_zero,abs_zero]
       positivity
-    rw [barePhoton,abs_div,abs_of_nonneg (sq_nonneg _),div_eq_mul_inv]
+    rw [barePhoton,abs_div,abs_of_nonneg (sq_nonneg ‖q i‖),div_eq_mul_inv]
     apply (mul_le_of_le_one_left (by positivity) (wilson_transverse_entry_bound _ _ _)).trans
     exact inv_anti₀ (by positivity) (pow_le_pow_left₀ hd.le hz 2)
   rw [photonPart,norm_prod]

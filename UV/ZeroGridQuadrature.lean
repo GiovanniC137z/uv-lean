@@ -39,6 +39,7 @@ theorem cell_four {y : V} (hy : y ∈ ZSpan.fundamentalDomain unitGrid) : ‖y�
     _ = _ := by simp
 
 theorem cell_gain {d A : ℝ} (hd : 0 < d) {f : V → ℂ} (hf : Integrable f)
+    (hsum : ∀ a : V,Summable (fun k => f (boxMomentum d k+a)))
     (ha : ∀ y : V, ‖y‖ ≤ 4*d → ‖series d f y - series d f 0‖ ≤ A) :
     ‖series d f 0 - ∫ z,f z‖ ≤ A := by
   let μ := cellVolume unitGrid
@@ -56,7 +57,12 @@ theorem cell_gain {d A : ℝ} (hd : 0 < d) {f : V → ℂ} (hf : Integrable f)
     have hf' (k : TorusMode) : AEStronglyMeasurable
         (fun y => f (boxMomentum d k + d • y)) μ :=
       (((hf.comp_add_left (boxMomentum d k)).comp_smul hd.ne').aestronglyMeasurable.restrict)
-    exact aestronglyMeasurable_const.sub ((aestronglyMeasurable_tsum hf').const_smul (d^4))
+    have ht : AEStronglyMeasurable (fun y => ∑' k,f (boxMomentum d k + d • y)) μ :=
+      aestronglyMeasurable_of_tendsto_ae (atTop : Filter (Finset TorusMode))
+        (f:=fun s y => ∑ k∈s,f (boxMomentum d k+d • y))
+        (fun s => (Finset.aemeasurable_fun_sum s (fun i _ => (hf' i).aemeasurable)).aestronglyMeasurable)
+        (ae_of_all _ fun y => (hsum (d • y)).hasSum)
+    exact aestronglyMeasurable_const.sub (ht.const_smul (d^4))
   have hg : Integrable g μ := (integrable_const _).mono' hmeas he
   have hh : Integrable (fun y => series d f (d • y)) μ := by
     simpa only [g,sub_sub_cancel,Pi.sub_def] using
@@ -74,7 +80,7 @@ theorem charge_error {d : ℝ} (hd : 0<d) (hd' : d≤1) (h : Repeated true n C f
     have hi := (trace_cost h.box).2
     exact (norm_sub_le ..).trans ((add_le_add hs hi).trans_eq (by ring))
   | succ n ih =>
-    apply cell_gain hd (trace_cost h.box).1
+    apply cell_gain hd (trace_cost h.box).1 (fun a => (trace_charge hd hd' h.box a).1)
     intro y hy
     rw [←difference_charge hd hd' h.box]
     have hc := h.nn

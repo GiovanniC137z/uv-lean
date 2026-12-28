@@ -35,7 +35,8 @@ theorem second_wave (i : Beam) (k : Γ) :
       chord σ (fun _ => C.u) (beams C n) k (oneChoice i) =
     (transferVertex u 1 (fun _ : Fin 1 => -1) (beams C n i)).block m σ k := by
   rw [chord_form hs,hu]
-  simp only [frequency,Fin.sum_univ_one,Vertex.block,transferVertex,Vertex.contact,
+  have one (f : Fin (0+1) → V) : ∑ i,f i = f 0 := Fin.sum_univ_one f
+  simp only [frequency,Fin.sum_univ_one,one,Vertex.block,transferVertex,Vertex.contact,
     neg_smul,one_smul,Submodule.coe_add,Function.comp_def,oneChoice,Equiv.coe_fn_mk,
     contactAverage,chordShift,zero_add,add_assoc]
 
