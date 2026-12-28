@@ -3026,7 +3026,11 @@ import UV.ZeroCollarImproper
 import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
+import UV.MagneticRateBands
 import UV.MagneticRateBudget
 import UV.MagneticRateHeat
 import UV.MagneticRateMoments
+import UV.MagneticRatePreparation
+import UV.MagneticRateSum
+import UV.MagneticRateTail
 import UV.MagneticRateTrace
