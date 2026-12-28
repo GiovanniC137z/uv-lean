@@ -4,6 +4,9 @@ import UV.ContinueOrderedTorusShell
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import UV.ContinueOrderedTorusMarks
 import UV.ContinueRepairResultTransfer
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import UV.MovingSeamTrace
+import UV.ContinueTwoBandFourierCycles
 
 /-! A compact smooth chart for the order-one-half kinetic square root. The added boundary s = 0 represents large spatial momentum. It does not change the temporal component of the sector plane. -/
 
@@ -475,7 +478,7 @@ theorem heating {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
   refine (mul_le_mul_of_nonneg_right h (show 0≤1+‖k‖ by positivity)).trans ?_
   calc
     _ = A*((1+‖k‖)^(n+1)*exp (-(τ*‖k‖^2))) := by unfold A; rw [pow_succ]; ring
-    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hh ‖k‖ (norm_nonneg k)) ha
+    _ ≤ _ := by rw [mul_assoc A C]; exact mul_le_mul_of_nonneg_left (hh ‖k‖ (norm_nonneg k)) ha
 
 theorem hop_derivatives {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
     ∃ B : ℝ, 0≤B ∧ ∀ k : K,
@@ -813,6 +816,9 @@ set_option maxHeartbeats 1600000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
+scoped instance spinMeasurable : MeasurableSpace Spin := borel Spin
+scoped instance spinBorel : BorelSpace Spin := ⟨rfl⟩
+
 variable (p : Fibre) {T : ℝ}
 
 theorem sandwich_bound (hT : 0≤T) {x y : ℝ} (h : |x|+|y| ≤ T)
@@ -891,7 +897,7 @@ theorem slide_right (z : Bool) (t u s : ℝ) :
 
 theorem branch_first (z : Bool) (t s : ℝ) :
     HasDerivAt (fun x => branch p T z x s) (-(generator p * branch p T z t s)) t := by
-  have h := ((evol_step p (t-t)).scomp t ((hasDerivAt_id' t).sub_const t)).mul_const
+  have h := ((evol_step p (t-t)).scomp (h := fun x => x-t) t ((hasDerivAt_id' t).sub_const t)).mul_const
     (branch p T z t s)
   simpa only [Function.comp_def,slide_left,sub_self,evol_zero,one_smul,mul_one,neg_mul] using h
 
@@ -906,7 +912,220 @@ theorem product_step (r : Fibre) (b d : Bool) (t s u : ℝ) :
     HasDerivAt (fun x => branch p T b t x * branch r T d x s)
       (branch p T b t u * (generator p - generator r) * branch r T d u s) u := by
   have hv := (branch_second p T b t u).fun_mul (branch_first r T d u s)
-  simpa only [mul_sub,sub_mul,mul_assoc,mul_neg,sub_eq_add_neg] using hv
+  simpa only [mul_add,add_mul,mul_assoc,mul_neg,neg_mul,sub_eq_add_neg] using hv
+
+end UV.FixedShell
+
+end
+
+/-! Integrate a smooth chamber exactly. The endpoint values for the primitive are the appropriate one-sided limits, independent of the convention at a jump. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable (p r : Fibre) (T t s : ℝ)
+
+def insertion (u : ℝ) := green p T t u * (generator p - generator r) * green r T u s
+def primitive (b d : Bool) (u : ℝ) := branch p T b t u * branch r T d u s
+
+theorem segment (b d : Bool) {a c : ℝ} (hac : a ≤ c)
+    (hc : ∀ u ∈ Ioo a c, green p T t u = branch p T b t u ∧
+      green r T u s = branch r T d u s) :
+    IntervalIntegrable (insertion p r T t s) volume a c ∧
+    (∫ u in a..c, insertion p r T t s u) =
+      primitive p r T t s b d c - primitive p r T t s b d a := by
+  have hi : IntervalIntegrable (insertion p r T t s) volume a c := by
+    let f := fun u => branch p T b t u * (generator p - generator r) * branch r T d u s
+    have hf : Continuous f :=
+      ((continuous_iff_continuousAt.mpr fun u =>
+        (branch_second p T b t u).continuousAt).mul continuous_const).mul
+          (continuous_iff_continuousAt.mpr fun u => (branch_first r T d u s).continuousAt)
+    have hfi := hf.intervalIntegrable a c (μ := volume)
+    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hac] at hfi ⊢
+    refine hfi.congr_fun (fun u hu => ?_) measurableSet_Ioo
+    rw [insertion,(hc u hu).1,(hc u hu).2]
+  refine ⟨hi,intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hac
+    (f := primitive p r T t s b d)
+    (continuous_iff_continuousAt.mpr (fun u =>
+      (product_step p T r b d t s u).continuousAt)).continuousOn (fun u hu => ?_) hi⟩
+  rw [insertion,(hc u hu).1,(hc u hu).2]
+  exact product_step p T r b d t s u
+
+theorem at_start : primitive p r T t s true false 0 = 0 := by
+  change ret p T t 0 * adv r T 0 s = 0
+  rw [ret,neg_zero,evol_zero,mul_one,smul_mul_assoc,mul_assoc,initial,mul_zero,smul_zero]
+
+theorem at_end : primitive p r T t s false true T = 0 := by
+  change adv p T t T * ret r T T s = 0
+  rw [adv,sub_self,evol_zero,mul_one,neg_mul,smul_mul_assoc,mul_assoc,terminal,
+    mul_zero,smul_zero,neg_zero]
+
+theorem jump_left (hT : 0≤T) (d : Bool) :
+    primitive p r T t s true d t - primitive p r T t s false d t =
+      branch r T d t s := by
+  rw [primitive,primitive,←sub_mul]
+  change (ret p T t t - adv p T t t)*_ = _
+  rw [jump_diagonal p T hT,one_mul]
+
+theorem jump_right (hT : 0≤T) (b : Bool) :
+    primitive p r T t s b true s - primitive p r T t s b false s =
+      branch p T b t s := by
+  rw [primitive,primitive,←mul_sub]
+  change _ * (ret r T s s - adv r T s s) = _
+  rw [jump_diagonal r T hT,mul_one]
+
+end UV.FixedShell
+
+end
+
+/-! The mixed Green resolvent identity on the full time square, including coincident vertices, without an operator-norm power series in the hopping. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable (p r : Fibre) {T t s : ℝ}
+
+theorem resolvent_identity (ht : t ∈ Icc 0 T) (hs : s ∈ Icc 0 T) :
+    IntervalIntegrable (insertion p r T t s) volume 0 T ∧
+    (∫ u in (0:ℝ)..T,insertion p r T t s u) = green r T t s - green p T t s := by
+  have hT := ht.1.trans ht.2
+  by_cases h : s ≤ t
+  · obtain ⟨ha,ha'⟩ := segment p r T t s true false hs.1 (fun u hu => by
+      simp [green,branch,hu.2.le.trans h,not_le.mpr hu.2])
+    obtain ⟨hb,hb'⟩ := segment p r T t s true true h (fun u hu => by
+      simp [green,branch,hu.1.le,hu.2.le])
+    obtain ⟨hc,hc'⟩ := segment p r T t s false true ht.2 (fun u hu => by
+      simp [green,branch,not_le.mpr hu.1,h.trans hu.1.le])
+    refine ⟨(ha.trans hb).trans hc,?_⟩
+    rw [←intervalIntegral.integral_add_adjacent_intervals (ha.trans hb) hc,
+      ←intervalIntegral.integral_add_adjacent_intervals ha hb,ha',hb',hc',at_start,at_end,
+      green,green,if_pos h,if_pos h]
+    change _ = branch r T true t s - branch p T true t s
+    rw [←jump_left p r T t s hT true,←jump_right p r T t s hT true]
+    abel
+  have h' := le_of_not_ge h
+  obtain ⟨ha,ha'⟩ := segment p r T t s true false ht.1 (fun u hu => by
+    simp [green,branch,hu.2.le,not_le.mpr (hu.2.trans_le h')])
+  obtain ⟨hb,hb'⟩ := segment p r T t s false false h' (fun u hu => by
+    simp [green,branch,not_le.mpr hu.1,not_le.mpr hu.2])
+  obtain ⟨hc,hc'⟩ := segment p r T t s false true hs.2 (fun u hu => by
+    simp [green,branch,not_le.mpr (h'.trans_lt hu.1),hu.1.le])
+  refine ⟨(ha.trans hb).trans hc,?_⟩
+  rw [←intervalIntegral.integral_add_adjacent_intervals (ha.trans hb) hc,
+    ←intervalIntegral.integral_add_adjacent_intervals ha hb,ha',hb',hc',at_start,at_end,
+    green,green,if_neg h,if_neg h]
+  change _ = branch r T false t s - branch p T false t s
+  rw [←jump_left p r T t s hT false,←jump_right p r T t s hT false]
+  abel
+
+def empty := {p with g := 0}
+
+theorem unperturbed : generator (empty p) = (kinetic p:ℂ) • beta := by
+  rw [generator_split,mixing]
+  have he : vhop (empty p).g (empty p).τ (empty p).k = 0 := by
+    rw [vhop_apply (empty p).ht]; simp [empty]
+  have hn : alpha 0 = 0 := norm_eq_zero.mp (by rw [alpha_norm,norm_zero])
+  rw [he,hn,add_zero]
+  rfl
+
+theorem insert_hop (ht : t ∈ Icc 0 T) (hs : s ∈ Icc 0 T) :
+    green p T t s - green (empty p) T t s =
+      -(∫ u in (0:ℝ)..T,green (empty p) T t u * mixing p * green p T u s) := by
+  have h := (resolvent_identity (empty p) p ht hs).2
+  have hh : generator (empty p) - generator p = -mixing p := by
+    rw [unperturbed,generator_split]; abel
+  simp only [insertion,hh,mul_neg,neg_mul,intervalIntegral.integral_neg] at h
+  exact h.symm
+
+end UV.FixedShell
+
+end
+
+/-! The two angular carrier variables of a bounded time kernel. Time runs over the physical interval with no periodic identification. Each external angular frequency runs over ℝ. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open UV.MovingChargedDepth SlabKernel
+open scoped ComplexConjugate ENNReal
+
+abbrev Edge := SlabKernel.Bounded ℝ
+abbrev spanTime (T : ℝ) := (volume : Measure ℝ).restrict (Ioc 0 T)
+
+theorem time_mass {T : ℝ} (hT : 0≤T) : (spanTime T).real univ = T := by
+  simp [spanTime,Measure.real,Real.volume_Ioc,ENNReal.toReal_ofReal hT]
+
+def headWave (T : ℝ) (A : Edge) (u y : ℝ) :=
+  ∫ x,A.val x y * openingFourierWave u x ∂spanTime T
+def tailWave (T : ℝ) (A : Edge) (v x : ℝ) :=
+  ∫ y,A.val x y * openingFourierWave (-v) y ∂spanTime T
+def port (T : ℝ) (A : Edge) (u v : ℝ) :=
+  ∫ y,headWave T A u y * openingFourierWave (-v) y ∂spanTime T
+
+theorem wave_meas : Measurable (fun z : ℝ × ℝ => openingFourierWave z.1 z.2) := by
+  unfold openingFourierWave
+  fun_prop
+
+theorem head_meas (T : ℝ) (A : Edge) :
+    Measurable (fun z : ℝ × ℝ => headWave T A z.1 z.2) :=
+  ((A.measurable.comp (measurable_snd.prodMk (measurable_snd.comp measurable_fst))).mul
+    (wave_meas.comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd))).stronglyMeasurable.integral_prod_right'.measurable
+
+theorem tail_meas (T : ℝ) (A : Edge) :
+    Measurable (fun z : ℝ × ℝ => tailWave T A z.1 z.2) :=
+  ((A.measurable.comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)).mul
+    (wave_meas.comp ((measurable_fst.comp measurable_fst).neg.prodMk measurable_snd))).stronglyMeasurable.integral_prod_right'.measurable
+
+theorem port_meas (T : ℝ) (A : Edge) :
+    Measurable (fun z : ℝ × ℝ => port T A z.1 z.2) :=
+  (((head_meas T A).comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)).mul
+    (wave_meas.comp ((measurable_snd.comp measurable_fst).neg.prodMk measurable_snd))).stronglyMeasurable.integral_prod_right'.measurable
+
+theorem head_bound {T : ℝ} (hT : 0≤T) (A : Edge) (u y : ℝ) :
+    ‖headWave T A u y‖ ≤ A.bound*T := by
+  conv_rhs => rw [←time_mass hT]
+  apply norm_integral_le_of_norm_le_const
+  exact ae_of_all _ fun x => by rw [norm_mul,opening_fourier_wave_norm,mul_one]; exact A.bounded _ _
+
+theorem tail_bound {T : ℝ} (hT : 0≤T) (A : Edge) (v x : ℝ) :
+    ‖tailWave T A v x‖ ≤ A.bound*T := by
+  conv_rhs => rw [←time_mass hT]
+  apply norm_integral_le_of_norm_le_const
+  exact ae_of_all _ fun y => by rw [norm_mul,opening_fourier_wave_norm,mul_one]; exact A.bounded _ _
+
+theorem port_swap (T : ℝ) (A : Edge) (u v : ℝ) :
+    port T A u v = ∫ x,tailWave T A v x * openingFourierWave u x ∂spanTime T := by
+  let μ := spanTime T
+  have hi : Integrable (fun z : ℝ × ℝ =>
+      A.val z.2 z.1 * openingFourierWave u z.2 * openingFourierWave (-v) z.1) (μ.prod μ) := by
+    refine Integrable.of_bound ?_ A.bound (ae_of_all _ fun z => ?_)
+    · exact (((A.measurable.comp measurable_swap).mul
+        ((opening_fourier_wave_continuous u).measurable.comp measurable_snd)).mul
+        ((opening_fourier_wave_continuous (-v)).measurable.comp measurable_fst)).aestronglyMeasurable
+    · simp only [norm_mul,opening_fourier_wave_norm,mul_one]
+      exact A.bounded _ _
+  simp only [port,headWave,tailWave,←integral_mul_const]
+  rw [integral_integral_swap hi]
+  simp only [mul_right_comm (A.val _ _) (openingFourierWave u _)]
 
 end UV.FixedShell
 

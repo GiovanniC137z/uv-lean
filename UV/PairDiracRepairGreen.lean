@@ -12,6 +12,9 @@ set_option maxHeartbeats 1600000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
+scoped instance spinMeasurable : MeasurableSpace Spin := borel Spin
+scoped instance spinBorel : BorelSpace Spin := ⟨rfl⟩
+
 variable (p : Fibre) {T : ℝ}
 
 theorem sandwich_bound (hT : 0≤T) {x y : ℝ} (h : |x|+|y| ≤ T)

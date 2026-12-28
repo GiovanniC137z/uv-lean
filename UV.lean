@@ -3032,10 +3032,13 @@ import UV.PairDiracRepairContact
 import UV.PairDiracRepairEvolution
 import UV.PairDiracRepairGreen
 import UV.PairDiracRepairHopping
+import UV.PairDiracRepairIntegral
+import UV.PairDiracRepairResolvent
 import UV.PairDiracRepairScale
 import UV.PairDiracRepairShift
 import UV.PairDiracRepairSpin
 import UV.PairDiracRepairTails
 import UV.PairDiracRepairVariation
+import UV.PairDiracRepairWaves
 import UV.PairDiracRepairWeight
 import UV.PairDiracRepairZoom

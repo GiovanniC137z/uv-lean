@@ -34,7 +34,7 @@ theorem slide_right (z : Bool) (t u s : ℝ) :
 
 theorem branch_first (z : Bool) (t s : ℝ) :
     HasDerivAt (fun x => branch p T z x s) (-(generator p * branch p T z t s)) t := by
-  have h := ((evol_step p (t-t)).scomp t ((hasDerivAt_id' t).sub_const t)).mul_const
+  have h := ((evol_step p (t-t)).scomp (h := fun x => x-t) t ((hasDerivAt_id' t).sub_const t)).mul_const
     (branch p T z t s)
   simpa only [Function.comp_def,slide_left,sub_self,evol_zero,one_smul,mul_one,neg_mul] using h
 
@@ -49,6 +49,6 @@ theorem product_step (r : Fibre) (b d : Bool) (t s u : ℝ) :
     HasDerivAt (fun x => branch p T b t x * branch r T d x s)
       (branch p T b t u * (generator p - generator r) * branch r T d u s) u := by
   have hv := (branch_second p T b t u).fun_mul (branch_first r T d u s)
-  simpa only [mul_sub,sub_mul,mul_assoc,mul_neg,sub_eq_add_neg] using hv
+  simpa only [mul_add,add_mul,mul_assoc,mul_neg,neg_mul,sub_eq_add_neg] using hv
 
 end UV.FixedShell
