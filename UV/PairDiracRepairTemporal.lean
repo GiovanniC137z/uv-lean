@@ -90,4 +90,9 @@ theorem factor_uniform {a T : ℝ} (ha : 0<a) (ht : 0≤T) :
   unfold endCost
   convert hh using 1 <;> ring
 
+theorem pulse_at {Y : Type} [MeasurableSpace Y] {u t : Y → ℝ}
+    (hu : Measurable u) (ht : Measurable t) :
+    Measurable (fun y => hoppingPulse (u y) (t y)) := by
+  simpa only [Function.comp_def] using pulse_joint.comp (hu.prodMk ht)
+
 end UV.FixedShell

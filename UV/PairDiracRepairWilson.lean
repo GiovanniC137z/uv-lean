@@ -72,8 +72,9 @@ theorem phase_meas (a : ℝ) (l : Chord X n) :
     unfold openingFourierWave
     fun_prop
   | coulomb =>
-    exact (Complex.continuous_ofReal.measurable.comp hp.norm).mul
-      (pulse_joint.comp (hf.prodMk measurable_snd))
+    apply Measurable.mul
+    · exact Complex.continuous_ofReal.measurable.comp hp.norm
+    · exact pulse_at hf measurable_snd
 
 theorem phase_cost {T a C : ℝ} (hb : ∀ (b : Kind) (ν : ℝ) (p : K) (t : ℝ), t ∈ Icc 0 T →
       (1+‖p‖)*‖markFactor a b ν t p‖ ≤ C*endCost a b ν p)
