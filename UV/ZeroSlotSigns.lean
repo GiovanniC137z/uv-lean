@@ -11,11 +11,11 @@ set_option maxHeartbeats 1400000
 
 theorem insert_left (x y a : K) : (![x,y] : Q 2)+Pi.single 0 a = ![x+a,y] := by
   funext i
-  fin_cases i <;> simp [Pi.single_apply]
+  fin_cases i <;> simp
 
 theorem insert_right (x y a : K) : (![x,y] : Q 2)+Pi.single 1 a = ![x,y+a] := by
   funext i
-  fin_cases i <;> simp [Pi.single_apply]
+  fin_cases i <;> simp
 
 theorem two_sided {F : Q 2 → ℂ} {A : ℝ} (h : Osc 3 A F)
     (hl : ∀ y,F ![0,y]=0) (hr : ∀ x,F ![x,0]=0) :

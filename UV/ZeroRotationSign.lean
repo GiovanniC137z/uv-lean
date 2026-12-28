@@ -37,7 +37,8 @@ theorem radial_response (p : K) (hp : p≠0) (ht : ⟪p,(lockedUnit softTransver
   have he : L (‖p‖ • (osAxis 1).val) = p := by
     rw [map_smul,show L (osAxis 1).val=v.val from congrArg Subtype.val H]
     exact smul_inv_smul₀ (norm_ne_zero_iff.mpr hp) p
-  rw [←thermal_integral hm ha,locked_ray,
+  rw [←thermal_integral hm ha,
+    show heatSectorCoordinates (‖p‖ • softLongitudinal.val) = ‖p‖ • (osAxis 1).val from locked_ray ‖p‖,
     ← L.measurePreserving.integral_comp L.toHomeomorph.measurableEmbedding
       (thermalResponse m a softTransverse p)]
   apply integral_congr_ae
