@@ -14,7 +14,7 @@ set_option maxHeartbeats 1600000
 namespace Flow
 
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
 
 theorem moving_window {u v : Ω→ℝ} {F : Ω→ℝ→E}
     (hu : Measurable u) (hv : Measurable v) (h : Measurable (Function.uncurry F)) :
@@ -48,7 +48,8 @@ theorem iter_m (mV : Measurable (Function.uncurry V)) (n : ℕ) :
       ((measurable_const.mul (ih.comp h).fst).add ((mV.comp h).mul (ih.comp h).snd)).prodMk
         (((continuous_star.measurable.comp (mV.comp h)).mul (ih.comp h).fst).add
           (measurable_const.mul (ih.comp h).snd))
-    exact moving_integral (u:=fun _=>0) (F:=fun z t=>
+    simp only [iter]
+    exact moving_integral (Ω:=Ω × ℝ) (E:=Pair) (v:=Prod.snd) (u:=fun _=>0) (F:=fun z t=>
       drive m (V z.1 t) (iter m (V z.1) n t)) measurable_const measurable_snd b
 
 theorem series_m (mV : Measurable (Function.uncurry V)) (c : ∀ q,Continuous (V q)) :

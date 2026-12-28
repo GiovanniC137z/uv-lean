@@ -3027,11 +3027,16 @@ import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.OpticalEndpointCurrent
+import UV.OpticalEndpointFubini
 import UV.OpticalEndpointIncoming
+import UV.OpticalEndpointKernel
+import UV.OpticalEndpointLegs
 import UV.OpticalEndpointMeasurable
 import UV.OpticalEndpointOrders
 import UV.OpticalEndpointOutgoing
 import UV.OpticalEndpointRatio
 import UV.OpticalEndpointReal
+import UV.OpticalEndpointRemoval
+import UV.OpticalEndpointSew
 import UV.OpticalEndpointUniform
 import UV.OpticalEndpointVacuum
