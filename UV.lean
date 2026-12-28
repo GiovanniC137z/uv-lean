@@ -2771,3 +2771,11 @@ import UV.ZeroScoreCovariance
 import UV.ZeroWaveScore
 import UV.ZeroWaveShift
 import UV.ZeroWaveTranslated
+import UV.ZeroWaveProfile
+import UV.ZeroFlatHeatLaw
+import UV.ZeroHeatObservation
+import UV.ZeroHeatIdentity
+import UV.ZeroHeatFrequency
+import UV.ZeroHeatRapid
+import UV.ZeroHeatSpectral
+import UV.ZeroHeatMagnetic

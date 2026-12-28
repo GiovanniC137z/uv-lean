@@ -6,7 +6,7 @@ t proportional to the electric charge. -/
 
 noncomputable section
 open MeasureTheory Filter Real UV.SectorPlane UV.HeatLinkMarks UV.RelativeSoft.Chord
-open UV.BoundedHop UV.WilsonCharge UV.CellSpectrum
+open UV.RelativeSoft UV.BoundedHop UV.WilsonCharge UV.CellSpectrum
 open scoped RealInnerProductSpace ContDiff Topology
 namespace UV.PhysicalShift
 
@@ -36,18 +36,20 @@ theorem dressed_zero (x y : V) (i j : Fin 4) :
     fieldEntry b F G w 0 σ t x y i j = entry b H 0 σ v x y i j := by
   apply tsum_congr
   intro l
-  simp only [dressed,marked,pow_zero,one_mul,liftedEntry,chordPhase,
-    line_sum F G w t H v hh,Complex.ofReal_add,add_mul,Complex.exp_add,mul_assoc]
+  have he := line_sum F G w t H v hh x (l.val+(y-x))
+  unfold line at he
+  simp only [dressed,marked,pow_zero,one_mul,liftedEntry,chordPhase]
+  rw [he,Complex.ofReal_add,add_mul,Complex.exp_add,mul_assoc]
 
 variable {I : Type} [Countable I] [DecidableEq I]
   (d : HilbertBasis I ℂ (SpinSpace b)) (m : ℝ)
 
-omit [DecidableEq I] in
+omit [Countable I] [DecidableEq I] in
 include hh in
 theorem dressed_table_value :
     dressedTable b hs F G w d m 0 t = jetTable b hs H d m 0 v := by
   let X := fieldKernel b hs F G w 0 t
-  let Y := kernel b hs H 0 v
+  let Y := UV.BoundedHop.kernel b hs H 0 v
   have op : SlabKernel.operator (spinVolume b) X = SlabKernel.operator (spinVolume b) Y := by
     apply ContinuousLinearMap.ext
     intro f
@@ -73,6 +75,7 @@ theorem translated_vacuum (hA : ContDiff ℝ ∞ H.A) (hp : LatticePeriodic D.ba
   rw [shiftedValue,Function.comp_apply,dressed_table_value D.basis hs F G w t H v hh,
     scalarDet_eq D hs H m hA hp]
 
+omit [Countable I] in
 theorem probe_swap :
     shiftedValue b hs F G w d m t = shiftedValue b hs G F t d m w := by
   have he (x z : V) (i j : Fin 4) :

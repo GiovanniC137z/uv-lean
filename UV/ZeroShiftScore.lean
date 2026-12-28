@@ -68,7 +68,7 @@ theorem score_cap (c : ℝ) :
     (hw.measurable.norm.aestronglyMeasurable.mul (score_exp h L hl c).aestronglyMeasurable)
   apply ae_of_all
   intro X
-  rw [Real.norm_of_nonneg (by positivity : 0 ≤ ‖W X‖*exp (c*|L X|))]
+  rw [Pi.mul_apply,Real.norm_of_nonneg (by positivity : 0 ≤ ‖W X‖*exp (c*|L X|))]
   exact mul_le_mul_of_nonneg_right (hK X) (exp_pos _).le
 
 def moment (n : ℕ) (t : ℝ) := ∫ X, marked W L n t X ∂P
@@ -88,6 +88,7 @@ theorem moment_shift (t : ℝ) :
   apply integral_congr_ae
   apply ae_of_all
   intro X
+  dsimp only
   rw [ENNReal.toReal_ofReal (by exact (exp_pos _).le : 0 ≤ density h L t X),
     Complex.real_smul,density,Complex.ofReal_exp,Complex.ofReal_sub,Complex.ofReal_mul,
     Complex.ofReal_mul,Complex.ofReal_pow,←mul_assoc,←Complex.exp_add,
