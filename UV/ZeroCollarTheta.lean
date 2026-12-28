@@ -62,7 +62,7 @@ theorem proxy_loss (ht : 0<t) (a : ℝ) :
     rw [←integral_add (hu j).norm (hw j).norm]
     exact integral_mono (h j).norm ((hu j).norm.add (hw j).norm) fun _ => norm_sub_le _ _
   have he (r : ℝ) (hr : r∈Ioc (0:ℝ) 1) :
-      (∑' j,U j r-W j r)=relativeNormalTheta (t/r^8) a := by
+      (∑' j,(U j r-W j r))=relativeNormalTheta (t/r^8) a := by
     have hp := hr.1
     have hs (b : ℝ) : Summable (fun j => term t b j r) := by
       refine (gaussian_shift (show 0<t/r^8 by positivity) b).congr ?_

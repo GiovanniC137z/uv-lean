@@ -36,14 +36,17 @@ variable {d t : ℝ}
 theorem channel_modes (B : Channel d) :
     ∃ A : Tower (d^2),∃ j : B.index ≃ A.index,
       (∀ i,A.rate (j i)=(B.eigenvalue i)⁻¹) ∧ ∀ i,A.basis (j i)=B.basis i := by
-  have he := B.eigenvector
+  have he (G : RealRadialL2 →L[ℝ] RealRadialL2) (heq : shiftedGreen d=G) (i : B.index) :
+      G (B.basis i)=B.eigenvalue i • B.basis i :=
+    (congrArg (fun A : RealRadialL2 →L[ℝ] RealRadialL2 => A (B.basis i)) heq.symm).trans
+      (B.eigenvector i)
   by_cases h : d=0
   · rw [show d^2=(0:ℝ) by rw [h];norm_num]
-    rw [shiftedGreen,dif_pos h] at he
+    have he := he neutralGreenOperator (dif_pos h)
     exact neutral_tower B.basis B.eigenvalue
       (fun i => neutralGreen_eigenvalue_pos (B.basis.orthonormal.ne_zero i) (he i)) he
   have hc : 0 < |d| / 3 := div_pos (abs_pos.mpr h) (by norm_num)
-  rw [shiftedGreen,dif_neg h] at he
+  have he := he (greenOperator hc) (dif_neg h)
   have hk := charged_tower hc B.basis B.eigenvalue he
   rw [mul_div_cancel₀ _ (by norm_num : (3:ℝ)≠0),sq_abs] at hk
   exact hk

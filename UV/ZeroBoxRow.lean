@@ -35,7 +35,7 @@ theorem route_regular (U : CTShift H m r P K) (hm : 0<m) (hr : Measurable r)
     have harg : Measurable (fun q => (r q,x q+U.shift l q)) := hr.prodMk (hx.add (U.measurable l))
     have hc : Measurable (fun z : ℝ × RootMomentum => H.inverse m z.1 z.2) :=
       (H.inverse_continuous hm).measurable
-    unfold green
+    unfold CTShift.green
     refine ⟨?_,m⁻¹,fun q => ?_⟩
     · simpa only [Function.comp_def] using hc.comp harg
     exact (((H.data (x q + U.shift l q).2).scale (r q)).resolvent_bound hm (x q + U.shift l q).1).trans (twoBand_resolvent_bound hm 0 _).2

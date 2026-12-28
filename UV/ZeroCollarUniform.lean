@@ -49,6 +49,7 @@ theorem all_difference (hF : Control F) (hG : Control G)
   have hy := abs_le.mp (angular_tail hG ha hb h₂ hn)
   have hz := abs_le.mp (finite_difference hs h (Int.fract a) n)
   rw [←loss_frac F a,←loss_frac G a,abs_le]
+  simp only [div_eq_mul_inv] at hx hy ⊢
   constructor <;> linarith only [hx.1,hx.2,hy.1,hy.2,hz.1,hz.2]
 
 end UV.QuarticTrace

@@ -71,6 +71,6 @@ theorem approx_deficit (hs : 0<s) {j : ℝ} (hj : 1≤j) :
     (by positivity) hz) (pow_nonneg hs.le 3)).trans
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (free_scale_bound hs)
     (by positivity : 0≤2*(s*√j))) (pow_nonneg hs.le 3)).trans_eq
-  field_simp <;> ring
+  field_simp
 
 end UV.QuarticTrace
