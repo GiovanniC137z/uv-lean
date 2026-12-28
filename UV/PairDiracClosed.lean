@@ -50,7 +50,6 @@ theorem closed_vertex (d : ℕ) (hL : 0<L) (hm : 0<m) (S : Finset ι) (hS : 2≤
       cost_eq d L m ht]
   refine ⟨(ha.integral_prod_left.smul r).congr e,?_⟩
   rw [← integral_congr_ae e,integral_smul,←integral_prod _ ha]
-  rfl
 
 theorem closed_density (d : ℕ) (hL : 0<L) (hm : 0<m) (S : Finset ι) (hS : 2≤S.card) :
     ∃ A,realized d L m S A ∧ ∃ C : ℝ,0≤C ∧ ∀ x : Data ι,

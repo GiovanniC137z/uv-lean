@@ -66,6 +66,7 @@ theorem chain_uniform {f : ℂ → ℂ} (hf : Frame f) {S : Finset ι} (hs : S�
       ring
     simp only [he,Finset.sum_const,nsmul_eq_mul,le_refl]
   intro w
+  change ‖lineTerm (.charged f hf) u q S k s w‖ ≤ A * ∑ i∈S,g i w
   rw [lineTerm,norm_smul]
   apply (mul_le_mul_of_nonneg_right (hA _ (rim_mem w s)) (norm_nonneg _)).trans
   refine mul_le_mul_of_nonneg_left ((open_two hu q (w,s) hs k).trans

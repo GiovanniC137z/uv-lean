@@ -48,6 +48,7 @@ theorem layer_bound (h : Uniform ν F) (hw : Measurable w) (hi : Integrable w μ
     ⟨ae_of_all _ fun t => (fa (x,t)).1.smul (w t),hk⟩
   exact ⟨hj,(integral_prod _ hj.norm).trans_le (integral_mono hk ht hd)⟩
 
+omit [BorelSpace X] in
 theorem layer_uniform (h : Uniform ν F) (hw : Measurable w) (hi : Integrable w μ) :
     Uniform (μ.prod ν) (layer w F) := by
   have ha := layer_bound h hw hi

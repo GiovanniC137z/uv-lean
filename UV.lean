@@ -3027,6 +3027,7 @@ import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.PairDiracAllOrders
+import UV.PairDiracAssembly
 import UV.PairDiracCarrier
 import UV.PairDiracCirculation
 import UV.PairDiracClosed
@@ -3042,12 +3043,15 @@ import UV.PairDiracFiber
 import UV.PairDiracGaussian
 import UV.PairDiracGrid
 import UV.PairDiracIdentification
+import UV.PairDiracKinetic
 import UV.PairDiracMajorant
+import UV.PairDiracMatrixElements
 import UV.PairDiracMultilinear
 import UV.PairDiracNormalized
 import UV.PairDiracOpenChain
 import UV.PairDiracOpenContour
 import UV.PairDiracOpenCost
+import UV.PairDiracOpenSymbol
 import UV.PairDiracOperator
 import UV.PairDiracPacket
 import UV.PairDiracPolarize
@@ -3055,9 +3059,11 @@ import UV.PairDiracPrescription
 import UV.PairDiracProduct
 import UV.PairDiracRectangle
 import UV.PairDiracRegular
+import UV.PairDiracRight
 import UV.PairDiracRim
 import UV.PairDiracScalar
 import UV.PairDiracSections
+import UV.PairDiracSew
 import UV.PairDiracSource
 import UV.PairDiracSpectral
 import UV.PairDiracStrip

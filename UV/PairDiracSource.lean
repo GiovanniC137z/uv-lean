@@ -16,7 +16,17 @@ open scoped Matrix.Norms.L2Operator
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 abbrev Axis := SectorPlane.UnitVector Momentum
+scoped instance axes_countable : SecondCountableTopology Axis := by
+  unfold Axis SectorPlane.UnitVector
+  infer_instance
+
 abbrev Data (ι : Type) := (ι → Axis) × (ι → Axis) × (ι → ℝ)
+scoped instance data_countable : SecondCountableTopology (Data ι) := by
+  haveI : SecondCountableTopology (ι → Axis) := inferInstance
+  haveI : SecondCountableTopology (ι → ℝ) := inferInstance
+  unfold Data
+  infer_instance
+
 def pol (x : Data ι) (i : ι) := (x.1 i).val
 def direction (x : Data ι) (i : ι) := (x.2.1 i).val
 def lengthAt (x : Data ι) (i : ι) := x.2.2 i
@@ -42,8 +52,11 @@ theorem closed_rows (S : Finset ι) :
     (fun x i => (x.1.2.1 i).property.le)
   obtain ⟨A,hA,eA⟩ := h
   refine ⟨A,hA,fun x t => ?_⟩
-  simpa only [chargeRow,dressed,transfers,smul_smul,Finset.prod_mul_distrib,
-    Finset.prod_const] using eA (x,t)
+  have he : dressed x t=fun i => (Real.sqrt t*lengthAt x i) • direction x i := by
+    funext i;rw [dressed,transfers,smul_smul]
+  unfold chargeRow
+  rw [he]
+  simpa only [Finset.prod_mul_distrib,Finset.prod_const] using eA (x,t)
 
 abbrev closedMeasure := dt.prod circulation
 

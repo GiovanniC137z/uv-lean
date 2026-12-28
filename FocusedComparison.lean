@@ -11,8 +11,10 @@ import Mathlib.LinearAlgebra.Matrix.Spectrum
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import UV.PairPlaneArgument
 import Mathlib.MeasureTheory.Integral.Prod
 import UV.PairPlaneTime
+import Mathlib.MeasureTheory.Integral.Pi
 
 /-! Resolvent formula on the Euclidean spectral strip. The two
 horizontal lines concern the dimensionless Dirac eigenvalue only.
@@ -2586,12 +2588,239 @@ theorem chain_uniform {f : ℂ → ℂ} (hf : Frame f) {S : Finset ι} (hs : S�
       ring
     simp only [he,Finset.sum_const,nsmul_eq_mul,le_refl]
   intro w
+  change ‖lineTerm (.charged f hf) u q S k s w‖ ≤ A * ∑ i∈S,g i w
   rw [lineTerm,norm_smul]
   apply (mul_le_mul_of_nonneg_right (hA _ (rim_mem w s)) (norm_nonneg _)).trans
   refine mul_le_mul_of_nonneg_left ((open_two hu q (w,s) hs k).trans
     (Finset.sum_le_sum ?_)) hn
   intro i _
   exact mul_le_mul_of_nonneg_right (cover_pair _ _ _) hb
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! On the positive-real-part domain the two-record resolvent
+admits a direct holomorphic estimate. No complex extension of
+the original probability measure is needed. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Metric
+variable {z : ℂ} {L : ℝ}
+
+theorem right_dist {v d : ℝ} (hv : 0<v) (hz : d≤z.re) :
+    d≤‖z+(v:ℂ)‖ := by
+  have h := Complex.re_le_norm (z+(v:ℂ))
+  rw [add_re,ofReal_re] at h
+  linarith
+
+theorem right_cost (d : ℕ) (hL : 0<L) {a : ℝ} (ha : 0<a) (hz : a≤z.re) :
+    Integrable (resolvent d L z) dt ∧ ‖PhiC d L z‖ ≤ mass d L/a := by
+  have hm : ∀ᵐ v ∂dt,‖resolvent d L z v‖ ≤ b d L v/a := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with v hv
+    rw [resolvent,norm_div,Complex.norm_real,Real.norm_of_nonneg (b_range d L v).1]
+    exact div_le_div_of_nonneg_left (b_range d L v).1 ha (right_dist hv hz)
+  have hi := (b_int d hL).integrable.div_const a
+  refine ⟨hi.mono' (by apply Measurable.aestronglyMeasurable;unfold resolvent;fun_prop) hm,?_⟩
+  rw [PhiC,norm_mul]
+  apply (mul_le_of_le_one_left (norm_nonneg _) (by norm_num)).trans
+  have he := norm_integral_le_of_norm_le hi hm
+  rw [integral_div,b_mass d hL] at he
+  exact he
+
+theorem right_diff (d : ℕ) (hL : 0<L) (hz : 0<z.re) :
+    DifferentiableAt ℂ (PhiC d L) z := by
+  let g (y : ℂ) (v : ℝ) := -(b d L v:ℂ)/(y+(v:ℂ))^2
+  have hx := half_pos hz
+  have hdist {v : ℝ} (hv : 0<v) {y : ℂ} (hy : y∈ball z (z.re/2)) :
+      z.re/2 ≤ ‖y+(v:ℂ)‖ := by
+    apply right_dist hv
+    rw [mem_ball,dist_comm,dist_eq_norm] at hy
+    have h := Complex.re_le_norm (z-y)
+    rw [sub_re] at h
+    linarith
+  have hd : HasDerivAt (fun y => ∫ v,resolvent d L y v ∂dt)
+      (∫ v,g z v ∂dt) z := by
+    refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+      (F:=resolvent d L) (F':=g) hx (.of_forall fun _ => by
+        apply Measurable.aestronglyMeasurable;unfold resolvent;fun_prop)
+      (right_cost d hL hz le_rfl).1 (by
+        apply Measurable.aestronglyMeasurable;unfold g;fun_prop) ?_
+      ((b_int d hL).integrable.div_const ((z.re/2)^2)) ?_).2
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with v hv
+      intro y hy
+      unfold g
+      rw [norm_div,norm_neg,Complex.norm_real,Real.norm_of_nonneg (b_range d L v).1,norm_pow]
+      exact div_le_div_of_nonneg_left (b_range d L v).1 (by positivity)
+        (pow_le_pow_left₀ hx.le (hdist hv hy) _)
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with v hv
+    intro y hy
+    have hn := norm_pos_iff.mp (hx.trans_le (hdist hv hy))
+    simpa only [g,resolvent,zero_mul,mul_one,zero_sub] using
+      (hasDerivAt_const y (b d L v:ℂ)).div ((hasDerivAt_id' y).add_const (v:ℂ)) hn
+  exact hd.differentiableAt.const_mul _
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Dimensionless spectral variable z, with physical mass m = 2a.
+The open symbol is exactly L(m−i a z)F(m²+(a z)²). The same
+positive mass that opens the gap controls both strip boundaries. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {a L : ℝ} {z : ℂ}
+
+def squareMass (a : ℝ) (z : ℂ) := (a:ℂ)^2*(4+z^2)
+def openNumerator (a : ℝ) (z : ℂ) := (a:ℂ)*(2-Complex.I*z)
+def openSymbol (d : ℕ) (L a : ℝ) (z : ℂ) :=
+  (L:ℂ)*openNumerator a z*F d L (squareMass a z)
+
+theorem square_re (a : ℝ) (z : ℂ) :
+    (squareMass a z).re=a^2*(4+z.re^2-z.im^2) := by
+  simp [squareMass,pow_two]
+  ring_nf
+  simp
+
+theorem square_pos (a : ℝ) (hz : z∈band) : a^2≤(squareMass a z).re := by
+  have hh : |z.im|≤1 := hz
+  rw [square_re]
+  exact le_mul_of_one_le_right (sq_nonneg _) (by
+    nlinarith [sq_nonneg z.re,abs_le.mp hh |>.1,abs_le.mp hh |>.2])
+
+theorem numerator_at (a : ℝ) (z : ℂ) :
+    ‖openNumerator a z‖^2=a^2*((2+z.im)^2+z.re^2) := by
+  rw [openNumerator,norm_mul,mul_pow,Complex.norm_real,Real.norm_eq_abs,sq_abs,
+    ← Complex.normSq_eq_norm_sq,Complex.normSq_apply]
+  simp only [Complex.sub_re,Complex.sub_im,Complex.mul_re,Complex.mul_im,
+    Complex.I_re,Complex.I_im]
+  norm_num
+  ring_nf
+  simp
+
+theorem numerator_le (a : ℝ) (hz : z∈band) :
+    ‖openNumerator a z‖^2≤ 2^2*‖squareMass a z‖ := by
+  have hh : |z.im|≤1 := hz
+  apply le_trans _ (mul_le_mul_of_nonneg_left (Complex.re_le_norm _) (sq_nonneg _))
+  rw [numerator_at,square_re,mul_left_comm]
+  exact mul_le_mul_of_nonneg_left (by
+    nlinarith [sq_nonneg z.re,abs_le.mp hh |>.1,abs_le.mp hh |>.2]) (sq_nonneg _)
+
+theorem root_norm {w : ℂ} (hw : w≠0) : ‖Complex.exp (Complex.log w/2)‖^2=‖w‖ := by
+  rw [← norm_pow,sq,← Complex.exp_add,add_halves,Complex.exp_log hw]
+
+theorem open_frame (d : ℕ) (hL : 0<L) (ha : 0<a) : Frame (openSymbol d L a) := by
+  have hp {z} (hz : z∈band) := (sq_pos_of_pos ha).trans_le (square_pos a hz)
+  refine ⟨fun z hz => DifferentiableAt.differentiableWithinAt ?_,L*2*Real.exp (mass d L/a^2),?_⟩
+  · have hc : DifferentiableAt ℂ (squareMass a) z := by unfold squareMass;fun_prop
+    have hf : DifferentiableAt ℂ (F d L) (squareMass a z) := by
+      have hl := Complex.differentiableAt_log (Or.inl (hp hz))
+      exact (right_diff d hL (hp hz)).cexp.div ((hl.div_const 2).cexp) (Complex.exp_ne_zero _)
+    exact DifferentiableAt.mul (by unfold openNumerator;fun_prop) (hf.comp z hc)
+  intro z hz
+  have hn := norm_pos_iff.mp ((hp hz).trans_le (Complex.re_le_norm _))
+  have hs : ‖openNumerator a z‖≤2*‖Complex.exp (Complex.log (squareMass a z)/2)‖ := by
+    apply le_of_sq_le_sq _ (by positivity)
+    rw [mul_pow,root_norm hn]
+    exact numerator_le a hz
+  have he := (Complex.re_le_norm _).trans (right_cost d hL (sq_pos_of_pos ha) (square_pos a hz)).2
+  rw [openSymbol,F,norm_mul,norm_mul,Complex.norm_real,Real.norm_of_nonneg hL.le,norm_div,
+    norm_exp]
+  have hx : 0<‖Complex.exp (Complex.log (squareMass a z)/2)‖ :=
+    norm_pos_iff.mpr (Complex.exp_ne_zero _)
+  rw [←mul_div_assoc,div_le_iff₀ hx]
+  apply le_trans (mul_le_mul (mul_le_mul_of_nonneg_left hs hL.le)
+    (Real.exp_le_exp.mpr he) (Real.exp_pos _).le (by positivity))
+  exact le_of_eq (by ring)
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The open symbol really is the inverse of the specified charged
+bilinear. The scalar logarithm determining the even response is
+evaluated on the very same spectrum. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {a L : ℝ}
+
+def physicalSquare (a p : ℝ) := (2*a)^2+(a*p)^2
+def signedDirac (a p : ℝ) := (2*(a:ℂ))+Complex.I*((a:ℂ)*p)
+
+def kinetic (d : ℕ) (L a p : ℝ) :=
+  (L:ℂ)⁻¹*(signedDirac a p/Complex.exp (Complex.log (physicalSquare a p:ℂ)/2))*
+    Complex.exp (-PhiC d L (physicalSquare a p))
+
+theorem square_real (a p : ℝ) : squareMass a p=(physicalSquare a p:ℂ) := by
+  rw [squareMass,physicalSquare]
+  push_cast
+  ring
+
+theorem pair_value (a p : ℝ) : signedDirac a p*openNumerator a p=(physicalSquare a p:ℂ) := by
+  rw [signedDirac,openNumerator,physicalSquare]
+  push_cast
+  ring_nf
+  simp [I_sq]
+
+theorem positive_mass (ha : 0<a) (p : ℝ) : 0<physicalSquare a p := by
+  unfold physicalSquare;positivity
+
+theorem inverse_exact (d : ℕ) (hL : 0<L) (ha : 0<a) (p : ℝ) :
+    kinetic d L a p*openSymbol d L a p=1 := by
+  have hx : (physicalSquare a p:ℂ)≠0 := by exact_mod_cast (positive_mass ha p).ne'
+  have hl : (L:ℂ)≠0 := by exact_mod_cast hL.ne'
+  rw [kinetic,openSymbol,F,square_real,Complex.exp_neg]
+  have hp : Complex.exp (Complex.log (physicalSquare a p:ℂ)/2)^2=(physicalSquare a p:ℂ) := by
+    rw [sq,←Complex.exp_add,add_halves,Complex.exp_log hx]
+  have h₁ := Complex.exp_ne_zero (Complex.log (physicalSquare a p:ℂ)/2)
+  have h₂ := Complex.exp_ne_zero (PhiC d L (physicalSquare a p))
+  field_simp
+  linear_combination pair_value a p - hp
+
+theorem signed_norm (a p : ℝ) : ‖signedDirac a p‖^2=physicalSquare a p := by
+  rw [←normSq_eq_norm_sq,Complex.normSq_apply]
+  simp [signedDirac,physicalSquare,pow_two]
+
+theorem bare_log (d : ℕ) (hL : 0<L) (ha : 0<a) (p : ℝ) :
+    Real.log ‖kinetic d L a p‖= -Real.log L-Phi d L (physicalSquare a p) := by
+  have hx : (physicalSquare a p:ℂ)≠0 := by exact_mod_cast (positive_mass ha p).ne'
+  have he : ‖signedDirac a p‖=‖Complex.exp (Complex.log (physicalSquare a p:ℂ)/2)‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [root_norm hx,Complex.norm_real,Real.norm_of_nonneg (positive_mass ha p).le,signed_norm]
+  rw [kinetic,norm_mul,norm_mul,norm_inv,norm_div,he,div_self
+      (norm_ne_zero_iff.mpr (Complex.exp_ne_zero _)),mul_one,Complex.norm_real,
+    Real.norm_of_nonneg hL.le,norm_exp,PhiC_real,neg_re,ofReal_re,
+    Real.log_mul (inv_ne_zero hL.ne') (Real.exp_pos _).ne',Real.log_inv,Real.log_exp]
+  ring
+
+variable {J ι : Type} [Fintype J] [DecidableEq J] [DecidableEq ι]
+
+theorem inverse_operator {B : Mat J} (h : IsHermitian B) (V : ι → Mat J)
+    (d : ℕ) (hL : 0<L) (ha : 0<a) :
+    diagMap h (fun i => kinetic d L a (h.eigenvalues i)) *
+      coefficient (.charged _ (open_frame d hL ha)) B V ∅=1 := by
+  rw [free_operator h,diag_mul]
+  simp only [value,inverse_exact d hL ha,diag_one]
 
 end UV.PairPlane.Diagonal
 
@@ -2714,6 +2943,7 @@ theorem layer_bound (h : Uniform ν F) (hw : Measurable w) (hi : Integrable w μ
     ⟨ae_of_all _ fun t => (fa (x,t)).1.smul (w t),hk⟩
   exact ⟨hj,(integral_prod _ hj.norm).trans_le (integral_mono hk ht hd)⟩
 
+omit [BorelSpace X] in
 theorem layer_uniform (h : Uniform ν F) (hw : Measurable w) (hi : Integrable w μ) :
     Uniform (μ.prod ν) (layer w F) := by
   have ha := layer_bound h hw hi
@@ -2874,7 +3104,17 @@ open scoped Matrix.Norms.L2Operator
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 abbrev Axis := SectorPlane.UnitVector Momentum
+scoped instance axes_countable : SecondCountableTopology Axis := by
+  unfold Axis SectorPlane.UnitVector
+  infer_instance
+
 abbrev Data (ι : Type) := (ι → Axis) × (ι → Axis) × (ι → ℝ)
+scoped instance data_countable : SecondCountableTopology (Data ι) := by
+  haveI : SecondCountableTopology (ι → Axis) := inferInstance
+  haveI : SecondCountableTopology (ι → ℝ) := inferInstance
+  unfold Data
+  infer_instance
+
 def pol (x : Data ι) (i : ι) := (x.1 i).val
 def direction (x : Data ι) (i : ι) := (x.2.1 i).val
 def lengthAt (x : Data ι) (i : ι) := x.2.2 i
@@ -2900,8 +3140,11 @@ theorem closed_rows (S : Finset ι) :
     (fun x i => (x.1.2.1 i).property.le)
   obtain ⟨A,hA,eA⟩ := h
   refine ⟨A,hA,fun x t => ?_⟩
-  simpa only [chargeRow,dressed,transfers,smul_smul,Finset.prod_mul_distrib,
-    Finset.prod_const] using eA (x,t)
+  have he : dressed x t=fun i => (Real.sqrt t*lengthAt x i) • direction x i := by
+    funext i;rw [dressed,transfers,smul_smul]
+  unfold chargeRow
+  rw [he]
+  simpa only [Finset.prod_mul_distrib,Finset.prod_const] using eA (x,t)
 
 abbrev closedMeasure := dt.prod circulation
 
@@ -2969,7 +3212,6 @@ theorem closed_vertex (d : ℕ) (hL : 0<L) (hm : 0<m) (S : Finset ι) (hS : 2≤
       cost_eq d L m ht]
   refine ⟨(ha.integral_prod_left.smul r).congr e,?_⟩
   rw [← integral_congr_ae e,integral_smul,←integral_prod _ ha]
-  rfl
 
 theorem closed_density (d : ℕ) (hL : 0<L) (hm : 0<m) (S : Finset ι) (hS : 2≤S.card) :
     ∃ A,realized d L m S A ∧ ∃ C : ℝ,0≤C ∧ ∀ x : Data ι,
@@ -2981,6 +3223,177 @@ theorem closed_density (d : ℕ) (hL : 0<L) (hm : 0<m) (S : Finset ι) (hS : 2�
   simp only [norm_smul,integral_const_mul,norm_prod,transfer_length,Real.norm_eq_abs]
   rw [mul_comm C]
   exact mul_le_mul_of_nonneg_left (ha x).2 (Finset.prod_nonneg fun i _ => abs_nonneg _)
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Any fixed spin contraction is allowed, in particular the
+closed trace or a selected open matrix element. Separate charged
+variables are retained in the finite product. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {X Ω : Type} [MeasurableSpace X] [TopologicalSpace X] [MeasurableSpace Ω]
+    {ν : Measure Ω} {F : X → Ω → Spin}
+
+def Bound (ν : Measure Ω) (H : X → Ω → ℂ) :=
+  Measurable (Function.uncurry H) ∧
+    ∃ C : ℝ,0≤C ∧ ∀ x,Integrable (H x) ν ∧ (∫ y,‖H x y‖ ∂ν)≤C
+
+def Limit (ν : Measure Ω) (H : X → Ω → ℂ) :=
+  Continuous (fun x => ∫ y,H x y ∂ν)
+
+def trace : Spin →L[ℂ] ℂ :=
+  LinearMap.toContinuousLinearMap {
+    toFun := Matrix.trace
+    map_add' := fun A B => Matrix.trace_add A B
+    map_smul' := fun a A => Matrix.trace_smul a A }
+
+def entry (i j : Fin 4) : Spin →L[ℂ] ℂ :=
+  LinearMap.toContinuousLinearMap {
+    toFun := fun A => A i j
+    map_add' := by intros;rfl
+    map_smul' := by intros;rfl }
+
+omit [TopologicalSpace X] in
+theorem element_cost (P : Spin →L[ℂ] ℂ) (hm : Measurable (Function.uncurry F))
+    (hb : ∃ C : ℝ,0≤C ∧ ∀ x,Integrable (F x) ν ∧ (∫ y,‖F x y‖ ∂ν)≤C) :
+    Bound ν (fun x y => P (F x y)) := by
+  obtain ⟨C,hc,ha⟩ := hb
+  refine ⟨P.continuous.measurable.comp hm,‖P‖*C,by positivity,fun x => ?_⟩
+  have hi := P.integrable_comp (ha x).1
+  refine ⟨hi,?_⟩
+  exact (integral_mono hi.norm ((ha x).1.norm.const_mul ‖P‖)
+    (fun y => P.le_opNorm (F x y))).trans ((integral_const_mul _ _).trans_le
+    (mul_le_mul_of_nonneg_left (ha x).2 (norm_nonneg _)))
+
+theorem element_uniform (P : Spin →L[ℂ] ℂ) (h : Uniform ν F) :
+    Bound ν (fun x y => P (F x y)) ∧ Limit ν (fun x y => P (F x y)) := by
+  refine ⟨element_cost P h.1 h.2.1,?_⟩
+  unfold Limit
+  simp_rw [P.integral_comp_comm (fiber_int h _)]
+  exact P.continuous.comp h.2.2
+
+omit [TopologicalSpace X] in
+theorem bound_pull {T : Type} [MeasurableSpace T] {H : X → Ω → ℂ}
+    (h : Bound ν H) {g : T → X} (hg : Measurable g) : Bound ν (fun x => H (g x)) := by
+  obtain ⟨hm,C,hc,ha⟩ := h
+  exact ⟨hm.comp ((hg.comp measurable_fst).prodMk measurable_snd),
+    C,hc,fun x => ha (g x)⟩
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Joint integration over a finite family of vertices. The
+integration spaces may differ, so charged open and closed sources
+can participate in the same graph. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {X V : Type} [Fintype V] {Y : V → Type} [∀ i,MeasurableSpace (Y i)]
+    {μ : ∀ i,Measure (Y i)} [∀ i,SigmaFinite (μ i)]
+    {H : ∀ i,X → Y i → ℂ}
+
+def assemble (H : ∀ i,X → Y i → ℂ) (x : X) (y : ∀ i,Y i) := ∏ i,H i x (y i)
+
+theorem vertex_bound [MeasurableSpace X] (h : ∀ i,Bound (μ i) (H i)) :
+    Bound (Measure.pi μ) (assemble H) := by
+  choose C hc hb using (fun i => (h i).2)
+  refine ⟨?_,∏ i,C i,Finset.prod_nonneg fun i _ => hc i,fun x => ?_⟩
+  · unfold Function.uncurry assemble
+    exact Finset.measurable_prod _ fun i _ =>
+      (h i).1.comp (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
+  · refine ⟨Integrable.fintype_prod_dep (fun i => (hb i x).1),?_⟩
+    simp only [assemble,norm_prod]
+    rw [integral_fintype_prod_eq_prod (fun i y => ‖H i x y‖)]
+    exact Finset.prod_le_prod (fun _ _ => integral_nonneg fun _ => norm_nonneg _)
+      (fun i _ => (hb i x).2)
+
+theorem vertex_limit [TopologicalSpace X] (h : ∀ i,Limit (μ i) (H i)) :
+    Limit (Measure.pi μ) (assemble H) := by
+  unfold Limit assemble
+  have he (x : X) := integral_fintype_prod_eq_prod (μ:=μ) (fun i y => H i x y)
+  simp_rw [he]
+  exact continuous_finset_prod _ fun i _ => h i
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Sew the independent charged variables to a photon integral
+before taking absolute values. Continuity of the integrated
+coefficient only needs almost-everywhere continuity of the routed
+data at the parameter of interest. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {X Ω Q : Type} [MeasurableSpace X] [MeasurableSpace Ω] [MeasurableSpace Q]
+    {ν : Measure Ω} [SFinite ν] {μ : Measure Q} [SFinite μ]
+    {F : X → Ω → ℂ}
+
+def sew (F : X → Ω → ℂ) (g : Q → X) (P : Q → ℂ) (z : Q × Ω) :=
+  P z.1*F (g z.1) z.2
+
+theorem sew_int (h : Bound ν F) {g : Q → X} (hg : Measurable g)
+    {P : Q → ℂ} (hp : Measurable P) (hi : Integrable P μ) :
+    Integrable (sew F g P) (μ.prod ν) := by
+  obtain ⟨hf,A,_,ha⟩ := h
+  have hm : AEStronglyMeasurable (sew F g P) (μ.prod ν) :=
+    ((hp.comp measurable_fst).mul
+      (hf.comp ((hg.comp measurable_fst).prodMk measurable_snd))).aestronglyMeasurable
+  refine (integrable_prod_iff hm).mpr ⟨ae_of_all _ fun q => (ha (g q)).1.const_mul (P q),?_⟩
+  refine (hi.norm.mul_const A).mono' hm.norm.integral_prod_right' ?_
+  filter_upwards with q
+  simp only [sew,norm_mul,integral_const_mul]
+  rw [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (integral_nonneg fun _ => norm_nonneg _))]
+  exact mul_le_mul_of_nonneg_left (ha _).2 (norm_nonneg _)
+
+theorem sew_value (h : Bound ν F) {g : Q → X} (hg : Measurable g)
+    {P : Q → ℂ} (hp : Measurable P) (hi : Integrable P μ) :
+    (∫ z,sew F g P z ∂μ.prod ν)=(∫ q,P q * (∫ y,F (g q) y ∂ν) ∂μ) := by
+  rw [integral_prod _ (sew_int h hg hp hi)]
+  simp only [sew,integral_const_mul]
+
+theorem sew_soft [TopologicalSpace X] (h : Bound ν F) (hc : Limit ν F)
+    {g : ℝ → Q → X} (hg : ∀ r,Measurable (g r))
+    {P : ℝ → Q → ℂ} (hp : ∀ r,Measurable (P r))
+    {B : Q → ℝ} (hb : Integrable B μ) (hd : ∀ r q,‖P r q‖≤B q)
+    (hg' : ∀ᵐ q ∂μ,ContinuousAt (fun r => g r q) 0)
+    (hp' : ∀ᵐ q ∂μ,ContinuousAt (fun r => P r q) 0) :
+    ContinuousAt (fun r => ∫ z,sew F (g r) (P r) z ∂μ.prod ν) 0 := by
+  have hi (r) : Integrable (P r) μ :=
+    hb.mono' (hp r).aestronglyMeasurable (ae_of_all _ (hd r))
+  have he (r) := sew_value h (hg r) (hp r) (hi r)
+  simp_rw [he]
+  obtain ⟨hf,A,ha,H⟩ := h
+  refine continuousAt_of_dominated (bound:=fun q => B q*A) (.of_forall fun r => ?_)
+    (.of_forall fun r => ae_of_all _ fun q => ?_) (hb.mul_const A) ?_
+  · exact ((hp r).mul (hf.stronglyMeasurable.integral_prod_right'.measurable.comp
+      (hg r))).aestronglyMeasurable
+  · rw [norm_mul]
+    exact mul_le_mul (hd r q) ((norm_integral_le_integral_norm _).trans (H _).2)
+      (norm_nonneg _) ((norm_nonneg _).trans (hd r q))
+  filter_upwards [hg',hp'] with q hq hq'
+  exact hq'.mul ((show Continuous (fun x => ∫ y,F x y ∂ν) from hc).continuousAt.comp
+    (f:=fun r => g r q) hq)
 
 end UV.PairPlane.Diagonal
 
