@@ -121,7 +121,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | verified |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | verified |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | verified |
-| [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | partial |
+| [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | verified |
 | [prop:seam-moving-frequencies-uv](../paper/current/UV.tex#L19972) | verified |
 | [thm:seam-moving-allg-uv](../paper/current/UV.tex#L20116) | pending |
 | [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | verified |
