@@ -37,14 +37,14 @@ theorem row_sum (w : Wind) (x y : Step) :
   apply (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
   have ht (k : Mode) (j : Port) := clock_sum (linkSource hr a w x y k j)
   refine ⟨fun k => (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
-    ⟨fun j => (ht k j).summable,summable_fintype _⟩,?_⟩
+    ⟨fun j => (ht k j).summable,(hasSum_fintype _).summable⟩,?_⟩
   have h : Summable (fun k => ∑ j, ‖linkSource hr a w x y k j‖^2) :=
     summable_sum fun j _ => leg_sum hr ha w x y j
   apply h.congr
   intro k
   have hi : Summable (fun i : Port × Tone => row hr a w x y (k,i)^2) :=
     (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
-      ⟨fun j => (ht k j).summable,summable_fintype _⟩
+      ⟨fun j => (ht k j).summable,(hasSum_fintype _).summable⟩
   rw [hi.tsum_prod,tsum_fintype]
   exact Finset.sum_congr rfl fun j _ => (ht k j).tsum_eq.symm
 

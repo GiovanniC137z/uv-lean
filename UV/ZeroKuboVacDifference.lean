@@ -19,7 +19,7 @@ variable {s : Finset Mode} {n : Finset Tone} {m σ g R a : ℝ}
     (L q : ℝ) (X Y : Coords s n)
 
 def observed (hr : 0<R) (a : ℝ) (X : Coords s n) := read R (fields hr a X)
-def entry (hr : 0<R) (m σ g a q : ℝ) (X : Coords s n) (k : ℕ) :=
+def termValue (hr : 0<R) (m σ g a q : ℝ) (X : Coords s n) (k : ℕ) :=
   realPart m σ g R q (observed hr a X k)
 def projectionLog (hr : 0<R) (m σ g a L q : ℝ) (X : Coords s n) :=
   logAt m σ g R L q (observed hr a X)
@@ -33,15 +33,15 @@ theorem cosine_second (t h : ℝ) :
   linarith [one_sub_sq_div_two_le_cos (x:=h)]
 
 theorem entry_bound (m σ g a : ℝ) (k : ℕ) (P : Path k) :
-    ‖entry hr m σ g a q (X+Y) k P+entry hr m σ g a q (X-Y) k P-
-      2*entry hr m σ g a q X k P‖ ≤ q^2*(|signed m σ g R P|*charge (fields hr a Y) P^2) := by
+    ‖termValue hr m σ g a q (X+Y) k P+termValue hr m σ g a q (X-Y) k P-
+      2*termValue hr m σ g a q X k P‖ ≤ q^2*(|signed m σ g R P| *charge (fields hr a Y) P^2) := by
   have hp : charge (fields hr a (X+Y)) P =
       charge (fields hr a X) P + charge (fields hr a Y) P := by
     simp only [expand,Pi.add_apply,add_mul,Finset.sum_add_distrib]
   have hn : charge (fields hr a (X-Y)) P =
       charge (fields hr a X) P - charge (fields hr a Y) P := by
     simp only [expand,Pi.sub_apply,sub_mul,Finset.sum_sub_distrib]
-  simp only [entry,realPart,observed,read,hp,hn,mul_add,mul_sub,Real.norm_eq_abs]
+  simp only [termValue,realPart,observed,read,hp,hn,mul_add,mul_sub,Real.norm_eq_abs]
   rw [←mul_add,mul_left_comm 2,←mul_sub,abs_mul]
   exact (mul_le_mul_of_nonneg_left (cosine_second ..) (abs_nonneg _)).trans_eq (by ring)
 
@@ -51,7 +51,7 @@ theorem variation (k : ℕ) :
      contribution m σ g R L q (observed hr a (X-Y) k) -
        2*contribution m σ g R L q (observed hr a X k)‖ ≤
       (q^2*(52192*total Y))*price m σ g R k := by
-  let f := fun x : Coords s n => entry hr m σ g a q x k
+  let f := fun x : Coords s n => termValue hr m σ g a q x k
   have hi (x) : Integrable (f x) (words L R k) :=
     real_int hs hg hR L q (read_meas (fields hr a x) k)
   have h := marked hs hg hR L (physical_control hr ha Y) (2*k+1)

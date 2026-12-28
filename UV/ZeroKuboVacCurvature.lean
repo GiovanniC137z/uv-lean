@@ -36,7 +36,7 @@ theorem projected_cont (a : ℝ) :
     · exact Eventually.of_forall fun y => ae_of_all _ (real_le m σ g R q (observed hr a y k))
     · exact (absolute hs hg hR L (2*k+1)).1
     exact ae_of_all _ fun P =>
-      (continuous_const.mul (continuous_const.mul (observed_cont hr a P)).cos).tendsto x
+      (continuous_const.mul (Real.continuous_cos.comp (continuous_const.mul (observed_cont hr a P)))).tendsto x
   exact (continuous_tsum hc ((price_sum hs hg hR).mul_left (capacity L R))
     (fun k x => cycle_le hs hg hR L q (read_meas (fields hr a x) k))).neg
 
