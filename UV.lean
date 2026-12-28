@@ -3032,7 +3032,9 @@ import UV.ParityAnalyticCayley
 import UV.ParityAnalyticCircle
 import UV.ParityAnalyticDilation
 import UV.ParityAnalyticDispersion
+import UV.ParityAnalyticDuhamel
 import UV.ParityAnalyticFatou
+import UV.ParityAnalyticHeatFunctional
 import UV.ParityAnalyticImaginary
 import UV.ParityAnalyticIntegrate
 import UV.ParityAnalyticJump
