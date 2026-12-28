@@ -26,7 +26,7 @@ theorem roof_estimate (ht : 0<t) (hn : 0<n) (x : ℝ) :
     (∑' p,exp (-t*right_cost x n p)) ≤ 2*n+roof x t n := by
   have hi : Summable (fun p => exp (-t*right_cost x n p)) := by
     apply (summable_prod_of_nonneg (fun _ => exp_nonneg _)).mpr
-    exact ⟨fun i => (cheap_estimate ht hn (wall x (edge n (i.val+1)))).1,summable_fintype _⟩
+    exact ⟨fun i => (cheap_estimate ht hn (wall x (edge n (i.val+1)))).1,summable_of_finite_support (Set.toFinite _)⟩
   refine ⟨hi,?_⟩
   rw [hi.tsum_prod,tsum_fintype]
   calc

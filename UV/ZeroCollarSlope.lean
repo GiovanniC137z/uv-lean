@@ -53,7 +53,7 @@ theorem slope_id (F : ℝ → ℝ) {j : ℝ} (hj : 0≤j) :
 theorem slope_major (h : Control F) {j : ℝ} (hj : 1≤j) :
     j^2*slope F j ≤ 20*√j := by
   have hp : 0<j := zero_lt_one.trans_le hj
-  have he := h.bend.secants (u:=0) le_rfl (v:=j^2) (w:=(j+1)^2) (sq_nonneg _) (by nlinarith)
+  have he := Bend.secants h.bend (u:=0) le_rfl (v:=j^2) (w:=(j+1)^2) (sq_nonneg _) (by nlinarith)
   rw [sub_zero,show (j+1)^2-j^2=2*j+1 by ring] at he
   apply le_trans _ (h.deficit j hj)
   unfold slope gap
