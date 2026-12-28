@@ -57,8 +57,8 @@ theorem Massive.ratio_equation :
   intro x h'
   have hn := (add_pos_of_pos_of_nonneg one_pos (mul_nonneg ht (D.bounds h').1)).ne'
   dsimp only [ratio]
-  field_simp
-  ring
+  rw [show x / (1+t*x) + t * (x * (x / (1+t*x))) = (1+t*x) * (x / (1+t*x)) by ring,
+    mul_div_cancel₀ _ hn]
 
 theorem Massive.ratio_operator :
     D.R ht = cfc (ratio t) D.base := by
@@ -70,6 +70,8 @@ theorem Massive.ratio_operator :
     exact DFunLike.congr_fun (D.ratio_equation ht) f
   have hk : D.base (f-(t:ℂ) • A f) = A f := by
     rw [map_sub,map_smul,←he,add_sub_cancel_right]
-  exact hk ▸ D.at_base (f-(t:ℂ) • A f)
+  have hx := D.at_base (f-(t:ℂ) • A f)
+  rw [hk] at hx
+  exact hx
 
 end UV.MassShell

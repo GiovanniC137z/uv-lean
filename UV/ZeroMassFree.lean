@@ -25,15 +25,19 @@ theorem mult_onto (μ : Measure Ω) {d : Ω → ℝ} (hd : Measurable d)
     (hp : 0<gap) (hl : ∀ k,gap ≤ d k)
     (t : ℝ) (ht : 0 ≤ t) (f : State μ) :
     ∃ x,multiplication μ d x (f-(t:ℂ) • x) := by
-  let r := fun k => (((d k+t:ℝ)⁻¹):ℂ)
-  have hr : MemLp r ⊤ μ := by
-    apply MemLp.of_bound ((hd.add_const t).inv.ofReal.aestronglyMeasurable) gap⁻¹
+  let r := fun k => Complex.ofReal ((d k+t)⁻¹)
+  have hr : Measurable r := Complex.continuous_ofReal.measurable.comp (hd.add_const t).inv
+  have hx : MemLp (fun k => r k * f k) 2 μ := by
+    refine (Lp.memLp f).of_le_mul (hr.aestronglyMeasurable.mul (Lp.memLp f).1)
+      (c:=gap⁻¹) ?_
     apply ae_of_all
     intro k
-    have h := (hl k).trans (le_add_of_nonneg_right ht)
-    rw [Complex.norm_real,Real.norm_of_nonneg (inv_nonneg.mpr (hp.le.trans h))]
-    exact inv_anti₀ hp h
-  have hx : MemLp (fun k => r k * f k) 2 μ := (Lp.memLp f).mul' hr
+    have hu := (hl k).trans (le_add_of_nonneg_right ht)
+    rw [norm_mul]
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+    dsimp only [r]
+    rw [Complex.norm_real,Real.norm_of_nonneg (inv_nonneg.mpr (hp.le.trans hu))]
+    exact inv_anti₀ hp hu
   let x := hx.toLp _
   refine ⟨x,?_⟩
   unfold multiplication
@@ -52,18 +56,23 @@ theorem mult_lower {μ : Measure Ω} {d : Ω → ℝ} (hl : ∀ k,gap≤d k)
     gap*‖x‖^2 ≤ (⟪y,x⟫_ℂ).re := by
   have h₁ := L2.integrable_inner (𝕜:=ℂ) x x
   have h₂ := L2.integrable_inner (𝕜:=ℂ) y x
+  change gap*‖x‖^2 ≤ RCLike.re ⟪y,x⟫_ℂ
   rw [norm_sq_eq_re_inner (𝕜:=ℂ),L2.inner_def,L2.inner_def,
     ←integral_re h₁,←integral_re h₂,←integral_const_mul]
   apply integral_mono_ae (h₁.re.const_mul gap) h₂.re
   filter_upwards [h] with k hk
+  change gap * (⟪x k,x k⟫_ℂ).re ≤ (⟪y k,x k⟫_ℂ).re
   rw [hk,←smul_eq_mul,inner_smul_left,Complex.conj_ofReal,Complex.re_ofReal_mul]
-  exact mul_le_mul_of_nonneg_right (hl k) (by rw [←norm_sq_eq_re_inner]; positivity)
+  exact mul_le_mul_of_nonneg_right (hl k) (by rw [inner_self_eq_norm_sq_to_K,←Complex.ofReal_pow,Complex.ofReal_re]; positivity)
 
 def free (μ : Measure Ω) {d : Ω → ℝ} (hd : Measurable d)
     (hp : 0<gap) (hl : ∀ k,gap ≤ d k) : Massive (State μ) gap where
   pos := hp
   graph := multiplication μ d
-  single := fun h k => Lp.ext (h.trans k.symm)
+  single := by
+    intro x y z h k
+    apply Lp.ext
+    filter_upwards [h,k] with i hi ki using hi.trans ki.symm
   add := by
     intro x y u v h k
     unfold multiplication
