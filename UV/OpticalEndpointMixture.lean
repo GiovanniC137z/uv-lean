@@ -48,7 +48,7 @@ theorem combine {l k : List (Fin n)} (hj : (l++k).Nodup)
   let f (i : Fin n) := if i∈l then d i else e i
   have a (i) (hi : i∈l) : f i=d i := if_pos hi
   have b (i) (hi : i∈k) : f i=e i :=
-    if_neg fun g=>(List.nodup_append.mp hj).2.2 g hi
+    if_neg fun g=>(List.nodup_append.mp hj).2.2 i g i hi rfl
   refine ⟨f,?_,fun z=>?_⟩
   · intro i h
     rcases List.mem_append.mp h with p|p
@@ -90,8 +90,9 @@ theorem certified.pair (a : A.certified μ R l K) (b : B.certified μ R k H) (h 
 
 theorem certified.finish [SigmaFinite μ] (a : A.certified μ R l K) (h : exactList l) :
     (∫⁻ z,A.eval z ∂tuples μ n)≤K*R^n := by
-  unfold eval
+  change (∫⁻ z,∫⁻ x,Function.uncurry A.u (x,z) ∂A.ρ ∂tuples μ n)≤K*R^n
   rw [←lintegral_prod_symm' _ A.um,lintegral_prod_of_measurable _ A.um]
+  dsimp only [Function.uncurry]
   refine le_trans ?_ (mul_le_mul' a.1 (le_refl (R^n)))
   rw [←lintegral_mul_const _ A.wm]
   apply lintegral_mono_ae

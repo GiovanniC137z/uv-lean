@@ -13,7 +13,7 @@ set_option maxHeartbeats 1600000
 
 namespace Product
 
-variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y] {n : ℕ}
+variable {X : Type} {n : ℕ}
 
 theorem pair_payment {u v a b c d : ℝ≥0∞} (h : u^2≤a*b) (k : v^2≤c*d) :
     u*v≤a*d+b*c := by
@@ -21,7 +21,7 @@ theorem pair_payment {u v a b c d : ℝ≥0∞} (h : u^2≤a*b) (k : v^2≤c*d) 
   rw [mul_pow]
   exact (mul_le_mul' h k).trans_eq (by ac_rfl)
 
-theorem integrated_pair (μ : Measure X) [SFinite μ] {u a b : X→ℝ≥0∞}
+theorem integrated_pair [MeasurableSpace X] (μ : Measure X) [SFinite μ] {u a b : X→ℝ≥0∞}
     (m : Measurable u) (p : Measurable a) (q : Measurable b) (h : ∀ x,u x^2≤a x*b x) :
     (∫⁻ x,u x ∂μ)^2 ≤ 2*((∫⁻ x,a x ∂μ)*(∫⁻ x,b x ∂μ)) := by
   rw [sq,←lintegral_prod_mul m.aemeasurable m.aemeasurable]
@@ -29,7 +29,8 @@ theorem integrated_pair (μ : Measure X) [SFinite μ] {u a b : X→ℝ≥0∞}
     _ ≤ ∫⁻ z,a z.1*b z.2+b z.1*a z.2 ∂μ.prod μ :=
       lintegral_mono fun z=>pair_payment (h z.1) (h z.2)
     _ = _ := by
-      rw [lintegral_add_left ((p.comp measurable_fst).mul (q.comp measurable_snd)),
+      have e : Measurable (fun z : X×X=>a z.1*b z.2) := (p.comp measurable_fst).mul (q.comp measurable_snd)
+      rw [lintegral_add_left e,
         lintegral_prod_mul p.aemeasurable q.aemeasurable,
         lintegral_prod_mul q.aemeasurable p.aemeasurable,two_mul,mul_comm (∫⁻ x,b x ∂μ)]
 
