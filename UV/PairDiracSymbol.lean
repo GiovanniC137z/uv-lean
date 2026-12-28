@@ -77,14 +77,20 @@ theorem kernel_shift (z : Line) (p q : Momentum) :
 
 theorem kernel_cont (s : Bool) : Continuous (fun a : ℝ × Momentum => kernel (a.1,s) a.2) := by
   have hd : Continuous (fun a : ℝ × Momentum => denom (a.1,s) a.2) := by
-    simp only [denom,param,rim,point]
-    fun_prop
+    cases s <;> simp [denom,param,rim,point] <;> fun_prop
   have hn : Continuous (fun a : ℝ × Momentum => numerator (a.1,s) a.2) := by
-    simp only [numerator,param,rim,point]
-    exact Continuous.add (by fun_prop) (slash_cont.comp continuous_snd)
+    have hm : Continuous (fun a : ℝ × Momentum => param (a.1,s)) := by
+      cases s <;> simp [param,rim,point] <;> fun_prop
+    exact (hm.smul continuous_const).add (slash_cont.comp continuous_snd)
   exact (hd.inv₀ (fun _ => denom_ne _ _)).smul hn
 
 theorem kernel_at (z : Line) : Continuous (kernel z) :=
-  (kernel_cont z.2).comp (show Continuous (fun k : Momentum => (z.1,k)) by fun_prop)
+  by
+    have h := (kernel_cont z.2).comp (show Continuous (fun k : Momentum => (z.1,k)) by fun_prop)
+    simpa only [Function.comp_def] using h
+
+theorem real_spin (r : ℝ) (A : Spin) : (r:ℂ) • A=r • A := by
+  ext i j
+  simp [Complex.real_smul]
 
 end UV.PairPlane.Diagonal
