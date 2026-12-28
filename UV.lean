@@ -3005,3 +3005,7 @@ import UV.ZeroCollarAngular
 import UV.ZeroCollarShift
 import UV.ZeroCollarUniform
 import UV.ZeroCollarVanishing
+import UV.ZeroCollarFamily
+import UV.ZeroCollarSimple
+import UV.ZeroCollarComparison
+import UV.ZeroCollarTheta

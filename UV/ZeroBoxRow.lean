@@ -7,7 +7,7 @@ open MeasureTheory Filter Set UV.SectorPlane UV.CommonSink
 open scoped Topology
 namespace UV.BoxLimit
 
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 6000000
 
 local notation "V" => OSFourSpace
 

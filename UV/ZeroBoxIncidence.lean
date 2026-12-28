@@ -47,8 +47,10 @@ theorem price_all (q : E → V) (t : T → V) :
       (momenta q t (Sum.inl j))) =
       soft (L j.1) (G.openEnd (corner G j)) (q j.1) j.2 := by
     rw [Finset.prod_eq_single (corner G j)]
-    · simp only [chargeRole,if_pos rfl,momenta]
-      split <;> simp only [price_reverse,role_eq]
+    · rw [chargeRole,if_pos rfl,momenta,← role_eq]
+      split
+      · exact price_reverse _ _
+      · rfl
     · intro c _ hn
       simp [chargeRole,Ne.symm hn,Role.price]
     · simp
@@ -56,7 +58,7 @@ theorem price_all (q : E → V) (t : T → V) :
     (fun j _ => he j),Fintype.prod_prod_type]
   apply Finset.prod_congr rfl
   intro i _
-  simp [Fintype.prod_bool,corner,mul_comm]
+  simp [corner,mul_comm]
 
 variable {Z : Type*} [TopologicalSpace Z] {q : Z → E → V} {t : Z → T → V}
 
