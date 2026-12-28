@@ -23,6 +23,9 @@ def heat (r : ℝ) (x : Spatial) := exp (-(M.κ/2*M.pulse r^2)*‖x‖^2)
 def envelope (r : ℝ) (x : Spatial) := M.loss r*M.heat r x
 def symbol (r : ℝ) (x : Spatial) := M.g * ‖x‖^M.E.b * exp (-(M.κ*M.pulse r^2)*‖x‖^2)
 
+theorem pulse_cont : Continuous M.pulse :=
+  continuous_abs.rpow_const (p:=M.E.α/2) fun _ => Or.inr (half_pos M.E.ha).le
+
 theorem cost_one {r : ℝ} (h : 0<r) : 1≤M.E.cost.V r := by
   rw [M.E.formula h]
   exact ((le_add_of_nonneg_right (rpow_nonneg h.le _)).trans
