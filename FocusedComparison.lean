@@ -5398,6 +5398,7 @@ theorem green_norm : ‖smearing hk f‖^2 = quadratic κ f := by
   apply integral_congr_ae
   apply ae_of_all
   intro t
+  dsimp only
   rw [real_inner_comm,smearing_inner hk hf]
   simp only [green,maxwellKernel]
 
@@ -5605,7 +5606,7 @@ theorem tested_field :
   have hi (i : s) (d : Ray) := component_int (freq_pos hr i)
     (hf.integrable i d) (signal Y i (ray d))
   unfold pairingField
-  simp_rw [spatial_read hc]
+  simp_rw [spatial_read hc,response]
   rw [integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun d _ => hi i d),test_board]
   apply Finset.sum_congr rfl
   intro i _
@@ -5625,6 +5626,7 @@ theorem panel_identification (j : ℕ) :
   apply (partial_ae canonical _ (trunc j)).trans
   apply ae_of_all
   intro x
+  dsimp only
   rw [tested_field hr _ hc hf,cylinder,trunc,window,Finset.sum_map]
   exact Finset.sum_congr rfl fun _ _ => mul_comm ..
 
@@ -5818,6 +5820,84 @@ end UV.SlabPhoton.Vacuum
 
 end
 
+/-! Finite collections of arbitrarily long polygons and their signed linear combinations. Group the time-oriented scalar charges before squaring, so that the Coulomb factor includes interactions between different legs and different words. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+abbrev Packet := Σ k : ℕ,Path k
+
+variable {I : Type} [Fintype I] (b : I → ℝ) (P : I → Packet)
+    {R a : ℝ} (hr : 0<R) (ha : 0<a)
+
+def collective (hr : 0<R) (a : ℝ) (b : I → ℝ) (P : I → Packet) (i : Key) :=
+  ∑ l,b l * feature hr a (P l).2 i
+def temporal (u : Sample) (i : Key) := if i.2.1.2=none then u i else 0
+def spatial (u : Sample) (i : Key) := if i.2.1.2=none then 0 else u i
+
+theorem split_probe (u : Sample) : spatial u + temporal u=u := by
+  funext i; simp only [Pi.add_apply,spatial,temporal];split <;> simp
+
+theorem split_square (u : Sample) (i : Key) :
+    spatial u i^2+temporal u i^2=u i^2 := by
+  unfold spatial temporal;split <;> simp
+
+theorem split_sum {u : Sample} (h : Summable fun i => u i ^ 2) :
+    Summable (fun i => spatial u i ^2) ∧ Summable (fun i => temporal u i^2) := by
+  constructor
+  · exact Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun i =>
+      (le_add_of_nonneg_right (sq_nonneg _)).trans_eq (split_square u i)) h
+  exact Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun i =>
+    (le_add_of_nonneg_left (sq_nonneg _)).trans_eq (split_square u i)) h
+
+include ha in
+theorem collective_sum : Summable (fun i => collective hr a b P i ^ 2) := by
+  have hs (l) : Summable (fun i => (b l * feature hr a (P l).2 i)^2) := by
+    simp_rw [mul_pow]
+    exact (feature_sum hr ha _).mul_left _
+  have hh : Summable (fun i => ∑ l,(b l * feature hr a (P l).2 i)^2) :=
+    summable_sum fun l _ => hs l
+  exact Summable.of_nonneg_of_le (fun _ => sq_nonneg _)
+    (fun i => sum_square (fun l => b l * feature hr a (P l).2 i)) (hh.mul_left _)
+
+def instant (R a : ℝ) (p : Packet) (k : Mode) (r : Bool) :=
+  ∑ j, (unitMass R * gain R a k * part r (harmonic R k (p.2.2 j).2)) •
+    gate (p.2.2 j).1 (p.2.2 (finRotate _ j)).1
+def chargeDensity (R a : ℝ) (b : I → ℝ) (P : I → Packet) (k : Mode) (r : Bool) :=
+  ∑ l, b l • instant R a (P l) k r
+
+theorem vertical_factor (R a : ℝ) (x y : Step) (k : Mode) (r : Bool) :
+    verticalSource R a x y k r =
+      (freq R k)⁻¹ • ((unitMass R * gain R a k * part r (harmonic R k x.2)) • gate x.1 y.1) := by
+  rw [verticalSource,mul_comm (harmonic ..),←Complex.real_smul,map_smul,smul_eq_mul,smul_smul]
+  rw [div_eq_mul_inv]
+  congr 1
+  ring
+
+theorem instant_row (a : ℝ) (p : Packet) (k : Mode) (r : Bool) (j : Tone) :
+    feature hr a p.2 (k,scalar r,j) = (freq R k)⁻¹ * ⟪clockBasis j,instant R a p k r⟫ := by
+  simp only [feature,row,linkSource,scalar,vertical_factor,real_inner_smul_right,instant,inner_sum,
+    Finset.mul_sum]
+
+theorem density_row (a : ℝ) (k : Mode) (r : Bool) (j : Tone) :
+    temporal (collective hr a b P) (k,scalar r,j) =
+      (freq R k)⁻¹ * ⟪clockBasis j,chargeDensity R a b P k r⟫ := by
+  change (∑ l, b l * feature hr a (P l).2 (k,scalar r,j)) = _
+  simp only [instant_row,chargeDensity,inner_sum,real_inner_smul_right,Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+end UV.SlabPhoton.Vacuum
+
+end
+
 /-! Characteristic function of a real white-noise probe. The scalar Gaussian contributes its full quadratic form even for signed sums of inserts on overlapping time intervals. -/
 
 noncomputable section
@@ -5841,7 +5921,7 @@ theorem white_slot (t : ℝ) : (∫ x,character (t*x) ∂gaussianReal 0 1) =
   simp only [character,Complex.ofReal_mul,←charFun_apply_real]
   rw [charFun_gaussianReal]
   congr 1
-  simp
+  simp [neg_div]
 
 theorem white_vector [Fintype I] (u : I → ℝ) (q : ℝ) :
     (∫ x,character (q*pairing u x) ∂iid I) =
@@ -5856,8 +5936,8 @@ theorem white_vector [Fintype I] (u : I → ℝ) (q : ℝ) :
   rw [←Complex.exp_sum]
   congr 1
   simp only [power,Complex.ofReal_div,Complex.ofReal_neg,Complex.ofReal_mul,Complex.ofReal_ofNat,
-    Complex.ofReal_sum,Complex.ofReal_pow,mul_pow,Finset.sum_div,Finset.sum_neg_distrib,
-    ←Finset.mul_sum]
+    Complex.ofReal_sum,Complex.ofReal_pow,mul_pow]
+  rw [←Finset.sum_div,Finset.sum_neg_distrib,←Finset.mul_sum]
 
 theorem white_cylinder (s : Finset I) (u : I → ℝ) (q : ℝ) :
     (∫ x,character (q*cylinder s u x) ∂white I) =
@@ -5894,6 +5974,238 @@ theorem white_character [Countable I] (u : I → ℝ) (hu : Summable fun i => u 
   simp_rw [he] at ha
   have hc : Continuous (fun t : ℝ => Complex.exp ((-(q^2*t)/2:ℝ):ℂ)) := by fun_prop
   exact tendsto_nhds_unique ha ((hc.tendsto _).comp (hu.hasSum.comp hs))
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The instantaneous Coulomb action. Its time integral is the squared L² norm of the combined signed density. The zero-mean Gauss inverse acts only on nonzero spatial modes. Splitting into scalar and transverse coordinates gives the exact Gaussian factorization. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {I : Type} [Fintype I] (b : I → ℝ) (P : I → Packet)
+    {R a : ℝ} (hr : 0<R) (ha : 0<a)
+
+def gaussForm (R a : ℝ) (b : I → ℝ) (P : I → Packet) (k : Mode) :=
+  (∑ r, ‖chargeDensity R a b P k r‖^2) / freq R k ^2
+def gaussAction (R a : ℝ) (b : I → ℝ) (P : I → Packet) := ∑' k,gaussForm R a b P k
+
+theorem gauss_mode (a : ℝ) (k : Mode) (r : Bool) :
+    (∑' j : Tone,temporal (collective hr a b P) (k,scalar r,j)^2) =
+      ‖chargeDensity R a b P k r‖^2 / freq R k ^2 := by
+  simp only [density_row,mul_pow,tsum_mul_left,(clock_sum (chargeDensity R a b P k r)).tsum_eq,
+    inv_pow,div_eq_mul_inv]
+  exact mul_comm ..
+
+include ha
+theorem gauss_value : HasSum (gaussForm R a b P)
+    (∑' i,temporal (collective hr a b P) i ^2) := by
+  let u := temporal (collective hr a b P)
+  have hu : Summable (fun i => u i ^2) := (split_sum (collective_sum b P hr ha)).2
+  have he (k : Mode) : (∑' i : Port × Tone,u (k,i)^2)=gaussForm R a b P k := by
+    rw [(hu.prod_factor k).tsum_prod,tsum_fintype,port_sum,gaussForm,Finset.sum_div]
+    have hv (d : Ray) (j : Tone) : u (k,ray d,j)=0 := by simp [u,temporal,ray]
+    simp only [hv,zero_pow (by decide : 2≠0),tsum_zero,Finset.sum_const_zero,add_zero]
+    exact Finset.sum_congr rfl fun r _ => gauss_mode b P hr a k r
+  rw [hu.tsum_prod]
+  exact hu.prod.hasSum.congr_fun fun k => (he k).symm
+
+theorem scalar_gaussian (q : ℝ) :
+    (∫ x,character (q*isonormal canonical (temporal (collective hr a b P)) x) ∂white Key) =
+      (exp (-(q^2*gaussAction R a b P)/2):ℂ) := by
+  have hu := (split_sum (collective_sum b P hr ha)).2
+  rw [Complex.ofReal_exp,gaussAction,(gauss_value b P hr ha).tsum_eq]
+  exact white_character _ hu q
+
+theorem factor (q : ℝ) :
+    let u := collective hr a b P
+    (∫ x,character (q*isonormal canonical u x) ∂white Key) =
+      (exp (-(q^2*gaussAction R a b P)/2):ℂ) *
+        (∫ x,character (q*isonormal canonical (spatial u) x) ∂white Key) := by
+  intro u
+  have hu : Summable (fun i => u i ^2) := collective_sum b P hr ha
+  have h := split_sum hu
+  have he : (∑' i,u i ^2)=(∑' i,spatial u i ^2)+gaussAction R a b P := by
+    rw [gaussAction,(gauss_value b P hr ha).tsum_eq,←h.1.tsum_add h.2]
+    exact tsum_congr fun i => (split_square u i).symm
+  exact (white_character u hu q).trans (by
+    rw [show (∫ x,character (q*isonormal canonical (spatial u) x) ∂white Key) = _
+      from white_character _ h.1 q,Complex.ofReal_exp,←Complex.exp_add,he]
+    congr 1
+    push_cast
+    ring)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The characteristic functional is taken on the very same jointly measurable line values used in the full logarithm. A finite product of phases admits one scalar factor with all diagonal and off-diagonal contributions. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {I : Type} [Fintype I] (b : I → ℝ) (P : I → Packet)
+    {R a : ℝ} (hr : 0<R) (ha : 0<a)
+
+theorem weighted_ae (B : I → Lp ℝ 2 (white Key)) (f : I → Sample → ℝ)
+    (h : ∀ i,(B i : Sample → ℝ) =ᵐ[white Key] f i) (s : Finset I) :
+    (⇑(∑ l∈s,b l • B l)) =ᵐ[white Key] fun x => ∑ l∈s,b l * f l x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using (Lp.coeFn_zero ℝ 2 (white Key))
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi]
+    filter_upwards [Lp.coeFn_add (b i • B i) (∑ l∈s,b l • B l),Lp.coeFn_smul (b i) (B i),
+      h i,ih] with x h₁ h₂ h₃ h₄
+    rw [h₁,Pi.add_apply,h₂,Pi.smul_apply,smul_eq_mul,h₃,h₄,Finset.sum_insert hi]
+
+theorem finite_sum_current (a : ℝ) (n : ℕ) :
+    (∑ i∈trunc n,summand canonical (collective hr a b P) i) =
+      ∑ l,b l • finiteCurrent hr a n (P l).2 := by
+  apply Lp.ext
+  apply (partial_ae canonical _ _).trans
+  refine EventuallyEq.trans ?_ (weighted_ae b _ (fun l x => truncated hr a n ((P l).2,x))
+    (fun l => finite_ae hr a n (P l).2) Finset.univ).symm
+  apply ae_of_all
+  intro x
+  simp only [cylinder,truncated,collective,id_eq,Finset.sum_mul,Finset.mul_sum,mul_assoc]
+  exact Finset.sum_comm
+
+include ha
+theorem assemble_current :
+    isonormal canonical (collective hr a b P) = ∑ l,b l • fullCurrent hr a (P l).2 := by
+  have h := (summand_summable canonical _ (collective_sum b P hr ha)).hasSum.comp trunc_limit
+  have hu : Tendsto (fun n => ∑ l,b l • finiteCurrent hr a n (P l).2) atTop
+      (𝓝 (∑ l,b l • fullCurrent hr a (P l).2)) :=
+    tendsto_finset_sum _ fun l _ => (current_limit hr ha (P l).2).const_smul (b l)
+  exact tendsto_nhds_unique h (hu.congr (fun n => (finite_sum_current b P hr a n).symm))
+
+theorem integrated_phases (q : ℝ) :
+    (∫ x,∏ l,character (q*b l*actual hr ha (P l).1 ((P l).2,x)) ∂white Key) =
+      (exp (-(q^2*gaussAction R a b P)/2):ℂ) *
+        (∫ x,character (q*isonormal canonical (spatial (collective hr a b P)) x) ∂white Key) := by
+  apply Eq.trans _ (factor b P hr ha q)
+  rw [assemble_current b P hr ha]
+  apply integral_congr_ae
+  filter_upwards [weighted_ae b _ (fun l x => actual hr ha (P l).1 ((P l).2,x))
+    (fun l => exact_ae hr ha (P l).2) Finset.univ] with x hx
+  rw [hx]
+  unfold character
+  rw [←Complex.exp_sum,Finset.mul_sum,Complex.ofReal_sum,Finset.sum_mul]
+  exact congrArg Complex.exp (Finset.sum_congr rfl fun _ _ => by rw [mul_assoc])
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Common-sample identification with the actual finite-slab vacuum. For each coupling the same sequence realizes the unexpanded matter weight almost surely for every choice of slot basis. The probes themselves have no harmonic attenuation. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {m σ g R a : ℝ} (hr : 0<R) (ha : 0<a) (hs : 0<σ)
+    (hg : 2*|g|<m) (hR : 1≤R) (L q : ℝ)
+
+def vacuumDet {J : Type*} [DecidableEq J] (R L : ℝ) (b : HilbertBasis J ℂ (Lp ℂ 2 (slab L R)))
+    (B : Background R) (hm : 0≤m) (q g : ℝ) (hs : 0<σ) (hp : 0<side R) :=
+  let U := twoBandSlabOperator true L B.cf B.cs hm q g hs hp hp hp
+  let V := twoBandSlabOperator false L B.cf B.cs hm q g hs hp hp hp
+  schurNuclearDet (fun i => V.adjoint (b i)) (fun i => U (b i))
+
+include hs hg hR
+theorem determinant_limit :
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
+    ∃ u : ℕ → ℕ,Tendsto u atTop atTop ∧
+      ∀ᵐ x ∂white Key, ∀ {J : Type} [DecidableEq J] (b : HilbertBasis J ℂ (Lp ℂ 2 (slab L R))),
+      Tendsto (fun i => vacuumDet R L b (fields hr a (cut (panels (u i)) x)) hm q g hs
+        (side_pos hr)) atTop (𝓝 (matter hr ha m σ g L q x:ℂ)) := by
+  intro hm
+  obtain ⟨u,hu,he⟩ := weight_limit_ae hr ha hs hg hR L q
+  refine ⟨u,hu,he.mono fun x hx => ?_⟩
+  intro J _ b
+  have hv (i) : vacuumDet R L b (fields hr a (cut (panels (u i)) x)) hm q g hs (side_pos hr) =
+      (weightProj hr m σ g a L q (u i) x:ℂ) := determinant hs hg hR L q _ b
+  simp_rw [hv]
+  exact (Complex.continuous_ofReal.tendsto _).comp hx
+
+theorem panel_covariance {F : FieldTest} (hc : ∀ t,Continuous (F t))
+    (hf : Admissible R (spectrum R F)) :
+    Tendsto (fun j => variance (white Key) (matter hr ha m σ g L q)
+      (fun x => pairingField hr (cut (panels j) x) F)) atTop
+        (𝓝 (connected hr ha m σ g L q F)) := by
+  have h := variance_cont (matter_meas hr ha hs hg hR L q).aestronglyMeasurable
+    (ae_of_all _ (dominated hr ha hs hg hR L q))
+  exact ((h.tendsto _).comp (tested_limit hr hf)).congr
+    (fun j => variance_ae _ (panel_identification hr hc hf j))
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The empty harmonic mode carries no total scalar charge on any carrier slice. The signed interval sum vanishes in L² without balancing distinct spatial profiles. The nonzero modes retain every self and cross term. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+theorem neutral_packet (p : Packet) :
+    (∑ j,gate (p.2.2 j).1 (p.2.2 (finRotate _ j)).1)=0 := by
+  let x := fun j => (p.2.2 j).1
+  let G := ∑ j,gate (x j) (x (finRotate _ j))
+  have h (i : Tone) : ⟪clockBasis i,G⟫=0 := by
+    let f := fun j => ∫ t in (0:ℝ)..x j,sound i t
+    have he (j) : ⟪clockBasis i,gate (x j) (x (finRotate _ j))⟫ = f (finRotate _ j)-f j :=
+      (gate_sound _ _ _).trans (primitive_move _ _ (sound_cont i))
+    simp only [G,inner_sum,he,Finset.sum_sub_distrib]
+    rw [Equiv.sum_comp (finRotate _) f,sub_self]
+  have hg := (clock_sum G).tsum_eq
+  simp only [h,zero_pow (by decide : 2≠0),tsum_zero] at hg
+  exact norm_eq_zero.mp (sq_eq_zero_iff.mp hg.symm)
+
+theorem self_cross {I : Type} [Fintype I] (b : I → ℝ) (P : I → Packet)
+    (R a : ℝ) (k : Mode) (r : Bool) :
+    ‖chargeDensity R a b P k r‖^2=
+      ∑ i,∑ j,b i*b j*⟪instant R a (P i) k r,instant R a (P j) k r⟫ := by
+  rw [←real_inner_self_eq_norm_sq,chargeDensity,sum_inner]
+  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,mul_assoc]
+
+theorem overlap (t u v w : ℝ) (h₁ : t≤u) (h₂ : v≤w) :
+    ⟪gate t u,gate v w⟫=volume.real (Ioc t u ∩ Ioc v w) := by
+  rw [gate,gate,if_pos h₁,if_pos h₂,strip,strip,
+    L2.real_inner_indicatorConstLp_one_indicatorConstLp_one
+      measurableSet_Ioc measurableSet_Ioc measure_Ioc_lt_top.ne measure_Ioc_lt_top.ne]
 
 end UV.SlabPhoton.Vacuum
 

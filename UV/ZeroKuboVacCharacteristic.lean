@@ -25,7 +25,7 @@ theorem white_slot (t : ℝ) : (∫ x,character (t*x) ∂gaussianReal 0 1) =
   simp only [character,Complex.ofReal_mul,←charFun_apply_real]
   rw [charFun_gaussianReal]
   congr 1
-  simp
+  simp [neg_div]
 
 theorem white_vector [Fintype I] (u : I → ℝ) (q : ℝ) :
     (∫ x,character (q*pairing u x) ∂iid I) =
@@ -40,8 +40,8 @@ theorem white_vector [Fintype I] (u : I → ℝ) (q : ℝ) :
   rw [←Complex.exp_sum]
   congr 1
   simp only [power,Complex.ofReal_div,Complex.ofReal_neg,Complex.ofReal_mul,Complex.ofReal_ofNat,
-    Complex.ofReal_sum,Complex.ofReal_pow,mul_pow,Finset.sum_div,Finset.sum_neg_distrib,
-    ←Finset.mul_sum]
+    Complex.ofReal_sum,Complex.ofReal_pow,mul_pow]
+  rw [←Finset.sum_div,Finset.sum_neg_distrib,←Finset.mul_sum]
 
 theorem white_cylinder (s : Finset I) (u : I → ℝ) (q : ℝ) :
     (∫ x,character (q*cylinder s u x) ∂white I) =

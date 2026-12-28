@@ -47,7 +47,7 @@ theorem tested_field :
   have hi (i : s) (d : Ray) := component_int (freq_pos hr i)
     (hf.integrable i d) (signal Y i (ray d))
   unfold pairingField
-  simp_rw [spatial_read hc]
+  simp_rw [spatial_read hc,response]
   rw [integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun d _ => hi i d),test_board]
   apply Finset.sum_congr rfl
   intro i _
@@ -67,6 +67,7 @@ theorem panel_identification (j : ℕ) :
   apply (partial_ae canonical _ (trunc j)).trans
   apply ae_of_all
   intro x
+  dsimp only
   rw [tested_field hr _ hc hf,cylinder,trunc,window,Finset.sum_map]
   exact Finset.sum_congr rfl fun _ _ => mul_comm ..
 

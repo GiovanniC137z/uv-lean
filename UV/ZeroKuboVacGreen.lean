@@ -48,6 +48,7 @@ theorem green_norm : ‖smearing hk f‖^2 = quadratic κ f := by
   apply integral_congr_ae
   apply ae_of_all
   intro t
+  dsimp only
   rw [real_inner_comm,smearing_inner hk hf]
   simp only [green,maxwellKernel]
 
