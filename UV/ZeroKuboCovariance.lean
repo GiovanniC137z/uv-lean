@@ -33,7 +33,7 @@ theorem projected_moment (j : ℕ) :
   congr 1
   apply integral_congr_ae
   refine ae_of_all _ fun x => ?_
-  simp only [f,moment,inserted,tilt,exponent,zero_mul,add_zero,mul_assoc,← Real.exp_add,
+  simp only [f,inserted,tilt,exponent,zero_mul,add_zero,mul_assoc,← Real.exp_add,
     sub_eq_add_neg,neg_div]
 
 theorem projected_variance :

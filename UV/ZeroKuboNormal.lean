@@ -57,6 +57,7 @@ theorem normal_integral (g : Cube n → ℝ) :
     (ae_of_all _ fun _ => ENNReal.ofReal_lt_top),←integral_const_mul]
   apply integral_congr_ae
   refine ae_of_all _ (fun x => ?_)
+  dsimp only
   rw [ENNReal.toReal_ofReal (mul_nonneg (amplitude_pos n).le (Real.exp_pos _).le),smul_eq_mul]
   ring
 

@@ -9,6 +9,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.ProductMeasure
+import Mathlib.MeasureTheory.Function.L2Space
 
 /-! A direct one-dimensional transport proof for the comparison of
 Gaussian projections. Use strictly positive continuous densities,
@@ -842,6 +843,7 @@ theorem normal_integral (g : Cube n → ℝ) :
     (ae_of_all _ fun _ => ENNReal.ofReal_lt_top),←integral_const_mul]
   apply integral_congr_ae
   refine ae_of_all _ (fun x => ?_)
+  dsimp only
   rw [ENNReal.toReal_ofReal (mul_nonneg (amplitude_pos n).le (Real.exp_pos _).le),smul_eq_mul]
   ring
 
@@ -882,7 +884,7 @@ theorem projected_moment (j : ℕ) :
   congr 1
   apply integral_congr_ae
   refine ae_of_all _ fun x => ?_
-  simp only [f,moment,inserted,tilt,exponent,zero_mul,add_zero,mul_assoc,← Real.exp_add,
+  simp only [f,inserted,tilt,exponent,zero_mul,add_zero,mul_assoc,← Real.exp_add,
     sub_eq_add_neg,neg_div]
 
 theorem projected_variance :
@@ -896,6 +898,366 @@ theorem projected_comparison {δ : ℝ} (hc : Curvature V δ) (hδ : 0≤δ) :
     quad u/(1+δ)≤z ∧ (δ<1 → z≤quad u/(1-δ)) := by
   rw [projected_variance h hv]
   exact ⟨comparison_lower hv u hc hδ,comparison_upper hv u hc⟩
+
+end UV.SlabPhoton
+
+end
+
+/-! Pullback to an arbitrary finite set of independent modes. Coordinates with a vanishing projected interaction also stay in the probability measure. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open ProbabilityTheory
+variable {I : Type} {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+def white (I : Type) : Measure (I → ℝ) := Measure.infinitePi (fun _ : I => gaussianReal 0 1)
+
+instance (I : Type) : IsProbabilityMeasure (white I) := by unfold white; infer_instance
+
+def iid (I : Type) [Fintype I] : Measure (I → ℝ) := Measure.pi (fun _ : I => gaussianReal 0 1)
+
+theorem restriction (s : Finset I) : MeasurePreserving s.restrict (white I) (iid s) :=
+  ⟨Finset.measurable_restrict _,Measure.infinitePi_map_restrict _⟩
+
+variable [Fintype I]
+
+def relabel {J : Type} (e : I ≃ J) (x : I → ℝ) : J → ℝ := fun j => x (e.symm j)
+
+theorem relabel_preserving {J : Type} [Fintype J] (e : I ≃ J) :
+    MeasurePreserving (relabel e) (iid I) (iid J) := by
+  have h := measurePreserving_piCongrLeft (fun _ : J => gaussianReal 0 1) e
+  have he : relabel e = ⇑(MeasurableEquiv.piCongrLeft (fun _ : J => ℝ) e) := by
+    funext x j
+    obtain ⟨i,rfl⟩ := e.surjective j
+    simp [relabel,Equiv.piCongrLeft_apply_apply]
+  rw [he]
+  exact h
+
+def pairing (u x : I → ℝ) := ∑ i,u i*x i
+def power (u : I → ℝ) := ∑ i,u i^2
+
+def Between (δ M v : ℝ) := M/(1+δ)≤v ∧ (δ<1 → v≤M/(1-δ))
+
+theorem finite_comparison {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (iid I))
+    {V : (I → ℝ) → ℝ} (hc : Continuous V) (hb : ∃ C : ℝ,∀ x,V x≤C)
+    {δ : ℝ} (hd : 0≤δ)
+    (hv : ∀ x h, |V (x+h)+V (x-h)-2*V x|≤δ*power h) (u : I → ℝ) :
+    Between δ (power u) (variance μ (fun z => Real.exp (V (X z))) (fun z => pairing u (X z))) := by
+  let e := Fintype.equivFin I
+  let T := relabel e.symm
+  have ht : Continuous T := continuous_pi fun i => continuous_apply _
+  have he (x : I → ℝ) : T (relabel e x)=x := by ext i; simp [T,relabel]
+  have hr (x : Cube (Fintype.card I)) : power (T x)=quad x :=
+    e.sum_comp (fun i => x i ^ 2)
+  have h : BoundedLog (V ∘ T) :=
+    ⟨hc.comp ht,hb.imp fun _ h x => h (T x)⟩
+  have hq : Curvature (V ∘ T) δ := fun x y => by
+    rw [←hr]
+    exact hv (T x) (T y)
+  have ha := projected_comparison ((relabel_preserving e).comp hx) h (relabel e u) hq hd
+  have hu : quad (relabel e u)=power u := by rw [←hr,he]
+  have hp (x : I → ℝ) : probe (relabel e u) (relabel e x) = pairing u x :=
+    e.symm.sum_comp (fun i => u i*x i)
+  simpa only [Between,Function.comp_apply,he,hu,hp] using ha
+
+end UV.SlabPhoton
+
+end
+
+/-! Removing the projections for a fixed physical test. No assumption on the one-point function. The normalization and both moments are taken through the same limit. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {α : Type*} {l : Filter α} [l.IsCountablyGenerated] [l.NeBot]
+
+theorem between_limit {δ : ℝ} {M v : α → ℝ} {b c : ℝ}
+    (hb : Tendsto M l (𝓝 b)) (hc : Tendsto v l (𝓝 c))
+    (h : ∀ᶠ i in l,Between δ (M i) (v i)) : Between δ b c :=
+  ⟨le_of_tendsto_of_tendsto (hb.div_const _) hc (h.mono fun i hi => hi.1),
+    fun hd => le_of_tendsto_of_tendsto hc (hb.div_const _) (h.mono fun i hi => hi.2 hd)⟩
+
+theorem weight_limit {W : α → Ω → ℝ} {w Y : Ω → ℝ}
+    (hy : ∀ j : ℕ,j≤2 → Integrable (fun x => Y x^j) μ)
+    {C : ℝ} (hw : ∀ i,AEStronglyMeasurable (W i) μ)
+    (hb : ∀ i, ∀ᵐ x ∂μ, ‖W i x‖≤C) (hp : (∫ x,w x ∂μ)≠0)
+    (he : ∀ᵐ x ∂μ,Tendsto (fun i => W i x) l (𝓝 (w x))) :
+    Tendsto (fun i => variance μ (W i) Y) l (𝓝 (variance μ w Y)) := by
+  have h (j : ℕ) (hj : j≤2) :
+      Tendsto (fun i => testMoment μ (W i) Y j) l (𝓝 (testMoment μ w Y j)) := by
+    apply tendsto_integral_filter_of_dominated_convergence (fun x => ‖Y x ^ j‖*C)
+      (Eventually.of_forall fun i => (hy j hj).aestronglyMeasurable.mul (hw i))
+      _ ((hy j hj).norm.mul_const C)
+    · exact he.mono fun x hx => tendsto_const_nhds.mul hx
+    exact Eventually.of_forall fun i => (hb i).mono fun x hx =>
+      (norm_mul _ _).le.trans (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
+  have hz : testMoment μ w Y 0≠0 := by rwa [test_at_zero]
+  exact ((h 2 le_rfl).div (h 0 (by decide)) hz).sub
+    (((h 1 (by decide)).div (h 0 (by decide)) hz).pow 2)
+
+theorem normed_weight {w : Ω → ℝ} (hi : Integrable w μ) (hp : ∀ᵐ x ∂μ, 1 ≤ w x) :
+    (∫ x,w x ∂μ) ≠ 0 := by
+  have h := integral_mono_ae (integrable_const 1) hi hp
+  exact ne_of_gt ((show (0:ℝ)<∫ _ : Ω,(1:ℝ) ∂μ by simp).trans_le h)
+
+end UV.SlabPhoton
+
+end
+
+/-! A finite test of the untruncated Gaussian sample. Any injection of the observed real mode slots is allowed. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open ProbabilityTheory
+open scoped ENNReal
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {I J : Type}
+
+theorem coordinates [Fintype J] (e : J → I) (he : Function.Injective e) :
+    MeasurePreserving (fun x : I → ℝ => fun j => x (e j)) (white I) (iid J) := by
+  classical
+  let s := Finset.univ.image e
+  let f : J → s := fun j => ⟨e j,Finset.mem_image_of_mem e (Finset.mem_univ j)⟩
+  let b := Equiv.ofBijective f (show Function.Bijective f by
+    refine ⟨fun j k h => he (congrArg Subtype.val h),?_⟩
+    rintro ⟨i,hi⟩
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hi
+    exact ⟨j,rfl⟩)
+  exact (relabel_preserving b.symm).comp (restriction s)
+
+def cylinder (s : Finset I) (u : I → ℝ) (x : I → ℝ) := ∑ i∈s,u i*x i
+def cost (s : Finset I) (u : I → ℝ) := ∑ i∈s,u i^2
+
+theorem cylinder_restrict (s : Finset I) (u x : I → ℝ) :
+    cylinder s u x=pairing (s.restrict u) (s.restrict x) :=
+  (Finset.sum_attach s (fun i => u i*x i)).symm
+
+theorem power_restrict (s : Finset I) (u : I → ℝ) : power (s.restrict u)=cost s u :=
+  Finset.sum_attach s (fun i => u i^2)
+
+variable {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (white I))
+include hx
+theorem slot_lp (i : I) : MemLp (fun x => X x i) 2 μ := by
+  have hi : MeasurePreserving (fun x => X x i) μ (gaussianReal 0 1) :=
+    (measurePreserving_eval_infinitePi (μ:=fun _ : I => gaussianReal 0 1) i).comp hx
+  exact (memLp_id_gaussianReal' 2 (by norm_num)).comp_measurePreserving hi
+
+theorem cylinder_lp (s : Finset I) (u : I → ℝ) : MemLp (fun x => cylinder s u (X x)) 2 μ := by
+  unfold cylinder
+  exact memLp_finset_sum _ (fun i _ => (slot_lp hx i).const_mul _)
+
+theorem slot_mean (i : I) : (∫ x,X x i ∂μ)=0 := by
+  have hi : MeasurePreserving (fun x => X x i) μ (gaussianReal 0 1) :=
+    (measurePreserving_eval_infinitePi (μ:=fun _ : I => gaussianReal 0 1) i).comp hx
+  have h := integral_id_gaussianReal (μ:=0) (v:=1)
+  rw [←hi.map_eq,integral_map hi.measurable.aemeasurable measurable_id.aestronglyMeasurable] at h
+  exact h
+
+variable [IsProbabilityMeasure μ]
+
+theorem cylinder_centered (s : Finset I) (u : I → ℝ) : (∫ x,cylinder s u (X x) ∂μ)=0 := by
+  unfold cylinder
+  rw [integral_finset_sum _ (fun i _ => ((slot_lp hx i).integrable (by norm_num)).const_mul _)]
+  simp [integral_const_mul,slot_mean hx]
+
+theorem energy_cylinder (s : Finset I) (u : I → ℝ) :
+    (∫ x,cylinder s u (X x)^2 ∂μ) = cost s u := by
+  have hv := finite_comparison ((restriction s).comp hx) (V:=fun _ => 0)
+    continuous_const ⟨0,fun _ => le_rfl⟩ (le_refl 0)
+    (fun x h => by simp) (s.restrict u)
+  have he (x : Ω) : pairing (s.restrict u) (s.restrict (X x))=cylinder s u (X x) :=
+    (cylinder_restrict ..).symm
+  simp only [Function.comp_apply,he,Between,power_restrict,variance,testMoment,
+    Real.exp_zero,mul_one,pow_zero,pow_one,cylinder_centered hx,integral_const,
+    probReal_univ,one_smul,div_one,zero_pow (by decide : 2 ≠ 0),sub_zero,
+    add_zero] at hv
+  exact le_antisymm (hv.2 zero_lt_one) hv.1
+
+end UV.SlabPhoton
+
+end
+
+/-! The full isonormal linear probe. Square summability of the free covariance coefficients suffices for convergence in mean square. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {I : Type} {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (white I))
+  (u : I → ℝ)
+open scoped RealInnerProductSpace
+
+def summand (i : I) : Lp ℝ 2 μ :=
+  ((slot_lp hx i).const_mul (u i)).toLp (fun x => u i*X x i)
+
+def isonormal : Lp ℝ 2 μ := ∑' i,summand hx u i
+
+theorem partial_ae (s : Finset I) :
+    (⇑(∑ i∈s,summand hx u i)) =ᵐ[μ] fun x => cylinder s u (X x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa [cylinder] using (Lp.coeFn_zero ℝ 2 μ)
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi]
+    have he : (summand hx u i : Ω → ℝ) =ᵐ[μ] fun x => u i*X x i :=
+      MemLp.coeFn_toLp _
+    filter_upwards [Lp.coeFn_add (summand hx u i) (∑ j∈s,summand hx u j),he,ih] with x h₁ h₂ h₃
+    rw [h₁,Pi.add_apply,h₂,h₃,cylinder,cylinder,Finset.sum_insert hi]
+
+theorem partial_sq (s : Finset I) : ‖∑ i∈s,summand hx u i‖^2=cost s u := by
+  rw [←real_inner_self_eq_norm_sq,L2.inner_def,←energy_cylinder hx]
+  apply integral_congr_ae
+  filter_upwards [partial_ae hx u s] with x h
+  rw [h,Real.inner_apply,sq]
+
+theorem summand_summable (hu : Summable (fun i => u i^2)) : Summable (summand hx u) := by
+  rw [summable_iff_vanishing_norm]
+  intro ε he
+  obtain ⟨s,hs⟩ := summable_iff_vanishing_norm.mp hu (ε^2) (by positivity)
+  refine ⟨s,fun t ht => ?_⟩
+  have hh := (le_abs_self _).trans_lt (hs t ht)
+  exact lt_of_pow_lt_pow_left₀ 2 he.le ((partial_sq hx u t).trans_lt hh)
+
+theorem isonormal_sq (hu : Summable (fun i => u i^2)) :
+    ‖isonormal hx u‖^2 = ∑' i,u i^2 :=
+  tendsto_nhds_unique (((summand_summable hx u hu).hasSum.norm.pow 2).congr
+    (Eventually.of_forall (partial_sq hx u))) hu.hasSum
+
+end UV.SlabPhoton
+
+end
+
+/-! Continuity of the connected covariance in the free L² norm for bounded weights. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+open scoped RealInnerProductSpace
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {W : Ω → ℝ} {C : ℝ} (hw : AEStronglyMeasurable W μ)
+    (hb : ∀ᵐ x ∂μ, ‖W x‖≤C)
+
+theorem variance_ae (W : Ω → ℝ) {Y Z : Ω → ℝ} (h : Y=ᵐ[μ] Z) :
+    variance μ W Y=variance μ W Z := by
+  have he (j : ℕ) : testMoment μ W Y j=testMoment μ W Z j :=
+    integral_congr_ae (h.mono fun _ hh => by rw [hh])
+  simp only [variance,he]
+
+include hw hb
+theorem multiply_lp (Y : Lp ℝ 2 μ) : MemLp (fun x => W x*Y x) 2 μ := by
+  apply MemLp.of_le_mul (c:=C) (Lp.memLp Y) (hw.mul (Lp.aestronglyMeasurable _))
+  exact hb.mono fun x hx => (norm_mul ..).le.trans (mul_le_mul_of_nonneg_right hx (norm_nonneg _))
+
+def multiply (Y : Lp ℝ 2 μ) : Lp ℝ 2 μ :=
+  (multiply_lp hw hb Y).toLp (fun x => W x*Y x)
+
+theorem multiply_ae (Y : Lp ℝ 2 μ) :
+    (multiply hw hb Y : Ω → ℝ) =ᵐ[μ] (fun x => W x*Y x) :=
+  (multiply_lp hw hb Y).coeFn_toLp
+
+theorem multiply_cont : Continuous (multiply hw hb) := by
+  apply (lipschitzWith_of_dist_le_mul (K:=⟨max C 0,le_max_right _ _⟩) _).continuous
+  intro X Y
+  rw [dist_eq_norm,dist_eq_norm]
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [hb,multiply_ae hw hb X,multiply_ae hw hb Y,
+    Lp.coeFn_sub (multiply hw hb X) (multiply hw hb Y),Lp.coeFn_sub X Y] with x h h₁ h₂ h₃ h₄
+  rw [h₃,h₄,Pi.sub_apply,Pi.sub_apply,h₁,h₂,←mul_sub,norm_mul]
+  exact mul_le_mul_of_nonneg_right (h.trans (le_max_left _ _)) (norm_nonneg _)
+
+theorem variance_cont : Continuous (fun Y : Lp ℝ 2 μ => variance μ W Y) := by
+  let U := (MemLp.of_bound hw C hb).toLp W
+  have he (Y : Lp ℝ 2 μ) :
+      variance μ W Y = ⟪Y,multiply hw hb Y⟫/(∫ x,W x ∂μ) -
+        (⟪Y,U⟫/(∫ x,W x ∂μ))^2 := by
+    have h₁ : testMoment μ W Y 1=⟪Y,U⟫ := by
+      rw [L2.inner_def,testMoment]
+      apply integral_congr_ae
+      filter_upwards [(MemLp.of_bound hw C hb).coeFn_toLp] with x h
+      simp only [U,h,Real.inner_apply,pow_one,mul_comm]
+    have h₂ : testMoment μ W Y 2=⟪Y,multiply hw hb Y⟫ := by
+      rw [L2.inner_def,testMoment]
+      apply integral_congr_ae
+      filter_upwards [multiply_ae hw hb Y] with x h
+      rw [h,Real.inner_apply]
+      ring
+    rw [variance,h₁,h₂,test_at_zero]
+  simp_rw [he]
+  exact ((continuous_id.inner (𝕜:=ℝ) (multiply_cont hw hb)).div_const _).sub
+    (((continuous_id.inner (𝕜:=ℝ) continuous_const).div_const _).pow 2)
+
+end UV.SlabPhoton
+
+end
+
+/-! Extension of a uniform covariance estimate on cylinder tests to all linear probes of finite free covariance. The weight stays fixed in the L² extension. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton
+
+set_option maxHeartbeats 1500000
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {I : Type} {X : Ω → I → ℝ} (hx : MeasurePreserving X μ (white I))
+    {W : Ω → ℝ} {C δ : ℝ} (hw : AEStronglyMeasurable W μ)
+    (hb : ∀ᵐ x ∂μ, ‖W x‖≤C)
+
+include hw hb in
+theorem comparison_closure {u : I → ℝ} (hu : Summable (fun i => u i^2))
+    (h : ∀ s, Between δ (cost s u) (variance μ W (fun x => cylinder s u (X x)))) :
+    Between δ (∑' i,u i^2) (variance μ W (isonormal hx u)) := by
+  apply between_limit hu.hasSum
+    (((variance_cont hw hb).tendsto (isonormal hx u)).comp (summand_summable hx u hu).hasSum)
+  refine Eventually.of_forall fun s => ?_
+  change Between δ (cost s u) (variance μ W (∑ i∈s,summand hx u i : Lp ℝ 2 μ))
+  rw [variance_ae W (partial_ae hx u s)]
+  exact h s
+
+theorem moments_le_two {Y : Ω → ℝ} (h : MemLp Y 2 μ) :
+    ∀ j : ℕ, j≤2 → Integrable (fun x => Y x^j) μ := by
+  intro j hj
+  interval_cases j
+  · simpa using (integrable_const (μ:=μ) (1:ℝ))
+  · simpa using h.integrable (by norm_num)
+  simp_rw [sq]
+  exact h.integrable_mul h
+
+variable {α : Type*} {l : Filter α} [l.NeBot] [l.IsCountablyGenerated]
+
+include hx in
+theorem cut_test {W' : α → Ω → ℝ} (h' : ∀ i,AEStronglyMeasurable (W' i) μ)
+    (b' : ∀ i, ∀ᵐ x ∂μ, ‖W' i x‖≤C)
+    (hp : (∫ x,W x ∂μ) ≠ 0)
+    (he : ∀ᵐ x ∂μ,Tendsto (fun i => W' i x) l (𝓝 (W x)))
+    (s : Finset I) (u : I → ℝ)
+    (h : ∀ᶠ i in l, Between δ (cost s u) (variance μ (W' i) (fun x => cylinder s u (X x)))) :
+    Between δ (cost s u) (variance μ W (fun x => cylinder s u (X x))) :=
+  between_limit tendsto_const_nhds
+    (weight_limit (moments_le_two (cylinder_lp hx s u)) h' b' hp he) h
 
 end UV.SlabPhoton
 
