@@ -82,7 +82,9 @@ theorem extend_temporal (hc : Continuous f) (i : L)
         · simp [x,hj]
       rw [he]
       fun_prop
-    have h₀ : x 0=q := by simp [x,timeOnly]
+    have h₀ : x 0=q := by
+      have he : timeOnly 0=0 := by ext j;simp [timeOnly,EuclideanSpace.single_apply]
+      simp [x,he]
     have h₁ : Tendsto (fun t => f (x t)) (𝓝[>] (0:ℝ)) (𝓝 (f q)) := by
       have hg := ((hc.comp hx).tendsto 0).mono_left (nhdsWithin_le_nhds (s:=Ioi 0))
       rw [Function.comp_apply,h₀] at hg

@@ -73,7 +73,7 @@ theorem full_increment (hf : CTCombination (ctLoop H m r) F)
     continuous_const.smul (h₁.comp (continuous_id.mul continuous_const))
   have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt (a:=(0:ℝ)) (b:=1)
     (fun _ _ => hd _) (ht.intervalIntegrable _ _)
-  rw [intervalIntegral.integral_of_le zero_le_one] at hh
+  rw [intervalIntegral.integral_of_le zero_le_one,integral_smul] at hh
   simpa only [y,one_mul,zero_mul,ha.zero] using hh.symm
 
 theorem integrated_mixed [Fintype I] (h : Varies τ (ctLoop H m r) (k+1) F) :

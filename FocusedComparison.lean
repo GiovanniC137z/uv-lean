@@ -9,3 +9,4 @@ import UV.ZeroBoxIncidence
 import UV.ZeroBoxTested
 import UV.ZeroBoxMixed
 import UV.ZeroBoxFractions
+import UV.ZeroBoxCollapse

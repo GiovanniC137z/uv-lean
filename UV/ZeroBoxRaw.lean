@@ -94,10 +94,10 @@ theorem Raw.scale (h : Raw A F) {u : ℂ} (hu : ‖u‖≤B) :
       (∫ p,‖u • f p‖)≤B*A := by
     simp only [norm_smul,integral_const_mul]
     exact mul_le_mul hu ha (integral_nonneg fun _ => norm_nonneg _) ((norm_nonneg _).trans hu)
-  refine ⟨measurable_const.smul h.meas,h.joint.smul _,bound h.joint h.total,?_,?_⟩
+  refine ⟨measurable_const.smul h.meas,h.joint.smul u,bound h.joint h.total,?_,?_⟩
   · intro d hd hd' a
     obtain ⟨i,hi⟩ := h.grid _ hd hd' a
-    exact ⟨i.smul _,bound i hi⟩
+    exact ⟨i.smul u,bound i hi⟩
   obtain ⟨v,hv,hi,he⟩ := h.control
   refine ⟨fun t => B*v t,hv.const_mul B,?_,fun t p => ?_⟩
   · rw [integral_const_mul]

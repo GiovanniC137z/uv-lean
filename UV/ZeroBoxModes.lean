@@ -23,7 +23,9 @@ def step (j : L × Fin 4) (t : ℝ) (x : S × (L → V)) :=
 theorem step_trans : Translations (step (L:=L) (S:=S)) := by
   refine ⟨?_,?_,?_⟩
   · intro i x
-    simp [step,nudge]
+    have he : (EuclideanSpace.single i.2 (0:ℝ) : V)=0 := by
+      ext j; simp [EuclideanSpace.single_apply]
+    simp [step,nudge,he]
   · intro i j a b x
     simp only [step,add_right_comm x.2 (nudge j b)]
   intro i
