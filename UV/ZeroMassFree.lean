@@ -62,7 +62,7 @@ theorem mult_lower {μ : Measure Ω} {d : Ω → ℝ} (hl : ∀ k,gap≤d k)
   apply integral_mono_ae (h₁.re.const_mul gap) h₂.re
   filter_upwards [h] with k hk
   change gap * (⟪x k,x k⟫_ℂ).re ≤ (⟪y k,x k⟫_ℂ).re
-  rw [hk,←smul_eq_mul,inner_smul_left,Complex.conj_ofReal,Complex.re_ofReal_mul]
+  rw [hk,←smul_eq_mul (d k:ℂ) (x k),inner_smul_left,Complex.conj_ofReal,Complex.re_ofReal_mul]
   exact mul_le_mul_of_nonneg_right (hl k) (by rw [inner_self_eq_norm_sq_to_K,←Complex.ofReal_pow,Complex.ofReal_re]; positivity)
 
 def free (μ : Measure Ω) {d : Ω → ℝ} (hd : Measurable d)

@@ -45,7 +45,11 @@ theorem damp_cont : Continuous (fun p : ℝ × ℂ => damp p.1 p.2) := by
     simpa using (continuous_snd.norm.tendsto (a,(0:ℂ)))
   · have h : Real.sqrt ‖(a,z).2‖ ≠ 0 := (Real.sqrt_pos.mpr (norm_pos_iff.mpr hz)).ne'
     unfold damp charM value
-    fun_prop
+    have hv : ContinuousAt (fun p : ℝ × ℂ => (Real.sqrt ‖p.2‖)⁻¹) (a,z) :=
+      continuous_snd.norm.sqrt.continuousAt.inv₀ h
+    exact continuous_snd.continuousAt.mul (Complex.continuous_exp.continuousAt.comp
+      ((Complex.continuous_ofReal.continuousAt.comp
+        (continuous_fst.continuousAt.mul hv)).mul continuousAt_const))
 
 theorem damp_each (t : ℝ) : Continuous (damp t) :=
   damp_cont.comp (continuous_const.prodMk continuous_id)
@@ -58,12 +62,12 @@ theorem Massive.folded_norm (t : ℝ) (x : E) :
     unfold folded
     rw [←cfc_star,←cfc_mul _ _ _ (damp_each t).star.continuousOn (damp_each t).continuousOn]
     have he (z : ℂ) : star (damp t z)*damp t z = star z*z := by
-      rw [Complex.star_def,Complex.star_def,mul_comm,Complex.mul_conj,
+      rw [Complex.star_def,mul_comm,Complex.mul_conj,
         mul_comm (conj z),Complex.mul_conj,Complex.normSq_eq_norm_sq,
         Complex.normSq_eq_norm_sq,damp_norm]
     have hn := D.base_star.isStarNormal
     simp_rw [he]
-    rw [cfc_mul (fun z : ℂ => star z) (fun z => z),cfc_star_id ℂ _ hn,cfc_id' ℂ _ hn]
+    rw [cfc_mul (fun z : ℂ => star z) (fun z => z),cfc_star_id (R:=ℂ) _ hn,cfc_id' ℂ _ hn]
   have he := DFunLike.congr_fun h x
   have hh : ‖D.folded t x‖^2 = ‖D.base x‖^2 := by
     rw [ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_right,

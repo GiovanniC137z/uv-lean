@@ -30,6 +30,7 @@ theorem Massive.fiber_cont : Continuous D.fiber := by
 
 def Massive.res (s : ℝ) := D.R (le_max_right s 0)
 
+omit [CompleteSpace E] in
 theorem Massive.res_eq {s : ℝ} (hs : 0≤s) : D.res s = D.R hs := by
   unfold res
   congr
