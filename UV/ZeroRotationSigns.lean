@@ -83,7 +83,7 @@ theorem change_density (hc : TestChange L U W l r s) (hm : 0<m) (ha : 0<a)
     rw [←Finset.prod_mul_distrib,←Finset.prod_pow]
     exact Finset.prod_eq_one fun i _ => by
       rw [←Complex.ofReal_mul,←Complex.ofReal_pow,hc.square,Complex.ofReal_one]
-  unfold density
+  unfold HeatSewing.density
   simp only [hv,hb,sign_prod,Finset.prod_mul_distrib,Finset.prod_fiberwise]
   generalize (∏ i,(l i:ℂ)) = x at hd ⊢
   generalize (∏ i,(r i:ℂ)) = y at hd ⊢

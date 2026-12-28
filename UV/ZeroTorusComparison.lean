@@ -22,7 +22,7 @@ theorem reciprocal_gap (hd : 0<d) (k : K) (hk : k ≠ 0) (hp : ∃ j, k = gridPo
     simp [gridPoint,h]
   obtain ⟨i,hi⟩ := hv
   have hu : 1≤|(j i:ℝ)| := by
-    have him : (1:ℤ)≤|j i| := by omega
+    have him : (1:ℤ)≤|j i| := Int.add_one_le_of_lt (abs_pos.mpr hi)
     exact_mod_cast him
   refine le_trans ?_ (PiLp.norm_apply_le (gridPoint d j) i)
   change d≤‖d*(j i:ℝ)‖

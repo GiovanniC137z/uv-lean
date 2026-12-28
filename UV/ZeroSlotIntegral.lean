@@ -69,8 +69,9 @@ theorem missing_leg (hr : 0<r) (ha : 0<a) (hm : 0<m) (u : Fin r → UnitVector K
   obtain ⟨_,_,H⟩ := integrated_massJet_soft hr hm ha
   have h : (∏ j,w (p j)) = 0 := Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi,w])
   have hh := (H u p).2
-  rw [h,mul_zero,norm_nonpos_iff] at hh
+  rw [h,mul_zero] at hh
+  have hz := norm_eq_zero.mp (le_antisymm hh (norm_nonneg _))
   unfold loopMatrix
-  rw [hh,Matrix.trace_zero]
+  rw [hz,Matrix.trace_zero]
 
 end UV.DoubleSoft

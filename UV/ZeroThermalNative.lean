@@ -60,6 +60,7 @@ theorem thermal_integral (t : ℝ) :
   rw [← heatSectorCoordinates.measurePreserving.integral_comp
     heatSectorCoordinates.toHomeomorph.measurableEmbedding]
   exact integral_congr_ae (ae_of_all _ fun k => by
+    dsimp only
     rw [←map_add]
     exact native_spin hm hs t k)
 

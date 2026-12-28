@@ -35,6 +35,7 @@ theorem Two.slope (h : Two A F) (u : UnitVector K) (y : K) :
   · intro t ht
     exact (h.bound _ _).trans_eq (by rw [he t ht]; ring)
   · intro t s ht hs
+    dsimp only
     rw [add_smul]
     exact (h.sumL _ _ _).trans_eq (by rw [he t ht,he s hs]; ring)
 
@@ -66,7 +67,7 @@ theorem Two.ray (h : Two A F) (u v : UnitVector K) :
   refine ⟨inferInstance,?_⟩
   intro ε hε
   have hd : Tendsto (fun t : ℝ => 2*A*t) (𝓝[>] (0:ℝ)) (𝓝 0) := by
-    simpa using (tendsto_id.mono_left (nhdsWithin_le_nhds (s:=Ioi (0:ℝ)))).const_mul (2*A)
+    simpa using (show Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) from tendsto_id.mono_left nhdsWithin_le_nhds).const_mul (2*A)
   let S := {t : ℝ | 0<t ∧ 2*A*t<ε/2}
   have hh : S ∈ 𝓝[>] (0:ℝ) := inter_mem self_mem_nhdsWithin (hd.eventually_lt_const (half_pos hε))
   refine ⟨g '' S,image_mem_map hh,?_⟩
