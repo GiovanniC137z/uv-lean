@@ -24,7 +24,7 @@ theorem Massive.exchange (x y : E) : ⟪D.R ht x,y⟫_ℂ = ⟪x,D.R ht y⟫_ℂ
 
 theorem Massive.positive [CompleteSpace E] : (D.R ht).IsPositive := by
   refine ⟨ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr (D.exchange ht),fun x => ?_⟩
-  change 0 ≤ ⟪D.R ht x,x⟫_ℂ.re
+  change 0 ≤ (⟪D.R ht x,x⟫_ℂ).re
   rw [D.exchange]
   exact (mul_nonneg (add_nonneg D.pos.le ht) (sq_nonneg _)).trans (D.cost (D.inverse ht x))
 

@@ -34,7 +34,6 @@ theorem inverse_scalar {a : ℝ} (ha : 0<a) :
     rw [←hsa,←hst]
     have hd' : s^2+v^2≠0 := by positivity
     field_simp [hs.ne',hv.ne',hd']
-    ring
   have htop : Tendsto sqrt atTop atTop := by
     rw [show sqrt = (fun x : ℝ => x^(1/2:ℝ)) from funext sqrt_eq_rpow]
     exact tendsto_rpow_atTop (by norm_num)

@@ -49,7 +49,7 @@ theorem mult_onto (μ : Measure Ω) {d : Ω → ℝ} (hd : Measurable d)
 
 theorem mult_lower {μ : Measure Ω} {d : Ω → ℝ} (hl : ∀ k,gap≤d k)
     {x y : State μ} (h : multiplication μ d x y) :
-    gap*‖x‖^2 ≤ ⟪y,x⟫_ℂ.re := by
+    gap*‖x‖^2 ≤ (⟪y,x⟫_ℂ).re := by
   have h₁ := L2.integrable_inner (𝕜:=ℂ) x x
   have h₂ := L2.integrable_inner (𝕜:=ℂ) y x
   rw [norm_sq_eq_re_inner (𝕜:=ℂ),L2.inner_def,L2.inner_def,

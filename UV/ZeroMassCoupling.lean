@@ -23,13 +23,13 @@ theorem charge_symm (g : ℝ) (x y : E) :
 
 include hg in
 omit [CompleteSpace E] in
-theorem charge_pos (x : E) : 0 ≤ ⟪charge χ g x,x⟫_ℂ.re := by
+theorem charge_pos (x : E) : 0 ≤ (⟪charge χ g x,x⟫_ℂ).re := by
   rw [charge,inner_smul_left,map_mul,Complex.conj_ofReal,mul_assoc,Complex.re_ofReal_mul]
   apply mul_nonneg hg
   rw [Complex.mul_re,Complex.conj_re,Complex.conj_im]
-  nlinarith [sq_nonneg ⟪χ,x⟫_ℂ.re,sq_nonneg ⟪χ,x⟫_ℂ.im]
+  nlinarith [sq_nonneg (⟪χ,x⟫_ℂ).re,sq_nonneg (⟪χ,x⟫_ℂ).im]
 
-def Massive.response := ⟪χ,D.R ht χ⟫_ℂ.re
+def Massive.response := (⟪χ,D.R ht χ⟫_ℂ).re
 
 theorem Massive.response_ge : 0 ≤ D.response χ ht :=
   (D.positive ht).re_inner_nonneg_right χ

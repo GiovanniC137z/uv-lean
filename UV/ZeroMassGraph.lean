@@ -19,7 +19,7 @@ structure Massive (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] (g
   add : ∀ {x y u v},graph x y → graph u v → graph (x+u) (y+v)
   mul : ∀ (a : ℂ) {x y},graph x y → graph (a • x) (a • y)
   symm : ∀ {x y u v},graph x y → graph u v → ⟪y,u⟫_ℂ = ⟪x,v⟫_ℂ
-  lower : ∀ {x y},graph x y → gap*‖x‖^2 ≤ ⟪y,x⟫_ℂ.re
+  lower : ∀ {x y},graph x y → gap*‖x‖^2 ≤ (⟪y,x⟫_ℂ).re
   onto : ∀ (t : ℝ),0 ≤ t → ∀ f : E,∃ x,graph x (f - (t:ℂ) • x)
 
 variable {gap t : ℝ} (D : Massive E gap) (ht : 0≤t)
@@ -33,7 +33,7 @@ theorem Massive.sub {x y u v : E} (hx : D.graph x y) (hu : D.graph u v) :
   simpa only [neg_one_smul,sub_eq_add_neg] using D.add hx (D.mul (-1) hu)
 
 theorem Massive.cost {x f : E} (h : D.graph x (f - (t:ℂ) • x)) :
-    (gap+t)*‖x‖^2 ≤ ⟪f,x⟫_ℂ.re := by
+    (gap+t)*‖x‖^2 ≤ (⟪f,x⟫_ℂ).re := by
   have h' := D.lower h
   rw [inner_sub_left,inner_smul_left,Complex.conj_ofReal,inner_self_eq_norm_sq_to_K] at h'
   change gap * ‖x‖^2 ≤ (⟪f,x⟫_ℂ - (t:ℂ) * (‖x‖:ℂ)^2).re at h'
