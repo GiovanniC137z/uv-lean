@@ -20,7 +20,7 @@ theorem box_int (R : ℝ) {E : Type} [NormedAddCommGroup E] {f : Spatial → E} 
     Integrable f (box R) := by
   have h : cube R ⊆ Metric.closedBall (0:Spatial) (side R+side R+side R) :=
     fun _ hx => by simpa using twoBand_torus_cell_norm hx
-  exact (hf.continuousOn.integrableOn_isCompact (isCompact_closedBall _ _)).mono_set h
+  exact (hf.continuousOn.integrableOn_compact (isCompact_closedBall _ _)).mono_set h
 
 include hr
 theorem pair_integral (j k : Mode) :

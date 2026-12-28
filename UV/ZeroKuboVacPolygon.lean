@@ -46,7 +46,7 @@ theorem size_nn : 0≤size D := add_nonneg zero_le_one (length_nn _)
 
 theorem step_size (j : Fin n) : orderedHopLength (D j)≤size D :=
   (Finset.single_le_sum (f:=fun i => orderedHopLength (D i))
-    (fun i _ => orderedHop_length_nonneg _) (Finset.mem_univ j)).trans
+    (fun _ _ => orderedHop_length_nonneg _) (Finset.mem_univ j)).trans
       (le_add_of_nonneg_left zero_le_one)
 
 theorem component_small {ι : Type} (s : Finset ι) (f : ι → Step) :

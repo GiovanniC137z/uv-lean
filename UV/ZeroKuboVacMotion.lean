@@ -41,7 +41,7 @@ theorem phase_move (k : Mode) :
 theorem baseline :
     Budget (full R) (spot hr a Y d w 0 0) ((‖w‖*R)^2*total Y) := by
   refine (channel hr Y (ray d) (fun i => phase R a d w 0 i) (timed hr Y d 0)
-    (fun i => 1/freq R i) (‖w‖*R) (timed_cont ..) (timed_size ..) ?_).congr
+    (fun i => 1/freq R i) (‖w‖*R) (timed_cont hr Y d 0) (timed_size hr Y d 0) ?_).congr
       (spot_eq hr a Y d w 0 0)
   intro i
   rw [abs_of_pos (one_div_pos.mpr (freq_pos hr _))]
@@ -66,7 +66,7 @@ theorem moved_space :
     Budget (full R) (fun z => spot hr a Y d w y 0 z-spot hr a Y d w 0 0 z)
       ((‖w‖*‖y‖)^2*total Y) :=
   (channel hr Y (ray d) (fun i => phase R a d w y i-phase R a d w 0 i) (timed hr Y d 0)
-    (fun i => 1/freq R i) (‖w‖*‖y‖) (timed_cont ..) (timed_size ..)
+    (fun i => 1/freq R i) (‖w‖*‖y‖) (timed_cont hr Y d 0) (timed_size hr Y d 0)
     (fun i => phase_move hr ha d w y i)).congr (shift_location hr a Y d w y)
 
 theorem movement :

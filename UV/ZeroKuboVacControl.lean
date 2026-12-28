@@ -49,7 +49,7 @@ theorem physical_control : Control (fields hr a Y) (total Y) := by
     rw [hc] at h
     have hu := total_nn Y
     apply Budget.weaken (h.congr (g:=travel (fields hr a Y) w y u) (fun z => ?_))
-    · have hl : 0≤‖w‖^2*|u|*‖y‖*total Y := by positivity
+    · have hl : 0≤‖w‖^2*|u| *‖y‖*total Y := by positivity
       nlinarith only [hl,show 0≤‖w‖^2*|u|^2*total Y by positivity,
         show 0≤‖w‖^2*‖y‖^2*total Y by positivity]
     simp only [←Finset.sum_sub_distrib,assemble,travel,add_zero,Prod.mk.eta]
