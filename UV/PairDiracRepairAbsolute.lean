@@ -35,7 +35,8 @@ theorem Absolute.times [SFinite μ] [SFinite ν] {f : X → ℂ} {g : Y → ℂ}
     (h : Absolute μ f B) (k : Absolute ν g C) :
     Absolute (μ.prod ν) (fun z => f z.1*g z.2) (B*C) := by
   refine ⟨h.1.mul_prod k.1,?_⟩
-  simp only [norm_mul,integral_prod_mul]
+  simp only [norm_mul]
+  rw [integral_prod_mul (fun x => ‖f x‖) (fun y => ‖g y‖)]
   exact mul_le_mul h.2 k.2 (integral_nonneg fun _ => norm_nonneg _) h.nonneg
 
 theorem Absolute.plus {f g : X → ℂ} (h : Absolute μ f B) (k : Absolute μ g C) :
@@ -43,6 +44,7 @@ theorem Absolute.plus {f g : X → ℂ} (h : Absolute μ f B) (k : Absolute μ g
   refine ⟨h.1.add k.1,?_⟩
   have hu := integral_mono (h.1.add k.1).norm (h.1.norm.add k.1.norm)
     (fun x => norm_add_le (f x) (g x))
+  simp only [Pi.add_apply] at hu
   rw [integral_add h.1.norm k.1.norm] at hu
   exact hu.trans (add_le_add h.2 k.2)
 

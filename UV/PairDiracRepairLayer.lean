@@ -40,7 +40,7 @@ theorem site_green (j : Site) :
     Measurable (fun z : X × ℝ × ℝ => siteGreen M D z.1 j z.2.1 z.2.2) := by
   have h : Measurable (fun z : (ℝ × ℝ) × Site =>
       green (select M D.full z.2) T z.1.1 z.1.2) :=
-    measurable_from_prod_countable_right (fun k => green_meas (select M D.full k) T)
+    measurable_from_prod_countable_left (fun k => green_meas (select M D.full k) T)
   exact h.comp (measurable_snd.prodMk ((D.site_meas j).comp measurable_fst))
 
 def raw (x : X) (j : Site) (t s : ℝ) :=
@@ -58,10 +58,16 @@ theorem raw_norm (x : X) (j : Site) (t s : ℝ) (ht : t∈Icc 0 T) (hs : s∈Icc
   exact (norm_mul_le _ _).trans (mul_le_mul (green_bound _ ht hs)
     (D.source.bound x j s hs) (norm_nonneg _) (by norm_num))
 
+open scoped Classical
+
 def chargedEdge (x : X) (j : Site) : Edge where
-  val t s := if t∈Icc 0 T ∧ s∈Icc 0 T then raw M D x j t s else 0
-  measurable := Measurable.ite (measurableSet_Icc.prod measurableSet_Icc)
-    ((raw_meas M D j).comp (measurable_const.prodMk measurable_id)) measurable_const
+  val t s := if (t,s) ∈ (Icc 0 T ×ˢ Icc 0 T) then raw M D x j t s else 0
+  measurable := by
+    refine Measurable.ite ?_ ?_ measurable_const
+    · exact measurableSet_Icc.prod measurableSet_Icc
+    · have h := (raw_meas M D j).comp
+        ((show Measurable (fun _ : ℝ × ℝ => x) from measurable_const).prodMk measurable_id)
+      simpa only [Function.comp_def] using h
   bound := 2*D.source.mass x j
   nonneg := mul_nonneg (by norm_num) (D.source.nonneg x j)
   bounded t s := by
@@ -71,7 +77,10 @@ def chargedEdge (x : X) (j : Site) : Edge where
 
 theorem charged_meas (j : Site) :
     Measurable (fun z : X × ℝ × ℝ => (chargedEdge M D z.1 j).val z.2.1 z.2.2) :=
-  Measurable.ite ((measurableSet_Icc.prod measurableSet_Icc).preimage measurable_snd)
-    (raw_meas M D j) measurable_const
+  by
+    change Measurable (fun z : X × ℝ × ℝ => if z.2 ∈ (Icc 0 T ×ˢ Icc 0 T)
+      then raw M D z.1 j z.2.1 z.2.2 else 0)
+    refine Measurable.ite ?_ (raw_meas M D j) measurable_const
+    exact (measurableSet_Icc.prod measurableSet_Icc).preimage measurable_snd
 
 end UV.FixedShell

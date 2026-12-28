@@ -3060,4 +3060,5 @@ import UV.PairDiracRepairVacuum
 import UV.PairDiracRepairVariation
 import UV.PairDiracRepairWaves
 import UV.PairDiracRepairWeight
+import UV.PairDiracRepairWilson
 import UV.PairDiracRepairZoom

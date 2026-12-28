@@ -25,7 +25,7 @@ theorem charged_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {t s : Y �
     Measurable (fun y => (chargedEdge M d (x y) (j y)).val (t y) (s y)) := by
   have h : Measurable (fun z : (X × ℝ × ℝ) × Site =>
       (chargedEdge M d z.1.1 z.2).val z.1.2.1 z.1.2.2) :=
-    measurable_from_prod_countable_right (charged_meas M d)
+    measurable_from_prod_countable_left (charged_meas M d)
   exact h.comp ((hx.prodMk (ht.prodMk hs)).prodMk hj)
 
 theorem head_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {u s : Y → ℝ}

@@ -68,7 +68,8 @@ theorem factor_norm {T t : ℝ} (h : t ∈ Icc 0 T) (a : ℝ) (b : Kind)
     (ν : ℝ) (p : K) :
     ‖markFactor a b ν t p‖ ≤ exp (-(a*‖p‖)) * ((1+‖p‖)*((T+2)*timeCost b ν)) := by
   have ht := h.1.trans h.2
-  rw [markFactor,norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
+  unfold markFactor
+  rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
   apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
   cases b with
   | transverse =>

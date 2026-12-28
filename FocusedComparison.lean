@@ -1500,7 +1500,7 @@ theorem site_green (j : Site) :
     Measurable (fun z : X × ℝ × ℝ => siteGreen M D z.1 j z.2.1 z.2.2) := by
   have h : Measurable (fun z : (ℝ × ℝ) × Site =>
       green (select M D.full z.2) T z.1.1 z.1.2) :=
-    measurable_from_prod_countable_right (fun k => green_meas (select M D.full k) T)
+    measurable_from_prod_countable_left (fun k => green_meas (select M D.full k) T)
   exact h.comp (measurable_snd.prodMk ((D.site_meas j).comp measurable_fst))
 
 def raw (x : X) (j : Site) (t s : ℝ) :=
@@ -1518,10 +1518,16 @@ theorem raw_norm (x : X) (j : Site) (t s : ℝ) (ht : t∈Icc 0 T) (hs : s∈Icc
   exact (norm_mul_le _ _).trans (mul_le_mul (green_bound _ ht hs)
     (D.source.bound x j s hs) (norm_nonneg _) (by norm_num))
 
+open scoped Classical
+
 def chargedEdge (x : X) (j : Site) : Edge where
-  val t s := if t∈Icc 0 T ∧ s∈Icc 0 T then raw M D x j t s else 0
-  measurable := Measurable.ite (measurableSet_Icc.prod measurableSet_Icc)
-    ((raw_meas M D j).comp (measurable_const.prodMk measurable_id)) measurable_const
+  val t s := if (t,s) ∈ (Icc 0 T ×ˢ Icc 0 T) then raw M D x j t s else 0
+  measurable := by
+    refine Measurable.ite ?_ ?_ measurable_const
+    · exact measurableSet_Icc.prod measurableSet_Icc
+    · have h := (raw_meas M D j).comp
+        ((show Measurable (fun _ : ℝ × ℝ => x) from measurable_const).prodMk measurable_id)
+      simpa only [Function.comp_def] using h
   bound := 2*D.source.mass x j
   nonneg := mul_nonneg (by norm_num) (D.source.nonneg x j)
   bounded t s := by
@@ -1531,8 +1537,11 @@ def chargedEdge (x : X) (j : Site) : Edge where
 
 theorem charged_meas (j : Site) :
     Measurable (fun z : X × ℝ × ℝ => (chargedEdge M D z.1 j).val z.2.1 z.2.2) :=
-  Measurable.ite ((measurableSet_Icc.prod measurableSet_Icc).preimage measurable_snd)
-    (raw_meas M D j) measurable_const
+  by
+    change Measurable (fun z : X × ℝ × ℝ => if z.2 ∈ (Icc 0 T ×ˢ Icc 0 T)
+      then raw M D z.1 j z.2.1 z.2.2 else 0)
+    refine Measurable.ite ?_ (raw_meas M D j) measurable_const
+    exact (measurableSet_Icc.prod measurableSet_Icc).preimage measurable_snd
 
 end UV.FixedShell
 
@@ -2226,7 +2235,8 @@ theorem Absolute.times [SFinite μ] [SFinite ν] {f : X → ℂ} {g : Y → ℂ}
     (h : Absolute μ f B) (k : Absolute ν g C) :
     Absolute (μ.prod ν) (fun z => f z.1*g z.2) (B*C) := by
   refine ⟨h.1.mul_prod k.1,?_⟩
-  simp only [norm_mul,integral_prod_mul]
+  simp only [norm_mul]
+  rw [integral_prod_mul (fun x => ‖f x‖) (fun y => ‖g y‖)]
   exact mul_le_mul h.2 k.2 (integral_nonneg fun _ => norm_nonneg _) h.nonneg
 
 theorem Absolute.plus {f g : X → ℂ} (h : Absolute μ f B) (k : Absolute μ g C) :
@@ -2234,6 +2244,7 @@ theorem Absolute.plus {f g : X → ℂ} (h : Absolute μ f B) (k : Absolute μ g
   refine ⟨h.1.add k.1,?_⟩
   have hu := integral_mono (h.1.add k.1).norm (h.1.norm.add k.1.norm)
     (fun x => norm_add_le (f x) (g x))
+  simp only [Pi.add_apply] at hu
   rw [integral_add h.1.norm k.1.norm] at hu
   exact hu.trans (add_le_add h.2 k.2)
 
@@ -2288,7 +2299,7 @@ theorem charged_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {t s : Y �
     Measurable (fun y => (chargedEdge M d (x y) (j y)).val (t y) (s y)) := by
   have h : Measurable (fun z : (X × ℝ × ℝ) × Site =>
       (chargedEdge M d z.1.1 z.2).val z.1.2.1 z.1.2.2) :=
-    measurable_from_prod_countable_right (charged_meas M d)
+    measurable_from_prod_countable_left (charged_meas M d)
   exact h.comp ((hx.prodMk (ht.prodMk hs)).prodMk hj)
 
 theorem head_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {u s : Y → ℝ}
@@ -2523,7 +2534,8 @@ theorem factor_norm {T t : ℝ} (h : t ∈ Icc 0 T) (a : ℝ) (b : Kind)
     (ν : ℝ) (p : K) :
     ‖markFactor a b ν t p‖ ≤ exp (-(a*‖p‖)) * ((1+‖p‖)*((T+2)*timeCost b ν)) := by
   have ht := h.1.trans h.2
-  rw [markFactor,norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
+  unfold markFactor
+  rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
   apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
   cases b with
   | transverse =>
@@ -2543,6 +2555,87 @@ theorem factor_uniform {a T : ℝ} (ha : 0<a) (ht : 0≤T) :
   refine (mul_le_mul_of_nonneg_left (factor_norm he a b ν p) (by positivity)).trans ?_
   unfold endCost
   convert hh using 1 <;> ring
+
+end UV.FixedShell
+
+end
+
+/-! All the labels on one straight lifted chord. The real interpolation parameters are independent for different insertions. Polarizations are unit vectors in the fixed spatial plane. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+structure Leg (X : Type) [MeasurableSpace X] where
+  kind : Kind
+  mode : X → Site
+  measurable : Measurable mode
+  momentum : Site → K
+  direction : Site → UnitVector Spatial
+  aligned : ∀ j,kind = .coulomb → momentum j = ‖momentum j‖ • (direction j).val
+  transverse : ∀ j,kind = .transverse → ⟪momentum j,(direction j).val⟫ = 0
+  freq : X → ℝ
+  freq_meas : Measurable freq
+  fraction : X → ℝ
+  fraction_meas : Measurable fraction
+  inside : ∀ x, fraction x ∈ Icc 0 1
+
+variable {X : Type} [MeasurableSpace X] {n : ℕ}
+abbrev Chord (X : Type) [MeasurableSpace X] (n : ℕ) := Fin n → Leg X
+def kick (d : Leg X) (x : X) := d.momentum (d.mode x)
+def axis (l : Chord X n) (x : X) : Directions n := fun i => (l i).direction ((l i).mode x)
+def shift (l : Chord X n) (x : X) := ∑ i,(l i).fraction x • kick (l i) x
+def transfer (l : Chord X n) (x : X) := ∑ i,kick (l i) x
+def size (l : Chord X n) (x : X) := ∏ i,(1+‖kick (l i) x‖)
+def phases (a : ℝ) (l : Chord X n) (x : X) (t : ℝ) :=
+  ∏ i,markFactor a (l i).kind ((l i).freq x) t (kick (l i) x)
+def bill (a : ℝ) (l : Chord X n) (x : X) :=
+  ∏ i,endCost a (l i).kind ((l i).freq x) (kick (l i) x)
+
+theorem kick_meas (d : Leg X) : Measurable (kick d) :=
+  (measurable_of_countable d.momentum).comp d.measurable
+
+theorem shift_meas (l : Chord X n) : Measurable (shift l) :=
+  Finset.measurable_fun_sum _ fun i _ => (l i).fraction_meas.smul (kick_meas _)
+
+theorem transfer_meas (l : Chord X n) : Measurable (transfer l) :=
+  Finset.measurable_fun_sum _ fun i _ => kick_meas _
+
+theorem size_one (l : Chord X n) (x : X) : 1 ≤ size l x :=
+  Finset.one_le_prod' fun i _ => le_add_of_nonneg_right (norm_nonneg _)
+
+theorem bill_pos (a : ℝ) (l : Chord X n) (x : X) : 0 < bill a l x :=
+  Finset.prod_pos fun i _ => end_pos ..
+
+theorem phase_meas (a : ℝ) (l : Chord X n) :
+    Measurable (fun z : X × ℝ => phases a l z.1 z.2) := by
+  refine Finset.measurable_fun_prod _ (fun i _ => ?_)
+  have hp := (kick_meas (l i)).comp (measurable_fst (β := ℝ))
+  have hf := (l i).freq_meas.comp (measurable_fst (β := ℝ))
+  unfold markFactor
+  refine Measurable.mul (by fun_prop) ?_
+  cases (l i).kind with
+  | transverse =>
+    unfold openingFourierWave
+    fun_prop
+  | coulomb =>
+    exact (Complex.continuous_ofReal.measurable.comp hp.norm).mul
+      (pulse_joint.comp (hf.prodMk measurable_snd))
+
+theorem phase_cost {T a C : ℝ} (hb : ∀ (b : Kind) (ν : ℝ) (p : K) (t : ℝ), t ∈ Icc 0 T →
+      (1+‖p‖)*‖markFactor a b ν t p‖ ≤ C*endCost a b ν p)
+    (l : Chord X n) (x : X) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    size l x * ‖phases a l x t‖ ≤ C^n * bill a l x := by
+  rw [size,phases,norm_prod,←Finset.prod_mul_distrib]
+  apply (Finset.prod_le_prod (fun i _ => mul_nonneg
+    (by positivity) (norm_nonneg _)) (fun i _ => hb _ _ _ t ht)).trans_eq
+  rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin,bill]
 
 end UV.FixedShell
 
