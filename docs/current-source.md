@@ -132,10 +132,10 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:optical-moving-dressed-uv](../paper/current/UV.tex#L21074) | pending |
 | [thm:seam-calibrated-joint-uv](../paper/current/UV.tex#L21237) | verified |
 | [cor:seam-optical-shifts-uv](../paper/current/UV.tex#L21387) | verified |
-| [prop:constitutive-source-uv](../paper/current/UV.tex#L21596) | partial |
+| [prop:constitutive-source-uv](../paper/current/UV.tex#L21596) | verified |
 | [prop:constitutive-gauss-uv](../paper/current/UV.tex#L21688) | verified |
-| [prop:omega-chiral-uv](../paper/current/UV.tex#L21836) | partial |
-| [thm:omega-quotient-uv](../paper/current/UV.tex#L21931) | partial |
+| [prop:omega-chiral-uv](../paper/current/UV.tex#L21836) | verified |
+| [thm:omega-quotient-uv](../paper/current/UV.tex#L21931) | verified |
 | [cor:constitutive-holonomy-uv](../paper/current/UV.tex#L21985) | partial |
 | [prop:constitutive-magnetic-uv](../paper/current/UV.tex#L22073) | pending |
 | [thm:omega-singlet-uv](../paper/current/UV.tex#L22233) | pending |
