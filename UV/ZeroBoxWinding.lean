@@ -77,7 +77,8 @@ theorem winding (h : CTCombination (ctLoop H m r) F) (n : ℕ) :
     simp only [boxIntegral,sumAt,add_zero]
     simp only [add_zero] at hi
     exact floor_sum hd _ hi
-  rw [integral_prod_symm _ (hf s).joint]
+  have ht : (∫ x,F s x)=∫ p,freq (F s) p := integral_prod_symm _ (hf s).joint
+  rw [ht]
   exact he.trans_eq (by rw [mul_pow,←mul_assoc])
 
 omit hr in

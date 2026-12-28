@@ -68,6 +68,7 @@ theorem time_offset (p : V) (j : Fin 4) : ‖(timeOnly (p 0)-p) j‖≤‖point 
 
 variable {L : Type*} [Fintype L] [DecidableEq L] {f : (L → V) → ℂ}
 
+omit [Fintype L] in
 theorem extend_temporal (hc : Continuous f) (i : L)
     (h : ∀ q : L → V,point (q i)=0 → q i 0≠0 → f q=0)
     {q : L → V} (hq : point (q i)=0) : f q=0 := by

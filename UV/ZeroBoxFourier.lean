@@ -42,6 +42,7 @@ theorem normalized_integral (h : Expression H m r F) (q : L → V) :
   rw [total,←integral_smul]
   apply integral_congr_ae
   filter_upwards with s
-  rw [full,integral_prod_symm _ (ha (s,q)).joint]
+  exact congrArg (fun v : ℂ => ((2*Real.pi)⁻¹ ^ 3 : ℝ) • v)
+    (integral_prod_symm _ (ha (s,q)).joint)
 
 end UV.BoxLimit
