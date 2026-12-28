@@ -45,7 +45,7 @@ theorem response_limit :
       (𝓝 (connected (fun t => (scalarDet D hs F m t : ℂ)))) := by
   have hz : (scalarDet D hs F m 0 : ℂ) ≠ 0 := by
     have hb : 1 ≤ scalarDet D hs F m 0 :=
-      (UV.HeatLinkDeterminant.fixed_vacuum_bounds hs hm 0 F.ha hp (spinBasis D 2)).1
+      (fixed_vacuum_bounds hs hm 0 ha.continuous hp (spinBasis D 2)).1
     exact Complex.ofReal_ne_zero.mpr (zero_lt_one.trans_le hb).ne'
   have h₀ := derivative_limit D hs F hp ha m 0
   simp only [iteratedDeriv_zero] at h₀

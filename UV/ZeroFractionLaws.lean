@@ -59,7 +59,7 @@ theorem centered_lift :
   have hc : Continuous (fun x => heatWidthLocal σ 1 k (x*t)) :=
     (local_continuous hs k).1.comp (continuous_id.mul continuous_const)
   have hi : Integrable (fun x => heatWidthLocal σ 1 k (x*t)) heatCenteredLaw :=
-    (hc.integrableOn_compact isCompact_Icc).mono_set Ioc_subset_Icc_self
+    (hc.continuousOn.integrableOn_compact isCompact_Icc).mono_set Ioc_subset_Icc_self
   simpa only [heatWidthFirstChord,heatChordMoment,id_eq,pow_zero,one_smul] using
     spinLift.integral_comp_comm hi
 
@@ -70,7 +70,7 @@ theorem difference_lift :
     (local_continuous hs k).2.comp (by fun_prop)
   have hi : Integrable (fun x : ℝ×ℝ => heatWidthLocal σ 2 k ((x.1-x.2)*t)) heatContactLaw := by
     rw [heatContactLaw,heatUnitLaw,Measure.restrict_congr_set Ioc_ae_eq_Icc,Measure.prod_restrict]
-    exact hc.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
+    exact hc.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
   simpa only [heatWidthContactChord,heatChordMoment,pow_zero,one_smul] using
     spinLift.integral_comp_comm hi
 

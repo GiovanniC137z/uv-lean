@@ -16,9 +16,9 @@ variable (D : ChordFrame)
 
 set_option maxHeartbeats 1200000
 
-open UV.ContinueCurvatureGaussian UV.MaxwellTranslation UV.ResumeCurvatureRawIdentity
+open UV.ContinueCurvatureGaussian UV.ResumeCurvatureRawIdentity
 
-open UV.MarkedRay UV.HeatMaxwell UV.CellSpectrum
+open UV.MarkedRay UV.HeatMaxwell
 
 def radius (R : ℝ) := max R 1
 

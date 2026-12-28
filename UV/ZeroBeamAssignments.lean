@@ -23,8 +23,7 @@ theorem chord_form {b : NormalReciprocalBasis} {I : Type}
       contactAverage (twoBandPathFractions n) σ (u ∘ s) (chordShift 0 (fun j => -(p (s j):OSFourSpace)))
         (frequency p k s) := by
     have H := straight_chord_fourier hs (u ∘ s) (fun j => (p (s j):OSFourSpace)) k 0
-    simpa only [chord,frequency,Function.comp_apply,zero_add,phase,inner_zero_left,Complex.ofReal_zero,
-      zero_mul,Complex.exp_zero,one_smul,Submodule.coe_add,Submodule.coe_sum] using H
+    simpa only [chord,frequency,Function.comp_apply,zero_add,show ∀ z,HeatLinkMarks.phase z 0 = 1 by simp [HeatLinkMarks.phase],one_smul,Submodule.coe_add,Submodule.coe_sum] using H
 
 def oneChoice : Beam ≃ (Fin 1 → Beam) where
   toFun i _ := i

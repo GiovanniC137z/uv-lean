@@ -24,6 +24,9 @@ theorem grid_oscillation (hd : 0<d) (ha : 0≤A)
   let v (i : Fin 4) := u i • (osAxis i).val
   have hv : ∑ i, v i = u := by
     ext j
+    change (EuclideanSpace.proj j : V →L[ℝ] ℝ) (∑ i,v i) = _
+    rw [map_sum]
+    change (∑ i,v i j) = u j
     simp [v,osAxis,EuclideanSpace.single_apply]
   have aux (s : Finset (Fin 4)) :
       ‖F (x + ∑ i∈s,v i) - F x‖ ≤ s.card * (A*d^(n+1)) := by

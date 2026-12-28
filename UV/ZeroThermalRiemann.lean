@@ -34,8 +34,10 @@ theorem shifted_grid {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
   have hv : Tendsto (fun i => p i-z) l (𝓝 0) := by simpa using hp.sub_const z
   obtain ⟨C,hC,hb⟩ := shift_bound hm hs u z
   have hc : Continuous (Function.uncurry (fun q => thermalResponse m σ u (q+z))) := by
-    exact (response_continuous hm hs u).comp
+    have h := (response_continuous hm hs u).comp
       (show Continuous (fun x : V × V => (x.1+z,x.2)) by fun_prop)
+    simp only [Function.comp_def,Function.uncurry] at h ⊢
+    exact h
   have he := moving_riemann_packet mesh pos hv (fun q => thermalResponse m σ u (q+z)) hc hC hb
   simp only [sub_add_cancel,zero_add] at he
   exact he

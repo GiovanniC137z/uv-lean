@@ -13,7 +13,7 @@ local instance : BorelSpace DiracMatrix := ⟨rfl⟩
 
 local notation "V" => OSFourSpace
 
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 3800000
 
 def direct (m σ : ℝ) (u : ConeUnitDirection) (p k : V) :=
   (contactTerm m σ u p k).re
@@ -30,10 +30,16 @@ theorem thermal_integrable (u : ConeUnitDirection) (p : V) :
   let tr := (Matrix.traceLinearMap (Fin 4) ℂ ℂ).toContinuousLinearMap
   have hc : Continuous (fun k : V => (p,k)) := by fun_prop
   have hl : Continuous (direct m σ u p) :=
-    Complex.continuous_re.comp (tr.continuous.comp ((thermal_cont hm hs u 0 ![1,-1]).comp hc))
+    by
+      have a := Complex.continuous_re.comp (tr.continuous.comp ((thermal_cont hm hs u 0 ![1,-1]).comp hc))
+      simp only [Function.comp_def] at a
+      exact a
   have hr : Continuous (twoStep m σ u p) :=
-    Complex.continuous_re.comp (tr.continuous.comp (((thermal_cont hm hs u 0
-      (fun _ : Fin 1 => 1)).mul (thermal_cont hm hs u 1 (fun _ : Fin 1 => -1))).comp hc))
+    by
+      have a := Complex.continuous_re.comp (tr.continuous.comp (((thermal_cont hm hs u 0
+        (fun _ : Fin 1 => 1)).mul (thermal_cont hm hs u 1 (fun _ : Fin 1 => -1))).comp hc))
+      simp only [Function.comp_def] at a
+      exact a
   have hi := normal_packet_weight_integrable.const_mul A
   exact ⟨hi.mono' hl.aestronglyMeasurable (ae_of_all _ fun k =>
     (Complex.abs_re_le_norm _).trans ((le_add_of_nonneg_right (norm_nonneg _)).trans (h p k le_rfl))),
