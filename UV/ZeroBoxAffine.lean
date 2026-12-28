@@ -29,7 +29,6 @@ def LoopAffine (τ : I → ℝ → Q → Q) : RootedClosedWord Q → Prop
 
 variable {A B C : Type*} {n : ℕ}
 
-omit [DecidableEq ι] in
 theorem variable_tensor {M : A → CTField Q Mat} {N : B → CTField Q Mat}
     {f g : CTField Q Mat} (hf : Varies τ M n f) (hg : Varies τ N n g) :
     Varies τ (times M N) n (fun s x => f s x * g s x) :=

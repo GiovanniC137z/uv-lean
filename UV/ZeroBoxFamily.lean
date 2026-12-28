@@ -64,7 +64,7 @@ theorem Varies.scale [IsScalarTower ℝ ℂ D] (h : Varies τ F n f) {u : Q → 
     simp only [hs]
     exact (he s x t).const_smul _
 
-variable {ι : Type*} [Fintype ι]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 local notation "Mat" => Matrix ι ι ℂ
 
 theorem variable_product {M : A → CTField Q Mat} {N : B → CTField Q Mat}

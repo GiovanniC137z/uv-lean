@@ -1,6 +1,9 @@
 import UV.ZeroBoxFTC
 import UV.ZeroBoxMixed
-import UV.ZeroBoxContinuous
+import UV.ZeroBoxProbe
 import UV.ZeroBoxTested
 import UV.ZeroBoxWinding
 import UV.ZeroBoxAffine
+import UV.ZeroBoxInsertion
+import UV.ZeroBoxFractions
+import UV.ZeroBoxAtPoint
