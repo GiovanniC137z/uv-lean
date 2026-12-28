@@ -48,7 +48,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | verified |
 | [prop:s6-heatlink-soft](../paper/current/UV.tex#L8025) | verified |
 | [cor:geom-uv-commonsink](../paper/current/UV.tex#L8131) | verified |
-| [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | partial |
+| [prop:softward-torus-uv](../paper/current/UV.tex#L8231) | verified |
 | [thm:softward-real-charge-uv](../paper/current/UV.tex#L8338) | partial |
 | [thm:softward-allmass-uv](../paper/current/UV.tex#L8438) | partial |
 | [prop:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8668) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-706 of 758 labels have an individual mapping, including 540 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+707 of 758 labels have an individual mapping, including 541 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -315,7 +315,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:s6-zero](../paper/current/UV.tex#L8004) | verified |
 | [eq:s6-eachleg](../paper/current/UV.tex#L8035) | verified |
 | [eq:s6-massres](../paper/current/UV.tex#L8049) | verified |
-| [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | No separate equation mapping |
+| [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | verified |
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | No separate equation mapping |
 | [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | No separate equation mapping |
 | [eq:softward-anisotropic-uv](../paper/current/UV.tex#L8571) | No separate equation mapping |

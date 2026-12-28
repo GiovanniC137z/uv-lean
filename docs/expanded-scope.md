@@ -4,7 +4,59 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 155 proved named results, 29 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 156 proved named results, 28 partial results, 13 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+
+### A common soft coefficient for the continuum and the torus
+
+The [two-point proposition](../paper/current/UV.tex#L8231-L8250) asks for
+an order-by-order statement. The charge weights, graph signs and symmetry
+factors enter linearly. Lean treats an arbitrary finite weighted family.
+Each [proper routing](../UV/ZeroRotationOrder.lean) specifies the charged
+loops, all incidence slots, the independent photon chords, the remaining
+tree momenta and the conservation equations. A nonzero scalar integer
+coefficient of a chord on each tree line [ensures properness](../UV/ZeroRotationRoute.lean).
+Scalar linear combinations commute with simultaneous rotations.
+
+Put $d=R^{-1}$. Both the charged sums and the independent photon sums use
+$d^4/(2\pi)^4$. The omitted Maxwell zero mode contributes zero to every sewn
+term. On the other modes the gap is at least $d$. For a charged trace $F$
+the [quadrature argument](../UV/ZeroGridQuadrature.lean) proves, at each
+fixed integer $N\geq 0$,
+
+$$
+\left|d^4\sum_{k\in\mathbb Z^4}F(dk)-\int_{\mathbb R^4}F(z)\,d^4z\right|
+\le C_N d^N.
+$$
+
+The constants are uniform in the photon transfers and the unit incidence
+vectors. The mean of the translated sum over a period cell equals the
+integral. Iterating the cell error reduces it to finite differences of
+massive inverses and marked links. The bounds keep the complete trace,
+including several marks on a common link. With $I$ internal photons take
+$N=2I+3$. The bare denominators and the external division together cost
+at most $d^{-2I-2}$. The [remaining error](../UV/ZeroTorusLoss.lean) is
+bounded by $C d$ times an integrable envelope with uniformly bounded chord sums.
+These polynomial rates suffice here. The exponential Poisson estimate
+in the manuscript would be stronger.
+
+There are still two limits to identify. In the continuum, the two external
+slots vanish separately at zero by the integrated Ward bounds. Mixed
+differences through order three yield [a unique divided limit](../UV/ZeroSlotSigns.lean)
+along each ray. The chord estimates then [control moving offsets](../UV/ZeroContinuumLimit.lean).
+The full contraction sums over an orthonormal frame at each internal end.
+On the reference axis, sign flips kill the off-diagonal transverse entries
+and coordinate swaps give equality of the three diagonal entries.
+[Rotation of the charged traces and the chords](../UV/ZeroRotationIntegral.lean)
+transports this coefficient to every unit direction.
+
+The [joint theorem](../UV/ZeroRotationJoint.lean) uses the physical transfer
+on the tree lines in **both** expressions. For $p_R\ne0$, $p_R\to0$ and
+$p_R/|p_R|\to v$, the continuum expression and the torus expression on its
+reciprocal grid converge after division by $|p_R|^2$ to the same
+$c_j(I-vv^{\mathsf T})$ on the transverse space. The
+[first-mode specialization](../UV/ZeroRotationCoordinate.lean) includes
+each coordinate axis. The argument neither sums the electric series nor
+establishes a uniform susceptibility estimate at finite charge.
 
 ### An observable change in the magnetic channel
 
@@ -44,8 +96,17 @@ $t$ while $\omega_1=1/R$ stays nonzero on each box. All four signed waves
 therefore give the same strict sign in the limit. Continuity of the connected
 variation gives a change for every sufficiently small nonzero charge
 on that box. [The resulting theorem](../UV/ZeroSpatialMagnetic.lean) uses
-periodic charged spinors. This witness does not require the stronger
-lowest-spatial-mode or antiperiodic variants discussed in the proof.
+periodic charged spinors.
+
+The [first-mode proof](../UV/ZeroLowestMagnetic.lean) now also takes **both**
+the first spatial and first carrier labels exactly as in the manuscript.
+For the four signed waves, $|p|^2=2/R^2$ and $p\perp e_2$.
+The continuum connected variation has a strictly negative quadratic
+term. The finite-mesh error is at most $C/R^3$, uniformly under
+[translations of the charged loop](../UV/ZeroRotationFirst.lean). It
+therefore preserves the strict sign at sufficiently large $R$.
+The normalized determinant argument is for periodic charged spinors.
+The translated sum bound alone does not identify a second determinant.
 
 ### The charged open covariance on both carrier grids
 
@@ -390,7 +451,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 540 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 52 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 532 verified displays, 208 partial proofs, 263 definitions or hypotheses, two external dependencies and 112 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 532 verified displays, 208 partial proofs, 263 definitions or hypotheses, two external dependencies and 112 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
@@ -465,7 +526,7 @@ The seven kernel-family displays reuse the earlier scalar measure proofs with th
 
 [Partition](../UV/HeatLinkFixedSource.lean) · [Normalized source](../UV/HeatLinkFixedProbes.lean) · [Charge continuity](../UV/HeatLinkChargeContinuity.lean)
 
-**Soft photon lattice limit.** For continuum charged vertices, fixed tests, nonzero tree routings and vanishing affine offsets, the lattice sum minus the corresponding moving continuum integral tends to zero even after division by $|p|^2$. This includes the lowest nonzero external modes as the mesh shrinks. Replacing all charged torus vertices uniformly and proving the final arbitrary-order soft limit remain open. [Lattice estimate](../UV/SoftTorusPhotonLimit.lean)
+**Soft photon lattice limit.** For continuum charged vertices, fixed tests, nonzero tree routings and vanishing affine offsets, the lattice sum minus the corresponding moving continuum integral tends to zero even after division by $|p|^2$. This includes the lowest nonzero external modes as the mesh shrinks. The [complete graph proof](#a-common-soft-coefficient-for-the-continuum-and-the-torus) derives the charged replacement and the common soft coefficient at arbitrary finite order. [Lattice estimate](../UV/SoftTorusPhotonLimit.lean)
 
 ### Charged loops, normal spin and current coefficients
 
@@ -724,7 +785,7 @@ The zero-mean assumption on the curvature probe matters at every order. When the
 
 ### Lowest torus modes of the Wilson heat link
 
-For the native one-loop bubble and its direct contact, both zero-transfer derivatives pass through the full charged lattice sum at each positive reciprocal spacing. With the original spin trace and orthogonal unit directions, this normalized curvature tends to the strictly positive continuum Maxwell coefficient for every positive mass and width. For an external transfer that moves with the lattice, division by $|p|^2$ needs a rate. Lean proves that an exponential winding error suffices down to $|p|=1/R$, including bounded antiperiodic winding phases, and bounds the normalized count of a shifted soft ball by $(2ε+d)^4$ at mesh $d$. The requisite contour and Poisson estimates for every charged vertex and the source identification for general proper graphs remain open. [Manuscript proposition](../paper/current/UV.tex#L8231) · [Native torus curvature](../UV/HeatMaxwellTorusCurvature.lean) · [Winding and soft limits](../UV/HeatMaxwellWindingEstimate.lean) · [Lattice count](../UV/SoftTorusCellCount.lean)
+For the native one-loop bubble and its direct contact, both zero-transfer derivatives pass through the full charged lattice sum at each positive reciprocal spacing. With the original spin trace and orthogonal unit directions, this normalized curvature tends to the strictly positive continuum Maxwell coefficient for every positive mass and width. For an external transfer that moves with the lattice, division by $|p|^2$ needs a rate. Lean proves that an exponential winding error suffices down to $|p|=1/R$, including bounded antiperiodic winding phases, and bounds the normalized count of a shifted soft ball by $(2ε+d)^4$ at mesh $d$. The uniform finite-difference proof yields every fixed power of the mesh for all the charged vertices. It proves the graph limit without requiring exponential accuracy. [Manuscript proposition](../paper/current/UV.tex#L8231) · [Native torus curvature](../UV/HeatMaxwellTorusCurvature.lean) · [Winding and soft limits](../UV/HeatMaxwellWindingEstimate.lean) · [Lattice count](../UV/SoftTorusCellCount.lean)
 
 ### Fluctuating charged midpoint
 
