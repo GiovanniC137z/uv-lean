@@ -2,14 +2,14 @@ import UV.ContinueRepairResultKinetic
 import UV.GaussianSymbol
 import UV.ContinueOrderedTorusShell
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import UV.ContinueTwoBandSpectralPulse
-import UV.ContinueOrderedTorusTree
 import UV.ContinueOrderedTorusMarks
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import UV.ContinueRepairResultTransfer
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import UV.MovingSeamTrace
 import UV.ContinueTwoBandFourierCycles
 import Mathlib.MeasureTheory.Integral.Pi
+import UV.ContinueTwoBandSpectralPulse
+import UV.ContinueOrderedTorusTree
 
 /-! A compact smooth chart for the order-one-half kinetic square root. The added boundary s = 0 represents large spatial momentum. It does not change the temporal component of the sector plane. -/
 
@@ -89,145 +89,6 @@ theorem shell_zoom {m τ s : ℝ} (hm : 0<m) (hτ : 0<τ) (hs : 0<s) (k : K) :
   congr 1
   change s * diagonal m τ k - m*s = _
   ring
-
-end UV.FixedShell
-
-end
-
-/-! Absorb the polynomial cost of Wilson transfers in a strictly positive fraction of the optical width, and Gaussian momentum powers in half of a charged lapse. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-theorem polynomial_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
-    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
-      (1+x)^n ≤ C*exp (a*x) := by
-  refine ⟨a⁻¹^n * n.factorial * exp a,by positivity,fun x hx => ?_⟩
-  have hf : 0<(n.factorial:ℝ) := by positivity
-  have h := (div_le_iff₀ hf).mp (pow_div_factorial_le_exp (a*(1+x)) (by positivity) n)
-  calc
-    _ = a⁻¹^n * (a*(1+x))^n := by rw [←mul_pow,←mul_assoc,inv_mul_cancel₀ ha.ne',one_mul]
-    _ ≤ a⁻¹^n * (exp (a*(1+x))*n.factorial) := mul_le_mul_of_nonneg_left h (by positivity)
-    _ = _ := by rw [mul_add,mul_one,exp_add]; ring
-
-theorem gaussian_loss {τ : ℝ} (hτ : 0<τ) (n : ℕ) :
-    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
-      (1+x)^n * exp (-(τ*x^2)) ≤ C*exp (-(τ/2*x^2)) := by
-  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos hτ) n
-  refine ⟨2^n*C,by positivity,fun x hx => ?_⟩
-  have hr : 1+x ≤ 2*(1+x^2) := by nlinarith [sq_nonneg (x-1/4)]
-  have hv := (pow_le_pow_left₀ (by positivity) hr n)
-  rw [mul_pow] at hv
-  have hu := hv.trans (mul_le_mul_of_nonneg_left (h (x^2) (sq_nonneg x)) (by positivity))
-  refine (mul_le_mul_of_nonneg_right hu (exp_pos _).le).trans_eq ?_
-  rw [←mul_assoc, mul_assoc (_ * C),←exp_add]
-  ring_nf
-
-theorem temporal_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
-    ∃ B : ℝ, 0<B ∧ ∀ x : ℝ, 0≤x →
-      (1+x)^n * exp (-(a*x)) ≤ B*exp (-(a/2*x)) := by
-  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos ha) n
-  refine ⟨C,hC,fun x hx => ?_⟩
-  refine (mul_le_mul_of_nonneg_right (h x hx) (exp_pos _).le).trans_eq ?_
-  rw [mul_assoc,←exp_add]
-  ring_nf
-
-end UV.FixedShell
-
-end
-
-/-! The sampled scalar potential is removed by its time primitive. Keep the compensating phase at charged endpoints and a separate real angular frequency on each Coulomb line. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
-
-def scalarWidth (ν : ℝ) : ℝ := (1+|ν|)⁻¹
-
-theorem pulse_budget (ν t : ℝ) : |ν| * ‖hoppingPulse ν t‖ ≤ 2 := by
-  by_cases hν : ν=0
-  · simp [hν]
-  have hn := abs_pos.mpr hν
-  rw [hopping_pulse_formula hν,norm_div,norm_mul,Complex.norm_I,one_mul,Complex.norm_real,
-    Real.norm_eq_abs,mul_div_cancel₀ _ hn.ne']
-  exact (norm_sub_le _ _).trans (by rw [opening_fourier_wave_norm,norm_one]; norm_num)
-
-theorem pulse_decay {T t : ℝ} (ht : t ∈ Icc 0 T) (ν : ℝ) :
-    ‖hoppingPulse ν t‖ ≤ (T+2)*scalarWidth ν := by
-  have hf := hopping_pulse_norm ν t
-  rw [abs_of_nonneg ht.1] at hf
-  rw [scalarWidth,←div_eq_mul_inv,le_div_iff₀ (by positivity)]
-  nlinarith [pulse_budget ν t,ht.2]
-
-theorem pulse_joint : Measurable (fun z : ℝ × ℝ => hoppingPulse z.1 z.2) := by
-  have he : (fun z : ℝ × ℝ => hoppingPulse z.1 z.2) =
-      fun z => if z.1=0 then (z.2:ℂ)
-        else (openingFourierWave z.1 z.2-1)/(Complex.I*z.1) := by
-    funext z
-    split_ifs with h
-    · rw [h,hopping_pulse_zero]
-    exact hopping_pulse_formula h _
-  rw [he]
-  refine Measurable.ite (measurableSet_eq_fun measurable_fst measurable_const) ?_ ?_
-  · fun_prop
-  unfold openingFourierWave
-  fun_prop
-
-abbrev Kind := OrderedPhotonKind
-def timeCost (b : Kind) (ν : ℝ) : ℝ :=
-  match b with
-  | .coulomb => scalarWidth ν
-  | .transverse => 1
-
-def markFactor (a : ℝ) (b : Kind) (ν t : ℝ) (p : K) : ℂ :=
-  (exp (-(a*‖p‖)):ℂ) * match b with
-    | .transverse => openingFourierWave ν t
-    | .coulomb => (‖p‖:ℂ) * hoppingPulse ν t
-
-def endCost (a : ℝ) (b : Kind) (ν : ℝ) (p : K) := exp (-(a/2*‖p‖))*timeCost b ν
-
-theorem time_pos (b : Kind) (ν : ℝ) : 0 < timeCost b ν := by
-  cases b <;> simp only [timeCost,scalarWidth] <;> positivity
-
-theorem end_pos (a : ℝ) (b : Kind) (ν : ℝ) (p : K) : 0 < endCost a b ν p :=
-  mul_pos (exp_pos _) (time_pos _ _)
-
-theorem factor_norm {T t : ℝ} (h : t ∈ Icc 0 T) (a : ℝ) (b : Kind)
-    (ν : ℝ) (p : K) :
-    ‖markFactor a b ν t p‖ ≤ exp (-(a*‖p‖)) * ((1+‖p‖)*((T+2)*timeCost b ν)) := by
-  have ht := h.1.trans h.2
-  unfold markFactor
-  rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
-  apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
-  cases b with
-  | transverse =>
-    simp only [opening_fourier_wave_norm,timeCost,mul_one]
-    nlinarith [norm_nonneg p]
-  | coulomb =>
-    simp only [norm_mul,Complex.norm_real,norm_norm,timeCost]
-    exact mul_le_mul (by linarith) (pulse_decay h ν) (norm_nonneg _) (by positivity)
-
-theorem factor_uniform {a T : ℝ} (ha : 0<a) (ht : 0≤T) :
-    ∃ C : ℝ,0<C ∧ ∀ (b : Kind) (ν : ℝ) (p : K) (t : ℝ),t ∈ Icc 0 T →
-      (1+‖p‖)*‖markFactor a b ν t p‖ ≤ C*endCost a b ν p := by
-  obtain ⟨C,hC,h⟩ := temporal_loss ha 2
-  refine ⟨C*(T+2),by positivity,fun b ν p t he => ?_⟩
-  have hh := mul_le_mul_of_nonneg_right (h ‖p‖ (norm_nonneg _))
-    (mul_nonneg (show 0≤T+2 by positivity) (time_pos b ν).le)
-  refine (mul_le_mul_of_nonneg_left (factor_norm he a b ν p) (by positivity)).trans ?_
-  unfold endCost
-  convert hh using 1 <;> ring
 
 end UV.FixedShell
 
@@ -522,6 +383,53 @@ end UV.FixedShell
 
 end
 
+/-! Absorb the polynomial cost of Wilson transfers in a strictly positive fraction of the optical width, and Gaussian momentum powers in half of a charged lapse. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+theorem polynomial_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n ≤ C*exp (a*x) := by
+  refine ⟨a⁻¹^n * n.factorial * exp a,by positivity,fun x hx => ?_⟩
+  have hf : 0<(n.factorial:ℝ) := by positivity
+  have h := (div_le_iff₀ hf).mp (pow_div_factorial_le_exp (a*(1+x)) (by positivity) n)
+  calc
+    _ = a⁻¹^n * (a*(1+x))^n := by rw [←mul_pow,←mul_assoc,inv_mul_cancel₀ ha.ne',one_mul]
+    _ ≤ a⁻¹^n * (exp (a*(1+x))*n.factorial) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = _ := by rw [mul_add,mul_one,exp_add]; ring
+
+theorem gaussian_loss {τ : ℝ} (hτ : 0<τ) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n * exp (-(τ*x^2)) ≤ C*exp (-(τ/2*x^2)) := by
+  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos hτ) n
+  refine ⟨2^n*C,by positivity,fun x hx => ?_⟩
+  have hr : 1+x ≤ 2*(1+x^2) := by nlinarith [sq_nonneg (x-1/4)]
+  have hv := (pow_le_pow_left₀ (by positivity) hr n)
+  rw [mul_pow] at hv
+  have hu := hv.trans (mul_le_mul_of_nonneg_left (h (x^2) (sq_nonneg x)) (by positivity))
+  refine (mul_le_mul_of_nonneg_right hu (exp_pos _).le).trans_eq ?_
+  rw [←mul_assoc, mul_assoc (_ * C),←exp_add]
+  ring_nf
+
+theorem temporal_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
+    ∃ B : ℝ, 0<B ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n * exp (-(a*x)) ≤ B*exp (-(a/2*x)) := by
+  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos ha) n
+  refine ⟨C,hC,fun x hx => ?_⟩
+  refine (mul_le_mul_of_nonneg_right (h x hx) (exp_pos _).le).trans_eq ?_
+  rw [mul_assoc,←exp_add]
+  ring_nf
+
+end UV.FixedShell
+
+end
+
 /-! The heat-damped Clifford vector differentiated on a Wilson chord. All orders retain a Gaussian with half the original lapse. -/
 
 noncomputable section
@@ -649,216 +557,6 @@ theorem hop_square_sum {δ : Fin 3 → ℝ} (hδ : ∀ i,0<δ i) {τ : ℝ} (hτ
   refine ⟨hi,(hi.tsum_le_tsum hp (hs.mul_left D)).trans ?_⟩
   rw [tsum_mul_left,sq]
   exact mul_le_mul_of_nonneg_left h hD
-
-end UV.FixedShell
-
-end
-
-/-! All the labels on one straight lifted chord. The real interpolation parameters are independent for different insertions. Polarizations are unit vectors in the fixed spatial plane. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
-
-structure Leg (X : Type) [MeasurableSpace X] where
-  kind : Kind
-  mode : X → Site
-  measurable : Measurable mode
-  momentum : Site → K
-  direction : Site → UnitVector Spatial
-  aligned : ∀ j,kind = .coulomb → momentum j = ‖momentum j‖ • (direction j).val
-  transverse : ∀ j,kind = .transverse → ⟪momentum j,(direction j).val⟫ = 0
-  freq : X → ℝ
-  freq_meas : Measurable freq
-  fraction : X → ℝ
-  fraction_meas : Measurable fraction
-  inside : ∀ x, fraction x ∈ Icc 0 1
-
-variable {X : Type} [MeasurableSpace X] {n : ℕ}
-abbrev Chord (X : Type) [MeasurableSpace X] (n : ℕ) := Fin n → Leg X
-def kick (d : Leg X) (x : X) := d.momentum (d.mode x)
-def axis (l : Chord X n) (x : X) : Directions n := fun i => (l i).direction ((l i).mode x)
-def shift (l : Chord X n) (x : X) := ∑ i,(l i).fraction x • kick (l i) x
-def transfer (l : Chord X n) (x : X) := ∑ i,kick (l i) x
-def size (l : Chord X n) (x : X) := ∏ i,(1+‖kick (l i) x‖)
-def phases (a : ℝ) (l : Chord X n) (x : X) (t : ℝ) :=
-  ∏ i,markFactor a (l i).kind ((l i).freq x) t (kick (l i) x)
-def bill (a : ℝ) (l : Chord X n) (x : X) :=
-  ∏ i,endCost a (l i).kind ((l i).freq x) (kick (l i) x)
-
-theorem kick_meas (d : Leg X) : Measurable (kick d) :=
-  (measurable_of_countable d.momentum).comp d.measurable
-
-theorem shift_meas (l : Chord X n) : Measurable (shift l) :=
-  Finset.measurable_fun_sum _ fun i _ => (l i).fraction_meas.smul (kick_meas _)
-
-theorem transfer_meas (l : Chord X n) : Measurable (transfer l) :=
-  Finset.measurable_fun_sum _ fun i _ => kick_meas (l i)
-
-theorem size_one (l : Chord X n) (x : X) : 1 ≤ size l x :=
-  Finset.one_le_prod fun i _ => le_add_of_nonneg_right (norm_nonneg (kick (l i) x))
-
-theorem bill_pos (a : ℝ) (l : Chord X n) (x : X) : 0 < bill a l x :=
-  Finset.prod_pos fun i _ => end_pos a (l i).kind ((l i).freq x) (kick (l i) x)
-
-theorem phase_meas (a : ℝ) (l : Chord X n) :
-    Measurable (fun z : X × ℝ => phases a l z.1 z.2) := by
-  refine Finset.measurable_fun_prod _ (fun i _ => ?_)
-  have hp := (kick_meas (l i)).comp (measurable_fst (β := ℝ))
-  have hf := (l i).freq_meas.comp (measurable_fst (β := ℝ))
-  unfold markFactor
-  refine Measurable.mul (by fun_prop) ?_
-  cases (l i).kind with
-  | transverse =>
-    unfold openingFourierWave
-    fun_prop
-  | coulomb =>
-    exact (Complex.continuous_ofReal.measurable.comp hp.norm).mul
-      (pulse_joint.comp (hf.prodMk measurable_snd))
-
-theorem phase_cost {T a C : ℝ} (hb : ∀ (b : Kind) (ν : ℝ) (p : K) (t : ℝ), t ∈ Icc 0 T →
-      (1+‖p‖)*‖markFactor a b ν t p‖ ≤ C*endCost a b ν p)
-    (l : Chord X n) (x : X) {t : ℝ} (ht : t ∈ Icc 0 T) :
-    size l x * ‖phases a l x t‖ ≤ C^n * bill a l x := by
-  rw [size,phases,norm_prod,←Finset.prod_mul_distrib]
-  apply (Finset.prod_le_prod (fun i _ => mul_nonneg
-    (by positivity) (norm_nonneg _)) (fun i _ => hb _ _ _ t ht)).trans_eq
-  rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin,bill]
-
-end UV.FixedShell
-
-end
-
-/-! Spatial endpoint phases act by exact finite differences. This gives one new unit direction and a separate chord variable even on a previously differentiated symbol. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
-    {f : K → E}
-
-def evalAt (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (u : Directions n) :
-    (K[×n]→L[ℝ] E) →L[ℝ] E :=
-  LinearMap.mkContinuous
-    ({ toFun := fun A => A (fun i => (u i).val)
-       map_add' := fun _ _ => rfl
-       map_smul' := fun _ _ => rfl } : (K[×n]→L[ℝ] E) →ₗ[ℝ] E) 1 (fun A => by
-      have h := A.le_opNorm (fun i => (u i).val)
-      have hu (i : Fin n) : ‖(u i).val‖ = 1 := (u i).property
-      simp only [hu,Finset.prod_const_one,mul_one] at h
-      rw [one_mul]
-      exact h)
-
-theorem mark_cont (hf : ContDiff ℝ ∞ f) (u : Directions n) :
-    Continuous (mark f u) :=
-  (evalAt E u).continuous.comp (hf.continuous_iteratedFDeriv (all_orders n))
-
-theorem mark_step (hf : ContDiff ℝ ∞ f) (u : Directions n) (v : UnitVector Spatial)
-    (k : K) (r t : ℝ) :
-    HasDerivAt (fun a : ℝ => mark f u (k+a • (r • v.val)))
-      (r • mark f (Fin.cons v u) (k+t • (r • v.val))) t := by
-  have hd := hf.differentiable_iteratedFDeriv
-    (m:=n) (lt_of_lt_of_le (show (n : WithTop ℕ∞) < (↑(n+1:ℕ) : WithTop ℕ∞) by
-      exact_mod_cast Nat.lt_succ_self n) (all_orders (n+1)))
-  have hk : HasDerivAt (fun a : ℝ => k+a • (r • v.val)) (r • v.val) t := by
-    simpa only [one_smul] using ((hasDerivAt_id' t).smul_const (r • v.val)).const_add k
-  have hg := (evalAt E u).hasFDerivAt.comp_hasDerivAt t
-    ((hd _).hasFDerivAt.comp_hasDerivAt t hk)
-  rw [map_smul,map_smul] at hg
-  have he : mark f (Fin.cons v u) (k+t • (r • v.val)) =
-      (evalAt E u) (fderiv ℝ (iteratedFDeriv ℝ n f) (k+t • (r • v.val)) v.val) := by
-    rw [mark,iteratedFDeriv_succ_apply_left]
-    simp only [Fin.cons_zero]
-    rfl
-  rw [he]
-  exact hg
-
-theorem endpoint_difference [CompleteSpace E] (hf : ContDiff ℝ ∞ f)
-    (u : Directions n) (v : UnitVector Spatial) (k p : K) (hp : p = ‖p‖ • v.val) :
-    mark f u (k+p) - mark f u k =
-      ∫ t in (0:ℝ)..1, ‖p‖ • mark f (Fin.cons v u) (k+t • p) := by
-  have hd (t : ℝ) : HasDerivAt (fun a : ℝ => mark f u (k+a • p))
-      (‖p‖ • mark f (Fin.cons v u) (k+t • p)) t := by
-    simpa only [← hp] using mark_step hf u v k ‖p‖ t
-  have hc : Continuous (fun t : ℝ => ‖p‖ • mark f (Fin.cons v u) (k+t • p)) :=
-    continuous_const.smul ((mark_cont hf _).comp
-      (continuous_const.add (continuous_id.smul continuous_const)))
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun t _ => hd t) (hc.intervalIntegrable 0 1),one_smul,zero_smul,add_zero]
-
-end UV.FixedShell
-
-end
-
-/-! Uniform momentum comparison for the two halves of the kinetic square at their common intermediate point. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-variable {X : Type} [MeasurableSpace X] {n m : ℕ}
-
-theorem point_meas {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [MeasurableSpace E] [BorelSpace E] {f : K → E} (hf : ContDiff ℝ ∞ f)
-    (l : Chord X n) {k : X → K} (hk : Measurable k) :
-    Measurable (fun x => mark f (axis l x) (k x)) := by
-  have h : Measurable (fun z : K × (Fin n → Site) =>
-      mark f (fun i => (l i).direction (z.2 i)) z.1) :=
-    measurable_from_prod_countable_left (fun b =>
-      (mark_cont hf (fun i => (l i).direction (b i))).measurable)
-  exact h.comp (hk.prodMk (measurable_pi_lambda _ fun i => (l i).measurable))
-
-theorem large_prod (w : Fin n → ℝ) (hw : ∀ i,0≤w i) (s : Finset (Fin n)) :
-    1+∑ i ∈ s,w i ≤ ∏ i ∈ s,(1+w i) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [Finset.prod_insert hi,Finset.sum_insert hi]
-    have h := Finset.sum_nonneg (s:=s) (fun j _ => hw j)
-    nlinarith [hw i,mul_le_mul_of_nonneg_left ih (hw i)]
-
-theorem distances (l : Chord X n) (x : X) :
-    1+‖shift l x‖ ≤ size l x ∧ 1+‖shift l x - transfer l x‖ ≤ size l x := by
-  have hp := large_prod (fun i => ‖kick (l i) x‖) (fun i => norm_nonneg _) Finset.univ
-  have ht (i : Fin n) := (l i).inside x
-  constructor
-  · apply le_trans _ hp
-    refine add_le_add le_rfl ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_))
-    rw [norm_smul,Real.norm_of_nonneg (ht i).1]
-    exact mul_le_of_le_one_left (norm_nonneg _) (ht i).2
-  unfold shift transfer
-  rw [←Finset.sum_sub_distrib]
-  apply le_trans _ hp
-  refine add_le_add le_rfl ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_))
-  rw [show (l i).fraction x • kick (l i) x - kick (l i) x =
-      ((l i).fraction x - 1) • kick (l i) x by rw [sub_smul,one_smul],norm_smul,Real.norm_eq_abs]
-  exact mul_le_of_le_one_left (norm_nonneg _) (abs_le.mpr
-    ⟨by linarith [(ht i).1],by linarith [(ht i).2]⟩)
-
-theorem link_distance (l : Chord X n) (d : Chord X m) (x : X) (b : K) :
-    2+‖(b + shift l x)-(b + transfer l x + shift d x)‖ ≤ 2*size l x*size d x := by
-  rw [show (b + shift l x)-(b + transfer l x + shift d x) =
-    (shift l x - transfer l x)-shift d x by abel]
-  have hx := size_one l x
-  have hy := size_one d x
-  nlinarith [norm_sub_le (shift l x-transfer l x) (shift d x),
-    (distances l x).2,(distances d x).1,mul_le_mul_of_nonneg_left hy
-      (zero_le_one.trans hx),mul_le_mul_of_nonneg_right hx (zero_le_one.trans hy)]
 
 end UV.FixedShell
 
@@ -2587,7 +2285,7 @@ open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 2800000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
@@ -2597,34 +2295,42 @@ variable {X : Type} [MeasurableSpace X] {T : ℝ}
 def track (D : ℕ → Segment X T) (x : X) (j : Site) : Circuit :=
   fun i => chargedEdge M (D i) x j
 
-theorem charged_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {t s : Y → ℝ}
+theorem edge_pull (A : X → Site → Edge)
+    (ha : ∀ j, Measurable (fun z : X × ℝ × ℝ => (A z.1 j).val z.2.1 z.2.2)) {x : Y → X} {j : Y → Site} {t s : Y → ℝ}
     (hx : Measurable x) (hj : Measurable j) (ht : Measurable t) (hs : Measurable s) :
-    Measurable (fun y => (chargedEdge M d (x y) (j y)).val (t y) (s y)) := by
+    Measurable (fun y => (A (x y) (j y)).val (t y) (s y)) := by
   have h : Measurable (fun z : (X × ℝ × ℝ) × Site =>
-      (chargedEdge M d z.1.1 z.2).val z.1.2.1 z.1.2.2) :=
-    measurable_from_prod_countable_left (charged_meas M d)
+      (A z.1.1 z.2).val z.1.2.1 z.1.2.2) :=
+    measurable_from_prod_countable_left (ha)
   exact h.comp ((hx.prodMk (ht.prodMk hs)).prodMk hj)
 
-theorem head_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {u s : Y → ℝ}
+theorem wave_pull (T : ℝ) (A : X → Site → Edge)
+    (ha : ∀ j, Measurable (fun z : X × ℝ × ℝ => (A z.1 j).val z.2.1 z.2.2)) {x : Y → X} {j : Y → Site} {u s : Y → ℝ}
     (hx : Measurable x) (hj : Measurable j) (hu : Measurable u) (hs : Measurable s) :
-    Measurable (fun y => headWave T (chargedEdge M d (x y) (j y)) (u y) (s y)) := by
+    Measurable (fun y => headWave T (A (x y) (j y)) (u y) (s y)) := by
   have h : Measurable (fun z : Y × ℝ =>
-      (chargedEdge M d (x z.1) (j z.1)).val z.2 (s z.1) * openingFourierWave (u z.1) z.2) :=
-    (charged_pull M d (hx.comp measurable_fst) (hj.comp measurable_fst)
+      (A (x z.1) (j z.1)).val z.2 (s z.1) * openingFourierWave (u z.1) z.2) :=
+    (edge_pull A ha (hx.comp measurable_fst) (hj.comp measurable_fst)
       measurable_snd (hs.comp measurable_fst)).mul
         (wave_meas.comp ((hu.comp measurable_fst).prodMk measurable_snd))
   exact h.stronglyMeasurable.integral_prod_right'.measurable
 
-theorem port_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {u v : Y → ℝ}
+theorem port_pull (T : ℝ) (A : X → Site → Edge)
+    (ha : ∀ j, Measurable (fun z : X × ℝ × ℝ => (A z.1 j).val z.2.1 z.2.2)) {x : Y → X} {j : Y → Site} {u v : Y → ℝ}
     (hx : Measurable x) (hj : Measurable j) (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun y => port T (chargedEdge M d (x y) (j y)) (u y) (v y)) := by
+    Measurable (fun y => port T (A (x y) (j y)) (u y) (v y)) := by
   have h : Measurable (fun z : Y × ℝ =>
-      headWave T (chargedEdge M d (x z.1) (j z.1)) (u z.1) z.2 *
+      headWave T (A (x z.1) (j z.1)) (u z.1) z.2 *
         openingFourierWave (-(v z.1)) z.2) :=
-    (head_pull M d (hx.comp measurable_fst) (hj.comp measurable_fst)
+    (wave_pull T A ha (hx.comp measurable_fst) (hj.comp measurable_fst)
       (hu.comp measurable_fst) measurable_snd).mul
         (wave_meas.comp ((hv.comp measurable_fst).neg.prodMk measurable_snd))
   exact h.stronglyMeasurable.integral_prod_right'.measurable
+
+theorem charged_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {t s : Y → ℝ}
+    (hx : Measurable x) (hj : Measurable j) (ht : Measurable t) (hs : Measurable s) :
+    Measurable (fun y => (chargedEdge M d (x y) (j y)).val (t y) (s y)) :=
+  edge_pull (chargedEdge M d) (charged_meas M d) hx hj ht hs
 
 theorem chain_pull (n : ℕ) (D : ℕ → Segment X T)
     {x : Y → X} {j : Y → Site} {u v : Y → ℝ} {w : Y → Wires n}
@@ -2633,7 +2339,7 @@ theorem chain_pull (n : ℕ) (D : ℕ → Segment X T)
     Measurable (fun y => chain T n (track M D (x y) (j y)) (u y) (v y) (w y)) := by
   induction n generalizing D u with
   | zero =>
-    simpa only [chain,track] using (port_pull M (D 0) hx hj hu hv)
+    simpa only [chain,track] using (port_pull T (chargedEdge M (D 0)) (charged_meas M (D 0)) hx hj hu hv)
   | succ n ih =>
     have h := (cutWires n).measurable.comp hw
     have hq := port_pull M (D 0) hx hj hu h.fst
@@ -2723,6 +2429,496 @@ theorem one_summed {s : Finset ℕ} {r : ℕ} (hr : r ∈ s) (f : ℕ → Site �
   refine ⟨hf,(hf.tsum_le_tsum hh (hs.1.mul_right C)).trans ?_⟩
   rw [tsum_mul_right,←Finset.mul_prod_erase s b hr]
   exact mul_le_mul_of_nonneg_right hs.2 hc
+
+end UV.FixedShell
+
+end
+
+/-! The product measure keeps the charged trace lattice index and all real carrier variables. The right side contains only the remaining photon and straight-chord costs. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 3500000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable {X : Type} [MeasurableSpace X] {T : ℝ} (M : Model)
+
+theorem closed_cycle (ht : 0≤T) (n : ℕ) (D : ℕ → Segment X T)
+    (b : ℕ → X → ℝ) (h : ∀ i < n+2, BoundedSite (D i).source (b i))
+    {r : ℕ} (hr : r < n+2) (hs : SummedSite (D r).source (b r)) (x : X) :
+    Absolute (traceLaw n) (traceIntegrand M n D x)
+      ((4*π*T)^(n+2) * ∏ i ∈ Finset.range (n+2),b i x) := by
+  unfold traceIntegrand
+  obtain ⟨hi,hu⟩ := one_summed (Finset.mem_range.mpr hr)
+    (fun i => (D i).source.mass x) (fun i => b i x)
+    (fun i _ => (D i).source.nonneg x)
+    (fun i hi => h i (Finset.mem_range.mp hi) x) (hs x)
+  have hm := (trace_meas M n D).comp
+    ((show Measurable (fun _ : TraceSpace n => x) from measurable_const).prodMk measurable_id)
+  simp only [Function.comp_def,id_eq,traceIntegrand] at hm
+  refine (absolute_lattice hm (hi.mul_left ((4*π*T)^(n+2))) (fun j => ?_)).weaken ?_
+  · change Absolute volume (loopPort T n (track M D x j)) _
+    have hc : Absolute volume (loopPort T n (track M D x j))
+        (loopCost T n (track M D x j)) := cycle_estimate ht n (track M D x j)
+    rw [track_prod] at hc
+    exact hc
+  · rw [tsum_mul_left]
+    exact mul_le_mul_of_nonneg_left hu (by positivity)
+
+theorem trace_value (ht : 0<T) (n : ℕ) (D : ℕ → Segment X T)
+    (x : X) (j : Site) :
+    (∫ z, traceIntegrand M n D x (j,z)) = ((2*π:ℝ):ℂ)^(n+2) *
+      diag T (sewAll T (n+1) (track M D x j)) := by
+  unfold traceIntegrand
+  exact carrier_closed ht n (track M D x j)
+
+end UV.FixedShell
+
+end
+
+/-! Smooth charged endpoints need only square-summable Fourier amplitudes. Either endpoint may have its own transfer-dependent reciprocal-lattice translation. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+structure Test where
+  val : Site → ℂ
+  square : Summable (fun j => ‖val j‖^2)
+
+def Test.cost (f : Test) := ∑' j,‖f.val j‖^2
+
+theorem Test.nonneg (f : Test) : 0≤f.cost := tsum_nonneg fun j => sq_nonneg _
+
+def cover (f g : Test) (p q j : Site) := ‖f.val (j+p)‖^2 + ‖g.val (j+q)‖^2
+
+theorem cover_bound (f g : Test) (p q j : Site) :
+    ‖f.val (j+p)‖*‖g.val (j+q)‖ ≤ cover f g p q j := by
+  unfold cover
+  nlinarith [sq_nonneg (‖f.val (j+p)‖-‖g.val (j+q)‖),sq_nonneg ‖f.val (j+p)‖,
+    sq_nonneg ‖g.val (j+q)‖]
+
+theorem cover_sum (f g : Test) (p q : Site) :
+    Summable (cover f g p q) ∧ (∑' j, cover f g p q j) = f.cost + g.cost := by
+  have h : Summable (fun j => ‖f.val (j+p)‖^2) :=
+    f.square.comp_injective (Equiv.addRight p).injective
+  have k : Summable (fun j => ‖g.val (j+q)‖^2) :=
+    g.square.comp_injective (Equiv.addRight q).injective
+  refine ⟨h.add k, (h.tsum_add k).trans ?_⟩
+  exact congrArg₂ (· + ·) ((Equiv.addRight p).tsum_eq (fun j => ‖f.val j‖^2))
+    ((Equiv.addRight q).tsum_eq (fun j => ‖g.val j‖^2))
+
+def lastVertex (X : Type) [MeasurableSpace X] (T : ℝ) : Vertex X T where
+  val _ _ _ := 1
+  mass _ _ := 1
+  nonneg _ _ := zero_le_one
+  bound _ _ _ _ := (norm_one : ‖(1:Spin)‖ = 1).le
+  meas _ := measurable_const
+
+theorem last_bound (X : Type) [MeasurableSpace X] (T : ℝ) :
+    BoundedSite (lastVertex X T) (fun _ => 1) := fun _ _ => le_rfl
+
+variable {Y : Type} [MeasurableSpace Y] {ν : Measure Y} [IsFiniteMeasure ν]
+
+theorem absolute_finite {f : Y → ℂ} {B : ℝ} (h : Measurable f)
+    (hb : ∀ y, ‖f y‖ ≤ B) : Absolute ν f (ν.real univ * B) := by
+  have hi : Integrable f ν := (integrable_const B).mono' h.aestronglyMeasurable
+    (ae_of_all _ hb)
+  refine ⟨hi,(integral_mono hi.norm (integrable_const B) hb).trans_eq ?_⟩
+  rw [integral_const,smul_eq_mul]
+
+theorem two_tests (f g : Test) (p q : Site) {A : Site × Y → ℂ}
+    (h : Measurable A) (C : ℝ) (hc : 0≤C)
+    (hb : ∀ j y, ‖A (j,y)‖ ≤ ‖f.val (j+p)‖*‖g.val (j+q)‖*C) :
+    Absolute (Measure.count.prod ν) A (ν.real univ*(f.cost+g.cost)*C) := by
+  obtain ⟨hs,he⟩ := cover_sum f g p q
+  have hm := (hs.mul_left (ν.real univ)).mul_right C
+  have ha : Absolute (Measure.count.prod ν) A (∑' j,ν.real univ*cover f g p q j*C) := by
+    apply absolute_lattice h hm
+    intro j
+    rw [mul_assoc]
+    exact absolute_finite (h.comp (measurable_const.prodMk measurable_id))
+      (fun y => (hb j y).trans (mul_le_mul_of_nonneg_right (cover_bound f g p q j) hc))
+  rw [tsum_mul_right,tsum_mul_left,he] at ha
+  exact ha
+
+end UV.FixedShell
+
+end
+
+/-! Open lines between charged tests. The auxiliary finite measure may be the product of all vertex times on the slab, including the empty product. Spin indices are retained until the finite contraction. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y] {T : ℝ}
+    {n : ℕ} (M : Model)
+
+structure Times (Y : Type) [MeasurableSpace Y] (n : ℕ) where
+  inTime : Fin n → Y → ℝ
+  outTime : Fin n → Y → ℝ
+  hin : ∀ i,Measurable (inTime i)
+  hout : ∀ i,Measurable (outTime i)
+
+structure Packet (X : Type) [MeasurableSpace X] where
+  test : Test
+  shift : X → Site
+  shift_meas : Measurable shift
+
+variable (D : Fin n → Segment X T) (s : Times Y n) (f g : Packet X)
+
+def runOpen (x : X) (z : Site × Y) : ℂ :=
+  conj (f.test.val (z.1 + f.shift x)) * g.test.val (z.1 + g.shift x) *
+  ∏ i,(chargedEdge M (D i) x z.1).val (s.inTime i z.2) (s.outTime i z.2)
+
+theorem run_meas :
+    Measurable (fun z : X × Site × Y => runOpen M D s f g z.1 z.2) := by
+  have hv (h : Packet X) : Measurable (fun z : X × Site × Y =>
+      h.test.val (z.2.1 + h.shift z.1)) :=
+    (measurable_of_countable h.test.val).comp
+      ((measurable_fst.comp measurable_snd).add (h.shift_meas.comp measurable_fst))
+  refine Measurable.mul ((hv f).star.mul (hv g)) ?_
+  exact Finset.measurable_fun_prod _ fun i _ =>
+    charged_pull M (D i) measurable_fst (measurable_fst.comp measurable_snd)
+      ((s.hin i).comp (measurable_snd.comp measurable_snd))
+      ((s.hout i).comp (measurable_snd.comp measurable_snd))
+
+theorem run_bound (c : Fin n → X → ℝ) (hc : ∀ i,BoundedSite (D i).source (c i))
+    (ν : Measure Y) [IsFiniteMeasure ν] (x : X) :
+    Absolute (Measure.count.prod ν) (runOpen M D s f g x)
+      (ν.real univ*(f.test.cost+g.test.cost) * ∏ i,2*c i x) := by
+  have hn (i : Fin n) := ((D i).source.nonneg x 0).trans (hc i x 0)
+  refine two_tests f.test g.test (f.shift x) (g.shift x)
+    ((run_meas M D s f g).comp (measurable_const.prodMk measurable_id)) _
+    (Finset.prod_nonneg (fun i _ => mul_nonneg (by norm_num) (hn i))) (fun j y => ?_)
+  rw [runOpen,norm_mul,norm_mul,Complex.norm_conj,norm_prod]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply Finset.prod_le_prod (fun i _ => norm_nonneg _)
+  intro i _
+  exact ((chargedEdge M (D i) x j).bounded _ _).trans
+    (mul_le_mul_of_nonneg_left (hc i x j) (by norm_num))
+
+end UV.FixedShell
+
+end
+
+/-! The sampled scalar potential is removed by its time primitive. Keep the compensating phase at charged endpoints and a separate real angular frequency on each Coulomb line. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+def scalarWidth (ν : ℝ) : ℝ := (1+|ν|)⁻¹
+
+theorem pulse_budget (ν t : ℝ) : |ν| * ‖hoppingPulse ν t‖ ≤ 2 := by
+  by_cases hν : ν=0
+  · simp [hν]
+  have hn := abs_pos.mpr hν
+  rw [hopping_pulse_formula hν,norm_div,norm_mul,Complex.norm_I,one_mul,Complex.norm_real,
+    Real.norm_eq_abs,mul_div_cancel₀ _ hn.ne']
+  exact (norm_sub_le _ _).trans (by rw [opening_fourier_wave_norm,norm_one]; norm_num)
+
+theorem pulse_decay {T t : ℝ} (ht : t ∈ Icc 0 T) (ν : ℝ) :
+    ‖hoppingPulse ν t‖ ≤ (T+2)*scalarWidth ν := by
+  have hf := hopping_pulse_norm ν t
+  rw [abs_of_nonneg ht.1] at hf
+  rw [scalarWidth,←div_eq_mul_inv,le_div_iff₀ (by positivity)]
+  nlinarith [pulse_budget ν t,ht.2]
+
+theorem pulse_joint : Measurable (fun z : ℝ × ℝ => hoppingPulse z.1 z.2) := by
+  have he : (fun z : ℝ × ℝ => hoppingPulse z.1 z.2) =
+      fun z => if z.1=0 then (z.2:ℂ)
+        else (openingFourierWave z.1 z.2-1)/(Complex.I*z.1) := by
+    funext z
+    split_ifs with h
+    · rw [h,hopping_pulse_zero]
+    exact hopping_pulse_formula h _
+  rw [he]
+  refine Measurable.ite (measurableSet_eq_fun measurable_fst measurable_const) ?_ ?_
+  · fun_prop
+  unfold openingFourierWave
+  fun_prop
+
+abbrev Kind := OrderedPhotonKind
+def timeCost (b : Kind) (ν : ℝ) : ℝ :=
+  match b with
+  | .coulomb => scalarWidth ν
+  | .transverse => 1
+
+def markFactor (a : ℝ) (b : Kind) (ν t : ℝ) (p : K) : ℂ :=
+  (exp (-(a*‖p‖)):ℂ) * match b with
+    | .transverse => openingFourierWave ν t
+    | .coulomb => (‖p‖:ℂ) * hoppingPulse ν t
+
+def endCost (a : ℝ) (b : Kind) (ν : ℝ) (p : K) := exp (-(a/2*‖p‖))*timeCost b ν
+
+theorem time_pos (b : Kind) (ν : ℝ) : 0 < timeCost b ν := by
+  cases b <;> simp only [timeCost,scalarWidth] <;> positivity
+
+theorem end_pos (a : ℝ) (b : Kind) (ν : ℝ) (p : K) : 0 < endCost a b ν p :=
+  mul_pos (exp_pos _) (time_pos _ _)
+
+theorem factor_norm {T t : ℝ} (h : t ∈ Icc 0 T) (a : ℝ) (b : Kind)
+    (ν : ℝ) (p : K) :
+    ‖markFactor a b ν t p‖ ≤ exp (-(a*‖p‖)) * ((1+‖p‖)*((T+2)*timeCost b ν)) := by
+  have ht := h.1.trans h.2
+  unfold markFactor
+  rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
+  apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
+  cases b with
+  | transverse =>
+    simp only [opening_fourier_wave_norm,timeCost,mul_one]
+    nlinarith [norm_nonneg p]
+  | coulomb =>
+    simp only [norm_mul,Complex.norm_real,norm_norm,timeCost]
+    exact mul_le_mul (by linarith) (pulse_decay h ν) (norm_nonneg _) (by positivity)
+
+theorem factor_uniform {a T : ℝ} (ha : 0<a) (ht : 0≤T) :
+    ∃ C : ℝ,0<C ∧ ∀ (b : Kind) (ν : ℝ) (p : K) (t : ℝ),t ∈ Icc 0 T →
+      (1+‖p‖)*‖markFactor a b ν t p‖ ≤ C*endCost a b ν p := by
+  obtain ⟨C,hC,h⟩ := temporal_loss ha 2
+  refine ⟨C*(T+2),by positivity,fun b ν p t he => ?_⟩
+  have hh := mul_le_mul_of_nonneg_right (h ‖p‖ (norm_nonneg _))
+    (mul_nonneg (show 0≤T+2 by positivity) (time_pos b ν).le)
+  refine (mul_le_mul_of_nonneg_left (factor_norm he a b ν p) (by positivity)).trans ?_
+  unfold endCost
+  convert hh using 1 <;> ring
+
+end UV.FixedShell
+
+end
+
+/-! All the labels on one straight lifted chord. The real interpolation parameters are independent for different insertions. Polarizations are unit vectors in the fixed spatial plane. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+structure Leg (X : Type) [MeasurableSpace X] where
+  kind : Kind
+  mode : X → Site
+  measurable : Measurable mode
+  momentum : Site → K
+  direction : Site → UnitVector Spatial
+  aligned : ∀ j,kind = .coulomb → momentum j = ‖momentum j‖ • (direction j).val
+  transverse : ∀ j,kind = .transverse → ⟪momentum j,(direction j).val⟫ = 0
+  freq : X → ℝ
+  freq_meas : Measurable freq
+  fraction : X → ℝ
+  fraction_meas : Measurable fraction
+  inside : ∀ x, fraction x ∈ Icc 0 1
+
+variable {X : Type} [MeasurableSpace X] {n : ℕ}
+abbrev Chord (X : Type) [MeasurableSpace X] (n : ℕ) := Fin n → Leg X
+def kick (d : Leg X) (x : X) := d.momentum (d.mode x)
+def axis (l : Chord X n) (x : X) : Directions n := fun i => (l i).direction ((l i).mode x)
+def shift (l : Chord X n) (x : X) := ∑ i,(l i).fraction x • kick (l i) x
+def transfer (l : Chord X n) (x : X) := ∑ i,kick (l i) x
+def size (l : Chord X n) (x : X) := ∏ i,(1+‖kick (l i) x‖)
+def phases (a : ℝ) (l : Chord X n) (x : X) (t : ℝ) :=
+  ∏ i,markFactor a (l i).kind ((l i).freq x) t (kick (l i) x)
+def bill (a : ℝ) (l : Chord X n) (x : X) :=
+  ∏ i,endCost a (l i).kind ((l i).freq x) (kick (l i) x)
+
+theorem kick_meas (d : Leg X) : Measurable (kick d) :=
+  (measurable_of_countable d.momentum).comp d.measurable
+
+theorem shift_meas (l : Chord X n) : Measurable (shift l) :=
+  Finset.measurable_fun_sum _ fun i _ => (l i).fraction_meas.smul (kick_meas _)
+
+theorem transfer_meas (l : Chord X n) : Measurable (transfer l) :=
+  Finset.measurable_fun_sum _ fun i _ => kick_meas (l i)
+
+theorem size_one (l : Chord X n) (x : X) : 1 ≤ size l x :=
+  Finset.one_le_prod fun i _ => le_add_of_nonneg_right (norm_nonneg (kick (l i) x))
+
+theorem bill_pos (a : ℝ) (l : Chord X n) (x : X) : 0 < bill a l x :=
+  Finset.prod_pos fun i _ => end_pos a (l i).kind ((l i).freq x) (kick (l i) x)
+
+theorem phase_meas (a : ℝ) (l : Chord X n) :
+    Measurable (fun z : X × ℝ => phases a l z.1 z.2) := by
+  refine Finset.measurable_fun_prod _ (fun i _ => ?_)
+  have hp : Measurable (fun z : X × ℝ => kick (l i) z.1) :=
+    (kick_meas (l i)).comp measurable_fst
+  have hf : Measurable (fun z : X × ℝ => (l i).freq z.1) :=
+    (l i).freq_meas.comp measurable_fst
+  unfold markFactor
+  refine Measurable.mul (by fun_prop) ?_
+  cases (l i).kind with
+  | transverse =>
+    unfold openingFourierWave
+    fun_prop
+  | coulomb =>
+    exact (Complex.continuous_ofReal.measurable.comp hp.norm).mul
+      (pulse_joint.comp (hf.prodMk measurable_snd))
+
+theorem phase_cost {T a C : ℝ} (hb : ∀ (b : Kind) (ν : ℝ) (p : K) (t : ℝ), t ∈ Icc 0 T →
+      (1+‖p‖)*‖markFactor a b ν t p‖ ≤ C*endCost a b ν p)
+    (l : Chord X n) (x : X) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    size l x * ‖phases a l x t‖ ≤ C^n * bill a l x := by
+  rw [size,phases,norm_prod,←Finset.prod_mul_distrib]
+  apply (Finset.prod_le_prod (fun i _ => mul_nonneg
+    (by positivity) (norm_nonneg _)) (fun i _ => hb _ _ _ t ht)).trans_eq
+  rw [Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin,bill]
+
+end UV.FixedShell
+
+end
+
+/-! Spatial endpoint phases act by exact finite differences. This gives one new unit direction and a separate chord variable even on a previously differentiated symbol. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
+    {f : K → E}
+
+def evalAt (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (u : Directions n) :
+    (K[×n]→L[ℝ] E) →L[ℝ] E :=
+  LinearMap.mkContinuous
+    ({ toFun := fun A => A (fun i => (u i).val)
+       map_add' := fun _ _ => rfl
+       map_smul' := fun _ _ => rfl } : (K[×n]→L[ℝ] E) →ₗ[ℝ] E) 1 (fun A => by
+      have h := A.le_opNorm (fun i => (u i).val)
+      have hu (i : Fin n) : ‖(u i).val‖ = 1 := (u i).property
+      simp only [hu,Finset.prod_const_one,mul_one] at h
+      rw [one_mul]
+      exact h)
+
+theorem mark_cont (hf : ContDiff ℝ ∞ f) (u : Directions n) :
+    Continuous (mark f u) :=
+  (evalAt E u).continuous.comp (hf.continuous_iteratedFDeriv (all_orders n))
+
+theorem mark_step (hf : ContDiff ℝ ∞ f) (u : Directions n) (v : UnitVector Spatial)
+    (k : K) (r t : ℝ) :
+    HasDerivAt (fun a : ℝ => mark f u (k+a • (r • v.val)))
+      (r • mark f (Fin.cons v u) (k+t • (r • v.val))) t := by
+  have hd := hf.differentiable_iteratedFDeriv
+    (m:=n) (lt_of_lt_of_le (show (n : WithTop ℕ∞) < (↑(n+1:ℕ) : WithTop ℕ∞) by
+      exact_mod_cast Nat.lt_succ_self n) (all_orders (n+1)))
+  have hk : HasDerivAt (fun a : ℝ => k+a • (r • v.val)) (r • v.val) t := by
+    simpa only [one_smul] using ((hasDerivAt_id' t).smul_const (r • v.val)).const_add k
+  have hg := (evalAt E u).hasFDerivAt.comp_hasDerivAt t
+    ((hd _).hasFDerivAt.comp_hasDerivAt t hk)
+  rw [map_smul,map_smul] at hg
+  have he : mark f (Fin.cons v u) (k+t • (r • v.val)) =
+      (evalAt E u) (fderiv ℝ (iteratedFDeriv ℝ n f) (k+t • (r • v.val)) v.val) := by
+    rw [mark,iteratedFDeriv_succ_apply_left]
+    simp only [Fin.cons_zero]
+    rfl
+  rw [he]
+  exact hg
+
+theorem endpoint_difference [CompleteSpace E] (hf : ContDiff ℝ ∞ f)
+    (u : Directions n) (v : UnitVector Spatial) (k p : K) (hp : p = ‖p‖ • v.val) :
+    mark f u (k+p) - mark f u k =
+      ∫ t in (0:ℝ)..1, ‖p‖ • mark f (Fin.cons v u) (k+t • p) := by
+  have hd (t : ℝ) : HasDerivAt (fun a : ℝ => mark f u (k+a • p))
+      (‖p‖ • mark f (Fin.cons v u) (k+t • p)) t := by
+    simpa only [← hp] using mark_step hf u v k ‖p‖ t
+  have hc : Continuous (fun t : ℝ => ‖p‖ • mark f (Fin.cons v u) (k+t • p)) :=
+    continuous_const.smul ((mark_cont hf _).comp
+      (continuous_const.add (continuous_id.smul continuous_const)))
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t _ => hd t) (hc.intervalIntegrable 0 1),one_smul,zero_smul,add_zero]
+
+end UV.FixedShell
+
+end
+
+/-! Uniform momentum comparison for the two halves of the kinetic square at their common intermediate point. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+variable {X : Type} [MeasurableSpace X] {n m : ℕ}
+
+theorem point_meas {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {f : K → E} (hf : ContDiff ℝ ∞ f)
+    (l : Chord X n) {k : X → K} (hk : Measurable k) :
+    Measurable (fun x => mark f (axis l x) (k x)) := by
+  have h : Measurable (fun z : K × (Fin n → Site) =>
+      mark f (fun i => (l i).direction (z.2 i)) z.1) :=
+    measurable_from_prod_countable_left (fun b =>
+      (mark_cont hf (fun i => (l i).direction (b i))).measurable)
+  exact h.comp (hk.prodMk (measurable_pi_lambda _ fun i => (l i).measurable))
+
+theorem large_prod (w : Fin n → ℝ) (hw : ∀ i,0≤w i) (s : Finset (Fin n)) :
+    1+∑ i ∈ s,w i ≤ ∏ i ∈ s,(1+w i) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    rw [Finset.prod_insert hi,Finset.sum_insert hi]
+    have h := Finset.sum_nonneg (s:=s) (fun j _ => hw j)
+    nlinarith [hw i,mul_le_mul_of_nonneg_left ih (hw i)]
+
+theorem distances (l : Chord X n) (x : X) :
+    1+‖shift l x‖ ≤ size l x ∧ 1+‖shift l x - transfer l x‖ ≤ size l x := by
+  have hp := large_prod (fun i => ‖kick (l i) x‖) (fun i => norm_nonneg _) Finset.univ
+  have ht (i : Fin n) := (l i).inside x
+  constructor
+  · apply le_trans _ hp
+    refine add_le_add le_rfl ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_))
+    rw [norm_smul,Real.norm_of_nonneg (ht i).1]
+    exact mul_le_of_le_one_left (norm_nonneg _) (ht i).2
+  unfold shift transfer
+  rw [←Finset.sum_sub_distrib]
+  apply le_trans _ hp
+  refine add_le_add le_rfl ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_))
+  rw [show (l i).fraction x • kick (l i) x - kick (l i) x =
+      ((l i).fraction x - 1) • kick (l i) x by rw [sub_smul,one_smul],norm_smul,Real.norm_eq_abs]
+  exact mul_le_of_le_one_left (norm_nonneg _) (abs_le.mpr
+    ⟨by linarith [(ht i).1],by linarith [(ht i).2]⟩)
+
+theorem link_distance (l : Chord X n) (d : Chord X m) (x : X) (b : K) :
+    2+‖(b + shift l x)-(b + transfer l x + shift d x)‖ ≤ 2*size l x*size d x := by
+  rw [show (b + shift l x)-(b + transfer l x + shift d x) =
+    (shift l x - transfer l x)-shift d x by abel]
+  have hx := size_one l x
+  have hy := size_one d x
+  nlinarith [norm_sub_le (shift l x-transfer l x) (shift d x),
+    (distances l x).2,(distances d x).1,mul_le_mul_of_nonneg_left hy
+      (zero_le_one.trans hx),mul_le_mul_of_nonneg_right hx (zero_le_one.trans hy)]
 
 end UV.FixedShell
 
@@ -2872,188 +3068,6 @@ theorem on_certificate (ht : 0≤T) (ha : 0<a) (l : Chord X n) (d : Chord X m)
       mul_le_mul_of_nonneg_left (mul_le_mul (phase_cost hf l x he) (phase_cost hf d x he)
         (by positivity) (mul_nonneg (by positivity) (bill_pos _ _ _).le)) hB.le
     _ = _ := by unfold R; ring
-
-end UV.FixedShell
-
-end
-
-/-! The product measure keeps the charged trace lattice index and all real carrier variables. The right side contains only the remaining photon and straight-chord costs. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
-
-variable {X : Type} [MeasurableSpace X] {T : ℝ} (M : Model)
-
-theorem closed_cycle (ht : 0≤T) (n : ℕ) (D : ℕ → Segment X T)
-    (b : ℕ → X → ℝ) (h : ∀ i < n+2, BoundedSite (D i).source (b i))
-    {r : ℕ} (hr : r < n+2) (hs : SummedSite (D r).source (b r)) (x : X) :
-    Absolute (traceLaw n) (traceIntegrand M n D x)
-      ((4*π*T)^(n+2) * ∏ i ∈ Finset.range (n+2),b i x) := by
-  obtain ⟨hi,hu⟩ := one_summed (Finset.mem_range.mpr hr)
-    (fun i => (D i).source.mass x) (fun i => b i x)
-    (fun i _ => (D i).source.nonneg x)
-    (fun i hi => h i (Finset.mem_range.mp hi) x) (hs x)
-  have hm : Measurable (traceIntegrand M n D x) :=
-    (trace_meas M n D).comp (measurable_const.prodMk measurable_id)
-  refine (absolute_lattice hm (hi.mul_left ((4*π*T)^(n+2))) (fun j => ?_)).weaken ?_
-  · change Absolute volume (loopPort T n (track M D x j)) _
-    have hc : Absolute volume (loopPort T n (track M D x j))
-        (loopCost T n (track M D x j)) := cycle_estimate ht n (track M D x j)
-    rw [track_prod] at hc
-    exact hc
-  · rw [tsum_mul_left]
-    exact mul_le_mul_of_nonneg_left hu (by positivity)
-
-theorem trace_value (ht : 0<T) (n : ℕ) (D : ℕ → Segment X T)
-    (x : X) (j : Site) :
-    (∫ z, traceIntegrand M n D x (j,z)) = ((2*π:ℝ):ℂ)^(n+2) *
-      diag T (sewAll T (n+1) (track M D x j)) := carrier_closed ht _ _
-
-end UV.FixedShell
-
-end
-
-/-! Smooth charged endpoints need only square-summable Fourier amplitudes. Either endpoint may have its own transfer-dependent reciprocal-lattice translation. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
-
-structure Test where
-  val : Site → ℂ
-  square : Summable (fun j => ‖val j‖^2)
-
-def Test.cost (f : Test) := ∑' j,‖f.val j‖^2
-
-theorem Test.nonneg (f : Test) : 0≤f.cost := tsum_nonneg fun j => sq_nonneg _
-
-def cover (f g : Test) (p q j : Site) := ‖f.val (j+p)‖^2 + ‖g.val (j+q)‖^2
-
-theorem cover_bound (f g : Test) (p q j : Site) :
-    ‖f.val (j+p)‖*‖g.val (j+q)‖ ≤ cover f g p q j := by
-  unfold cover
-  nlinarith [sq_nonneg (‖f.val (j+p)‖-‖g.val (j+q)‖),sq_nonneg ‖f.val (j+p)‖,
-    sq_nonneg ‖g.val (j+q)‖]
-
-theorem cover_sum (f g : Test) (p q : Site) :
-    Summable (cover f g p q) ∧ (∑' j, cover f g p q j) = f.cost + g.cost := by
-  have h : Summable (fun j => ‖f.val (j+p)‖^2) :=
-    f.square.comp_injective (Equiv.addRight p).injective
-  have k : Summable (fun j => ‖g.val (j+q)‖^2) :=
-    g.square.comp_injective (Equiv.addRight q).injective
-  refine ⟨h.add k, (h.tsum_add k).trans ?_⟩
-  exact congrArg₂ (· + ·) ((Equiv.addRight p).tsum_eq (fun j => ‖f.val j‖^2))
-    ((Equiv.addRight q).tsum_eq (fun j => ‖g.val j‖^2))
-
-def lastVertex (X : Type) [MeasurableSpace X] (T : ℝ) : Vertex X T where
-  val _ _ _ := 1
-  mass _ _ := 1
-  nonneg _ _ := zero_le_one
-  bound _ _ _ _ := (norm_one : ‖(1:Spin)‖ = 1).le
-  meas _ := measurable_const
-
-theorem last_bound (X : Type) [MeasurableSpace X] (T : ℝ) :
-    BoundedSite (lastVertex X T) (fun _ => 1) := fun _ _ => le_rfl
-
-variable {Y : Type} [MeasurableSpace Y] {ν : Measure Y} [IsFiniteMeasure ν]
-
-theorem absolute_finite {f : Y → ℂ} {B : ℝ} (h : Measurable f)
-    (hb : ∀ y, ‖f y‖ ≤ B) : Absolute ν f (ν.real univ * B) := by
-  have hi : Integrable f ν := (integrable_const B).mono' h.aestronglyMeasurable
-    (ae_of_all _ hb)
-  refine ⟨hi,(integral_mono hi.norm (integrable_const B) hb).trans_eq ?_⟩
-  rw [integral_const,smul_eq_mul]
-
-theorem two_tests (f g : Test) (p q : Site) {A : Site × Y → ℂ}
-    (h : Measurable A) (C : ℝ) (hc : 0≤C)
-    (hb : ∀ j y, ‖A (j,y)‖ ≤ ‖f.val (j+p)‖*‖g.val (j+q)‖*C) :
-    Absolute (Measure.count.prod ν) A (ν.real univ*(f.cost+g.cost)*C) := by
-  obtain ⟨hs,he⟩ := cover_sum f g p q
-  have hm := (hs.mul_left (ν.real univ)).mul_right C
-  have ha : Absolute (Measure.count.prod ν) A (∑' j,ν.real univ*cover f g p q j*C) := by
-    apply absolute_lattice h hm
-    intro j
-    rw [mul_assoc]
-    exact absolute_finite (h.comp (measurable_const.prodMk measurable_id))
-      (fun y => (hb j y).trans (mul_le_mul_of_nonneg_right (cover_bound f g p q j) hc))
-  rw [tsum_mul_right,tsum_mul_left,he] at ha
-  exact ha
-
-end UV.FixedShell
-
-end
-
-/-! Open lines between charged tests. The auxiliary finite measure may be the product of all vertex times on the slab, including the empty product. Spin indices are retained until the finite contraction. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
-namespace UV.FixedShell
-open UV.SectorPlane UV.FurtherOptical Real
-
-set_option maxHeartbeats 1600000
-
-open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
-
-variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y] {T : ℝ}
-    {n : ℕ} (M : Model)
-
-structure Times (Y : Type) [MeasurableSpace Y] (n : ℕ) where
-  inTime : Fin n → Y → ℝ
-  outTime : Fin n → Y → ℝ
-  hin : ∀ i,Measurable (inTime i)
-  hout : ∀ i,Measurable (outTime i)
-
-structure Packet (X : Type) [MeasurableSpace X] where
-  test : Test
-  shift : X → Site
-  shift_meas : Measurable shift
-
-variable (D : Fin n → Segment X T) (s : Times Y n) (f g : Packet X)
-
-def runOpen (x : X) (z : Site × Y) : ℂ :=
-  conj (f.test.val (z.1 + f.shift x)) * g.test.val (z.1 + g.shift x) *
-  ∏ i,(chargedEdge M (D i) x z.1).val (s.inTime i z.2) (s.outTime i z.2)
-
-theorem run_meas :
-    Measurable (fun z : X × Site × Y => runOpen M D s f g z.1 z.2) := by
-  have hv (h : Packet X) : Measurable (fun z : X × Site × Y =>
-      h.test.val (z.2.1 + h.shift z.1)) :=
-    (measurable_of_countable h.test.val).comp
-      ((measurable_fst.comp measurable_snd).add (h.shift_meas.comp measurable_fst))
-  refine Measurable.mul ((hv f).star.mul (hv g)) ?_
-  exact Finset.measurable_fun_prod _ fun i _ =>
-    charged_pull M (D i) measurable_fst (measurable_fst.comp measurable_snd)
-      ((s.hin i).comp (measurable_snd.comp measurable_snd))
-      ((s.hout i).comp (measurable_snd.comp measurable_snd))
-
-theorem run_bound (c : Fin n → X → ℝ) (hc : ∀ i,BoundedSite (D i).source (c i))
-    (ν : Measure Y) [IsFiniteMeasure ν] (x : X) :
-    Absolute (Measure.count.prod ν) (runOpen M D s f g x)
-      (ν.real univ*(f.test.cost+g.test.cost) * ∏ i,2*c i x) := by
-  have hn (i : Fin n) := ((D i).source.nonneg x 0).trans (hc i x 0)
-  refine two_tests f.test g.test (f.shift x) (g.shift x)
-    ((run_meas M D s f g).comp (measurable_const.prodMk measurable_id)) _
-    (Finset.prod_nonneg (fun i _ => mul_nonneg (by norm_num) (hn i))) (fun j y => ?_)
-  rw [runOpen,norm_mul,norm_mul,Complex.norm_conj,norm_prod]
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
-  apply Finset.prod_le_prod (fun i _ => norm_nonneg _)
-  intro i _
-  exact ((chargedEdge M (D i) x j).bounded _ _).trans
-    (mul_le_mul_of_nonneg_left (hc i x j) (by norm_num))
 
 end UV.FixedShell
 

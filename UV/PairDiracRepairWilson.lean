@@ -57,8 +57,10 @@ theorem bill_pos (a : ℝ) (l : Chord X n) (x : X) : 0 < bill a l x :=
 theorem phase_meas (a : ℝ) (l : Chord X n) :
     Measurable (fun z : X × ℝ => phases a l z.1 z.2) := by
   refine Finset.measurable_fun_prod _ (fun i _ => ?_)
-  have hp := (kick_meas (l i)).comp (measurable_fst (β := ℝ))
-  have hf := (l i).freq_meas.comp (measurable_fst (β := ℝ))
+  have hp : Measurable (fun z : X × ℝ => kick (l i) z.1) :=
+    (kick_meas (l i)).comp measurable_fst
+  have hf : Measurable (fun z : X × ℝ => (l i).freq z.1) :=
+    (l i).freq_meas.comp measurable_fst
   unfold markFactor
   refine Measurable.mul (by fun_prop) ?_
   cases (l i).kind with

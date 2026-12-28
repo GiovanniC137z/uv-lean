@@ -10,7 +10,7 @@ open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 2800000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
@@ -20,34 +20,42 @@ variable {X : Type} [MeasurableSpace X] {T : ℝ}
 def track (D : ℕ → Segment X T) (x : X) (j : Site) : Circuit :=
   fun i => chargedEdge M (D i) x j
 
-theorem charged_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {t s : Y → ℝ}
+theorem edge_pull (A : X → Site → Edge)
+    (ha : ∀ j, Measurable (fun z : X × ℝ × ℝ => (A z.1 j).val z.2.1 z.2.2)) {x : Y → X} {j : Y → Site} {t s : Y → ℝ}
     (hx : Measurable x) (hj : Measurable j) (ht : Measurable t) (hs : Measurable s) :
-    Measurable (fun y => (chargedEdge M d (x y) (j y)).val (t y) (s y)) := by
+    Measurable (fun y => (A (x y) (j y)).val (t y) (s y)) := by
   have h : Measurable (fun z : (X × ℝ × ℝ) × Site =>
-      (chargedEdge M d z.1.1 z.2).val z.1.2.1 z.1.2.2) :=
-    measurable_from_prod_countable_left (charged_meas M d)
+      (A z.1.1 z.2).val z.1.2.1 z.1.2.2) :=
+    measurable_from_prod_countable_left (ha)
   exact h.comp ((hx.prodMk (ht.prodMk hs)).prodMk hj)
 
-theorem head_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {u s : Y → ℝ}
+theorem wave_pull (T : ℝ) (A : X → Site → Edge)
+    (ha : ∀ j, Measurable (fun z : X × ℝ × ℝ => (A z.1 j).val z.2.1 z.2.2)) {x : Y → X} {j : Y → Site} {u s : Y → ℝ}
     (hx : Measurable x) (hj : Measurable j) (hu : Measurable u) (hs : Measurable s) :
-    Measurable (fun y => headWave T (chargedEdge M d (x y) (j y)) (u y) (s y)) := by
+    Measurable (fun y => headWave T (A (x y) (j y)) (u y) (s y)) := by
   have h : Measurable (fun z : Y × ℝ =>
-      (chargedEdge M d (x z.1) (j z.1)).val z.2 (s z.1) * openingFourierWave (u z.1) z.2) :=
-    (charged_pull M d (hx.comp measurable_fst) (hj.comp measurable_fst)
+      (A (x z.1) (j z.1)).val z.2 (s z.1) * openingFourierWave (u z.1) z.2) :=
+    (edge_pull A ha (hx.comp measurable_fst) (hj.comp measurable_fst)
       measurable_snd (hs.comp measurable_fst)).mul
         (wave_meas.comp ((hu.comp measurable_fst).prodMk measurable_snd))
   exact h.stronglyMeasurable.integral_prod_right'.measurable
 
-theorem port_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {u v : Y → ℝ}
+theorem port_pull (T : ℝ) (A : X → Site → Edge)
+    (ha : ∀ j, Measurable (fun z : X × ℝ × ℝ => (A z.1 j).val z.2.1 z.2.2)) {x : Y → X} {j : Y → Site} {u v : Y → ℝ}
     (hx : Measurable x) (hj : Measurable j) (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun y => port T (chargedEdge M d (x y) (j y)) (u y) (v y)) := by
+    Measurable (fun y => port T (A (x y) (j y)) (u y) (v y)) := by
   have h : Measurable (fun z : Y × ℝ =>
-      headWave T (chargedEdge M d (x z.1) (j z.1)) (u z.1) z.2 *
+      headWave T (A (x z.1) (j z.1)) (u z.1) z.2 *
         openingFourierWave (-(v z.1)) z.2) :=
-    (head_pull M d (hx.comp measurable_fst) (hj.comp measurable_fst)
+    (wave_pull T A ha (hx.comp measurable_fst) (hj.comp measurable_fst)
       (hu.comp measurable_fst) measurable_snd).mul
         (wave_meas.comp ((hv.comp measurable_fst).neg.prodMk measurable_snd))
   exact h.stronglyMeasurable.integral_prod_right'.measurable
+
+theorem charged_pull (d : Segment X T) {x : Y → X} {j : Y → Site} {t s : Y → ℝ}
+    (hx : Measurable x) (hj : Measurable j) (ht : Measurable t) (hs : Measurable s) :
+    Measurable (fun y => (chargedEdge M d (x y) (j y)).val (t y) (s y)) :=
+  edge_pull (chargedEdge M d) (charged_meas M d) hx hj ht hs
 
 theorem chain_pull (n : ℕ) (D : ℕ → Segment X T)
     {x : Y → X} {j : Y → Site} {u v : Y → ℝ} {w : Y → Wires n}
@@ -56,7 +64,7 @@ theorem chain_pull (n : ℕ) (D : ℕ → Segment X T)
     Measurable (fun y => chain T n (track M D (x y) (j y)) (u y) (v y) (w y)) := by
   induction n generalizing D u with
   | zero =>
-    simpa only [chain,track] using (port_pull M (D 0) hx hj hu hv)
+    simpa only [chain,track] using (port_pull T (chargedEdge M (D 0)) (charged_meas M (D 0)) hx hj hu hv)
   | succ n ih =>
     have h := (cutWires n).measurable.comp hw
     have hq := port_pull M (D 0) hx hj hu h.fst
