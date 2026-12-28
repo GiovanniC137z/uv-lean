@@ -4,7 +4,7 @@ import UV.ExchangeDepthResolvent
 
 noncomputable section
 open MeasureTheory Filter Set
-open scoped Topology ContDiff RealInnerProductSpace
+open scoped Topology ContDiff InnerProductSpace
 namespace UV.BandExchange
 open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
 
