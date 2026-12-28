@@ -30,8 +30,8 @@ theorem first_vertex (L R : ℝ) (n : ℕ)
     rw [show Function.uncurry (rootJoin (n:=n))=(split n).symm from funext fun z =>
       (split_join z.1 z.2).symm]
     exact hm.symm
-  rw [←hm'.lintegral_comp hG,lintegral_prod _ (hG.comp hm'.measurable).aemeasurable]
-  rfl
+  rw [←hm'.lintegral_comp hG]
+  exact lintegral_prod _ (hG.comp hm'.measurable).aemeasurable
 
 def asRing (R : ℝ) (F : Step → Walk (n+1) → ℝ≥0∞) (w : Wind) (z : Step) (d : Walk n) :=
   F z (ringWalk R w d)

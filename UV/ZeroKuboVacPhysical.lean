@@ -65,11 +65,16 @@ theorem link_cont (w : Wind) :
   dsimp [Function.uncurry]
   fun_prop
 
-theorem line_cont (w : Fin n → Wind) : Continuous (line B w) :=
-  by
-    unfold line
-    apply continuous_finset_sum
-    intro i _
-    exact (link_cont B (w i)).comp ((continuous_apply i).prodMk (continuous_apply (finRotate n i)))
+theorem compose_two {X : Type} [TopologicalSpace X] (f : Step → Step → ℝ)
+    (hf : Continuous (fun p : Step × Step => f p.1 p.2)) (x y : X → Step)
+    (hx : Continuous x) (hy : Continuous y) :
+    Continuous (fun t => f (x t) (y t)) := hf.comp (hx.prodMk hy)
+
+theorem line_cont (w : Fin n → Wind) : Continuous (line B w) := by
+  have hc (i j : Fin n) : Continuous (fun v : Walk n => link B (w i) (v i) (v j)) :=
+    compose_two (link B (w i)) (link_cont B (w i))
+      (fun v : Walk n => v i) (fun v : Walk n => v j)
+      (continuous_apply i) (continuous_apply j)
+  exact continuous_finset_sum Finset.univ fun i _ => hc i (finRotate n i)
 
 end UV.SlabPhoton.Vacuum

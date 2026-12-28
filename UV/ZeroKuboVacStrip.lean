@@ -79,6 +79,8 @@ theorem unfold_lifts (hr : 0<R) (F : Walk n → ℝ≥0∞) :
   let T := fun i => lifts R (h i)
   letI : (volume : Measure Step).IsAddRightInvariant := by
     rw [Measure.volume_eq_prod];infer_instance
+  letI : (volume : Measure (Fin n → Step)).IsAddRightInvariant :=
+    Measure.pi.isAddRightInvariant (fun _ : Fin n => (volume : Measure Step))
   have he := (measurePreserving_add_right (volume : Measure (Fin n → Step)) T).setLIntegral_comp_preimage_emb
     (Homeomorph.addRight T).measurableEmbedding F (stripSet R h)
   rw [translated_strip hr h] at he

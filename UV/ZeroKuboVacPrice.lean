@@ -79,7 +79,10 @@ theorem integrated_cost (n : ℕ) :
     (∑' w,∫⁻ d : Walk n,ENNReal.ofReal (cost m σ g R w d))=
       ENNReal.ofReal (bill m σ g R n) := by
   obtain ⟨_,_,h⟩ := fees hs hg
-  rw [←lintegral_tsum (fun w => ((orderedHop_wind_cost_cont m σ g (side R) 2 4 w).measurable.ennreal_ofReal).aemeasurable)]
+  have hp (w : Wind) :
+      AEMeasurable (fun d : Walk n => ENNReal.ofReal (cost m σ g R w d)) volume :=
+    (orderedHop_wind_cost_cont m σ g (side R) 2 4 w).measurable.ennreal_ofReal.aemeasurable
+  rw [←lintegral_tsum hp]
   simp_rw [cost_sum hs hg hR]
   exact (ofReal_integral_eq_lintegral_ofReal ((h R hR).1 n)
     (ae_of_all _ fun d => fee_nn hs _ _ _ d)).symm

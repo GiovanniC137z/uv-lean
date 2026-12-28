@@ -33,7 +33,7 @@ theorem ring_last (R : ℝ) (w : Wind) (d : Walk n) :
     ringWalk R w d (Fin.last n)=orderedHopWindClose (side R) w d := by
   rw [ringWalk,Fin.snoc_last]
   change (0,orderedHopLattice (side R) w)-(∑ j,d j)=_
-  simp [orderedHopWindClose,orderedHopClosingStep,sub_eq_add_neg]
+  apply Prod.ext <;> simp [orderedHopWindClose,orderedHopClosingStep,sub_eq_add_neg]
 
 theorem ring_cont (R : ℝ) (w : Wind) :
     Continuous (ringWalk R w (n:=n)) := by
@@ -57,7 +57,7 @@ theorem ring_length (R : ℝ) (w : Wind) (d : Walk n) :
 theorem determined {w : Wind} {D : Walk (n+1)} (hc : closed R w D) :
     D=ringWalk R w (fun i : Fin n => D i.castSucc) := by
   funext j
-  refine Fin.lastCases ?_ (fun i => (ring_first ..).symm) j
+  refine Fin.lastCases ?_ (fun j => (ring_first R w (fun i : Fin n => D i.castSucc) j).symm) j
   rw [ringWalk,Fin.snoc_last]
   rw [closed,Fin.sum_univ_castSucc] at hc
   exact eq_sub_iff_add_eq.mpr ((add_comm ..).trans hc)

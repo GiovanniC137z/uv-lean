@@ -47,7 +47,7 @@ theorem mark_payment :
   refine ENNReal.ofReal_le_ofReal (le_trans (mul_le_mul_of_nonneg_left ht.2 (abs_nonneg _)) ?_)
   apply le_trans _ (mul_le_mul_of_nonneg_left (payment hs R m g w d)
     (mul_nonneg (by norm_num) hB.nn))
-  have hn : (1+((n+1:ℕ):ℝ))^2≤4*(1+(n:ℝ))^2 := by push_cast;nlinarith
+  have hn : (1+((n+1:ℕ):ℝ))^2≤4*(1+(n:ℝ))^2 := by push_cast;nlinarith [Nat.cast_nonneg (α:=ℝ) n,sq_nonneg (n:ℝ)]
   apply le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hn (by norm_num : (0:ℝ)≤13048))
       (show 0≤size D ^4 by positivity)) hB.nn) (abs_nonneg _))
