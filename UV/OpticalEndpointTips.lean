@@ -64,9 +64,11 @@ theorem face_m {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {t : Ω→ℝ
     Measurable (fun u=>M.face e (p u) (t u) (z u) a) := by
   have h : Measurable (fun u=>M.tip (p u) (t u) (z u) a) := by
     cases a with
-    | space => exact (Complex.continuous_ofReal.measurable.comp (M.trans_m hp ht hz)).mul
+    | space =>
+      exact (Complex.continuous_ofReal.measurable.comp (M.trans_m hp ht hz)).mul
         (wave_m hz.snd ht)
-    | gauss => exact Measurable.ite ((measurableSet_singleton (0:Site)).preimage hz.fst)
+    | gauss =>
+      exact Measurable.ite ((measurableSet_singleton (0:Site)).preimage hz.fst)
         measurable_const ((M.primitive_m hp ht hz).div
           (Complex.continuous_ofReal.measurable.comp (M.waveNumber hz)))
     | test f => exact f.m.comp hz

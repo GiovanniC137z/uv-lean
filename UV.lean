@@ -3030,6 +3030,8 @@ import UV.OpticalEndpointBorel
 import UV.OpticalEndpointCertificate
 import UV.OpticalEndpointChain
 import UV.OpticalEndpointChainRule
+import UV.OpticalEndpointCharged
+import UV.OpticalEndpointChords
 import UV.OpticalEndpointClock
 import UV.OpticalEndpointConjugation
 import UV.OpticalEndpointCoulomb
@@ -3040,7 +3042,6 @@ import UV.OpticalEndpointEndpoints
 import UV.OpticalEndpointEnergy
 import UV.OpticalEndpointExponents
 import UV.OpticalEndpointFaces
-import UV.OpticalEndpointFock
 import UV.OpticalEndpointFubini
 import UV.OpticalEndpointIncoming
 import UV.OpticalEndpointJoint
@@ -3059,6 +3060,7 @@ import UV.OpticalEndpointPayment
 import UV.OpticalEndpointPower
 import UV.OpticalEndpointPrepared
 import UV.OpticalEndpointProduct
+import UV.OpticalEndpointRates
 import UV.OpticalEndpointRatio
 import UV.OpticalEndpointReadout
 import UV.OpticalEndpointReal
@@ -3077,6 +3079,7 @@ import UV.OpticalEndpointUniform
 import UV.OpticalEndpointVacuum
 import UV.OpticalEndpointVectors
 import UV.OpticalEndpointVisit
+import UV.OpticalEndpointWord
 import UV.PairDiracRepairChart
 import UV.PairDiracRepairContact
 import UV.PairDiracRepairHopping

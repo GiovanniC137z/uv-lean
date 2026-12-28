@@ -31,7 +31,7 @@ theorem width_c : Continuous M.width := continuous_const.mul
 theorem primitive_c (p : M.Path) (z : Photon) : Continuous (fun t=>M.primitive p t z) := by
   have h : Continuous (M.aperture p) := M.width_c.comp p.val.continuous
   exact intervalIntegral.continuous_primitive (fun a b =>
-    ((Complex.continuous_ofReal.comp (continuous_exp.comp (h.neg.mul_const ‖M.momentum z.1‖))).mul
+    ((Complex.continuous_ofReal.comp (continuous_exp.comp (h.neg.mul (continuous_const (y:=‖M.momentum z.1‖))))).mul
       (UV.opening_fourier_wave_continuous z.2)).intervalIntegrable a b) 0
 
 theorem face_c (e : Bool) (p : M.Path) (z : Photon) (a : Tip) :
@@ -41,7 +41,7 @@ theorem face_c (e : Bool) (p : M.Path) (z : Photon) (a : Tip) :
     | space =>
       have d : Continuous (fun t=>M.trans (p.val t) z) :=
         ((M.pulse_cont.comp p.val.continuous).mul (continuous_exp.comp
-          (((M.width_c.comp p.val.continuous).mul_const ‖M.momentum z.1‖).neg))).mul_const _
+          (((M.width_c.comp p.val.continuous).mul (continuous_const (y:=‖M.momentum z.1‖))).neg))).mul continuous_const
       exact (Complex.continuous_ofReal.comp d).mul (UV.opening_fourier_wave_continuous _)
     | gauss =>
       by_cases u : z.1=0
