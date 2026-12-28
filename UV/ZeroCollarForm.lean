@@ -28,7 +28,8 @@ theorem radial_inner {u v : ℝ → ℝ} {f g : RealRadialL2}
   rw [intervalIntegral.integral_of_le zero_le_one,L2.inner_def]
   apply integral_congr_ae
   filter_upwards [hf,hg] with r h₁ h₂
-  rw [h₁,h₂,Real.inner_apply,mul_comm]
+  rw [h₁,h₂,RCLike.inner_apply']
+  rfl
 
 theorem Solution.wall_integrable :
     IntervalIntegrable (fun r => wall x r*U.u r) volume 0 1 := by
@@ -49,7 +50,7 @@ theorem Solution.wall_integrable :
 theorem Solution.cross_integrable (hv : Continuous v) (hh : Continuous h) :
     IntervalIntegrable (cross x U.u U.g v h) volume 0 1 := by
   have he := U.wall_integrable.mul_continuousOn hv.continuousOn
-  simpa only [cross,Pi.add_def,Pi.mul_def,mul_assoc] using
+  simpa only [cross,Pi.add_def,mul_assoc] using
     ((U.slope.mul hh).intervalIntegrable 0 1).add he
 
 theorem Solution.quad_integrable :
