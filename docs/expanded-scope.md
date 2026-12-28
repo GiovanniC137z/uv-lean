@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 164 proved named results, 21 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 165 proved named results, 20 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -237,7 +237,7 @@ and [induction on dimension](../UV/ZeroKuboMarginal.lean) prove the midpoint
 integral inequality needed for the upper estimate. Opposite linear tilts
 give bounds on $Z(t)Z(-t)/Z(0)^2$ with exponents
 $t^2\|u\|^2/(1\pm\delta)$. The lower estimate uses a translation and
-Cauchy–Schwarz and requires no small-charge condition. Taking the
+an integrated arithmetic–geometric mean inequality and requires no small-charge condition. Taking the
 [second derivatives at zero](../UV/ZeroKuboComparison.lean) of these
 generating functions yields the centered variance. This route avoids
 assuming a score identity, a range approximation or a continuum Hessian bound.
@@ -250,6 +250,78 @@ the [negative Laplacian eigenvalue](../UV/ZeroKuboLaplacian.lean) and the
 [limit of the finite boundary readings](../UV/ZeroKuboObserve.lean).
 These bounds concern finite-volume Euclidean susceptibility. A thermodynamic
 limit and a positive physical spectral representation would require further results.
+
+### Susceptibility for a neutral two-band slab
+
+The [neutral preparation](../paper/current/UV.tex#L44193-L44218) has two
+different free covariances. The transverse photon lives on the full carrier
+line. The instantaneous scalar Gaussian implements the zero-mean Coulomb
+inverse. For each nonzero spatial mode $p=k/R$, write $\kappa=|p|$.
+The [oscillator source](../UV/ZeroKuboVacOscillator.lean)
+$h_t(s)=\mathbf 1_{s\le t}e^{\kappa(s-t)}$ satisfies
+
+$$
+\langle h_t,h_u\rangle
+=\frac{\exp(-\kappa|t-u|)}{2\kappa}.
+$$
+
+The Coulomb source of a vertical leg is instead its [signed time interval](../UV/ZeroKuboVacGate.lean).
+Each segment goes first along that interval at the departure position and
+then along the lifted straight spatial segment at the arrival time. Both
+readouts entering a link have spatial factor $e^{-a\kappa}$. The external
+transverse test has no such suppression. The [Fourier identification](../UV/ZeroKuboVacTransverse.lean)
+uses the physical cell of side $2\pi R$, both real quadratures, both signs
+of the momentum and the orthogonal projections of the three unit axes.
+
+For $a,\sigma>0$ and $2|g|<m$, the [uniform theorem](../UV/ZeroKuboVacUniformForm.lean)
+chooses one $c>0$ before the charge $q$, the slab, $R\ge 1$ and the probe.
+For $\delta=cq^2$ and free quadratic form $M=\langle f,C_T f\rangle$ it proves
+
+$$
+\frac{M}{1+\delta} \le \operatorname{Var}_{q,g;R,L} A_T(f),
+\qquad
+\operatorname{Var}_{q,g;R,L} A_T(f) \le \frac{M}{1-\delta}
+\quad(\delta<1).
+$$
+
+Only the second inequality needs small charge. The proof gives both
+estimates on the whole Gaussian Hilbert space of probes with finite free
+variance. For ordinary test functions Lean [integrates the actual projected field](../UV/ZeroKuboVacSmear.lean)
+and identifies the [double time integral](../UV/ZeroKuboVacMaxwell.lean)
+against this Green kernel for integrable time coefficients and summable
+free quadratic form. The scalar test components vanish.
+
+**Why the constant stays bounded.** In a closed charged word, subtracting
+the scalar potential at the same carrier time and the root spatial position
+gives a telescoping time primitive. Subtracting the vector potential at the
+root leaves the [total spatial winding](../UV/ZeroKuboVacCurrent.lean).
+On a winding path of length $\ell$, the nonzero lift has length at least
+$2\pi R$ and at most $\ell$. The zero-mean estimate therefore absorbs the
+factor of $R$ into a length moment. The [joint measure change](../UV/ZeroKuboVacUnroll.lean)
+retains all lifts and the [two-insertion estimate](../UV/ZeroKuboVacBounds.lean)
+pays a finite polynomial length moment instead of a growing slab volume.
+The cosine inequality
+$|\cos(t+h)+\cos(t-h)-2\cos(t)|\le h^2$
+gives the [centered second-difference bound](../UV/ZeroKuboVacCurvature.lean)
+directly at real charge.
+
+**Which weight is compared.** The oriented signs and phases recover the
+[ordinary relative determinant](../UV/ZeroKuboVacDeterminant.lean) in each
+projected background. Each limiting current is [jointly measurable](../UV/ZeroKuboVacJoint.lean)
+and the projection converges in mean square for every polygon.
+[Gaussian integration](../UV/ZeroKuboVacCharges.lean) of any finite
+collection of phases gives the factor
+$\exp[-q^2\sum_{k\ne0,r}\|\rho_{k,r}\|_{L^2}^2/(2|k/R|^2)]$,
+where $\rho$ combines all the signed, sampled intervals before squaring.
+This includes the [self and cross terms](../UV/ZeroKuboVacNeutral.lean).
+The [logarithms converge in mean](../UV/ZeroKuboVacRemove.lean) at fixed
+volume. A [common subsequence of actual determinants](../UV/ZeroKuboVacPreparation.lean)
+then converges almost surely to the positive weight used to take
+[normalized centered moments](../UV/ZeroKuboVacSusceptibility.lean).
+The comparison passes to every limit in which the two tested forms
+converge. The [bulk corollary](../paper/current/UV.tex#L44350) also asks
+for stationary limits, time-reflection positivity and a positive spectral
+representation. Those claims remain separate.
 
 ### An observable change in the magnetic channel
 
@@ -425,7 +497,7 @@ The unboundedness is a soft, growing-volume effect at a fixed perturbative order
 
 ### Susceptibility and the magnetic spectral obstruction
 
-The [score and Bochner comparison](../UV/ZeroMeanSusceptibility.lean) separates two different uses of the Hessian estimates in the [massive heat link](../paper/current/UV.tex#L8338), [arbitrary positive mass](../paper/current/UV.tex#L8438) and [neutral slab](../paper/current/UV.tex#L44205) results. In free covariance coordinates, let $f$ be the centered observable, $u$ its constant gradient and $s$ its score. The identities $\langle f,s\rangle=\|u\|^2$ and $\|s\|^2\le(1+\delta)\|u\|^2$ imply the lower bound for every $\delta\ge0$. For the upper bound, approximate $f$ by weighted Laplacians $g_n$ with corresponding gradients $p_n$. Integration by parts and the integrated Bochner identity give $(1-\delta)\langle f,g_n\rangle^2\le\|u\|^2\|g_n\|^2$. Taking the limit and treating the zero observable separately gives the other inequality when $\delta<1$. The actual densities still have to supply those identities and estimates.
+The [score and Bochner comparison](../UV/ZeroMeanSusceptibility.lean) separates two different uses of the Hessian estimates in the [massive heat link](../paper/current/UV.tex#L8338), [arbitrary positive mass](../paper/current/UV.tex#L8438) and [neutral slab](../paper/current/UV.tex#L44205) results. In free covariance coordinates, let $f$ be the centered observable, $u$ its constant gradient and $s$ its score. The identities $\langle f,s\rangle=\|u\|^2$ and $\|s\|^2\le(1+\delta)\|u\|^2$ imply the lower bound for every $\delta\ge0$. For the upper bound, approximate $f$ by weighted Laplacians $g_n$ with corresponding gradients $p_n$. Integration by parts and the integrated Bochner identity give $(1-\delta)\langle f,g_n\rangle^2\le\|u\|^2\|g_n\|^2$. Taking the limit and treating the zero observable separately gives the other inequality when $\delta<1$. For both heat-link and neutral slab susceptibilities the proofs above use a direct comparison of exponential tilts. They avoid assuming these score identities for the interacting densities.
 
 The [magnetic test](../UV/ZeroMagneticObstruction.lean) uses only the three resolvents at $x,y,2y$. Write $a=y/(y+s)$ and $b=2y/(2y+s)$ for squared carrier spectral parameter $s\ge0$. Then $0\le a\le b$ and $(x+s)ab=x(2a-b)+2y(b-a)$. Completing a square gives $(x+s)^{-1}\ge 2ta-t^2(x+s)ab$ for every real $t$. After integration, $yG(y)\to1$ and $y(1-yG(y))\to B$ give $G(x)\ge1/(x+B)$ by choosing $t=1/(x+B)$. This contradicts the annular bound in the [bulk theorem](../paper/current/UV.tex#L17862) when the spread is smaller than the stated deficit. The bulk estimates and the construction of the limit remain separate obligations.
 
@@ -687,7 +759,7 @@ for sufficiently large cubes. This is the vacuum amplitude relative to zero hopp
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 541 verified displays, 200 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 542 verified displays, 200 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

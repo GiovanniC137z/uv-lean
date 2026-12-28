@@ -7236,6 +7236,16 @@
         "UV.MassShell.Massive.one_partition",
         "UV.MassShell.Massive.cluster_cost"
       ]
+    },
+    "unnumbered-1022": {
+      "status": "verified",
+      "lean": [
+        "UV.SlabPhoton.Vacuum.unsampled",
+        "UV.SlabPhoton.Vacuum.neutral_susceptibility",
+        "UV.SlabPhoton.Vacuum.physical_form",
+        "UV.SlabPhoton.Vacuum.limiting_form"
+      ],
+      "scope": "For the same unexpanded two-band slab weight and unsampled transverse Maxwell test, the lower covariance comparison holds for every real charge and the upper comparison holds for cq² < 1. The constant is uniform in the slab half-length and R ≥ 1."
     }
   }
 }

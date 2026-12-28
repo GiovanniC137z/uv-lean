@@ -2,7 +2,7 @@
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 
-263 definition_or_hypothesis · 2 external_dependency · 200 partial · 111 unreviewed · 541 verified
+263 definition_or_hypothesis · 2 external_dependency · 200 partial · 110 unreviewed · 542 verified
 
 The source links include the full display. An archived link uses a reviewed identical formula with its original proof scope. A named link identifies a reviewed conclusion inside that statement. Unreviewed entries have no individual verdict. A display may already occur in a proof.
 
@@ -1029,7 +1029,7 @@ The source links include the full display. An archived link uses a reviewed iden
 | [44028–44030](../paper/current/UV.tex#L44028-L44030) · unnumbered-1019 | verified | The finite-orbital two-current correlation is the sum of the squared current amplitudes weighted by exp(−tΔE), the spectral expression of the indicated half-time norm squared. The continuum spectral-window result is conditional on the stated integrability. `UV.sea_current_vacuum_expectation`, `UV.sea_two_current`, `UV.sea_two_current_zero_iff`, `UV.sea_spectral_window_zero` |
 | [44053–44056](../paper/current/UV.tex#L44053-L44056) · unnumbered-1020 | verified | Lean evaluates the Dirac density spin trace for positive mass and arbitrary spatial momenta, including the exact 1−(m²+⟨k+p,k⟩)/(E_{k+p}E_k) dependence. `UV.sea_dirac_spin_trace` |
 | [44170–44173](../paper/current/UV.tex#L44170-L44173) · unnumbered-1021 | partial | The spin hopping symbol has the exact r⁻¹ᐟ² dilation and quantitative Schwartz decay at positive depth. The uniform periodized Hilbert–Schmidt estimate for the Wilson-phased operator with sharp r⁻⁵ᐟ² dependence remains open. `UV.SectorPlane.spin_scale`, `UV.SectorPlane.spin_decay` |
-| [44208–44212](../paper/current/UV.tex#L44208-L44212) · unnumbered-1022 | unreviewed |  |
+| [44208–44212](../paper/current/UV.tex#L44208-L44212) · unnumbered-1022 | verified | For the same unexpanded two-band slab weight and unsampled transverse Maxwell test, the lower covariance comparison holds for every real charge and the upper comparison holds for cq² < 1. The constant is uniform in the slab half-length and R ≥ 1. `UV.SlabPhoton.Vacuum.unsampled`, `UV.SlabPhoton.Vacuum.neutral_susceptibility`, `UV.SlabPhoton.Vacuum.physical_form`, `UV.SlabPhoton.Vacuum.limiting_form` |
 | [44320–44322](../paper/current/UV.tex#L44320-L44322) · unnumbered-1023 | verified | The rational identity holds pointwise on the nonnegative squared-energy spectrum. `UV.PhotonBand.decomposition` |
 | [44368–44372](../paper/current/UV.tex#L44368-L44372) · unnumbered-1024 | unreviewed |  |
 | [44593–44597](../paper/current/UV.tex#L44593-L44597) · unnumbered-1025 | verified | The angular measure of a subluminal unit-direction law is pushed onto the Doppler rates without changing its mass α. For y>0 the actual soft density splits into the maximal-rate term and a nonnegative residual. The proof also gives boundedness of the residual and its exact finite integrated mass. `UV.ContinueRigidLaw.angularMeasure_mass`, `UV.ContinueRigidLaw.dopplerRateMeasure_mass`, `UV.ContinueRigidLaw.dopplerRate_bounds`, `UV.ContinueRigidLaw.softDensity_split`, `UV.ContinueRigidLaw.residual_eq`, `UV.ContinueRigidLaw.residual_le`, `UV.ContinueRigidLaw.residualMeasure_mass` |
