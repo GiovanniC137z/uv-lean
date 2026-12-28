@@ -184,7 +184,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:ct-uv-gauged-graphs](../paper/current/UV.tex#L43440) | verified |
 | [prop:ct-uv-rooted-soft](../paper/current/UV.tex#L43599) | verified |
 | [thm:seam-uv-open](../paper/current/UV.tex#L43765) | verified |
-| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | partial |
+| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | verified |
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
 | [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | partial |
