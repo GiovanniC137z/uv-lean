@@ -44,7 +44,6 @@ local instance : Fact ((2:ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
 local instance : SecondCountableTopology Signal :=
   Lp.SecondCountableTopology (p:=2) (E:=ℝ) (μ:=(volume:Measure ℝ))
 local instance : SeparableSpace regular := by
-  change SeparableSpace {x : Signal // x∈regular}
   exact @SecondCountableTopology.to_separableSpace _ _
     (TopologicalSpace.Subtype.secondCountableTopology (regular:Set Signal))
 

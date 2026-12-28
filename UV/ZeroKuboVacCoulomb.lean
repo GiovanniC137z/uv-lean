@@ -54,7 +54,7 @@ theorem coulomb_le (k : Mode) : ‖coulomb R a y k‖ ≤ ‖y‖ := by
   have hv := harmonic_lip R k y 0
   rw [sub_zero] at hv
   rw [coulomb,norm_mul,Complex.norm_real,Real.norm_eq_abs,
-    abs_of_pos (div_pos (exp_pos _) hk)]
+    abs_of_pos (div_pos (show 0<gain R a k from exp_pos _) hk)]
   apply le_trans (mul_le_mul hv (div_le_div_of_nonneg_right (gain_le ha k) hk.le)
     (div_pos (show 0<gain R a k from exp_pos _) hk).le (by positivity))
   exact le_of_eq (by field_simp)

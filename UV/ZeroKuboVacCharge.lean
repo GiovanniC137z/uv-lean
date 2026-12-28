@@ -1,4 +1,5 @@
 import UV.ZeroKuboVacBeam
+import UV.ZeroKuboVacData
 
 /-! In the projected field every slot is priced in the same whitened free norm. Spatial differences cancel the Gauss singularity even in the instantaneous channel. -/
 
@@ -32,17 +33,5 @@ theorem channel (j : Port) (b : s → ℂ) (f : s → ℝ → ℝ) (d : s → �
   rw [←mul_assoc,←sq_abs (d i),←mul_pow]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) (hd i) _) (sq_nonneg _)
 
-def vertical (B : TwoBandPoint → ℝ) (u v : ℝ) (y : Spatial) (z : TwoBandPoint) :=
-  ∫ t in z.1+u..z.1+v,B (t,z.2+y)
-
-theorem vertical_cont {B : TwoBandPoint → ℝ} (hB : Continuous B) (u v : ℝ)
-    (y : Spatial) : Continuous (vertical B u v y) := by
-  have he (z : TwoBandPoint) : vertical B u v y z =
-      (∫ t in u..v,B (z.1+t,z.2+y)) :=
-    (intervalIntegral.integral_comp_add_left (fun t => B (t,z.2+y)) z.1).symm
-  rw [funext he]
-  apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-  dsimp [Function.uncurry]
-  fun_prop
 
 end UV.SlabPhoton.Vacuum
