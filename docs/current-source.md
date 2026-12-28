@@ -130,7 +130,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:seam-uv-two-pair](../paper/current/UV.tex#L20632) | verified |
 | [prop:optical-neutral-uv](../paper/current/UV.tex#L20903) | pending |
 | [thm:optical-moving-dressed-uv](../paper/current/UV.tex#L21074) | pending |
-| [thm:seam-calibrated-joint-uv](../paper/current/UV.tex#L21237) | pending |
+| [thm:seam-calibrated-joint-uv](../paper/current/UV.tex#L21237) | verified |
 | [cor:seam-optical-shifts-uv](../paper/current/UV.tex#L21387) | pending |
 | [prop:constitutive-source-uv](../paper/current/UV.tex#L21596) | partial |
 | [prop:constitutive-gauss-uv](../paper/current/UV.tex#L21688) | verified |
