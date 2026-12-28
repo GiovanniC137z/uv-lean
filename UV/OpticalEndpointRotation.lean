@@ -62,7 +62,7 @@ theorem rotate (N : ℕ) (p : M.Path) {φ : ℝ→ℂ} (c : Continuous φ)
       rw [field,drive,field,drive]
       ring
     rw [factor,factor,e]
-    exact Flow.rotate_diagonal z h M.m (M.drive_c p (M.momentum i) c) M.T
+    exact Flow.rotate_diagonal z h M.m (M.drive_c p (M.charged i) c) M.T
   rw [determinant,determinant,k]
 
 end Model

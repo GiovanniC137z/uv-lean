@@ -21,7 +21,7 @@ open CircleClock RadialCut ProbabilityTheory
 variable (l : ℤ) (k : Site)
 def driveAt (q : M.History) := M.field q.1 (M.shift l q) k
 theorem driveAt_c (q : M.History) : Continuous (M.driveAt l k q) :=
-  M.drive_c q.1 (M.momentum k) (M.shift_c l q)
+  M.drive_c q.1 (M.charged k) (M.shift_c l q)
 theorem driveAt_m : Measurable (Function.uncurry (M.driveAt l k)) :=
   M.field_m (p:=fun q : M.History=>q.1) (φ:=M.shift l) (k:=fun _=>k) measurable_fst
     measurable_const (M.shift_m l)

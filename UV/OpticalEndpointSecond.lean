@@ -54,15 +54,15 @@ theorem extra_route : M.Route X n true [] [] M.slab M.extra := by
   have z : Measurable (fun q : M.Point X ℝ n=>q.1.1.val q.2.1) :=
     M.eval_m (p:=fun q : M.Point X ℝ n=>q.1.1) (s:=fun q=>q.2.1)
       measurable_fst.fst measurable_snd.fst
-  have k0 : Measurable (fun q : M.Point X ℝ n=>M.momentum q.2.2) :=
-    (measurable_of_countable M.momentum).comp measurable_snd.snd
+  have k0 : Measurable (fun q : M.Point X ℝ n=>M.charged q.2.2) :=
+    (measurable_of_countable M.charged).comp measurable_snd.snd
   have m : Measurable (M.extra (X:=X) (n:=n)) := by
     have c := M.symbol_cont.measurable.comp (z.prodMk k0)
     have mc := Complex.measurable_ofReal.comp c
     exact mc
-  let H : M.Vertex X n := ⟨M.extra (X:=X) (n:=n),m,fun _=>0,C,h,by
+  let H : M.Vertex X n := ⟨M.extra (X:=X) (n:=n),m,fun _=>M.bias,C,h,by
     intro q t ht k
-    rw [extra,Complex.norm_real,Real.norm_eq_abs,add_zero]
+    rw [extra,Complex.norm_real,Real.norm_eq_abs]
     exact b _ (q.1.property t ht) _⟩
   have e : M.unsplit (some H) (emptyEnds n) (emptyEnds n)=M.extra := by
     funext q

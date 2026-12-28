@@ -26,8 +26,8 @@ theorem field_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Functi
     Measurable (Function.uncurry (fun a=>M.field (p a) (φ a) (k a))) := by
   have v : Measurable (fun z : Ω × ℝ=>(p z.1).val z.2) :=
     M.eval_m (hp.comp measurable_fst) measurable_snd
-  have x : Measurable (fun z : Ω × ℝ=>M.momentum (k z.1)) :=
-    (measurable_of_countable M.momentum).comp (hk.comp measurable_fst)
+  have x : Measurable (fun z : Ω × ℝ=>M.charged (k z.1)) :=
+    (measurable_of_countable M.charged).comp (hk.comp measurable_fst)
   exact (Complex.continuous_ofReal.measurable.comp
     (M.symbol_cont.measurable.comp (v.prodMk x))).mul ho
 
@@ -35,13 +35,13 @@ theorem G_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Function.u
     (hu : ∀ a,Continuous (φ a)) (i j : Bool) (ht : Measurable t) (hs : Measurable s) :
     Measurable (fun a=>M.G (p a) (φ a) (k a) i j (t a) (s a)) :=
   Flow.green_m M.m M.T (V:=fun a=>M.field (p a) (φ a) (k a)) (M.field_m hp hk ho)
-    (fun a=>M.drive_c (p a) (M.momentum (k a)) (hu a)) hs ht i j
+    (fun a=>M.drive_c (p a) (M.charged (k a)) (hu a)) hs ht i j
 
 theorem factor_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Function.uncurry φ))
     (hu : ∀ a,Continuous (φ a)) :
     Measurable (fun a=>M.factor (p a) (φ a) (k a)) :=
   measurable_const.mul (Flow.y_m M.m (s:=fun _=>M.T) (V:=fun a=>M.field (p a) (φ a) (k a))
-    (M.field_m hp hk ho) (fun a=>M.drive_c (p a) (M.momentum (k a)) (hu a)) measurable_const)
+    (M.field_m hp hk ho) (fun a=>M.drive_c (p a) (M.charged (k a)) (hu a)) measurable_const)
 
 theorem inside_m : MeasurableSet {p : M.Path|M.inside p} := by
   have e : {p : M.Path|M.inside p} =

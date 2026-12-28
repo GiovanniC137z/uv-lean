@@ -32,7 +32,7 @@ theorem splice (p : M.Path) {φ : ℝ→ℂ} (h : Continuous φ)
     (k : Site) (i : Bool) {s : ℝ} (hs : s∈Icc (0:ℝ) M.T) :
     M.G p φ k i (!i) s s =
       ∫ t,(M.onsite p k t:ℂ)*M.bridge p φ k i s t ∂M.slab := by
-  have ct : Continuous (M.field p φ k) := M.drive_c p (M.momentum k) h
+  have ct : Continuous (M.field p φ k) := M.drive_c p (M.charged k) h
   have b : M.gate i s ⊆ Ioc (0:ℝ) M.T := by
     intro t ht
     cases i

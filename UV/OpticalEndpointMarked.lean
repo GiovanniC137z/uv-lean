@@ -36,8 +36,8 @@ theorem trace_splice (M : Model) (p : M.Path) {φ : ℝ→ℂ} (c : Continuous �
     (k : Site) {s : ℝ} (hs : s∈Icc (0:ℝ) M.T) (u : Spatial) :
     (M.spinG p φ k s s * alpha u).trace =
       let h (i : Bool) := ∫ t,(M.onsite p k t:ℂ)*M.bridge p φ k i s t ∂M.slab
-      h false * (tile (M.momentum k) false true * alpha u).trace +
-      h true * (tile (M.momentum k) true false * alpha u).trace := by
+      h false * (tile (M.charged k) false true * alpha u).trace +
+      h true * (tile (M.charged k) true false * alpha u).trace := by
   dsimp only [Model.spinG]
   rw [contraction,←M.splice p c k false hs,←M.splice p c k true hs]
   rfl
