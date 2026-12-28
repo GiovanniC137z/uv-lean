@@ -8,6 +8,9 @@ import Mathlib.Analysis.Complex.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Function.JacobianOneDim
+import Mathlib.Analysis.Calculus.Rademacher
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 /-! Analytic matrix trace logarithm through repeated eigenvalues.
 The enumeration used to compute the trace need not vary continuously.
@@ -67,7 +70,7 @@ theorem good_lists {U : Set ℂ} (hu : IsOpen U) :
   obtain ⟨h1,h2⟩ := hf
   have h : ContinuousAt (fun g : Fin n → ℂ => ∑ i,Complex.log (g i)) f :=
     tendsto_finset_sum (f:=fun i (g : Fin n → ℂ) => Complex.log (g i)) _ fun i _ =>
-      ((Complex.differentiableAt_log (h1 i)).continuousAt.comp (continuous_apply i).continuousAt)
+      ((Complex.differentiableAt_log (h1 i)).continuousAt.comp (f:=fun g : Fin n → ℂ => g i) (continuous_apply i).continuousAt)
   have hi : ∀ᶠ g : Fin n → ℂ in 𝓝 f,∀ i,g i∈slitPlane :=
     eventually_all.mpr fun i => (continuous_apply i).continuousAt.eventually
       (isOpen_slitPlane.eventually_mem (h1 i))
@@ -95,9 +98,11 @@ theorem trace_cont {A : Mat n} (ha : Clear A) : ContinuousAt traceLog A := by
       · exact continuous_finset_prod _ fun i _ => continuous_const.sub ((continuous_apply i).comp hf)
     exact (good_lists ho).isClosed_compl.preimage hf
   have hx : A∉Prod.fst '' bad := by
-    rintro ⟨⟨B,f⟩,⟨hd,he⟩,rfl⟩
-    have hz := (det_eq_iff B (fun i => (f i).val)).mp hd
-    exact he ⟨clear_roots ha hz,by rw [trace_unordered hz];exact hA⟩
+    rintro ⟨⟨B,f⟩,⟨hd,he⟩,hB⟩
+    change B=A at hB
+    subst B
+    have hz := (det_eq_iff A (fun i => (f i).val)).mp hd
+    exact he ⟨clear_roots ha hz,(trace_unordered hz).symm ▸ hA⟩
   have hlt : ∀ᶠ B in 𝓝 A,‖B‖<‖A‖+1 := (continuousAt_id (x:=A)).norm.eventually
     (gt_mem_nhds (by linarith : ‖A‖<‖A‖+1))
   filter_upwards [hlt,(isClosedMap_fst_of_compactSpace _ hb).isOpen_compl.mem_nhds hx] with B hB hh
@@ -136,7 +141,7 @@ theorem trace_reflect (M : Mat n) (hm : Negative M) :
       ext i j
       by_cases h : i=j
       · subst j;simp [Matrix.scalar_apply]
-      simp [Matrix.scalar_apply,Matrix.diagonal_apply,h,Ne.symm h]
+      simp [Matrix.scalar_apply,h,Ne.symm h]
     have he := congrArg (conj : ℂ → ℂ) ((det_eq_iff _ _).mpr (roots_eigen M) (conj z))
     change star (Matrix.scalar (Fin n) (conj z)-M).det=_ at he
     rw [← Matrix.det_conjTranspose,Matrix.conjTranspose_sub,hs] at he
@@ -315,7 +320,7 @@ theorem cay_above {w : ℂ} (hw : ‖w‖<1) : 0<(cay w).im := by
 
 theorem cay_diff {z : ℂ} (h : 1+z≠0) : DifferentiableAt ℂ cay z := by
   unfold cay
-  fun_prop
+  fun_prop (disch:=assumption)
 
 theorem circle_code (t : ℝ) :
     circleMap 0 1 (angle t) * (1-(t:ℂ)*I)=1+(t:ℂ)*I := by
@@ -405,7 +410,7 @@ theorem angular_transform (g : ℝ → ℝ) :
       mul_le_mul_of_nonneg_left (Real.arctan_mono h) (by norm_num)) g
   rw [angle_range,setIntegral_univ] at he
   rw [intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi≤Real.pi),
-    ←integral_Ioo_eq_integral_Ioc,he]
+    integral_Ioc_eq_integral_Ioo,he]
   simp only [smul_eq_mul,mul_assoc,integral_const_mul]
 
 theorem circle_stereo (f : ℂ → ℝ) (r : ℝ) :
@@ -479,7 +484,7 @@ theorem horizontal_cont {y : ℝ} (hy : 0<y) : Continuous (fun x => AtHeight F x
   rw [continuous_iff_continuousAt]
   intro x
   have hl := hf ((x:ℂ)+(y:ℂ)*I) (by simpa using hy)
-  exact Complex.continuous_im.continuousAt.comp (hl.continuousAt.comp
+  exact Complex.continuous_im.continuousAt.comp (hl.continuousAt.comp (f:=fun v : ℝ => (v:ℂ)+y*I)
     (Complex.continuous_ofReal.continuousAt.add continuousAt_const))
 
 include hb in
@@ -497,9 +502,10 @@ theorem disk_limit (x : ℝ) {y a : ℝ} (ha : 0<a) (t : ℝ) :
     continuousAt_const.add ((cay_diff (circle_away t)).continuousAt.const_mul _)
   have ht : Continuous (fun r => circleMap 0 r (angle t)) := by unfold circleMap;fun_prop
   have hl := Complex.continuous_im.continuousAt.comp
-    ((hf _ hw).continuousAt.comp (h.comp (ht.continuousAt (x:=1))))
+    ((hf _ hw).continuousAt.comp (f:=fun r => liftPoint x y a (circleMap 0 r (angle t)))
+      (h.comp (f:=fun r => circleMap 0 r (angle t)) (ht.continuousAt (x:=1))))
   simpa only [Function.comp_def,lift_circle,AtHeight] using
-    (hl.continuousWithinAt (s:=Iio 1) : ContinuousWithinAt _ _ _)
+    (hl.tendsto.mono_left (nhdsWithin_le_nhds (s:=Iio 1)))
 
 include hf hb in
 theorem line_poisson {y a : ℝ} (x : ℝ) (hy : 0<y) (ha : 0<a) :
@@ -514,12 +520,12 @@ theorem line_poisson {y a : ℝ} (x : ℝ) (hy : 0<y) (ha : 0<a) :
   have hm : ∀ᶠ r in 𝓝[<] (1:ℝ),AEStronglyMeasurable (M r) volume := by
     filter_upwards [hR] with r hr
     have hc : Continuous (fun t => circleMap 0 r (angle t)) :=
-      (continuous_circleMap _ _).comp (by unfold angle;fun_prop)
+      (continuous_circleMap _ _).comp (continuous_const.mul Real.continuous_arctan)
     apply Continuous.aestronglyMeasurable
     rw [continuous_iff_continuousAt]
     intro t
     exact cauchy_cont.continuousAt.mul (Complex.continuous_im.continuousAt.comp
-      ((upper_comp hf x hy ha (hz hr t)).continuousAt.comp hc.continuousAt))
+      ((upper_comp hf x hy ha (hz hr t)).continuousAt.comp (f:=fun u => circleMap 0 r (angle u)) hc.continuousAt))
   have ht : Tendsto (fun r => ∫ t,M r t) (𝓝[<] (1:ℝ))
       (𝓝 (∫ t,cauchy t * AtHeight F (x+y*t) a)) := by
     refine tendsto_integral_filter_of_dominated_convergence (fun t => cauchy t*C)
@@ -529,6 +535,358 @@ theorem line_poisson {y a : ℝ} (x : ℝ) (hy : 0<y) (ha : 0<a) :
     exact .of_forall fun t => tendsto_const_nhds.mul (disk_limit hf x ha t)
   exact tendsto_nhds_unique ht (tendsto_const_nhds.congr'
     (hR.mono fun _ hr => (disk_mean hf x hy ha hr).symm))
+
+end UV.ParityFinish
+
+end
+
+/-! Bounded horizontal slices admit a subsequence of primitives
+converging everywhere to a Lipschitz function. The compactness
+argument only needs convergence on the countable dense set of
+rational points. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+open scoped NNReal
+variable {C : ℝ≥0}
+
+def primitive (g : ℝ → ℝ) (x : ℝ) := ∫ t in (0:ℝ)..x,g t
+
+theorem primitive_deriv {g : ℝ → ℝ} (hg : Continuous g) (x : ℝ) :
+    HasDerivAt (primitive g) (g x) x :=
+  intervalIntegral.integral_hasDerivAt_right (hg.intervalIntegrable _ _)
+    (hg.stronglyMeasurableAtFilter _ _) hg.continuousAt
+
+theorem primitive_lip {g : ℝ → ℝ} (hg : Continuous g) (h : ∀ x,|g x|≤C) :
+    LipschitzWith C (primitive g) := by
+  apply lipschitzWith_of_nnnorm_deriv_le (𝕜:=ℝ)
+    (fun x => (primitive_deriv hg x).differentiableAt)
+  intro x
+  rw [(primitive_deriv hg x).deriv]
+  exact (show ‖g x‖ ≤ (C:ℝ) by rw [Real.norm_eq_abs];exact h x)
+
+theorem lip_subseq (P : ℕ → ℝ → ℝ) (hp : ∀ j,LipschitzWith C (P j))
+    (h0 : ∀ j,P j 0=0) :
+    ∃ (φ : ℕ → ℕ) (A : ℝ → ℝ),StrictMono φ ∧ LipschitzWith C A ∧
+      ∀ x,Tendsto (fun j => P (φ j) x) atTop (𝓝 (A x)) := by
+  let f := fun j (q : ℚ) => P j q
+  let K := fun q : ℚ => Metric.closedBall (0:ℝ) (C*|(q:ℝ)|)
+  have hc : IsCompact (Set.pi univ K) := isCompact_univ_pi fun _ => isCompact_closedBall _ _
+  have hk (j : ℕ) : f j∈Set.pi univ K := by
+    intro q _
+    change dist (P j q) 0 ≤ C*|(q:ℝ)|
+    simpa only [h0,Real.dist_eq,sub_zero] using (hp j).dist_le_mul (q:ℝ) 0
+  obtain ⟨a,_,φ,hφ,ha⟩ := hc.tendsto_subseq hk
+  have hh (x : ℝ) : CauchySeq (fun j => P (φ j) x) := by
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    let δ := ε / (3*((C:ℝ)+1))
+    have hd : 0<δ := by unfold δ;positivity
+    obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn (show x<x+δ from lt_add_of_pos_right _ hd)
+    have hq : dist x (q:ℝ)<δ := by rw [Real.dist_eq,abs_of_neg (by linarith : x-(q:ℝ)<0)];linarith
+    have hq' (j : ℕ) : dist (P j x) (P j q)<ε/3 := by
+      apply ((hp j).dist_le_mul _ _).trans_lt
+      have hh : dist x (q:ℝ)*(3*((C:ℝ)+1))<ε := (lt_div_iff₀ (by positivity)).mp hq
+      nlinarith [dist_nonneg (x:=x) (y:=(q:ℝ))]
+    obtain ⟨N,hN⟩ := Metric.cauchySeq_iff.mp
+      (tendsto_pi_nhds.mp ha q).cauchySeq (ε/3) (by positivity)
+    refine ⟨N,fun m hm n hn => ?_⟩
+    have ht : dist (P (φ m) q) (P (φ n) q)<ε/3 := hN m hm n hn
+    exact (dist_triangle4 _ (P (φ m) q) (P (φ n) q) _).trans_lt
+      (by rw [dist_comm (P (φ n) q)];linarith [hq' (φ m),hq' (φ n)])
+  choose A hA using fun x => cauchySeq_tendsto_of_complete (hh x)
+  refine ⟨φ,A,hφ,LipschitzWith.of_dist_le_mul fun x y => ?_,hA⟩
+  exact le_of_tendsto ((hA x).dist (hA y)) (.of_forall fun j => (hp (φ j)).dist_le_mul x y)
+
+def height (j : ℕ) := 1/(j+1:ℝ)
+theorem height_pos (j : ℕ) : 0<height j := by unfold height;positivity
+
+theorem height_zero : Tendsto height atTop (𝓝[>] (0:ℝ)) :=
+  tendsto_nhdsWithin_iff.mpr ⟨tendsto_one_div_add_atTop_nhds_zero_nat,.of_forall height_pos⟩
+
+theorem horizontal_subseq {F : ℂ → ℂ} (hf : UpperAnalytic F) (hb : InStrip F C) :
+    ∃ (φ : ℕ → ℕ) (A : ℝ → ℝ),StrictMono φ ∧ LipschitzWith C A ∧
+      ∀ x,Tendsto (fun j => primitive (fun v => AtHeight F v (height (φ j))) x) atTop (𝓝 (A x)) := by
+  apply lip_subseq _ (fun j => primitive_lip (horizontal_cont hf (height_pos j))
+    (horizontal_bound hb (height_pos j)))
+  intro j
+  simp [primitive]
+
+end UV.ParityFinish
+
+end
+
+/-! Integration by parts for the Cauchy kernel against a primitive
+of at most linear growth. The boundary terms at both infinities
+are estimated directly. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+def rate (t : ℝ) := -(2*t)/(1+t^2)^2
+
+theorem rate_deriv (t : ℝ) : HasDerivAt cauchy (rate t) t := by
+  have h := (((hasDerivAt_id' t).pow 2).const_add 1).inv (by positivity)
+  simpa [cauchy,rate] using h
+
+theorem rate_cont : Continuous rate := by
+  unfold rate
+  fun_prop (disch:=first | positivity | intro t;positivity)
+
+variable {C : ℝ} {B : ℝ → ℝ}
+
+theorem rate_bound {t : ℝ} (hc : 0≤C) (hb : |B t|≤C*|t|) :
+    ‖rate t * B t‖ ≤ cauchy t*(2*C) := by
+  rw [Real.norm_eq_abs,abs_mul]
+  refine (mul_le_mul_of_nonneg_left hb (abs_nonneg _)).trans ?_
+  rw [rate,abs_div,abs_neg,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2),
+    abs_of_pos (show 0<(1+t^2)^2 by positivity),cauchy]
+  have he : (2*|t|)*(C*|t|)=2*C*t^2 := by
+    rw [show 2*|t|*(C*|t|)=2*C*|t|^2 by ring,sq_abs]
+  rw [div_mul_eq_mul_div,he]
+  field_simp
+  nlinarith
+
+theorem rate_int (hc : 0≤C) (h : Continuous B) (hb : ∀ t,|B t|≤C*|t|) :
+    Integrable (fun t => rate t * B t) :=
+  (cauchy_int.mul_const (2*C)).mono' (rate_cont.mul h).aestronglyMeasurable
+    (.of_forall fun t => rate_bound hc (hb t))
+
+theorem kernel_end {l : Filter ℝ} (hl : Tendsto (fun t : ℝ => |t|) l atTop)
+    (hc : 0≤C) (hb : ∀ t,|B t|≤C*|t|) :
+    Tendsto (cauchy * B) l (𝓝 0) := by
+  have he : Tendsto (fun t => C/|t|) l (𝓝 0) :=
+    tendsto_const_nhds.div_atTop hl
+  refine squeeze_zero_norm' ?_ he
+  filter_upwards [hl.eventually (eventually_gt_atTop 0)] with t ht
+  rw [Pi.mul_apply,Real.norm_eq_abs,abs_mul,abs_of_pos (cauchy_pos t)]
+  refine (mul_le_mul_of_nonneg_left (hb t) (cauchy_pos t).le).trans ?_
+  have hh : 0<|t| := ht
+  rw [cauchy]
+  field_simp
+  nlinarith [sq_abs t,show C*|t|^2=C*t^2 by rw [sq_abs]]
+
+theorem primitive_kernel {g : ℝ → ℝ} (hc : 0≤C) (hg : Continuous g)
+    (hg' : ∀ t,|g t|≤C) (hb : ∀ t,|B t|≤C*|t|) (hd : ∀ t,HasDerivAt B (g t) t) :
+    (∫ t,cauchy t*g t)= -(∫ t,rate t*B t) := by
+  have h : Continuous B := continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt
+  have hi : Integrable (cauchy*g) :=
+    (cauchy_int.mul_const C).mono' (cauchy_cont.mul hg).aestronglyMeasurable
+      (.of_forall fun t => cauchy_mul (hg' t) t)
+  have ha : Tendsto (fun t : ℝ => |t|) atTop atTop :=
+    tendsto_id.congr' ((eventually_ge_atTop 0).mono fun _ ht => (abs_of_nonneg ht).symm)
+  have hz : Tendsto (fun t : ℝ => |t|) atBot atTop :=
+    tendsto_neg_atBot_atTop.congr' ((eventually_le_atBot 0).mono fun _ ht => (abs_of_nonpos ht).symm)
+  have he := integral_mul_deriv_eq_deriv_mul rate_deriv hd hi (rate_int hc h hb)
+    (kernel_end hz hc hb) (kernel_end ha hc hb)
+  simpa only [sub_zero,zero_sub] using he
+
+end UV.ParityFinish
+
+end
+
+/-! An exact real-variable expression for the Poisson integral of
+each slice. It depends continuously on a pointwise limit of the
+primitives under the single common Lipschitz bound. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+open scoped NNReal
+def increment (A : ℝ → ℝ) (x y t : ℝ) := (A (x+y*t)-A x)/y
+
+theorem increment_cont {A : ℝ → ℝ} (ha : Continuous A) (x y : ℝ) :
+    Continuous (increment A x y) := by unfold increment;fun_prop
+
+variable {C : ℝ≥0} {A : ℝ → ℝ} {y : ℝ}
+
+theorem increment_bound (ha : LipschitzWith C A) (x : ℝ) (hy : 0<y) (t : ℝ) :
+    |increment A x y t| ≤ (C:ℝ)*|t| := by
+  have h := ha.dist_le_mul (x+y*t) x
+  rw [Real.dist_eq,Real.dist_eq,add_sub_cancel_left,abs_mul,abs_of_pos hy] at h
+  rw [increment,abs_div,abs_of_pos hy]
+  exact (div_le_iff₀ hy).mpr (h.trans_eq (by ring))
+
+theorem increment_deriv {g : ℝ → ℝ} (h : Continuous g) (x : ℝ) (hy : 0<y) (t : ℝ) :
+    HasDerivAt (increment (primitive g) x y) (g (x+y*t)) t := by
+  have hf : HasDerivAt (fun u => x+y*u) y t := by
+    simpa using ((hasDerivAt_id' t).const_mul y).const_add x
+  have he := (((primitive_deriv h (x+y*t)).comp t hf).sub_const (primitive g x)).div_const y
+  rw [mul_div_cancel_right₀ _ hy.ne'] at he
+  exact he
+
+theorem slice_kernel {g : ℝ → ℝ} (h : Continuous g) (hb : ∀ t,|g t|≤(C:ℝ))
+    (x : ℝ) (hy : 0<y) :
+    (∫ t,cauchy t * g (x+y*t))= -(∫ t,rate t*increment (primitive g) x y t) :=
+  primitive_kernel C.coe_nonneg (h.comp (continuous_const.add (continuous_const.mul continuous_id)))
+    (fun t => hb _) (increment_bound (primitive_lip h hb) x hy) (increment_deriv h x hy)
+
+theorem kernel_limit {ι : Type} {l : Filter ι} [l.IsCountablyGenerated]
+    {G : ι → ℝ → ℝ} {g : ℝ → ℝ} (hb : ∀ᶠ j in l,∀ t,|G j t|≤(C:ℝ)*|t|)
+    (hc : ∀ᶠ j in l,Continuous (G j)) (hl : ∀ t,Tendsto (fun j => G j t) l (𝓝 (g t))) :
+    Tendsto (fun j => ∫ t,rate t*G j t) l (𝓝 (∫ t,rate t*g t)) := by
+  refine tendsto_integral_filter_of_dominated_convergence (fun t => cauchy t*(2*C))
+    ?_ ?_ (cauchy_int.mul_const _) ?_
+  · exact hc.mono fun _ h => (rate_cont.mul h).aestronglyMeasurable
+  · exact hb.mono fun _ h => .of_forall fun t => rate_bound C.coe_nonneg (h t)
+  exact .of_forall fun t => tendsto_const_nhds.mul (hl t)
+
+variable {F : ℂ → ℂ}
+
+theorem primitive_average (hf : UpperAnalytic F) (hb : InStrip F C)
+    {φ : ℕ → ℕ} (hp : StrictMono φ)
+    (ha : ∀ x,Tendsto (fun j => primitive (fun v => AtHeight F v (height (φ j))) x)
+      atTop (𝓝 (A x))) (x : ℝ) (hy : 0<y) :
+    (∫ t,rate t * increment A x y t)= -(Real.pi * AtHeight F x y) := by
+  let a := fun j => height (φ j)
+  let P := fun j => primitive (fun v => AtHeight F v (a j))
+  have hc (j) : Continuous (fun v => AtHeight F v (a j)) := horizontal_cont hf (height_pos _)
+  have hd (j) := horizontal_bound hb (height_pos (φ j))
+  have hz (j) : LipschitzWith C (P j) := primitive_lip (hc j) (hd j)
+  have h1 : Tendsto (fun j => ∫ t,rate t*increment (P j) x y t) atTop
+      (𝓝 (∫ t,rate t*increment A x y t)) :=
+    kernel_limit (C:=C) (.of_forall fun j => increment_bound (hz j) x hy)
+      (.of_forall fun j => increment_cont (hz j).continuous x y)
+      (fun t => ((ha (x+y*t)).sub (ha x)).div_const y)
+  have ha' : Tendsto a atTop (𝓝 0) := (height_zero.mono_right nhdsWithin_le_nhds).comp hp.tendsto_atTop
+  have ht : Tendsto (fun j => AtHeight F x (y+a j)) atTop (𝓝 (AtHeight F x y)) := by
+    have he : ContinuousAt (AtHeight F x) y := by
+      apply Complex.continuous_im.continuousAt.comp
+      apply (hf ((x:ℂ)+(y:ℂ)*I) (by simpa using hy)).continuousAt.comp (f:=fun v : ℝ => (x:ℂ)+v*I)
+      fun_prop
+    have ht' : Tendsto (fun j => y+a j) atTop (𝓝 y) := by simpa using ha'.const_add y
+    exact he.tendsto.comp ht'
+  refine tendsto_nhds_unique h1 ((ht.const_mul Real.pi).neg.congr' ?_)
+  filter_upwards with j
+  have h := line_poisson hf hb x hy (height_pos (φ j))
+  rw [slice_kernel (hc j) (hd j) x hy] at h
+  exact (neg_eq_iff_eq_neg.mpr h.symm)
+
+end UV.ParityFinish
+
+end
+
+/-! A vertical boundary theorem for the imaginary part of every
+analytic symbol in a horizontal strip. The result is a true limit
+almost everywhere, with its exact Poisson extension in the interior. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+open scoped NNReal
+variable {C : ℝ≥0} {A : ℝ → ℝ} {x : ℝ}
+
+theorem zoom {b : ℝ} (hb : HasDerivAt A b x) (t : ℝ) :
+    Tendsto (fun y => increment A x y t) (𝓝[>] (0:ℝ)) (𝓝 (b*t)) := by
+  have he : HasDerivAt (fun y => x+y*t) t 0 := by
+    simpa using ((hasDerivAt_id' (0:ℝ)).mul_const t).const_add x
+  have hh : HasDerivAt (fun y => A (x+y*t)) (b*t) 0 := by
+    have hd : HasDerivAt A b (x+(0:ℝ)*t) := by simpa using hb
+    exact hd.comp 0 he
+  simpa only [increment,zero_add,zero_mul,add_zero,smul_eq_mul,div_eq_mul_inv,
+    mul_comm ( _ : ℝ)⁻¹] using hh.tendsto_slope_zero_right
+
+theorem tangent_kernel (b : ℝ) :
+    (∫ t,rate t*(b*t))= -(Real.pi*b) := by
+  have h := primitive_kernel (g:=fun _ => b) (B:=fun t => b*t) (abs_nonneg b)
+    continuous_const (fun _ => le_rfl) (fun t => (abs_mul _ _).le)
+    (fun t => by simpa using (hasDerivAt_id' t).const_mul b)
+  rw [integral_mul_const,cauchy_mass] at h
+  exact neg_eq_iff_eq_neg.mp h.symm
+
+variable {F : ℂ → ℂ} (hf : UpperAnalytic F) (hb : InStrip F C)
+theorem vertical (ha : LipschitzWith C A)
+    (hm : ∀ x : ℝ,∀ y>0,(∫ t,rate t * increment A x y t)= -(Real.pi*AtHeight F x y))
+    (hd : DifferentiableAt ℝ A x) :
+    Tendsto (AtHeight F x) (𝓝[>] 0) (𝓝 (deriv A x)) := by
+  have hl : Tendsto (fun y => ∫ t,rate t*increment A x y t) (𝓝[>] (0:ℝ))
+      (𝓝 (∫ t,rate t*(deriv A x*t))) := by
+    refine kernel_limit (C:=C) ?_ (.of_forall fun y => increment_cont ha.continuous x y)
+      (zoom hd.hasDerivAt)
+    exact (eventually_mem_nhdsWithin).mono (fun y hy => increment_bound ha x hy)
+  rw [tangent_kernel] at hl
+  have he := hl.neg.div_const Real.pi
+  rw [neg_neg,mul_div_cancel_left₀ _ Real.pi_pos.ne'] at he
+  apply he.congr'
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  rw [hm x y hy,neg_neg,mul_div_cancel_left₀ _ Real.pi_pos.ne']
+
+include hf hb in
+theorem boundary :
+    ∃ A : ℝ → ℝ,LipschitzWith C A ∧
+      ∀ᵐ x : ℝ,Tendsto (AtHeight F x) (𝓝[>] 0) (𝓝 (deriv A x)) := by
+  obtain ⟨φ,A,hp,hA,ha⟩ := horizontal_subseq hf hb
+  refine ⟨A,hA,?_⟩
+  filter_upwards [hA.ae_differentiableAt (μ:=volume)] with x hx
+  exact vertical hA (fun x _ hy => primitive_average hf hb hp ha x hy) hx
+
+end UV.ParityFinish
+
+end
+
+/-! Pass from positive slices to the actual boundary representative.
+The affine variable substitution transports its exceptional set to
+a null set for every fixed interior point. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex Matrix
+open scoped Topology Matrix ComplexConjugate
+namespace UV.ParityFinish
+
+set_option maxHeartbeats 1200000
+
+open MeasureTheory.Measure
+variable {F : ℂ → ℂ} {C : ℝ} (hf : UpperAnalytic F) (hb : InStrip F C)
+
+theorem affine_ae {P : ℝ → Prop} (h : ∀ᵐ t,P t) (x : ℝ) {y : ℝ} (hy : y≠0) :
+    ∀ᵐ t,P (x+y*t) :=
+  (quasiMeasurePreserving_smul volume hy).ae
+    ((measurePreserving_add_left volume x).quasiMeasurePreserving.ae h)
+
+include hf in
+theorem height_cont (x : ℝ) {y : ℝ} (hy : 0<y) : ContinuousAt (AtHeight F x) y := by
+  apply Complex.continuous_im.continuousAt.comp
+  apply (hf ((x:ℂ)+(y:ℂ)*I) (by simpa using hy)).continuousAt.comp (f:=fun v : ℝ => (x:ℂ)+v*I)
+  fun_prop
+
+include hf hb in
+theorem poisson {b : ℝ → ℝ}
+    (h : ∀ᵐ t,Tendsto (AtHeight F t) (𝓝[>] 0) (𝓝 (b t))) (x : ℝ) {y : ℝ} (hy : 0<y) :
+    (∫ t,cauchy t*b (x+y*t))=Real.pi*AtHeight F x y := by
+  let M := fun a t => cauchy t*AtHeight F (x+y*t) a
+  have ht : Tendsto (fun a => ∫ t,M a t) (𝓝[>] 0) (𝓝 (∫ t,cauchy t*b (x+y*t))) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun t => cauchy t*C)
+      ?_ ?_ (cauchy_int.mul_const C) ?_
+    · filter_upwards [self_mem_nhdsWithin] with a ha
+      exact (cauchy_cont.mul ((horizontal_cont hf ha).comp
+        (continuous_const.add (continuous_const.mul continuous_id)))).aestronglyMeasurable
+    · filter_upwards [self_mem_nhdsWithin] with a ha
+      exact .of_forall fun t => cauchy_mul (horizontal_bound hb ha _) t
+    exact (affine_ae h x hy.ne').mono fun _ hl => tendsto_const_nhds.mul hl
+  have hh : Tendsto (fun a => y+a) (𝓝[>] (0:ℝ)) (𝓝 y) := by
+    have h0 : Tendsto (fun a : ℝ => a) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+    simpa using h0.const_add y
+  refine tendsto_nhds_unique ht ((((height_cont hf x hy).tendsto.comp hh).const_mul
+    Real.pi).congr' ?_)
+  filter_upwards [self_mem_nhdsWithin] with a ha
+  exact (line_poisson hf hb x hy ha).symm
 
 end UV.ParityFinish
 

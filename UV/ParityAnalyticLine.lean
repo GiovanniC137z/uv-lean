@@ -32,7 +32,7 @@ theorem horizontal_cont {y : ℝ} (hy : 0<y) : Continuous (fun x => AtHeight F x
   rw [continuous_iff_continuousAt]
   intro x
   have hl := hf ((x:ℂ)+(y:ℂ)*I) (by simpa using hy)
-  exact Complex.continuous_im.continuousAt.comp (hl.continuousAt.comp
+  exact Complex.continuous_im.continuousAt.comp (hl.continuousAt.comp (f:=fun v : ℝ => (v:ℂ)+y*I)
     (Complex.continuous_ofReal.continuousAt.add continuousAt_const))
 
 include hb in
@@ -50,9 +50,10 @@ theorem disk_limit (x : ℝ) {y a : ℝ} (ha : 0<a) (t : ℝ) :
     continuousAt_const.add ((cay_diff (circle_away t)).continuousAt.const_mul _)
   have ht : Continuous (fun r => circleMap 0 r (angle t)) := by unfold circleMap;fun_prop
   have hl := Complex.continuous_im.continuousAt.comp
-    ((hf _ hw).continuousAt.comp (h.comp (ht.continuousAt (x:=1))))
+    ((hf _ hw).continuousAt.comp (f:=fun r => liftPoint x y a (circleMap 0 r (angle t)))
+      (h.comp (f:=fun r => circleMap 0 r (angle t)) (ht.continuousAt (x:=1))))
   simpa only [Function.comp_def,lift_circle,AtHeight] using
-    (hl.continuousWithinAt (s:=Iio 1) : ContinuousWithinAt _ _ _)
+    (hl.tendsto.mono_left (nhdsWithin_le_nhds (s:=Iio 1)))
 
 include hf hb in
 theorem line_poisson {y a : ℝ} (x : ℝ) (hy : 0<y) (ha : 0<a) :
@@ -67,12 +68,12 @@ theorem line_poisson {y a : ℝ} (x : ℝ) (hy : 0<y) (ha : 0<a) :
   have hm : ∀ᶠ r in 𝓝[<] (1:ℝ),AEStronglyMeasurable (M r) volume := by
     filter_upwards [hR] with r hr
     have hc : Continuous (fun t => circleMap 0 r (angle t)) :=
-      (continuous_circleMap _ _).comp (by unfold angle;fun_prop)
+      (continuous_circleMap _ _).comp (continuous_const.mul Real.continuous_arctan)
     apply Continuous.aestronglyMeasurable
     rw [continuous_iff_continuousAt]
     intro t
     exact cauchy_cont.continuousAt.mul (Complex.continuous_im.continuousAt.comp
-      ((upper_comp hf x hy ha (hz hr t)).continuousAt.comp hc.continuousAt))
+      ((upper_comp hf x hy ha (hz hr t)).continuousAt.comp (f:=fun u => circleMap 0 r (angle u)) hc.continuousAt))
   have ht : Tendsto (fun r => ∫ t,M r t) (𝓝[<] (1:ℝ))
       (𝓝 (∫ t,cauchy t * AtHeight F (x+y*t) a)) := by
     refine tendsto_integral_filter_of_dominated_convergence (fun t => cauchy t*C)

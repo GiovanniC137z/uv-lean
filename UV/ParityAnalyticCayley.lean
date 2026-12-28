@@ -35,7 +35,7 @@ theorem cay_above {w : ℂ} (hw : ‖w‖<1) : 0<(cay w).im := by
 
 theorem cay_diff {z : ℂ} (h : 1+z≠0) : DifferentiableAt ℂ cay z := by
   unfold cay
-  fun_prop
+  fun_prop (disch:=assumption)
 
 theorem circle_code (t : ℝ) :
     circleMap 0 1 (angle t) * (1-(t:ℂ)*I)=1+(t:ℂ)*I := by

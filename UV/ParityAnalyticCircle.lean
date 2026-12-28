@@ -38,7 +38,7 @@ theorem angular_transform (g : ℝ → ℝ) :
       mul_le_mul_of_nonneg_left (Real.arctan_mono h) (by norm_num)) g
   rw [angle_range,setIntegral_univ] at he
   rw [intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi≤Real.pi),
-    ←integral_Ioo_eq_integral_Ioc,he]
+    integral_Ioc_eq_integral_Ioo,he]
   simp only [smul_eq_mul,mul_assoc,integral_const_mul]
 
 theorem circle_stereo (f : ℂ → ℝ) (r : ℝ) :

@@ -25,7 +25,7 @@ theorem trace_reflect (M : Mat n) (hm : Negative M) :
       ext i j
       by_cases h : i=j
       · subst j;simp [Matrix.scalar_apply]
-      simp [Matrix.scalar_apply,Matrix.diagonal_apply,h,Ne.symm h]
+      simp [Matrix.scalar_apply,h,Ne.symm h]
     have he := congrArg (conj : ℂ → ℂ) ((det_eq_iff _ _).mpr (roots_eigen M) (conj z))
     change star (Matrix.scalar (Fin n) (conj z)-M).det=_ at he
     rw [← Matrix.det_conjTranspose,Matrix.conjTranspose_sub,hs] at he

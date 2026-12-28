@@ -61,7 +61,7 @@ theorem good_lists {U : Set ℂ} (hu : IsOpen U) :
   obtain ⟨h1,h2⟩ := hf
   have h : ContinuousAt (fun g : Fin n → ℂ => ∑ i,Complex.log (g i)) f :=
     tendsto_finset_sum (f:=fun i (g : Fin n → ℂ) => Complex.log (g i)) _ fun i _ =>
-      ((Complex.differentiableAt_log (h1 i)).continuousAt.comp (continuous_apply i).continuousAt)
+      ((Complex.differentiableAt_log (h1 i)).continuousAt.comp (f:=fun g : Fin n → ℂ => g i) (continuous_apply i).continuousAt)
   have hi : ∀ᶠ g : Fin n → ℂ in 𝓝 f,∀ i,g i∈slitPlane :=
     eventually_all.mpr fun i => (continuous_apply i).continuousAt.eventually
       (isOpen_slitPlane.eventually_mem (h1 i))
@@ -89,9 +89,11 @@ theorem trace_cont {A : Mat n} (ha : Clear A) : ContinuousAt traceLog A := by
       · exact continuous_finset_prod _ fun i _ => continuous_const.sub ((continuous_apply i).comp hf)
     exact (good_lists ho).isClosed_compl.preimage hf
   have hx : A∉Prod.fst '' bad := by
-    rintro ⟨⟨B,f⟩,⟨hd,he⟩,rfl⟩
-    have hz := (det_eq_iff B (fun i => (f i).val)).mp hd
-    exact he ⟨clear_roots ha hz,by rw [trace_unordered hz];exact hA⟩
+    rintro ⟨⟨B,f⟩,⟨hd,he⟩,hB⟩
+    change B=A at hB
+    subst B
+    have hz := (det_eq_iff A (fun i => (f i).val)).mp hd
+    exact he ⟨clear_roots ha hz,(trace_unordered hz).symm ▸ hA⟩
   have hlt : ∀ᶠ B in 𝓝 A,‖B‖<‖A‖+1 := (continuousAt_id (x:=A)).norm.eventually
     (gt_mem_nhds (by linarith : ‖A‖<‖A‖+1))
   filter_upwards [hlt,(isClosedMap_fst_of_compactSpace _ hb).isOpen_compl.mem_nhds hx] with B hB hh

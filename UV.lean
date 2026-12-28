@@ -3026,9 +3026,14 @@ import UV.ZeroCollarImproper
 import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
+import UV.ParityAnalyticAverage
 import UV.ParityAnalyticBranch
 import UV.ParityAnalyticCayley
 import UV.ParityAnalyticCircle
+import UV.ParityAnalyticFatou
+import UV.ParityAnalyticIntegrate
 import UV.ParityAnalyticLine
 import UV.ParityAnalyticLocalLog
+import UV.ParityAnalyticPoisson
+import UV.ParityAnalyticPrimitive
 import UV.ParityAnalyticTrace
