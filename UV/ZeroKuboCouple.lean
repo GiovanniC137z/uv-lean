@@ -55,8 +55,9 @@ theorem finite_read (hX : X∈regularSet) (x : V) (i : Fin 4) :
     (truncated hr a s X).A x i = normalize hr * finiteReadout a R X i s (chart R x) := by
   change EuclideanSpace.proj (𝕜:=ℝ) i
     (∑ k : s,shape R k x • loadMode hr a k (input (cut s X) k)) = _
-  rw [map_sum,finiteReadout,←Finset.sum_attach]
-  simp only [ContinuousMap.sum_apply,Finset.mul_sum]
+  rw [map_sum,finiteReadout]
+  conv_rhs => rw [← Finset.sum_attach]
+  simp only [Finset.attach_eq_univ,ContinuousMap.sum_apply,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
   change (shape R k.1 x • loadMode hr a k.1 (input (cut s X) k)) i = _

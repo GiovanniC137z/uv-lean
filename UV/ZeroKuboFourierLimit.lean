@@ -23,7 +23,7 @@ open scoped RealInnerProductSpace ContDiff
 local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
 variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (X : Sample)
 
-include ha in
+include hr ha in
 theorem partial_limit (i : Fin 4) :
     Tendsto (finiteReadout a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
   (term_summable (div_pos ha hr) (osAxis i) X).of_norm.hasSum

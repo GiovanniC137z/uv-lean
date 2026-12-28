@@ -46,7 +46,7 @@ theorem projected_meas (s : Finset MeanZeroMode) :
 
 theorem actual_meas : AEStronglyMeasurable (exactWeight hr ha e m) (commonGaussian 4) :=
   aestronglyMeasurable_of_tendsto_ae atTop (projected_meas hr hR ha e m)
-    (projected_limit hr hR ha e m)
+    (projected_limit hr ha hR e m)
 
 theorem normalization :
     1≤∫ X,exactWeight hr ha e m X ∂commonGaussian 4 := by

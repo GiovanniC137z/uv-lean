@@ -21,7 +21,7 @@ open scoped RealInnerProductSpace ContDiff
 
 open private frequency_ge_one from UV.HeatLinkMaxwellModes
 abbrev Probe := MeanZeroMode → V
-def Transverse (f : Probe) := ∀ k, ⟪phaseVector k,f k⟫=0
+def Transverse (f : Probe) := ∀ k : MeanZeroMode, ⟪phaseVector k,f k⟫=0
 def normPrice (R : ℝ) (f : Probe) (k : MeanZeroMode) := ‖f k‖^2/‖momentum R k‖^2
 def inverseMaxwell (R : ℝ) (f : Probe) := ∑' k,normPrice R f k
 def probeSlots (R : ℝ) (f : Probe) (i : ModeSlot 4) :=

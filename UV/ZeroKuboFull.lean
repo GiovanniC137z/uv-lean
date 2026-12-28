@@ -30,7 +30,7 @@ theorem cylinder_inequality (u : Sample) (t : Finset (ModeSlot 4)) :
       (variance (commonGaussian 4) (exactWeight hr ha e m)
         (fun X => cylinder t u (standardized X))) := by
   apply cut_test normalized_law (projected_meas hr hR ha e m) (projected_dom hr ha e m)
-    (zero_lt_one.trans_le (normalization hr hR ha e m)).ne' (projected_limit hr hR ha e m) t u
+    (zero_lt_one.trans_le (normalization hr hR ha e m)).ne' (projected_limit hr ha hR e m) t u
   filter_upwards [eventually_ge_atTop (t.image Prod.fst)] with s hs
   have h := cutoff_susceptibility hr hR ha hm e s (restrictedTest s t u)
   simp_rw [restrict_power hs u,restrict_pairing hs u] at h

@@ -5606,8 +5606,9 @@ theorem finite_read (hX : X∈regularSet) (x : V) (i : Fin 4) :
     (truncated hr a s X).A x i = normalize hr * finiteReadout a R X i s (chart R x) := by
   change EuclideanSpace.proj (𝕜:=ℝ) i
     (∑ k : s,shape R k x • loadMode hr a k (input (cut s X) k)) = _
-  rw [map_sum,finiteReadout,←Finset.sum_attach]
-  simp only [ContinuousMap.sum_apply,Finset.mul_sum]
+  rw [map_sum,finiteReadout]
+  conv_rhs => rw [← Finset.sum_attach]
+  simp only [Finset.attach_eq_univ,ContinuousMap.sum_apply,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
   change (shape R k.1 x • loadMode hr a k.1 (input (cut s X) k)) i = _
@@ -5639,7 +5640,7 @@ open scoped RealInnerProductSpace ContDiff
 local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
 variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (X : Sample)
 
-include ha in
+include hr ha in
 theorem partial_limit (i : Fin 4) :
     Tendsto (finiteReadout a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
   (term_summable (div_pos ha hr) (osAxis i) X).of_norm.hasSum
@@ -5788,7 +5789,7 @@ theorem projected_meas (s : Finset MeanZeroMode) :
 
 theorem actual_meas : AEStronglyMeasurable (exactWeight hr ha e m) (commonGaussian 4) :=
   aestronglyMeasurable_of_tendsto_ae atTop (projected_meas hr hR ha e m)
-    (projected_limit hr hR ha e m)
+    (projected_limit hr ha hR e m)
 
 theorem normalization :
     1≤∫ X,exactWeight hr ha e m X ∂commonGaussian 4 := by
@@ -5881,7 +5882,7 @@ theorem cylinder_inequality (u : Sample) (t : Finset (ModeSlot 4)) :
       (variance (commonGaussian 4) (exactWeight hr ha e m)
         (fun X => cylinder t u (standardized X))) := by
   apply cut_test normalized_law (projected_meas hr hR ha e m) (projected_dom hr ha e m)
-    (zero_lt_one.trans_le (normalization hr hR ha e m)).ne' (projected_limit hr hR ha e m) t u
+    (zero_lt_one.trans_le (normalization hr hR ha e m)).ne' (projected_limit hr ha hR e m) t u
   filter_upwards [eventually_ge_atTop (t.image Prod.fst)] with s hs
   have h := cutoff_susceptibility hr hR ha hm e s (restrictedTest s t u)
   simp_rw [restrict_power hs u,restrict_pairing hs u] at h
@@ -5986,7 +5987,7 @@ open scoped RealInnerProductSpace ContDiff
 
 open private frequency_ge_one from UV.HeatLinkMaxwellModes
 abbrev Probe := MeanZeroMode → V
-def Transverse (f : Probe) := ∀ k, ⟪phaseVector k,f k⟫=0
+def Transverse (f : Probe) := ∀ k : MeanZeroMode, ⟪phaseVector k,f k⟫=0
 def normPrice (R : ℝ) (f : Probe) (k : MeanZeroMode) := ‖f k‖^2/‖momentum R k‖^2
 def inverseMaxwell (R : ℝ) (f : Probe) := ∑' k,normPrice R f k
 def probeSlots (R : ℝ) (f : Probe) (i : ModeSlot 4) :=
