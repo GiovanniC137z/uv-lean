@@ -1,3 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import UV.SwitchedFinishResult
 import UV.ExchangeVariance
 import UV.ExchangeCoulomb
 import UV.ClosedFinishCost
@@ -6,11 +9,97 @@ import UV.SwitchedFinishIntegrable
 import UV.ExchangeProbe
 import UV.SwitchedFinishIncrement
 import UV.NeutralTipContinuousPath
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import UV.ClosedFinishModel
 import UV.ExchangeComparison
 import UV.SwitchedProbeVariation
 import Mathlib.MeasureTheory.Integral.Pi
+
+/-! One-sided charge differences for a single signed sector. The finite step bound uses only the zero-order mass. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.BandExchange
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.ClosedReturn UV.RevisionSpectrum UV.NeutralTipMaxwell UV.NeutralTipPair UV.SectorPlane UV.NeutralTipCharge
+open scoped ENNReal
+
+variable {T d κ m : ℝ}
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+def fd (h : ℝ) (F : ℝ→ℝ) : ℕ→ℝ→ℝ
+  | 0 => F
+  | n+1 => fun x => (fd h F n x - fd h F n (x+h))/h
+
+def cap (h y : ℝ) := (1-exp (-(h*y)))/h
+
+def lap (μ : Measure Ω) (w c : Ω→ℝ) (x : ℝ) :=
+  ∫ q,w q * exp (-(x*c q)) ∂μ
+
+def tested (w c : Ω→ℝ) (h : ℝ) (n : ℕ) (x : ℝ) (q : Ω) :=
+  w q * exp (-(x*c q)) * cap h (c q)^n
+
+theorem cap_bounds {h y : ℝ} (p : 0<h) (q : 0≤y) :
+    0≤cap h y ∧ cap h y ≤ 1/h ∧ cap h y ≤ y := by
+  have e := Real.exp_pos (-(h*y))
+  have u := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg p.le q))
+  unfold cap
+  exact ⟨div_nonneg (by linarith) p.le,div_le_div_of_nonneg_right (by linarith) p.le,
+    (div_le_iff₀ p).mpr (by linarith [Real.add_one_le_exp (-(h*y))])⟩
+
+theorem cap_limit (y : ℝ) : Tendsto (fun h=>cap h y) (𝓝[>] 0) (𝓝 y) := by
+  have d : HasDerivAt (fun h:ℝ => 1-exp (-(h*y))) y 0 := by
+    simpa using (((hasDerivAt_id' (0:ℝ)).mul_const y).neg.exp.const_sub (1:ℝ))
+  have t := d.tendsto_slope_zero.mono_left
+    (show 𝓝[>] (0:ℝ) ≤ 𝓝[≠] 0 from nhdsGT_le_nhdsNE _)
+  simpa [cap,div_eq_mul_inv,mul_comm,smul_eq_mul] using t
+
+variable {w c : Ω→ℝ}
+
+theorem tested_int (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
+    {h x : ℝ} (ph : 0<h) (px : 0≤x) (n : ℕ) : Integrable (tested w c h n x) μ := by
+  apply (iw.norm.mul_const ((1/h)^n)).mono'
+  · have me : Measurable (fun q => exp (-(x*c q))*cap h (c q)^n) := by
+      unfold cap
+      fun_prop
+    simpa only [tested,mul_assoc] using iw.aestronglyMeasurable.mul me.aestronglyMeasurable
+  apply ae_of_all
+  intro q
+  have a := cap_bounds ph (pc q)
+  have b := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg px (pc q)))
+  unfold tested
+  rw [norm_mul,norm_mul,Real.norm_of_nonneg (Real.exp_pos _).le,
+    Real.norm_of_nonneg (pow_nonneg a.1 _)]
+  exact mul_le_mul (mul_le_of_le_one_right (norm_nonneg _) b)
+    (pow_le_pow_left₀ a.1 a.2.1 _) (pow_nonneg a.1 _) (norm_nonneg _)
+
+theorem fd_lap (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
+    {h : ℝ} (ph : 0<h) (n : ℕ) {x : ℝ} (px : 0≤x) :
+    fd h (lap μ w c) n x = ∫ q,tested w c h n x q ∂μ := by
+  induction n generalizing x with
+  | zero => simp [fd,lap,tested]
+  | succ n ih =>
+    rw [fd,ih px,ih (add_nonneg px ph.le),←integral_sub (tested_int iw mc pc ph px n)
+      (tested_int iw mc pc ph (add_nonneg px ph.le) n),←integral_div]
+    apply integral_congr_ae
+    apply ae_of_all
+    intro q
+    unfold tested cap
+    rw [add_mul,neg_add,Real.exp_add,pow_succ]
+    ring
+
+theorem fd_zero (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
+    {h : ℝ} (ph : 0<h) (n : ℕ) :
+    fd h (lap μ w c) n 0 = ∫ q,w q * cap h (c q)^n ∂μ := by
+  simpa [tested] using fd_lap iw mc pc ph n (le_refl 0)
+
+end UV.BandExchange
+
+end
 
 /-! Jointly measurable full transverse and Gauss actions on arbitrary four-link data. -/
 
@@ -1608,7 +1697,9 @@ def originWindow (T ρ : ℝ) : Set (Origin T) :=
   {a | a.1∈Ioc (T/4) (T/2) ∧ a.2∈eventBand a.1 ρ ∧ edgeControl a.2}
 
 theorem meas_control (T : ℝ) : MeasurableSet {r : RadialHistory T | edgeControl r} := by
-  apply (measurableSet_le measurable_const meas_modulus).inter
+  unfold edgeControl
+  rw [Set.setOf_and]
+  refine (measurableSet_le measurable_const meas_modulus).inter ?_
   simp only [Set.setOf_forall]
   exact MeasurableSet.iInter fun n => MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
     measurableSet_le (((meas_read _).sub (meas_read _)).abs) (meas_modulus.mul_const _)
@@ -1636,6 +1727,7 @@ theorem origin_bound (hT : 0<T) :
       congr 1
       ring
     _ ≤ _ := by
+      refine le_trans ?_ (setLIntegral_le_lintegral (Ioc (T/4) (T/2)) _)
       apply setLIntegral_mono' measurableSet_Ioc
       intro s hs
       have e : Prod.mk s ⁻¹' (originWindow T ρ) =ᵐ[μ] eventBand s ρ := by
@@ -1681,6 +1773,10 @@ instance origin_sigma (hT : 0<T) : SigmaFinite (originLaw hT) := by
   unfold originLaw
   infer_instance
 
+instance exchange_shape_sigma : SigmaFinite (volume : Measure ExchangeShape) := by
+  change SigmaFinite (Measure.pi (fun _ : Fin 3 => (volume : Measure Spatial)))
+  infer_instance
+
 instance marks_sigma (L : ℝ) : SigmaFinite (crossMarksLaw L) := by
   unfold crossMarksLaw
   infer_instance
@@ -1704,7 +1800,9 @@ theorem shape_meas {ρ : ℝ} (p : 0<ρ) : MeasurableSet (shapeSet ρ) := by
 theorem shape_volume (ρ : ℝ) :
     volume (shapeSet ρ)=ENNReal.ofReal ((√ρ)^9)*volume exchangeWindow := by
   have f : finrank ℝ ExchangeShape = 9 := by
-    simp [ExchangeShape,Spatial,finrank_pi,finrank_euclideanSpace]
+    rw [show finrank ℝ ExchangeShape = ∑ _ : Fin 3,finrank ℝ Spatial from
+      Module.finrank_pi_fintype ℝ (M:=fun _ : Fin 3 => Spatial)]
+    norm_num [Spatial,finrank_euclideanSpace_fin]
   rw [shapeSet,Measure.addHaar_smul_of_nonneg volume (sqrt_nonneg ρ),f]
 
 theorem gaps_meas (ρ : ℝ) : MeasurableSet (gapSet ρ) :=
@@ -1795,7 +1893,7 @@ theorem join_edges (L : ℝ) (q : Cross T) :
 
 @[fun_prop] theorem step_meas (L : ℝ) (i : Fin 4) : Measurable (fun q : Cross T => step L q i) := by
   have m : Measurable (fun q : Cross T => orderedHopLattice L (wind q)) :=
-    (measurable_of_countable _).comp wind_meas
+    (measurable_of_countable (orderedHopLattice L)).comp wind_meas
   fin_cases i <;> simp [step,exchangeEdges] <;> fun_prop
 
 def spatial (L κ : ℝ) (flip : Bool) (q : Cross T) :=
@@ -1848,6 +1946,8 @@ open UV.ClosedReturn UV.RevisionSpectrum UV.NeutralTipMaxwell UV.NeutralTipPair 
 open scoped ENNReal
 
 variable {T d κ m : ℝ}
+
+open scoped Classical
 
 def stage₁ (q : Cross T) := Ioc (beginAt q) (second q)
 def stage₂ (q : Cross T) := Ioc (second q) (third q)
@@ -1916,7 +2016,7 @@ def crossZ (L : ℝ) (flip : Bool) (q : Cross T) (v : ℝ) : Fin 2→Spatial :=
 
 theorem crossX_meas (flip : Bool) (i : Fin 2) :
     Measurable (fun p : Cross T × ℝ => crossX flip p.1 p.2 i) := by
-  have m : Measurable (@residStart T flip) := by cases flip <;> simp [residStart] <;> fun_prop
+  have m : Measurable (@residStart T flip) := by unfold residStart; cases flip <;> simp <;> fun_prop
   fin_cases i
   · exact Measurable.ite last_meas (m.comp measurable_fst)
       ((start_cont 0).measurable.comp measurable_fst)
@@ -1924,7 +2024,7 @@ theorem crossX_meas (flip : Bool) (i : Fin 2) :
 
 theorem crossZ_meas (L : ℝ) (flip : Bool) (i : Fin 2) :
     Measurable (fun p : Cross T × ℝ => crossZ L flip p.1 p.2 i) := by
-  have m : Measurable (@residStep T flip) := by cases flip <;> simp [residStep] <;> fun_prop
+  have m : Measurable (@residStep T flip) := by unfold residStep; cases flip <;> simp <;> fun_prop
   fin_cases i
   · exact Measurable.ite all_meas (Measurable.ite last_meas (m.comp measurable_fst)
       ((step_meas L 0).comp measurable_fst)) measurable_const
@@ -2052,6 +2152,7 @@ theorem critical_identity {ρ : ℝ} (p : 0<ρ) (j : ℕ) (a b c d : ℝ) :
   change _=ρ^5*ρ^24*a*(b/s^3)*(c/s)^critical j*(d*ρ)^j
   rw [e]
   simp only [critical,pow_add,pow_mul,mul_pow,div_pow]
+  have ps : 0<s := h
   field_simp
   ring
 
@@ -2309,6 +2410,103 @@ end UV.BandExchange
 
 end
 
+/-! Reorder start time, path, three gaps and marks without treating any two depths as independent. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.BandExchange
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.ClosedReturn UV.RevisionSpectrum UV.NeutralTipMaxwell UV.NeutralTipPair UV.SectorPlane UV.NeutralTipCharge
+open scoped ENNReal
+
+variable {T d κ m : ℝ}
+
+open UV.OpticalCurrentCone
+variable {L : ℝ}
+
+def chart (T s : ℝ) (g : Gaps) :=
+  0<s ∧ (∀ i,0<g i) ∧ s+g 0+g 1+g 2<T
+
+def packCross (s : ℝ) (g : Gaps) (p : RadialHistory T) (w : CrossMarks) : Cross T := ((s,p),g,w)
+
+theorem regroup (hT : 0<T) (L : ℝ) {F : Cross T → ℝ≥0∞} (mf : Measurable F) :
+    (∫⁻ q,F q ∂fullLaw hT L)=
+      ∫⁻ s,∫⁻ g,∫⁻ p,∫⁻ w,F (packCross s g p w) ∂crossMarksLaw L ∂neutralContinuousRadialLaw hT := by
+  haveI := neutral_continuous_radial_probability hT
+  let μ := neutralContinuousRadialLaw hT
+  let ν := crossMarksLaw L
+  let K (q : Origin T) := ∫⁻ a,F (q,a) ∂(volume.prod ν)
+  have mK : Measurable K := mf.lintegral_prod_right'
+  rw [fullLaw,lintegral_prod_of_measurable _ mf]
+  change (∫⁻ q,K q ∂(volume.prod μ))=_
+  rw [lintegral_prod_of_measurable _ mK]
+  apply lintegral_congr
+  intro s
+  let G (p : RadialHistory T) (g : Gaps) := ∫⁻ a,F (packCross s g p a) ∂ν
+  have mG : Measurable (Function.uncurry G) := by
+    have m : Measurable (fun q : (RadialHistory T×Gaps)×CrossMarks => F (packCross s q.1.2 q.1.1 q.2)) :=
+      mf.comp (by unfold packCross; fun_prop)
+    exact m.lintegral_prod_right'
+  refine Eq.trans ?_ (lintegral_lintegral_swap (μ:=μ) (ν:=volume) (f:=G) mG.aemeasurable)
+  apply lintegral_congr
+  intro p
+  exact lintegral_prod_of_measurable _ (mf.comp (measurable_prodMk_left (x:=(s,p))))
+
+def gapCube (T : ℝ) : Set Gaps := Set.pi univ (fun _ => Ioc 0 T)
+
+theorem chart_bounds {s : ℝ} {g : Gaps} (h : chart T s g) : s∈Ioc 0 T ∧ g∈gapCube T := by
+  have a := h.1
+  have b := h.2.1
+  have c := h.2.2
+  refine ⟨⟨a,by linarith [b 0,b 1,b 2]⟩,?_⟩
+  intro i _
+  refine ⟨b i,?_⟩
+  fin_cases i <;> norm_num <;> linarith [b 0,b 1,b 2]
+
+theorem cross_finite (hT : 0<T) (L : ℝ) {F : Cross T → ℝ≥0∞} (mf : Measurable F)
+    {M : ℝ≥0∞} (m : M≠⊤)
+    (bd : ∀ s g,chart T s g →
+      (∫⁻ p,∫⁻ w,F (packCross s g p w) ∂crossMarksLaw L ∂neutralContinuousRadialLaw hT)≤M) :
+    (∫⁻ q,F q ∂crossLaw hT L) < ⊤ := by
+  let A := Ioc (0:ℝ) T
+  let D := gapCube T
+  have ms : MeasurableSet A := measurableSet_Ioc
+  have mg : MeasurableSet D := MeasurableSet.pi Set.countable_univ fun _ _ => measurableSet_Ioc
+  have finite : volume D ≠ ⊤ := by
+    unfold D gapCube
+    rw [volume_pi_pi]
+    simp [Real.volume_Ioc]
+  rw [crossLaw,←lintegral_indicator (ordered_meas T),regroup hT L (mf.indicator (ordered_meas T))]
+  apply lt_of_le_of_lt (b:=∫⁻ s,A.indicator (fun _ => ∫⁻ g,D.indicator (fun _ => M) g) s) _ ?_
+  · rw [lintegral_indicator ms,lintegral_indicator mg,lintegral_const,Measure.restrict_apply_univ,
+      lintegral_const,Measure.restrict_apply_univ]
+    exact ENNReal.mul_lt_top (ENNReal.mul_lt_top m.lt_top finite.lt_top)
+      (by change volume (Ioc (0:ℝ) T)<⊤; simp)
+  apply lintegral_mono
+  intro s
+  by_cases hs : s∈A
+  · rw [indicator_of_mem hs]
+    apply lintegral_mono
+    intro g
+    by_cases h : chart T s g
+    · rw [indicator_of_mem (show g∈D from (chart_bounds h).2)]
+      apply le_trans _ (bd s g h)
+      exact lintegral_mono fun p => lintegral_mono fun w => le_of_eq (indicator_of_mem
+        (show packCross s g p w∈ordered T from h) F)
+    · have h' (p : RadialHistory T) (w : CrossMarks) : packCross s g p w∉ordered T := h
+      simp only [indicator_of_notMem (h' _ _),lintegral_zero,zero_le]
+  · have h' (g : Gaps) (p : RadialHistory T) (w : CrossMarks) : packCross s g p w∉ordered T :=
+      fun h => hs (chart_bounds (s:=s) (g:=g) (T:=T) h).1
+    simp only [indicator_of_notMem hs,indicator_of_notMem (h' _ _ _),lintegral_zero,le_refl]
+
+end UV.BandExchange
+
+end
+
 /-! Reserve half of each heat exponent before summing all winding sectors. The remaining Gaussian controls every finite length mark. -/
 
 noncomputable section
@@ -2505,6 +2703,107 @@ theorem heat_triangle (hk : 0<κ) {L : ℝ} (flip : Bool) (q : Cross T)
     (mul_nonneg (reserve_pos hk j).le (show 0≤W from exp_nonneg _))).trans_eq
   dsimp only [K,W,markBudget,heatC,u,shape,wind]
   ring
+
+end UV.BandExchange
+
+end
+
+/-! The unmarked and any probe-only crossed measures are finite on the whole slab. Spatial averaging uses one endpoint marginal. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.BandExchange
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.ClosedReturn UV.RevisionSpectrum UV.NeutralTipMaxwell UV.NeutralTipPair UV.SectorPlane UV.NeutralTipCharge
+open scoped ENNReal
+
+variable {T d κ m : ℝ}
+
+attribute [local instance] Real.fact_zero_lt_one
+open UV.OpticalCurrentCone
+variable {L : ℝ}
+
+theorem probe_cap (hT : 0<T) (L : ℝ) (B : SlabProbe T) (flip : Bool) (q : Cross T) :
+    |crossedProbe hT L B flip q|≤‖B‖*length4 (step L q) := by
+  unfold crossedProbe length4
+  rw [Finset.mul_sum]
+  exact (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum fun _ _ => probe_chord_bound ..)
+
+theorem weight_cap (hm : 0<m) (L κ : ℝ) (ℓ : ℤ) (flip : Bool)
+    {q : Cross T} (hq : q∈ordered T) : crossedWeight L κ m ℓ flip q ≤ spatial L κ flip q := by
+  have h := hq.2.1
+  have p : 0≤massTime q := by unfold massTime; linarith only [h 0,h 1,h 2]
+  have e : 0≤crossedAng q := by rw [crossedAng_eq hq]; exact ang_nn ..
+  exact mul_le_of_le_one_left (spatial_nn ..) (mul_le_one₀
+    (exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))) (exp_nonneg _)
+    (exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))))
+
+theorem mass_major (hT : 0<T) (hk : 0<κ) (hm : 0<m) (L : ℝ)
+    (ℓ : ℤ) (B : SlabProbe T) (flip : Bool) (j : ℕ) {q : Cross T} (hq : q∈ordered T)
+    (hu : ∀ i,depth flip q i∈Ioc (0:ℝ) 1) :
+    ‖crossedTerm hT L κ m ℓ B flip 0 j q‖ ≤
+      ((‖B‖^j*heatC κ j)*(depth flip q 3)^(-(3/2):ℝ))*markBudget κ L (depth flip q) q.2.2 := by
+  rw [crossedTerm,pow_zero,mul_one,norm_mul,Real.norm_of_nonneg (crossedWeight_nn ..),
+    norm_pow,Real.norm_eq_abs]
+  have l := pow_le_pow_left₀ (abs_nonneg _) (probe_cap hT L B flip q) j
+  refine (mul_le_mul (weight_cap hm L κ ℓ flip hq) l (by positivity) (spatial_nn ..)).trans ?_
+  rw [mul_pow]
+  calc
+    _ = ‖B‖^j*(length4 (step L q)^j*spatial L κ flip q) := by ring
+    _ ≤ _ := (mul_le_mul_of_nonneg_left (heat_triangle hk flip q hu j)
+      (pow_nonneg (norm_nonneg B) _)).trans_eq (by ring)
+
+theorem integrated_marks (hT : 0<T) (hk : 0<κ) (hm : 0<m) (hL : 0<L)
+    (ℓ : ℤ) (B : SlabProbe T) (flip : Bool) (j : ℕ) :
+    ∃ A : ℝ,0≤A ∧ ∀ s g,chart T s g → ∀ᵐ p ∂neutralContinuousRadialLaw hT,
+      (∫⁻ w,ENNReal.ofReal ‖crossedTerm hT L κ m ℓ B flip 0 j (packCross s g p w)‖ ∂crossMarksLaw L)
+        ≤ ENNReal.ofReal (A*((depth flip (packCross s g p 0) 3)^(-(3/2):ℝ))) := by
+  obtain ⟨M,hM,h⟩ := mark_mass hk hL
+  let K := ‖B‖^j*heatC κ j
+  have k : 0≤K := mul_nonneg (by positivity) (heatC_pos hk _).le
+  refine ⟨K*M,mul_nonneg k hM,?_⟩
+  intro s g hg
+  filter_upwards [neutral_continuous_radial_wall hT] with p hp
+  let u := depth flip (packCross s g p 0)
+  have ok (w : CrossMarks) : packCross s g p w ∈ ordered T := hg
+  have hu (i) : u i∈Ioc (0:ℝ) 1 :=
+    ⟨p.property _ (times_valid (ok 0) flip i),hp _ (times_valid (ok 0) flip i)⟩
+  obtain ⟨iH,mass⟩ := h u (fun i => (hu i).1)
+  let C := K*(u 3)^(-(3/2):ℝ)
+  have c : 0≤C := mul_nonneg k (rpow_nonneg (hu 3).1.le _)
+  calc
+    _ ≤ ∫⁻ w,ENNReal.ofReal (C*markBudget κ L u w) ∂crossMarksLaw L :=
+      lintegral_mono fun w => ENNReal.ofReal_le_ofReal (mass_major hT hk hm L ℓ B flip j (ok w) hu)
+    _ = _ := by
+      rw [←ofReal_integral_eq_lintegral_ofReal (iH.const_mul C)
+        (.of_forall fun _ => mul_nonneg c (markBudget_nn ..)),integral_const_mul,mass]
+      exact congrArg ENNReal.ofReal (by dsimp only [C,u];ring)
+
+theorem crossed_probe_integrable (hT : 0<T) (hk : 0<κ) (hm : 0<m) (hL : 0<L)
+    (ℓ : ℤ) (B : SlabProbe T) (flip : Bool) (j : ℕ) :
+    Integrable (crossedTerm hT L κ m ℓ B flip 0 j) (crossLaw hT L) := by
+  obtain ⟨A,_,h⟩ := integrated_marks hT hk hm hL ℓ B flip j
+  have mt := crossedTerm_meas hT L κ m ℓ B flip 0 j
+  let f := fun r : ℝ => A*r^(-(3/2):ℝ)
+  have mf : Measurable f := by unfold f; fun_prop
+  have i : Integrable f (quarticRadiusLaw neutralChargeDensity) :=
+    (exchange_stationary_inverse (q:=3/2) (by norm_num)).const_mul A
+  refine ⟨mt.aestronglyMeasurable,?_⟩
+  rw [hasFiniteIntegral_iff_enorm]
+  simp_rw [←ofReal_norm_eq_enorm]
+  apply cross_finite hT L mt.norm.ennreal_ofReal (M:=∫⁻ r,ENNReal.ofReal (f r)
+    ∂quarticRadiusLaw neutralChargeDensity) ((lintegral_ofReal_le_lintegral_enorm _).trans_lt i.2).ne
+  intro s g hg
+  apply (lintegral_mono_ae (h s g hg)).trans
+  let p₀ : RadialHistory T := ⟨ContinuousMap.const ℝ 1,fun _ _ => zero_lt_one⟩
+  let t := crossTime flip (packCross s g p₀ 0) 3
+  rw [←neutral_continuous_radial_marginal hT t,
+    lintegral_map mf.ennreal_ofReal (meas_read t)]
+  exact le_rfl
 
 end UV.BandExchange
 

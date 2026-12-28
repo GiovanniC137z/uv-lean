@@ -32,6 +32,10 @@ instance origin_sigma (hT : 0<T) : SigmaFinite (originLaw hT) := by
   unfold originLaw
   infer_instance
 
+instance exchange_shape_sigma : SigmaFinite (volume : Measure ExchangeShape) := by
+  change SigmaFinite (Measure.pi (fun _ : Fin 3 => (volume : Measure Spatial)))
+  infer_instance
+
 instance marks_sigma (L : ℝ) : SigmaFinite (crossMarksLaw L) := by
   unfold crossMarksLaw
   infer_instance
@@ -55,7 +59,9 @@ theorem shape_meas {ρ : ℝ} (p : 0<ρ) : MeasurableSet (shapeSet ρ) := by
 theorem shape_volume (ρ : ℝ) :
     volume (shapeSet ρ)=ENNReal.ofReal ((√ρ)^9)*volume exchangeWindow := by
   have f : finrank ℝ ExchangeShape = 9 := by
-    simp [ExchangeShape,Spatial,finrank_pi,finrank_euclideanSpace]
+    rw [show finrank ℝ ExchangeShape = ∑ _ : Fin 3,finrank ℝ Spatial from
+      Module.finrank_pi_fintype ℝ (M:=fun _ : Fin 3 => Spatial)]
+    norm_num [Spatial,finrank_euclideanSpace_fin]
   rw [shapeSet,Measure.addHaar_smul_of_nonneg volume (sqrt_nonneg ρ),f]
 
 theorem gaps_meas (ρ : ℝ) : MeasurableSet (gapSet ρ) :=

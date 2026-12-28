@@ -3027,10 +3027,13 @@ import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.ExchangeDepthBand
+import UV.ExchangeDepthCrossFubini
 import UV.ExchangeDepthCrossLoop
+import UV.ExchangeDepthCrossMass
 import UV.ExchangeDepthCrossOccupy
 import UV.ExchangeDepthCrossTerm
 import UV.ExchangeDepthCrossTimes
+import UV.ExchangeDepthDifference
 import UV.ExchangeDepthDirect
 import UV.ExchangeDepthDivergence
 import UV.ExchangeDepthDyadic

@@ -17,6 +17,8 @@ open scoped ENNReal
 
 variable {T d κ m : ℝ}
 
+open scoped Classical
+
 def stage₁ (q : Cross T) := Ioc (beginAt q) (second q)
 def stage₂ (q : Cross T) := Ioc (second q) (third q)
 def stage₃ (q : Cross T) := Ioc (third q) (stopAt q)
@@ -84,7 +86,7 @@ def crossZ (L : ℝ) (flip : Bool) (q : Cross T) (v : ℝ) : Fin 2→Spatial :=
 
 theorem crossX_meas (flip : Bool) (i : Fin 2) :
     Measurable (fun p : Cross T × ℝ => crossX flip p.1 p.2 i) := by
-  have m : Measurable (@residStart T flip) := by cases flip <;> simp [residStart] <;> fun_prop
+  have m : Measurable (@residStart T flip) := by unfold residStart; cases flip <;> simp <;> fun_prop
   fin_cases i
   · exact Measurable.ite last_meas (m.comp measurable_fst)
       ((start_cont 0).measurable.comp measurable_fst)
@@ -92,7 +94,7 @@ theorem crossX_meas (flip : Bool) (i : Fin 2) :
 
 theorem crossZ_meas (L : ℝ) (flip : Bool) (i : Fin 2) :
     Measurable (fun p : Cross T × ℝ => crossZ L flip p.1 p.2 i) := by
-  have m : Measurable (@residStep T flip) := by cases flip <;> simp [residStep] <;> fun_prop
+  have m : Measurable (@residStep T flip) := by unfold residStep; cases flip <;> simp <;> fun_prop
   fin_cases i
   · exact Measurable.ite all_meas (Measurable.ite last_meas (m.comp measurable_fst)
       ((step_meas L 0).comp measurable_fst)) measurable_const

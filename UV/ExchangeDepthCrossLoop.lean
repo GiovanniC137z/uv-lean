@@ -58,7 +58,7 @@ theorem join_edges (L : ℝ) (q : Cross T) :
 
 @[fun_prop] theorem step_meas (L : ℝ) (i : Fin 4) : Measurable (fun q : Cross T => step L q i) := by
   have m : Measurable (fun q : Cross T => orderedHopLattice L (wind q)) :=
-    (measurable_of_countable _).comp wind_meas
+    (measurable_of_countable (orderedHopLattice L)).comp wind_meas
   fin_cases i <;> simp [step,exchangeEdges] <;> fun_prop
 
 def spatial (L κ : ℝ) (flip : Bool) (q : Cross T) :=

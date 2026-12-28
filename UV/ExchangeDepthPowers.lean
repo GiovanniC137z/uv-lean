@@ -31,6 +31,7 @@ theorem critical_identity {ρ : ℝ} (p : 0<ρ) (j : ℕ) (a b c d : ℝ) :
   change _=ρ^5*ρ^24*a*(b/s^3)*(c/s)^critical j*(d*ρ)^j
   rw [e]
   simp only [critical,pow_add,pow_mul,mul_pow,div_pow]
+  have ps : 0<s := h
   field_simp
   ring
 

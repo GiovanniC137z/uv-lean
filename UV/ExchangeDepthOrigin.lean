@@ -22,7 +22,9 @@ def originWindow (T ρ : ℝ) : Set (Origin T) :=
   {a | a.1∈Ioc (T/4) (T/2) ∧ a.2∈eventBand a.1 ρ ∧ edgeControl a.2}
 
 theorem meas_control (T : ℝ) : MeasurableSet {r : RadialHistory T | edgeControl r} := by
-  apply (measurableSet_le measurable_const meas_modulus).inter
+  unfold edgeControl
+  rw [Set.setOf_and]
+  refine (measurableSet_le measurable_const meas_modulus).inter ?_
   simp only [Set.setOf_forall]
   exact MeasurableSet.iInter fun n => MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
     measurableSet_le (((meas_read _).sub (meas_read _)).abs) (meas_modulus.mul_const _)
@@ -50,6 +52,7 @@ theorem origin_bound (hT : 0<T) :
       congr 1
       ring
     _ ≤ _ := by
+      refine le_trans ?_ (setLIntegral_le_lintegral (Ioc (T/4) (T/2)) _)
       apply setLIntegral_mono' measurableSet_Ioc
       intro s hs
       have e : Prod.mk s ⁻¹' (originWindow T ρ) =ᵐ[μ] eventBand s ρ := by
