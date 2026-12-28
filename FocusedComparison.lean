@@ -5,6 +5,10 @@ import UV.ZeroBoxMatch
 import UV.ZeroBoxPlace
 import UV.ZeroBoxCollapse
 import UV.ZeroBoxExpression
+import Mathlib.Probability.Independence.Basic
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 /-! Mixed source variations with labelled incident legs. A contact is
 an unordered multiset of labels. The sequence of contacts is ordered,
@@ -825,7 +829,7 @@ theorem raw_cons (a : Multiset L) (l : Word L) :
     raw H m r u s q x (a::l) =
       (factor u r a l • blockValue H m r (cell u s q a l.sum) x) * raw H m r u s q x l := by
   simp only [raw,bill,layout,concatenate,List.map_cons,List.prod_cons,
-    smul_mul_assoc,mul_smul_comm,←mul_smul]
+    smul_mul_assoc,mul_smul_comm,←mul_smul,mul_comm (factor u r a l) (bill u r l)]
 
 theorem mark_before (a : Multiset L) (l : Word L) (h : l≠[] → Valid l l.sum) :
     mark i (before a (raw H m r u s q x)) l =
@@ -866,7 +870,7 @@ theorem word_seats {l : Word L} {b} (h : Valid l b) :
       · subst l;simp [layout,mark,allSeats]
       exact ih (h.tail.2 hl)
     rw [mark_cell H m r u s q x i a l h.tail.1 h.tail.2,hd,raw,bill,layout,allSeats]
-    simp only [smul_mul_assoc,mul_smul_comm,smul_add,←mul_smul]
+    simp only [smul_mul_assoc,mul_smul_comm,smul_add,←mul_smul,mul_comm (factor u r a l) (bill u r l)]
 
 end UV.BoxLimit.Source
 
@@ -1004,8 +1008,9 @@ theorem atom_placements {l : Word L} {b} (h : Valid l b) {i : L} (hi : i∉b)
         (layout u s q l) x).trace := by
     funext p x
     change mark i (kernel H m u) l (s,Function.update q i p) x=_
-    rw [mark_trace H m u h,word_seats H m _ u _ _ x i h,Matrix.trace_smul,smul_eq_mul,
-      Function.update_self,fixed_layout u s q p (show i∉l.sum from h.mass.symm ▸ hi)]
+    rw [mark_trace H m u h,word_seats H m _ u _ _ x i h,Matrix.trace_smul,smul_eq_mul]
+    dsimp only
+    rw [Function.update_self,fixed_layout u s q p (show i∉l.sum from h.mass.symm ▸ hi)]
   rw [he]
   by_cases hz : bill u (lapse s) l=0
   · simp only [hz,zero_mul];exact .zero
@@ -1099,6 +1104,7 @@ theorem slot_ok (a b : Multiset L) : SlotAffine step (slot u a b) := by
 def RoutedChain (w : CTChain (Args L)) :=
   HopAffine step w.root ∧ CarrierAffine step w.last ∧ ∀ j∈w.slots,SlotAffine step j
 
+omit [Fintype L] in
 theorem close_ok {w : CTChain (Args L)} (h : RoutedChain w) : LoopAffine step w.close := by
   rcases w with ⟨l,c,t⟩
   obtain ⟨ht,hc,hl⟩ := h
@@ -1233,6 +1239,476 @@ theorem source_vertex (hm : 0<m) (μ : Measure (Aux L)) [IsProbabilityMeasure μ
     {us : List L} {k : L → Role} (hn : us.Nodup) (h : Incident u us k) :
     Vertex H m k (imageSum μ (closed H m u us)) (total μ (closed H m u us)) :=
   actual_vertex hm μ lapse_meas lapse_abs (expression u H m us) (assembled H m u hn h)
+
+end UV.BoxLimit.Source
+
+end
+
+/-! The same product of uniform chord fractions serves every term
+in the differentiated sum. Restriction to distinct labels preserves
+the product law, and disjoint sets of marks integrate independently
+without permuting the matrix factors. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open ProbabilityTheory
+
+def segment : Measure ℝ := volume.restrict (Icc 0 1)
+
+instance segment_prob : IsProbabilityMeasure segment := ⟨by simp [segment,Real.volume_Icc]⟩
+
+def cube (L : Type) [Fintype L] : Measure (L → ℝ) := Measure.pi (fun _ => segment)
+
+instance cube_prob (L : Type) [Fintype L] : IsProbabilityMeasure (cube L) := by
+  unfold cube
+  infer_instance
+
+variable {L K : Type} [Fintype L] [Fintype K]
+
+theorem cube_eval (i : L) : MeasurePreserving (Function.eval i) (cube L) segment :=
+  measurePreserving_eval (fun _ => segment) i
+
+theorem cube_ae : ∀ᵐ t ∂cube L,∀ i,t i∈Icc (0:ℝ) 1 := by
+  apply ae_all_iff.mpr
+  intro i
+  have h : ∀ᵐ x ∂segment,x∈Icc (0:ℝ) 1 := ae_restrict_mem measurableSet_Icc
+  exact (cube_eval i).quasiMeasurePreserving.ae h
+
+theorem cube_coordinates {j : K → L} (hj : Function.Injective j) :
+    MeasurePreserving (fun t : L → ℝ => fun i => t (j i)) (cube L) (cube K) := by
+  have hi : iIndepFun (fun i (t : L → ℝ) => t i) (cube L) :=
+    iIndepFun_pi (μ:=fun _ : L => segment) (X:=fun _ => id)
+      (fun _ => aemeasurable_id)
+  have hd : iIndepFun (fun i (t : L → ℝ) => t (j i)) (cube L) := hi.precomp hj
+  refine ⟨measurable_pi_lambda _ (fun i => measurable_pi_apply _),?_⟩
+  have h := (iIndepFun_iff_map_fun_eq_pi_map (f:=fun i (t : L → ℝ) => t (j i))
+    (fun i => (measurable_pi_apply _).aemeasurable)).mp hd
+  exact h.trans (congrArg Measure.pi (funext fun i => (cube_eval (j i)).map_eq))
+
+def splice (g : L → Prop) [DecidablePred g] (z : (L → ℝ) × (L → ℝ)) (i : L) :=
+  if g i then z.1 i else z.2 i
+
+theorem cube_splice (g : L → Prop) [DecidablePred g] :
+    MeasurePreserving (splice g) ((cube L).prod (cube L)) (cube L) := by
+  let j : L → L ⊕ L := fun i => if g i then .inl i else .inr i
+  have hj : Function.Injective j := by
+    intro a b h
+    simpa [j,apply_ite (Sum.elim id id)] using congrArg (Sum.elim id id) h
+  let e := MeasurableEquiv.sumPiEquivProdPi (fun _ : L ⊕ L => ℝ)
+  have he : MeasurePreserving e (cube (L ⊕ L)) ((cube L).prod (cube L)) :=
+    measurePreserving_sumPiEquivProdPi (fun _ => segment)
+  have hp := (cube_coordinates hj).comp he.symm
+  have hx : splice g=(fun t : L ⊕ L → ℝ => fun i => t (j i)) ∘ e.symm := by
+    funext z i
+    by_cases h : g i
+    · simp only [Function.comp_apply,j,splice,if_pos h];rfl
+    simp only [Function.comp_apply,j,splice,if_neg h];rfl
+  rw [hx]
+  exact hp
+
+variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+
+omit [Fintype K] in
+theorem cube_integrable {F : (L → ℝ) → A} (h : Continuous F) :
+    Integrable F (cube L) := by
+  have hc : IsCompact {t : L → ℝ | ∀ i,t i∈Icc (0:ℝ) 1} :=
+    isCompact_univ_pi fun _ => isCompact_Icc
+  obtain ⟨B,hB⟩ := hc.bddAbove_image h.norm.continuousOn
+  exact (integrable_const B).mono' h.aestronglyMeasurable
+    (cube_ae.mono fun t ht => hB (mem_image_of_mem _ ht))
+
+theorem cube_restrict {F : (K → ℝ) → A} (h : Continuous F)
+    {j : K → L} (hj : Function.Injective j) :
+    (∫ t,F (fun i => t (j i)) ∂cube L)=∫ t,F t ∂cube K := by
+  have hp := cube_coordinates hj
+  rw [←hp.map_eq,integral_map hp.measurable.aemeasurable h.aestronglyMeasurable]
+
+variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
+
+theorem split_contacts (g : L → Prop) [DecidablePred g]
+    {F G : (L → ℝ) → R} (hf : Continuous F) (hg : Continuous G)
+    (hF : ∀ t v,(∀ i,g i → t i=v i) → F t=F v)
+    (hG : ∀ t v,(∀ i,¬g i → t i=v i) → G t=G v) :
+    (∫ t,F t*G t ∂cube L)=(∫ t,F t ∂cube L)*(∫ t,G t ∂cube L) := by
+  have hp := cube_splice g
+  have he : (∫ t,F t*G t ∂cube L)=
+      ∫ z,F z.1*G z.2 ∂(cube L).prod (cube L) := by
+    calc
+      _ = ∫ z,F (splice g z)*G (splice g z) ∂(cube L).prod (cube L) := by
+        rw [←hp.map_eq,integral_map hp.measurable.aemeasurable
+          (hf.mul hg).aestronglyMeasurable]
+      _ = _ := by
+        apply integral_congr_ae
+        filter_upwards with z
+        rw [hF _ z.1 (fun i hi => if_pos hi),hG _ z.2 (fun i hi => if_neg hi)]
+  rw [he,integral_prod _ ((cube_integrable hf).mul_prod (cube_integrable hg))]
+  simp_rw [integral_const_mul_of_integrable (cube_integrable hg)]
+  exact integral_mul_const_of_integrable (cube_integrable hf) _
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Every contact reads the marginal on its own set of distinct
+photon labels. Its marginal integral is the original Wilson mark,
+with the fraction of each photon kept inside the Fourier symbol. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator SchwartzMap
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι]
+attribute [local instance] rootedSlotMeasurable rootedSlotBorel
+
+def coord (a : Multiset L) := a.toList.get
+
+theorem coord_mem (a : Multiset L) (j : Fin a.toList.length) : coord a j∈a :=
+  Multiset.mem_toList.mp (List.get_mem _ _)
+
+theorem coord_injective {a : Multiset L} (ha : a.Nodup) : Function.Injective (coord a) := by
+  apply List.nodup_iff_injective_get.mp
+  exact Multiset.coe_nodup.mp (by rw [Multiset.coe_toList];exact ha)
+
+theorem by_coord (q : L → V) (a : Multiset L) :
+    flux q a=∑ i,q (coord a i) := by
+  have he : (a.toList.map q).sum=∑ i,q (coord a i) := by
+    rw [←Fin.sum_ofFn]
+    have hh := List.map_ofFn (f:=a.toList.get) q
+    rw [List.ofFn_get] at hh
+    rw [hh]
+    rfl
+  rw [←he,←Multiset.sum_coe,←Multiset.map_coe,Multiset.coe_toList]
+  rfl
+
+variable (q : L → V) (r : Time)
+
+theorem point_position (a b : Multiset L) (t : L → ℝ) :
+    position (r,t) q a b =
+      point (flux q b)+∑ i,fraction (t (coord a i)) • point (q (coord a i)) := by
+  rw [position,slide,by_coord (fun i => fraction (t i) • q i) a]
+  change spaceProjection _=spaceProjection _+∑ i,_ • spaceProjection (q (coord a i))
+  rw [map_add,map_sum]
+  simp only [map_smul]
+
+theorem position_cont (a b : Multiset L) :
+    Continuous (fun t => position (r,t) q a b) := by
+  simp_rw [point_position]
+  unfold fraction
+  fun_prop
+
+theorem position_congr {a : Multiset L} (b : Multiset L) {t v : L → ℝ}
+    (he : ∀ i∈a,t i=v i) : position (r,t) q a b=position (r,v) q a b := by
+  rw [point_position,point_position]
+  congr 1
+  exact Finset.sum_congr rfl fun i _ => by rw [he _ (coord_mem a i)]
+
+variable [Fintype L] (u : Kind L) (f : 𝓢(Spatial,Matrix ι ι ℂ))
+
+theorem single_average {a : Multiset L} (ha : a.Nodup) (b : Multiset L) (y : Spatial) :
+    (∫ t,(frozen u a (position (r,t) q a b)).value f () y ∂cube L) =
+      gradedWilsonMark f (dirs u a.toList) (point (flux q b))
+        (fun j => point (q (coord a j))) y := by
+  let g := fun t : Fin a.toList.length → ℝ =>
+    jet f (dirs u a.toList) (y+(point (flux q b)+∑ j,t j • point (q (coord a j))))
+  have hc : Continuous g := (jet_cont f _).comp (by fun_prop :
+    Continuous (fun t : Fin a.toList.length → ℝ =>
+      y+(point (flux q b)+∑ j,t j • point (q (coord a j)))))
+  change _=∫ t,g t ∂cube (Fin a.toList.length)
+  rw [←cube_restrict hc (coord_injective ha)]
+  apply integral_congr_ae
+  filter_upwards [cube_ae] with t ht
+  have he (i : L) : fraction (t i)=t i := by
+    rw [fraction,max_eq_right (ht i).1,min_eq_right (ht i).2]
+  simp only [frozen_value,symbol_eq,point_position,he,g]
+
+end UV.BoxLimit.Source
+
+end
+
+/-! Simultaneous contact average. A single fraction cube is used
+for the entire matrix word. The forward order of all factors,
+including identity vertices and the hopping root, is preserved. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι]
+local notation "Mat" => Matrix ι ι ℂ
+attribute [local instance] rootedSlotMeasurable rootedSlotBorel
+
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) (r : Time)
+  (q : L → V) (x : RootMomentum)
+
+open Classical in
+def link (a b : Multiset L) : Mat :=
+  if spatial u a then gradedWilsonMark H.symbol (dirs u a.toList)
+    (point (flux q b)) (fun j => point (q (coord a j))) x.2
+  else 1
+
+def atCell (a b : Multiset L) (t : L → ℝ) :=
+  blockValue H m r.val (cell u (r,t) q a b) x
+
+def atWord (l : Word L) (t : L → ℝ) :=
+  concatenate H m r.val (layout u (r,t) q l) x
+
+def integrated : Word L → Mat
+  | [] => 1
+  | a::l => H.inverse m r.val (x+drift q a l.sum) * link H u q x a l.sum * integrated l
+
+theorem atCell_cont (a b : Multiset L) : Continuous (atCell H m u r q x a b) := by
+  by_cases ha : spatial u a
+  · simp only [atCell,blockValue,cell,if_pos ha,Block.vtx,frozen_value,symbol_eq]
+    exact continuous_const.mul ((jet_cont _ _).comp (continuous_const.add
+      (position_cont q r a b)))
+  simp only [atCell,blockValue,cell,if_neg ha,Block.vtx]
+  exact continuous_const
+
+theorem atCell_congr {a : Multiset L} (b : Multiset L) {t v : L → ℝ}
+    (he : ∀ i∈a,t i=v i) : atCell H m u r q x a b t=atCell H m u r q x a b v := by
+  simp only [atCell,cell,position_congr q r b he]
+
+theorem atWord_cons (a : Multiset L) (l : Word L) (t : L → ℝ) :
+    atWord H m u r q x (a::l) t=atCell H m u r q x a l.sum t * atWord H m u r q x l t := rfl
+
+theorem atWord_cont (l : Word L) : Continuous (atWord H m u r q x l) := by
+  induction l with
+  | nil => exact continuous_const
+  | cons a l ih => exact (atCell_cont H m u r q x a l.sum).mul ih
+
+theorem atWord_congr {l : Word L} {t v : L → ℝ}
+    (h : ∀ i∈l.sum,t i=v i) : atWord H m u r q x l t=atWord H m u r q x l v := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    rw [List.sum_cons] at h
+    rw [atWord_cons,atWord_cons,atCell_congr H m u r q x l.sum
+      (fun i hi => h i (Multiset.mem_add.mpr (.inl hi))),
+      ih (fun i hi => h i (Multiset.mem_add.mpr (.inr hi)))]
+
+variable [Fintype L]
+
+theorem atCell_average {a : Multiset L} (ha : a.Nodup) (b : Multiset L) :
+    (∫ t,atCell H m u r q x a b t ∂cube L) =
+      H.inverse m r.val (x+drift q a b) * link H u q x a b := by
+  by_cases h : spatial u a
+  · simp only [atCell,blockValue,cell,if_pos h,Block.vtx,link]
+    have hc : Continuous (fun t => (frozen u a (position (r,t) q a b)).value H.symbol () x.2) := by
+      simp only [frozen_value,symbol_eq]
+      exact (jet_cont _ _).comp (continuous_const.add (position_cont q r a b))
+    rw [integral_const_mul_of_integrable (cube_integrable hc),single_average q r u H.symbol ha]
+  simp [atCell,blockValue,cell,h,Block.vtx,link]
+
+theorem word_average {l : Word L} (hn : l.sum.Nodup) :
+    (∫ t,atWord H m u r q x l t ∂cube L)=integrated H m u r q x l := by
+  classical
+  induction l with
+  | nil => simp [atWord,layout,concatenate,integrated]
+  | cons a l ih =>
+    rw [List.sum_cons,Multiset.nodup_add] at hn
+    obtain ⟨ha,hb,hd⟩ := hn
+    simp only [atWord_cons]
+    have he := split_contacts (fun i => i∈a) (atCell_cont H m u r q x a l.sum)
+      (atWord_cont H m u r q x l) (fun _ _ hh => atCell_congr H m u r q x _ hh)
+      (fun _ _ hh => atWord_congr H m u r q x
+        (fun i hi => hh i (Multiset.disjoint_left.mp hd.symm hi)))
+    rw [he,atCell_average H m u r q x ha,ih hb,integrated]
+
+theorem raw_average {l : Word L} (hn : l.sum.Nodup) :
+    (∫ t,raw H m r.val u (r,t) q x l ∂cube L)=
+      bill u r.val l • integrated H m u r q x l := by
+  change (∫ t,bill u r.val l • atWord H m u r q x l t ∂cube L)=_
+  rw [integral_smul,word_average H m u r q x hn]
+
+end UV.BoxLimit.Source
+
+end
+
+/-! For the periodized source each spatial contact has an independent
+lift. A time contact has just the zero lift. The joint sum is
+absolutely convergent at fixed charged momentum, before any
+interpolation or charged trace. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open UV.CommonSink
+open scoped Matrix.Norms.L2Operator
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι]
+local notation "Mat" => Matrix ι ι ℂ
+attribute [local instance] rootedSlotMeasurable rootedSlotBorel
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) (r : Time)
+  (q : L → V) (x : RootMomentum) {d : ℝ}
+
+open Classical in
+def lifted (d : ℝ) (a b : Multiset L) (j : Mode) : Mat :=
+  if spatial u a then ∫ y : Spatial,
+      (twoBandDisplacementWave (x.2+point (flux q b)) y *
+        twoBandLinkVariations (List.ofFn (fun k =>
+          twoBandLineMode (dirs u a.toList k) (point (q (coord a k)))
+            (y+node (period d) j))) 0) •
+        gradedDisplacementKernel H.symbol (y+node (period d) j) ∂tileMass (period d)
+  else if j=0 then 1 else 0
+
+def Lifts : Word L → Type
+  | [] => Unit
+  | _::l => Mode × Lifts l
+
+def windingTerm (d : ℝ) : (l : Word L) → Lifts l → Mat
+  | [],_ => 1
+  | a::l,j => H.inverse m r.val (x+drift q a l.sum) *
+      lifted H u q x d a l.sum j.1 * windingTerm d l j.2
+
+theorem total_grid (hq : ∀ i,Grid d (point (q i))) (b : Multiset L) :
+    Grid d (point (flux q b)) := by
+  induction b using Multiset.induction_on with
+  | empty =>
+    rw [show flux q 0=0 by simp [flux],show point 0=0 from map_zero spaceProjection]
+    exact grid_zero _
+  | @cons i b ih =>
+    rw [flux_cons,show point (q i+flux q b)=point (q i)+point (flux q b) from
+      map_add spaceProjection _ _]
+    exact (hq i).add ih
+
+variable (hd : 0<d) (hq : ∀ i,Grid d (point (q i))) (hx : Grid d x.2)
+include hd hq hx
+
+theorem lifted_sum (a b : Multiset L) :
+    HasSum (lifted H u q x d a b) (link H u q x a b) := by
+  classical
+  by_cases ha : spatial u a
+  · simp only [lifted,link,if_pos ha]
+    exact periodized_contact hd H.symbol (dirs u a.toList) (point (flux q b))
+      (fun i => point (q (coord a i))) (hx.add (total_grid q hq b))
+  simp only [lifted,link,if_neg ha]
+  exact hasSum_ite_eq (0:Mode) (1:Mat)
+
+theorem word_images (l : Word L) :
+    HasSum (windingTerm H m u r q x d l) (integrated H m u r q x l) := by
+  induction l with
+  | nil =>
+    change HasSum (fun _ : Unit => (1:Mat)) 1
+    simpa using (hasSum_fintype (fun _ : Unit => (1:Mat)))
+  | cons a l ih =>
+    let F := fun j => H.inverse m r.val (x+drift q a l.sum) * lifted H u q x d a l.sum j
+    let G := windingTerm H m u r q x d l
+    have hf : HasSum F (H.inverse m r.val (x+drift q a l.sum)*link H u q x a l.sum) :=
+      (lifted_sum H u q x hd hq hx a l.sum).mul_left _
+    have hs : Summable (fun i => ‖F i‖) := summable_norm_iff.mpr hf.summable
+    have ht : Summable (fun i => ‖G i‖) := summable_norm_iff.mpr ih.summable
+    rw [integrated,←hf.tsum_eq,←ih.tsum_eq,tsum_mul_tsum_of_summable_norm hs ht]
+    exact (summable_mul_of_summable_norm hs ht).hasSum
+
+variable [Fintype L]
+
+theorem simultaneous_contacts {l : Word L} (hn : l.sum.Nodup) :
+    Summable (fun j => ‖bill u r.val l • windingTerm H m u r q x d l j‖) ∧
+    HasSum (fun j => bill u r.val l • windingTerm H m u r q x d l j)
+      (∫ t,raw H m r.val u (r,t) q x l ∂cube L) := by
+  have h := (word_images H m u r q x hd hq hx l).const_smul (bill u r.val l)
+  rw [raw_average H m u r q x hn]
+  exact ⟨summable_norm_iff.mpr h.summable,h⟩
+
+end UV.BoxLimit.Source
+
+end
+
+/-! The single joint cube averages the entire labelled derivative.
+Distributing this integral over the Jacobi expansion is justified
+at each charged momentum, also on the grid. -/
+
+noncomputable section
+open MeasureTheory Filter Set UV.SectorPlane
+open scoped Topology
+namespace UV.BoxLimit.Source
+
+set_option maxHeartbeats 1200000
+
+open scoped Matrix.Norms.L2Operator
+local notation "V" => OSFourSpace
+variable {L ι : Type} [Fintype ι] [DecidableEq ι] [Fintype L]
+local notation "Mat" => Matrix ι ι ℂ
+attribute [local instance] rootedSlotMeasurable rootedSlotBorel
+
+theorem Uses.average {p : CTVariation L} {b} (h : Uses p b)
+    (F : Word L → (L → ℝ) → ℂ) (G : Word L → ℂ)
+    (hw : ∀ l,Valid l b → Continuous (F l) ∧ (∫ t,F l t ∂cube L)=G l) :
+    Continuous (collect F p) ∧ (∫ t,collect F p t ∂cube L)=collect G p := by
+  induction h generalizing F G with
+  | root vs => exact hw _ (.root _)
+  | insert v vs _ ih =>
+    apply ih (before (↑(v::vs)) F) (before (↑(v::vs)) G)
+    intro l h
+    exact hw _ (.insert (by simp) h)
+  | add _ _ h k =>
+    obtain ⟨hc,he⟩ := h F G hw
+    obtain ⟨kc,ke⟩ := k F G hw
+    refine ⟨hc.add kc,?_⟩
+    simp only [collect,Pi.add_apply,integral_add (cube_integrable hc) (cube_integrable kc),he,ke]
+  | neg _ h =>
+    obtain ⟨hc,he⟩ := h F G hw
+    refine ⟨hc.neg,?_⟩
+    simp only [collect,Pi.neg_apply,integral_neg,he]
+
+variable (H : RootedHopping ι) (m : ℝ) (u : Kind L) (r : Time)
+  (q : L → V) (x : RootMomentum)
+
+def coefficient (l : Word L) : Mat := bill u r.val l • integrated H m u r q x l
+
+def sampleAt : CTField (Args L) ℂ →+ ((L → ℝ) → ℂ) where
+  toFun F t := F ((r,t),q) x
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+theorem closed_average {us : List L} (hn : us.Nodup) :
+    (∫ t,closed H m u us ((r,t),q) x ∂cube L) =
+      (collect (coefficient H m u r q x) (.mixed us)).trace := by
+  let F := fun l t => (raw H m r.val u (r,t) q x l).trace
+  let G := fun l => (coefficient H m u r q x l).trace
+  let tr := (Matrix.traceLinearMap ι ℝ ℂ).toContinuousLinearMap
+  have h := uses_mixed us
+  have he := h.map (sampleAt r q x) (kernel H m u) F (fun _ _ => rfl)
+  have ht := h.map takeTrace (coefficient H m u r q x) G (fun _ _ => rfl)
+  change (∫ t,sampleAt r q x (collect (kernel H m u) (.mixed us)) t ∂cube L)=
+    takeTrace (collect (coefficient H m u r q x) (.mixed us))
+  rw [he,ht]
+  refine (h.average F G ?_).2
+  intro l hl
+  have hc : Continuous (fun t => raw H m r.val u (r,t) q x l) :=
+    continuous_const.smul (atWord_cont H m u r q x l)
+  refine ⟨tr.continuous.comp hc,?_⟩
+  change (∫ t,tr (raw H m r.val u (r,t) q x l) ∂cube L)=tr (coefficient H m u r q x l)
+  rw [← tr.integral_comp_comm (cube_integrable hc),raw_average H m u r q x
+    (show l.sum.Nodup by rw [hl.mass];exact hn),coefficient]
+
+open UV.CommonSink in
+theorem closed_images {d : ℝ} (hd : 0<d) (hq : ∀ i,Grid d (point (q i)))
+    (hx : Grid d x.2) {us : List L} (hn : us.Nodup) :
+    (∫ t,closed H m u us ((r,t),q) x ∂cube L) =
+      (collect (fun l => bill u r.val l • (∑' j,windingTerm H m u r q x d l j))
+        (.mixed us)).trace := by
+  rw [closed_average H m u r q x hn]
+  simp only [(word_images H m u r q x hd hq hx _).tsum_eq,coefficient]
 
 end UV.BoxLimit.Source
 

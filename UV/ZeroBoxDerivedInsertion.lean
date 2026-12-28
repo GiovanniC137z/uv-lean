@@ -26,7 +26,7 @@ theorem raw_cons (a : Multiset L) (l : Word L) :
     raw H m r u s q x (a::l) =
       (factor u r a l • blockValue H m r (cell u s q a l.sum) x) * raw H m r u s q x l := by
   simp only [raw,bill,layout,concatenate,List.map_cons,List.prod_cons,
-    smul_mul_assoc,mul_smul_comm,←mul_smul]
+    smul_mul_assoc,mul_smul_comm,←mul_smul,mul_comm (factor u r a l) (bill u r l)]
 
 theorem mark_before (a : Multiset L) (l : Word L) (h : l≠[] → Valid l l.sum) :
     mark i (before a (raw H m r u s q x)) l =
@@ -67,6 +67,6 @@ theorem word_seats {l : Word L} {b} (h : Valid l b) :
       · subst l;simp [layout,mark,allSeats]
       exact ih (h.tail.2 hl)
     rw [mark_cell H m r u s q x i a l h.tail.1 h.tail.2,hd,raw,bill,layout,allSeats]
-    simp only [smul_mul_assoc,mul_smul_comm,smul_add,←mul_smul]
+    simp only [smul_mul_assoc,mul_smul_comm,smul_add,←mul_smul,mul_comm (factor u r a l) (bill u r l)]
 
 end UV.BoxLimit.Source

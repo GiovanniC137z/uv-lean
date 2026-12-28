@@ -3027,12 +3027,17 @@ import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.ZeroBoxDerivedAssembly
+import UV.ZeroBoxDerivedAverage
 import UV.ZeroBoxDerivedBlocks
 import UV.ZeroBoxDerivedContact
+import UV.ZeroBoxDerivedCoordinates
+import UV.ZeroBoxDerivedCube
 import UV.ZeroBoxDerivedDouble
 import UV.ZeroBoxDerivedEstimate
 import UV.ZeroBoxDerivedFreeze
+import UV.ZeroBoxDerivedImages
 import UV.ZeroBoxDerivedInsertion
+import UV.ZeroBoxDerivedIntegral
 import UV.ZeroBoxDerivedIntertwine
 import UV.ZeroBoxDerivedJacobi
 import UV.ZeroBoxDerivedJets

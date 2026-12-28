@@ -66,8 +66,9 @@ theorem atom_placements {l : Word L} {b} (h : Valid l b) {i : L} (hi : i∉b)
         (layout u s q l) x).trace := by
     funext p x
     change mark i (kernel H m u) l (s,Function.update q i p) x=_
-    rw [mark_trace H m u h,word_seats H m _ u _ _ x i h,Matrix.trace_smul,smul_eq_mul,
-      Function.update_self,fixed_layout u s q p (show i∉l.sum from h.mass.symm ▸ hi)]
+    rw [mark_trace H m u h,word_seats H m _ u _ _ x i h,Matrix.trace_smul,smul_eq_mul]
+    dsimp only
+    rw [Function.update_self,fixed_layout u s q p (show i∉l.sum from h.mass.symm ▸ hi)]
   rw [he]
   by_cases hz : bill u (lapse s) l=0
   · simp only [hz,zero_mul];exact .zero

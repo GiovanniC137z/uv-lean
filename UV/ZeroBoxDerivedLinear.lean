@@ -61,6 +61,7 @@ theorem slot_ok (a b : Multiset L) : SlotAffine step (slot u a b) := by
 def RoutedChain (w : CTChain (Args L)) :=
   HopAffine step w.root ∧ CarrierAffine step w.last ∧ ∀ j∈w.slots,SlotAffine step j
 
+omit [Fintype L] in
 theorem close_ok {w : CTChain (Args L)} (h : RoutedChain w) : LoopAffine step w.close := by
   rcases w with ⟨l,c,t⟩
   obtain ⟨ht,hc,hl⟩ := h
