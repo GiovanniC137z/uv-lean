@@ -15,6 +15,16 @@ local notation "V" => OSFourSpace
 
 set_option maxHeartbeats 1800000
 
+theorem shift_bound {m σ : ℝ} (hm : 0<m) (hs : 0<σ) (u : ConeUnitDirection) (z : V) :
+    ∃ C : ℝ, 0≤C ∧ ∀ q k : V, ‖q‖ ≤ 1 →
+      ‖thermalResponse m σ u (q+z) k‖ ≤ C*normalPacketWeight k := by
+  obtain ⟨C,hC,H⟩ := response_pair_bound hm hs u (R:=1+‖z‖) (by positivity)
+  refine ⟨C,hC,fun q k hq => ?_⟩
+  rw [thermalResponse,Real.norm_eq_abs]
+  apply (Complex.abs_re_le_norm _).trans
+  apply (norm_sub_le ..).trans
+  exact H (q+z) k ((norm_add_le q z).trans (add_le_add hq le_rfl))
+
 theorem shifted_grid {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {d : ι → ℝ} (mesh : Tendsto d l (𝓝 0)) (pos : ∀ᶠ i in l,0<d i)
     {p : ι → V} {z : V} (hp : Tendsto p l (𝓝 z))
@@ -22,14 +32,13 @@ theorem shifted_grid {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     Tendsto (fun i => (d i)^4 * ∑' k,thermalResponse m σ u (p i) (boxMomentum (d i) k))
       l (𝓝 (∫ k,thermalResponse m σ u z k)) := by
   have hv : Tendsto (fun i => p i-z) l (𝓝 0) := by simpa using hp.sub_const z
-  obtain ⟨C,hC,hb⟩ := response_pair_bound hm hs u (R:=1+‖z‖) (by positivity)
-  let f := fun q => thermalResponse m σ u (q+z)
-  have hc : Continuous (Function.uncurry f) :=
-    (response_continuous hm hs u).comp (show Continuous (fun x : V × V => (x.1+z,x.2)) by fun_prop)
-  have h (q k : V) (hq : ‖q‖ ≤ 1) : ‖f q k‖ ≤ C*normalPacketWeight k :=
-    (Complex.abs_re_le_norm _).trans ((norm_sub_le ..).trans
-      (hb _ k ((norm_add_le q z).trans (add_le_add hq le_rfl))))
-  simpa only [f,sub_add_cancel,zero_add] using moving_riemann_packet mesh pos hv f hc hC h
+  obtain ⟨C,hC,hb⟩ := shift_bound hm hs u z
+  have hc : Continuous (Function.uncurry (fun q => thermalResponse m σ u (q+z))) := by
+    exact (response_continuous hm hs u).comp
+      (show Continuous (fun x : V × V => (x.1+z,x.2)) by fun_prop)
+  have he := moving_riemann_packet mesh pos hv (fun q => thermalResponse m σ u (q+z)) hc hC hb
+  simp only [sub_add_cancel,zero_add] at he
+  exact he
 
 local instance : MeasurableSpace EuclideanPlaneMomentum := borel _
 local instance : BorelSpace EuclideanPlaneMomentum := ⟨rfl⟩
@@ -48,11 +57,11 @@ theorem positive_pair {m σ : ℝ} (hm : 0<m) (hs : 0<σ) :
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
     · simpa using (tendsto_id (x:=𝓝 (0:ℝ))).neg.mono_left
         (nhdsWithin_le_nhds (s:=Ioi 0))
-    · exact (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, 0<t).mono
-        (fun _ ht => neg_ne_zero.mpr (ne_of_gt ht))
+    · filter_upwards [self_mem_nhdsWithin] with t ht
+      exact neg_ne_zero.mpr (ne_of_gt ht)
   have ev : ∀ᶠ t : ℝ in 𝓝[>] 0, 0<t := self_mem_nhdsWithin
   obtain ⟨t,ht,h₁,h₂⟩ := (ev.and
-    ((hev.filter_mono nhdsGT_le_nhdsNE).and (hn.eventually hev))).exists
+    ((hev.filter_mono (nhdsGT_le_nhdsNE 0)).and (hn.eventually hev))).exists
   exact ⟨t,ht,h₁,h₂⟩
 
 end UV.ThermalTrace

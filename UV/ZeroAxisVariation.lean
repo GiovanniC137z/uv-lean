@@ -59,7 +59,7 @@ theorem width_local_mark (σ : ℝ) (k : W) (r : ℝ) (n : ℕ) :
       kinetic σ (E (k+r • u₁)+θ • E u₂)
     rw [←map_smul,←map_add,heatWidthSymbol,kinetic,map_smul,map_smul,heatSectorCoordinates.norm_map]
   have h := congrFun (UV.ChargeGrowth.linear_derivative spinLift hf n) 0
-  rw [he,shift_derivatives,zero_smul,add_zero] at h
+  simp only [he,shift_derivatives,zero_smul,add_zero] at h
   exact h
 
 theorem local_continuous {σ : ℝ} (hs : 0<σ) (k : W) :

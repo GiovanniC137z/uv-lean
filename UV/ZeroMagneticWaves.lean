@@ -40,7 +40,7 @@ theorem beams_opposite (i : Beam) : beams C n (opposite i) = -beams C n i := by
 
 theorem weights_pair (s : Bool) (i : Beam) : weights s i * weights s (opposite i) = 1/4 := by
   rcases i with ⟨b,t⟩
-  cases t <;> cases s <;> simp [weights,opposite] <;> ring_nf <;> simp
+  cases t <;> cases s <;> simp [weights,opposite] <;> ring_nf <;> simp <;> ring
 
 theorem beams_injective : Function.Injective (beams C n) := by
   have hne : side C n true ≠ side C n false :=

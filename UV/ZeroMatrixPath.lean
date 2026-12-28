@@ -41,7 +41,7 @@ theorem spin_hessian (m : ℝ) :
   have hd (s) : HasDerivAt (spinMatrix D q hs F m) (spinJet D q hs F m 1 s) s := by
     have he : spinJet D q hs F m 0 = spinMatrix D q hs F m := by
       ext t i j : 3
-      exact congrFun (iteratedDeriv_zero (fun r => spinMatrix D q hs F m r i j)) t
+      simp only [spinJet,iteratedDeriv_zero]
     exact he ▸ spin_path D q hs F m 0 s
   exact hessian hd (spin_path D q hs F m 1 0) (spin_unit D q hs F hp m)
 

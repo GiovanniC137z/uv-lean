@@ -27,11 +27,11 @@ variable {r a m : ℝ} (hr : 0 < r) (ha : 0 < a) (hm : 0 < m) (s e : ℝ)
 def baseField (X : Sample) : UV.BoundedHop.Field where
   A := field D s r X
   ha := (smooth D s hr X).continuous
-  M := 2*(|s|*‖fun i : Fin 4 => component D r (osAxis i) X‖)
+  M := 2*(|s| * ‖fun i : Fin 4 => component D r (osAxis i) X‖)
   hm := by positivity
   hb x := by
     let f := fun i : Fin 4 => component D r (osAxis i) X
-    have h (i : Fin 4) : ‖field D s r X x i‖ ≤ |s|*‖f‖ := by
+    have h (i : Fin 4) : ‖field D s r X x i‖ ≤ |s| * ‖f‖ := by
       change ‖s * f i (coverPoint (pull D x))‖ ≤ _
       rw [norm_mul,Real.norm_eq_abs s]
       exact mul_le_mul_of_nonneg_left ((ContinuousMap.norm_coe_le_norm (f i) _).trans
@@ -40,7 +40,7 @@ def baseField (X : Sample) : UV.BoundedHop.Field where
     rw [EuclideanSpace.norm_sq_eq]
     apply (Finset.sum_le_sum (s:=Finset.univ)
       (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (h i) 2)).trans
-    change ∑ _ : Fin 4, (|s|*‖f‖)^2 ≤ (2*(|s|*‖f‖))^2
+    change ∑ _ : Fin 4, (|s| * ‖f‖)^2 ≤ (2*(|s| * ‖f‖))^2
     simp
     nlinarith
 
