@@ -27,6 +27,7 @@ theorem sharp_int : IntervalIntegrable (fun t => b t/t) volume x y := by
     (mul_nonneg ((abs_nonneg _).trans (hm 0)) (inv_nonneg.mpr ht'.le)),←div_eq_mul_inv]
   exact div_le_div_of_nonneg_right (hm _) ht'.le
 
+omit hb in
 theorem sharp_asc (h : x≤y) : |sharp b x y|≤M*Real.log (y/x) := by
   have hi := (show ContinuousOn (fun t : ℝ => t⁻¹) (uIcc x y) from
     continuousOn_id.inv₀ fun t ht => ((lt_min hx hy).trans_le ht.1).ne').intervalIntegrable
@@ -39,13 +40,14 @@ theorem sharp_asc (h : x≤y) : |sharp b x y|≤M*Real.log (y/x) := by
   rw [Real.norm_eq_abs,abs_div,abs_of_pos hu,←div_eq_mul_inv]
   exact div_le_div_of_nonneg_right (hm _) hu.le
 
+omit hb in
 theorem sharp_bound : |sharp b x y|≤M*|Real.log (y/x)| := by
   rcases le_total x y with h|h
   · rw [abs_of_nonneg (Real.log_nonneg ((one_le_div hx).mpr h))]
-    exact sharp_asc hb hm hx hy h
+    exact sharp_asc hm hx hy h
   have hs : sharp b x y= -sharp b y x := intervalIntegral.integral_symm _ _
-  rw [hs,abs_neg,←Real.log_inv,inv_div,abs_of_nonneg (Real.log_nonneg ((one_le_div hy).mpr h))]
-  exact sharp_asc hb hm hy hx h
+  rw [hs,abs_neg,←abs_neg (Real.log (y/x)),←Real.log_inv,inv_div,abs_of_nonneg (Real.log_nonneg ((one_le_div hy).mpr h))]
+  exact sharp_asc hm hy hx h
 
 theorem sharp_add (hz : 0<z) : sharp b x y+sharp b y z=sharp b x z :=
   intervalIntegral.integral_add_adjacent_intervals

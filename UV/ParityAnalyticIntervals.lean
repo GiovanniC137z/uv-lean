@@ -33,12 +33,12 @@ theorem dilation_sharp (b : ℝ → ℝ) (hh : 0<h) (A R : ℝ) :
 variable {b : ℝ → ℝ} (hb : Measurable b) (hm : ∀ v,|b v|≤M)
   (hA : 0<A) (hB : 0<B) (hR : 0<R)
 
-include hb hm hh h1 hR in
+include hm hh h1 hR in
 theorem fraction_tip :
     |h*sharp b (h*R) R|≤M := by
   have hp : 0≤M := (abs_nonneg _).trans (hm 0)
   rw [abs_mul,abs_of_pos hh]
-  refine (mul_le_mul_of_nonneg_left (sharp_bound hb hm (mul_pos hh hR) hR) hh.le).trans ?_
+  refine (mul_le_mul_of_nonneg_left (sharp_bound hm (mul_pos hh hR) hR) hh.le).trans ?_
   rw [show R/(h*R)=1/h by field_simp,mul_left_comm]
   exact mul_le_of_le_one_right hp (fraction_log hh h1)
 
@@ -50,7 +50,7 @@ theorem fraction_shift :
   have hp : 0≤M := (abs_nonneg _).trans (hm 0)
   have hAB : |h*sharp b B A|≤M*|Real.log (A/B)| := by
     rw [abs_mul,abs_of_pos hh]
-    exact (mul_le_of_le_one_left (abs_nonneg _) h1).trans (sharp_bound hb hm hB hA)
+    exact (mul_le_of_le_one_left (abs_nonneg _) h1).trans (sharp_bound hm hB hA)
   have he : h*sharp b (h*A) (h*R)-h*sharp b B R=
       h*sharp b (h*A) A-h*sharp b (h*R) R-h*sharp b B A := by
     linear_combination h*sharp_add hb hm (mul_pos hh hA) (mul_pos hh hR) hR -
@@ -58,6 +58,6 @@ theorem fraction_shift :
   rw [he,loss]
   refine (abs_sub ..).trans ?_
   linarith [abs_sub (h*sharp b (h*A) A) (h*sharp b (h*R) R),
-    fraction_tip hh h1 hb hm hA,fraction_tip hh h1 hb hm hR]
+    fraction_tip hh h1 hm hA,fraction_tip hh h1 hm hR]
 
 end UV.ParityFinish

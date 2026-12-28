@@ -35,8 +35,8 @@ theorem line_int (R : ℝ) : Integrable (Function.uncurry (line b))
   have hs := hA.trans hp.1.1
   simp only [Function.uncurry,line,mul_one,Real.norm_eq_abs,abs_div,abs_of_pos hs,
     abs_mul,abs_of_pos hh]
-  exact div_le_div₀ ((mul_le_of_le_one_left (abs_nonneg _) h1).trans (hm _))
-    ((abs_nonneg _).trans (hm 0)) hA hp.1.1.le
+  exact (div_le_div_of_nonneg_right ((mul_le_of_le_one_left (abs_nonneg _) h1).trans (hm _))
+    hs.le).trans (div_le_div_of_nonneg_left ((abs_nonneg _).trans (hm 0)) hA hp.1.1.le)
 
 omit hb hm hA in
 theorem line_ae (hR : A≤R) :
