@@ -65,6 +65,6 @@ theorem spatial_magnetic :
   · change 2*π*radius R = _
     rw [radius,max_eq_left hR]
   · intro s hs
-    exact magnetic_test _ ha ha hm s false 0 hs hn.ne'
+    exact magnetic_test _ ha ha hm s false 0 hs hn.ne
 
 end UV.RelativeSoft.FlatPhoton

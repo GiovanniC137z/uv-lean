@@ -24,10 +24,11 @@ theorem Osc.pull (h : Osc n C f) (P : Q 2 → Q r) (hp : Slots P) :
   | zero => exact fun q => h _
   | succ n ih =>
     refine ⟨fun q => h.1 _,fun i x => ?_⟩
+    change Osc n (C*‖x‖) (fun q => f (P (q+Pi.single i x))-f (P q))
     rcases hp i x with H|⟨j,H⟩
-    · simp only [vary,H,sub_self]
+    · simp_rw [H,sub_self]
       exact (osc_const 2 n 0).mono (by rw [norm_zero];exact mul_nonneg h.nn (norm_nonneg _))
-    · simp only [vary,H]
+    · simp_rw [H]
       exact ih (h.2 j x)
 
 variable {h t : ℕ} {V : Type} [DecidableEq V] (G : HeatSewing h t V (Fin 2))

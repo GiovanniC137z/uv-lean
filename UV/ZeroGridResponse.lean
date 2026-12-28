@@ -58,6 +58,25 @@ theorem hot_trace (m a : ℝ) (u : ConeUnitDirection) (p k : K) :
   rw [spin,hot,Matrix.trace_sub]
   rfl
 
+omit hm ha in
+theorem real_error {d : ℝ} (hd : 0<d) (hu : d≤1)
+    (H : Repeated true n C f) (y : K) :
+    |d^4 * (∑' k,(spin f (boxMomentum d k+y)).re) -
+        ∫ k,(spin f k).re| ≤ 8*C*4^n*d^n := by
+  have hc := charge_error hd hu (H.shift y)
+  have hi := (trace_cost H.box).1
+  have hs := (trace_charge hd hu H.box y).1
+  have e : series d (spin (fun k => f (k+y))) 0 = series d (spin f) y := by
+    unfold series
+    simp only [add_zero]
+    rfl
+  change ‖series d (spin (fun k => f (k+y))) 0 - ∫ k,spin f (k+y)‖ ≤ _ at hc
+  rw [e,integral_add_right_eq_self] at hc
+  have he := (Complex.abs_re_le_norm _).trans hc
+  have hh : (∫ k,(spin f k).re) = (∫ k,spin f k).re := integral_re hi
+  rw [series,Complex.sub_re,Complex.smul_re,smul_eq_mul,Complex.re_tsum hs,←hh,mul_pow] at he
+  exact he.trans_eq (by ring)
+
 theorem hot_error (j : ℕ) :
     ∃ A : ℝ,0≤A ∧ ∀ d : ℝ,0<d → d≤1 → ∀ (u : ConeUnitDirection) (p y : K),
       |d^4 * (∑' k,thermalResponse m a u p (boxMomentum d k+y)) -
@@ -65,14 +84,6 @@ theorem hot_error (j : ℕ) :
   obtain ⟨B,hB,H⟩ := hot_difference hm ha j
   refine ⟨8*B*4^j,by positivity,?_⟩
   intro d hd hu u p y
-  have hc := charge_error hd hu ((H u p).shift y)
-  have he := (Complex.abs_re_le_norm _).trans hc
-  have hi := (trace_cost (H u p).box).1
-  have hs := (trace_charge hd hu (H u p).box y).1
-  unfold series at he
-  simp only [add_zero,Complex.sub_re,Complex.real_smul,Complex.re_ofReal_mul,
-    show ∀ k,spin (fun t => hot m a u p (t+y)) k = spin (hot m a u p) (k+y) from fun _ => rfl] at he
-  rw [integral_add_right_eq_self (spin (hot m a u p)),Complex.re_tsum hs,←integral_re hi] at he
-  simpa only [hot_trace,mul_pow,mul_assoc] using he
+  simpa only [hot_trace] using real_error hd hu (H u p) y
 
 end UV.ChargedGrid
