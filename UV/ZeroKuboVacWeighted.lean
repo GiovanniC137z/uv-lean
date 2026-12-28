@@ -27,15 +27,15 @@ theorem discriminant {m a b : ℝ} (hm : 0≤m)
   nlinarith
 
 theorem weighted {k f : X → ℝ} (hk : Integrable k μ)
-    (hf : Integrable (fun x => |k x|*f x^2) μ) :
-    (∫ x,k x*f x ∂μ)^2 ≤ (∫ x,|k x| ∂μ)*(∫ x,|k x|*f x^2 ∂μ) := by
+    (hf : Integrable (fun x => |k x| *f x^2) μ) :
+    (∫ x,k x*f x ∂μ)^2 ≤ (∫ x,|k x| ∂μ)*(∫ x,|k x| *f x^2 ∂μ) := by
   by_cases hv : Integrable (fun x => k x*f x) μ
   · apply discriminant (integral_nonneg fun x => abs_nonneg _)
     intro t
     rw [←integral_const_mul,←integral_const_mul,← integral_add (hk.abs.const_mul _) hf]
     apply integral_mono (hv.const_mul _) ((hk.abs.const_mul _).add hf)
     intro x
-    simp only
+    dsimp only
     by_cases h : 0≤k x
     · rw [abs_of_nonneg h]
       nlinarith [mul_nonneg h (sq_nonneg (t-f x))]
@@ -66,11 +66,11 @@ theorem Budget.add {a b : ℝ} {f g : X → ℝ} (h : Budget μ f a) (k : Budget
   have hm (x) : ‖(f x+g x)^2‖≤2*(f x^2+g x^2) := by
     rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
     nlinarith [sq_nonneg (f x-g x)]
-  have hi := (h.1.add k.1).const_mul 2
+  have hi := (h.1.add'' k.1).const_mul 2
   have hs := hi.mono' (f:=fun x => (f x+g x)^2)
     ((hf.add hg).pow_const 2).aestronglyMeasurable (ae_of_all _ hm)
   refine ⟨hs,(integral_mono hs hi (fun x => (le_abs_self _).trans (hm x))).trans ?_⟩
-  simp only [Pi.add_apply,integral_const_mul,integral_add h.1 k.1]
+  simp only [integral_const_mul,integral_add h.1 k.1]
   linarith [h.2,k.2]
 
 end UV.SlabPhoton.Vacuum

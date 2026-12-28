@@ -30,7 +30,7 @@ theorem pulse_lag_le (h : t≤u) :
     rw [show pulse k t s=0 by simp [pulse,hs]]
     simp [abs_of_nonneg (pulse_nn k u s)]
   simp_rw [he]
-  rw [integral_sub ((pulse_int hk t).add (pulse_int hk u)) ((pulse_int hk t).const_mul _),
+  rw [integral_sub ((pulse_int hk t).add'' (pulse_int hk u)) ((pulse_int hk t).const_mul _),
     integral_add (pulse_int hk t) (pulse_int hk u),integral_const_mul,
     pulse_area hk,pulse_area hk]
   have hc' : k*(t-u)+1≤c := Real.add_one_le_exp _
@@ -66,8 +66,7 @@ theorem response_rotate (x : Signal) :
     ext s
     simp only [pulse,add_le_add_iff_left,add_sub_add_left_eq_sub]
   rw [he]
-  exact ⟨(response_pair hk (u+t) x).1.comp_measurePreserving
-    (measurePreserving_add_left _ u),
+  exact ⟨(response_pair hk (u+t) x).1.comp_add_left u,
     (response_pair hk (u+t) x).2.trans
       (integral_add_left_eq_self (fun s => pulse k (u+t) s*x s) u).symm⟩
 

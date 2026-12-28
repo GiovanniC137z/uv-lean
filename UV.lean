@@ -3028,7 +3028,10 @@ import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.ZeroKuboVacDense
 import UV.ZeroKuboVacEnergy
+import UV.ZeroKuboVacGate
 import UV.ZeroKuboVacLag
 import UV.ZeroKuboVacOscillator
+import UV.ZeroKuboVacSpace
+import UV.ZeroKuboVacWave
 import UV.ZeroKuboVacWeighted
 import UV.ZeroKuboVacYoung

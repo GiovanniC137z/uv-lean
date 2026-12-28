@@ -13,16 +13,16 @@ variable {F K f : ℝ → ℝ} {M : ℝ}
 
 theorem Budget.shift (hf : Budget volume f M) (u : ℝ) :
     Budget volume (fun t => f (t+u)) M := by
-  refine ⟨hf.1.comp_measurePreserving (measurePreserving_add_right _ u),?_⟩
+  refine ⟨hf.1.comp_add_right u,?_⟩
   exact (integral_add_right_eq_self (fun s => f s^2) u).le.trans hf.2
 
 theorem young (hk : Integrable K) (hm : Measurable K) (hf : Measurable f)
     (hs : Budget volume f M) (hF : Measurable F)
     (he : ∀ t,F t=∫ s,K s*f (t+s)) :
     Budget volume F ((∫ s,|K s|)^2*M) := by
-  let W (t s : ℝ) := |K s|*f (t+s)^2
-  have h (s) : (∫ t,W t s)=|K s|*(∫ t,f t^2) := by
-    rw [show W = (fun t s => |K s|*f (t+s)^2) from rfl]
+  let W (t s : ℝ) := |K s| *f (t+s)^2
+  have h (s) : (∫ t,W t s)=|K s| *(∫ t,f t^2) := by
+    dsimp only [W]
     rw [integral_const_mul,integral_add_right_eq_self (fun s => f s^2)]
   have hw : Integrable (Function.uncurry W) (volume.prod volume) := by
     apply (integrable_prod_iff' (by unfold Function.uncurry W; fun_prop)).mpr

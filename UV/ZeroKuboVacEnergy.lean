@@ -14,6 +14,7 @@ open scoped RealInnerProductSpace
 theorem signal_square (x : Signal) : (∫ t,x t^2)=‖x‖^2 := by
   rw [←real_inner_self_eq_norm_sq,L2.inner_def]
   exact integral_congr_ae (ae_of_all _ fun s => by
+    dsimp only
     rw [real_inner_self_eq_norm_sq,Real.norm_eq_abs,sq_abs])
 
 theorem signal_budget (x : Signal) : Budget volume x (‖x‖^2) :=
