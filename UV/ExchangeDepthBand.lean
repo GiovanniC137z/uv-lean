@@ -22,7 +22,8 @@ theorem tip_band :
   have hp : 0<neutralTipValue^2 := sq_pos_of_pos actual_neutral_tip.1
   obtain ⟨ε,hε,h⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
     (neutral_density_data.2.2.2.2.eventually_const_lt (half_lt_self hp))
-  refine ⟨ε/2,by linarith,neutralTipValue^2/4,by positivity,?_⟩
+  change 0<ε at hε
+  refine ⟨ε/2,by positivity,neutralTipValue^2/4,by positivity,?_⟩
   intro ρ hρ
   have p := hρ.1
   have e : band ρ ∩ Ioi (0:ℝ)=band ρ :=
@@ -62,7 +63,7 @@ theorem osc_tail {T : ℝ} (hT : 0<T) {ρ : ℝ} (hρ : 0<ρ) :
   have h := mul_meas_ge_le_integral_of_nonneg (μ:=μ)
     (.of_forall fun r => (by positivity : 0≤osc r^6)) (osc_moment hT 6) ((2*ρ)⁻¹^6)
   have sub : {r : RadialHistory T | (2*ρ)⁻¹ < osc r} ⊆ {r | (2*ρ)⁻¹^6 ≤ osc r^6} :=
-    fun _ hr => pow_le_pow_left₀ (by positivity) (le_of_lt hr) 6
+    fun r hr => pow_le_pow_left₀ (by positivity : 0≤(2*ρ)⁻¹) (show (2*ρ)⁻¹ ≤ osc r from le_of_lt hr) 6
   refine (measureReal_mono (μ:=μ) sub).trans ?_
   rw [inv_pow,inv_mul_le_iff₀ (by positivity)] at h
   exact h.trans_eq (by ring)

@@ -16,8 +16,8 @@ theorem mesh_bound {T ρ : ℝ} (hT : 0<T) (hρ : 0<ρ) (n : ℕ)
     (hn : (1/2:ℝ)^(n+1)<ρ^5/T) : mesh^n ≤ (1+2/T)*ρ^2 := by
   have z : (1/2:ℝ)^n ≤ 2/T*ρ^5 := by
     rw [pow_succ,div_eq_mul_inv (ρ^5)] at hn
-    rw [div_eq_mul_inv]
-    linarith
+    rw [div_eq_mul_inv 2 T]
+    linarith only [hn]
   apply le_of_pow_le_pow_left₀ (n:=5) (by decide) (by positivity)
   have h : 2/T≤1+2/T := le_add_of_nonneg_left zero_le_one
   calc

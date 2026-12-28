@@ -42,7 +42,7 @@ theorem scale_identity {T : ℝ} (hT : 0<T) (n i : ℕ) (r : RadialHistory T) (m
     (|(edgeRead n i r).1-(edgeRead n i r).2| / (3/4:ℝ)^n)^(2*m) =
       radialRatio (gridTime T n i) (gridTime T n (i+1)) r ^ m * (T^m*((8/9:ℝ)^m)^n) := by
   have e : ((8/9:ℝ)^m)^n = (((2*(3/4:ℝ)^2)^n)^m)⁻¹ := by
-    rw [←inv_pow,←inv_pow,←pow_mul,Nat.mul_comm n m,pow_mul]
+    rw [←inv_pow,←inv_pow,←pow_mul,Nat.mul_comm m n,pow_mul]
     norm_num
   rw [e,radialRatio,grid_gap hT,pow_mul,div_pow,sq_abs]
   unfold edgeRead

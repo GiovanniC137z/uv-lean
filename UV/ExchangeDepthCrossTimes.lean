@@ -1,5 +1,5 @@
 import UV.ExchangeDepthBand
-import UV.ExchangeDepthOccupation
+import UV.ClosedFinishModel
 import UV.ExchangeComparison
 
 /-! Two exchange histories in position coordinates. Clockwise edge order is distinct from chronological order. -/
