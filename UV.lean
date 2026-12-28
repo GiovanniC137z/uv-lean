@@ -3026,13 +3026,9 @@ import UV.ZeroCollarImproper
 import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
-import UV.ParityAnalyticClifford
-import UV.ParityAnalyticCoefficient
+import UV.ParityAnalyticCompact
 import UV.ParityAnalyticDuhamel
-import UV.ParityAnalyticFourSpin
-import UV.ParityAnalyticGaussian
 import UV.ParityAnalyticHeatFunctional
 import UV.ParityAnalyticHessian
-import UV.ParityAnalyticPairs
-import UV.ParityAnalyticPlane
-import UV.ParityAnalyticSection
+import UV.ParityAnalyticIntegrated
+import UV.ParityAnalyticWindow

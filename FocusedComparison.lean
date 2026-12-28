@@ -5,8 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import UV.ContinueFiveBallPortalHeat
+import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-! Noncommutative heat differentiation, proved first for any
 complete normed real algebra. The time interpolation is an actual
@@ -190,8 +189,9 @@ end UV.ParityFinish
 
 end
 
-/-! Finite Fourier sections with four spin components at each
-momentum. No commutation of spin matrices is used to cycle a trace. -/
+/-! Differentiation on compact heat windows with a merely integrable
+signed weight. The simultaneous bound comes from continuity on a
+rectangle and is independent of the source in a neighborhood. -/
 
 noncomputable section
 open MeasureTheory Filter Set Complex Matrix
@@ -200,59 +200,47 @@ namespace UV.ParityFinish
 
 set_option maxHeartbeats 1200000
 
-open scoped Matrix.Norms.Operator
-abbrev Fiber := Matrix (Fin 4) (Fin 4) ℂ
-abbrev Modes (K : Type) := Matrix K K Fiber
-variable {K : Type} [Fintype K]
+variable {l r : ℝ} {w : ℝ → ℝ} (hw : IntegrableOn w (Icc l r))
 
-def scalarTrace : Fiber →L[ℝ] ℝ where
-  toFun B := B.trace.re
-  map_add' B C := by simp
-  map_smul' r B := by simp
-  cont := by simp only [Matrix.trace,Matrix.diag_apply];fun_prop
+def window (w : ℝ → ℝ) (l r : ℝ) (g : ℝ → ℝ) := ∫ t in Icc l r,w t*g t
 
-def spinTrace : Modes K →L[ℝ] ℝ where
-  toFun B := ∑ i,scalarTrace (B i i)
-  map_add' B C := by simp [Finset.sum_add_distrib]
-  map_smul' r B := by simp [Finset.mul_sum]
-  cont := by fun_prop
+include hw
 
-theorem spin_cyclic (B C : Modes K) : spinTrace (B*C)=spinTrace (C*B) := by
-  change (∑ i,scalarTrace ((B*C) i i))=(∑ j,scalarTrace ((C*B) j j))
-  simp only [Matrix.mul_apply,map_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ =>
-    congrArg Complex.re (Matrix.trace_mul_comm (B i j) (C j i))
+theorem window_int {g : ℝ → ℝ} (hg : Continuous g) :
+    IntegrableOn (fun t => w t*g t) (Icc l r) := by
+  obtain ⟨C,hC⟩ := (isCompact_Icc (a:=l) (b:=r)).exists_bound_of_continuousOn hg.continuousOn
+  apply (hw.norm.mul_const C).mono' (hw.aestronglyMeasurable.mul hg.aestronglyMeasurable)
+  filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+  rw [norm_mul]
+  exact mul_le_mul_of_nonneg_left (hC t ht) (norm_nonneg _)
 
-theorem evolve_scalar (r : ℝ) : evolve (r • (1 : Fiber))=Real.exp r • (1 : Fiber) := by
-  simp only [evolve,←Algebra.algebraMap_eq_smul_one,Real.exp_eq_exp_ℝ]
-  exact (NormedSpace.algebraMap_exp_comm (𝕂:=ℝ) (𝔸:=Fiber) r).symm
-
-variable [DecidableEq K]
-def thermalDiag (w : K → ℝ) : Modes K := diagonal (fun i => w i • (1:Fiber))
-
-theorem diagonal_flow (w : K → ℝ) (s : ℝ) :
-    evolve (s • thermalDiag w)=thermalDiag (fun i => Real.exp (s*w i)) := by
-  rw [thermalDiag,evolve,←diagonal_smul,Matrix.exp_diagonal,thermalDiag]
-  congr 1
-  funext i
-  rw [Pi.coe_exp,Pi.smul_apply,smul_smul]
-  exact evolve_scalar _
-
-theorem diagonal_right (B : Modes K) (w : K → ℝ) (i j : K) :
-    (B*thermalDiag w) i j=w j • B i j := by
-  rw [thermalDiag,Matrix.mul_diagonal,mul_smul_comm,mul_one]
-
-theorem diagonal_left (w : K → ℝ) (B : Modes K) (i j : K) :
-    (thermalDiag w*B) i j=w i • B i j := by
-  rw [thermalDiag,Matrix.diagonal_mul,smul_mul_assoc,one_mul]
+theorem window_derivative {g h : ℝ → ℝ → ℝ}
+    (hc : ∀ x,Continuous (g x)) (hd : Continuous (Function.uncurry h))
+    (hv : ∀ x t,HasDerivAt (fun y => g y t) (h x t) x) :
+    HasDerivAt (fun x => window w l r (g x)) (window w l r (h 0)) 0 := by
+  have hk := (isCompact_closedBall (0:ℝ) 1).prod (isCompact_Icc (a:=l) (b:=r))
+  obtain ⟨C,hC⟩ := hk.exists_bound_of_continuousOn hd.continuousOn
+  have he : Continuous (h 0) := hd.comp (f:=fun t => ((0:ℝ),t)) (continuous_const.prodMk continuous_id)
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ:=volume.restrict (Icc l r))
+    (F:=fun x t => w t*g x t) (F':=fun x t => w t*h x t)
+    (bound:=fun t => ‖w t‖*C) (show (0:ℝ)<1 from zero_lt_one)
+    (.of_forall fun x => (window_int hw (hc x)).aestronglyMeasurable)
+    (window_int hw (hc 0)) (window_int hw he).aestronglyMeasurable ?_
+    (hw.norm.mul_const C) ?_).2
+  · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+    intro x hx
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_left
+      (hC (x,t) ⟨Metric.ball_subset_closedBall hx,ht⟩) (norm_nonneg _)
+  exact .of_forall fun t x _ => (hv x t).const_mul (w t)
 
 end UV.ParityFinish
 
 end
 
-/-! Contributions of each ordered momentum pair to the direct term
-and the two separated marks in the differentiated Dirac heat trace. -/
+/-! Ordinary mixed derivatives of integrated matrix heat traces.
+The reference operator can be any fixed matrix. It drops out in
+both source derivatives. -/
 
 noncomputable section
 open MeasureTheory Filter Set Complex Matrix
@@ -261,43 +249,61 @@ namespace UV.ParityFinish
 
 set_option maxHeartbeats 1200000
 
-open scoped Matrix.Norms.Operator
-variable {K : Type} [Fintype K] [DecidableEq K]
+variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+  (τ : A →L[ℝ] ℝ) (ht : ∀ a b,τ (a*b)=τ (b*a)) (D U V : A)
 
-theorem traced_diag (U V : Modes K) (w : K → ℝ) :
-    spinTrace (V*U*thermalDiag w)=∑ i,∑ j,w i*scalarTrace (V i j*U j i) := by
-  change (∑ i,scalarTrace ((V*U*thermalDiag w) i i))=_
-  simp only [diagonal_right,map_smul]
-  simp only [Matrix.mul_apply,map_sum,smul_eq_mul,Finset.mul_sum]
+def heatTrace (x y t : ℝ) := τ (evolve (source D U V t x y))
 
-theorem contact_pair (U V : Modes K) (w : K → ℝ) :
-    spinTrace (cross U V*thermalDiag w)=
-      ∑ i,∑ j,(w i+w j)*scalarTrace (V i j*U j i) := by
-  rw [cross,add_mul,map_add,traced_diag,traced_diag,Finset.sum_comm (f:=fun i j =>
-    w i*scalarTrace (U i j * V j i))]
-  rw [←Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [←Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [add_mul]
-  have he : scalarTrace (U j i*V i j)=scalarTrace (V i j*U j i) :=
-    congrArg Complex.re (Matrix.trace_mul_comm _ _)
-  rw [he]
+def firstTrace (x y t : ℝ) :=
+  τ (((-t) • cross (D+x • U+y • V) V)*evolve (source D U V t x y))
 
-theorem ordered_pair (U V : Modes K) (w : K → ℝ) (s : ℝ) :
-    spinTrace (V*along (thermalDiag w) (thermalDiag w) U s)=
-      ∑ i,∑ j,Real.exp ((1-s)*w i+s*w j)*scalarTrace (V i j*U j i) := by
-  rw [along,diagonal_flow,diagonal_flow,←Matrix.mul_assoc,traced_diag]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [diagonal_left,mul_smul_comm,map_smul,smul_eq_mul,Real.exp_add,mul_assoc]
+def mixedTrace (x t : ℝ) :=
+  let a := source D U V t x 0
+  τ (((-t) • cross U V)*evolve a+
+    ((-t) • cross (D+x • U) V)*insertion a a ((-t) • cross (D+x • U) U))
+
+theorem trace_time (x y : ℝ) : Continuous (heatTrace τ D U V x y) := by
+  unfold heatTrace source evolve;fun_prop
+
+theorem first_cont (x : ℝ) : Continuous (Function.uncurry (firstTrace τ D U V x)) := by
+  unfold Function.uncurry firstTrace source cross evolve;fun_prop
+
+theorem both_cont : Continuous (Function.uncurry (mixedTrace τ D U V)) := by
+  have he : Continuous (fun p : ℝ×ℝ => source D U V p.2 p.1 0) := by unfold source;fun_prop
+  have hi : Continuous (fun p : ℝ×ℝ => insertion (source D U V p.2 p.1 0)
+      (source D U V p.2 p.1 0) ((-p.2) • cross (D+p.1 • U) U)) :=
+    insertion_cont.comp (he.prodMk (he.prodMk
+      (show Continuous (fun p : ℝ×ℝ => (-p.2) • cross (D+p.1 • U) U) by unfold cross;fun_prop)))
+  unfold Function.uncurry mixedTrace
+  dsimp only
+  exact τ.continuous.comp ((continuous_snd.neg.smul continuous_const |>.mul
+    (evolve_cont.comp he)).add ((show Continuous (fun p : ℝ×ℝ =>
+      (-p.2) • cross (D+p.1 • U) V) by unfold cross;fun_prop).mul hi))
+
+include ht in
+theorem trace_slope (x y t : ℝ) :
+    HasDerivAt (fun b => heatTrace τ D U V x b t) (firstTrace τ D U V x y t) y := by
+  have h := shift_derivative (D+x • U) V y
+  exact traced_first τ ht (f:=source D U V t x) ((h.fun_mul h).const_smul (-t))
+
+theorem mixed_slope (x t : ℝ) :
+    HasDerivAt (fun a => firstTrace τ D U V a 0 t) (mixedTrace τ D U V x t) x := by
+  have h := shift_derivative D U x
+  have hu : HasDerivAt (fun a => source D U V t a 0)
+      ((-t) • cross (D+x • U) U) x := by
+    simpa [source,cross] using (h.fun_mul h).const_smul (-t)
+  have hc : HasDerivAt (fun a : ℝ => (-t) • cross (D+a • U) V) ((-t) • cross U V) x :=
+    ((h.const_mul V).add (h.mul_const V)).const_smul _
+  simp only [firstTrace,zero_smul,add_zero]
+  exact τ.hasFDerivAt.comp_hasDerivAt x (hc.fun_mul (evolve_derivative hu))
 
 end UV.ParityFinish
 
 end
 
-/-! The signed momenta are k and k+Q on the selected Euclidean
-sector plane. The return and outward vertices have opposite spin
-commutators. Their product has no residual spin-orbit cross term. -/
+/-! The regulator is placed only on the heat window. There is no
+cutoff in spatial or geometric-time momentum on the limiting
+Fourier coefficient. -/
 
 noncomputable section
 open MeasureTheory Filter Set Complex Matrix
@@ -306,340 +312,36 @@ namespace UV.ParityFinish
 
 set_option maxHeartbeats 1200000
 
-open scoped Matrix.Norms.Operator RealInnerProductSpace
-open UV.SectorPlane
+variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+  (τ : A →L[ℝ] ℝ) (ht : ∀ a b,τ (a*b)=τ (b*a)) (D U V : A)
+  {w : ℝ → ℝ} {l r : ℝ} (hw : IntegrableOn w (Icc l r))
 
-variable (Q k : ScalarMomentum) (u : UnitVector ScalarMomentum)
-  (hQ : ⟪u.val,Q⟫=0)
+def generating (w : ℝ → ℝ) (l r x y : ℝ) :=
+  window w l r (heatTrace τ D U V x y)-window w l r (heatTrace τ D U V 0 0)
 
-theorem unit_square : diracSlash u.val*diracSlash u.val=1 := by
-  simpa only [u.property,one_pow,Complex.ofReal_one,one_smul] using diracSlash_sq u.val
+def jet (F : ℝ → ℝ → ℝ) := deriv (fun x => deriv (F x) 0) 0
 
-def elementary (k l : ScalarMomentum) (u : UnitVector ScalarMomentum) :=
-  diracSlash k*diracSlash u.val+diracSlash u.val*diracSlash l
+include ht hw
 
-theorem return_vertex :
-    elementary k (k+Q) u=
-      ((2*⟪u.val,k⟫:ℝ):ℂ) • (1:DiracMatrix)+diracSlash u.val*diracSlash Q := by
-  rw [elementary,diracSlash_add,mul_add,←add_assoc,add_comm (diracSlash k*diracSlash u.val),
-    wilson_slash_anticommutator]
+theorem generated_first (x : ℝ) :
+    HasDerivAt (generating τ D U V w l r x)
+      (window w l r (firstTrace τ D U V x 0)) 0 :=
+  (window_derivative hw (trace_time τ D U V x) (first_cont τ D U V x)
+    (trace_slope τ ht D U V x)).sub_const _
 
-include hQ in
-theorem out_vertex :
-    elementary (k+Q) k u=
-      ((2*⟪u.val,k⟫:ℝ):ℂ) • (1:DiracMatrix)-diracSlash u.val*diracSlash Q := by
-  have he := wilson_slash_anticommutator u.val Q
-  rw [hQ,mul_zero,Complex.ofReal_zero,zero_smul] at he
-  rw [elementary,diracSlash_add,add_mul,eq_neg_of_add_eq_zero_right he,
-    ←wilson_slash_anticommutator]
-  abel
-
-include hQ in
-theorem spin_product :
-    elementary k (k+Q) u*elementary (k+Q) k u=
-      (((2*⟪u.val,k⟫)^2+‖Q‖^2:ℝ):ℂ) • (1:DiracMatrix) := by
-  have he := wilson_slash_anticommutator u.val Q
-  rw [hQ,mul_zero,Complex.ofReal_zero,zero_smul] at he
-  have hs : (diracSlash u.val*diracSlash Q)*(diracSlash u.val*diracSlash Q)=
-      -((‖Q‖^2:ℝ):ℂ) • (1:DiracMatrix) := by
-    rw [←mul_assoc,mul_assoc (diracSlash u.val) (diracSlash Q) (diracSlash u.val),
-      eq_neg_of_add_eq_zero_right he,mul_neg,←mul_assoc,unit_square,one_mul,neg_mul,diracSlash_sq,
-      neg_smul]
-  rw [return_vertex,out_vertex Q k u hQ,add_mul,mul_sub,mul_sub,hs,smul_mul_smul,
-    one_mul,smul_mul_assoc,mul_smul_comm,one_mul,mul_one]
-  simp only [Complex.ofReal_add,Complex.ofReal_pow,←pow_two,add_smul,neg_smul]
-  abel
-
-include hQ in
-theorem spin_scalar :
-    scalarTrace (elementary k (k+Q) u*elementary (k+Q) k u)=
-      4*((2*⟪u.val,k⟫)^2+‖Q‖^2) := by
-  rw [spin_product Q k u hQ]
-  change (Matrix.trace ((((2*⟪u.val,k⟫)^2+‖Q‖^2:ℝ):ℂ) • (1:DiracMatrix))).re=_
-  rw [Matrix.trace_smul,Matrix.trace_one,smul_eq_mul,Fintype.card_fin]
-  norm_num
-  <;> ring
-
-end UV.ParityFinish
-
-end
-
-/-! Finite sections of the minimally coupled Dirac square in
-sector-plane Fourier coordinates. For direction +Q the matrix has
-row k+Q and column k. The returning source has the opposite orientation. -/
-
-noncomputable section
-open MeasureTheory Filter Set Complex Matrix
-open scoped Topology Matrix ComplexConjugate
-namespace UV.ParityFinish
-
-set_option maxHeartbeats 1200000
-
-open scoped Matrix.Norms.Operator RealInnerProductSpace
-open UV.SectorPlane Classical
-
-variable {K : Type} [Fintype K] [DecidableEq K]
-  (p : K → ScalarMomentum) (Q : ScalarMomentum) (u : UnitVector ScalarMomentum)
-
-def slashGrid : Modes K := diagonal (fun i => diracSlash (p i))
-def plane : Modes K := Matrix.of fun i j => if p i=p j+Q then diracSlash u.val else 0
-
-theorem free_grid (t : ℝ) :
-    (-t) • (slashGrid p*slashGrid p)=thermalDiag (fun i => -t*‖p i‖^2) := by
-  rw [slashGrid,diagonal_mul_diagonal,←diagonal_smul,thermalDiag]
-  congr 1
-  funext i
-  rw [Pi.smul_apply,diracSlash_sq,MulAction.mul_smul]
-  have he : ((‖p i‖^2:ℝ):ℂ) • (1:DiracMatrix)=(‖p i‖^2:ℝ) • (1:DiracMatrix) := by
-    ext j k
-    simp only [Matrix.smul_apply,smul_eq_mul,Complex.real_smul]
-  rw [he]
-
-omit [DecidableEq K] [Fintype K] in
-theorem plane_front (i j : K) : plane p Q u j i=
-    if p j=p i+Q then diracSlash u.val else 0 := rfl
-
-omit [DecidableEq K] [Fintype K] in
-theorem plane_back (i j : K) : plane p (-Q) u i j=
-    if p j=p i+Q then diracSlash u.val else 0 := by
-  have he : p i=p j+ -Q ↔ p j=p i+Q := by
-    rw [←sub_eq_add_neg,eq_sub_iff_add_eq,eq_comm]
-  simp only [plane_front,he]
-
-omit [DecidableEq K] [Fintype K] in
-theorem contact_value (i j : K) :
-    scalarTrace (plane p (-Q) u i j*plane p Q u j i)=if p j=p i+Q then 4 else 0 := by
-  rw [plane_back,plane_front]
-  split
-  · rw [unit_square]
-    change (Matrix.trace (1:DiracMatrix)).re=_
-    simp
-  simp
-
-theorem mixed_entry (V : Modes K) (i j : K) :
-    cross (slashGrid p) V i j=V i j*diracSlash (p j)+diracSlash (p i)*V i j := by
-  rw [cross,Matrix.add_apply,slashGrid,Matrix.mul_diagonal,Matrix.diagonal_mul]
-
-theorem spin_value (hQ : ⟪u.val,Q⟫=0) (i j : K) :
-    scalarTrace (cross (slashGrid p) (plane p (-Q) u) i j*
-      cross (slashGrid p) (plane p Q u) j i)=
-      if p j=p i+Q then 4*((2*⟪u.val,p i⟫)^2+‖Q‖^2) else 0 := by
-  rw [mixed_entry,mixed_entry,plane_back,plane_front]
-  split
-  next he =>
-    rw [he,add_comm (diracSlash u.val * _),add_comm (diracSlash u.val * _)]
-    exact spin_scalar Q (p i) u hQ
-  simp
-
-end UV.ParityFinish
-
-end
-
-/-! Exact pair decomposition of the differentiated finite-section
-heat trace. Once k and k+Q are retained, the summand is independent
-of every other mode in the section. -/
-
-noncomputable section
-open MeasureTheory Filter Set Complex Matrix
-open scoped Topology Matrix ComplexConjugate
-namespace UV.ParityFinish
-
-set_option maxHeartbeats 1200000
-
-open scoped Matrix.Norms.Operator RealInnerProductSpace
-open UV.SectorPlane Classical
-variable (Q : ScalarMomentum) (u : UnitVector ScalarMomentum) (t : ℝ)
-
-def seagull (k : ScalarMomentum) :=
-  (Real.exp (-t*‖k‖^2)+Real.exp (-t*‖k+Q‖^2))*4
-def separated (k : ScalarMomentum) (s : ℝ) :=
-  portalHeatLeg t s Q k*(4*((2*⟪u.val,k⟫)^2+‖Q‖^2))
-def pairHeat (k : ScalarMomentum) :=
-  -t*seagull Q t k+t^2*∫ s in (0:ℝ)..1,separated Q u t k s
-
-variable {K : Type} [Fintype K] [DecidableEq K] (p : K → ScalarMomentum)
-local notation "U" => plane p Q u
-local notation "V" => plane p (-Q) u
-local notation "D" => slashGrid p
-local notation "A" => thermalDiag (fun i => -t*‖p i‖^2)
-
-theorem section_contact :
-    spinTrace (cross U V*evolve A)=∑ i,∑ j,if p j=p i+Q then seagull Q t (p i) else 0 := by
-  have he : evolve A=thermalDiag (fun i => Real.exp (-t*‖p i‖^2)) := by
-    simpa only [one_smul,one_mul] using diagonal_flow (fun i => -t*‖p i‖^2) 1
-  rw [he,contact_pair]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [contact_value]
-  split
-  next h => rw [h,seagull]
-  rw [mul_zero]
-
-theorem section_ordered (hQ : ⟪u.val,Q⟫=0) (s : ℝ) :
-    spinTrace (cross D V*along A A (cross D U) s)=
-      ∑ i,∑ j,if p j=p i+Q then separated Q u t (p i) s else 0 := by
-  rw [ordered_pair]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [spin_value p Q u hQ]
-  split
-  next h =>
-    rw [h,separated,portalHeatLeg]
-    congr 2
-    ring
-  rw [mul_zero]
-
-theorem section_jet (hQ : ⟪u.val,Q⟫=0) :
-    response spinTrace D U V t=
-      ∑ i,∑ j,if p j=p i+Q then pairHeat Q u t (p i) else 0 := by
-  have hb := response_exact (spinTrace (K:=K)) spin_cyclic D U V t
-  dsimp only at hb
-  rw [hb,free_grid,section_contact,response_integrand]
-  simp_rw [section_ordered Q u t p hQ]
-  let f := fun i j s => if p j=p i+Q then separated Q u t (p i) s else 0
-  have hc (i j : K) : Continuous (f i j) := by
-    unfold f
-    split
-    · unfold separated portalHeatLeg;fun_prop
-    exact continuous_const
-  have he : (∫ s in (0:ℝ)..1,∑ i,∑ j,f i j s)=∑ i,∑ j,∫ s in (0:ℝ)..1,f i j s := by
-    rw [intervalIntegral.integral_finset_sum (f:=fun i s => ∑ j,f i j s)
-      (fun i _ => (continuous_finset_sum _ fun j _ => hc i j).intervalIntegrable ..)]
-    exact Finset.sum_congr rfl fun i _ =>
-      intervalIntegral.integral_finset_sum (fun j _ => (hc i j).intervalIntegrable ..)
-  dsimp only [f] at he
-  rw [he]
-  simp only [Finset.mul_sum]
-  rw [←Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [←Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  by_cases h : p j=p i+Q <;> simp [h,pairHeat]
-
-end UV.ParityFinish
-
-end
-
-/-! The spin and orbital integrations use the same transverse unit
-vector. The integrand is nonnegative before sewing opposite marks.
-After the charged momentum integral, the remaining density is
-continuous on the whole closed insertion interval. -/
-
-noncomputable section
-open MeasureTheory Filter Set Complex Matrix
-open scoped Topology Matrix ComplexConjugate
-namespace UV.ParityFinish
-
-set_option maxHeartbeats 1200000
-
-open UV.SectorPlane
-open scoped RealInnerProductSpace
-variable (Q : ScalarMomentum) (u : UnitVector ScalarMomentum)
-  (hQ : ⟪u.val,Q⟫=0) {t : ℝ} (ht : 0<t)
-include ht
-
-theorem contact_trace :
-    Integrable (seagull Q t) ∧ (∫ k,seagull Q t k)=8*(Real.pi^2/t^2) := by
-  let g := fun k : ScalarMomentum => Real.exp (-t*‖k‖^2)
-  have hi : Integrable g := scalar_gaussian_integrable ht
-  have hj : Integrable (fun k => g (k+Q)) :=
-    (measurePreserving_add_right volume Q).integrable_comp_of_integrable hi
-  refine ⟨(hi.add hj).mul_const 4,?_⟩
-  change (∫ k,(g k+g (k+Q))*4)=_
-  rw [integral_mul_const,integral_add hi hj,integral_add_right_eq_self g]
-  dsimp only [g]
-  rw [scalar_gaussian_integral ht]
-  ring
-
-include hQ
-
-theorem separated_value (s : ℝ) :
-    Integrable (fun k => separated Q u t k s) ∧
-    (∫ k,separated Q u t k s)=4*(2/t+‖Q‖^2)*(Real.pi^2/t^2)*
-      Real.exp (-(t*‖Q‖^2)*(s*(1-s))) := by
-  have hi : Integrable (portalHeatLeg t s Q) :=
-    two_line_gaussian_integrable (by linarith : 0<t*(1-s)+t*s) Q
-  have hj : Integrable (fun k => (2*⟪u.val,k⟫)^2*portalHeatLeg t s Q k) := by
-    apply Integrable.of_integral_ne_zero
-    rw [portal_gaussian_orbital ht _ _ _ hQ,portal_gaussian_spin ht]
-    positivity
-  have he (k) : separated Q u t k s=4*((2*⟪u.val,k⟫)^2*portalHeatLeg t s Q k+
-      ‖Q‖^2*portalHeatLeg t s Q k) := by rw [separated]; ring
-  simp_rw [he]
-  refine ⟨(hj.add (hi.const_mul (‖Q‖^2))).const_mul 4,?_⟩
-  rw [integral_const_mul,integral_add hj (hi.const_mul _),integral_const_mul,
-    portal_gaussian_orbital ht _ _ _ hQ,portal_gaussian_spin ht]
-  ring
-
-theorem separated_joint :
-    Integrable (fun p : ScalarMomentum×ℝ => separated Q u t p.1 p.2)
-      (volume.prod (volume.restrict (Ioc 0 1))) := by
-  have hm : Continuous (fun p : ScalarMomentum×ℝ => separated Q u t p.1 p.2) := by
-    unfold separated portalHeatLeg;fun_prop
-  rw [integrable_prod_iff' hm.aestronglyMeasurable]
-  refine ⟨.of_forall fun s => (separated_value Q u hQ ht s).1,?_⟩
-  have hp (k s) : ‖separated Q u t k s‖=separated Q u t k s :=
-    Real.norm_of_nonneg (by unfold separated portalHeatLeg;positivity)
-  simp_rw [hp,fun s => (separated_value Q u hQ ht s).2]
-  exact (show Continuous (fun s : ℝ => 4*(2/t+‖Q‖^2)*(Real.pi^2/t^2)*
-      Real.exp (-(t*‖Q‖^2)*(s*(1-s)))) by fun_prop).integrableOn_Icc.mono_set Ioc_subset_Icc_self
-
-end UV.ParityFinish
-
-end
-
-/-! Cyclic trace, direct contact and integration by parts in the
-relative insertion time give the factor of h. The normalization
-includes the full Fourier measure and the parity factor one half. -/
-
-noncomputable section
-open MeasureTheory Filter Set Complex Matrix
-open scoped Topology Matrix ComplexConjugate
-namespace UV.ParityFinish
-
-set_option maxHeartbeats 1200000
-
-open UV.SectorPlane
-open scoped RealInnerProductSpace
-variable (Q : ScalarMomentum) (u : UnitVector ScalarMomentum)
-  (hQ : ⟪u.val,Q⟫=0) {t : ℝ} (ht : 0<t)
-include ht hQ
-
-theorem separated_trace :
-    Integrable (fun k => ∫ s in (0:ℝ)..1,separated Q u t k s) ∧
-    (∫ k,∫ s in (0:ℝ)..1,separated Q u t k s)=
-      4*(2/t+‖Q‖^2)*(Real.pi^2/t^2)*portalSpinMark (t*‖Q‖^2) := by
-  have he := separated_joint Q u hQ ht
-  simp only [intervalIntegral.integral_of_le zero_le_one,portalSpinMark]
-  refine ⟨he.integral_prod_left,?_⟩
-  rw [integral_integral_swap (f:=separated Q u t) he]
-  simp_rw [fun s => (separated_value Q u hQ ht s).2,integral_const_mul]
-
-theorem pair_trace (hq : Q≠0) :
-    Integrable (pairHeat Q u t) ∧
-    (∫ k,pairHeat Q u t k)=16*Real.pi^2*‖Q‖^2*portalMark (t*‖Q‖^2) := by
-  obtain ⟨hi,he⟩ := separated_trace Q u hQ ht
-  obtain ⟨hj,hf⟩ := contact_trace Q ht
-  refine ⟨(hj.const_mul (-t)).add (hi.const_mul (t^2)),?_⟩
-  unfold pairHeat
-  rw [integral_add (hj.const_mul _) (hi.const_mul _),integral_const_mul,
-    integral_const_mul,he,hf]
-  have hX : 0<‖Q‖^2 := sq_pos_of_pos (norm_pos_iff.mpr hq)
-  have h := portal_mark_contact (mul_ne_zero ht.ne' hX.ne')
-  calc
-    _ = 4*Real.pi^2*‖Q‖^2*(portalSpinMark (t*‖Q‖^2)+
-      2*(portalSpinMark (t*‖Q‖^2)-1)/(t*‖Q‖^2)) := by
-        field_simp
-        <;> ring
-    _ = _ := by rw [h];ring
-
-def polarizationHeat (t : ℝ) :=
-  (∫ k,pairHeat Q u t k)/(2*(2*Real.pi)^4*‖Q‖^2)
-
-theorem polarization_value (hq : Q≠0) :
-    polarizationHeat Q u t=portalMark (t*‖Q‖^2)/(2*Real.pi^2) := by
-  rw [polarizationHeat,(pair_trace Q u hQ ht hq).2]
-  have hx := norm_pos_iff.mpr hq
-  field_simp
-  <;> ring
+theorem window_hessian :
+    jet (generating τ D U V w l r)=window w l r (response τ D U V) := by
+  have hf (x : ℝ) : Continuous (firstTrace τ D U V x 0) :=
+    (first_cont τ D U V x).comp (f:=fun t => ((0:ℝ),t)) (continuous_const.prodMk continuous_id)
+  have h := window_derivative hw (g:=fun x => firstTrace τ D U V x 0) hf (both_cont τ D U V) (mixed_slope τ D U V)
+  have he (t : ℝ) : mixedTrace τ D U V 0 t=response τ D U V t := by
+    rw [response,(traced_second τ ht (square_right D U V t) (square_left D U V t)
+      (direct_deriv D U V t)).deriv]
+    simp only [mixedTrace,zero_smul,add_zero]
+  rw [jet,show (fun x => deriv (generating τ D U V w l r x) 0)=
+      (fun x => window w l r (firstTrace τ D U V x 0)) from
+        funext fun x => (generated_first τ ht D U V hw x).deriv,
+    h.deriv,show mixedTrace τ D U V 0=response τ D U V from funext he]
 
 end UV.ParityFinish
 
