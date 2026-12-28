@@ -45,9 +45,12 @@ def more (w : RootWilsonRoute Q) (v : UnitVector Spatial) : RootWilsonRoute Q wh
     | zero => exact measurable_const
     | succ j => simpa only [Fin.cons_succ] using w.photon_measurable j
 
-variable (f : 𝓢(Spatial,Mat)) {n : ℕ} (u : Fin n → UnitVector Spatial) (v : UnitVector Spatial)
+def jet (σ : 𝓢(Spatial,Matrix ι ι ℂ)) {n : ℕ} (u : Fin n → UnitVector Spatial)
+    (x : Spatial) : Matrix ι ι ℂ :=
+  iteratedFDeriv ℝ n (σ : Spatial → Matrix ι ι ℂ) x (fun i => (u i).val)
 
-def jet (x : Spatial) : Mat := iteratedFDeriv ℝ n f x (fun i => (u i).val)
+variable (f : 𝓢(Spatial,Matrix ι ι ℂ)) {n : ℕ}
+  (u : Fin n → UnitVector Spatial) (v : UnitVector Spatial)
 
 theorem jet_cont : Continuous (jet f u) :=
   (ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => Spatial) Mat

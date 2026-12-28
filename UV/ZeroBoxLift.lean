@@ -19,6 +19,7 @@ variable {E : Type} {n : ℕ} [Fintype E] [DecidableEq E]
 def cell (d : ℝ) (x : G.Free R) : G.Free R :=
   (sample d ∘ x.1,sample d ∘ x.2)
 
+omit [Fintype E] [DecidableEq E] in
 theorem cell_meas (d : ℝ) : Measurable (cell G R d) :=
   (measurable_pi_lambda _ (fun i => (sample_meas d).comp
     ((measurable_pi_apply i).comp measurable_fst))).prodMk

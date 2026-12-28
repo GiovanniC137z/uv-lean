@@ -44,6 +44,7 @@ theorem cell_envelope (ψ : 𝓢(G.Transfers × (J → V),ℂ)) :
     linarith [norm_nonneg (sample d ∘ y),norm_sub_norm_le y (sample d ∘ y)]
   have hC : 0≤C := by unfold C;positivity
   refine (h x _).trans ?_
+  change C * (1 + ‖sample d ∘ y‖) ^ (-(N:ℝ)) ≤ C*5^N * (1+‖y‖)^(-(N:ℝ))
   rw [Real.rpow_neg (by positivity),Real.rpow_neg (by positivity),
     Real.rpow_natCast,Real.rpow_natCast,←div_eq_mul_inv,←div_eq_mul_inv,
     div_le_div_iff₀ (by positivity) (by positivity),mul_assoc,←mul_pow]

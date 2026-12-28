@@ -13,7 +13,7 @@ set_option maxHeartbeats 1200000
 
 local notation "V" => OSFourSpace
 
-open Real CTPhoton
+open Real CTPhoton UV.SectorPlane.CTPacketGraph
 
 def transverseRadius (q : V) :=
   √((orderedPhotonChart q).1^2+‖point q‖^2)
@@ -79,7 +79,8 @@ theorem soft_cont (e : CTPhoton) (s u : Bool) : Continuous (fun q => soft e s q 
   | true => exact continuous_const
   | false =>
     cases e with
-    | transverse => exact continuous_const.min
+    | transverse =>
+      exact continuous_const.min
         (Real.continuous_sqrt.comp ((ht.pow 2).add (hp.norm.pow 2)))
     | coulomb i j =>
       change Continuous (fun q => lowGain (if u then j else i) q)

@@ -98,7 +98,9 @@ theorem floor_sum (f : Spatial → ℂ) (hf : Integrable (fun x => f (floorAt d 
   rw [(index_volume hd).map_eq] at he hi
   rw [integral_countable' hi] at he
   simp only [Measure.real,Measure.smul_apply,Measure.count_singleton,smul_eq_mul,mul_one,
-    ENNReal.toReal_ofReal (show 0≤d^3 by positivity),tsum_const_smul] at he
+    ENNReal.toReal_ofReal (show 0≤d^3 by positivity)] at he
+  rw [Complex.real_smul]
+  simp only [Complex.real_smul,tsum_mul_left] at he
   exact he.symm
 
 end UV.BoxLimit
