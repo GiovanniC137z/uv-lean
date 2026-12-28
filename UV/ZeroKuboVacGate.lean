@@ -19,7 +19,8 @@ def strip (u v : ℝ) : Signal :=
 def gate (u v : ℝ) := if u≤v then strip u v else -strip v u
 
 theorem strip_sq (h : u≤v) : ‖strip u v‖^2=v-u := by
-  rw [← real_inner_self_eq_norm_sq,strip,L2.real_inner_indicatorConstLp_one_indicatorConstLp_one,
+  rw [← real_inner_self_eq_norm_sq,strip,L2.real_inner_indicatorConstLp_one_indicatorConstLp_one
+    measurableSet_Ioc measurableSet_Ioc measure_Ioc_lt_top.ne measure_Ioc_lt_top.ne,
     inter_self,Real.volume_real_Ioc,max_eq_left (sub_nonneg.mpr h)]
 
 theorem gate_sq : ‖gate u v‖^2=|v-u| := by
@@ -65,7 +66,9 @@ theorem gate_size_up {f : ℝ → ℝ} (hf : Continuous f) {M : ℝ}
   have hn (s) : |K s|=K s := abs_of_nonneg (indicator_nonneg (fun _ _ => zero_le_one) _)
   have he (t : ℝ) : (∫ s in (t+u)..(t+v),f s) = ∫ s,K s*f (t+s) := by
     rw [←intervalIntegral.integral_comp_add_left,intervalIntegral.integral_of_le h]
-    simp only [K,indicator_mul_left,one_mul,integral_indicator measurableSet_Ioc]
+    rw [←integral_indicator measurableSet_Ioc]
+    apply integral_congr_ae
+    exact ae_of_all _ fun s => by by_cases hs : s∈Ioc u v <;> simp [K,hs]
   have hm : Measurable (fun t => ∫ s in (t+u)..(t+v),f s) := by
     simp_rw [fun t => primitive_move (t+u) (t+v) hf]
     exact ((primitive_cont hf).comp (continuous_id.add continuous_const)).measurable.sub
@@ -82,6 +85,6 @@ theorem gate_size {f : ℝ → ℝ} (hf : Continuous f) {M : ℝ} (hi : Budget v
   · exact gate_size_up u v hf hi h
   have hz := (gate_size_up v u hf hi h).scale (-1)
   rw [neg_one_sq,one_mul,sub_sq_comm u v] at hz
-  exact hz.congr (fun t => by rw [neg_one_mul,intervalIntegral.integral_symm])
+  exact hz.congr (fun t => by rw [neg_one_mul,intervalIntegral.integral_symm,neg_neg])
 
 end UV.SlabPhoton.Vacuum

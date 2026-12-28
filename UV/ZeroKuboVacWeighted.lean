@@ -35,7 +35,7 @@ theorem weighted {k f : X → ℝ} (hk : Integrable k μ)
     rw [←integral_const_mul,←integral_const_mul,← integral_add (hk.abs.const_mul _) hf]
     apply integral_mono (hv.const_mul _) ((hk.abs.const_mul _).add hf)
     intro x
-    dsimp only
+    simp only [Pi.add_apply]
     by_cases h : 0≤k x
     · rw [abs_of_nonneg h]
       nlinarith [mul_nonneg h (sq_nonneg (t-f x))]

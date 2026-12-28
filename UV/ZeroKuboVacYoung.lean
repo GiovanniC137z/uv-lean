@@ -26,7 +26,7 @@ theorem young (hk : Integrable K) (hm : Measurable K) (hf : Measurable f)
     rw [integral_const_mul,integral_add_right_eq_self (fun s => f s^2)]
   have hw : Integrable (Function.uncurry W) (volume.prod volume) := by
     apply (integrable_prod_iff' (by unfold Function.uncurry W; fun_prop)).mpr
-    refine ⟨ae_of_all _ fun s => (hs.shift s).1.const_mul _,?_⟩
+    refine ⟨ae_of_all _ fun s => (hs.shift s).1.const_mul |K s|,?_⟩
     have hh (t s) : ‖W t s‖=W t s :=
       Real.norm_of_nonneg (mul_nonneg (abs_nonneg _) (sq_nonneg _))
     simp only [Function.uncurry_apply_pair,hh,h]

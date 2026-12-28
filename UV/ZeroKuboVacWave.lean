@@ -40,11 +40,9 @@ theorem harmonic_period (k : Mode) (n : ℤ × ℤ × ℤ) : harmonic R k (wind 
     rw [PiLp.inner_apply,Fin.sum_univ_three]
     simp [wind,repairTorusMomentum,p,orderedTorusMomentum,side,RCLike.inner_apply,m]
     field_simp
-    ring
   rw [harmonic,spatialWave,he,Complex.ofReal_mul,Complex.ofReal_intCast]
-  push_cast
-  rw [mul_comm]
-  exact Complex.exp_int_mul_two_pi_mul_I _
+  rw [Complex.ofReal_mul,Complex.ofReal_ofNat,mul_comm, mul_assoc]
+  exact Complex.exp_int_mul_two_pi_mul_I m
 
 theorem harmonic_shift (k : Mode) (x : Spatial) (n : ℤ × ℤ × ℤ) :
     harmonic R k (x+wind R n)=harmonic R k x := by

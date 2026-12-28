@@ -15,6 +15,8 @@ import UV.ContinueTwoBandFourierVertexCell
 import UV.ContinueOrderedCurrent
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Tactic.FinCases
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-! The carrier-time white noise has a complete orthonormal system with continuous representatives. This makes each projected Coulomb potential a genuine continuous input of the slab determinant. -/
 
@@ -57,7 +59,8 @@ local instance : SecondCountableTopology Signal :=
   Lp.SecondCountableTopology (p:=2) (E:=ℝ) (μ:=(volume:Measure ℝ))
 local instance : SeparableSpace regular := by
   change SeparableSpace {x : Signal // x∈regular}
-  infer_instance
+  exact @SecondCountableTopology.to_separableSpace _ _
+    (TopologicalSpace.Subtype.secondCountableTopology (regular:Set Signal))
 
 def seq (j : ℕ) : Signal := (denseSeq regular j).val
 theorem seq_dense : DenseRange seq := by
@@ -242,7 +245,7 @@ theorem weighted {k f : X → ℝ} (hk : Integrable k μ)
     rw [←integral_const_mul,←integral_const_mul,← integral_add (hk.abs.const_mul _) hf]
     apply integral_mono (hv.const_mul _) ((hk.abs.const_mul _).add hf)
     intro x
-    dsimp only
+    simp only [Pi.add_apply]
     by_cases h : 0≤k x
     · rw [abs_of_nonneg h]
       nlinarith [mul_nonneg h (sq_nonneg (t-f x))]
@@ -310,7 +313,7 @@ theorem young (hk : Integrable K) (hm : Measurable K) (hf : Measurable f)
     rw [integral_const_mul,integral_add_right_eq_self (fun s => f s^2)]
   have hw : Integrable (Function.uncurry W) (volume.prod volume) := by
     apply (integrable_prod_iff' (by unfold Function.uncurry W; fun_prop)).mpr
-    refine ⟨ae_of_all _ fun s => (hs.shift s).1.const_mul _,?_⟩
+    refine ⟨ae_of_all _ fun s => (hs.shift s).1.const_mul |K s|,?_⟩
     have hh (t s) : ‖W t s‖=W t s :=
       Real.norm_of_nonneg (mul_nonneg (abs_nonneg _) (sq_nonneg _))
     simp only [Function.uncurry_apply_pair,hh,h]
@@ -475,7 +478,8 @@ def strip (u v : ℝ) : Signal :=
 def gate (u v : ℝ) := if u≤v then strip u v else -strip v u
 
 theorem strip_sq (h : u≤v) : ‖strip u v‖^2=v-u := by
-  rw [← real_inner_self_eq_norm_sq,strip,L2.real_inner_indicatorConstLp_one_indicatorConstLp_one,
+  rw [← real_inner_self_eq_norm_sq,strip,L2.real_inner_indicatorConstLp_one_indicatorConstLp_one
+    measurableSet_Ioc measurableSet_Ioc measure_Ioc_lt_top.ne measure_Ioc_lt_top.ne,
     inter_self,Real.volume_real_Ioc,max_eq_left (sub_nonneg.mpr h)]
 
 theorem gate_sq : ‖gate u v‖^2=|v-u| := by
@@ -521,7 +525,9 @@ theorem gate_size_up {f : ℝ → ℝ} (hf : Continuous f) {M : ℝ}
   have hn (s) : |K s|=K s := abs_of_nonneg (indicator_nonneg (fun _ _ => zero_le_one) _)
   have he (t : ℝ) : (∫ s in (t+u)..(t+v),f s) = ∫ s,K s*f (t+s) := by
     rw [←intervalIntegral.integral_comp_add_left,intervalIntegral.integral_of_le h]
-    simp only [K,indicator_mul_left,one_mul,integral_indicator measurableSet_Ioc]
+    rw [←integral_indicator measurableSet_Ioc]
+    apply integral_congr_ae
+    exact ae_of_all _ fun s => by by_cases hs : s∈Ioc u v <;> simp [K,hs]
   have hm : Measurable (fun t => ∫ s in (t+u)..(t+v),f s) := by
     simp_rw [fun t => primitive_move (t+u) (t+v) hf]
     exact ((primitive_cont hf).comp (continuous_id.add continuous_const)).measurable.sub
@@ -538,7 +544,7 @@ theorem gate_size {f : ℝ → ℝ} (hf : Continuous f) {M : ℝ} (hi : Budget v
   · exact gate_size_up u v hf hi h
   have hz := (gate_size_up v u hf hi h).scale (-1)
   rw [neg_one_sq,one_mul,sub_sq_comm u v] at hz
-  exact hz.congr (fun t => by rw [neg_one_mul,intervalIntegral.integral_symm])
+  exact hz.congr (fun t => by rw [neg_one_mul,intervalIntegral.integral_symm,neg_neg])
 
 end UV.SlabPhoton.Vacuum
 
@@ -622,6 +628,85 @@ end UV.SlabPhoton.Vacuum
 
 end
 
+/-! Rectangular Gaussian projections. At each spatial mode and quadrature we keep a finite sum in the continuous orthonormal time basis with its exact white norm. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+abbrev Port := Bool × Option (Fin 3)
+abbrev Key := Mode × Port × Tone
+abbrev Board (s : Finset Mode) (n : Finset Tone) := s × Port × n
+abbrev Coords (s : Finset Mode) (n : Finset Tone) := Board s n → ℝ
+
+variable {s : Finset Mode} {n : Finset Tone} (Y : Coords s n)
+    (i : s) (j : Port)
+
+def signal (Y : Coords s n) (i : s) (j : Port) : Signal :=
+  ∑ h : n, Y (i,j,h) • clockBasis h
+
+def potential (Y : Coords s n) (i : s) (j : Port) (t : ℝ) :=
+  ∑ h : n, Y (i,j,h)*sound h t
+
+theorem tone_inner (h l : n) :
+    ⟪clockBasis h.val,clockBasis l.val⟫ = if h=l then 1 else 0 := by
+  classical
+  by_cases he : h=l
+  · subst l;rw [if_pos rfl,real_inner_self_eq_norm_sq,clockBasis.orthonormal.1]
+    norm_num
+  rw [if_neg he]
+  exact clockBasis.orthonormal.2 (fun (hh : h.val=l.val) => he (Subtype.ext hh))
+
+theorem white_norm :
+    ‖signal Y i j‖^2=∑ h : n,Y (i,j,h)^2 := by
+  classical
+  rw [← real_inner_self_eq_norm_sq,signal,sum_inner]
+  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,tone_inner]
+  simp [mul_ite,sq]
+
+theorem channel_cost :
+    (∑ d : s, ‖signal Y d j‖^2) ≤ ∑ l,Y l^2 := by
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_le_sum fun d _ => ?_
+  rw [Fintype.sum_prod_type,white_norm]
+  exact Finset.single_le_sum (f:=fun l : Port => ∑ h : n,Y (d,l,h)^2)
+    (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ j)
+
+theorem potential_cont : Continuous (potential Y i j) :=
+  continuous_finset_sum _ fun _ _ => continuous_const.mul (sound_cont _)
+
+theorem potential_ae : potential Y i j =ᵐ[volume] (signal Y i j) := by
+  classical
+  let y (h : n) := Y (i,j,h)
+  suffices ∀ t : Finset n,(fun u => ∑ h∈t, y h*sound h u) =ᵐ[volume]
+      ⇑(∑ h∈t,y h • clockBasis h) from this _
+  intro t
+  induction t using Finset.induction_on with
+  | empty => simpa using (Lp.coeFn_zero ℝ 2 volume).symm
+  | @insert h t ht ih =>
+    simp only [Finset.sum_insert ht]
+    filter_upwards [Lp.coeFn_add (y h • clockBasis h) (∑ l∈t,y l • clockBasis l),
+      Lp.coeFn_smul (y h) (clockBasis h),sound_ae h,ih] with t h₁ h₂ h₃ h₄
+    rw [h₁,Pi.add_apply,h₂,Pi.smul_apply,smul_eq_mul,h₃,h₄]
+
+theorem potential_budget : Budget volume (potential Y i j) (‖signal Y i j‖^2) := by
+  have he : (fun t => potential Y i j t^2) =ᵐ[volume] fun t => signal Y i j t^2 := by
+    filter_upwards [potential_ae Y i j] with t ht
+    rw [ht]
+  exact ⟨(signal_budget _).1.congr he.symm,(integral_congr_ae he).le.trans
+    (signal_budget _).2⟩
+
+end UV.SlabPhoton.Vacuum
+
+end
+
 /-! The physical reciprocal grid has exactly trivial character on every spatial period. Orthogonality follows by invariance under a change of origin. -/
 
 noncomputable section
@@ -661,11 +746,9 @@ theorem harmonic_period (k : Mode) (n : ℤ × ℤ × ℤ) : harmonic R k (wind 
     rw [PiLp.inner_apply,Fin.sum_univ_three]
     simp [wind,repairTorusMomentum,p,orderedTorusMomentum,side,RCLike.inner_apply,m]
     field_simp
-    ring
   rw [harmonic,spatialWave,he,Complex.ofReal_mul,Complex.ofReal_intCast]
-  push_cast
-  rw [mul_comm]
-  exact Complex.exp_int_mul_two_pi_mul_I _
+  rw [Complex.ofReal_mul,Complex.ofReal_ofNat,mul_comm, mul_assoc]
+  exact Complex.exp_int_mul_two_pi_mul_I m
 
 theorem harmonic_shift (k : Mode) (x : Spatial) (n : ℤ × ℤ × ℤ) :
     harmonic R k (x+wind R n)=harmonic R k x := by
@@ -713,6 +796,444 @@ theorem separate {j k : Mode} (h : j≠k) :
   rw [pair_phase]
   change Complex.exp (_*(⟪d,_⟫:ℂ))=_
   rw [he,mul_comm,Complex.exp_pi_mul_I]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Orthogonality of signed lattice characters with the physical cell measure. The two real quadratures are extracted only after the complex norm estimate. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {R : ℝ} (hr : 0<R)
+
+theorem box_int (R : ℝ) {E : Type} [NormedAddCommGroup E] {f : Spatial → E} (hf : Continuous f) :
+    Integrable f (box R) := by
+  have h : cube R ⊆ Metric.closedBall (0:Spatial) (side R+side R+side R) :=
+    fun _ hx => by simpa using twoBand_torus_cell_norm hx
+  exact (hf.integrableOn_compact (isCompact_closedBall _ _)).mono_set h
+
+include hr
+theorem pair_integral (j k : Mode) :
+    (∫ x,harmonic R j x * conj (harmonic R k x) ∂box R) =
+      if j=k then (vol R:ℂ) else 0 := by
+  by_cases h : j=k
+  · subst k
+    simp [Complex.mul_conj',harmonic_unit,integral_const,vol,Complex.real_smul]
+  rw [if_neg h]
+  let f x := harmonic R j x * conj (harmonic R k x)
+  have hf : Continuous f := (harmonic_cont ..).mul (harmonic_cont ..).star
+  have hp (x n) : f (x+wind R n)=f x := by simp only [f,harmonic_shift hr]
+  obtain ⟨y,hy⟩ := separate hr h
+  have he (x) : f (x+y)= -f x := by
+    simp only [f,harmonic_add,map_mul]
+    linear_combination (harmonic R j x * conj (harmonic R k x))*hy
+  have hh := shift_integral hr f hf hp y
+  simp_rw [he] at hh
+  rw [integral_neg] at hh
+  exact neg_eq_self.mp hh
+
+variable {I : Type} [Fintype I] (k : I → Mode) (hk : Function.Injective k)
+
+def fourierSum (R : ℝ) (k : I → Mode) (b : I → ℂ) (x : Spatial) :=
+  ∑ i,harmonic R (k i) x*b i
+
+omit hr in
+theorem fourier_cont (R : ℝ) (b : I → ℂ) : Continuous (fourierSum R k b) :=
+  continuous_finset_sum _ fun _ _ => (harmonic_cont ..).mul continuous_const
+
+omit hr in
+theorem fourier_sq (R : ℝ) (b : I → ℂ) (x : Spatial) :
+    ((‖fourierSum R k b x‖^2:ℝ):ℂ) =
+      ∑ i,∑ j,harmonic R (k i) x * conj (harmonic R (k j) x)*(b i*conj (b j)) := by
+  rw [Complex.ofReal_pow,←Complex.mul_conj',fourierSum,map_sum,Finset.sum_mul]
+  simp only [Finset.mul_sum,map_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intros
+  ring
+
+include hk
+theorem parseval (b : I → ℂ) :
+    (∫ x,‖fourierSum R k b x‖^2 ∂box R) = vol R * ∑ i,‖b i‖^2 := by
+  classical
+  let f (i j : I) (x : Spatial) :=
+    harmonic R (k i) x * conj (harmonic R (k j) x)*(b i*conj (b j))
+  have hi (i j) : Integrable (f i j) (box R) :=
+    box_int R (((harmonic_cont ..).mul (harmonic_cont ..).star).mul continuous_const)
+  have hj (i) : Integrable (fun x => ∑ j,f i j x) (box R) :=
+    integrable_finset_sum _ fun j _ => hi i j
+  apply Complex.ofReal_injective
+  rw [←integral_complex_ofReal,Complex.ofReal_mul,Complex.ofReal_sum,Finset.mul_sum]
+  simp_rw [fourier_sq]
+  rw [integral_finset_sum _ fun i _ => hj i]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [integral_finset_sum _ fun j _ => hi i j]
+  simp only [f,integral_mul_const,pair_integral hr,hk.eq_iff]
+  rw [Finset.sum_eq_single i]
+  · rw [if_pos rfl,Complex.mul_conj',Complex.ofReal_pow]
+  · intro j _ h
+    rw [if_neg (Ne.symm h),zero_mul]
+  · simp
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Spatial synthesis with both signed modes and a chosen real quadrature. Orthogonality is applied to the complex sum before taking the measured real component. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+def part (r : Bool) : ℂ →L[ℝ] ℝ := if r then Complex.reCLM else Complex.imCLM
+
+theorem part_le (r : Bool) (z : ℂ) : |part r z| ≤ ‖z‖ := by
+  cases r
+  · exact Complex.abs_im_le_norm z
+  exact Complex.abs_re_le_norm z
+
+variable {R : ℝ} {I : Type} [Fintype I] (k : I → Mode)
+    (r : Bool) (b : I → ℂ) (f : I → ℝ → ℝ)
+
+def coeff (b : I → ℂ) (f : I → ℝ → ℝ) (t : ℝ) (i : I) := b i*(f i t:ℂ)
+def synth (R : ℝ) (k : I → Mode) (r : Bool) (b : I → ℂ) (f : I → ℝ → ℝ)
+    (z : TwoBandPoint) :=
+  unitMass R * part r (fourierSum R k (coeff b f z.1) z.2)
+
+theorem synth_sum (R : ℝ) (z : TwoBandPoint) :
+    synth R k r b f z =
+      unitMass R * ∑ i,f i z.1 * part r (harmonic R (k i) z.2*b i) := by
+  simp only [synth,fourierSum,map_sum,coeff,←mul_assoc]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [mul_comm,←Complex.real_smul,map_smul,smul_eq_mul]
+
+def density (R : ℝ) (k : I → Mode) (b : I → ℂ) (f : I → ℝ → ℝ) (z : TwoBandPoint) :=
+  unitMass R^2 * ‖fourierSum R k (coeff b f z.1) z.2‖^2
+
+theorem below_density (R : ℝ) (z : TwoBandPoint) :
+    ‖synth R k r b f z ^2‖ ≤ density R k b f z := by
+  rw [Real.norm_of_nonneg (sq_nonneg _),synth,mul_pow,density]
+  apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
+  rw [←sq_abs]
+  exact pow_le_pow_left₀ (abs_nonneg _) (part_le ..) _
+
+variable (hr : 0<R) (hk : Function.Injective k)
+include hr hk
+theorem integrated_density (t : ℝ) :
+    (∫ x,density R k b f (t,x) ∂box R)=∑ i,‖b i‖^2*f i t^2 := by
+  simp only [density,integral_const_mul,parseval hr k hk,←mul_assoc,normalize hr,one_mul,
+    coeff,norm_mul,Complex.norm_real,Real.norm_eq_abs,mul_pow,sq_abs]
+
+omit hr hk in
+theorem continuous_fourier (R : ℝ) (hf : ∀ i, Continuous (f i)) :
+    Continuous (fun z : TwoBandPoint => fourierSum R k (coeff b f z.1) z.2) := by
+  unfold fourierSum coeff
+  have hp (i) := harmonic_cont R (k i)
+  fun_prop
+
+theorem synth_budget (hf : ∀ i,Continuous (f i)) {B : I → ℝ}
+    (hb : ∀ i,Budget volume (f i) (B i)) :
+    Budget (full R) (synth R k r b f) (∑ i,‖b i‖^2*B i) := by
+  have hc := continuous_fourier k b f R hf
+  have hd : Continuous (density R k b f) := continuous_const.mul (hc.norm.pow 2)
+  have hp (i) : Integrable (fun t => ‖b i‖^2*f i t^2) :=
+    (hb i).1.const_mul _
+  have hi : Integrable (density R k b f) (full R) := by
+    apply (integrable_prod_iff hd.aestronglyMeasurable).mpr
+    refine ⟨ae_of_all _ fun t => box_int R
+      (hd.comp (continuous_const.prodMk continuous_id)),?_⟩
+    have hn (z) : ‖density R k b f z‖=density R k b f z :=
+      Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+    simp_rw [hn,integrated_density k b f hr hk]
+    exact integrable_finset_sum _ fun i _ => hp i
+  have hh : Continuous (synth R k r b f) :=
+    continuous_const.mul ((part r).continuous.comp hc)
+  have hl := hi.mono' (hh.pow 2).aestronglyMeasurable
+    (ae_of_all _ (below_density k r b f R))
+  refine ⟨hl, (integral_mono hl hi (fun z => (le_abs_self _).trans
+    (below_density k r b f R z))).trans ?_⟩
+  rw [full,integral_prod _ hi]
+  simp_rw [integrated_density k b f hr hk]
+  rw [integral_finset_sum _ fun i _ => hp i]
+  exact Finset.sum_le_sum fun i _ => by
+    rw [integral_const_mul]
+    exact mul_le_mul_of_nonneg_left (hb i).2 (sq_nonneg _)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Squared bounds for a finite collection of channels or legs. The only combinatorial losses in this estimate are polynomial. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+variable {X I : Type} [MeasurableSpace X] {μ : Measure X} [Fintype I]
+    {F : I → X → ℝ} {B : ℝ}
+
+theorem sum_square (f : I → ℝ) :
+    (∑ i,f i)^2 ≤ (Fintype.card I:ℝ) * ∑ i,f i^2 := by
+  simpa using Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset I) (fun _ => (1:ℝ)) f
+
+theorem budget_total (hm : ∀ i,Measurable (F i)) (hb : ∀ i,Budget μ (F i) B) :
+    Budget μ (fun x => ∑ i,F i x) ((Fintype.card I:ℝ)^2 * B) := by
+  let n : ℝ := Fintype.card I
+  have hn : 0≤n := by unfold n;positivity
+  have hi : Integrable (fun x => ∑ i,F i x^2) μ :=
+    integrable_finset_sum _ fun i _ => (hb i).1
+  have he (x) : ‖(∑ i,F i x)^2‖ ≤ n * ∑ i,F i x^2 :=
+    (Real.norm_of_nonneg (sq_nonneg _)).le.trans (sum_square (fun i => F i x))
+  have hs := (hi.const_mul n).mono'
+    ((Finset.measurable_sum _ fun i _ => hm i).pow_const 2).aestronglyMeasurable (ae_of_all _ he)
+  refine ⟨hs,(integral_mono hs (hi.const_mul _) (fun x => (le_abs_self _).trans (he x))).trans ?_⟩
+  rw [integral_const_mul,integral_finset_sum _ (fun i _ => (hb i).1),sq,mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ hn
+  exact (Finset.sum_le_sum (fun i _ => (hb i).2)).trans_eq (by simp)
+
+theorem Budget.sub {f g : X → ℝ} {a b : ℝ} (h : Budget μ f a) (k : Budget μ g b)
+    (hf : Measurable f) (hg : Measurable g) :
+    Budget μ (fun x => f x-g x) (2*(a+b)) := by
+  simpa only [neg_one_mul,←sub_eq_add_neg,neg_one_sq,one_mul] using
+    h.add (k.scale (-1)) hf (measurable_const.mul hg)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The three physical unit axes are projected perpendicular to each nonzero lattice momentum. The scalar channel is independent and has the zero-mean Gauss multiplier. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+open Submodule
+open scoped NNReal
+
+def axis (l : Fin 3) : UnitVector Spatial :=
+  ⟨EuclideanSpace.single l 1,by simp⟩
+def projection (R : ℝ) (k : Mode) : Spatial →L[ℝ] Spatial :=
+  (ℝ ∙ p R k)ᗮ.starProjection
+def polarization (R : ℝ) (k : Mode) (l : Fin 3) := projection R k (axis l).val
+def beam (R a : ℝ) (k : Mode) (l : Fin 3) : Spatial →L[ℝ] ℝ :=
+  gain R a k • innerSL ℝ (polarization R k l)
+
+theorem projected (R : ℝ) (k : Mode) (l : Fin 3) :
+    ⟪p R k,polarization R k l⟫=0 :=
+  Submodule.mem_orthogonal_singleton_iff_inner_right.mp
+    (Submodule.starProjection_apply_mem _ _)
+
+theorem polarization_norm (R : ℝ) (k : Mode) (l : Fin 3) :
+    ‖polarization R k l‖ ≤ 1 :=
+  ((projection R k).le_opNorm (axis l).val).trans (by
+    rw [(axis l).property,mul_one]
+    exact (ℝ ∙ p R k)ᗮ.starProjection_norm_le)
+
+theorem beam_le {a : ℝ} (ha : 0<a) (R : ℝ) (k : Mode) (l : Fin 3) (z : Spatial) :
+    |beam R a k l z| ≤ ‖z‖ := by
+  simp only [beam,ContinuousLinearMap.smul_apply,innerSL_apply,smul_eq_mul,abs_mul]
+  rw [abs_of_pos (show 0<gain R a k from exp_pos _)]
+  exact (mul_le_of_le_one_left (abs_nonneg _) (gain_le ha k)).trans
+    ((abs_real_inner_le_norm ..).trans (mul_le_of_le_one_left (norm_nonneg _) (polarization_norm ..)))
+
+abbrev Ray := Bool × Fin 3
+def ray (d : Ray) : Port := (d.1,some d.2)
+def scalar (r : Bool) : Port := (r,none)
+
+variable {s : Finset Mode} {n : Finset Tone} {R : ℝ}
+    (hr : 0<R) (a : ℝ) (Y : Coords s n)
+
+def scalarLine (R a : ℝ) (Y : Coords s n) (r : Bool) (y : TwoBandPoint) :=
+  unitMass R * ∑ i : s,potential Y i (scalar r) y.1 *
+    part r (harmonic R i y.2*(gain R a i /freq R i:ℝ))
+
+def vectorLine (hr : 0<R) (a : ℝ) (Y : Coords s n) (d : Ray) (y : TwoBandPoint) :
+    Spatial →L[ℝ] ℝ :=
+  unitMass R • ∑ i : s,
+    (response (freq_pos hr i) (signal Y i (ray d)) y.1 *
+      part d.1 (harmonic R i y.2)) • beam R a i d.2
+
+def φ (R a : ℝ) (Y : Coords s n) (y : TwoBandPoint) := ∑ r,scalarLine R a Y r y
+def A (hr : 0<R) (a : ℝ) (Y : Coords s n) (y : TwoBandPoint) := ∑ d,vectorLine hr a Y d y
+
+theorem scalar_cont (R : ℝ) (r : Bool) : Continuous (scalarLine R a Y r) := by
+  unfold scalarLine
+  have hp (i) := potential_cont Y i (scalar r)
+  have ht (i) := harmonic_cont R i
+  fun_prop
+
+theorem vector_cont (d : Ray) : Continuous (vectorLine hr a Y d) := by
+  unfold vectorLine
+  have hp (i) := response_cont (freq_pos hr (i:s)) (signal Y i (ray d))
+  have ht (i) := harmonic_cont R i
+  fun_prop
+
+theorem φ_cont (R : ℝ) : Continuous (φ R a Y) :=
+  continuous_finset_sum _ fun r _ => scalar_cont a Y R r
+theorem A_cont : Continuous (A hr a Y) :=
+  continuous_finset_sum _ fun d _ => vector_cont hr a Y d
+
+theorem A_period (t : ℝ) (m : ℤ × ℤ × ℤ) (x : Spatial) :
+    A hr a Y (t,x+wind R m)=A hr a Y (t,x) := by
+  simp only [A,vectorLine,harmonic_shift hr]
+
+include hr in
+theorem φ_period (t : ℝ) (m : ℤ × ℤ × ℤ) (x : Spatial) :
+    φ R a Y (t,x+wind R m)=φ R a Y (t,x) := by
+  simp only [φ,scalarLine,harmonic_shift hr]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! In the projected field every slot is priced in the same whitened free norm. Spatial differences cancel the Gauss singularity even in the instantaneous channel. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {s : Finset Mode} {n : Finset Tone} {R a : ℝ}
+    (hr : 0<R) (ha : 0<a) (Y : Coords s n)
+def total (Y : Coords s n) := ∑ l,Y l^2
+theorem total_nn : 0≤total Y := Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+include hr in
+theorem channel (j : Port) (b : s → ℂ) (f : s → ℝ → ℝ) (d : s → ℝ) (M : ℝ)
+    (hf : ∀ i,Continuous (f i))
+    (hb : ∀ i,Budget volume (f i) ((d i)^2*‖signal Y i j‖^2))
+    (hd : ∀ i,‖b i‖*|d i| ≤ M) :
+    Budget (full R) (synth R (fun i : s => i.val) j.1 b f) (M^2*total Y) := by
+  have hc := synth_budget (fun i : s => i.val) j.1 b f hr Subtype.val_injective hf hb
+  apply hc.weaken
+  apply le_trans _ (mul_le_mul_of_nonneg_left (channel_cost Y j) (sq_nonneg M))
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [←mul_assoc,←sq_abs (d i),←mul_pow]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) (hd i) _) (sq_nonneg _)
+
+def vertical (B : TwoBandPoint → ℝ) (u v : ℝ) (y : Spatial) (z : TwoBandPoint) :=
+  ∫ t in z.1+u..z.1+v,B (t,z.2+y)
+
+theorem vertical_cont {B : TwoBandPoint → ℝ} (hB : Continuous B) (u v : ℝ)
+    (y : Spatial) : Continuous (vertical B u v y) := by
+  have he (z : TwoBandPoint) : vertical B u v y z =
+      (∫ t in u..v,B (z.1+t,z.2+y)) :=
+    (intervalIntegral.integral_comp_add_left (fun t => B (t,z.2+y)) z.1).symm
+  rw [funext he]
+  apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+  dsimp [Function.uncurry]
+  fun_prop
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Each vertical leg loses its spatially constant part at its own actual times. The interval norm and a single spatial difference pay for the entire Gauss multiplier. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {s : Finset Mode} {n : Finset Tone} {R a : ℝ}
+    (hr : 0<R) (ha : 0<a) (Y : Coords s n)
+    (u v : ℝ) (y : Spatial) (r : Bool)
+def impulse (Y : Coords s n) (r : Bool) (u v : ℝ) (i : s) (t : ℝ) :=
+  ∫ w in (t+u)..(t+v),potential Y i (scalar r) w
+
+theorem impulse_cont (i : s) : Continuous (impulse Y r u v i) := by
+  have hh := potential_cont Y i (scalar r)
+  unfold impulse
+  simp_rw [fun t => primitive_move (t+u) (t+v) hh]
+  exact ((primitive_cont hh).comp (continuous_id.add continuous_const)).sub
+    ((primitive_cont hh).comp (continuous_id.add continuous_const))
+
+def coulomb (R a : ℝ) (y : Spatial) (k : Mode) :=
+  (harmonic R k y-harmonic R k 0)*(gain R a k/freq R k:ℝ)
+
+theorem integrate_scalar (R a : ℝ) (z : TwoBandPoint) :
+    vertical (scalarLine R a Y r) u v y z =
+      unitMass R * ∑ i : s,impulse Y r u v i z.1 *
+        part r (harmonic R i (z.2+y)*(gain R a i/freq R i:ℝ)) := by
+  simp only [vertical,scalarLine,intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_finset_sum]
+  · simp only [impulse,intervalIntegral.integral_mul_const]
+  intro i _
+  exact ((potential_cont Y i (scalar r)).mul continuous_const).intervalIntegrable ..
+
+theorem spatial_subtraction (R a : ℝ) (z : TwoBandPoint) :
+    synth R (fun i : s => i.val) r (fun i => coulomb R a y i) (impulse Y r u v) z =
+      vertical (scalarLine R a Y r) u v y z - vertical (scalarLine R a Y r) u v 0 z := by
+  rw [synth_sum,integrate_scalar,integrate_scalar,←mul_sub,←Finset.sum_sub_distrib]
+  apply congrArg (unitMass R * ·)
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [coulomb,←mul_assoc,mul_sub,sub_mul,map_sub,harmonic_add]
+
+include hr ha
+theorem coulomb_le (k : Mode) : ‖coulomb R a y k‖ ≤ ‖y‖ := by
+  have hk := freq_pos hr k
+  have hv := harmonic_lip R k y 0
+  rw [sub_zero] at hv
+  rw [coulomb,norm_mul,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_pos (div_pos (exp_pos _) hk)]
+  apply le_trans (mul_le_mul hv (div_le_div_of_nonneg_right (gain_le ha k) hk.le)
+    (div_pos (show 0<gain R a k from exp_pos _) hk).le (by positivity))
+  exact le_of_eq (by field_simp)
+
+theorem vertical_mode :
+    Budget (full R) (fun z => vertical (scalarLine R a Y r) u v y z -
+      vertical (scalarLine R a Y r) u v 0 z)
+      ((‖y‖*|v-u|)^2*total Y) := by
+  refine (channel hr Y (scalar r) (fun i => coulomb R a y i) (impulse Y r u v)
+    (fun _ => v-u) (‖y‖*|v-u|) (impulse_cont Y u v r)
+    (fun i => gate_size u v (potential_cont ..) (potential_budget Y i (scalar r)))
+    (fun i => mul_le_mul_of_nonneg_right (coulomb_le hr ha y i) (abs_nonneg _))).congr ?_
+  exact spatial_subtraction Y u v y r R a
 
 end UV.SlabPhoton.Vacuum
 

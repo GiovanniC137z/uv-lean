@@ -45,7 +45,8 @@ local instance : SecondCountableTopology Signal :=
   Lp.SecondCountableTopology (p:=2) (E:=ℝ) (μ:=(volume:Measure ℝ))
 local instance : SeparableSpace regular := by
   change SeparableSpace {x : Signal // x∈regular}
-  infer_instance
+  exact @SecondCountableTopology.to_separableSpace _ _
+    (TopologicalSpace.Subtype.secondCountableTopology (regular:Set Signal))
 
 def seq (j : ℕ) : Signal := (denseSeq regular j).val
 theorem seq_dense : DenseRange seq := by
