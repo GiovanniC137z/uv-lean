@@ -3009,3 +3009,8 @@ import UV.ZeroCollarFamily
 import UV.ZeroCollarSimple
 import UV.ZeroCollarComparison
 import UV.ZeroCollarTheta
+import UV.ZeroCollarRescale
+import UV.ZeroCollarAsymptotic
+import UV.ZeroCollarPeriodic
+import UV.ZeroCollarHolonomy
+import UV.ZeroCollarRectangle

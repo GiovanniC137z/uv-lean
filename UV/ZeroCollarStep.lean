@@ -54,7 +54,7 @@ theorem pair_bound (h : Control F) (ha : 0≤a) (hb : a≤1) (hj : 1≤j) :
   have h₄ : F (j^2)-F ((j+1)^2)=((j+1)^2-j^2)*slope F j := by
     rw [show (j+1)^2-j^2=2*j+1 by ring,slope_id F hj₀,gap]
   obtain ⟨hr,hR⟩ := Bend.right_step h.bend (sq_nonneg _) h₁ h₂ h₃ h₄
-    (y:=(j+a)^2) (by gcongr <;> linarith) (by gcongr)
+    (y:=(j+a)^2) (by gcongr; linarith) (by gcongr)
   obtain ⟨hl,hL⟩ := Bend.left_step h.bend (sq_nonneg _) h₁ h₂ h₃ h₄
     (y:=(j-a)^2) (by gcongr) (by gcongr <;> linarith)
   rw [←slope_id F hj',←slope_id F hj₀,paired,abs_le]

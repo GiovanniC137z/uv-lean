@@ -27,6 +27,7 @@ theorem model_meas (x t : ℝ) : Measurable (model x t) := by
 theorem model_int (hx : 0≤x) (ht : 0≤t) : IntervalIntegrable (model x t) volume 0 1 :=
   (intervalIntegrable_const (c:=(1:ℝ))).mono_fun' (model_meas _ _).aestronglyMeasurable
     (.of_forall fun r => by
+      change ‖model x t r‖≤1
       rw [Real.norm_of_nonneg (model_range hx ht r).1]
       exact (model_range hx ht r).2)
 
