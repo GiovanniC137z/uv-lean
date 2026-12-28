@@ -23,11 +23,13 @@ variable (ψ : 𝓢(G.Transfers × (J → V),ℂ))
 
 def readFlow (z : G.PacketSpace R J) := R.flow (G.injection z.2.1) z.2.2
 
+omit [Fintype J] in
 theorem readFlow_cont : Continuous (readFlow G R (J:=J)) :=
   continuous_pi fun i => (flow_cont R i).comp
     (((injection_cont G).comp (continuous_fst.comp continuous_snd)).prodMk
       (continuous_snd.comp continuous_snd))
 
+omit [Fintype J] in
 theorem readFlow_grid (d : ℝ) (z : Indices G R J) (i : E) :
     Grid d (point (readFlow G R (emitPacket G R d z) i)) := by
   refine flow_grid G R (b:=G.injection (emit d ∘ z.2.1)) (z:=emit d ∘ z.2.2)

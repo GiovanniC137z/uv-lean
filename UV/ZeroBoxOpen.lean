@@ -25,16 +25,23 @@ variable {E : Type} (q : Z → E → V)
 def Regular {D : Type*} [NormedAddCommGroup D] [MeasurableSpace D] (f : Z → D) :=
   CTBound f ∧ ∀ z,(∀ i,point (q z i)≠0) → ContinuousAt f z
 
+set_option maxHeartbeats 4800000 in
 theorem open_carrier (H : RootedHopping ι) {m : ℝ} (hm : 0<m)
     {r : Z → ℝ} (hr : Measurable r) (hI : ∀ z,|r z|≤1) (hrc : Continuous r)
     (w : RootCarrierRoute Z) (hw : Continuous w.shift)
     {x : Z → RootMomentum} (hx : Measurable x) (hc : Continuous x) :
     Regular q (fun z => w.value H m (r z) z (x z)) := by
   obtain ⟨A,hA,ha⟩ := w.uniform H hm
-  refine ⟨⟨(w.measurable H hm hr).comp (measurable_id.prodMk hx),A*m⁻¹,fun z =>
-    (ha _ (hI z) z (x z)).trans (mul_le_mul_of_nonneg_left
-      (twoBand_resolvent_bound hm 0 _).2 hA)⟩,fun _ _ => ?_⟩
-  exact ((H.jet_continuous hm w.directions).comp (hrc.prodMk (hc.add hw))).continuousAt
+  constructor
+  · refine ⟨?_,A*m⁻¹,?_⟩
+    · exact (w.measurable H hm hr).comp (measurable_id.prodMk hx)
+    · intro z
+      exact (ha (r z) (hI z) z (x z)).trans (mul_le_mul_of_nonneg_left
+        (twoBand_resolvent_bound hm 0 ((x z).1+(w.shift z).1)).2 hA)
+  intro z _
+  unfold RootCarrierRoute.value
+  have ht : Continuous (fun z => (r z,x z+w.shift z)) := hrc.prodMk (hc.add hw)
+  exact ((H.jet_continuous hm w.directions).comp ht).continuousAt
 
 theorem open_hop [FirstCountableTopology Z] (H : RootedHopping ι)
     (w : RootWilsonRoute Z) (hb : Continuous w.base) (hw : ∀ i,Continuous (w.photon i))

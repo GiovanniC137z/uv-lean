@@ -54,6 +54,6 @@ theorem loop_derivative {F : CTField Q ℂ} (h : CTCombination (ctLoop H m r) F)
     exact ⟨_,hg.add hk,fun s x t => (hu s x t).add (hv s x t)⟩
   | scale u hu K hK _ ih =>
     obtain ⟨g,hg,hh⟩ := ih
-    exact ⟨_,hg.scale u hu K hK,fun s x t => (hh s x t).const_smul _⟩
+    exact ⟨_,hg.scale u hu K hK,fun s x t => (hh s x t).const_smul (u s)⟩
 
 end UV.BoxLimit
