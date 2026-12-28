@@ -42,7 +42,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:uv-normal-word](../paper/current/UV.tex#L6612) | verified |
 | [cor:rough-curvature-uv](../paper/current/UV.tex#L6750) | disproved |
 | [prop:quartic-holonomy-uv](../paper/current/UV.tex#L6961) | verified |
-| [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | verified |
+| [prop:horizontal-magnetic-word-uv](../paper/current/UV.tex#L7078) | partial |
 | [cor:g5R-fluctuating-induced](../paper/current/UV.tex#L7319) | verified |
 | [prop:g5F-contacts](../paper/current/UV.tex#L7578) | verified |
 | [thm:s6-heatlink-uv](../paper/current/UV.tex#L7857) | verified |
@@ -171,7 +171,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:covhop-photon-uv](../paper/current/UV.tex#L27217) | verified |
 | [prop:upgrade-charged-poles-uv](../paper/current/UV.tex#L27328) | verified |
 | [prop:ward-normal-graphs-uv](../paper/current/UV.tex#L27596) | partial |
-| [prop:parity-optical-log-uv](../paper/current/UV.tex#L28355) | verified |
+| [prop:parity-optical-log-uv](../paper/current/UV.tex#L28355) | partial |
 | [prop:nativefull-sewn-flags-uv](../paper/current/UV.tex#L42220) | verified |
 | [prop:monomial-prefix-uv](../paper/current/UV.tex#L42390) | verified |
 | [prop:monomial-ergodic-sewing-uv](../paper/current/UV.tex#L42530) | verified |
@@ -184,7 +184,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:ct-uv-gauged-graphs](../paper/current/UV.tex#L43440) | verified |
 | [prop:ct-uv-rooted-soft](../paper/current/UV.tex#L43599) | verified |
 | [thm:seam-uv-open](../paper/current/UV.tex#L43765) | verified |
-| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | verified |
+| [cor:seam-uv-open-boxlimit](../paper/current/UV.tex#L43906) | partial |
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
 | [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | partial |
