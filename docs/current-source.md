@@ -170,7 +170,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:nativefull-alllegs-uv](../paper/current/UV.tex#L27043) | verified |
 | [prop:covhop-photon-uv](../paper/current/UV.tex#L27217) | verified |
 | [prop:upgrade-charged-poles-uv](../paper/current/UV.tex#L27328) | verified |
-| [prop:ward-normal-graphs-uv](../paper/current/UV.tex#L27596) | partial |
+| [prop:ward-normal-graphs-uv](../paper/current/UV.tex#L27596) | verified |
 | [prop:parity-optical-log-uv](../paper/current/UV.tex#L28355) | verified |
 | [prop:nativefull-sewn-flags-uv](../paper/current/UV.tex#L42220) | verified |
 | [prop:monomial-prefix-uv](../paper/current/UV.tex#L42390) | verified |

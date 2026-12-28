@@ -4169,12 +4169,20 @@
       "scope": "On the tested matrix space the two opposite mass inverses combine to the numerator m−D against the squared denominator. The proof assumes only the required inverse identities and nonzero shifted mass."
     },
     "unnumbered-611": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.wilson_line_gauge_shift",
-        "UV.wilson_link_gauge_covariant"
+        "UV.wilson_link_gauge_covariant",
+        "UV.PairPlane.Diagonal.mixed_heat",
+        "UV.PairPlane.Diagonal.heat_row",
+        "UV.PairPlane.Diagonal.marked_action",
+        "UV.PairPlane.Diagonal.source_phase",
+        "UV.PairPlane.Diagonal.subtract_one",
+        "UV.PairPlane.Diagonal.gauge_at_root",
+        "UV.PairPlane.Diagonal.diagonal_replacement",
+        "UV.PairPlane.Diagonal.all_balances"
       ],
-      "scope": "A smooth gradient shift contributes inverse endpoint phases to the Wilson link. Linear gauge functions generate constant shifts. Implementing the cancellation in the multilinear diagonal spin heat kernel at fixed time remains open."
+      "scope": "At each positive proper time, every labelled plane variation of the complete diagonal heat operator admits the indicated subtraction at any root. Resolvent translation cancels the constant part in the charged integral, while the original plane character and the original momentum balance are preserved."
     },
     "unnumbered-612": {
       "status": "verified",
