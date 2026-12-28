@@ -43,6 +43,7 @@ import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Normed.Group.Tannery
 import UV.ContinueTwoBandSlabPositive
+import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 /-! The carrier-time white noise has a complete orthonormal system with continuous representatives. This makes each projected Coulomb potential a genuine continuous input of the slab determinant. -/
 
@@ -4578,14 +4579,16 @@ theorem variation (k : ℕ) :
   have hi (x) : Integrable (f x) (words L R k) :=
     real_int hs hg hR L q (read_meas (fields hr a x) k)
   have h := marked hs hg hR L (physical_control hr ha Y) (2*k+1)
+  have h₁ : Integrable (fun P => f (X+Y) P+f (X-Y) P) (words L R k) := (hi _).add (hi _)
+  have h₂ : Integrable (fun P => 2*f X P) (words L R k) := (hi X).const_mul 2
   unfold contribution
   change ‖(∫ P,f (X+Y) P ∂words L R k)/_ + (∫ P,f (X-Y) P ∂words L R k)/_ -
     2*((∫ P,f X P ∂words L R k)/_)‖≤_
   rw [←mul_div_assoc,←add_div,←sub_div,←integral_add (hi _) (hi _),←integral_const_mul,
-    ←integral_sub ((hi _).add (hi _)) ((hi X).const_mul 2)]
+    ←integral_sub h₁ h₂]
   apply (divide_down ..).trans
   apply (norm_integral_le_integral_norm _).trans
-  apply (integral_mono (((hi _).add (hi _)).sub ((hi X).const_mul 2)).norm
+  apply (integral_mono (h₁.sub h₂).norm
     (h.1.const_mul (q^2)) (entry_bound hr q X Y m σ g a k)).trans
   rw [integral_const_mul,mul_assoc (q^2) (52192*total Y)]
   exact mul_le_mul_of_nonneg_left h.2 (sq_nonneg _)
@@ -4995,7 +4998,8 @@ theorem gap_limit :
   apply integral_congr_ae
   apply ae_of_all
   intro P
-  rw [realPart,realPart,←mul_sub,Real.norm_eq_abs,abs_mul]
+  change ‖realPart m σ g R q u P-realPart m σ g R q v P‖=discrepancy hr ha m σ g q k n P x
+  simp only [realPart,←mul_sub,Real.norm_eq_abs,abs_mul]
   rfl
 
 end UV.SlabPhoton.Vacuum
@@ -5105,134 +5109,6 @@ theorem weight_limit_ae :
     (g:=view (actual hr ha) m σ g R L q)
     (fun i => ((hi (u i)).sub (view_int (exact_meas hr ha) hs hg hR L q)).abs) hv
   exact h.mono fun _ hx => hx.rexp
-
-end UV.SlabPhoton.Vacuum
-
-end
-
-/-! Recombine all directed link phases for the actual two-band polygon. Only the charge multiplies the integrated background. The ordered onsite sign stays in the real amplitude. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology
-namespace UV.SlabPhoton.Vacuum
-
-set_option maxHeartbeats 1500000
-
-open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
-open scoped RealInnerProductSpace ComplexConjugate ENNReal
-
-
-variable {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R) (L q : ℝ)
-  (B : Background R) {k : ℕ}
-def wave (m σ g R q : ℝ) (B : Background R) (P : Path k) : ℂ :=
-  signed m σ g R P * Complex.exp (((q*charge B P:ℝ):ℂ)*Complex.I)
-
-theorem wave_meas (m σ g : ℝ) :
-    Measurable (wave (k:=k) m σ g R q B) :=
-  (signed_meas m σ g R _).complex_ofReal.mul
-    ((((measurable_const.mul (charge_meas B _)).complex_ofReal).mul measurable_const).cexp)
-
-theorem wave_norm (m σ g : ℝ) (P : Path k) :
-    ‖wave m σ g R q B P‖=|signed m σ g R P| := by
-  rw [wave,norm_mul,Complex.norm_exp_ofReal_mul_I,mul_one,Complex.norm_real,Real.norm_eq_abs]
-
-theorem wave_re (m σ g : ℝ) (P : Path k) :
-    (wave m σ g R q B P).re=realPart m σ g R q (read R B k) P := by
-  rw [wave,Complex.exp_mul_I,←Complex.ofReal_cos,←Complex.ofReal_sin]
-  simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,
-    Complex.I_re,zero_mul,mul_zero,sub_zero,add_zero,realPart,read]
-
-def liftIndex (n : ℕ) := Equiv.arrowCongr (Equiv.refl (Fin n)) winding
-
-theorem wave_identity (m σ g : ℝ) (w : Fin (2*k+2) → Wind) (v : Walk (2*k+2)) :
-    wave m σ g R q B (w,v) = twoBandPhysicalPolygon k B.field B.scalarPart
-      m q g σ (side R) (side R) (side R) (liftIndex _ w) v := by
-  rw [twoBandPhysicalPolygon,Finset.prod_mul_distrib,←Complex.exp_sum]
-  simp only [wave,
-    signed,sign,stepsOf,cycle_step,Complex.ofReal_prod,charge,line,link,
-    Complex.ofReal_mul,Complex.ofReal_sum,←Finset.mul_sum]
-  congr 2
-  have hi (i : Fin (2*k+2)) : liftIndex _ w i = winding (w i) := rfl
-  simp only [hi]
-  ring
-
-include hs hg hR
-theorem wave_int (k : ℕ) :
-    Integrable (wave (k:=k) m σ g R q B) (words L R k) :=
-  (absolute hs hg hR L (2*k+1)).1.mono' (wave_meas q B m σ g).aestronglyMeasurable
-    (ae_of_all _ fun P => (wave_norm q B m σ g P).le)
-
-theorem wave_cycle (k : ℕ) :
-    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
-    let hp := side_pos (zero_lt_one.trans_le hR)
-    (∫ P,wave m σ g R q B P ∂words L R k) =
-      twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k := by
-  intro hm hp
-  have h := (twoBand_slab_periodic_physical_paths L B.cf B.cs hm q g hs hp hp hp B.pf k).2
-  have hi := wave_int hs hg hR L q B k
-  unfold words polygons at hi ⊢
-  rw [integral_prod _ hi,integral_countable' hi.integral_prod_left]
-  simp only [count_real_singleton,one_smul,wave_identity]
-  exact ((liftIndex _).tsum_eq _).trans h.tsum_eq
-
-end UV.SlabPhoton.Vacuum
-
-end
-
-/-! The real logarithm used below gives exactly the ordinary relative vacuum determinant. In particular the closed-path series does not introduce an auxiliary model with a different photon law. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology
-namespace UV.SlabPhoton.Vacuum
-
-set_option maxHeartbeats 1500000
-
-open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
-open scoped RealInnerProductSpace ComplexConjugate ENNReal
-
-
-variable {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R) (L q : ℝ)
-  (B : Background R)
-
-include hs hg hR
-theorem closed_value (k : ℕ) :
-    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
-    let hp := side_pos (zero_lt_one.trans_le hR)
-    (contribution m σ g R L q (read R B k) : ℂ) =
-      twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k / (k+1) := by
-  intro hm hp
-  let z := twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k
-  have he : z = conj z := twoBand_slab_closed_cycle_real L B.cf B.cs hm q g hs hp hp hp
-    (fun t u x => B.pf t x u) k
-  have h0 : z.im=0 := by
-    have h := congrArg Complex.im he
-    rw [Complex.conj_im] at h;linarith
-  have hc : (z.re:ℂ) = z := Complex.ext rfl (by simp [h0])
-  have hr : (∫ P,(wave m σ g R q B P).re ∂words L R k)=z.re := by
-    have h : (∫ P,(wave m σ g R q B P).re ∂words L R k)=
-        (∫ P,wave m σ g R q B P ∂words L R k).re :=
-      integral_re (wave_int hs hg hR L q B k)
-    exact h.trans (congrArg Complex.re (wave_cycle hs hg hR L q B k))
-  simp only [wave_re] at hr
-  rw [contribution,Complex.ofReal_div,hr,hc,Complex.ofReal_add,Complex.ofReal_natCast,
-    Complex.ofReal_one]
-
-theorem determinant {I : Type*} [DecidableEq I] (b : HilbertBasis I ℂ (Lp ℂ 2 (slab L R))) :
-    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
-    let hp := side_pos (zero_lt_one.trans_le hR)
-    let U := twoBandSlabOperator true L B.cf B.cs hm q g hs hp hp hp
-    let V := twoBandSlabOperator false L B.cf B.cs hm q g hs hp hp hp
-    schurNuclearDet (fun i => V.adjoint (b i)) (fun i => U (b i)) =
-      (Real.exp (logAt m σ g R L q (read R B)):ℂ) := by
-  intro hm hp U V
-  have h : |g|<m := by linarith [abs_nonneg g]
-  have he := (twoBand_slab_relative_cycle_value L B.cf B.cs q hs hp hp hp b h).2.1
-  refine he.trans ?_
-  rw [Complex.ofReal_exp,logAt,Complex.ofReal_neg,Complex.ofReal_tsum]
-  congr 2
-  exact tsum_congr fun k => (closed_value hs hg hR L q B k).symm
 
 end UV.SlabPhoton.Vacuum
 
@@ -5404,6 +5280,622 @@ theorem cut_test {W' : α → Ω → ℝ} (h' : ∀ i,AEStronglyMeasurable (W' i
     (weight_limit (moments_le_two (cylinder_lp hx s u)) h' b' hp he) h
 
 end UV.SlabPhoton
+
+end
+
+/-! Comparison at full resolution on every test of finite free variance. Normalize by the positive vacuum amplitude and keep the subtraction of the one-point function in both inequalities. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {m σ g R a C : ℝ} (hr : 0<R) (ha : 0<a) (hs : 0<σ)
+    (hg : 2*|g|<m) (hR : 1≤R) (hC : 0≤C) (hb : (∑' k,price m σ g R k)≤C)
+    (L q : ℝ)
+
+def measured (hr : 0<R) (ha : 0<a) (m σ g L q : ℝ) (u : Sample) :=
+  variance (white Key) (matter hr ha m σ g L q) (isonormal canonical u)
+def standard (u : Sample) := ∑' i,u i ^ 2
+
+include hs hg hR
+theorem matter_meas : Measurable (matter hr ha m σ g L q) :=
+  (view_meas (exact_meas hr ha) hs hg hR L q).exp
+
+theorem dominated (x : Sample) :
+    ‖matter hr ha m σ g L q x‖ ≤ exp (radius m σ g R L) := by
+  rw [matter,Real.norm_of_nonneg (exp_pos _).le]
+  exact exp_le_exp.mpr ((le_abs_self _).trans (view_bound (exact_meas hr ha) hs hg hR L q x))
+
+theorem amplitude : 0 < ∫ x,matter hr ha m σ g L q x ∂white Key :=
+  integral_exp_pos (f:=view (actual hr ha) m σ g R L q)
+    ((integrable_const _).mono' (matter_meas hr ha hs hg hR L q).aestronglyMeasurable
+      (ae_of_all _ (dominated hr ha hs hg hR L q)))
+
+theorem projected_meas (a : ℝ) (n : ℕ) :
+    Measurable (weightProj hr m σ g a L q n) := by
+  have h := (view_meas (limited_good hr a n) hs hg hR L q).exp
+  simp_rw [restore] at h
+  exact h
+
+theorem projected_dom (a : ℝ) (n : ℕ) (x : Sample) :
+    ‖weightProj hr m σ g a L q n x‖ ≤ exp (radius m σ g R L) := by
+  rw [weightProj,Real.norm_of_nonneg (exp_pos _).le]
+  exact exp_le_exp.mpr ((le_abs_self _).trans
+    (projected_bound hr hs hg hR L q (cut (panels n) x) a))
+
+include hC hb
+theorem fixed (u : Sample) (s : Finset Key) :
+    Between (52192*C*q^2) (SlabPhoton.cost s u)
+      (variance (white Key) (matter hr ha m σ g L q) (cylinder s u)) := by
+  obtain ⟨r,h₁,h₂⟩ := weight_limit_ae hr ha hs hg hR L q
+  apply cut_test canonical
+    (fun i => (projected_meas hr hs hg hR L q a (r i)).aestronglyMeasurable)
+    (fun i => ae_of_all _ (projected_dom hr hs hg hR L q a (r i)))
+    (amplitude hr ha hs hg hR L q).ne' h₂ s u
+  filter_upwards [(trunc_limit.comp h₁).eventually (eventually_ge_atTop s)] with i hi
+  exact gaussian_cut hr ha hs hg hR hC hb L q u s (r i) hi
+
+theorem exact_between (u : Sample) (hu : Summable fun i => u i ^ 2) :
+    Between (52192*C*q^2) (standard u) (measured hr ha m σ g L q u) :=
+  comparison_closure canonical (matter_meas hr ha hs hg hR L q).aestronglyMeasurable
+    (ae_of_all _ (dominated hr ha hs hg hR L q)) hu (fixed hr ha hs hg hR hC hb L q u)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The unsampled transverse covariance at a nonzero spatial frequency. The time variable ranges over the full carrier line. There is no periodic carrier identification or finite-time cut in the free Green kernel. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {κ : ℝ} (hk : 0<κ) {f : ℝ → ℝ} (hf : Integrable f)
+
+def smearing (hk : 0<κ) (f : ℝ → ℝ) : Signal := ∫ t,f t • source hk t
+def maxwellKernel (κ t u : ℝ) := exp (-κ*|t-u|)/(2*κ)
+def quadratic (κ : ℝ) (f : ℝ → ℝ) :=
+  ∫ t, f t * (∫ u,f u * maxwellKernel κ t u)
+
+include hf
+theorem smearing_int : Integrable (fun t => f t • source hk t) := by
+  apply (hf.norm.mul_const ‖source hk 0‖).mono'
+    (hf.aestronglyMeasurable.smul (source_cont hk).aestronglyMeasurable)
+  apply ae_of_all
+  intro t
+  have hn : ‖source hk t‖=‖source hk 0‖ := by
+    have h : ‖source hk t‖^2=‖source hk 0‖^2 := by rw [source_sq,source_sq]
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h
+  rw [norm_smul,hn]
+
+theorem smearing_inner (X : Signal) :
+    ⟪X,smearing hk f⟫=∫ t,f t * ⟪X,source hk t⟫ := by
+  have h := (innerSL ℝ X).integral_comp_comm (smearing_int hk hf)
+  simp only [innerSL_apply,real_inner_smul_right] at h
+  exact h.symm
+
+theorem component_int (X : Signal) :
+    Integrable (fun t => f t * ⟪X,source hk t⟫) := by
+  have h := (innerSL ℝ X).integrable_comp (smearing_int hk hf)
+  simpa only [Function.comp_def,innerSL_apply,real_inner_smul_right] using h
+
+theorem green_norm : ‖smearing hk f‖^2 = quadratic κ f := by
+  rw [←real_inner_self_eq_norm_sq,smearing_inner hk hf,quadratic]
+  apply integral_congr_ae
+  apply ae_of_all
+  intro t
+  rw [real_inner_comm,smearing_inner hk hf]
+  simp only [green,maxwellKernel]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The Maxwell quadratic form in real Fourier coordinates. Each test consumes only transverse ports. The two real quadratures at each signed momentum use the unsampled full-line kernel. Summability is the finite-free-variance condition. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+abbrev Test := Mode → Ray → ℝ → ℝ
+
+def modeForm (R : ℝ) (f : Test) (k : Mode) := ∑ d,quadratic (freq R k) (f k d)
+def maxwell (R : ℝ) (f : Test) := ∑' k,modeForm R f k
+structure Admissible (R : ℝ) (f : Test) : Prop where
+  integrable : ∀ k d,Integrable (f k d)
+  finite : Summable (modeForm R f)
+
+variable {R : ℝ} (hr : 0<R) {f : Test}
+def probeSource (hr : 0<R) (f : Test) (k : Mode) (j : Port) : Signal :=
+  match j.2 with
+  | none => 0
+  | some l => smearing (freq_pos hr k) (f k (j.1,l))
+def coefficients (hr : 0<R) (f : Test) (i : Key) :=
+  ⟪clockBasis i.2.2,probeSource hr f i.1 i.2.1⟫
+
+theorem no_scalar_test (f : Test) (k : Mode) (r : Bool) (j : Tone) :
+    coefficients hr f (k,scalar r,j)=0 := by
+  simp [coefficients,probeSource,scalar]
+
+theorem slot_price (f : Test) (k : Mode) :
+    HasSum (fun i : Port × Tone => coefficients hr f (k,i)^2)
+      (∑ j, ‖probeSource hr f k j‖^2) := by
+  have ht (j : Port) := clock_sum (probeSource hr f k j)
+  have hs : Summable (fun i : Port × Tone => coefficients hr f (k,i)^2) :=
+    (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
+      ⟨fun j => (ht j).summable,(hasSum_fintype _).summable⟩
+  apply hs.hasSum_iff.mpr
+  rw [hs.tsum_prod,tsum_fintype]
+  exact Finset.sum_congr rfl fun j _ => (ht j).tsum_eq
+
+variable (hf : Admissible R f)
+include hf
+theorem slot_form (k : Mode) :
+    (∑ j, ‖probeSource hr f k j‖^2)=modeForm R f k := by
+  rw [port_sum]
+  simp only [scalar,ray,probeSource,norm_zero,zero_pow (show 2≠0 by decide),
+    Finset.sum_const_zero,zero_add,modeForm]
+  exact Finset.sum_congr rfl fun j _ => green_norm (freq_pos hr k) (hf.integrable k j)
+
+theorem maxwell_sum :
+    HasSum (fun i => coefficients hr f i^2) (maxwell R f) := by
+  have he (k : Mode) :
+      (∑' i : Port × Tone,coefficients hr f (k,i)^2)=modeForm R f k :=
+    (slot_price hr f k).tsum_eq.trans (slot_form hr hf k)
+  have hs : Summable (fun i => coefficients hr f i^2) :=
+    (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
+      ⟨fun k => (slot_price hr f k).summable,hf.finite.congr fun k => (he k).symm⟩
+  apply hs.hasSum_iff.mpr
+  rw [hs.tsum_prod]
+  exact tsum_congr he
+
+theorem unsampled :
+    ‖isonormal canonical (coefficients hr f)‖^2=maxwell R f :=
+  (isonormal_sq canonical _ (maxwell_sum hr hf).summable).trans (maxwell_sum hr hf).tsum_eq
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Ordinary test fields on the physical cell. Compute their normalized real Fourier coefficients with the actual projected unit axes. On a transverse coefficient the projection acts identically. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+abbrev FieldTest := ℝ → Spatial → Spatial
+
+def transform (R : ℝ) (F : FieldTest) (k : Mode) (r : Bool) (t : ℝ) :=
+  unitMass R • ∫ x,part r (harmonic R k x) • F t x ∂box R
+def spectrum (R : ℝ) (F : FieldTest) : Test :=
+  fun k d t => ⟪polarization R k d.2,transform R F k d.1 t⟫
+def transverse (R : ℝ) (F : FieldTest) :=
+  ∀ k r t,⟪p R k,transform R F k r t⟫=0
+
+variable {R : ℝ} {F : FieldTest} (hc : ∀ t,Continuous (F t))
+
+theorem transverse_component (h : transverse R F) (k : Mode) (d : Ray) (t : ℝ) :
+    spectrum R F k d t=transform R F k d.1 t d.2 := by
+  let S := (ℝ ∙ p R k)ᗮ
+  have hm : transform R F k d.1 t ∈ S :=
+    Submodule.mem_orthogonal_singleton_iff_inner_right.mpr (h ..)
+  have he := S.starProjection_inner_eq_zero (axis d.2).val _ hm
+  rw [inner_sub_left,sub_eq_zero] at he
+  change ⟪S.starProjection (axis d.2).val,transform R F k d.1 t⟫=_
+  rw [←he]
+  simp [axis,EuclideanSpace.inner_single_left]
+
+theorem raw_beam (R : ℝ) (k : Mode) (l : Fin 3) (x : Spatial) :
+    beam R 0 k l x=⟪polarization R k l,x⟫ := by
+  simp [beam,gain]
+
+include hc
+theorem spatial_integral (R : ℝ) (k : Mode) (d : Ray) (t : ℝ) :
+    spectrum R F k d t =
+      unitMass R * ∫ x,part d.1 (harmonic R k x) * beam R 0 k d.2 (F t x) ∂box R := by
+  have hi := box_int R (((part d.1).continuous.comp (harmonic_cont R k)).smul (hc t))
+  have h := (innerSL ℝ (polarization R k d.2)).integral_comp_comm hi
+  simp only [innerSL_apply,real_inner_smul_right] at h
+  simp only [spectrum,transform,raw_beam,real_inner_smul_right]
+  exact congrArg (unitMass R * ·) h.symm
+
+variable {s : Finset Mode} {n : Finset Tone} (hr : 0<R) (Y : Coords s n)
+
+theorem channel_integral (d : Ray) (t : ℝ) :
+    (∫ x,vectorLine hr 0 Y d (t,x) (F t x) ∂box R)=
+      ∑ i : s, spectrum R F i d t * response (freq_pos hr i) (signal Y i (ray d)) t := by
+  simp only [vectorLine,ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
+    smul_eq_mul,integral_const_mul]
+  rw [integral_finset_sum,Finset.mul_sum]
+  · apply Finset.sum_congr rfl
+    intro i _
+    rw [spatial_integral hc]
+    simp_rw [mul_assoc]
+    rw [integral_const_mul];ring
+  intro i _
+  exact box_int R ((continuous_const.mul
+    ((part _).continuous.comp (harmonic_cont ..))).mul ((beam ..).continuous.comp (hc t)))
+
+theorem spatial_read (t : ℝ) :
+    (∫ x,A hr 0 Y (t,x) (F t x) ∂box R)=
+      ∑ i : s, ∑ d,spectrum R F i d t * response (freq_pos hr i) (signal Y i (ray d)) t := by
+  simp only [A,ContinuousLinearMap.sum_apply]
+  rw [integral_finset_sum]
+  · simp_rw [channel_integral hc]
+    exact Finset.sum_comm
+  intro d _
+  exact box_int R (((vector_cont hr 0 Y d).comp
+    (continuous_const.prodMk continuous_id)).clm_apply (hc t))
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Identify the actual tested potential. Integrate the unsampled projected field in the physical cell and along the full carrier line, then pass to the Gaussian Hilbert-space limit. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {s : Finset Mode} {n : Finset Tone} {R : ℝ} (hr : 0<R)
+    (Y : Coords s n) {F : FieldTest} (hc : ∀ t,Continuous (F t))
+    (hf : Admissible R (spectrum R F))
+
+def pairingField (hr : 0<R) (Y : Coords s n) (F : FieldTest) :=
+  ∫ t, ∫ x,A hr 0 Y (t,x) (F t x) ∂box R
+
+theorem test_coordinate (f : Test) (i : s) :
+    (∑ j : Port,∑ l : n,Y (i,j,l)*coefficients hr f (i.val,j,l.val)) =
+      ∑ d,⟪signal Y i (ray d),smearing (freq_pos hr i) (f i d)⟫ := by
+  rw [port_sum]
+  simp only [no_scalar_test,mul_zero,Finset.sum_const_zero,zero_add]
+  apply Finset.sum_congr rfl
+  intro d _
+  rw [signal,sum_inner]
+  simp only [real_inner_smul_left]
+  rfl
+
+theorem test_board (f : Test) :
+    (∑ i : Board s n,Y i * coefficients hr f (embed s n i)) =
+      ∑ i : s, ∑ d,⟪signal Y i (ray d),smearing (freq_pos hr i) (f i d)⟫ := by
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i _
+  conv_lhs => rw [Fintype.sum_prod_type]
+  exact test_coordinate hr Y f i
+
+include hc hf in
+theorem tested_field :
+    pairingField hr Y F=∑ i : Board s n,Y i * coefficients hr (spectrum R F) (embed s n i) := by
+  have hi (i : s) (d : Ray) := component_int (freq_pos hr i)
+    (hf.integrable i d) (signal Y i (ray d))
+  unfold pairingField
+  simp_rw [spatial_read hc]
+  rw [integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun d _ => hi i d),test_board]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [integral_finset_sum _ (fun d _ => hi i d)]
+  exact Finset.sum_congr rfl fun d _ =>
+    (smearing_inner (freq_pos hr i) (hf.integrable i d) (signal Y i (ray d))).symm
+
+def panelField (hr : 0<R) (F : FieldTest) (j : ℕ) :=
+  ∑ i∈trunc j,summand canonical (coefficients hr (spectrum R F)) i
+def tested (hr : 0<R) (F : FieldTest) :=
+  isonormal canonical (coefficients hr (spectrum R F))
+
+include hc hf in
+theorem panel_identification (j : ℕ) :
+    (panelField hr F j : Sample → ℝ) =ᵐ[white Key]
+      fun x => pairingField hr (cut (panels j) x) F := by
+  apply (partial_ae canonical _ (trunc j)).trans
+  apply ae_of_all
+  intro x
+  rw [tested_field hr _ hc hf,cylinder,trunc,window,Finset.sum_map]
+  exact Finset.sum_congr rfl fun _ _ => mul_comm ..
+
+include hf in
+theorem tested_limit : Tendsto (panelField hr F) atTop (𝓝 (tested hr F)) :=
+  (summand_summable canonical _ (maxwell_sum hr hf).summable).hasSum.comp trunc_limit
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The two-sided susceptibility in the neutral two-band preparation, including limits of smeared forms. Only passage to a limiting covariance assumes its convergence. A construction of a stationary infinite-volume state is a distinct assertion. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {R a m σ g : ℝ}
+
+def connected (hr : 0<R) (ha : 0<a) (m σ g L q : ℝ) (F : FieldTest) :=
+  variance (white Key) (matter hr ha m σ g L q) (tested hr F)
+
+def slabForm (ha : 0<a) (m σ g q δ : ℝ) :=
+  ∀ (R : ℝ) (hR : 1≤R) (L : ℝ) (f : Test),Admissible R f →
+    Between δ (maxwell R f)
+      (measured (zero_lt_one.trans_le hR) ha m σ g L q (coefficients (zero_lt_one.trans_le hR) f))
+
+theorem physical_form (ha : 0<a) (q δ : ℝ) (h : slabForm ha m σ g q δ)
+    (hR : 1≤R) (L : ℝ) (F : FieldTest) (hf : Admissible R (spectrum R F)) :
+    Between δ (maxwell R (spectrum R F))
+      (connected (zero_lt_one.trans_le hR) ha m σ g L q F) :=
+  h R hR L _ hf
+
+theorem limiting_form (ha : 0<a) (q δ : ℝ) (h : slabForm ha m σ g q δ)
+    {I : Type*} {l : Filter I} [l.NeBot]
+    (r L : I → ℝ) (hR : ∀ i,1≤r i) (f : I → Test)
+    (hf : ∀ i,Admissible (r i) (f i)) {M V : ℝ}
+    (hM : Tendsto (fun i => maxwell (r i) (f i)) l (𝓝 M))
+    (hV : Tendsto (fun i => measured (zero_lt_one.trans_le (hR i)) ha m σ g (L i) q
+      (coefficients (zero_lt_one.trans_le (hR i)) (f i))) l (𝓝 V)) :
+    Between δ M V :=
+  between_limit hM hV (Eventually.of_forall fun i => h (r i) (hR i) (L i) _ (hf i))
+
+theorem neutral_susceptibility (hs : 0<σ) (hg : 2*|g|<m) :
+    ∃ c : ℝ,0<c ∧ ∀ (a : ℝ) (ha : 0<a) (q : ℝ),slabForm ha m σ g q (c*q^2) := by
+  obtain ⟨C,hC,h⟩ := uniform_budget hs hg
+  have hp : 0<C+1 := by linarith
+  refine ⟨52192*(C+1),by positivity,fun a ha q R hR L f hf => ?_⟩
+  have hr := zero_lt_one.trans_le hR
+  have hm := maxwell_sum hr hf
+  rw [←hm.tsum_eq]
+  exact exact_between hr ha hs hg hR hp.le ((h R hR).2.trans (by linarith))
+    L q _ hm.summable
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Recombine all directed link phases for the actual two-band polygon. Only the charge multiplies the integrated background. The ordered onsite sign stays in the real amplitude. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R) (L q : ℝ)
+  (B : Background R) {k : ℕ}
+def wave (m σ g R q : ℝ) (B : Background R) (P : Path k) : ℂ :=
+  signed m σ g R P * Complex.exp (((q*charge B P:ℝ):ℂ)*Complex.I)
+
+theorem wave_meas (m σ g : ℝ) :
+    Measurable (wave (k:=k) m σ g R q B) :=
+  (signed_meas m σ g R _).complex_ofReal.mul
+    ((((measurable_const.mul (charge_meas B _)).complex_ofReal).mul measurable_const).cexp)
+
+theorem wave_norm (m σ g : ℝ) (P : Path k) :
+    ‖wave m σ g R q B P‖=|signed m σ g R P| := by
+  rw [wave,norm_mul,Complex.norm_exp_ofReal_mul_I,mul_one,Complex.norm_real,Real.norm_eq_abs]
+
+theorem wave_re (m σ g : ℝ) (P : Path k) :
+    (wave m σ g R q B P).re=realPart m σ g R q (read R B k) P := by
+  rw [wave,Complex.exp_mul_I,←Complex.ofReal_cos,←Complex.ofReal_sin]
+  simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,
+    Complex.I_re,zero_mul,mul_zero,sub_zero,add_zero,realPart,read]
+
+def liftIndex (n : ℕ) := Equiv.arrowCongr (Equiv.refl (Fin n)) winding
+
+theorem wave_identity (m σ g : ℝ) (w : Fin (2*k+2) → Wind) (v : Walk (2*k+2)) :
+    wave m σ g R q B (w,v) = twoBandPhysicalPolygon k B.field B.scalarPart
+      m q g σ (side R) (side R) (side R) (liftIndex _ w) v := by
+  rw [twoBandPhysicalPolygon,Finset.prod_mul_distrib,←Complex.exp_sum]
+  simp only [wave,
+    signed,sign,stepsOf,cycle_step,Complex.ofReal_prod,charge,line,link,
+    Complex.ofReal_mul,Complex.ofReal_sum,←Finset.mul_sum]
+  congr 2
+  have hi (i : Fin (2*k+2)) : liftIndex _ w i = winding (w i) := rfl
+  simp only [hi]
+  ring
+
+include hs hg hR
+theorem wave_int (k : ℕ) :
+    Integrable (wave (k:=k) m σ g R q B) (words L R k) :=
+  (absolute hs hg hR L (2*k+1)).1.mono' (wave_meas q B m σ g).aestronglyMeasurable
+    (ae_of_all _ fun P => (wave_norm q B m σ g P).le)
+
+theorem wave_cycle (k : ℕ) :
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
+    let hp := side_pos (zero_lt_one.trans_le hR)
+    (∫ P,wave m σ g R q B P ∂words L R k) =
+      twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k := by
+  intro hm hp
+  have h := (twoBand_slab_periodic_physical_paths L B.cf B.cs hm q g hs hp hp hp B.pf k).2
+  have hi := wave_int hs hg hR L q B k
+  unfold words polygons at hi ⊢
+  rw [integral_prod _ hi,integral_countable' hi.integral_prod_left]
+  simp only [count_real_singleton,one_smul,wave_identity]
+  exact ((liftIndex _).tsum_eq _).trans h.tsum_eq
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The real logarithm used below gives exactly the ordinary relative vacuum determinant. In particular the closed-path series does not introduce an auxiliary model with a different photon law. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R) (L q : ℝ)
+  (B : Background R)
+
+include hs hg hR
+theorem closed_value (k : ℕ) :
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
+    let hp := side_pos (zero_lt_one.trans_le hR)
+    (contribution m σ g R L q (read R B k) : ℂ) =
+      twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k / (k+1) := by
+  intro hm hp
+  let z := twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k
+  have he : z = conj z := twoBand_slab_closed_cycle_real L B.cf B.cs hm q g hs hp hp hp
+    (fun t u x => B.pf t x u) k
+  have h0 : z.im=0 := by
+    have h := congrArg Complex.im he
+    rw [Complex.conj_im] at h;linarith
+  have hc : (z.re:ℂ) = z := Complex.ext rfl (by simp [h0])
+  have hr : (∫ P,(wave m σ g R q B P).re ∂words L R k)=z.re := by
+    have h : (∫ P,(wave m σ g R q B P).re ∂words L R k)=
+        (∫ P,wave m σ g R q B P ∂words L R k).re :=
+      integral_re (wave_int hs hg hR L q B k)
+    exact h.trans (congrArg Complex.re (wave_cycle hs hg hR L q B k))
+  simp only [wave_re] at hr
+  rw [contribution,Complex.ofReal_div,hr,hc,Complex.ofReal_add,Complex.ofReal_natCast,
+    Complex.ofReal_one]
+
+theorem determinant {I : Type*} [DecidableEq I] (b : HilbertBasis I ℂ (Lp ℂ 2 (slab L R))) :
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
+    let hp := side_pos (zero_lt_one.trans_le hR)
+    let U := twoBandSlabOperator true L B.cf B.cs hm q g hs hp hp hp
+    let V := twoBandSlabOperator false L B.cf B.cs hm q g hs hp hp hp
+    schurNuclearDet (fun i => V.adjoint (b i)) (fun i => U (b i)) =
+      (Real.exp (logAt m σ g R L q (read R B)):ℂ) := by
+  intro hm hp U V
+  have h : |g|<m := by linarith [abs_nonneg g]
+  have he := (twoBand_slab_relative_cycle_value L B.cf B.cs q hs hp hp hp b h).2.1
+  refine he.trans ?_
+  rw [Complex.ofReal_exp,logAt,Complex.ofReal_neg,Complex.ofReal_tsum]
+  congr 2
+  exact tsum_congr fun k => (closed_value hs hg hR L q B k).symm
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Characteristic function of a real white-noise probe. The scalar Gaussian contributes its full quadratic form even for signed sums of inserts on overlapping time intervals. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+open ProbabilityTheory
+variable {I : Type}
+def character (u : ℝ) := Complex.exp ((u:ℂ)*Complex.I)
+theorem character_cont : Continuous character := by unfold character;fun_prop
+
+theorem white_slot (t : ℝ) : (∫ x,character (t*x) ∂gaussianReal 0 1) =
+    Complex.exp (-((t:ℂ)^2)/2) := by
+  simp only [character,Complex.ofReal_mul,←charFun_apply_real]
+  rw [charFun_gaussianReal]
+  congr 1
+  simp
+
+theorem white_vector [Fintype I] (u : I → ℝ) (q : ℝ) :
+    (∫ x,character (q*pairing u x) ∂iid I) =
+      Complex.exp ((-(q^2*power u)/2:ℝ):ℂ) := by
+  have he (x : I → ℝ) : character (q*pairing u x)=∏ i, character (q*u i*x i) := by
+    unfold character pairing
+    rw [←Complex.exp_sum,Finset.mul_sum,Complex.ofReal_sum,Finset.sum_mul]
+    exact congrArg Complex.exp (Finset.sum_congr rfl fun _ _ => by rw [mul_assoc])
+  simp_rw [he]
+  rw [iid,integral_fintype_prod_eq_prod (fun i y => character (q*u i*y))]
+  simp_rw [white_slot]
+  rw [←Complex.exp_sum]
+  congr 1
+  simp only [power,Complex.ofReal_div,Complex.ofReal_neg,Complex.ofReal_mul,Complex.ofReal_ofNat,
+    Complex.ofReal_sum,Complex.ofReal_pow,mul_pow,Finset.sum_div,Finset.sum_neg_distrib,
+    ←Finset.mul_sum]
+
+theorem white_cylinder (s : Finset I) (u : I → ℝ) (q : ℝ) :
+    (∫ x,character (q*cylinder s u x) ∂white I) =
+      Complex.exp ((-(q^2*SlabPhoton.cost s u)/2:ℝ):ℂ) := by
+  have hm : Measurable (fun x => character (q*pairing (s.restrict u) x)) := by
+    apply character_cont.measurable.comp
+    unfold pairing
+    fun_prop
+  have h := white_vector (s.restrict u) q
+  rw [power_restrict,←(restriction s).map_eq,integral_map (restriction s).measurable.aemeasurable
+    hm.aestronglyMeasurable] at h
+  simpa only [cylinder_restrict] using h
+
+theorem white_character [Countable I] (u : I → ℝ) (hu : Summable fun i => u i ^2) (q : ℝ) :
+    (∫ x,character (q*isonormal (MeasurePreserving.id (white I)) u x) ∂white I) =
+      Complex.exp ((-(q^2*(∑' i,u i^2))/2:ℝ):ℂ) := by
+  let hx := MeasurePreserving.id (white I)
+  let G := fun s : Finset I => ∑ i∈s,summand hx u i
+  have ht : Tendsto G atTop (𝓝 (isonormal hx u)) := (summand_summable hx u hu).hasSum
+  obtain ⟨s,hs,h⟩ := (tendstoInMeasure_of_tendsto_Lp ht).exists_seq_tendsto_ae'
+  have ha : Tendsto (fun n => ∫ x,character (q*G (s n) x) ∂white I)
+      atTop (𝓝 (∫ x,character (q*isonormal hx u x) ∂white I)) := by
+    apply tendsto_integral_of_dominated_convergence (fun _ => 1)
+    · exact fun n => (character_cont.measurable.comp (measurable_const.mul
+        (Lp.stronglyMeasurable (G (s n))).measurable)).aestronglyMeasurable
+    · exact integrable_const _
+    · exact fun _ => ae_of_all _ fun _ => (Complex.norm_exp_ofReal_mul_I _).le
+    exact h.mono fun _ hx' => (character_cont.tendsto _).comp (hx'.const_mul q)
+  have he (n) : (∫ x,character (q*G (s n) x) ∂white I)=
+      Complex.exp ((-(q^2*SlabPhoton.cost (s n) u)/2:ℝ):ℂ) := by
+    rw [←white_cylinder]
+    exact integral_congr_ae ((partial_ae hx u (s n)).mono fun _ hu' =>
+      congrArg (fun z => character (q*z)) hu')
+  simp_rw [he] at ha
+  have hc : Continuous (fun t : ℝ => Complex.exp ((-(q^2*t)/2:ℝ):ℂ)) := by fun_prop
+  exact tendsto_nhds_unique ha ((hc.tendsto _).comp (hu.hasSum.comp hs))
+
+end UV.SlabPhoton.Vacuum
 
 end
 

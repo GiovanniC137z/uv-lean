@@ -55,14 +55,16 @@ theorem variation (k : ℕ) :
   have hi (x) : Integrable (f x) (words L R k) :=
     real_int hs hg hR L q (read_meas (fields hr a x) k)
   have h := marked hs hg hR L (physical_control hr ha Y) (2*k+1)
+  have h₁ : Integrable (fun P => f (X+Y) P+f (X-Y) P) (words L R k) := (hi _).add (hi _)
+  have h₂ : Integrable (fun P => 2*f X P) (words L R k) := (hi X).const_mul 2
   unfold contribution
   change ‖(∫ P,f (X+Y) P ∂words L R k)/_ + (∫ P,f (X-Y) P ∂words L R k)/_ -
     2*((∫ P,f X P ∂words L R k)/_)‖≤_
   rw [←mul_div_assoc,←add_div,←sub_div,←integral_add (hi _) (hi _),←integral_const_mul,
-    ←integral_sub ((hi _).add (hi _)) ((hi X).const_mul 2)]
+    ←integral_sub h₁ h₂]
   apply (divide_down ..).trans
   apply (norm_integral_le_integral_norm _).trans
-  apply (integral_mono (((hi _).add (hi _)).sub ((hi X).const_mul 2)).norm
+  apply (integral_mono (h₁.sub h₂).norm
     (h.1.const_mul (q^2)) (entry_bound hr q X Y m σ g a k)).trans
   rw [integral_const_mul,mul_assoc (q^2) (52192*total Y)]
   exact mul_le_mul_of_nonneg_left h.2 (sq_nonneg _)

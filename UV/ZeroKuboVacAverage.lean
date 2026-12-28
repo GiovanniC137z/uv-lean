@@ -52,7 +52,8 @@ theorem gap_limit :
   apply integral_congr_ae
   apply ae_of_all
   intro P
-  rw [realPart,realPart,←mul_sub,Real.norm_eq_abs,abs_mul]
+  change ‖realPart m σ g R q u P-realPart m σ g R q v P‖=discrepancy hr ha m σ g q k n P x
+  simp only [realPart,←mul_sub,Real.norm_eq_abs,abs_mul]
   rfl
 
 end UV.SlabPhoton.Vacuum

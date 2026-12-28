@@ -3049,6 +3049,7 @@ import UV.ZeroKuboVacAllocate
 import UV.ZeroKuboVacAverage
 import UV.ZeroKuboVacBeam
 import UV.ZeroKuboVacBounds
+import UV.ZeroKuboVacCharacteristic
 import UV.ZeroKuboVacCharge
 import UV.ZeroKuboVacComplex
 import UV.ZeroKuboVacControl
@@ -3067,6 +3068,7 @@ import UV.ZeroKuboVacEnergy
 import UV.ZeroKuboVacFast
 import UV.ZeroKuboVacFinite
 import UV.ZeroKuboVacGate
+import UV.ZeroKuboVacGreen
 import UV.ZeroKuboVacInterchange
 import UV.ZeroKuboVacJoint
 import UV.ZeroKuboVacLag
@@ -3074,6 +3076,7 @@ import UV.ZeroKuboVacLiftSum
 import UV.ZeroKuboVacLine
 import UV.ZeroKuboVacLinkBudget
 import UV.ZeroKuboVacLipschitz
+import UV.ZeroKuboVacMaxwell
 import UV.ZeroKuboVacMeanWord
 import UV.ZeroKuboVacMotion
 import UV.ZeroKuboVacMultiplied
@@ -3090,14 +3093,18 @@ import UV.ZeroKuboVacRemove
 import UV.ZeroKuboVacRowCost
 import UV.ZeroKuboVacSeries
 import UV.ZeroKuboVacShell
+import UV.ZeroKuboVacSmear
 import UV.ZeroKuboVacSpace
 import UV.ZeroKuboVacStrength
 import UV.ZeroKuboVacStrip
+import UV.ZeroKuboVacSusceptibility
 import UV.ZeroKuboVacSynthesis
 import UV.ZeroKuboVacToneSum
 import UV.ZeroKuboVacTotals
+import UV.ZeroKuboVacTransverse
 import UV.ZeroKuboVacTriangular
 import UV.ZeroKuboVacUniform
+import UV.ZeroKuboVacUniformForm
 import UV.ZeroKuboVacUniformMark
 import UV.ZeroKuboVacUnroll
 import UV.ZeroKuboVacVertices
