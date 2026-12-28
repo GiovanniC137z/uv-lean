@@ -54,7 +54,7 @@ def unpack (T : FamilyOp) (v : ModeSpace) (p : ModeIndex) :=
 theorem unpack_bound (_hp' : 0≤K) (h' : ∀ j,‖T j‖≤K) (v : ModeSpace) :
     Summable (fun p => ‖unpack T v p‖^2) ∧ (∑' p,‖unpack T v p‖^2) ≤ (K*‖v‖)^2 := by
   have hr (j : ℤ) : HasSum (fun i : Slot j => ‖unpack T v ⟨j,i⟩‖^2)
-      (‖T j (row j v)‖^2) := square_sum _
+      (‖T j (row j v)‖^2) := square_sum (ι:=Slot j) (T j (row j v))
   have hb (j : ℤ) : ‖T j (row j v)‖^2 ≤ K^2*‖row j v‖^2 := by
     rw [←mul_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (((T j).le_opNorm _).trans

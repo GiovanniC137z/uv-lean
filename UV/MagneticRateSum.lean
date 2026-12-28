@@ -29,22 +29,28 @@ theorem moment_abs (ht : 0<t) (b : ℝ) :
     abs_of_nonneg (moment_nn (horizontal b) m.M ht n)] using
     abs_sub (moment (horizontal 0) m.M t n) (moment (horizontal b) m.M t n)
 
-theorem entry_series {P : ℕ → NOp} {A : NOp} (h : HasSum P A) (i : ModeIndex) :
-    HasSum (fun n => entry (P n) i) (entry A i) := by
-  exact ((ContinuousLinearMap.apply ℂ ModeSpace (modes i)).hasSum h).mapL
-    (innerSL ℂ (modes i))
+open UV.ThermalPair.Duhamel (diagonalTrace)
+
+variable {ι : Type} (a : HilbertBasis ι ℂ ModeSpace)
+
+def entryAt (A : NOp) (i : ι) := ⟪a i,A (a i)⟫_ℂ
+
+theorem entry_series {P : ℕ → NOp} {A : NOp} (h : HasSum P A) (i : ι) :
+    HasSum (fun n => entryAt a (P n) i) (entryAt a A i) := by
+  exact ((ContinuousLinearMap.apply ℂ ModeSpace (a i)).hasSum h).mapL
+    (innerSL ℂ (a i))
 
 theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
-    (h : HasSum P A) (hs : Summable B) (hb : ∀ n,dominates (P n) (B n)) :
-    Summable (fun i => ‖entry A i‖) ∧ HasSum (fun n => tr (P n)) (tr A) := by
-  let f (n : ℕ) (i : ModeIndex) := entry (P n) i
-  let d := fun p : ℕ × ModeIndex => ‖f p.1 p.2‖
+    (h : HasSum P A) (hs : Summable B) (hb : ∀ n,dominatesAt a (P n) (B n)) :
+    Summable (fun i => ‖entryAt a A i‖) ∧ HasSum (fun n => diagonalTrace a (P n)) (diagonalTrace a A) := by
+  let f (n : ℕ) (i : ι) := entryAt a (P n) i
+  let d := fun p : ℕ × ι => ‖f p.1 p.2‖
   have hrow (n : ℕ) : Summable (fun i => d (n,i)) := (hb n).1
   have hsums : Summable (fun n => ∑' i,d (n,i)) :=
     hs.of_nonneg_of_le (fun _ => tsum_nonneg fun _ => norm_nonneg _) fun n => (hb n).2
   have hd : Summable d :=
     (summable_prod_of_nonneg (f:=d) (fun _ => norm_nonneg _)).2 ⟨hrow,hsums⟩
-  have he (i) : (∑' n,f n i)=entry A i := (entry_series h i).tsum_eq
+  have he (i) : (∑' n,f n i)=entryAt a A i := (entry_series a h i).tsum_eq
   have hc : Summable (fun i => ∑' n,d (n,i)) := hd.prod_symm.prod
   constructor
   · apply hc.of_nonneg_of_le (fun _ => norm_nonneg _)
@@ -52,7 +58,7 @@ theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
     rw [←he i]
     exact norm_tsum_le_tsum_norm (hd.prod_symm.prod_factor i)
   have hh : Summable (Function.uncurry f) := hd.of_norm
-  have ht : HasSum (fun n => tr (P n)) (∑' n,∑' i,f n i) := hh.prod.hasSum
+  have ht : HasSum (fun n => diagonalTrace a (P n)) (∑' n,∑' i,f n i) := hh.prod.hasSum
   rw [←hh.tsum_comm] at ht
   simp_rw [he] at ht
   exact ht
@@ -60,24 +66,33 @@ theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
 theorem horizontal_trace (ht : 0<t) (b : ℝ) :
     Summable (fun i => ‖entry (lossOp m b t) i‖) ∧
       HasSum (fun n => momentLoss b m.M t n • tr (ordered m.W n t)) (tr (lossOp m b t)) := by
-  obtain ⟨B,_,hb⟩ := trace_est m ht
-  let a := momentLoss b m.M t
-  have hd (n : ℕ) : dominates (a n • ordered m.W n t) (B/t*(|a n| * m.D^n)) := by
-    have ⟨h,hb'⟩ := hb t ht le_rfl n
-    unfold dominates
-    simp only [ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
-      norm_mul,Complex.norm_real,Real.norm_eq_abs]
-    rw [tsum_mul_left]
-    exact ⟨h.mul_left _,(mul_le_mul_of_nonneg_left hb' (abs_nonneg (a n))).trans_eq (by ring)⟩
-  have hr := trace_series (loss_sum_op m ht b) ((moment_abs m ht b).mul_left (B/t)) hd
+  letI := mode_countable
+  obtain ⟨B,_,hb⟩ := basis_est m ht
+  have hd (n : ℕ) : basisTrace (momentLoss b m.M t n • ordered m.W n t)
+      (B/t*(|momentLoss b m.M t n| * m.D^n)) := by
+    exact ((hb t ht le_rfl n).scale _).mono (le_of_eq (by ring))
+  have hr := trace_series modes (loss_sum_op m ht b) ((moment_abs m ht b).mul_left (B/t))
+    (fun n => (hd n modes).1)
   refine ⟨hr.1,hr.2.congr_fun ?_⟩
   intro n
-  unfold tr
-  rw [←tsum_const_smul'']
-  apply tsum_congr
-  intro i
-  simp only [entry,ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
-    smul_eq_mul]
+  exact (scale_diagonal modes _ _).symm
+
+/-- The complete heat loss has an absolutely summable diagonal in every
+countable orthonormal basis and the same trace in all of them. -/
+theorem horizontal_basis_trace [Countable ι] (ht : 0<t) (b : ℝ) :
+    Summable (fun i => ‖entryAt a (lossOp m b t) i‖) ∧
+      diagonalTrace a (lossOp m b t)=tr (lossOp m b t) := by
+  obtain ⟨B,_,hb⟩ := basis_est m ht
+  have hd (n : ℕ) : basisTrace (momentLoss b m.M t n • ordered m.W n t)
+      (B/t*(|momentLoss b m.M t n| * m.D^n)) :=
+    ((hb t ht le_rfl n).scale _).mono (le_of_eq (by ring))
+  have hr := trace_series a (loss_sum_op m ht b) ((moment_abs m ht b).mul_left (B/t))
+    (fun n => (hd n a).1)
+  refine ⟨hr.1,hr.2.unique ?_⟩
+  apply (horizontal_trace m ht b).2.congr_fun
+  intro n
+  rw [(hd n a).2,scale_diagonal]
+  rfl
 
 def traceWord (m : Medium) (k : ℕ) (t : ℝ) :=
   word m.M (fun n => tr (ordered m.W n t)) k

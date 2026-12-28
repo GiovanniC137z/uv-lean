@@ -78,9 +78,9 @@ def entry (A : NOp) (i : ModeIndex) := ⟪modes i,A (modes i)⟫_ℂ
 
 def tr (A : NOp) := ∑' i,entry A i
 
-theorem trace_est (hT : 0<T) :
+theorem basis_est (hT : 0<T) :
     ∃ B : ℝ,0<B ∧ ∀ t,0<t → t≤T → ∀ n,
-      dominates (ordered m.W n t) (B/t*m.D^n) := by
+      basisTrace (ordered m.W n t) (B/t*m.D^n) := by
   obtain ⟨C,hC,h⟩ := multiplicity_local hT
   have hp := m.pos
   have hd := sub_pos.mpr m.margin
@@ -88,6 +88,13 @@ theorem trace_est (hT : 0<T) :
   intro t ht hT n
   apply ((ordered_cost m.norm_le n t ht).mono (gap_est m hC h ht hT n)).diagonal
   positivity
+
+theorem trace_est (hT : 0<T) :
+    ∃ B : ℝ,0<B ∧ ∀ t,0<t → t≤T → ∀ n,
+      dominates (ordered m.W n t) (B/t*m.D^n) := by
+  letI := mode_countable
+  obtain ⟨B,hB,h⟩ := basis_est m hT
+  exact ⟨B,hB,fun t ht hT n => (h t ht hT n modes).1⟩
 
 theorem dominates.trace_le {A : NOp} {c : ℝ} (h : dominates A c) : ‖tr A‖ ≤ c :=
   (norm_tsum_le_tsum_norm h.1).trans h.2

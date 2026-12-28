@@ -138,6 +138,7 @@ theorem full_short_time (b : ℝ) :
     exact (scaled_est m ht.1 (h t ht.1 ht.2.le) b k).trans
       (fieldMajor_mono m b hC ht.1 hu.2.le k)
   simp at hl
+  push_cast
   apply hl.congr'
   filter_upwards [self_mem_nhdsWithin,hδ] with t ht hbt
   exact ((horizontal_series m ht hbt).const_smul t).tsum_eq

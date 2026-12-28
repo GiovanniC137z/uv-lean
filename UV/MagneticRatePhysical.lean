@@ -43,15 +43,26 @@ theorem physical_rate (j : ℤ) (v : ModeSpace) :
     show radialDefect d u r=defect d r*u r from h3,defect,Complex.ofReal_sub]
   ring
 
+theorem fibre_strong (m : Medium) (hx : 0≤x) (v : ModeSpace) (T : ℝ) :
+    ContinuousOn (fun t => fibre m x t v) (Icc 0 T) := by
+  refine ((show ContinuousOn (fun t : ℝ => exp (-(t*m.M)*x)) (Icc 0 T)
+    by fun_prop).smul (evolved_cont m v hx T)).congr ?_
+  intro t ht
+  rcases ht.1.eq_or_lt with h|h
+  · subst t
+    simp [fibre_zero,evolved_start]
+  exact fibre_evolved m v hx h
+
 theorem physical_evolution (hx : 0≤x) :
     fibre (physical d) x 0=1 ∧
     (∀ s t : ℝ,0≤s → 0≤t →
       fibre (physical d) x (s+t)=fibre (physical d) x s*fibre (physical d) x t) ∧
+    (∀ v T,ContinuousOn (fun t => fibre (physical d) x t v) (Icc 0 T)) ∧
     (∀ t : ℝ,0<t → ‖fibre (physical d) x t‖≤1) ∧
     (∀ v w : ModeSpace,
       HasDerivWithinAt (fun t => fibre (physical d) x t v) (-w) (Ioi 0) 0 ↔
         normalGraph v (w-x • rate (physical d) v)) := by
-  refine ⟨fibre_zero _ _,fun _ _ hs ht => fibre_add _ hx hs ht,?_,fibre_generator _ hx⟩
+  refine ⟨fibre_zero _ _,fun _ _ hs ht => fibre_add _ hx hs ht,fibre_strong _ hx,?_,fibre_generator _ hx⟩
   intro t ht
   exact (fibre_est _ ht hx).trans (exp_le_one_iff.mpr
     (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr

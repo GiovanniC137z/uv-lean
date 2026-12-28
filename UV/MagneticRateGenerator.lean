@@ -32,10 +32,11 @@ theorem Mild.average_cont (h : Mild A v z) :
   have unit {t u : ℝ} (ht : t∈Icc (0:ℝ) 1) (hu : u∈Ioo (0:ℝ) 1) :
       t*u∈Icc (0:ℝ) 1 :=
     ⟨mul_nonneg ht.1 hu.1.le,(mul_le_of_le_one_right ht.1 hu.2.le).trans ht.2⟩
-  apply continuousOn_of_dominated _ _ (integrable_const B (μ:=unitTime))
+  refine continuousOn_of_dominated ?_ ?_ (integrable_const B (μ:=unitTime)) ?_
   · intro t ht
     have hc : ContinuousOn (fun u => convolution A z t (t*u)) (Ioo (0:ℝ) 1) :=
-      (convolution_cont (h.cont 1) t).comp (by fun_prop) (fun _ hu => unit ht hu)
+      (convolution_cont (A:=A) (h.cont 1) t).comp
+        (by fun_prop : ContinuousOn (fun u : ℝ => t*u) (Ioo 0 1)) (fun _ hu => unit ht hu)
     exact hc.aestronglyMeasurable measurableSet_Ioo
   · intro t ht
     filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioo (a:=(0:ℝ)) (b:=1))]

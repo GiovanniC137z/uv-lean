@@ -20,7 +20,7 @@ theorem convolution_cont {A : NOp} {z : ℝ → ModeSpace} {s : Set ℝ}
     (hc : ContinuousOn z s) (t : ℝ) : ContinuousOn (convolution A z t) s :=
   by
     have hg : ContinuousOn (fun r => (t-r,A (z r))) s :=
-      (continuousOn_const.sub continuousOn_id').prodMk (A.continuous.comp_continuousOn hc)
+      (show ContinuousOn (fun r : ℝ => t-r) s by fun_prop).prodMk (A.continuous.comp_continuousOn hc)
     exact joint_heat.comp_continuousOn hg
 
 theorem correction_succ (x : ℝ) (ht : 0<t) (n : ℕ) :

@@ -1,7 +1,293 @@
-import UV.MagneticRateBudget
+import UV.MagneticRateMoments
 import UV.MagneticRateHeat
 import UV.ExpandedRadialOperatorHeatConstruction
 import UV.ExpandedRadialSpectralBasis
+import UV.ContinueGaugeRootDifferential
+import UV.ContinueGaugeRootTrace
+
+/-! An absolute diagonal estimate stable under multiplication on both
+sides. In the integral of each ordered product at least one interval has
+length t/(n+1) or more. Its trace is the only trace needed in the bound. -/
+
+noncomputable section
+open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
+open scoped Topology ENNReal InnerProductSpace
+namespace UV.HorizontalField
+
+set_option maxHeartbeats 1200000
+
+
+open UV.ThermalPair.Duhamel (NuclearCost diagonalTrace diagonalTrace_integral)
+
+def dominatesAt {ι : Type} (a : HilbertBasis ι ℂ ModeSpace) (P : NOp) (c : ℝ) :=
+  Summable (fun i => ‖⟪a i,P (a i)⟫_ℂ‖) ∧
+    (∑' i,‖⟪a i,P (a i)⟫_ℂ‖) ≤ c
+
+abbrev dominates := dominatesAt modes
+
+/-- Absolute convergence and agreement in every countable Hilbert basis. -/
+def basisTrace (P : NOp) (c : ℝ) :=
+  ∀ {ι : Type} [Countable ι] (a : HilbertBasis ι ℂ ModeSpace),
+    dominatesAt a P c ∧ diagonalTrace a P = diagonalTrace modes P
+
+def cost (P : NOp) (c : ℝ) :=
+  ∀ L R : NOp, basisTrace (L*P*R) (‖L‖*c*‖R‖)
+
+variable {W P : NOp} {K t u c d : ℝ}
+
+theorem basisTrace.mono (h : basisTrace P c) (hle : c≤d) : basisTrace P d :=
+  fun a => ⟨⟨(h a).1.1,(h a).1.2.trans hle⟩,(h a).2⟩
+
+theorem scale_diagonal {ι : Type} (a : HilbertBasis ι ℂ ModeSpace) (r : ℝ) (P : NOp) :
+    diagonalTrace a (r • P)=r • diagonalTrace a P := by
+  unfold diagonalTrace
+  rw [←tsum_const_smul'']
+  apply tsum_congr
+  intro i
+  simp only [ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,smul_eq_mul]
+
+theorem basisTrace.scale (h : basisTrace P c) (r : ℝ) : basisTrace (r • P) (|r|*c) := by
+  intro ι _ a
+  refine ⟨?_,by rw [scale_diagonal,scale_diagonal,(h a).2]⟩
+  have ⟨hs,hb⟩ := (h a).1
+  unfold dominatesAt
+  simp only [ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
+    norm_mul,Complex.norm_real,Real.norm_eq_abs]
+  rw [tsum_mul_left]
+  exact ⟨hs.mul_left _,mul_le_mul_of_nonneg_left hb (abs_nonneg _)⟩
+
+theorem basisTrace.integral {F : ℝ → NOp} {B : ℝ → ℝ}
+    (hi : Integrable F unitTime) (hb : Integrable B unitTime)
+    (h : ∀ᵐ u ∂unitTime,basisTrace (F u) (B u)) :
+    basisTrace (∫ u,F u ∂unitTime) (∫ u,B u ∂unitTime) := by
+  letI := mode_countable
+  intro ι _ a
+  have hd := diagonalTrace_integral a hi hb (h.mono fun _ hu => (hu a).1)
+  have he := diagonalTrace_integral modes hi hb (h.mono fun _ hu => (hu modes).1)
+  refine ⟨⟨hd.1,hd.2.2⟩,?_⟩
+  rw [hd.2.1,he.2.1]
+  exact integral_congr_ae (h.mono fun _ hu => (hu a).2)
+
+theorem cost.mono (h : cost P c) (hle : c≤d) : cost P d := by
+  intro L R
+  exact (h L R).mono
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle (norm_nonneg _)) (norm_nonneg _))
+
+theorem cost.right (h : cost P c) (hc : 0≤c) (Q : NOp) : cost (P*Q) (c*‖Q‖) := by
+  intro L R
+  rw [←mul_assoc,mul_assoc (L*P)]
+  apply (h L (Q*R)).mono
+  exact (mul_le_mul_of_nonneg_left (norm_mul_le _ _) (by positivity :
+    0≤‖L‖*c)).trans_eq (by ring)
+
+theorem cost.left (h : cost P c) (hc : 0≤c) (Q : NOp) : cost (Q*P) (‖Q‖*c) := by
+  intro L R
+  rw [←mul_assoc]
+  apply (h (L*Q) R).mono
+  exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (norm_mul_le _ _) hc)
+    (norm_nonneg R)).trans_eq (by ring)
+
+theorem cost.scale (h : cost P c) (r : ℝ) (hr : 0≤r) : cost (r • P) (r*c) := by
+  intro L R
+  rw [mul_smul_comm,smul_mul_assoc]
+  apply ((h L R).scale r).mono
+  rw [abs_of_nonneg hr]
+  exact le_of_eq (by ring)
+
+theorem cost.integral {F : ℝ → NOp} {B : ℝ → ℝ}
+    (hi : Integrable F unitTime) (hb : Integrable B unitTime)
+    (h : ∀ᵐ u ∂unitTime,cost (F u) (B u)) :
+    cost (∫ u,F u ∂unitTime) (∫ u,B u ∂unitTime) := by
+  letI : SMulCommClass ℝ NOp NOp := ⟨fun r A B => by
+    apply ContinuousLinearMap.ext
+    intro x
+    simp only [ContinuousLinearMap.smul_apply]
+    exact (A.map_smul_of_tower r (B x)).symm⟩
+  letI : IsScalarTower ℝ NOp NOp := ⟨fun _ _ _ => rfl⟩
+  intro L R
+  have hi' := hi.const_mul L
+  have hh := basisTrace.integral (hi'.mul_const R)
+    ((hb.const_mul ‖L‖).mul_const ‖R‖) (h.mono fun _ hu => hu L R)
+  rw [integral_mul_const_of_integrable hi',integral_const_mul_of_integrable hi,
+    integral_mul_const,integral_const_mul] at hh
+  exact hh
+
+theorem cost.diagonal (h : cost P c) (hc : 0≤c) : basisTrace P c := by
+  have hn : ‖(1:NOp)‖≤1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => by simp)
+  have hh := h 1 1
+  simp only [one_mul,mul_one] at hh
+  apply hh.mono
+  exact (mul_le_mul (mul_le_mul_of_nonneg_right hn hc) hn (norm_nonneg _)
+    (by positivity)).trans_eq (by ring)
+
+theorem cost_heat (ht : 0<t) : cost (normalModeHeat t) (mult t) := by
+  intro L R ι _ a
+  have h := (heat_nuclear_cost ht).sandwich L R
+  exact ⟨h.diagonal a,h.diagonalTrace_eq a modes⟩
+
+def gap (n : ℕ) (t : ℝ) := t/(n+1:ℝ)
+
+theorem gap_pos (n : ℕ) (ht : 0<t) : 0<gap n t := by unfold gap;positivity
+
+theorem gap_cases (n : ℕ) (t u : ℝ) :
+    gap (n+1) t≤t-t*u ∨ gap (n+1) t ≤ gap n (t*u) := by
+  simp only [gap,Nat.cast_add_one]
+  rw [div_le_iff₀ (by positivity),div_le_div_iff₀ (by positivity) (by positivity)]
+  by_cases h : t≤(t-t*u)*((n+1:ℝ)+1)
+  · exact .inl h
+  exact .inr (by linarith)
+
+theorem product_cost (hW : ‖W‖≤K) (n : ℕ) (ht : 0<t) (hu : u ∈ Ioo (0:ℝ) 1)
+    (h : ∀ s,0<s → cost (ordered W n s) (mult (gap n s)*K^n)) :
+    cost (normalModeHeat (t-t*u)*W*ordered W n (t*u)) (mult (gap (n+1) t)*K^(n+1)) := by
+  have hK : 0≤K := (norm_nonneg _).trans hW
+  have hx := mul_pos ht hu.1
+  have hg := gap_pos (n+1) ht
+  have hc := mult_nonneg hg
+  rcases gap_cases n t u with a|a
+  · have q := (cost_heat (early ht hu)).mono (mult_antitone hg a)
+    apply ((q.right hc W).right (mul_nonneg hc (norm_nonneg _)) _).mono
+    rw [mul_assoc,pow_succ']
+    exact mul_le_mul_of_nonneg_left (mul_le_mul hW ((ordered_bounds hW n).2 _ hx)
+      (norm_nonneg _) hK) hc
+  have q := (h _ hx).mono (mul_le_mul_of_nonneg_right (mult_antitone hg a)
+    (pow_nonneg hK n))
+  apply (q.left (mul_nonneg hc (pow_nonneg hK _)) _).mono
+  have hb : ‖normalModeHeat (t-t*u)*W‖≤K :=
+    (norm_mul_le _ _).trans ((mul_le_mul (normalModeHeat_contracts _) hW
+      (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
+  rw [pow_succ']
+  exact (mul_le_mul_of_nonneg_right hb (mul_nonneg hc (pow_nonneg hK _))).trans_eq (by ring)
+
+theorem ordered_cost (hW : ‖W‖≤K) (n : ℕ) :
+    ∀ t,0<t → cost (ordered W n t) (mult (gap n t)*K^n) := by
+  induction n with
+  | zero => intro t ht;simpa [ordered,gap] using cost_heat ht
+  | succ n ih =>
+    intro t ht
+    have hb := (density_int n).mul_const (mult (gap (n+1) t)*K^(n+1))
+    have h := cost.integral (insert_int W n ht) hb
+    rw [integral_mul_const,density_one,one_mul] at h
+    apply h
+    filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioo (a:=(0:ℝ)) (b:=1))] with u hu
+    exact (product_cost hW n ht hu ih).scale _ (density_pos n hu.1).le
+
+end UV.HorizontalField
+
+end
+
+/-! Uniform bounds after summing the entire normal spectrum. The linear
+factor n+1 in the reciprocal of the longest gap can be absorbed in any
+strictly larger radius below the free horizontal decay rate. -/
+
+noncomputable section
+open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
+open scoped Topology ENNReal InnerProductSpace
+namespace UV.HorizontalField
+
+set_option maxHeartbeats 1200000
+
+
+/-- A bounded perturbation of the normal generator on a horizontal
+spectral fibre. The diffusivity is M times the identity minus W. -/
+structure Medium where
+  M : ℝ
+  K : ℝ
+  D : ℝ
+  W : NOp
+  norm_le : ‖W‖≤K
+  margin : K<D
+  decay : D<M
+
+variable (m : Medium) {t T : ℝ}
+
+theorem Medium.nn : 0≤m.K := (norm_nonneg _).trans m.norm_le
+
+theorem Medium.pos : 0<m.D := m.nn.trans_lt m.margin
+
+theorem Medium.center : 0<m.M := m.pos.trans m.decay
+
+theorem Medium.op_est (ht : 0<t) (n : ℕ) : ‖ordered m.W n t‖≤1*m.D^n := by
+  rw [one_mul]
+  exact ((ordered_bounds m.norm_le n).2 t ht).trans (pow_le_pow_left₀ m.nn m.margin.le n)
+
+theorem enlarge {K D : ℝ} (hp : 0≤K) (h : K<D) (n : ℕ) :
+    ((n:ℝ)+1)*K^n≤D/(D-K)*D^n := by
+  have hn : 0<D-K := sub_pos.mpr h
+  have h' : ((n:ℝ)+1)*K^n*(D-K)≤D^(n+1) := by
+    have hb := Finset.single_le_sum
+      (f:=fun i => (D-K)^i*K^(n+1-i)*((n+1).choose i:ℝ))
+      (fun i (_ : i∈Finset.range (n+1+1)) => by positivity)
+      (show 1∈Finset.range (n+1+1) from Finset.mem_range.mpr (by omega))
+    dsimp only at hb
+    rw [←add_pow,sub_add_cancel,pow_one,Nat.add_sub_cancel,Nat.choose_one_right,
+      Nat.cast_add_one] at hb
+    exact (by ring : ((n:ℝ)+1)*K^n*(D-K)=(D-K)*K^n*((n:ℝ)+1)).trans_le hb
+  rw [div_mul_eq_mul_div,le_div_iff₀ hn,←pow_succ']
+  exact h'
+
+theorem multiplicity_local (hT : 0<T) :
+    ∃ C : ℝ,0<C ∧ ∀ s,0<s → s≤T → s*mult s≤C := by
+  obtain ⟨δ,hδ,hu⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
+    ((multiplicity shiftBasis).eventually (gt_mem_nhds (by norm_num : (1:ℝ)/10<1)))
+  refine ⟨max 1 (T*mult δ),lt_max_of_lt_left zero_lt_one,?_⟩
+  intro s hs hsT
+  rcases lt_or_ge s δ with h|h
+  · exact (show s*mult s<1 from hu ⟨hs,h⟩).le.trans (le_max_left _ _)
+  exact (mul_le_mul hsT (mult_antitone hδ h) (mult_nonneg hs) hT.le).trans (le_max_right _ _)
+
+theorem gap_est {C : ℝ} (hc : 0<C) (h : ∀ s,0<s → s≤T → s*mult s≤C)
+    (ht : 0<t) (htu : t≤T) (n : ℕ) :
+    mult (gap n t)*m.K^n ≤ (C*(m.D/(m.D-m.K)))/t*m.D^n := by
+  have hn : 0<(n:ℝ)+1 := by positivity
+  have hg := gap_pos n ht
+  have hu : gap n t ≤ t := div_le_self ht.le (by simp)
+  have hb := (le_div_iff₀ hg).mpr ((mul_comm _ _).trans_le (h _ hg (hu.trans htu)))
+  apply (mul_le_mul_of_nonneg_right hb (pow_nonneg m.nn n)).trans
+  calc
+    _ = C/t*(((n:ℝ)+1)*m.K^n) := by unfold gap;field_simp
+    _ ≤ C/t*(m.D/(m.D-m.K)*m.D^n) :=
+      mul_le_mul_of_nonneg_left (enlarge m.nn m.margin n) (by positivity)
+    _ = _ := by ring
+
+def entry (A : NOp) (i : ModeIndex) := ⟪modes i,A (modes i)⟫_ℂ
+
+def tr (A : NOp) := ∑' i,entry A i
+
+theorem basis_est (hT : 0<T) :
+    ∃ B : ℝ,0<B ∧ ∀ t,0<t → t≤T → ∀ n,
+      basisTrace (ordered m.W n t) (B/t*m.D^n) := by
+  obtain ⟨C,hC,h⟩ := multiplicity_local hT
+  have hp := m.pos
+  have hd := sub_pos.mpr m.margin
+  refine ⟨C*(m.D/(m.D-m.K)),by positivity,?_⟩
+  intro t ht hT n
+  apply ((ordered_cost m.norm_le n t ht).mono (gap_est m hC h ht hT n)).diagonal
+  positivity
+
+theorem trace_est (hT : 0<T) :
+    ∃ B : ℝ,0<B ∧ ∀ t,0<t → t≤T → ∀ n,
+      dominates (ordered m.W n t) (B/t*m.D^n) := by
+  letI := mode_countable
+  obtain ⟨B,hB,h⟩ := basis_est m hT
+  exact ⟨B,hB,fun t ht hT n => (h t ht hT n modes).1⟩
+
+theorem dominates.trace_le {A : NOp} {c : ℝ} (h : dominates A c) : ‖tr A‖ ≤ c :=
+  (norm_tsum_le_tsum_norm h.1).trans h.2
+
+theorem trace_zero (ht : 0<t) :
+    tr (normalModeHeat t)=(mult t : ℂ) := by
+  have h (i : ModeIndex) : entry (normalModeHeat t) i=(exp (-t*modeRate i):ℂ) := by
+    rw [entry,heat_on_mode ht,inner_smul_right,inner_self_eq_norm_sq_to_K,
+      modes.orthonormal.norm_eq_one]
+    simp
+  simp_rw [tr,h]
+  rw [←Complex.ofReal_tsum,(canonical_trace ht).tsum_eq]
+
+end UV.HorizontalField
+
+end
 
 /-! The fibre evolution is integrated over the continuous horizontal plane
 and over every Landau level in the other plane. The free comparison uses
@@ -127,22 +413,28 @@ theorem moment_abs (ht : 0<t) (b : ℝ) :
     abs_of_nonneg (moment_nn (horizontal b) m.M ht n)] using
     abs_sub (moment (horizontal 0) m.M t n) (moment (horizontal b) m.M t n)
 
-theorem entry_series {P : ℕ → NOp} {A : NOp} (h : HasSum P A) (i : ModeIndex) :
-    HasSum (fun n => entry (P n) i) (entry A i) := by
-  exact ((ContinuousLinearMap.apply ℂ ModeSpace (modes i)).hasSum h).mapL
-    (innerSL ℂ (modes i))
+open UV.ThermalPair.Duhamel (diagonalTrace)
+
+variable {ι : Type} (a : HilbertBasis ι ℂ ModeSpace)
+
+def entryAt (A : NOp) (i : ι) := ⟪a i,A (a i)⟫_ℂ
+
+theorem entry_series {P : ℕ → NOp} {A : NOp} (h : HasSum P A) (i : ι) :
+    HasSum (fun n => entryAt a (P n) i) (entryAt a A i) := by
+  exact ((ContinuousLinearMap.apply ℂ ModeSpace (a i)).hasSum h).mapL
+    (innerSL ℂ (a i))
 
 theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
-    (h : HasSum P A) (hs : Summable B) (hb : ∀ n,dominates (P n) (B n)) :
-    Summable (fun i => ‖entry A i‖) ∧ HasSum (fun n => tr (P n)) (tr A) := by
-  let f (n : ℕ) (i : ModeIndex) := entry (P n) i
-  let d := fun p : ℕ × ModeIndex => ‖f p.1 p.2‖
+    (h : HasSum P A) (hs : Summable B) (hb : ∀ n,dominatesAt a (P n) (B n)) :
+    Summable (fun i => ‖entryAt a A i‖) ∧ HasSum (fun n => diagonalTrace a (P n)) (diagonalTrace a A) := by
+  let f (n : ℕ) (i : ι) := entryAt a (P n) i
+  let d := fun p : ℕ × ι => ‖f p.1 p.2‖
   have hrow (n : ℕ) : Summable (fun i => d (n,i)) := (hb n).1
   have hsums : Summable (fun n => ∑' i,d (n,i)) :=
     hs.of_nonneg_of_le (fun _ => tsum_nonneg fun _ => norm_nonneg _) fun n => (hb n).2
   have hd : Summable d :=
     (summable_prod_of_nonneg (f:=d) (fun _ => norm_nonneg _)).2 ⟨hrow,hsums⟩
-  have he (i) : (∑' n,f n i)=entry A i := (entry_series h i).tsum_eq
+  have he (i) : (∑' n,f n i)=entryAt a A i := (entry_series a h i).tsum_eq
   have hc : Summable (fun i => ∑' n,d (n,i)) := hd.prod_symm.prod
   constructor
   · apply hc.of_nonneg_of_le (fun _ => norm_nonneg _)
@@ -150,7 +442,7 @@ theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
     rw [←he i]
     exact norm_tsum_le_tsum_norm (hd.prod_symm.prod_factor i)
   have hh : Summable (Function.uncurry f) := hd.of_norm
-  have ht : HasSum (fun n => tr (P n)) (∑' n,∑' i,f n i) := hh.prod.hasSum
+  have ht : HasSum (fun n => diagonalTrace a (P n)) (∑' n,∑' i,f n i) := hh.prod.hasSum
   rw [←hh.tsum_comm] at ht
   simp_rw [he] at ht
   exact ht
@@ -158,24 +450,33 @@ theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
 theorem horizontal_trace (ht : 0<t) (b : ℝ) :
     Summable (fun i => ‖entry (lossOp m b t) i‖) ∧
       HasSum (fun n => momentLoss b m.M t n • tr (ordered m.W n t)) (tr (lossOp m b t)) := by
-  obtain ⟨B,_,hb⟩ := trace_est m ht
-  let a := momentLoss b m.M t
-  have hd (n : ℕ) : dominates (a n • ordered m.W n t) (B/t*(|a n| * m.D^n)) := by
-    have ⟨h,hb'⟩ := hb t ht le_rfl n
-    unfold dominates
-    simp only [ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
-      norm_mul,Complex.norm_real,Real.norm_eq_abs]
-    rw [tsum_mul_left]
-    exact ⟨h.mul_left _,(mul_le_mul_of_nonneg_left hb' (abs_nonneg (a n))).trans_eq (by ring)⟩
-  have hr := trace_series (loss_sum_op m ht b) ((moment_abs m ht b).mul_left (B/t)) hd
+  letI := mode_countable
+  obtain ⟨B,_,hb⟩ := basis_est m ht
+  have hd (n : ℕ) : basisTrace (momentLoss b m.M t n • ordered m.W n t)
+      (B/t*(|momentLoss b m.M t n| * m.D^n)) := by
+    exact ((hb t ht le_rfl n).scale _).mono (le_of_eq (by ring))
+  have hr := trace_series modes (loss_sum_op m ht b) ((moment_abs m ht b).mul_left (B/t))
+    (fun n => (hd n modes).1)
   refine ⟨hr.1,hr.2.congr_fun ?_⟩
   intro n
-  unfold tr
-  rw [←tsum_const_smul'']
-  apply tsum_congr
-  intro i
-  simp only [entry,ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
-    smul_eq_mul]
+  exact (scale_diagonal modes _ _).symm
+
+/-- The complete heat loss has an absolutely summable diagonal in every
+countable orthonormal basis and the same trace in all of them. -/
+theorem horizontal_basis_trace [Countable ι] (ht : 0<t) (b : ℝ) :
+    Summable (fun i => ‖entryAt a (lossOp m b t) i‖) ∧
+      diagonalTrace a (lossOp m b t)=tr (lossOp m b t) := by
+  obtain ⟨B,_,hb⟩ := basis_est m ht
+  have hd (n : ℕ) : basisTrace (momentLoss b m.M t n • ordered m.W n t)
+      (B/t*(|momentLoss b m.M t n| * m.D^n)) :=
+    ((hb t ht le_rfl n).scale _).mono (le_of_eq (by ring))
+  have hr := trace_series a (loss_sum_op m ht b) ((moment_abs m ht b).mul_left (B/t))
+    (fun n => (hd n a).1)
+  refine ⟨hr.1,hr.2.unique ?_⟩
+  apply (horizontal_trace m ht b).2.congr_fun
+  intro n
+  rw [(hd n a).2,scale_diagonal]
+  rfl
 
 def traceWord (m : Medium) (k : ℕ) (t : ℝ) :=
   word m.M (fun n => tr (ordered m.W n t)) k
@@ -344,6 +645,7 @@ theorem full_short_time (b : ℝ) :
     exact (scaled_est m ht.1 (h t ht.1 ht.2.le) b k).trans
       (fieldMajor_mono m b hC ht.1 hu.2.le k)
   simp at hl
+  push_cast
   apply hl.congr'
   filter_upwards [self_mem_nhdsWithin,hδ] with t ht hbt
   exact ((horizontal_series m ht hbt).const_smul t).tsum_eq
@@ -552,7 +854,7 @@ theorem convolution_cont {A : NOp} {z : ℝ → ModeSpace} {s : Set ℝ}
     (hc : ContinuousOn z s) (t : ℝ) : ContinuousOn (convolution A z t) s :=
   by
     have hg : ContinuousOn (fun r => (t-r,A (z r))) s :=
-      (continuousOn_const.sub continuousOn_id').prodMk (A.continuous.comp_continuousOn hc)
+      (show ContinuousOn (fun r : ℝ => t-r) s by fun_prop).prodMk (A.continuous.comp_continuousOn hc)
     exact joint_heat.comp_continuousOn hg
 
 theorem correction_succ (x : ℝ) (ht : 0<t) (n : ℕ) :
@@ -774,7 +1076,7 @@ theorem mode_slope {v w : ModeSpace} (h : normalGraph v w) :
   rw [h,normalModeHeat_entry ht.le]
   simp only [a,normalizedHeatSlope,if_pos ht,Complex.ofReal_div,Complex.ofReal_sub,
     Complex.ofReal_one,Complex.ofReal_mul,Complex.ofReal_inv]
-  field_simp [ht.ne',(modeRate_pos i).ne'] <;> ring
+  field_simp [ht.ne',(modeRate_pos i).ne']
 
 theorem mode_derivative (v w : ModeSpace) :
     HasDerivWithinAt (fun t => normalModeHeat t v) (-w) (Ioi 0) 0 ↔ normalGraph v w := by
@@ -845,10 +1147,11 @@ theorem Mild.average_cont (h : Mild A v z) :
   have unit {t u : ℝ} (ht : t∈Icc (0:ℝ) 1) (hu : u∈Ioo (0:ℝ) 1) :
       t*u∈Icc (0:ℝ) 1 :=
     ⟨mul_nonneg ht.1 hu.1.le,(mul_le_of_le_one_right ht.1 hu.2.le).trans ht.2⟩
-  apply continuousOn_of_dominated _ _ (integrable_const B (μ:=unitTime))
+  refine continuousOn_of_dominated ?_ ?_ (integrable_const B (μ:=unitTime)) ?_
   · intro t ht
     have hc : ContinuousOn (fun u => convolution A z t (t*u)) (Ioo (0:ℝ) 1) :=
-      (convolution_cont (h.cont 1) t).comp (by fun_prop) (fun _ hu => unit ht hu)
+      (convolution_cont (A:=A) (h.cont 1) t).comp
+        (by fun_prop : ContinuousOn (fun u : ℝ => t*u) (Ioo 0 1)) (fun _ hu => unit ht hu)
     exact hc.aestronglyMeasurable measurableSet_Ioo
   · intro t ht
     filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioo (a:=(0:ℝ)) (b:=1))]
@@ -991,7 +1294,7 @@ def unpack (T : FamilyOp) (v : ModeSpace) (p : ModeIndex) :=
 theorem unpack_bound (_hp' : 0≤K) (h' : ∀ j,‖T j‖≤K) (v : ModeSpace) :
     Summable (fun p => ‖unpack T v p‖^2) ∧ (∑' p,‖unpack T v p‖^2) ≤ (K*‖v‖)^2 := by
   have hr (j : ℤ) : HasSum (fun i : Slot j => ‖unpack T v ⟨j,i⟩‖^2)
-      (‖T j (row j v)‖^2) := square_sum _
+      (‖T j (row j v)‖^2) := square_sum (ι:=Slot j) (T j (row j v))
   have hb (j : ℤ) : ‖T j (row j v)‖^2 ≤ K^2*‖row j v‖^2 := by
     rw [←mul_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (((T j).le_opNorm _).trans
@@ -1183,15 +1486,26 @@ theorem physical_rate (j : ℤ) (v : ModeSpace) :
     show radialDefect d u r=defect d r*u r from h3,defect,Complex.ofReal_sub]
   ring
 
+theorem fibre_strong (m : Medium) (hx : 0≤x) (v : ModeSpace) (T : ℝ) :
+    ContinuousOn (fun t => fibre m x t v) (Icc 0 T) := by
+  refine ((show ContinuousOn (fun t : ℝ => exp (-(t*m.M)*x)) (Icc 0 T)
+    by fun_prop).smul (evolved_cont m v hx T)).congr ?_
+  intro t ht
+  rcases ht.1.eq_or_lt with h|h
+  · subst t
+    simp [fibre_zero,evolved_start]
+  exact fibre_evolved m v hx h
+
 theorem physical_evolution (hx : 0≤x) :
     fibre (physical d) x 0=1 ∧
     (∀ s t : ℝ,0≤s → 0≤t →
       fibre (physical d) x (s+t)=fibre (physical d) x s*fibre (physical d) x t) ∧
+    (∀ v T,ContinuousOn (fun t => fibre (physical d) x t v) (Icc 0 T)) ∧
     (∀ t : ℝ,0<t → ‖fibre (physical d) x t‖≤1) ∧
     (∀ v w : ModeSpace,
       HasDerivWithinAt (fun t => fibre (physical d) x t v) (-w) (Ioi 0) 0 ↔
         normalGraph v (w-x • rate (physical d) v)) := by
-  refine ⟨fibre_zero _ _,fun _ _ hs ht => fibre_add _ hx hs ht,?_,fibre_generator _ hx⟩
+  refine ⟨fibre_zero _ _,fun _ _ hs ht => fibre_add _ hx hs ht,fibre_strong _ hx,?_,fibre_generator _ hx⟩
   intro t ht
   exact (fibre_est _ ht hx).trans (exp_le_one_iff.mpr
     (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr
@@ -1234,6 +1548,84 @@ theorem physical_coefficients (ht : 0<t) :
   filter_upwards [(hc.tendsto 0).eventually
     (gt_mem_nhds (by simpa using analyticLoss.pos))] with b hb
   exact horizontal_series m ht hb
+
+end UV.HorizontalField
+
+end
+
+/-! Identification of both horizontal readouts per unit four-volume.
+The charged oscillator is the self-adjoint extension acting by the
+Landau differential expression on smooth compactly supported tests.
+Translation of its normalized modes gives the level density for either
+sign of the magnetic field. The remaining plane has density dx/(4π) in
+the squared transverse momentum x. -/
+
+noncomputable section
+open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
+open scoped Topology ENNReal InnerProductSpace
+namespace UV.HorizontalField
+
+set_option maxHeartbeats 1200000
+
+
+open UV.RootMagnetic
+
+variable (m : Medium) {t b : ℝ}
+
+theorem landau_coordinates (hb : b≠0) :
+    ∃ (B : HilbertBasis ℕ ℂ LebesgueFiber) (H : LebesgueFiber →ₗ.[ℂ] LebesgueFiber),
+      IsSelfAdjoint H ∧
+      (∀ n,⇑(B n) =ᵐ[volume] normalizedLandauMode |b| n) ∧
+      (∀ f g : LebesgueFiber,(f,g) ∈ H.graph ↔
+        ∀ n,⟪B n,g⟫_ℂ = (level b n : ℂ)*⟪B n,f⟫_ℂ) ∧
+      (∀ (f : ℝ → ℂ) (_ : ContDiff ℝ 2 f) (_ : HasCompactSupport f),
+        ∃ v w : LebesgueFiber, ⇑v =ᵐ[volume] f ∧ ⇑w =ᵐ[volume] landauDifferential |b| f ∧
+          (v,w) ∈ H.graph) ∧
+      ∀ x n,(∫ k : ℝ, ‖normalizedLandauMode |b| n (x+k/b)‖^2/(2*π))=|b|/(2*π) := by
+  have hp := abs_pos.mpr hb
+  obtain ⟨B,H,hH,he,hg,hd⟩ := magnetic_fiber_operator hp
+  exact ⟨B,H,hH,he,hg,hd,fun x n =>
+    root_landau_level_density b x _ (root_landau_mode_norm hp n)⟩
+
+def byLevel (m : Medium) (b t : ℝ) (n : ℕ) : NOp :=
+  ∫ x,fibre m (level b n+x) t ∂planeMeasure
+
+theorem byLevel_heat (hb : b≠0) (ht : 0<t) :
+    Summable (fun n => ‖byLevel m b t n‖) ∧
+    bandHeat m (horizontal b) t=(|b|/(2*π)/(4*π)) • ∑' n,byLevel m b t n := by
+  let μ := (Measure.count : Measure ℕ).prod planeMeasure
+  let w : ℕ × ℝ → ℝ := fun z => level b z.1+z.2
+  have hw : Measurable w :=
+    ((measurable_of_countable (level b)).comp measurable_fst).add measurable_snd
+  let F := fun x => fibre m x t
+  have hi : Integrable F (μ.map w) := fibre_integrable m (fieldBand hb) ht
+  have hf := (integrable_map_measure hi.aestronglyMeasurable hw.aemeasurable).mp hi
+  have hs : Integrable (byLevel m b t) Measure.count := hf.integral_prod_left
+  refine ⟨integrable_count_iff.mp hs,?_⟩
+  have hh : horizontal b=fieldBand hb := by simp [horizontal,hb]
+  rw [hh]
+  change (|b|/(2*π)/(4*π)) • (∫ x,F x ∂μ.map w)=_
+  rw [integral_map hw.aemeasurable hi.aestronglyMeasurable]
+  change (|b|/(2*π)/(4*π)) • (∫ z,(F ∘ w) z ∂μ)=_
+  rw [integral_prod _ hf]
+  change (|b|/(2*π)/(4*π)) • (∫ n,byLevel m b t n ∂Measure.count)=_
+  rw [integral_countable' hs]
+  simp only [Measure.real,Measure.count_singleton,ENNReal.toReal_one,one_smul]
+
+theorem two_planes (ht : 0<t) :
+    bandHeat m (horizontal 0) t=(4*π)⁻¹^2 •
+      ∫ y,∫ x,fibre m (y+x) t ∂planeMeasure ∂planeMeasure := by
+  let μ := planeMeasure.prod planeMeasure
+  let w : ℝ × ℝ → ℝ := fun z => z.1+z.2
+  have hw : Measurable w := measurable_fst.add measurable_snd
+  let F := fun x => fibre m x t
+  have hi : Integrable F (μ.map w) := fibre_integrable m freeBand ht
+  have hf := (integrable_map_measure hi.aestronglyMeasurable hw.aemeasurable).mp hi
+  have hh : horizontal 0=freeBand := by simp [horizontal]
+  rw [hh]
+  change (4*π)⁻¹^2 • (∫ x,F x ∂μ.map w)=_
+  rw [integral_map hw.aemeasurable hi.aestronglyMeasurable]
+  exact congrArg ((4*π)⁻¹^2 • ·) (integral_prod _ hf)
 
 end UV.HorizontalField
 

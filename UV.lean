@@ -3032,6 +3032,7 @@ import UV.MagneticRateCorrection
 import UV.MagneticRateFree
 import UV.MagneticRateGenerator
 import UV.MagneticRateHeat
+import UV.MagneticRateLandau
 import UV.MagneticRateMild
 import UV.MagneticRateMoments
 import UV.MagneticRatePhysical

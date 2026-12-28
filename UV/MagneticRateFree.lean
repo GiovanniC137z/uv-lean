@@ -43,7 +43,7 @@ theorem mode_slope {v w : ModeSpace} (h : normalGraph v w) :
   rw [h,normalModeHeat_entry ht.le]
   simp only [a,normalizedHeatSlope,if_pos ht,Complex.ofReal_div,Complex.ofReal_sub,
     Complex.ofReal_one,Complex.ofReal_mul,Complex.ofReal_inv]
-  field_simp [ht.ne',(modeRate_pos i).ne'] <;> ring
+  field_simp [ht.ne',(modeRate_pos i).ne']
 
 theorem mode_derivative (v w : ModeSpace) :
     HasDerivWithinAt (fun t => normalModeHeat t v) (-w) (Ioi 0) 0 ↔ normalGraph v w := by
