@@ -27,7 +27,7 @@ theorem Massive.poincare (a b : W) (A B : Lorentz) (f : Packets) :
   apply Lp.ext
   filter_upwards [D.act_eval a A (D.act b B f),D.act_eval (a+A.L b) (A.after B) f,
     A.back.invariant.quasiMeasurePreserving.ae (D.act_eval b B f)] with v h k h'
-  rw [h,k,h',D.exchange hD,D.translation,translated_form]
+  rw [h,k,h',D.exchangeRotation hD,D.translation,translated_form]
   rw [pull_product _ _ (rotation (A.after B).back v) (fun x =>
     (roll_after B.back A.back v x).symm)]
   rfl

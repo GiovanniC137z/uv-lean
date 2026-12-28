@@ -27,7 +27,7 @@ variable {gap : ℝ} (D : Massive Internal gap)
 def Massive.scalarSpin :=
   ∀ R : Rot,Commute D.base (internal R).toContinuousLinearMap
 
-theorem Massive.exchange (h : D.scalarSpin) (R : Rot) (t : ℝ) (x : Internal) :
+theorem Massive.exchangeRotation (h : D.scalarSpin) (R : Rot) (t : ℝ) (x : Internal) :
     internal R (D.U t x) = D.U t (internal R x) :=
   DFunLike.congr_fun (D.commute t (h R)).eq.symm x
 
