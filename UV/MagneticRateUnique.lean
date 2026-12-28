@@ -95,7 +95,7 @@ theorem fibre_zero (m : Medium) (x : ℝ) : fibre m x 0=1 := by
       (poisson m.M 0 0 x • ordered m.W 0 0) := by
     simpa using (finite_row (k:=0) (f:=fun n => poisson m.M 0 n x • ordered m.W n 0)
       fun n hn => by simp [poisson,zero_pow hn.ne'])
-  simpa [poisson,ordered,heat_zero] using h.tsum_eq
+  simpa [fibre,poisson,ordered,heat_zero] using h.tsum_eq
 
 theorem fibre_add (m : Medium) {x : ℝ} (hx : 0≤x) (ht : 0≤t) (hr : 0≤r) :
     fibre m x (t+r)=fibre m x t*fibre m x r := by

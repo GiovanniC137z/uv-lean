@@ -18,8 +18,10 @@ def kick (m : Medium) (x : ℝ) : NOp := x • m.W
 
 theorem convolution_cont {A : NOp} {z : ℝ → ModeSpace} {s : Set ℝ}
     (hc : ContinuousOn z s) (t : ℝ) : ContinuousOn (convolution A z t) s :=
-  joint_heat.comp_continuousOn ((continuousOn_const.sub continuousOn_id').prodMk
-    (A.continuous.comp_continuousOn hc))
+  by
+    have hg : ContinuousOn (fun r => (t-r,A (z r))) s :=
+      (continuousOn_const.sub continuousOn_id').prodMk (A.continuous.comp_continuousOn hc)
+    exact joint_heat.comp_continuousOn hg
 
 theorem correction_succ (x : ℝ) (ht : 0<t) (n : ℕ) :
     correction m x v (n+1) t = ∫ s in (0:ℝ)..t,
@@ -37,7 +39,8 @@ theorem correction_succ (x : ℝ) (ht : 0<t) (n : ℕ) :
     ContinuousLinearMap.mul_apply,(normalModeHeat _).map_smul_of_tower,m.W.map_smul_of_tower,←mul_smul]
   congr 1
   rw [density,Nat.factorial_succ,Nat.cast_mul,Nat.cast_add_one,pow_succ,mul_pow,mul_pow]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem convolution_majorant (hx : 0≤x) (_ht : 0<t) (n : ℕ) {s : ℝ} (hs : s ∈ Ioc 0 t) :
     ‖convolution (kick m x) (correction m x v n) t s‖ ≤

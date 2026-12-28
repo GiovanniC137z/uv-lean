@@ -76,8 +76,8 @@ theorem horizontal_trace (ht : 0<t) (b : ℝ) :
   rw [←tsum_const_smul'']
   apply tsum_congr
   intro i
-  rw [entry,entry,ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
-    Complex.real_smul]
+  simp only [entry,ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
+    smul_eq_mul]
 
 def traceWord (m : Medium) (k : ℕ) (t : ℝ) :=
   word m.M (fun n => tr (ordered m.W n t)) k

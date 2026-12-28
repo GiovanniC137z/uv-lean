@@ -80,7 +80,7 @@ theorem scaled_est (ht : 0<t)
     (coefficient_bound m ht h k) (pow_nonneg (abs_nonneg b) _)) ht.le).trans_eq
   rw [fieldMajor,norm_mul,Real.norm_of_nonneg (by positivity :
     0≤(|b| * (t*(m.M+m.D)))^k),Real.norm_eq_abs,mul_pow,mul_pow,pow_add,sq_abs]
-  field_simp <;> ring
+  field_simp
 
 theorem fieldMajor_mono (b : ℝ) (hB : 0<B) {s : ℝ} (hs : 0<s) (hst : s≤t) (k : ℕ) :
     fieldMajor m b B s k ≤ fieldMajor m b B t k := by
@@ -125,7 +125,7 @@ theorem full_short_time (b : ℝ) :
   have hδ : ∀ᶠ t : ℝ in 𝓝[>] 0, |b*(t*(m.M+m.D))|<analyticLoss.radius :=
     ((hc.tendsto 0).mono_left nhdsWithin_le_nhds).eventually
       (gt_mem_nhds (by simpa using analyticLoss.pos))
-  obtain ⟨τ,hτ,hb⟩ := ((self_mem_nhdsWithin (a:=(0:ℝ)) (s:=Ioi 0)).and hδ).exists
+  obtain ⟨τ,hτ,hb⟩ := ((show ∀ᶠ t : ℝ in 𝓝[>] 0,0<t from self_mem_nhdsWithin).and hδ).exists
   have hτ' : 0<τ := hτ
   have hb' : |(|b| * (τ*(m.M+m.D)))| < analyticLoss.radius := by
     rw [abs_mul,abs_abs]
