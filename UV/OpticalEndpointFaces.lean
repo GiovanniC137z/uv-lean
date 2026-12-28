@@ -49,6 +49,7 @@ theorem face_c (e : Bool) (p : M.Path) (z : Photon) (a : Tip) :
       · simp only [tip,halfG,if_neg u]
         exact (M.primitive_c p z).div_const _
     | test => exact continuous_const
+    | moving U d => exact M.packed_c p z U d
   cases e
   · exact h
   · exact continuous_star.comp h

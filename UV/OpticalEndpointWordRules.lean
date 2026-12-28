@@ -1,3 +1,4 @@
+import UV.OpticalEndpointSingletMeeting
 import UV.OpticalEndpointSectors
 import UV.OpticalEndpointPhysical
 import UV.OpticalEndpointSpinMask
@@ -29,6 +30,9 @@ inductive Route (X : Type) [MeasurableSpace X] (n : ℕ) :
       [SFinite ν]→(M.Point X Y n→ℂ)→Prop where
   | visit (H : Option (M.Vertex X n)) (A B : Bundle n) :
       Route X n false A.ids B.ids M.slab (M.unsplit H A B)
+  | neutral {V : ℝ→ℂ} (m : Measurable V) {C : ℝ} (hC : 0≤C)
+      (cost : ∀ r∈Ioc (0:ℝ) 1,‖V r‖≤C*M.E.cost.V r) (A B : Bundle n) :
+      Route X n false A.ids B.ids M.slab (M.meeting V A B)
   | retained (H : M.Vertex X n) (A B : Bundle n) :
       Route X n true A.ids B.ids M.slab (M.unsplit (some H) A B)
   | endpoint {τ : M.Path × X→ℝ} (h : Measurable τ) (A B : Bundle n) :
@@ -48,6 +52,7 @@ theorem route_rule {F : M.Point X Y n→ℂ} (h : M.Route X n a l r ν F) :
     M.Block a l r ν F := by
   induction h with
   | visit H A B => exact M.ordinary H A B
+  | neutral m hC cost A B => exact M.meeting_rule m hC cost A B
   | retained H A B => exact M.anchor H A B
   | endpoint h A B => exact M.endpoints h A B
   | tested v w u b => exact M.elementary v w u b

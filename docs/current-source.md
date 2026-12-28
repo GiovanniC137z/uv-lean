@@ -138,7 +138,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:omega-quotient-uv](../paper/current/UV.tex#L21931) | verified |
 | [cor:constitutive-holonomy-uv](../paper/current/UV.tex#L21985) | partial |
 | [prop:constitutive-magnetic-uv](../paper/current/UV.tex#L22073) | pending |
-| [thm:omega-singlet-uv](../paper/current/UV.tex#L22233) | pending |
+| [thm:omega-singlet-uv](../paper/current/UV.tex#L22233) | verified |
 | [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | verified |
 | [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | pending |
 | [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | verified |
