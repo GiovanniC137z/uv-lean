@@ -41,8 +41,10 @@ theorem route_regular (U : CTShift H m r P K) (hm : 0<m) (hr : Measurable r)
     exact (((H.data (x q + U.shift l q).2).scale (r q)).resolvent_bound hm (x q + U.shift l q).1).trans (twoBand_resolvent_bound hm 0 _).2
   have greenR (l : K) : Regular q (fun z => U.green l z (x z)) := by
     refine ⟨greenB l,fun z _ => ?_⟩
-    have h : Continuous (fun z => H.inverse m (r z) (x z+U.shift l z)) :=
-      (H.inverse_continuous hm).comp (hr'.prodMk (hc.add (hS l)))
+    have hp : Continuous (fun z => (r z,x z+U.shift l z)) := hr'.prodMk (hc.add (hS l))
+    have h := (H.inverse_continuous hm).comp hp
+    simp only [Function.comp_def] at h
+    unfold CTShift.green
     exact h.continuousAt
   have markR (v : P) (vs : List P) (i k : K) :
       Regular q (fun z => ctJet (v::vs) (U.D i k z (x z)) 0) :=

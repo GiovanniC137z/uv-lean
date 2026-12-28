@@ -75,20 +75,23 @@ theorem average_correction {X : Type*} [MeasurableSpace X]
   simpa using norm_integral_le_of_norm_le_const
     (μ:=μ) (f:=fun s => B d (s,x)-f (s,x)) (ae_of_all _ fun s => hd d hp hu (s,x))
 
-include hm hr hI
-
-omit [DecidableEq L] [Fintype L] in
-theorem loop_correction (h : CTCombination (ctLoop H m (r ∘ Prod.fst)) F) :
-    Corrects (fun d z => boxIntegral d (F z)) (full F) := by
-  refine ⟨full_bound hm (hr.comp measurable_fst) (fun x => hI x.1) h,fun n => ?_⟩
-  obtain ⟨A,hA,ha⟩ := winding H hm (fun x => hI x.1) h n
+theorem combined_loop {Q : Type*} [MeasurableSpace Q] {z : Q → ℝ} {f : CTField Q ℂ}
+    (hp : 0<m) (hz : Measurable z) (hi : ∀ x,|z x|≤1)
+    (h : CTCombination (ctLoop H m z) f) :
+    Measurable (full f) ∧ Measurable (fun x : Q × RootMomentum => f x.1 x.2) ∧
+    Corrects (fun d x => boxIntegral d (f x)) (full f) := by
+  refine ⟨full_meas hp hz hi h,(ct_loop_bounds hp hz hi h).1,full_bound hp hz hi h,fun n => ?_⟩
+  obtain ⟨A,hA,ha⟩ := winding H hp hi h n
   exact ⟨A,hA,fun d hd hd' x => (ha d hd hd' x).2⟩
+
+include hm hr hI
 
 omit [DecidableEq L] [Fintype L] in
 theorem average_winding (h : CTCombination (ctLoop H m (r ∘ Prod.fst)) F) :
     Corrects (imageSum μ F) (total μ F) ∧ ∀ d,Measurable (imageSum μ F d) := by
-  have hu := (ct_loop_bounds hm (hr.comp measurable_fst) (fun x => hI x.1) h).1
-  have hi := full_meas hm (hr.comp measurable_fst) (fun x => hI x.1) h
-  exact average_correction μ hi (image_meas hu) (loop_correction hm hr hI h)
+  have hx := combined_loop (Q:=Args) (H:=H) (z:=r ∘ Prod.fst) (f:=F)
+    hm (hr.comp measurable_fst) (fun x => hI x.1) h
+  exact average_correction μ (X:=L → V) (f:=full F)
+    (B:=fun d x => boxIntegral d (F x)) hx.1 (image_meas (F:=F) hx.2.1) hx.2.2
 
 end UV.BoxLimit
