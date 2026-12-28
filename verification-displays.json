@@ -3165,12 +3165,19 @@
       "scope": "For t in the slab, subtracting the root phase gives twice the minimum of one and the displayed time, depth and displacement budget."
     },
     "unnumbered-478": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.MovingChargedDepth.coulomb_interval_pair",
-        "UV.ClosedReturn.singlet_line_log"
+        "UV.ClosedReturn.singlet_line_log",
+        "UV.OpticalMoment.Model.depth_minimum",
+        "UV.OpticalMoment.Model.end_comparison",
+        "UV.OpticalMoment.Model.transverse_exact",
+        "UV.OpticalMoment.Model.transverse_display",
+        "UV.OpticalMoment.Model.window_bound",
+        "UV.OpticalMoment.Model.scalar_display",
+        "UV.OpticalMoment.Model.high_envelopes"
       ],
-      "scope": "The temporal Parseval estimate and logarithmic spatial shell mechanism are checked. The full continuum marked-end comparison giving both envelopes remains separate."
+      "scope": "For the actual positive minimum optical length on the path and spatial norm k > 1, frequency integration gives the transverse bound (4π/a_*²) k⁻³ exp(−a_min k) and the instantaneous bound 2π k⁻² ∫₀ᵀ exp(−2a(r_t)k) dt. The estimates cover both endpoint times and any two primitive intervals in the slab, including overlapping intervals."
     },
     "unnumbered-479": {
       "status": "definition_or_hypothesis",
