@@ -29,11 +29,10 @@ def Stable (F : A → CTField Q Mat) (f : CTField Q Mat) :=
 def times (F : A → CTField Q Mat) (G : B → CTField Q Mat) (p : A × B) :
     CTField Q Mat := fun s x => F p.1 s x * G p.2 s x
 
-variable {v} {F : A → CTField Q Mat} {G : B → CTField Q Mat} {L : C → CTField Q Mat}
-  {f g : CTField Q Mat}
+variable {v}
 
-omit [DecidableEq ι] in
-theorem Stable.product (hf : Stable v F f) (hg : Stable v G g)
+theorem Stable.product {F : A → CTField Q Mat} {G : B → CTField Q Mat}
+    {L : C → CTField Q Mat} {f g : CTField Q Mat} (hf : Stable v F f) (hg : Stable v G g)
     (h : ∀ i j, CTCombination L (fun s x => F i s x * G j s x)) :
     Stable v L (fun s x => f s x*g s x) := by
   obtain ⟨ha,F',hb,hh⟩ := hf
@@ -41,28 +40,30 @@ theorem Stable.product (hf : Stable v F f) (hg : Stable v G g)
   exact ⟨ha.mul hc h,_,(hb.mul hc h).add (ha.mul hd h),
     fun s x t => (hh s x t).mul (hi s x t)⟩
 
-omit [DecidableEq ι] in
-theorem Stable.tensor (hf : Stable v F f) (hg : Stable v G g) :
+theorem Stable.tensor {F : A → CTField Q Mat} {G : B → CTField Q Mat}
+    {f g : CTField Q Mat} (hf : Stable v F f) (hg : Stable v G g) :
     Stable v (times F G) (fun s x => f s x*g s x) :=
   hf.product hg (fun i j => CTCombination.atom (F:=times F G) (i,j))
 
-omit [DecidableEq ι] in
-theorem Stable.relabel (hf : Stable v F f) (j : A → B) (hj : ∀ a,F a = G (j a)) :
+theorem Stable.relabel {F : A → CTField Q Mat} {G : B → CTField Q Mat}
+    {f : CTField Q Mat} (hf : Stable v F f) (j : A → B) (hj : ∀ a,F a = G (j a)) :
     Stable v G f := by
   obtain ⟨ha,g,hb,hg⟩ := hf
   exact ⟨ha.map j hj,g,hb.map j hj,hg⟩
 
 omit [DecidableEq ι] in
-theorem trace_map {U : B → CTField Q ℂ} (j : A → B)
+theorem trace_map {F : A → CTField Q Mat} {f : CTField Q Mat}
+    {U : B → CTField Q ℂ} (j : A → B)
     (he : ∀ a s x,(F a s x).trace = U (j a) s x) (hf : CTCombination F f) :
     CTCombination U (fun s x => (f s x).trace) := by
   induction hf with
   | zero => simp only [Matrix.trace_zero];exact .zero
-  | atom w => simp only [he];exact .atom _
+  | atom w => simp only [he];exact .atom (j w)
   | add _ _ ha hb => simp only [Matrix.trace_add];exact ha.add hb
   | scale u hu K hK _ ih => simp only [Matrix.trace_smul];exact ih.scale u hu K hK
 
-theorem Stable.traced {U : B → CTField Q ℂ} (hf : Stable v F f) (j : A → B)
+theorem Stable.traced {F : A → CTField Q Mat} {f : CTField Q Mat}
+    {U : B → CTField Q ℂ} (hf : Stable v F f) (j : A → B)
     (he : ∀ a s x,(F a s x).trace = U (j a) s x) :
     ∃ g,CTCombination U g ∧ Along v (fun s x => (f s x).trace) g := by
   obtain ⟨_,g,hg,hd⟩ := hf

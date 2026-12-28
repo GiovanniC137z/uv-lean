@@ -57,14 +57,14 @@ theorem packet_limit :
     (fun z : G.PacketSpace R J => A*(B z.1*F z.2))
   · exact fun i => ((test_meas G R g L hv ha ψ (hm i)).comp
       (read_meas G R (d i))).aestronglyMeasurable
+  · exact (hB.mul_prod hF).const_mul A
   · intro i
     filter_upwards [packet_nonzero G R (J:=J)] with z hz
     rw [test,norm_mul,norm_mul]
     have he := h (d i) (hd i) (hd' i) (sample (d i) ∘ z.2.1) z.1
     exact mul_le_mul (hb i _) (mul_le_mul he
       (free_sampled G R g L hv ha D (hd i) (hd' i) z.2 hz)
-      (norm_nonneg _) ((norm_nonneg _).trans he)) (by positivity) hA
-  · exact (hB.mul_prod hF).const_mul _
+      (norm_nonneg _) ((norm_nonneg _).trans he)) (mul_nonneg (norm_nonneg _) (norm_nonneg _)) hA
   filter_upwards [hc,packet_nonzero G R (J:=J)] with z hz hz'
   have he := read_limit G R hd ht z
   have he₁ := (continuous_fst.tendsto z).comp he

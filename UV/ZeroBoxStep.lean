@@ -53,7 +53,7 @@ theorem slope_zero : (∫ x,g x)=0 := by
     k.meas.comp (measurable_fst.add (measurable_snd.smul_const _))
   have hi : Integrable (fun z : Spatial × ℝ => g (z.1+z.2 • v)) (volume.prod segment) := by
     apply (integrable_prod_iff' hm.aestronglyMeasurable).mpr
-    refine ⟨ae_of_all _ fun _ => k.int.comp_add_right _,?_⟩
+    refine ⟨ae_of_all _ fun t => k.int.comp_add_right (t • v),?_⟩
     simp only [integral_add_right_eq_self (fun x => ‖g x‖)]
     exact integrable_const _
   have hs (x : Spatial) : f (x+v)-f x = ∫ t,g (x+t • v) ∂segment := by
