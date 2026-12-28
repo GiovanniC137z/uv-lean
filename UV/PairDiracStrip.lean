@@ -43,12 +43,12 @@ theorem rim_diff (x p : ℝ) :
     rw [Complex.ext_iff]
     simp only [mul_re,mul_im,sub_re,sub_im,ofReal_re,ofReal_im,rim,point_re,point_im]
     norm_num
-    <;> ring
+    ring
   rw [inv_sub_inv (no_zero x false p) (no_zero x true p),he,Complex.ofReal_inv]
   rw [div_eq_mul_inv]
   congr 1
   simp [rim,point]
-  <;> ring
+  ring
 
 theorem divide_rim (f : ℂ → ℂ) (p x : ℝ) :
     boundary f p x=dslope f (p:ℂ) (rim x false)-dslope f (p:ℂ) (rim x true)+
