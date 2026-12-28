@@ -3032,9 +3032,11 @@ import UV.ZeroKuboComparison
 import UV.ZeroKuboCovariance
 import UV.ZeroKuboCurvature
 import UV.ZeroKuboCylinder
+import UV.ZeroKuboExponential
 import UV.ZeroKuboInverse
 import UV.ZeroKuboIsonormal
 import UV.ZeroKuboLine
+import UV.ZeroKuboLocalized
 import UV.ZeroKuboMarginal
 import UV.ZeroKuboMesh
 import UV.ZeroKuboMetric

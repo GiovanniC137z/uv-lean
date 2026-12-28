@@ -16,8 +16,8 @@ omit [l.IsCountablyGenerated] in
 theorem between_limit {δ : ℝ} {M v : α → ℝ} {b c : ℝ}
     (hb : Tendsto M l (𝓝 b)) (hc : Tendsto v l (𝓝 c))
     (h : ∀ᶠ i in l,Between δ (M i) (v i)) : Between δ b c :=
-  ⟨le_of_tendsto_of_tendsto (hb.div_const _) hc (h.mono fun i hi => hi.1),
-    fun hd => le_of_tendsto_of_tendsto hc (hb.div_const _) (h.mono fun i hi => hi.2 hd)⟩
+  ⟨le_of_tendsto_of_tendsto (hb.div_const _) hc (h.mono fun _ hi => hi.1),
+    fun hd => le_of_tendsto_of_tendsto hc (hb.div_const _) (h.mono fun _ hi => hi.2 hd)⟩
 
 omit [IsProbabilityMeasure μ] [l.NeBot] in
 theorem weight_limit {W : α → Ω → ℝ} {w Y : Ω → ℝ}

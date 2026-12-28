@@ -40,11 +40,13 @@ theorem form_expansion (A : Mat I) (x : I → ℂ) :
 
 theorem form_skew {A : Mat I} (h : Skew A) (x : I → ℂ) : form A x=0 := by
   have he : form A x= -form A x := by
-    rw [form_expansion,Finset.sum_comm,←Finset.sum_neg_distrib]
+    rw [form_expansion]
+    conv_lhs => rw [Finset.sum_comm]
+    rw [←Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [←Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [←Complex.conj_re (conj (x j)*_),map_mul,map_mul,h,starRingEnd_self_apply]
+    rw [←Complex.conj_re (conj (x j)*_),map_mul,map_mul,h i j,starRingEnd_self_apply]
     simp only [Complex.mul_re,Complex.mul_im,Complex.conj_re,Complex.conj_im,
       Complex.neg_re,Complex.neg_im]
     ring

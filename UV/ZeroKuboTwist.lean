@@ -44,6 +44,7 @@ theorem twist_skew {A : Mat I} (h : Skew A) (hp : ∀ i,conj (p i)= -p i) :
   rw [twist_apply,twist_apply,map_mul,h,←Complex.exp_conj,map_sub,hp,hp,neg_sub_neg,mul_neg]
 
 variable [Fintype I] [DecidableEq I]
+omit [Fintype I] in
 theorem twist_pencil (A : Mat I) (t : ℝ) :
     twist p (compressedPencil A t)=compressedPencil (twist p A) t := by
   unfold compressedPencil

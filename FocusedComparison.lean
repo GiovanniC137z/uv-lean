@@ -988,8 +988,8 @@ omit [l.IsCountablyGenerated] in
 theorem between_limit {δ : ℝ} {M v : α → ℝ} {b c : ℝ}
     (hb : Tendsto M l (𝓝 b)) (hc : Tendsto v l (𝓝 c))
     (h : ∀ᶠ i in l,Between δ (M i) (v i)) : Between δ b c :=
-  ⟨le_of_tendsto_of_tendsto (hb.div_const _) hc (h.mono fun i hi => hi.1),
-    fun hd => le_of_tendsto_of_tendsto hc (hb.div_const _) (h.mono fun i hi => hi.2 hd)⟩
+  ⟨le_of_tendsto_of_tendsto (hb.div_const _) hc (h.mono fun _ hi => hi.1),
+    fun hd => le_of_tendsto_of_tendsto hc (hb.div_const _) (h.mono fun _ hi => hi.2 hd)⟩
 
 omit [IsProbabilityMeasure μ] [l.NeBot] in
 theorem weight_limit {W : α → Ω → ℝ} {w Y : Ω → ℝ}
@@ -1165,6 +1165,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
     {W : Ω → ℝ} {C : ℝ} (hw : AEStronglyMeasurable W μ)
     (hb : ∀ᵐ x ∂μ, ‖W x‖≤C)
 
+omit [IsProbabilityMeasure μ] in
 theorem variance_ae (W : Ω → ℝ) {Y Z : Ω → ℝ} (h : Y=ᵐ[μ] Z) :
     variance μ W Y=variance μ W Z := by
   have he (j : ℕ) : testMoment μ W Y j=testMoment μ W Z j :=
@@ -1311,11 +1312,13 @@ theorem form_expansion (A : Mat I) (x : I → ℂ) :
 
 theorem form_skew {A : Mat I} (h : Skew A) (x : I → ℂ) : form A x=0 := by
   have he : form A x= -form A x := by
-    rw [form_expansion,Finset.sum_comm,←Finset.sum_neg_distrib]
+    rw [form_expansion]
+    conv_lhs => rw [Finset.sum_comm]
+    rw [←Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [←Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [←Complex.conj_re (conj (x j)*_),map_mul,map_mul,h,starRingEnd_self_apply]
+    rw [←Complex.conj_re (conj (x j)*_),map_mul,map_mul,h i j,starRingEnd_self_apply]
     simp only [Complex.mul_re,Complex.mul_im,Complex.conj_re,Complex.conj_im,
       Complex.neg_re,Complex.neg_im]
     ring
@@ -1658,6 +1661,7 @@ theorem twist_skew {A : Mat I} (h : Skew A) (hp : ∀ i,conj (p i)= -p i) :
   rw [twist_apply,twist_apply,map_mul,h,←Complex.exp_conj,map_sub,hp,hp,neg_sub_neg,mul_neg]
 
 variable [Fintype I] [DecidableEq I]
+omit [Fintype I] in
 theorem twist_pencil (A : Mat I) (t : ℝ) :
     twist p (compressedPencil A t)=compressedPencil (twist p A) t := by
   unfold compressedPencil
@@ -1686,6 +1690,165 @@ theorem root_invariant {A : Mat I} (h : Skew A) (hp : ∀ i,conj (p i)= -p i)
     (t : ℝ) (i : I) :
     (inverseAt (twist p A) t * twist p A) i i=(inverseAt A t*A) i i := by
   rw [←twist_inverse p h t (pencil_firm (twist_skew p h hp) t),←twist_mul,twist_diag]
+
+end UV.SlabPhoton.FiniteHop
+
+end
+
+/-! The magnetic Wilson phase has norm one. Conjugating by a real distance function costs only the small weighted Schur norm of the change. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.FiniteHop
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped ComplexConjugate
+
+variable {I : Type} (M : Mesh I) {s B : ℝ}
+def weight (s : ℝ) (o : I) (i : I) : ℂ := (s*M.d i o : ℝ)
+def tiltStep (s : ℝ) (o i j : I) := s*M.d i o-s*M.d j o
+
+theorem weight_gap (hs : 0≤s) (o i j : I) : |tiltStep M s o i j|≤s*M.d i j := by
+  unfold tiltStep
+  have h₁ := mul_le_mul_of_nonneg_left (M.triangle i j o) hs
+  have h₂ := mul_le_mul_of_nonneg_left (M.triangle j i o) hs
+  rw [M.symm j i] at h₂
+  exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem exp_diff {x b : ℝ} (h0 : 0≤b) (hx : |x|≤b) :
+    |Real.exp x-1| ≤ b*Real.exp b := by
+  obtain ⟨hl,hu⟩ := abs_le.mp hx
+  apply abs_le.mpr
+  constructor
+  · have h := Real.add_one_le_exp x
+    have hi := mul_le_mul_of_nonneg_left (Real.one_le_exp_iff.mpr h0) h0
+    nlinarith
+  · have h := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-x)) (Real.exp_pos x).le
+    rw [←Real.exp_add,neg_add_cancel,Real.exp_zero] at h
+    nlinarith [mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hu) h0,
+      mul_le_mul_of_nonneg_right hu (Real.exp_pos x).le]
+
+theorem exp_penny {d s : ℝ} (hd : 0≤d) (hs : 0≤s) (hu : s≤1) :
+    s*d*Real.exp (s*d)*Real.exp (-3*d) ≤ s*Real.exp (-1*d) := by
+  rw [mul_assoc,←Real.exp_add,show -1*d= -d by ring]
+  calc
+    _ ≤ s*Real.exp d*Real.exp (s*d+ -3*d) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (Real.le_exp d) hs)
+        (Real.exp_pos _).le
+    _ ≤ _ := by
+      rw [mul_assoc,←Real.exp_add]
+      exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith)) hs
+
+variable (hs : 0≤s) (hu : s≤1) (hB : 0≤B) {A : Mat I}
+    (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
+include hs hu hB ha
+theorem conjugate_cost (o i j : I) :
+    ‖(twist (weight M s o) A-A) i j‖≤(s*B)*shell M 1 i j := by
+  have h := exp_diff (mul_nonneg hs (M.d0 i j)) (weight_gap M hs o i j)
+  have h1 : ‖Complex.exp (weight M s o i-weight M s o j)-1‖≤s*M.d i j*Real.exp (s*M.d i j) := by
+    unfold weight
+    rw [←Complex.ofReal_sub,←Complex.ofReal_exp,←Complex.ofReal_one,←Complex.ofReal_sub,
+      Complex.norm_real,Real.norm_eq_abs]
+    exact h
+  rw [Matrix.sub_apply,twist_apply,←sub_one_mul,norm_mul]
+  apply (mul_le_mul h1 (ha i j) (norm_nonneg _) ((norm_nonneg _).trans h1)).trans
+  simp only [shell_eq,decay]
+  have hh := mul_le_mul_of_nonneg_left (exp_penny (M.d0 i j) hs hu)
+    (mul_nonneg hB (mul_nonneg (M.r0 i) (M.r0 j)))
+  linarith only [hh]
+
+theorem conjugate_row (o i j : I) :
+    ‖twist (weight M s o) A i j‖≤B*shell M 1 i j := by
+  rw [twist_norm]
+  change Real.exp (tiltStep M s o i j) * ‖A i j‖≤_
+  apply (mul_le_mul_of_nonneg_left (ha i j) (Real.exp_pos _).le).trans
+  simp only [shell_eq,decay]
+  rw [mul_left_comm,mul_left_comm (Real.exp _),←Real.exp_add]
+  apply mul_le_mul_of_nonneg_left _ hB
+  apply mul_le_mul_of_nonneg_left _ (mul_nonneg (M.r0 i) (M.r0 j))
+  exact Real.exp_le_exp.mpr (by nlinarith [(abs_le.mp (weight_gap M hs o i j)).2,M.d0 i j])
+
+end UV.SlabPhoton.FiniteHop
+
+end
+
+/-! An entrywise bound on the non-identity piece of the inverse. The estimate is uniform on the entire radial interval. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.FiniteHop
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped ComplexConjugate
+
+variable {I : Type} [Fintype I] (M : Mesh I) {K B s : ℝ}
+    (hK : 0≤K) (hr : Row M 1 K) (hB : 0≤B)
+    (hs : 0≤s) (hu : s≤1) (hc : s*B*K≤1/2)
+
+def reserve (B K : ℝ) := B+2*B^2*K
+theorem reserve_pos (hB : 0≤B) (hK : 0≤K) : 0≤reserve B K := by unfold reserve;positivity
+
+include hr
+theorem row_square {v : I → ℂ} {i : I} (h : ∀ j, ‖v j‖≤B*shell M 1 i j) :
+    norm2 v ≤ B^2*(M.r i^2*K) := by
+  apply le_trans _ (mul_le_mul_of_nonneg_left
+    (shell_squared M (row_weaken M hr (show (1:ℝ)≤1+1 by norm_num)) i) (sq_nonneg B))
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun j _ => (pow_le_pow_left₀ (norm_nonneg _) (h j) 2).trans_eq (mul_pow ..)
+
+variable [DecidableEq I]
+include hK
+
+theorem middle_bound {A G : Mat I} (hh : Firm (1+A)) (hg : (1+A)*G=1)
+    (hi : G*(1+A)=1) (h : ∀ i j, ‖A i j‖≤B*shell M 1 i j) (i j : I) :
+    ‖(G-1) i j‖≤reserve B K * (M.r i*M.r j) := by
+  have hi' := row_square M hr hB (h i)
+  have hj' := row_square M hr hB (i:=j) (v:=fun u => A u j) (fun u =>
+    (h u j).trans_eq (by rw [shell_symm M 1 j u]))
+  have ha : ‖(A*(G*A)) i j‖ ≤ 2*B^2*K*(M.r i*M.r j) := by
+    apply le_of_sq_le_sq _ (mul_nonneg (by positivity) (mul_nonneg (M.r0 i) (M.r0 j)))
+    apply (middle hh hg A A i j).trans
+    apply (mul_le_mul (mul_le_mul_of_nonneg_left hi' (by norm_num)) hj'
+      (norm2_nonneg _) (by positivity)).trans_eq
+    ring
+  have hb : ‖A i j‖≤B*(M.r i*M.r j) := by
+    apply (h i j).trans
+    apply mul_le_mul_of_nonneg_left _ hB
+    rw [shell_eq]
+    exact mul_le_of_le_one_right (mul_nonneg (M.r0 i) (M.r0 j))
+      (Real.exp_le_one_iff.mpr (by nlinarith [M.d0 i j]))
+  rw [split_inverse hg hi,Matrix.add_apply,Matrix.neg_apply,reserve,add_mul]
+  exact (norm_add_le ..).trans (add_le_add (by rwa [norm_neg]) ha)
+
+include hs hu hc hB
+theorem inverse_bound {A : Mat I} (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
+    (h : Skew A) {t : ℝ} (ht : t∈Icc (0:ℝ) 1) (i j : I) :
+    ‖(inverseAt A t -1) i j‖ ≤ reserve B K * shell M s i j := by
+  let p := weight M s j
+  let T := twist p A
+  let U := (t:ℂ) • T
+  let G := inverseAt T t
+  have hf : Firm (1+U) := perturb M hr (mul_nonneg hs hB) h
+    (conjugate_cost M hs hu hB ha j) hc ht
+  have hg : (1+U)*G=1 := Ring.mul_inverse_cancel _ (firm_unit hf)
+  have hi : G*(1+U)=1 := Ring.inverse_mul_cancel _ (firm_unit hf)
+  have hb (k l : I) : ‖U k l‖≤B*shell M 1 k l := by
+    rw [show U=(t:ℂ) • T from rfl,Matrix.smul_apply,smul_eq_mul,norm_mul,Complex.norm_real,
+      Real.norm_of_nonneg ht.1]
+    exact (mul_le_of_le_one_left (norm_nonneg _) ht.2).trans (conjugate_row M hs hu hB ha j k l)
+  have hh : ‖twist p (inverseAt A t-1) i j‖ ≤ reserve B K * (M.r i*M.r j) := by
+    rw [twist_sub,twist_one,twist_inverse p h t hf]
+    exact middle_bound M hK hr hB hf hg hi hb i j
+  rw [twist_norm] at hh
+  simp only [p,weight,Complex.ofReal_re,M.diag,mul_zero,sub_zero] at hh
+  rw [shell_eq,decay,neg_mul,Real.exp_neg,←mul_assoc,mul_inv_eq_div,le_div_iff₀ (Real.exp_pos _),mul_comm]
+  exact hh
 
 end UV.SlabPhoton.FiniteHop
 

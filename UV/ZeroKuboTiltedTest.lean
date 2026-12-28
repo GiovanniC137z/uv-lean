@@ -15,6 +15,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasu
     {W : Ω → ℝ} {C : ℝ} (hw : AEStronglyMeasurable W μ)
     (hb : ∀ᵐ x ∂μ, ‖W x‖≤C)
 
+omit [IsProbabilityMeasure μ] in
 theorem variance_ae (W : Ω → ℝ) {Y Z : Ω → ℝ} (h : Y=ᵐ[μ] Z) :
     variance μ W Y=variance μ W Z := by
   have he (j : ℕ) : testMoment μ W Y j=testMoment μ W Z j :=
