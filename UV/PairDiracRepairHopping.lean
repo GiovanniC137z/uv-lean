@@ -52,7 +52,7 @@ theorem heating {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
   refine (mul_le_mul_of_nonneg_right h (show 0≤1+‖k‖ by positivity)).trans ?_
   calc
     _ = A*((1+‖k‖)^(n+1)*exp (-(τ*‖k‖^2))) := by unfold A; rw [pow_succ]; ring
-    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hh _ (norm_nonneg _)) ha
+    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hh ‖k‖ (norm_nonneg k)) ha
 
 theorem hop_derivatives {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
     ∃ B : ℝ, 0≤B ∧ ∀ k : K,

@@ -58,7 +58,7 @@ theorem particle_expr : particle = (1/2:ℂ) • (1+beta) := by
 
 theorem hole_sq : hole * hole = hole := projector_idempotent _ (by simp [massAxis])
 theorem particle_sq : particle * particle = particle := by
-  rw [particle,sub_mul,mul_sub,one_mul,mul_one,hole_sq]
+  rw [particle,sub_mul,one_mul,mul_sub,mul_one,hole_sq]
   abel
 
 theorem hole_particle : hole * particle = 0 := by rw [particle,mul_sub,mul_one,hole_sq,sub_self]

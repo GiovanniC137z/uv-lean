@@ -475,7 +475,7 @@ theorem heating {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
   refine (mul_le_mul_of_nonneg_right h (show 0≤1+‖k‖ by positivity)).trans ?_
   calc
     _ = A*((1+‖k‖)^(n+1)*exp (-(τ*‖k‖^2))) := by unfold A; rw [pow_succ]; ring
-    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hh _ (norm_nonneg _)) ha
+    _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hh ‖k‖ (norm_nonneg k)) ha
 
 theorem hop_derivatives {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
     ∃ B : ℝ, 0≤B ∧ ∀ k : K,
@@ -613,7 +613,7 @@ theorem particle_expr : particle = (1/2:ℂ) • (1+beta) := by
 
 theorem hole_sq : hole * hole = hole := projector_idempotent _ (by simp [massAxis])
 theorem particle_sq : particle * particle = particle := by
-  rw [particle,sub_mul,mul_sub,one_mul,mul_one,hole_sq]
+  rw [particle,sub_mul,one_mul,mul_sub,mul_one,hole_sq]
   abel
 
 theorem hole_particle : hole * particle = 0 := by rw [particle,mul_sub,mul_one,hole_sq,sub_self]
@@ -641,6 +641,272 @@ theorem opposite (m τ g : ℝ) (k : K) :
   rw [show ((diagonal m τ k:ℝ):ℂ) • (1:Spin) =
     (1/2:ℂ) • (((2*diagonal m τ k:ℝ):ℂ) • (1:Spin)) by push_cast; module,←h]
   module
+
+end UV.FixedShell
+
+end
+
+/-! The constant charged generator at one reciprocal mode, with its actual slab transfer at arbitrary hopping. The transfer length is the full slab length. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+structure Fibre where
+  m : ℝ
+  τ : ℝ
+  g : ℝ
+  k : K
+  hm : 0 < m
+  ht : 0 < τ
+
+variable (p : Fibre)
+
+def generator := repairHamiltonian p.m p.τ p.g p.k
+def freq := repairSlotEnergy p.m p.τ p.g p.k
+def kinetic := diagonal p.m p.τ p.k
+def mixing := alpha (vhop p.g p.τ p.k)
+def evol := repairSlabTransfer p.m p.τ p.g p.k
+def closing (T : ℝ) := cosh (freq p*T) + sinh (freq p*T)/freq p * kinetic p
+
+theorem generator_split :
+    generator p = (kinetic p : ℂ) • beta + mixing p := decouple p.ht _ _ _
+
+theorem freq_pos : 0 < freq p := p.hm.trans_le (repair_slot_energy_lower p.hm p.ht.le _ _)
+theorem kinetic_pos : 0 < kinetic p := p.hm.trans_le (repair_diagonal_lower p.hm p.ht.le _)
+theorem generator_norm : ‖generator p‖ = freq p := clifford_norm _
+theorem generator_sq : generator p * generator p = ((freq p^2:ℝ):ℂ) • (1:Spin) :=
+  diracSlash_sq _
+
+theorem evol_zero : evol p 0 = 1 := repair_slab_transfer_zero ..
+theorem evol_formula (t : ℝ) : evol p t =
+    (cosh (freq p*t):ℂ) • (1:Spin) - ((sinh (freq p*t)/freq p:ℝ):ℂ) • generator p := rfl
+
+theorem evol_step (t : ℝ) :
+    HasDerivAt (evol p) (-(generator p * evol p t)) t :=
+  repair_slab_transfer_equation p.hm p.ht.le _ _ _
+
+theorem evol_add (u v : ℝ) : evol p (u+v) = evol p u * evol p v := by
+  have hr : (freq p:ℂ) ≠ 0 := by exact_mod_cast (freq_pos p).ne'
+  rw [evol_formula,evol_formula,evol_formula,mul_add,Real.cosh_add,Real.sinh_add]
+  simp only [mul_sub,sub_mul,mul_smul_comm,smul_mul_assoc,smul_smul,one_mul,mul_one,generator_sq]
+  push_cast
+  match_scalars
+  all_goals field_simp
+  all_goals ring
+
+theorem evol_norm (t : ℝ) : ‖evol p t‖ ≤ exp (freq p*|t|) := by
+  have hp := freq_pos p
+  have h : |sinh (freq p*t)| = sinh (freq p*|t|) := by
+    rcases le_total 0 t with ht|ht
+    · rw [abs_of_nonneg (sinh_nonneg_iff.mpr (mul_nonneg hp.le ht)),abs_of_nonneg ht]
+    rw [abs_of_nonpos ht,mul_neg,Real.sinh_neg]
+    have h₁ := sinh_nonneg_iff.mpr (mul_nonneg hp.le (neg_nonneg.mpr ht))
+    rw [mul_neg,Real.sinh_neg] at h₁
+    rw [abs_of_nonpos (neg_nonneg.mp h₁)]
+  rw [evol_formula]
+  refine (norm_sub_le _ _).trans_eq ?_
+  rw [norm_smul,norm_smul,norm_one,mul_one,Complex.norm_real,Complex.norm_real,
+    Real.norm_of_nonneg (cosh_pos _).le,Real.norm_eq_abs,abs_div,abs_of_pos hp,generator_norm,
+    div_mul_cancel₀ _ hp.ne',h,← Real.cosh_add_sinh]
+  have hh : cosh (freq p*|t|) = cosh (freq p*t) := by
+    rw [←Real.cosh_abs (freq p*t),abs_mul,abs_of_pos hp]
+  rw [hh]
+
+theorem closing_pos {T : ℝ} (hT : 0 ≤ T) :
+    1 ≤ closing p T ∧ exp (freq p*T) ≤ 2 * closing p T := by
+  have hh := (repair_slab_hole_endpoint p.hm p.ht.le hT p.g p.k).2
+  refine ⟨hh,?_⟩
+  have h := mul_nonneg (div_nonneg
+    (sinh_nonneg_iff.mpr (mul_nonneg (freq_pos p).le hT)) (freq_pos p).le) (kinetic_pos p).le
+  rw [closing,Real.cosh_eq]
+  linarith [exp_pos (-(freq p*T))]
+
+end UV.FixedShell
+
+end
+
+/-! Onsite particle at the initial face and hole at the terminal face. Both branches are written in numerically stable order with a common nonzero denominator. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable (p : Fibre) (T : ℝ)
+
+def ret (t s : ℝ) := (closing p T:ℂ)⁻¹ •
+  (evol p (t-T) * particle * evol p (-s))
+def adv (t s : ℝ) := -((closing p T:ℂ)⁻¹ •
+  (evol p t * hole * evol p (T-s)))
+def green (t s : ℝ) := if s≤t then ret p T t s else adv p T t s
+
+theorem glue :
+    evol p (-T) * particle + hole * evol p T = (closing p T:ℂ) • (1:Spin) := by
+  have hop : generator p * particle - hole * generator p =
+      (kinetic p:ℂ) • (1:Spin) := opposite ..
+  rw [evol_formula,evol_formula,mul_neg,Real.cosh_neg,Real.sinh_neg,neg_div,
+    sub_mul,mul_sub,mul_smul_comm,smul_mul_assoc,smul_mul_assoc,mul_smul_comm,one_mul,mul_one]
+  have h : (closing p T:ℂ) • (1:Spin) =
+      (cosh (freq p*T):ℂ) • (particle+hole) + ((sinh (freq p*T)/freq p:ℝ):ℂ) •
+      (generator p * particle - hole * generator p) := by
+    rw [hop,spin_pair,smul_smul,closing,Complex.ofReal_add,Complex.ofReal_mul,add_smul]
+  rw [h,Complex.ofReal_neg]
+  module
+
+theorem jumps (hT : 0 ≤ T) (t s : ℝ) :
+    ret p T t s - adv p T t s = evol p (t-s) := by
+  have hc : (closing p T:ℂ) ≠ 0 := by
+    exact_mod_cast (zero_lt_one.trans_le (closing_pos p hT).1).ne'
+  have he := congrArg (fun M : Spin => evol p t * M * evol p (-s)) (glue p T)
+  dsimp only at he
+  rw [mul_add,add_mul,←mul_assoc,←evol_add,
+    mul_assoc (evol p t) (hole * evol p T),mul_assoc hole,←evol_add,←mul_assoc (evol p t) hole,
+    mul_smul_comm,mul_one,smul_mul_assoc,←evol_add] at he
+  rw [ret,adv,sub_neg_eq_add,←smul_add,sub_eq_add_neg t T,sub_eq_add_neg T s,
+    he,inv_smul_smul₀ hc,sub_eq_add_neg]
+
+theorem initial (s : ℝ) : particle * adv p T 0 s = 0 := by
+  rw [adv,evol_zero,one_mul,mul_neg,mul_smul_comm,←mul_assoc,particle_hole,
+    zero_mul,smul_zero,neg_zero]
+
+theorem terminal (s : ℝ) : hole * ret p T T s = 0 := by
+  rw [ret,sub_self,evol_zero,one_mul,mul_smul_comm,←mul_assoc,hole_particle,
+    zero_mul,smul_zero]
+
+theorem jump_diagonal (hT : 0≤T) (t : ℝ) : ret p T t t - adv p T t t = 1 := by
+  rw [jumps p T hT,sub_self,evol_zero]
+
+theorem pull_left (t u s : ℝ) :
+    evol p (t-u) * ret p T u s = ret p T t s ∧
+    evol p (t-u) * adv p T u s = adv p T t s := by
+  have h₁ : t-u+(u-T)=t-T := by ring
+  have h₂ : t-u+u=t := sub_add_cancel _ _
+  constructor
+  · rw [ret,ret,mul_smul_comm,←mul_assoc,←mul_assoc,←evol_add,h₁]
+  · rw [adv,adv,mul_neg,mul_smul_comm,←mul_assoc,←mul_assoc,←evol_add,h₂]
+
+end UV.FixedShell
+
+end
+
+/-! Uniform operator-norm bounds up to the actual endpoint faces. Both one-sided values at the discontinuity are bounded independently of momentum and hopping strength. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable (p : Fibre) {T : ℝ}
+
+theorem sandwich_bound (hT : 0≤T) {x y : ℝ} (h : |x|+|y| ≤ T)
+    {M : Spin} (hM : ‖M‖ ≤ 1) :
+    ‖(closing p T:ℂ)⁻¹ • (evol p x * M * evol p y)‖ ≤ 2 := by
+  have hc := zero_lt_one.trans_le (closing_pos p hT).1
+  rw [norm_smul,norm_inv,Complex.norm_real,Real.norm_of_nonneg hc.le,inv_mul_le_iff₀ hc]
+  calc
+    _ ≤ ‖evol p x * M‖ * ‖evol p y‖ := norm_mul_le _ _
+    _ ≤ (exp (freq p*|x|)*1)*exp (freq p*|y|) :=
+      mul_le_mul ((norm_mul_le _ _).trans
+        (mul_le_mul (evol_norm p x) hM (norm_nonneg _) (exp_pos _).le))
+        (evol_norm p y) (norm_nonneg _) (by positivity)
+    _ ≤ exp (freq p*T) := by
+      rw [mul_one,←exp_add,←mul_add]
+      exact exp_le_exp.mpr (mul_le_mul_of_nonneg_left h (freq_pos p).le)
+    _ ≤ _ := by rw [mul_comm (closing p T)]; exact (closing_pos p hT).2
+
+theorem green_bound {t s : ℝ} (ht : t ∈ Icc 0 T) (hs : s ∈ Icc 0 T) :
+    ‖green p T t s‖ ≤ 2 := by
+  have hT := ht.1.trans ht.2
+  unfold green
+  split_ifs with h
+  · refine sandwich_bound p hT ?_ particle_norm
+    rw [abs_of_nonpos (sub_nonpos.mpr ht.2),abs_neg,abs_of_nonneg hs.1]
+    linarith
+  rw [adv,norm_neg]
+  refine sandwich_bound p hT ?_ hole_norm
+  rw [abs_of_nonneg ht.1,abs_of_nonneg (sub_nonneg.mpr hs.2)]
+  linarith
+
+theorem green_meas (T : ℝ) :
+    Measurable (fun z : ℝ × ℝ => green p T z.1 z.2) := by
+  have hu : Continuous (evol p) := continuous_iff_continuousAt.mpr
+    fun x => (evol_step p x).continuousAt
+  have h₁ : Continuous (fun z : ℝ × ℝ => ret p T z.1 z.2) := by unfold ret; fun_prop
+  have h₂ : Continuous (fun z : ℝ × ℝ => adv p T z.1 z.2) := by unfold adv; fun_prop
+  exact Measurable.ite (measurableSet_le measurable_snd measurable_fst)
+    h₁.measurable h₂.measurable
+
+end UV.FixedShell
+
+end
+
+/-! Differentiate inside each open time chamber, leaving the discontinuity as an explicit boundary jump. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable (p : Fibre) (T : ℝ)
+
+def branch (z : Bool) := if z then ret p T else adv p T
+
+theorem slide_left (z : Bool) (t u s : ℝ) :
+    evol p (t-u) * branch p T z u s = branch p T z t s := by
+  cases z
+  · exact (pull_left p T t u s).2
+  · exact (pull_left p T t u s).1
+
+theorem slide_right (z : Bool) (t u s : ℝ) :
+    branch p T z t u * evol p (u-s) = branch p T z t s := by
+  cases z
+  · change adv p T t u * _ = adv p T t s
+    rw [adv,adv,neg_mul,smul_mul_assoc,mul_assoc _ (evol p (T-u)),←evol_add,
+      show T-u+(u-s)=T-s by ring]
+  · change ret p T t u * _ = ret p T t s
+    rw [ret,ret,smul_mul_assoc,mul_assoc _ (evol p (-u)),←evol_add,
+      show -u+(u-s) = -s by ring]
+
+theorem branch_first (z : Bool) (t s : ℝ) :
+    HasDerivAt (fun x => branch p T z x s) (-(generator p * branch p T z t s)) t := by
+  have h := ((evol_step p (t-t)).scomp t ((hasDerivAt_id' t).sub_const t)).mul_const
+    (branch p T z t s)
+  simpa only [Function.comp_def,slide_left,sub_self,evol_zero,one_smul,mul_one,neg_mul] using h
+
+theorem branch_second (z : Bool) (t s : ℝ) :
+    HasDerivAt (fun x => branch p T z t x) (branch p T z t s * generator p) s := by
+  have h := ((evol_step p (s-s)).scomp s ((hasDerivAt_id' s).const_sub s)).const_mul
+    (branch p T z t s)
+  simpa only [Function.comp_def,slide_right,sub_self,evol_zero,neg_smul,one_smul,
+    mul_one,neg_neg] using h
+
+theorem product_step (r : Fibre) (b d : Bool) (t s u : ℝ) :
+    HasDerivAt (fun x => branch p T b t x * branch r T d x s)
+      (branch p T b t u * (generator p - generator r) * branch r T d u s) u := by
+  have hv := (branch_second p T b t u).fun_mul (branch_first r T d u s)
+  simpa only [mul_sub,sub_mul,mul_assoc,mul_neg,sub_eq_add_neg] using hv
 
 end UV.FixedShell
 
