@@ -84,6 +84,7 @@ theorem short_law (hr : 0<R) (n : ℕ) (z : Step) :
     convert hh using 1
     funext v
     obtain ⟨⟨y,o⟩,rfl⟩ := (split n).symm.surjective v
-    simp only [Function.comp_apply,MeasurableEquiv.apply_symm_apply,split_join,short_cons]
+    simp only [Function.comp_apply,MeasurableEquiv.apply_symm_apply]
+    simp only [split_join,short_cons]
 
 end UV.SlabPhoton.Vacuum

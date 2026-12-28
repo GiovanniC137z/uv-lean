@@ -3026,6 +3026,7 @@ import UV.ZeroCollarImproper
 import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
+import UV.ZeroKuboVacAllocate
 import UV.ZeroKuboVacBeam
 import UV.ZeroKuboVacCharge
 import UV.ZeroKuboVacControl
@@ -3037,13 +3038,18 @@ import UV.ZeroKuboVacDisplace
 import UV.ZeroKuboVacEnergy
 import UV.ZeroKuboVacGate
 import UV.ZeroKuboVacLag
+import UV.ZeroKuboVacLiftSum
 import UV.ZeroKuboVacLine
 import UV.ZeroKuboVacMotion
+import UV.ZeroKuboVacMultiplied
 import UV.ZeroKuboVacOscillator
 import UV.ZeroKuboVacParseval
+import UV.ZeroKuboVacPayment
 import UV.ZeroKuboVacPhysical
 import UV.ZeroKuboVacPolygon
+import UV.ZeroKuboVacPrice
 import UV.ZeroKuboVacSpace
+import UV.ZeroKuboVacStrength
 import UV.ZeroKuboVacStrip
 import UV.ZeroKuboVacSynthesis
 import UV.ZeroKuboVacToneSum
@@ -3051,6 +3057,7 @@ import UV.ZeroKuboVacTotals
 import UV.ZeroKuboVacTriangular
 import UV.ZeroKuboVacUniform
 import UV.ZeroKuboVacUniformMark
+import UV.ZeroKuboVacUnroll
 import UV.ZeroKuboVacVertices
 import UV.ZeroKuboVacWave
 import UV.ZeroKuboVacWeighted

@@ -20,6 +20,8 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import UV.ContinueTwoBandFourierPhysicalPath
 import Mathlib.Logic.Equiv.Fin.Rotate
 import UV.ContinueTwoBandFourierRawCells
+import UV.ContinueOrderedHopTrace
+import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
 /-! The carrier-time white noise has a complete orthonormal system with continuous representatives. This makes each projected Coulomb potential a genuine continuous input of the slab determinant. -/
 
@@ -1490,12 +1492,12 @@ theorem physical_control : Control (fields hr a Y) (total Y) := by
     · have hl : 0≤‖w‖^2*|u| *‖y‖*total Y := by positivity
       nlinarith only [hl,show 0≤‖w‖^2*|u|^2*total Y by positivity,
         show 0≤‖w‖^2*‖y‖^2*total Y by positivity]
-    simp only [←Finset.sum_sub_distrib,assemble,travel,add_zero,Prod.mk.eta]
+    simp only [Finset.sum_sub_distrib,assemble,travel,add_zero,Prod.mk.eta]
   have hm (r a') := (vertical_cont (scalar_cont a Y R r) u v a').measurable
   have h := budget_total (fun r => (hm r y).sub (hm r 0)) (vertical_mode hr ha Y u v y)
   rw [show (Fintype.card Bool:ℝ)^2=4 by norm_num] at h
   exact h.congr fun z => by
-    rw [←Finset.sum_sub_distrib,combine_scalar,combine_scalar]
+    rw [Finset.sum_sub_distrib,combine_scalar,combine_scalar]
     rfl
 
 end UV.SlabPhoton.Vacuum
@@ -1903,7 +1905,7 @@ theorem actual_leg (w : Fin (n+1) → Wind) (v : Walk (n+1)) (i : Fin (n+1)) :
   let z := (a i).2
   have hz : z=(twoBandLiftedStep (side R) (side R) (side R)
       (winding (w i)) (v i) (v (finRotate _ i))).2 :=
-    congrArg Prod.snd (cycle_step R w v i)
+    by unfold z a;rw [cycle_step];rfl
   have hy (r : ℝ) : (v 0).2+segment a i r=(v i).2+r • z+wind R h := by
     rw [segment,←add_assoc,show (v 0).2+(beginStep a i).2=_ from hx]
     exact add_right_comm ..
@@ -1941,59 +1943,11 @@ theorem link_cont (w : Wind) :
   fun_prop
 
 theorem line_cont (w : Fin n → Wind) : Continuous (line B w) :=
-  continuous_finset_sum _ fun _ _ =>
-    (link_cont B _).comp ((continuous_apply _).prodMk (continuous_apply _))
-
-end UV.SlabPhoton.Vacuum
-
-end
-
-/-! Integrate the square of the complete current over the basepoint. The polynomial loss is harmless for the ordered path measure. No contribution is omitted for nonzero winding. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology
-namespace UV.SlabPhoton.Vacuum
-
-set_option maxHeartbeats 1500000
-
-open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
-open scoped RealInnerProductSpace ComplexConjugate ENNReal
-
-
-variable {R U : ℝ} {B : Background R} {n : ℕ}
-    (hr : 0<R) (hB : Control B U) {w : Wind} {D : Walk n} (hc : closed R w D)
-include hr hB hc
-
-theorem baseline_cost :
-    Budget (full R) (fun z => B.field z (lift R w).2) (36*(size D ^4*U)) := by
-  have hs : ‖(lift R w).2‖*R≤size D^2 := by
-    by_cases h : w=0
-    · rw [h,show (lift R 0).2=0 by ext i;simp [lift,orderedHopLattice],norm_zero,zero_mul]
-      exact sq_nonneg _
-    have hl : ‖(lift R w).2‖≤size D := by
-      rw [←show ∑ j,D j=lift R w from hc]
-      exact (le_add_of_nonneg_left (abs_nonneg _)).trans ((component_small Finset.univ D).trans
-        (le_add_of_nonneg_left zero_le_one))
-    rw [sq]
-    exact mul_le_mul hl (winding_small D hr hc h) hr.le (size_nn D)
-  apply (hB.base _).weaken
-  apply mul_le_mul_of_nonneg_left _ (by norm_num)
-  exact mul_le_mul_of_nonneg_right
-    ((pow_le_pow_left₀ (by positivity) hs 2).trans_eq (by ring)) hB.nn
-
-theorem physical_square :
-    Budget (full R) (current B D) (13048 * (1+(n:ℝ))^2*size D^4*U) := by
-  have hj := budget_total (fun j => (change_cont D j B).measurable)
-    (fun j => change_price hB D j)
-  have hh : Continuous (fun z => B.field z (lift R w).2) := B.cf.clm_apply continuous_const
-  have ht := hj.add (baseline_cost hr hB hc)
-    (Finset.measurable_sum _ fun j _ => (change_cont D j B).measurable) hh.measurable
-  apply (ht.congr (fun z => (cancel_all B D z hc).symm)).weaken
-  rw [Fintype.card_fin]
-  have hu := hB.nn
-  nlinarith only [show 0≤size D^4*U by positivity,show 0≤(n:ℝ)*size D^4*U by positivity,
-    show 0≤(n:ℝ)^2*size D^4*U by positivity]
+  by
+    unfold line
+    apply continuous_finset_sum
+    intro i _
+    exact (link_cont B (w i)).comp ((continuous_apply i).prodMk (continuous_apply (finRotate n i)))
 
 end UV.SlabPhoton.Vacuum
 
@@ -2056,7 +2010,7 @@ theorem translated_strip (hr : 0<R) (h : Fin n → Wind) :
   have he (i j) : ((z i).2 j+side R*(h i j:ℝ))/side R=(z i).2 j/side R+(h i j:ℝ) :=
     by field_simp
   change (fun i j => ⌊((z i).2 j+side R*(h i j:ℝ))/side R⌋)=h ↔ _
-  simp only [he,funext_iff,Int.floor_add_intCast,add_eq_right,Int.floor_eq_zero_iff,
+  simp only [he,funext_iff,Int.floor_add_intCast,add_eq_right,Int.floor_eq_zero_iff,mem_Ico,
     show ∀ x : ℝ, 0≤x/side R ↔ 0≤x from fun x =>
       by simpa using (le_div_iff₀ hp : (0:ℝ)≤x/side R ↔ _),
     div_lt_one hp]
@@ -2075,7 +2029,9 @@ theorem unfold_lifts (hr : 0<R) (F : Walk n → ℝ≥0∞) :
   apply tsum_congr
   intro h
   let T := fun i => lifts R (h i)
-  have he := (measurePreserving_add_right volume T).setLIntegral_comp_preimage_emb
+  letI : (volume : Measure Step).IsAddRightInvariant := by
+    rw [Measure.volume_eq_prod];infer_instance
+  have he := (measurePreserving_add_right (volume : Measure (Fin n → Step)) T).setLIntegral_comp_preimage_emb
     (Homeomorph.addRight T).measurableEmbedding F (stripSet R h)
   rw [translated_strip hr h] at he
   exact he
@@ -2168,7 +2124,557 @@ theorem short_law (hr : 0<R) (n : ℕ) (z : Step) :
     convert hh using 1
     funext v
     obtain ⟨⟨y,o⟩,rfl⟩ := (split n).symm.surjective v
-    simp only [Function.comp_apply,MeasurableEquiv.apply_symm_apply,split_join,short_cons]
+    simp only [Function.comp_apply,MeasurableEquiv.apply_symm_apply]
+    simp only [split_join,short_cons]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Independent windings may equivalently be indexed by their sum and all lifts except the return leg. The actual order of the polygon is preserved. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {n : ℕ} {R : ℝ}
+
+def allocation (n : ℕ) : Wind × (Fin n → Wind) ≃ (Fin (n+1) → Wind) where
+  toFun z := Fin.snoc (α:=fun _ => Wind) z.2 (z.1-∑ j,z.2 j)
+  invFun f := (∑ j,f j,fun j => f j.castSucc)
+  left_inv z := by simp [Fin.sum_univ_castSucc]
+  right_inv f := by
+    funext i
+    refine Fin.lastCases ?_ (fun _ => ?_) i <;> simp [Fin.sum_univ_castSucc]
+
+def ringWalk (R : ℝ) (w : Wind) (d : Walk n) : Walk (n+1) :=
+  Fin.snoc (α:=fun _ => Step) d (lifts R w-∑ j,d j)
+
+theorem ring_first (R : ℝ) (w : Wind) (d : Walk n) (j : Fin n) :
+    ringWalk R w d j.castSucc=d j := by simp [ringWalk]
+
+theorem ring_last (R : ℝ) (w : Wind) (d : Walk n) :
+    ringWalk R w d (Fin.last n)=orderedHopWindClose (side R) w d := by
+  rw [ringWalk,Fin.snoc_last]
+  change (0,orderedHopLattice (side R) w)-(∑ j,d j)=_
+  simp [orderedHopWindClose,orderedHopClosingStep,sub_eq_add_neg]
+
+theorem ring_cont (R : ℝ) (w : Wind) :
+    Continuous (ringWalk R w (n:=n)) := by
+  apply continuous_pi
+  intro j
+  refine Fin.lastCases ?_ (fun i => ?_) j
+  · simp only [ringWalk,Fin.snoc_last]
+    fun_prop
+  simp only [ring_first]
+  exact continuous_apply _
+
+theorem ring_closed (R : ℝ) (w : Wind) (d : Walk n) : closed R w (ringWalk R w d) := by
+  simp [closed,ringWalk,Fin.sum_univ_castSucc]
+  rfl
+
+theorem ring_length (R : ℝ) (w : Wind) (d : Walk n) :
+    length (ringWalk R w d) = orderedHopWindLength (side R) w d := by
+  rw [length,Fin.sum_univ_castSucc,ring_last,add_comm]
+  simp only [orderedHopWindLength,ring_first]
+
+theorem determined {w : Wind} {D : Walk (n+1)} (hc : closed R w D) :
+    D=ringWalk R w (fun i : Fin n => D i.castSucc) := by
+  funext j
+  refine Fin.lastCases ?_ (fun i => (ring_first ..).symm) j
+  rw [ringWalk,Fin.snoc_last]
+  rw [closed,Fin.sum_univ_castSucc] at hc
+  exact eq_sub_iff_add_eq.mpr ((add_comm ..).trans hc)
+
+theorem allocate (R : ℝ) (w : Wind) (h : Fin n → Wind) (z : Step) (v : Walk n) :
+    cycle R (allocation n (w,h)) (rootJoin z v) =
+    ringWalk R w (fun i => raw z v i+lifts R (h i)) := by
+  have hs : (∑ j, allocation n (w,h) j)=w := by
+    simp [allocation,Fin.sum_univ_castSucc]
+  have hc := cycle_closed R (allocation n (w,h)) (rootJoin z v)
+  rw [hs] at hc
+  rw [determined hc]
+  apply congrArg (ringWalk R w)
+  funext i
+  rw [cycle,rotate_cast]
+  simp [allocation,rootJoin,raw]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Uniform summability of the complete return density after the loss of two powers of the hop count and four powers of the length. The zero winding is kept explicitly. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {n : ℕ} {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R)
+def fee (m σ g R : ℝ) (d : Walk n) :=
+  orderedHopPathEnvelope m σ g 2 4 d + orderedHopWindRemainder m σ g (side R) 2 4 d
+def bill (m σ g R : ℝ) (n : ℕ) := ∫ d : Walk n,fee m σ g R d
+def cost (m σ g R : ℝ) (w : Wind) (d : Walk n) :=
+  orderedHopWindCost m σ g (side R) 2 4 w d
+
+include hR in
+theorem large : 1≤side R := by unfold side;nlinarith [Real.pi_gt_three]
+
+include hs in
+theorem fee_nn (m g R : ℝ) (d : Walk n) : 0≤fee m σ g R d :=
+  add_nonneg (orderedHop_path_envelope_nonneg hs _ _ _) (tsum_nonneg (fun w => by
+    split <;> first | exact le_rfl | exact orderedHop_wind_cost_nonneg hs _ _ _ _ _ _ _))
+
+include hs in
+theorem bill_nn (m g R : ℝ) (n : ℕ) : 0≤bill m σ g R n :=
+  integral_nonneg (fee_nn hs m g R)
+
+include hs hg
+theorem fees :
+    ∃ C : ℝ,0≤C ∧ ∀ R : ℝ,1≤R →
+      (∀ n : ℕ,Integrable (fee (n:=n) m σ g R)) ∧
+      Summable (bill m σ g R) ∧ (∑' n,bill m σ g R n) ≤ C := by
+  obtain ⟨hi,hz⟩ := orderedHop_path_moments_summable hs hg 2 4
+  obtain ⟨δ,C,hd,hc,h⟩ := orderedHop_all_winding_error hs hg 2 4
+  refine ⟨(∑' n : ℕ,∫ d : Walk n,orderedHopPathEnvelope m σ g 2 4 d)+C,
+    add_nonneg (tsum_nonneg (fun _ => integral_nonneg
+      (fun d => orderedHop_path_envelope_nonneg hs _ _ d))) hc,?_⟩
+  intro R hr
+  obtain ⟨hj,hw,he⟩ := h (side R) (large hr)
+  refine ⟨fun n => (hi n).add (hj n),?_⟩
+  let F (n : ℕ) := ∫ d : Walk n,orderedHopPathEnvelope m σ g 2 4 d
+  let G (n : ℕ) := ∫ d : Walk n,orderedHopWindRemainder m σ g (side R) 2 4 d
+  have heq : bill m σ g R=fun n => F n+G n := funext fun n => integral_add (hi n) (hj n)
+  rw [heq]
+  refine ⟨hz.add hw,?_⟩
+  rw [Summable.tsum_add (show Summable F from hz) (show Summable G from hw)]
+  exact add_le_add le_rfl (he.trans (mul_le_of_le_one_left hc
+    (exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd.le)
+      (zero_le_one.trans (large hr))))))
+
+include hR
+theorem cost_sum (d : Walk n) :
+    (∑' w, ENNReal.ofReal (cost m σ g R w d))=ENNReal.ofReal (fee m σ g R d) := by
+  let F (w) := if w=0 then 0 else cost m σ g R w d
+  have hf : Summable F := orderedHop_nonzero_cost_summable hs hg (large hR) 2 4 d
+  have hn (w) : 0≤F w := by
+    unfold F
+    split
+    · exact le_rfl
+    exact orderedHop_wind_cost_nonneg hs _ _ _ _ _ _ _
+  have hz : cost m σ g R 0 d=orderedHopPathEnvelope m σ g 2 4 d :=
+    orderedHop_zero_winding_density ..
+  have he (w) : ENNReal.ofReal (cost m σ g R w d) =
+      (if w=0 then ENNReal.ofReal (orderedHopPathEnvelope m σ g 2 4 d) else 0)+
+      ENNReal.ofReal (F w) := by by_cases hw : w=0 <;> simp [hw,F,hz]
+  simp_rw [he]
+  rw [ENNReal.tsum_add,tsum_ite_eq,← ENNReal.ofReal_tsum_of_nonneg hn hf,
+    ← ENNReal.ofReal_add (orderedHop_path_envelope_nonneg hs _ _ _) (tsum_nonneg hn)]
+  rfl
+
+theorem integrated_cost (n : ℕ) :
+    (∑' w,∫⁻ d : Walk n,ENNReal.ofReal (cost m σ g R w d))=
+      ENNReal.ofReal (bill m σ g R n) := by
+  obtain ⟨_,_,h⟩ := fees hs hg
+  rw [←lintegral_tsum (fun w => ((orderedHop_wind_cost_cont m σ g (side R) 2 4 w).measurable.ennreal_ofReal).aemeasurable)]
+  simp_rw [cost_sum hs hg hR]
+  exact (ofReal_integral_eq_lintegral_ofReal ((h R hR).1 n)
+    (ae_of_all _ fun d => fee_nn hs _ _ _ d)).symm
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Absolute matter weight with the actual onsite orientation and sign. All windings and both directions of carrier propagation are retained. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {n : ℕ} {R m g σ : ℝ}
+def sign (m σ g : ℝ) (D : Walk n) : ℝ :=
+  ∏ j,g * orderedHopOrientedWeight m σ (decide (j.val%2=0)) (D j)
+def major (m σ g : ℝ) (D : Walk n) : ℝ :=
+  |g|^n * ∏ j, orderedHopDensity m σ (D j)
+
+theorem sign_meas (m σ g : ℝ) (n : ℕ) : Measurable (sign (n:=n) m σ g) :=
+  Finset.measurable_prod _ fun j _ => measurable_const.mul
+    ((orderedHop_oriented_measurable ..).comp (measurable_pi_apply j))
+
+theorem sign_bound (hs : 0<σ) (m g : ℝ) (D : Walk n) :
+    |sign m σ g D| ≤ major m σ g D := by
+  rw [sign,major,Finset.abs_prod]
+  simp only [abs_mul,Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+  exact mul_le_mul_of_nonneg_left (Finset.prod_le_prod (fun _ _ => abs_nonneg _)
+    (fun _ _ => orderedHop_oriented_bound hs _ _ _)) (by positivity)
+
+theorem cost_identity (R m σ g : ℝ) (w : Wind) (d : Walk n) :
+    cost m σ g R w d =
+      major m σ g (ringWalk R w d) * ((1+(n:ℝ))^2 * size (ringWalk R w d)^4) := by
+  simp only [cost,orderedHopWindCost,major,size,ring_length,Fin.prod_univ_castSucc,ring_first,ring_last]
+  ring
+
+theorem payment (hs : 0<σ) (R m g : ℝ) (w : Wind) (d : Walk n) :
+    |sign m σ g (ringWalk R w d)| * ((1+(n:ℝ))^2*size (ringWalk R w d)^4) ≤
+    cost m σ g R w d := by
+  rw [cost_identity]
+  exact mul_le_mul_of_nonneg_right (sign_bound hs ..) (by positivity)
+
+theorem no_marks (hs : 0<σ) (R m g : ℝ) (w : Wind) (d : Walk n) :
+    |sign m σ g (ringWalk R w d)| ≤ cost m σ g R w d := by
+  refine le_trans (le_mul_of_one_le_right (abs_nonneg _) ?_) (payment hs R m g w d)
+  exact one_le_mul_of_one_le_of_one_le
+    (one_le_pow₀ (le_add_of_nonneg_right (by positivity)))
+    (one_le_pow₀ (le_add_of_nonneg_right (length_nn _)))
+
+theorem current_cont (B : Background R) (n : ℕ) :
+    Continuous (fun p : Step × Walk n => current B p.2 p.1) := by
+  apply continuous_finset_sum
+  intro i _
+  have ho : Continuous (fun z : Step × Walk n => beginStep z.2 i) :=
+    (origin_cont _).comp continuous_snd
+  have he : Continuous (fun z : Step × Walk n => endStep z.2 i) :=
+    (origin_cont _).comp continuous_snd
+  have hs := B.cs
+  have hf := B.cf
+  have ht : Continuous (fun z : Step × Walk n =>
+      ∫ t in (0:ℝ)..(1:ℝ),B.field (z.1.1+(endStep z.2 i).1,z.1.2+segment z.2 i t) (z.2 i).2) := by
+    apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+    dsimp [Function.uncurry,segment,beginStep,endStep]
+    have h (j : ℕ) := origin_cont (n:=n) j
+    fun_prop
+  apply Continuous.add _ ht
+  have hp (u : Step × Walk n → ℝ) (hu : Continuous u) :
+      Continuous (fun z => ∫ t in (0:ℝ)..u z,B.scalarPart (t,z.1.2+(beginStep z.2 i).2)) := by
+    apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous _ hu
+    dsimp [Function.uncurry,beginStep]
+    have h (j : ℕ) := origin_cont (n:=n) j
+    fun_prop
+  have hv (z : Step × Walk n) :=
+    primitive_move (z.1.1+(beginStep z.2 i).1) (z.1.1+(endStep z.2 i).1)
+      (f:=fun t => B.scalarPart (t,z.1.2+(beginStep z.2 i).2))
+      (B.cs.comp (continuous_id.prodMk continuous_const))
+  simp only [vertical,hv]
+  exact (hp _ (continuous_fst.fst.add he.fst)).sub (hp _ (continuous_fst.fst.add ho.fst))
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Integrate the square of the complete current over the basepoint. The polynomial loss is harmless for the ordered path measure. No contribution is omitted for nonzero winding. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {R U : ℝ} {B : Background R} {n : ℕ}
+    (hr : 0<R) (hB : Control B U) {w : Wind} {D : Walk n} (hc : closed R w D)
+include hr hB hc
+
+theorem baseline_cost :
+    Budget (full R) (fun z => B.field z (lift R w).2) (36*(size D ^4*U)) := by
+  have hs : ‖(lift R w).2‖*R≤size D^2 := by
+    by_cases h : w=0
+    · rw [h,show (lift R 0).2=0 by ext i;simp [lift,orderedHopLattice],norm_zero,zero_mul]
+      exact sq_nonneg _
+    have hl : ‖(lift R w).2‖≤size D := by
+      rw [←show ∑ j,D j=lift R w from hc]
+      exact (le_add_of_nonneg_left (abs_nonneg _)).trans ((component_small Finset.univ D).trans
+        (le_add_of_nonneg_left zero_le_one))
+    rw [sq]
+    exact mul_le_mul hl (winding_small D hr hc h) hr.le (size_nn D)
+  apply (hB.base _).weaken
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  exact mul_le_mul_of_nonneg_right
+    ((pow_le_pow_left₀ (by positivity) hs 2).trans_eq (by ring)) hB.nn
+
+theorem physical_square :
+    Budget (full R) (current B D) (13048 * (1+(n:ℝ))^2*size D^4*U) := by
+  have hj := budget_total (fun j => (change_cont D j B).measurable)
+    (fun j => change_price hB D j)
+  have hh : Continuous (fun z => B.field z (lift R w).2) := B.cf.clm_apply continuous_const
+  have ht := hj.add (baseline_cost hr hB hc)
+    (Finset.measurable_sum _ fun j _ => (change_cont D j B).measurable) hh.measurable
+  apply (ht.congr (fun z => (cancel_all B D z hc).symm)).weaken
+  rw [Fintype.card_fin]
+  have hu := hB.nn
+  nlinarith only [show 0≤size D^4*U by positivity,show 0≤(n:ℝ)*size D^4*U by positivity,
+    show 0≤(n:ℝ)^2*size D^4*U by positivity]
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Unfolding for nonnegative functions. No conditional interchange or a priori integrability of the interacting weight is used. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {n : ℕ} {R : ℝ}
+
+def carry (R : ℝ) (z : Step) :=
+  winding.symm (-(twoBandCellIndex (side R) (side R) (side R) z.2))
+
+theorem reduce_shift (R : ℝ) (z : Step) : reduce R z=z+lifts R (carry R z) := by
+  rw [lift_coe,carry,Equiv.apply_symm_apply]
+  exact Prod.ext (add_zero _).symm rfl
+
+def translate (R : ℝ) (h : Fin n → Wind) (d : Walk n) : Walk n :=
+  fun i => d i+lifts R (h i)
+
+theorem translate_cont (R : ℝ) (h : Fin n → Wind) :
+    Continuous (translate R h) := by unfold translate;fun_prop
+
+theorem carry_sum (R : ℝ) (G : Walk n → ℝ≥0∞) (z : Step) (v : Walk n) :
+    (∑' h, G (translate R h (raw z v))) = ∑' h, G (translate R h (short R z v)) := by
+  let r := fun i => carry R (raw z v i)
+  rw [←(Equiv.addLeft r).tsum_eq]
+  apply tsum_congr
+  intro h
+  apply congrArg G
+  funext i
+  change raw z v i+lifts R (r i+h i)=reduce R (raw z v i)+lifts R (h i)
+  rw [map_add,reduce_shift,←add_assoc]
+
+theorem free_lifts (hr : 0<R) (z : Step) {G : Walk n → ℝ≥0∞} (hG : Measurable G) :
+    (∫⁻ v, ∑' h,G (translate R h (raw z v)) ∂traceLaw (full R) n) = ∫⁻ d,G d := by
+  have hm (h) : Measurable (fun v => G (translate R h v)) :=
+    hG.comp (translate_cont R h).measurable
+  have hm' : Measurable (fun v => ∑' h,G (translate R h v)) := Measurable.ennreal_tsum hm
+  simp_rw [carry_sum R G z]
+  rw [(short_law hr n z).lintegral_comp hm',lintegral_tsum (fun h => (hm h).aemeasurable)]
+  exact unfold_lifts hr G
+
+theorem free_ring (hr : 0<R) (z : Step) {F : Walk (n+1) → ℝ≥0∞} (hF : Measurable F) :
+    (∫⁻ v,∑' w,F (cycle R w (rootJoin z v)) ∂traceLaw (full R) n) =
+      ∑' w,∫⁻ d,F (ringWalk R w d) := by
+  have hm (k) : Measurable (fun v : Walk n => F (cycle R (allocation n k) (rootJoin z v))) :=
+    hF.comp ((cycle_cont ..).comp ((join_cont n).comp
+      (continuous_const.prodMk continuous_id))).measurable
+  have he (v : Walk n) :
+      (∑' w,F (cycle R w (rootJoin z v))) =
+      (∑' k,F (cycle R (allocation n k) (rootJoin z v))) :=
+    ((allocation n).tsum_eq _).symm
+  simp_rw [he]
+  rw [lintegral_tsum (fun k => (hm k).aemeasurable),
+    ENNReal.tsum_prod (f:=fun w h => ∫⁻ v,F (cycle R (allocation n (w,h)) (rootJoin z v))
+      ∂traceLaw (full R) n)]
+  apply tsum_congr
+  intro w
+  rw [←lintegral_tsum (fun h => (hm (w,h)).aemeasurable)]
+  simp_rw [allocate]
+  exact free_lifts hr z (G:=fun d => F (ringWalk R w d)) (hF.comp (ring_cont R w).measurable)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Fubini on the slab with a nonnegative integrand. Interior carrier vertices are enlarged to the full time line. The root remains in the physical preparation interval. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {n : ℕ} {R : ℝ} (hr : 0<R) (L : ℝ)
+abbrev law (L R : ℝ) (n : ℕ) := traceLaw (slab L R) n
+
+instance (L R : ℝ) (n : ℕ) : IsFiniteMeasure (law L R n) := by
+  unfold law traceLaw
+  infer_instance
+
+theorem first_vertex (L R : ℝ) (n : ℕ)
+    {G : Walk (n+1) → ℝ≥0∞} (hG : Measurable G) :
+    (∫⁻ v,G v ∂law L R (n+1)) =
+    ∫⁻ z,∫⁻ v,G (rootJoin z v) ∂law L R n ∂slab L R := by
+  have hm := split_law (slab L R) n
+  have hm' : MeasurePreserving (Function.uncurry (rootJoin (n:=n)))
+      ((slab L R).prod (law L R n)) (law L R (n+1)) := by
+    rw [show Function.uncurry (rootJoin (n:=n))=(split n).symm from funext fun z =>
+      (split_join z.1 z.2).symm]
+    exact hm.symm
+  rw [←hm'.lintegral_comp hG,lintegral_prod _ (hG.comp hm'.measurable).aemeasurable]
+  rfl
+
+def asRing (R : ℝ) (F : Step → Walk (n+1) → ℝ≥0∞) (w : Wind) (z : Step) (d : Walk n) :=
+  F z (ringWalk R w d)
+
+include hr in
+theorem unroll {F : Step → Walk (n+1) → ℝ≥0∞} (hF : Measurable (Function.uncurry F)) :
+    (∑' w,∫⁻ v,F (v 0) (cycle R w v) ∂law L R (n+1)) ≤
+    ∑' w,∫⁻ d,∫⁻ z,F z (ringWalk R w d) ∂slab L R := by
+  have hm (w) : Measurable (fun v : Walk (n+1) => F (v 0) (cycle R w v)) :=
+    hF.comp ((measurable_pi_apply 0).prodMk (cycle_cont R w).measurable)
+  have hi (w) : Measurable (Function.uncurry (asRing R F w)) :=
+    hF.comp (measurable_fst.prodMk ((ring_cont ..).measurable.comp measurable_snd))
+  rw [←lintegral_tsum (fun w => (hm w).aemeasurable),
+    first_vertex L R n (Measurable.ennreal_tsum hm)]
+  apply le_trans (b:=∫⁻ z, ∑' w,∫⁻ d,asRing R F w z d ∂volume ∂slab L R)
+  · apply lintegral_mono
+    intro z
+    have he : Measurable (F z) :=
+      hF.comp (measurable_const.prodMk measurable_id)
+    apply le_trans _ (free_ring hr z he).le
+    exact lintegral_mono' (product_le L R n) (fun v => le_rfl)
+  rw [lintegral_tsum (fun w => (hi w).lintegral_prod_right.aemeasurable)]
+  apply le_of_eq
+  apply tsum_congr
+  intro w
+  exact lintegral_lintegral_swap (hi w).aemeasurable
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! Per-shape estimates for the actual slab and the joint white norm. The volume factor occurs only in the unmarked estimate. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+variable {R U σ : ℝ} (hr : 0<R) (hs : 0<σ)
+    {B : Background R} (hB : Control B U)
+    (L m g : ℝ) {n : ℕ} (w : Wind) (d : Walk n)
+
+theorem slab_le (L R : ℝ) : slab L R ≤ full R := by
+  have hp : full R=volume.restrict (region R) := by
+    rw [full,box,region,Measure.volume_eq_prod,←Measure.prod_restrict,Measure.restrict_univ]
+  rw [hp]
+  exact Measure.restrict_mono (Set.prod_mono (subset_univ _) (Subset.refl _)) le_rfl
+
+include hs in
+theorem mass_payment (R : ℝ) :
+    (∫⁻ _ : Step, ENNReal.ofReal |sign m σ g (ringWalk R w d)| ∂slab L R) ≤
+      ENNReal.ofReal ((slab L R).real univ)*ENNReal.ofReal (cost m σ g R w d) := by
+  rw [lintegral_const,measureReal_def,ENNReal.ofReal_toReal (measure_ne_top _ _),mul_comm]
+  exact mul_le_mul_left' (ENNReal.ofReal_le_ofReal (no_marks hs R m g w d)) _
+
+include hr hs hB in
+theorem mark_payment :
+    (∫⁻ z, ENNReal.ofReal (|sign m σ g (ringWalk R w d)| *
+      current B (ringWalk R w d) z ^2) ∂slab L R) ≤
+      ENNReal.ofReal (52192*U)*ENNReal.ofReal (cost m σ g R w d) := by
+  let D := ringWalk R w d
+  have ht := physical_square hr hB (ring_closed R w d)
+  apply (lintegral_mono' (slab_le L R) le_rfl).trans
+  simp_rw [ENNReal.ofReal_mul (abs_nonneg _)]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+    ←ofReal_integral_eq_lintegral_ofReal ht.1 (ae_of_all _ fun _ => sq_nonneg _),
+    ← ENNReal.ofReal_mul (abs_nonneg _),← ENNReal.ofReal_mul (mul_nonneg (by norm_num) hB.nn)]
+  refine ENNReal.ofReal_le_ofReal (le_trans (mul_le_mul_of_nonneg_left ht.2 (abs_nonneg _)) ?_)
+  apply le_trans _ (mul_le_mul_of_nonneg_left (payment hs R m g w d)
+    (mul_nonneg (by norm_num) hB.nn))
+  have hn : (1+((n+1:ℕ):ℝ))^2≤4*(1+(n:ℝ))^2 := by push_cast;nlinarith
+  apply le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hn (by norm_num : (0:ℝ)≤13048))
+      (show 0≤size D ^4 by positivity)) hB.nn) (abs_nonneg _))
+  exact le_of_eq (by unfold D;ring)
+
+end UV.SlabPhoton.Vacuum
+
+end
+
+/-! The product measure here is the original winding count times the product of the vertex measures in the finite slab. It is kept fixed throughout the approximation. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Vacuum
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.SectorPlane.OrderedTwoBandPath Real
+open scoped RealInnerProductSpace ComplexConjugate ENNReal
+
+
+abbrev Polygon (n : ℕ) := (Fin n → Wind) × Walk n
+def polygons (L R : ℝ) (n : ℕ) : Measure (Polygon n) := Measure.count.prod (law L R n)
+instance (L R : ℝ) (n : ℕ) : SigmaFinite (polygons L R n) := by unfold polygons;infer_instance
+
+variable {n : ℕ} {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R) (L : ℝ)
+def stepsOf (R : ℝ) (P : Polygon n) := cycle R P.1 P.2
+def signed (m σ g R : ℝ) (P : Polygon n) := sign m σ g (stepsOf R P)
+def charge (B : Background R) (P : Polygon n) := line B P.1 P.2
+
+theorem pieces {X Y Z : Type} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
+    [Countable X] [MeasurableSingletonClass X] (f : X → Y → Z) (hf : ∀ x,Measurable (f x)) :
+    Measurable (Function.uncurry f) := by
+  exact measurable_from_prod_countable_right hf
+
+theorem steps_meas (R : ℝ) (n : ℕ) : Measurable (stepsOf (n:=n) R) :=
+  pieces (cycle R) (fun w => (cycle_cont R w).measurable)
+
+theorem signed_meas (m σ g R : ℝ) (n : ℕ) : Measurable (signed (n:=n) m σ g R) :=
+  (sign_meas m σ g n).comp (steps_meas R n)
+
+theorem charge_meas (B : Background R) (n : ℕ) : Measurable (charge (n:=n) B) :=
+  pieces (line B) (fun w => (line_cont B w).measurable)
+
+theorem over_sum {f : Polygon n → ℝ≥0∞} (hf : Measurable f) (R L : ℝ) :
+    (∫⁻ P,f P ∂polygons L R n) = ∑' w,∫⁻ v,f (w,v) ∂law L R n := by
+  rw [polygons,lintegral_prod _ hf.aemeasurable,lintegral_count]
+
+include hs hg hR in
+theorem exchange {F : Step → Walk (n+1) → ℝ≥0∞} (hF : Measurable (Function.uncurry F))
+    {C : ℝ} (hC : 0≤C)
+    (h : ∀ w d,(∫⁻ z,F z (ringWalk R w d) ∂slab L R)≤
+      ENNReal.ofReal C*ENNReal.ofReal (cost m σ g R w d)) :
+    (∑' w,∫⁻ v,F (v 0) (cycle R w v) ∂law L R (n+1)) ≤ ENNReal.ofReal (C*bill m σ g R n) := by
+  have hr := zero_lt_one.trans_le hR
+  apply (unroll hr L hF).trans
+  rw [ENNReal.ofReal_mul hC,←integrated_cost hs hg hR,←ENNReal.tsum_mul_left]
+  apply ENNReal.tsum_le_tsum
+  intro w
+  rw [←lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  exact lintegral_mono (h w)
 
 end UV.SlabPhoton.Vacuum
 

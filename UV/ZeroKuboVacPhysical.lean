@@ -28,7 +28,7 @@ theorem actual_leg (w : Fin (n+1) → Wind) (v : Walk (n+1)) (i : Fin (n+1)) :
   let z := (a i).2
   have hz : z=(twoBandLiftedStep (side R) (side R) (side R)
       (winding (w i)) (v i) (v (finRotate _ i))).2 :=
-    congrArg Prod.snd (cycle_step R w v i)
+    by unfold z a;rw [cycle_step];rfl
   have hy (r : ℝ) : (v 0).2+segment a i r=(v i).2+r • z+wind R h := by
     rw [segment,←add_assoc,show (v 0).2+(beginStep a i).2=_ from hx]
     exact add_right_comm ..
@@ -66,7 +66,10 @@ theorem link_cont (w : Wind) :
   fun_prop
 
 theorem line_cont (w : Fin n → Wind) : Continuous (line B w) :=
-  continuous_finset_sum _ fun _ _ =>
-    (link_cont B _).comp ((continuous_apply _).prodMk (continuous_apply _))
+  by
+    unfold line
+    apply continuous_finset_sum
+    intro i _
+    exact (link_cont B (w i)).comp ((continuous_apply i).prodMk (continuous_apply (finRotate n i)))
 
 end UV.SlabPhoton.Vacuum

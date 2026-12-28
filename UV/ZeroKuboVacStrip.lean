@@ -58,7 +58,7 @@ theorem translated_strip (hr : 0<R) (h : Fin n → Wind) :
   have he (i j) : ((z i).2 j+side R*(h i j:ℝ))/side R=(z i).2 j/side R+(h i j:ℝ) :=
     by field_simp
   change (fun i j => ⌊((z i).2 j+side R*(h i j:ℝ))/side R⌋)=h ↔ _
-  simp only [he,funext_iff,Int.floor_add_intCast,add_eq_right,Int.floor_eq_zero_iff,
+  simp only [he,funext_iff,Int.floor_add_intCast,add_eq_right,Int.floor_eq_zero_iff,mem_Ico,
     show ∀ x : ℝ, 0≤x/side R ↔ 0≤x from fun x =>
       by simpa using (le_div_iff₀ hp : (0:ℝ)≤x/side R ↔ _),
     div_lt_one hp]
@@ -77,7 +77,9 @@ theorem unfold_lifts (hr : 0<R) (F : Walk n → ℝ≥0∞) :
   apply tsum_congr
   intro h
   let T := fun i => lifts R (h i)
-  have he := (measurePreserving_add_right volume T).setLIntegral_comp_preimage_emb
+  letI : (volume : Measure Step).IsAddRightInvariant := by
+    rw [Measure.volume_eq_prod];infer_instance
+  have he := (measurePreserving_add_right (volume : Measure (Fin n → Step)) T).setLIntegral_comp_preimage_emb
     (Homeomorph.addRight T).measurableEmbedding F (stripSet R h)
   rw [translated_strip hr h] at he
   exact he

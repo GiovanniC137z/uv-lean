@@ -52,12 +52,12 @@ theorem physical_control : Control (fields hr a Y) (total Y) := by
     · have hl : 0≤‖w‖^2*|u| *‖y‖*total Y := by positivity
       nlinarith only [hl,show 0≤‖w‖^2*|u|^2*total Y by positivity,
         show 0≤‖w‖^2*‖y‖^2*total Y by positivity]
-    simp only [←Finset.sum_sub_distrib,assemble,travel,add_zero,Prod.mk.eta]
+    simp only [Finset.sum_sub_distrib,assemble,travel,add_zero,Prod.mk.eta]
   have hm (r a') := (vertical_cont (scalar_cont a Y R r) u v a').measurable
   have h := budget_total (fun r => (hm r y).sub (hm r 0)) (vertical_mode hr ha Y u v y)
   rw [show (Fintype.card Bool:ℝ)^2=4 by norm_num] at h
   exact h.congr fun z => by
-    rw [←Finset.sum_sub_distrib,combine_scalar,combine_scalar]
+    rw [Finset.sum_sub_distrib,combine_scalar,combine_scalar]
     rfl
 
 end UV.SlabPhoton.Vacuum
