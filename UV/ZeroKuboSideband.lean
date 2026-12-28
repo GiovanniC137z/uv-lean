@@ -35,6 +35,7 @@ theorem shape_read (R : ℝ) (k : MeanZeroMode) (x : V) :
   rw [shape,chart,realTorusMode_cover_eq,modeOnCover]
   split
   · rfl
+  dsimp only
   rw [reverse_phase,Real.sin_neg,smul_eq_mul,mul_neg,neg_mul]
 
 def turn (R : ℝ) (d : V) (k : MeanZeroMode) := phaseLinear k (R⁻¹ • d)

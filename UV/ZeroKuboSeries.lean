@@ -27,6 +27,7 @@ def wave (R : ℝ) (k : I → MeanZeroMode) (Z : I → V) (x : V) :=
   ∑ i,shape R (k i) x • Z i
 def vpower (Z : I → V) := ∑ i,‖Z i‖^2
 
+omit [Fintype I] in
 theorem shape_product (i j : I) :
     Integrable (fun x => shape R (k i) x*shape R (k j) x) (cellVolume (frame hr)) := by
   apply bounded_int _ ((shape_cont _ _).mul (shape_cont _ _)).aestronglyMeasurable
@@ -38,7 +39,7 @@ theorem shape_product (i j : I) :
 theorem wave_expand (R : ℝ) (x : V) :
     ‖wave R k Z x‖^2 = ∑ i,∑ j,(shape R (k i) x*shape R (k j) x)*⟪Z i,Z j⟫ := by
   rw [←real_inner_self_eq_norm_sq,wave,sum_inner]
-  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,mul_assoc]
+  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,mul_assoc,mul_left_comm]
 
 theorem wave_integral (hk : Function.Injective k) :
     Integrable (fun x => ‖wave R k Z x‖^2) (cellVolume (frame hr)) ∧
@@ -55,7 +56,7 @@ theorem wave_integral (hk : Function.Injective k) :
   apply Finset.sum_congr rfl
   intro i _
   rw [integral_finset_sum _ (fun j _ => hi i j)]
-  simp only [integral_mul_const,shape_sq,hk.eq_iff]
+  simp only [f,integral_mul_const,shape_sq,hk.eq_iff]
   rw [Finset.sum_eq_single i]
   · rw [if_pos rfl,mul_one,real_inner_self_eq_norm_sq]
   · intro j _ h

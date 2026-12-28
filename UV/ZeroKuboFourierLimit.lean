@@ -25,13 +25,13 @@ variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (X : Sample)
 
 include ha in
 theorem partial_limit (i : Fin 4) :
-    Tendsto (partial a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
+    Tendsto (finiteReadout a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
   (term_summable (div_pos ha hr) (osAxis i) X).of_norm.hasSum
 
 theorem physical_limit (hX : X∈regularSet) :
     UniformField (fun s => truncated hr a s X) atTop (realField hr ha X) := by
   let f (s : Finset MeanZeroMode) (i : Fin 4) :=
-    |normalize hr| * ‖partial a R X i s-seriesComponent a R X i‖
+    |normalize hr| * ‖finiteReadout a R X i s-seriesComponent a R X i‖
   have h (i : Fin 4) : Tendsto (fun s => f s i) atTop (𝓝 0) := by
     simpa only [sub_self,norm_zero,mul_zero] using
       ((partial_limit hr ha X i).sub (tendsto_const_nhds (x:=seriesComponent a R X i))).norm.const_mul
@@ -53,7 +53,7 @@ theorem physical_limit (hX : X∈regularSet) :
   change ‖_ - actual hr a X x i‖≤_
   rw [actual_read,←mul_sub,norm_mul,Real.norm_eq_abs (normalize hr)]
   exact mul_le_mul_of_nonneg_left
-    ((partial a R X i s-seriesComponent a R X i).norm_coe_le_norm _) (abs_nonneg _)
+    ((finiteReadout a R X i s-seriesComponent a R X i).norm_coe_le_norm _) (abs_nonneg _)
 
 def exactWeight (hr : 0<R) (ha : 0<a) (e m : ℝ) (X : Sample) :=
   weightAt ha e m (realField hr ha X)

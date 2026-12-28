@@ -49,7 +49,7 @@ theorem normalized_law :
 def embed (s : Finset MeanZeroMode) (i : Slots s) : ModeSlot 4 := (i.1.1,i.2)
 theorem embed_inj (s : Finset MeanZeroMode) : Function.Injective (embed s) := by
   intro i j h
-  exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg Prod.snd h)
+  exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg (fun z : ModeSlot 4 => z.2) h)
 
 def cut (s : Finset MeanZeroMode) (X : Sample) := fun i => standardized X (embed s i)
 theorem cut_law (s : Finset MeanZeroMode) :

@@ -4941,6 +4941,7 @@ theorem shape_read (R : ℝ) (k : MeanZeroMode) (x : V) :
   rw [shape,chart,realTorusMode_cover_eq,modeOnCover]
   split
   · rfl
+  dsimp only
   rw [reverse_phase,Real.sin_neg,smul_eq_mul,mul_neg,neg_mul]
 
 def turn (R : ℝ) (d : V) (k : MeanZeroMode) := phaseLinear k (R⁻¹ • d)
@@ -5002,6 +5003,7 @@ def wave (R : ℝ) (k : I → MeanZeroMode) (Z : I → V) (x : V) :=
   ∑ i,shape R (k i) x • Z i
 def vpower (Z : I → V) := ∑ i,‖Z i‖^2
 
+omit [Fintype I] in
 theorem shape_product (i j : I) :
     Integrable (fun x => shape R (k i) x*shape R (k j) x) (cellVolume (frame hr)) := by
   apply bounded_int _ ((shape_cont _ _).mul (shape_cont _ _)).aestronglyMeasurable
@@ -5013,7 +5015,7 @@ theorem shape_product (i j : I) :
 theorem wave_expand (R : ℝ) (x : V) :
     ‖wave R k Z x‖^2 = ∑ i,∑ j,(shape R (k i) x*shape R (k j) x)*⟪Z i,Z j⟫ := by
   rw [←real_inner_self_eq_norm_sq,wave,sum_inner]
-  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,mul_assoc]
+  simp only [inner_sum,real_inner_smul_left,real_inner_smul_right,mul_assoc,mul_left_comm]
 
 theorem wave_integral (hk : Function.Injective k) :
     Integrable (fun x => ‖wave R k Z x‖^2) (cellVolume (frame hr)) ∧
@@ -5030,7 +5032,7 @@ theorem wave_integral (hk : Function.Injective k) :
   apply Finset.sum_congr rfl
   intro i _
   rw [integral_finset_sum _ (fun j _ => hi i j)]
-  simp only [integral_mul_const,shape_sq,hk.eq_iff]
+  simp only [f,integral_mul_const,shape_sq,hk.eq_iff]
   rw [Finset.sum_eq_single i]
   · rw [if_pos rfl,mul_one,real_inner_self_eq_norm_sq]
   · intro j _ h
@@ -5105,6 +5107,7 @@ theorem translation_price (hk : Function.Injective k) (d : V) :
     have h := mul_le_mul_of_nonneg_left (add_le_add h₁ h₂) (vol_pos hr).le
     linarith
   refine ae_of_all _ fun x => ?_
+  dsimp only
   rw [rotated]
   apply (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le ..) 2).trans
   change (‖wave R k A x‖+‖wave R (mate ∘ k) B x‖)^2≤
@@ -5139,7 +5142,8 @@ theorem wave_smooth (R : ℝ) : ContDiff ℝ ∞ (wave R k Z) := by
   apply ContDiff.sum
   intro i _
   have hs : ContDiff ℝ ∞ (shape R (k i)) := by
-    simp only [shape,chart,realTorusMode_cover_eq]
+    unfold shape chart
+    simp only [realTorusMode_cover_eq]
     exact (modeOnCover_contDiff (k i) ∞).comp (contDiff_const.smul contDiff_id)
   exact hs.smul contDiff_const
 
@@ -5389,7 +5393,9 @@ open scoped RealInnerProductSpace ContDiff
 variable {R : ℝ} (hr : 0<R) (a : ℝ) {I : Type} [Fintype I]
     (k : I → MeanZeroMode) (X Y : Slots I → ℝ)
 
+omit [Fintype I] in
 theorem input_add (i : I) : input (X+Y) i=input X i+input Y i := by ext;rfl
+omit [Fintype I] in
 theorem input_sub (i : I) : input (X-Y) i=input X i-input Y i := by ext;rfl
 
 theorem finite_add (p : V) :
@@ -5400,6 +5406,7 @@ theorem finite_sub (p : V) :
     (finiteField hr a k (X-Y)).A p = (finiteField hr a k X).A p - (finiteField hr a k Y).A p := by
   simp only [finiteField,waves,wave,feeds,input_sub,loadMode,map_sub,smul_sub,Finset.sum_sub_distrib]
 
+omit [Fintype I] in
 theorem feed_cont (i : I) : Continuous (fun Z => feeds hr a k Z i) := by
   have h : Continuous (fun Z => input Z i) := by
     unfold input
@@ -5476,7 +5483,7 @@ theorem normalized_law :
 def embed (s : Finset MeanZeroMode) (i : Slots s) : ModeSlot 4 := (i.1.1,i.2)
 theorem embed_inj (s : Finset MeanZeroMode) : Function.Injective (embed s) := by
   intro i j h
-  exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg Prod.snd h)
+  exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (congrArg (fun z : ModeSlot 4 => z.2) h)
 
 def cut (s : Finset MeanZeroMode) (X : Sample) := fun i => standardized X (embed s i)
 theorem cut_law (s : Finset MeanZeroMode) :
@@ -5546,7 +5553,7 @@ end UV.SlabPhoton.Harmonics
 
 end
 
-/-! These finite fields are exactly the signed real Fourier partial sums of the uncut connection. The same samples, axes and scale occur on the two sides. -/
+/-! These finite fields are exactly the signed real Fourier finiteReadout sums of the uncut connection. The same samples, axes and scale occur on the two sides. -/
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -5570,7 +5577,7 @@ def truncated (hr : 0<R) (a : ℝ) (s : Finset MeanZeroMode) (X : Sample) :=
   finiteField hr a (fun k : s => k.val) (cut s X)
 
 theorem axis_read (i : Fin 4) (x : V) : ⟪(osAxis i).val,x⟫=x i := by
-  simp [osAxis,PiLp.inner_apply,RCLike.inner_apply,EuclideanSpace.single_apply,ite_mul,mul_ite]
+  simp [osAxis,PiLp.inner_apply,RCLike.inner_apply,EuclideanSpace.single_apply,mul_ite]
 
 theorem input_scaled (k : s) :
     input (cut s X) k =
@@ -5592,14 +5599,14 @@ theorem read_scaled (hX : X∈regularSet) (k : s) (i : Fin 4) :
     polarization_mode,axis_read,screen]
   simp only [UV.HeatLinkMaxwell.sample,if_pos hX,mul_assoc]
 
-def partial (a R : ℝ) (X : Sample) (i : Fin 4) (s : Finset MeanZeroMode) :=
+def finiteReadout (a R : ℝ) (X : Sample) (i : Fin 4) (s : Finset MeanZeroMode) :=
   ∑ k∈s,term (a/R) (osAxis i) X k
 
 theorem finite_read (hX : X∈regularSet) (x : V) (i : Fin 4) :
-    (truncated hr a s X).A x i = normalize hr * partial a R X i s (chart R x) := by
+    (truncated hr a s X).A x i = normalize hr * finiteReadout a R X i s (chart R x) := by
   change EuclideanSpace.proj (𝕜:=ℝ) i
     (∑ k : s,shape R k x • loadMode hr a k (input (cut s X) k)) = _
-  rw [map_sum,partial,←Finset.sum_attach]
+  rw [map_sum,finiteReadout,←Finset.sum_attach]
   simp only [ContinuousMap.sum_apply,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
@@ -5634,13 +5641,13 @@ variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (X : Sample)
 
 include ha in
 theorem partial_limit (i : Fin 4) :
-    Tendsto (partial a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
+    Tendsto (finiteReadout a R X i) atTop (𝓝 (seriesComponent a R X i)) :=
   (term_summable (div_pos ha hr) (osAxis i) X).of_norm.hasSum
 
 theorem physical_limit (hX : X∈regularSet) :
     UniformField (fun s => truncated hr a s X) atTop (realField hr ha X) := by
   let f (s : Finset MeanZeroMode) (i : Fin 4) :=
-    |normalize hr| * ‖partial a R X i s-seriesComponent a R X i‖
+    |normalize hr| * ‖finiteReadout a R X i s-seriesComponent a R X i‖
   have h (i : Fin 4) : Tendsto (fun s => f s i) atTop (𝓝 0) := by
     simpa only [sub_self,norm_zero,mul_zero] using
       ((partial_limit hr ha X i).sub (tendsto_const_nhds (x:=seriesComponent a R X i))).norm.const_mul
@@ -5662,7 +5669,7 @@ theorem physical_limit (hX : X∈regularSet) :
   change ‖_ - actual hr a X x i‖≤_
   rw [actual_read,←mul_sub,norm_mul,Real.norm_eq_abs (normalize hr)]
   exact mul_le_mul_of_nonneg_left
-    ((partial a R X i s-seriesComponent a R X i).norm_coe_le_norm _) (abs_nonneg _)
+    ((finiteReadout a R X i s-seriesComponent a R X i).norm_coe_le_norm _) (abs_nonneg _)
 
 def exactWeight (hr : 0<R) (ha : 0<a) (e m : ℝ) (X : Sample) :=
   weightAt ha e m (realField hr ha X)
@@ -5733,6 +5740,585 @@ theorem cutoff_susceptibility (s : Finset MeanZeroMode) (u : Slots s → ℝ) :
     (projected_second hr hR ha hm e j Subtype.val_injective) u
   simpa only [logProjected,logAt,Real.exp_log (weight_pos ..),projectedWeight,truncated,j]
     using ht
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! At fixed R the full weight is measurable, positive and uniformly dominated. The denominator of the exact variance is at least one. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R a : ℝ} (hr : 0<R) (hR : 1≤R) (ha : 0<a) (e m : ℝ)
+
+theorem projected_dom (s : Finset MeanZeroMode) :
+    ∀ᵐ X ∂commonGaussian 4,‖projectedWeight hr ha e m s X‖ ≤ maxWeight ha m (frame hr) :=
+  ae_of_all _ (fun X => (Real.norm_of_nonneg
+    (weight_pos ha e m (truncated hr a s X)).le).le.trans
+      (weight_interval ha e m (truncated hr a s X)).2)
+
+theorem exact_dom : ∀ᵐ X ∂commonGaussian 4, ‖exactWeight hr ha e m X‖≤maxWeight ha m (frame hr) :=
+  ae_of_all _ (fun X => (Real.norm_of_nonneg
+    (weight_pos ha e m (realField hr ha X)).le).le.trans
+      (weight_interval ha e m (realField hr ha X)).2)
+
+include hR
+theorem projected_meas (s : Finset MeanZeroMode) :
+    AEStronglyMeasurable (projectedWeight hr ha e m s) (commonGaussian 4) := by
+  have he : projectedWeight hr ha e m s =
+      fun X => Real.exp (logProjected hr ha e m (fun k : s => k.val) (cut s X)) := by
+    funext X
+    simp only [logProjected,logAt,Real.exp_log (weight_pos ..),projectedWeight,truncated]
+  rw [he]
+  exact ((projected_cont hr hR ha e (fun k : s => k.val) m).rexp.measurable.comp
+    (cut_law s).measurable).aestronglyMeasurable
+
+theorem actual_meas : AEStronglyMeasurable (exactWeight hr ha e m) (commonGaussian 4) :=
+  aestronglyMeasurable_of_tendsto_ae atTop (projected_meas hr hR ha e m)
+    (projected_limit hr hR ha e m)
+
+theorem normalization :
+    1≤∫ X,exactWeight hr ha e m X ∂commonGaussian 4 := by
+  have hi : Integrable (exactWeight hr ha e m) (commonGaussian 4) :=
+    (integrable_const _).mono' (actual_meas hr hR ha e m) (exact_dom hr ha e m)
+  have h := integral_mono (integrable_const (1:ℝ)) hi
+    (fun X => (weight_interval ha e m (realField hr ha X)).1)
+  simpa using h
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! A fixed cylinder may use any individual signed mode and unit axis. It is unchanged in every sufficiently large finite projection, also for a non-initial finite set. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+open scoped Classical
+variable {s : Finset MeanZeroMode} {t : Finset (ModeSlot 4)}
+  (h : t.image Prod.fst ⊆ s) (u : Sample)
+
+def restrictedTest (s : Finset MeanZeroMode) (t : Finset (ModeSlot 4)) (u : Sample) :=
+  fun i => if embed s i ∈ t then u (embed s i) else 0
+
+include h
+theorem through_slots (v : Sample) :
+    (∑ i : Slots s, if embed s i∈t then v (embed s i) else 0) = ∑ i∈t,v i := by
+  let M := Finset.univ.image (embed s)
+  have ht : t ⊆ M := by
+    intro i hi
+    have he : i.1 ∈ s := h (Finset.mem_image_of_mem Prod.fst hi)
+    exact Finset.mem_image.mpr ⟨(⟨i.1,he⟩,i.2),Finset.mem_univ _,rfl⟩
+  let f := fun i => if i∈t then v i else 0
+  have hu : (∑ i∈M,f i)=∑ i∈t,f i :=
+    (Finset.sum_subset ht (fun i _ hi => if_neg hi)).symm
+  rw [show M=Finset.univ.image (embed s) from rfl,Finset.sum_image (embed_inj s).injOn] at hu
+  exact hu.trans (Finset.sum_congr rfl fun i hi => if_pos hi)
+
+theorem restrict_power : power (restrictedTest s t u)=cost t u := by
+  simpa only [power,restrictedTest,ite_pow,zero_pow (show 2≠0 by decide),cost]
+    using through_slots h (fun i => u i^2)
+
+theorem restrict_pairing (X : Sample) :
+    pairing (restrictedTest s t u) (cut s X)=cylinder t u (standardized X) := by
+  simpa only [pairing,restrictedTest,ite_mul,zero_mul,cut,cylinder]
+    using through_slots h (fun i => u i*standardized X i)
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The centered susceptibility for every square summable probe is sandwiched by its free value. The lower side has no weak-charge restriction. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R a m : ℝ} (hr : 0<R) (hR : 1≤R) (ha : 0<a) (hm : 0<m) (e : ℝ)
+
+def observed (hr : 0<R) (ha : 0<a) (m e : ℝ) (u : Sample) :=
+  variance (commonGaussian 4) (exactWeight hr ha e m) (isonormal normalized_law u)
+
+include hR
+theorem cylinder_inequality (u : Sample) (t : Finset (ModeSlot 4)) :
+    Between (coefficient a hm*e^2) (cost t u)
+      (variance (commonGaussian 4) (exactWeight hr ha e m)
+        (fun X => cylinder t u (standardized X))) := by
+  apply cut_test normalized_law (projected_meas hr hR ha e m) (projected_dom hr ha e m)
+    (zero_lt_one.trans_le (normalization hr hR ha e m)).ne' (projected_limit hr hR ha e m) t u
+  filter_upwards [eventually_ge_atTop (t.image Prod.fst)] with s hs
+  have h := cutoff_susceptibility hr hR ha hm e s (restrictedTest s t u)
+  simp_rw [restrict_power hs u,restrict_pairing hs u] at h
+  exact h
+
+theorem comparison (u : Sample) (hu : Summable (fun i => u i^2)) :
+    Between (coefficient a hm*e^2) (∑' i,u i^2) (observed hr ha m e u) :=
+  comparison_closure normalized_law (actual_meas hr hR ha e m) (exact_dom hr ha e m) hu
+    (cylinder_inequality hr hR ha hm e u)
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Physical momentum, zero mean and unnormalized torus L² metric. Each scalar mode has norm one. The readout is exactly exp(−a|p|) times the same unsampled transverse boundary coefficient. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+local instance : Fact (0<(2:ℝ)*π) := ⟨by positivity⟩
+open private frequency_ge_one from UV.HeatLinkMaxwellModes
+variable {R a : ℝ} (hr : 0<R) (ha : 0<a) (k : MeanZeroMode)
+def momentum (R : ℝ) (k : MeanZeroMode) := R⁻¹ • phaseVector k
+def mode (hr : 0<R) (k : MeanZeroMode) (x : V) := (√(vol hr))⁻¹*shape R k x
+def boundary (R : ℝ) (k : MeanZeroMode) (X : Sample) := R • boundaryVector k X
+
+include hr in
+theorem momentum_norm : ‖momentum R k‖=latticeFrequency k/R := by
+  rw [momentum,norm_smul,Real.norm_eq_abs,frequency_norm,abs_inv,abs_of_pos hr,div_eq_inv_mul]
+include hr in
+theorem momentum_gap : 1/R ≤ ‖momentum R k‖ := by
+  rw [momentum_norm hr]
+  exact div_le_div_of_nonneg_right (frequency_ge_one k) hr.le
+
+theorem boundary_transverse (R : ℝ) (X : Sample) :
+    ⟪momentum R k,boundary R k X⟫=0 := by
+  rw [momentum,boundary,real_inner_smul_left,real_inner_smul_right,transverse_mode,mul_zero,mul_zero]
+
+theorem mode_normalized (l : MeanZeroMode) :
+    (∫ x,mode hr k x*mode hr l x ∂cellVolume (frame hr)) = if k=l then 1 else 0 := by
+  have h (x) : mode hr k x*mode hr l x=(vol hr)⁻¹*(shape R k x*shape R l x) := by
+    rw [mode,mode,mul_mul_mul_comm,←sq,inv_pow,Real.sq_sqrt (vol_pos hr).le]
+  simp_rw [h]
+  rw [integral_const_mul,shape_sq,inv_mul_cancel_left₀ (vol_pos hr).ne']
+
+theorem sampled_mode (X : Sample) (hX : X∈regularSet) (i : Fin 4) :
+    (∫ x,(realField hr ha X).A x i*mode hr k x ∂cellVolume (frame hr)) =
+      exp (-a*‖momentum R k‖) * boundary R k X i := by
+  let g : ContinuousField := seriesComponent a R X i * realTorusMode k
+  have hg : (∫ Y,g Y ∂normalizedTorusVolume) =
+      screen a R k * boundaryVector k X i := by
+    change fourierHaarReadout k (UV.HeatLinkMaxwell.component (a/R) (osAxis i) X) = _
+    rw [component_mode (div_pos ha hr),readCoefficient,polarization_mode,axis_read]
+    simp only [UV.HeatLinkMaxwell.sample,if_pos hX,screen]
+  have hh (x) : (realField hr ha X).A x i*mode hr k x =
+      (normalize hr*(√(vol hr))⁻¹) * g (chart R x) := by
+    change actual hr a X x i * mode hr k x=_
+    rw [mode,actual_read,shape,mul_mul_mul_comm]
+    rfl
+  have hv := vol_pos hr
+  have hq : (normalize hr*(√(vol hr))⁻¹)*vol hr=R := by
+    rw [normalize,div_eq_mul_inv,mul_assoc R,←sq,inv_pow,Real.sq_sqrt hv.le]
+    field_simp
+  simp_rw [hh]
+  rw [integral_const_mul,cell_haar hr g,hg,← mul_assoc,hq,boundary,PiLp.smul_apply,
+    smul_eq_mul,momentum_norm hr,screen,show -(a/R)*latticeFrequency k =
+      -a*(latticeFrequency k/R) by ring]
+  ring
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The boundary observable, including its transverse projection, and the inverse Maxwell quadratic form have the same isonormal coefficients. There is no readout factor on the measured photon. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+open private frequency_ge_one from UV.HeatLinkMaxwellModes
+abbrev Probe := MeanZeroMode → V
+def Transverse (f : Probe) := ∀ k, ⟪phaseVector k,f k⟫=0
+def normPrice (R : ℝ) (f : Probe) (k : MeanZeroMode) := ‖f k‖^2/‖momentum R k‖^2
+def inverseMaxwell (R : ℝ) (f : Probe) := ∑' k,normPrice R f k
+def probeSlots (R : ℝ) (f : Probe) (i : ModeSlot 4) :=
+  if i.2.1=0 then (R/latticeFrequency i.1)*(f i.1) i.2.2 else 0
+def smeared (R : ℝ) (f : Probe) := isonormal normalized_law (probeSlots R f)
+
+variable {R : ℝ} (hr : 0<R) {f : Probe}
+include hr
+theorem price_norm (k : MeanZeroMode) :
+    normPrice R f k = (R/latticeFrequency k)^2*‖f k‖^2 := by
+  rw [normPrice,momentum_norm hr,div_eq_inv_mul,←inv_pow,inv_div]
+
+theorem price_le (k : MeanZeroMode) : normPrice R f k≤R^2*‖f k‖^2 := by
+  rw [price_norm hr]
+  have h := frequency_ge_one k
+  exact mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (div_nonneg hr.le (zero_le_one.trans h)) (div_le_self hr.le h) _)
+    (sq_nonneg _)
+
+theorem finite_free (hf : Summable (fun k => ‖f k‖^2)) :
+    Summable (normPrice R f) :=
+  (hf.mul_left (R^2)).of_nonneg_of_le (fun _ => div_nonneg (sq_nonneg _) (sq_nonneg _))
+    (price_le hr)
+
+theorem slot_sum (k : MeanZeroMode) :
+    (∑ j : Fin 2 × Fin 4, probeSlots R f (k,j)^2)=normPrice R f k := by
+  rw [price_norm hr,Fintype.sum_prod_type,Finset.sum_eq_single (0:Fin 2)]
+  · simp only [probeSlots,if_true,mul_pow,←Finset.mul_sum,EuclideanSpace.norm_sq_eq,
+      Real.norm_eq_abs,sq_abs]
+  · intro j _ hj
+    simp [probeSlots,hj]
+  · simp
+
+theorem gaussian_price (hf : Summable (normPrice R f)) :
+    Summable (fun i => probeSlots R f i^2) ∧
+      (∑' i,probeSlots R f i^2)=inverseMaxwell R f := by
+  have h (k : MeanZeroMode) :
+      (∑' j : Fin 2 × Fin 4,probeSlots R f (k,j)^2)=normPrice R f k := by
+    rw [tsum_fintype,slot_sum hr]
+  have ht : Summable (fun i => probeSlots R f i^2) :=
+    (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
+      ⟨fun _ => summable_of_finite_support (Set.toFinite _),by simpa only [h] using hf⟩
+  exact ⟨ht,ht.tsum_prod.trans (tsum_congr h)⟩
+
+theorem exact_free_norm (hf : Summable (normPrice R f)) :
+    ‖smeared R f‖^2=inverseMaxwell R f :=
+  (isonormal_sq normalized_law _ (gaussian_price hr hf).1).trans (gaussian_price hr hf).2
+
+omit hr in
+theorem projected_read (ht : Transverse f) (R : ℝ) (k : MeanZeroMode) (X : Sample) :
+    ⟪f k,boundary R k X⟫ =
+      ∑ j : Fin 2 × Fin 4, probeSlots R f (k,j)*standardized X (k,j) := by
+  have ht' : (ℝ ∙ phaseVector k)ᗮ.starProjection (f k)=f k :=
+    Submodule.starProjection_eq_self_iff.mpr
+      (Submodule.mem_orthogonal_singleton_iff_inner_right.mpr (ht k))
+  rw [boundary,boundaryVector,real_inner_smul_right,real_inner_smul_right,
+    ←Submodule.inner_starProjection_left_eq_right,ht',frequency_norm,Fintype.sum_prod_type,
+    Finset.sum_eq_single (0:Fin 2)]
+  · simp only [probeSlots,if_true,PiLp.inner_apply,RCLike.inner_apply,conj_trivial,
+      PiLp.toLp_apply,Finset.mul_sum,standardized,slot]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  · intro j _ hj
+    simp [probeSlots,hj]
+  · simp
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The L² observable is the limit of readings of the actual unsampled boundary Fourier coefficients. Centering is with respect to the tilted expectation. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R a m : ℝ} (hr : 0<R) (hR : 1≤R) (ha : 0<a) (hm : 0<m) (e : ℝ) {f : Probe}
+def rectangle (s : Finset MeanZeroMode) := s ×ˢ (Finset.univ : Finset (Fin 2 × Fin 4))
+def blockRead (R : ℝ) (f : Probe) (s : Finset MeanZeroMode) :=
+  ∑ i∈rectangle s, summand normalized_law (probeSlots R f) i
+
+theorem rectangle_grows : Tendsto rectangle atTop atTop := by
+  classical
+  refine tendsto_atTop.2 fun t => ?_
+  filter_upwards [eventually_ge_atTop (t.image Prod.fst)] with s hs
+  intro i hi
+  exact Finset.mem_product.mpr ⟨hs (Finset.mem_image_of_mem Prod.fst hi),Finset.mem_univ _⟩
+
+theorem identify_test (R : ℝ) (ht : Transverse f) (s : Finset MeanZeroMode) :
+    ⇑(blockRead R f s) =ᵐ[commonGaussian 4]
+      fun X => ∑ k∈s,⟪f k,boundary R k X⟫ := by
+  apply (partial_ae normalized_law (probeSlots R f) (rectangle s)).trans
+  refine ae_of_all _ fun X => ?_
+  simp only [cylinder,rectangle,Finset.sum_product,projected_read ht]
+
+include hr in
+theorem physical_observable (hf : Summable (normPrice R f)) :
+    Tendsto (blockRead R f) atTop (𝓝 (smeared R f)) :=
+  (summand_summable normalized_law _ (gaussian_price hr hf).1).hasSum.comp rectangle_grows
+
+def susceptibility (hr : 0<R) (ha : 0<a) (m e : ℝ) (f : Probe) :=
+  variance (commonGaussian 4) (exactWeight hr ha e m) (smeared R f)
+
+include hR in
+theorem full_readout (ht : Transverse f) (hf : Summable (normPrice R f)) :
+    Tendsto (fun s => variance (commonGaussian 4) (exactWeight hr ha e m)
+      (fun X => ∑ k∈s,⟪f k,boundary R k X⟫)) atTop (𝓝 (susceptibility hr ha m e f)) := by
+  have h := (variance_cont (actual_meas hr hR ha e m) (exact_dom hr ha e m)).tendsto
+    (smeared R f)
+  exact (h.comp (physical_observable hr hf)).congr
+    (fun s => variance_ae _ (identify_test R ht s))
+
+include hR in
+theorem uniform_form (hf : Summable (normPrice R f)) :
+    Between (coefficient a hm*e^2) (inverseMaxwell R f) (susceptibility hr ha m e f) := by
+  obtain ⟨hs,he⟩ := gaussian_price hr hf
+  rw [←he]
+  exact comparison hr hR ha hm e _ hs
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Every normalized transverse polarization, including the first nonzero momentum of arbitrarily large tori, is measured on the unsampled field. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R a m : ℝ} (hr : 0<R) (hR : 1≤R) (ha : 0<a) (hm : 0<m) (e : ℝ)
+    (k : MeanZeroMode) (u : UnitVector V)
+def monochrome (k : MeanZeroMode) (u : UnitVector V) : Probe :=
+  fun l => if l=k then u.val else 0
+
+theorem monochrome_t (ht : ⟪phaseVector k,u.val⟫=0) : Transverse (monochrome k u) := by
+  intro l
+  by_cases h : l=k
+  · subst l;simpa [monochrome] using ht
+  simp [monochrome,h]
+
+theorem mono_price (R : ℝ) :
+    Summable (normPrice R (monochrome k u)) ∧
+    inverseMaxwell R (monochrome k u)=1/‖momentum R k‖^2 := by
+  have h (l) (hl : l≠k) : normPrice R (monochrome k u) l=0 :=
+    by simp [normPrice,monochrome,hl]
+  have ht := hasSum_single k h
+  exact ⟨ht.summable,ht.tsum_eq.trans (by simp [monochrome,normPrice,u.property])⟩
+
+include hR in
+theorem mode_susceptibility (ht : ⟪phaseVector k,u.val⟫=0) :
+    susceptibility hr ha m e (monochrome k u) =
+    variance (commonGaussian 4) (exactWeight hr ha e m)
+      (fun X => ⟪u.val,boundary R k X⟫) := by
+  have h := full_readout (m:=m) hr hR ha e (monochrome_t k u ht) (mono_price k u R).1
+  apply tendsto_nhds_unique h
+  apply tendsto_const_nhds.congr'
+  filter_upwards [eventually_ge_atTop ({k}:Finset MeanZeroMode)] with s hs
+  have hk : k∈s := hs (Finset.mem_singleton_self _)
+  congr 1
+  funext X
+  rw [Finset.sum_eq_single_of_mem k hk]
+  · simp [monochrome]
+  · intro j _ hj
+    simp [monochrome,hj]
+
+include hR
+theorem mode_bound (ht : ⟪phaseVector k,u.val⟫=0) :
+    Between (coefficient a hm*e^2) (1/‖momentum R k‖^2)
+      (variance (commonGaussian 4) (exactWeight hr ha e m)
+        (fun X => ⟪u.val,boundary R k X⟫)) := by
+  rw [←mode_susceptibility (m:=m) hr hR ha e k u ht,← (mono_price k u R).2]
+  exact uniform_form hr hR ha hm e (mono_price k u R).1
+
+theorem first_mode (hk : latticeFrequency k=1) (ht : ⟪phaseVector k,u.val⟫=0) :
+    Between (coefficient a hm*e^2) (R^2)
+      (variance (commonGaussian 4) (exactWeight hr ha e m)
+        (fun X => ⟪u.val,boundary R k X⟫)) := by
+  simpa only [momentum_norm hr,hk,one_div,inv_pow,inv_inv] using
+    mode_bound hr hR ha hm e k u ht
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! The Fourier multiplier in inverseMaxwell is computed from the physical negative Laplacian on each normalized real mode, using the four unit coordinate axes. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+variable {R : ℝ} (hr : 0<R) (k : MeanZeroMode) (x : V) (j : Fin 4)
+def along (x : V) (j : Fin 4) (t : ℝ) := x+t • (osAxis j).val
+def axisSlope (f : V → ℝ) (j : Fin 4) (x : V) := deriv (fun t => f (along x j t)) 0
+def negativeLaplacian (f : V → ℝ) (x : V) := -∑ j,axisSlope (axisSlope f j) j x
+
+theorem mode_along (t : ℝ) :
+    mode hr k (along x j t) =
+      cos (t * momentum R k j) * mode hr k x -
+      sin (t * momentum R k j) * mode hr (mate k) x := by
+  have he : turn R (t • (osAxis j).val) k=t*momentum R k j := by
+    change ⟪phaseVector k,R⁻¹ • t • (osAxis j).val⟫=_
+    rw [real_inner_smul_right,real_inner_smul_right,real_inner_comm,axis_read,
+      momentum,PiLp.smul_apply,smul_eq_mul]
+    ring
+  have h := sideband R k x (t • (osAxis j).val)
+  rw [horizontal,vertical,he] at h
+  unfold mode along
+  rw [eq_add_of_sub_eq h]
+  ring
+
+theorem axis_mode :
+    HasDerivAt (fun t => mode hr k (along x j t))
+      (-(momentum R k j)*mode hr (mate k) x) 0 := by
+  have ht := (hasDerivAt_id' (0:ℝ)).mul_const (momentum R k j)
+  simp_rw [mode_along]
+  simpa only [one_mul,zero_mul,Real.sin_zero,Real.cos_zero,neg_zero,zero_sub,neg_mul] using
+    (ht.cos.mul_const (mode hr k x)).sub (ht.sin.mul_const (mode hr (mate k) x))
+
+theorem axis_second :
+    axisSlope (axisSlope (mode hr k) j) j x = -(momentum R k j)^2 * mode hr k x := by
+  have hi : axisSlope (mode hr k) j = fun y => -(momentum R k j)*mode hr (mate k) y :=
+    funext fun y => (axis_mode hr k y j).deriv
+  have hm : mate (mate k) = k := Subtype.ext (neg_neg _)
+  have hn : momentum R (mate k) j = -momentum R k j := by
+    simp [momentum,mate,phaseVector]
+  rw [hi,axisSlope,((axis_mode hr (mate k) x j).const_mul (-(momentum R k j))).deriv,hm,hn]
+  ring
+
+theorem eigenvalue :
+    negativeLaplacian (mode hr k) x = ‖momentum R k‖^2 * mode hr k x := by
+  simp only [negativeLaplacian,axis_second,EuclideanSpace.norm_sq_eq,Real.norm_eq_abs,
+    sq_abs,neg_mul,Finset.sum_neg_distrib,neg_neg,Finset.sum_mul]
+
+def fundamental : MeanZeroMode :=
+  ⟨![1,0,0,0],by intro h;have h0 := congrFun h 0;norm_num at h0⟩
+
+theorem fundamental_frequency : latticeFrequency fundamental=1 := by
+  norm_num [latticeFrequency,fundamental,Fin.sum_univ_succ]
+
+theorem fundamental_transverse :
+    ⟪phaseVector fundamental,(osAxis 1).val⟫=0 := by
+  rw [real_inner_comm,axis_read]
+  simp [fundamental,phaseVector]
+
+end UV.SlabPhoton.Harmonics
+
+end
+
+/-! Both real-charge theorems in quadratic form. The one coefficient is fixed before R, e, the background or the probe. The ordinary determinant remains unexpanded. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology
+namespace UV.SlabPhoton.Harmonics
+
+set_option maxHeartbeats 1500000
+
+open UV.SectorPlane UV.HeatLinkMarks UV.HeatLinkMaxwell UV.ResumeCurvatureSmooth
+open UV.NextCurvatureLaw UV.ExtendCurvaturePotential UV.ContinueCurvatureModes
+open UV.RevisionCurvatureDeterminant (latticeFrequency)
+open UV.FurtherCurvatureShell
+open Real UV.SlabPhoton.Periodic
+open scoped RealInnerProductSpace ContDiff
+
+
+open scoped Matrix.Norms.L2Operator
+def Assertion (a m : ℝ) (ha : 0<a) (C : ℝ) :=
+  ∀ R : ℝ, ∀ hr : 0<R, 1≤R → ∀ e : ℝ,
+    (∀ f : Probe, Transverse f → Summable (fun k => ‖f k‖^2) →
+      Between (C*e^2) (inverseMaxwell R f) (susceptibility hr ha m e f) ∧
+      Tendsto (fun s => variance (commonGaussian 4) (exactWeight hr ha e m)
+        (fun X => ∑ k∈s,⟪f k,boundary R k X⟫)) atTop (𝓝 (susceptibility hr ha m e f))) ∧
+    (∀ (k : MeanZeroMode) (u : UnitVector V), ⟪phaseVector k,u.val⟫=0 →
+      Between (C*e^2) (1/‖momentum R k‖^2)
+        (variance (commonGaussian 4) (exactWeight hr ha e m)
+          (fun X => ⟪u.val,boundary R k X⟫))) ∧
+    Between (C*e^2) (R^2)
+      (variance (commonGaussian 4) (exactWeight hr ha e m)
+        (fun X => ⟪(osAxis 1).val,boundary R fundamental X⟫))
+
+theorem all_positive_mass {a m : ℝ} (ha : 0<a) (hm : 0<m) :
+    ∃ C : ℝ,0<C ∧ Assertion a m ha C := by
+  refine ⟨coefficient a hm,coeff_pos hm,?_⟩
+  intro R hr hR e
+  exact ⟨fun _ ht hf =>
+    ⟨uniform_form hr hR ha hm e (finite_free hr hf),
+      full_readout hr hR ha e ht (finite_free hr hf)⟩,
+    mode_bound hr hR ha hm e,
+    first_mode hr hR ha hm e fundamental (osAxis 1) fundamental_frequency
+      fundamental_transverse⟩
+
+theorem fixed_real_charge {a m : ℝ} (ha : 0<a)
+    (hm : (∫ z, ‖spinKernel a z‖) < m) :
+    Integrable (fun z => ‖spinKernel a z‖) ∧
+    (∫ z,‖spinKernel a z‖)=3*sqrt π/(4*a) ∧
+    ∃ C : ℝ,0<C ∧ Assertion a m ha C :=
+  ⟨(mass_identity ha).1,(mass_identity ha).2,
+    all_positive_mass ha ((integral_nonneg fun z => norm_nonneg (spinKernel a z)).trans_lt hm)⟩
 
 end UV.SlabPhoton.Harmonics
 

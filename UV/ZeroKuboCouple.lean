@@ -2,7 +2,7 @@ import UV.ZeroKuboPeriod
 import UV.HeatLinkMaxwellCovariance
 import UV.ZeroKuboInfinite
 
-/-! These finite fields are exactly the signed real Fourier partial sums of the uncut connection. The same samples, axes and scale occur on the two sides. -/
+/-! These finite fields are exactly the signed real Fourier finiteReadout sums of the uncut connection. The same samples, axes and scale occur on the two sides. -/
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -26,7 +26,7 @@ def truncated (hr : 0<R) (a : ℝ) (s : Finset MeanZeroMode) (X : Sample) :=
   finiteField hr a (fun k : s => k.val) (cut s X)
 
 theorem axis_read (i : Fin 4) (x : V) : ⟪(osAxis i).val,x⟫=x i := by
-  simp [osAxis,PiLp.inner_apply,RCLike.inner_apply,EuclideanSpace.single_apply,ite_mul,mul_ite]
+  simp [osAxis,PiLp.inner_apply,RCLike.inner_apply,EuclideanSpace.single_apply,mul_ite]
 
 theorem input_scaled (k : s) :
     input (cut s X) k =
@@ -48,14 +48,14 @@ theorem read_scaled (hX : X∈regularSet) (k : s) (i : Fin 4) :
     polarization_mode,axis_read,screen]
   simp only [UV.HeatLinkMaxwell.sample,if_pos hX,mul_assoc]
 
-def partial (a R : ℝ) (X : Sample) (i : Fin 4) (s : Finset MeanZeroMode) :=
+def finiteReadout (a R : ℝ) (X : Sample) (i : Fin 4) (s : Finset MeanZeroMode) :=
   ∑ k∈s,term (a/R) (osAxis i) X k
 
 theorem finite_read (hX : X∈regularSet) (x : V) (i : Fin 4) :
-    (truncated hr a s X).A x i = normalize hr * partial a R X i s (chart R x) := by
+    (truncated hr a s X).A x i = normalize hr * finiteReadout a R X i s (chart R x) := by
   change EuclideanSpace.proj (𝕜:=ℝ) i
     (∑ k : s,shape R k x • loadMode hr a k (input (cut s X) k)) = _
-  rw [map_sum,partial,←Finset.sum_attach]
+  rw [map_sum,finiteReadout,←Finset.sum_attach]
   simp only [ContinuousMap.sum_apply,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _

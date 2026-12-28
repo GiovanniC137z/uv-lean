@@ -67,6 +67,7 @@ theorem translation_price (hk : Function.Injective k) (d : V) :
     have h := mul_le_mul_of_nonneg_left (add_le_add h₁ h₂) (vol_pos hr).le
     linarith
   refine ae_of_all _ fun x => ?_
+  dsimp only
   rw [rotated]
   apply (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le ..) 2).trans
   change (‖wave R k A x‖+‖wave R (mate ∘ k) B x‖)^2≤

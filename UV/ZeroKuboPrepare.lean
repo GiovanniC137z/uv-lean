@@ -26,7 +26,8 @@ theorem wave_smooth (R : ℝ) : ContDiff ℝ ∞ (wave R k Z) := by
   apply ContDiff.sum
   intro i _
   have hs : ContDiff ℝ ∞ (shape R (k i)) := by
-    simp only [shape,chart,realTorusMode_cover_eq]
+    unfold shape chart
+    simp only [realTorusMode_cover_eq]
     exact (modeOnCover_contDiff (k i) ∞).comp (contDiff_const.smul contDiff_id)
   exact hs.smul contDiff_const
 
