@@ -79,7 +79,7 @@ theorem fd_lap (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
     apply integral_congr_ae
     apply ae_of_all
     intro q
-    simp only [Pi.sub_apply,tested,cap]
+    simp only [tested,cap]
     rw [add_mul,neg_add,Real.exp_add,pow_succ]
     ring
 
