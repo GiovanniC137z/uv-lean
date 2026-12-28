@@ -3026,6 +3026,9 @@ import UV.ZeroCollarImproper
 import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
-import UV.ExchangeDepthSquare
-import UV.ExchangeDepthTwin
-import UV.ExchangeDepthTwinBound
+import UV.ExchangeDepthBand
+import UV.ExchangeDepthDyadic
+import UV.ExchangeDepthEdgeMaximum
+import UV.ExchangeDepthEdges
+import UV.ExchangeDepthScaledSum
+import UV.ExchangeDepthWindow
