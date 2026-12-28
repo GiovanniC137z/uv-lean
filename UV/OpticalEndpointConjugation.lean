@@ -66,7 +66,7 @@ theorem heat_conjugate (ht : 0<t) (F : Test) :
   rw [hw,ENNReal.toReal_ofReal (neutral_ground_transition_nonnegative ht hr hs),smul_eq_mul,
     wave_read hr,wave_read hs]
   have p : 0<mode r := neutral_first_regular_mode.2.2.2.1 r hr
-  change (mode r/groundNormalizer)*(exp (t*energy)*(neutralFriedrichsKernel t r s).re*
+  change (mode r/baseScale)*(exp (t*energy)*(neutralFriedrichsKernel t r s).re*
     mode s/mode r*F.f s)=_
   field_simp <;> ring
 

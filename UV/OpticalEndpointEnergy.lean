@@ -41,9 +41,8 @@ theorem energy_law {t : ℝ} (ht : 0<t) (f : RadialL2) :
     change (⟪f,neutralFriedrichsHeat t (neutralFriedrichsHeat t f)+
       ((2*t:ℝ):ℂ) • generatorStep t (neutralFriedrichsHeat t f)⟫).re=_
     rw [inner_add_right,inner_smul_right,scalar_energy,
-      adjoint_pair _ (neutral_friedrichs_heat_selfAdjoint t),Complex.add_re,Complex.re_ofReal_mul,
-      inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K]
-    simp
+      adjoint_pair _ (neutral_friedrichs_heat_selfAdjoint t),Complex.add_re,Complex.re_ofReal_mul]
+    simp only [←RCLike.re_eq_complex_re,←norm_sq_eq_re_inner]
   have b := (heatBudget t).le_of_opNorm_le (budget_norm ht) f
   rw [←h,sq]
   exact (Complex.re_le_norm _).trans ((norm_inner_le_norm ..).trans

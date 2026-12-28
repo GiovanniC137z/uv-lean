@@ -1,6 +1,7 @@
 import UV.NeutralTipCellCoulombForm
 import UV.NeutralTipHeatIncrement
 import UV.NeutralTipContinuousPath
+import UV.ContinueSeamClockLimit
 
 /-! The heat step pays for the full form energy of its output, including the inverse spectrum at zero. -/
 
@@ -112,9 +113,8 @@ theorem energy_law {t : ℝ} (ht : 0<t) (f : RadialL2) :
     change (⟪f,neutralFriedrichsHeat t (neutralFriedrichsHeat t f)+
       ((2*t:ℝ):ℂ) • generatorStep t (neutralFriedrichsHeat t f)⟫).re=_
     rw [inner_add_right,inner_smul_right,scalar_energy,
-      adjoint_pair _ (neutral_friedrichs_heat_selfAdjoint t),Complex.add_re,Complex.re_ofReal_mul,
-      inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K]
-    simp
+      adjoint_pair _ (neutral_friedrichs_heat_selfAdjoint t),Complex.add_re,Complex.re_ofReal_mul]
+    simp only [←RCLike.re_eq_complex_re,←norm_sq_eq_re_inner]
   have b := (heatBudget t).le_of_opNorm_le (budget_norm ht) f
   rw [←h,sq]
   exact (Complex.re_le_norm _).trans ((norm_inner_le_norm ..).trans
@@ -281,19 +281,20 @@ open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.Char
 
 set_option maxHeartbeats 1600000
 
-open UV.NeutralTipCharge
+open UV.NeutralTipCharge UV.OpticalCurrentCone
 open private UV.OpticalPairVolume.prepared_weight_measure UV.OpticalPairVolume.prepared_weight_measurable
   UV.OpticalPairVolume.preparedWeight from UV.NeutralTipGroundKernel
 
 abbrev law := quarticRadiusLaw neutralChargeDensity
 local instance lawProb : IsProbabilityMeasure law := neutral_density_data.1
+def baseScale := sqrt (∫ y,y^4*regularProfile y^2 ∂interior)
 abbrev mode := neutralEigenfunction neutralFrequency
 abbrev energy := neutralFrequency^2
 def unitWave (r : ℝ) := r^2*neutralProfile r
 
 theorem wave_read {r : ℝ} (hr : r∈Ioo (0:ℝ) 1) :
-    unitWave r=mode r/groundNormalizer := by
-  unfold unitWave neutralProfile regularProfile groundNormalizer
+    unitWave r=mode r/baseScale := by
+  unfold unitWave neutralProfile regularProfile baseScale
   rw [←mul_div_assoc,←mul_div_assoc,mul_div_cancel_left₀ _ (pow_ne_zero 2 hr.1.ne')]
 
 theorem wave_m : Measurable unitWave :=
@@ -408,7 +409,7 @@ theorem heat_conjugate (ht : 0<t) (F : Test) :
   rw [hw,ENNReal.toReal_ofReal (neutral_ground_transition_nonnegative ht hr hs),smul_eq_mul,
     wave_read hr,wave_read hs]
   have p : 0<mode r := neutral_first_regular_mode.2.2.2.1 r hr
-  change (mode r/groundNormalizer)*(exp (t*energy)*(neutralFriedrichsKernel t r s).re*
+  change (mode r/baseScale)*(exp (t*energy)*(neutralFriedrichsKernel t r s).re*
     mode s/mode r*F.f s)=_
   field_simp <;> ring
 
@@ -554,7 +555,7 @@ def gridPay (N : ℕ) (t : ℝ) (G F : Test) (n : ℕ) (p : NeutralGrid) :=
 theorem gridPay_meas (N : ℕ) (t : ℝ) (G F : Test) (n : ℕ) :
     Measurable (gridPay P N t G F n) := by
   have m : Measurable (fun p => bill P N t p n) :=
-    Finset.measurable_sum _ fun i _ => measurable_const.mul
+    Finset.measurable_fun_sum _ fun i _ => measurable_const.mul
       ((clip_m P N).comp (measurable_pi_apply _))
   exact (((G.m.comp (measurable_pi_apply n)).mul m.exp).mul
     (F.m.comp (measurable_pi_apply 0))).ennreal_ofReal
@@ -635,7 +636,7 @@ end UV.OpticalMoment
 
 end
 
-/-! Uniform dyadic quadrature on the finite slab. The Markov chain indexes the path from the terminal time backwards. -/
+/-! Reverse grid and its two true endpoints. The mesh tends to zero on the same dyadic sequence. -/
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -646,15 +647,13 @@ open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.Char
 
 set_option maxHeartbeats 1600000
 
+open private UV.SeamAngular.mesh_zero UV.SeamAngular.node UV.SeamAngular.right_sum from UV.ContinueSeamClockLimit
 variable {T : ℝ}
 def tick (T : ℝ) (n : ℕ) := T/(2:ℝ)^n
 def instant (T : ℝ) (n i : ℕ) := T-T*(i:ℝ)/(2:ℝ)^n
 
 theorem tick_pos (ht : 0<T) (n : ℕ) : 0<tick T n := div_pos ht (by positivity)
-theorem tick_zero (T : ℝ) : Tendsto (tick T) atTop (𝓝 0) := by
-  have t := (tendsto_pow_atTop_nhds_zero_of_lt_one (r:=(2:ℝ)⁻¹)
-    (by norm_num) (by norm_num)).const_mul T
-  simpa only [tick,inv_pow,mul_zero,div_eq_mul_inv] using t
+theorem tick_zero (T : ℝ) : Tendsto (tick T) atTop (𝓝 0) := UV.SeamAngular.mesh_zero T
 
 theorem edge (T : ℝ) (n : ℕ) :
     instant T n 0=T ∧ instant T n (2^n)=0 := by
@@ -664,42 +663,32 @@ theorem edge (T : ℝ) (n : ℕ) :
   · simp
   · field_simp <;> ring
 
-theorem spacing (T : ℝ) (n i : ℕ) :
-    instant T n i-instant T n (i+1)=tick T n := by
-  unfold instant tick
-  push_cast
-  ring
-
-theorem cell (ht : 0<T) (n : ℕ) {i : ℕ} (hi : i<2^n) :
-    instant T n (i+1) ≤ instant T n i ∧
-      Icc (instant T n (i+1)) (instant T n i) ⊆ Icc 0 T := by
-  have p := tick_pos ht n
-  refine ⟨sub_nonneg.mp ((spacing T n i).symm ▸ p.le),Icc_subset_Icc ?_ ?_⟩
-  · rw [instant,sub_nonneg,div_le_iff₀ (by positivity)]
-    apply mul_le_mul_of_nonneg_left _ ht.le
-    exact_mod_cast Nat.succ_le_of_lt hi
-  · rw [instant]
-    exact sub_le_self _ (by positivity)
-
 def evaluate (T : ℝ) (f : ℝ→ℝ) (n : ℕ) :=
   ∑ i ∈ Finset.range (2^n),tick T n * f (instant T n (i+1))
 
-theorem split_integral (ht : 0<T) {f : ℝ→ℝ} (cf : ContinuousOn f (Icc 0 T)) (n : ℕ) :
-    (∫ v in (0:ℝ)..T,f v)=∑ i ∈ Finset.range (2^n),
-      ∫ v in instant T n (i+1)..instant T n i,f v := by
-  have s (i) (hi : i<2^n) : IntervalIntegrable f volume (instant T n i) (instant T n (i+1)) := by
-    obtain ⟨a,b⟩ := cell ht n hi
-    exact ((cf.mono b).intervalIntegrable_of_Icc a).symm
-  have h := intervalIntegral.sum_integral_adjacent_intervals (a:=instant T n) s
-  rw [(edge T n).1,(edge T n).2] at h
-  rw [intervalIntegral.integral_symm,←h,←Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun i _ => (intervalIntegral.integral_symm ..).symm
+theorem rotate_sum (g : ℕ→ℝ) (n : ℕ) :
+    (∑ i ∈ Finset.range n,g (i+1))= (∑ i ∈ Finset.range n,g i)+(g n-g 0) := by
+  have h := (Finset.sum_range_succ g n).symm.trans (Finset.sum_range_succ' g n)
+  linarith only [h]
+
+theorem quad_limit (ht : 0<T) {f : ℝ→ℝ} (cf : ContinuousOn f (Icc 0 T)) :
+    Tendsto (evaluate T f) atTop (𝓝 (∫ v in (0:ℝ)..T,f v)) := by
+  have a := UV.SeamAngular.right_sum ht cf
+  have b := (tick_zero T).mul_const (f 0 - f T)
+  rw [zero_mul] at b
+  have z := a.add b
+  rw [add_zero] at z
+  apply z.congr
+  intro n
+  have h := rotate_sum (fun i => tick T n * f (instant T n i)) (2^n)
+  rw [(edge T n).1,(edge T n).2,←mul_sub] at h
+  exact h.symm
 
 end UV.OpticalMoment
 
 end
 
-/-! Convergence of every sample sum on a continuous surviving path. No independence or random time regularity is assumed. -/
+/-! Put both endpoint vectors on the same finite radial grid. Equality of pushforwards suffices, including for the exponential functional. -/
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -710,50 +699,198 @@ open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.Char
 
 set_option maxHeartbeats 1600000
 
-variable {T δ ε : ℝ} {f : ℝ→ℝ}
+open UV.NeutralTipPair
+variable {T : ℝ} (P : Cost)
 
-theorem cell_error (ht : 0<T) (cf : ContinuousOn f (Icc 0 T))
-    {n i : ℕ} (hi : i<2^n) (hn : tick T n<δ)
-    (u : ∀ x∈Icc 0 T,∀ y∈Icc 0 T,dist x y<δ → dist (f x) (f y)<ε) :
-    ‖tick T n*f (instant T n (i+1)) -
-      ∫ v in instant T n (i+1)..instant T n i,f v‖ ≤ ε*tick T n := by
-  obtain ⟨a,b⟩ := cell ht n hi
-  let x := instant T n (i+1)
-  let y := instant T n i
-  have e : y-x=tick T n := spacing ..
-  have c : (∫ _ in x..y,f x)=tick T n*f x := by rw [intervalIntegral.integral_const,e,smul_eq_mul]
-  rw [←c,←intervalIntegral.integral_sub (intervalIntegrable_const)
-    ((cf.mono b).intervalIntegrable_of_Icc a)]
-  refine (intervalIntegral.norm_integral_le_of_norm_le_const ?_).trans_eq
-    (congrArg (ε * ·) ((abs_of_nonneg (sub_nonneg.mpr a)).trans e))
-  intro v hv
-  rw [uIoc_of_le a] at hv
-  have d : dist x v<δ := by
-    rw [dist_comm,Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr hv.1.le)]
-    exact (sub_le_sub hv.2 (le_refl x)).trans_lt (e.trans_lt hn)
-  rw [←dist_eq_norm]
-  exact (u _ (b (left_mem_Icc.mpr a)) _ (b (Ioc_subset_Icc_self hv)) d).le
+theorem observe (v : ℝ) : Measurable (fun p : RadialHistory T => p.val v) :=
+  ((continuous_eval_const _).comp continuous_subtype_val).measurable
 
-theorem quad_limit (ht : 0<T) (cf : ContinuousOn f (Icc 0 T)) :
-    Tendsto (evaluate T f) atTop (𝓝 (∫ v in (0:ℝ)..T,f v)) := by
-  apply Metric.tendsto_nhds.mpr
-  intro ε hε
-  let c := ε/(2*T)
-  have pc : 0<c := by unfold c; positivity
-  obtain ⟨δ,hδ,u⟩ := Metric.uniformContinuousOn_iff.mp
-    (isCompact_Icc.uniformContinuousOn_of_continuous cf) c pc
-  filter_upwards [(tick_zero T).eventually (gt_mem_nhds hδ)] with n hn
-  rw [dist_eq_norm,split_integral ht cf n,evaluate,←Finset.sum_sub_distrib]
-  apply lt_of_le_of_lt (norm_sum_le ..)
-  refine lt_of_le_of_lt (Finset.sum_le_sum (fun i hi =>
-    cell_error ht cf (Finset.mem_range.mp hi) hn (fun x hx y hy => u x hx y hy))) ?_
-  rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
-  have e : ((2^n:ℕ):ℝ)*(c*tick T n)=ε/2 := by
-    dsimp only [c,tick]
+def approxPay (N : ℕ) (G F : Test) (n : ℕ) (p : RadialHistory T) :=
+  ENNReal.ofReal (G.f (p.val 0) * exp (evaluate T (fun t=>clipped P N (p.val t)) n) * F.f (p.val T))
+
+theorem approx_meas (N : ℕ) (G F : Test) (n : ℕ) :
+    Measurable (approxPay P N G F n (T:=T)) := by
+  have m : Measurable (fun p : RadialHistory T =>
+      evaluate T (fun t=>clipped P N (p.val t)) n) :=
+    Finset.measurable_fun_sum _ fun i _ => measurable_const.mul ((clip_m P N).comp (observe _))
+  exact (((G.m.comp (observe 0)).mul m.exp).mul (F.m.comp (observe T))).ennreal_ofReal
+
+theorem sample_grid (ht : 0<T) (N : ℕ) (G F : Test) (n : ℕ) :
+    (∫⁻ p,approxPay P N G F n p ∂neutralContinuousRadialLaw ht) =
+    ∫⁻ p,gridPay P N (tick T n) G F (2^n) p ∂neutralDyadicGrid T n := by
+  let d := (2:ℕ)^n
+  let Ψ (x : Fin (d+1)→ℝ) :=
+    ENNReal.ofReal (G.f (x (Fin.last d)) * exp (∑ i : Fin d,tick T n * clipped P N (x i.succ)) *
+      F.f (x 0))
+  have mΨ : Measurable Ψ := by
+    have m : Measurable (fun x : Fin (d+1)→ℝ =>
+        ∑ i : Fin d,tick T n * clipped P N (x i.succ)) :=
+      Finset.measurable_fun_sum _ fun i _ => measurable_const.mul
+        ((clip_m P N).comp (measurable_pi_apply _))
+    exact (((G.m.comp (measurable_pi_apply _)).mul m.exp).mul
+      (F.m.comp (measurable_pi_apply _))).ennreal_ofReal
+  let sample (p : NeutralGrid) (i : Fin (d+1)) := p i.val
+  let read (p : RadialHistory T) (i : Fin (d+1)) := p.val (instant T n i.val)
+  have mr : Measurable read := measurable_pi_lambda _ fun _=>observe _
+  have ms : Measurable sample := measurable_pi_lambda _ fun _=>measurable_pi_apply _
+  have u : (neutralContinuousRadialLaw ht).map read=(neutralDyadicGrid T n).map sample :=
+    neutral_continuous_radial_grid ht n
+  have e := congrArg (fun μ=>∫⁻ x,Ψ x ∂μ) u
+  dsimp only at e
+  rw [lintegral_map mΨ mr,lintegral_map mΨ ms] at e
+  have h (p : ℕ→ℝ) := Fin.sum_univ_eq_sum_range (fun i=>tick T n * clipped P N (p (i+1))) d
+  have l (p : RadialHistory T) : Ψ (read p)=approxPay P N G F n p := by
+    change ENNReal.ofReal (G.f (p.val (instant T n (2^n))) * exp (∑ i:Fin d,tick T n *
+      clipped P N (p.val (instant T n (i.val+1)))) * F.f (p.val (instant T n 0)))=_
+    rw [(edge T n).1,(edge T n).2]
+    exact congrArg (fun a=>ENNReal.ofReal (G.f (p.val 0)*exp a*F.f (p.val T)))
+      (h (fun i=>p.val (instant T n i)))
+  have r (p : NeutralGrid) : Ψ (sample p)=gridPay P N (tick T n) G F (2^n) p :=
+    congrArg (fun a=>ENNReal.ofReal (G.f (p d)*exp a*F.f (p 0))) (h p)
+  simpa only [l,r] using e
+
+end UV.OpticalMoment
+
+end
+
+/-! Pass from clipped, separated slices to a single exponential on the whole path with both endpoint observables. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.NeutralTipPair
+open private UV.OpticalPairVolume.path_occupation_measurable from UV.NeutralTipCellCoulombForm
+variable {T K : ℝ} (P : Cost)
+
+def volumeTerm (V g f : ℝ→ℝ) (p : RadialHistory T) :=
+  ENNReal.ofReal (g (p.val 0) * exp (neutralRadialOccupation V p) * f (p.val T))
+
+theorem volumeTerm_meas (ht : 0<T) {V g f : ℝ→ℝ}
+    (m : Measurable V) (mg : Measurable g) (mf : Measurable f) :
+    Measurable (@volumeTerm T V g f) :=
+  (((mg.comp (observe 0)).mul (UV.OpticalPairVolume.path_occupation_measurable ht.le m).exp).mul
+    (mf.comp (observe T))).ennreal_ofReal
+
+theorem fatou_cap {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
+    {f : Ω→ℝ≥0∞} {g : ℕ→Ω→ℝ≥0∞} {C : ℝ≥0∞}
+    (m : ∀ n,Measurable (g n)) (h : ∀ p,Tendsto (fun n=>g n p) atTop (𝓝 (f p)))
+    (b : ∀ᶠ n in atTop,(∫⁻ p,g n p ∂μ)≤C) : (∫⁻ p,f p ∂μ) ≤ C := by
+  calc
+    _ = ∫⁻ p,liminf (fun n=>g n p) atTop ∂μ := lintegral_congr fun p=>(h p).liminf_eq.symm
+    _ ≤ _ := lintegral_liminf_le m
+    _ ≤ liminf (fun _ : ℕ=>C) atTop := liminf_le_liminf b
+    _ = C := tendsto_const_nhds.liminf_eq
+
+theorem clipped_path (ht : 0<T) (hK : 0≤K) (cut : 4*exp 1*(∫ r,tail P K r ∂radialMeasure) ≤ 1)
+    (N : ℕ) (G F : Test) :
+    (∫⁻ p,volumeTerm (clipped P N) G.f F.f p ∂neutralContinuousRadialLaw ht) ≤
+      ENNReal.ofReal (‖vec G‖*(exp (T*rate K)*‖vec F‖)) := by
+  apply fatou_cap _ (approx_meas P N G F)
+  · intro p
+    have c : ContinuousOn (fun v=>clipped P N (p.val v)) (Icc (0:ℝ) T) :=
+      (P.cont.comp p.val.continuous.continuousOn p.property).min continuousOn_const
+    have a := ((quad_limit ht c).exp.const_mul (G.f (p.val 0))).mul_const (F.f (p.val T))
+    exact ENNReal.tendsto_ofReal a
+  have e := ((tick_zero T).const_mul 2).mul_const (N:ℝ)
+  rw [mul_zero,zero_mul] at e
+  filter_upwards [e.eventually_lt_const zero_lt_one] with n hn
+  rw [sample_grid P ht]
+  have j := paid_grid P hK cut (tick_pos ht n) hn.le G F (2^n)
+  have d : ((2^n:ℕ):ℝ)*tick T n=T := by
+    unfold tick
     push_cast
     field_simp
-  rw [e]
-  exact half_lt_self hε
+  rw [d] at j
+  exact j
+
+theorem uncapped (ht : 0<T) (p : RadialHistory T) :
+    ∀ᶠ N : ℕ in atTop,neutralRadialOccupation (clipped P N) p=neutralRadialOccupation P.V p := by
+  have c : ContinuousOn (fun v=>P.V (p.val v)) (Icc (0:ℝ) T) :=
+    P.cont.comp p.val.continuous.continuousOn p.property
+  obtain ⟨B,b⟩ := isCompact_Icc.exists_bound_of_continuousOn c
+  filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop B)] with N hN
+  unfold neutralRadialOccupation
+  apply intervalIntegral.integral_congr
+  intro x hx
+  rw [uIcc_of_le ht.le] at hx
+  exact min_eq_left ((le_abs_self _).trans ((b _ hx).trans hN))
+
+end UV.OpticalMoment
+
+end
+
+/-! Bilinear estimate for arbitrary square-integrable endpoint ratios. Both endpoint functions and the full potential are uncapped in one Fatou step. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.NeutralTipPair
+open private UV.OpticalPairVolume.path_occupation_measurable from UV.NeutralTipCellCoulombForm
+variable {T : ℝ} (P : Cost)
+
+structure Boundary where
+  f : ℝ→ℝ
+  m : Measurable f
+  nn : ∀ r,0≤f r
+  sq : Integrable (fun r=>f r ^2) law
+
+def size (G : Boundary) := sqrt (∫ r,G.f r ^2 ∂law)
+def capTest (G : Boundary) (N : ℕ) : Test where
+  f r := min (G.f r) (N:ℝ)
+  m := G.m.min measurable_const
+  nn r := le_min (G.nn _) (by positivity)
+  bound := ⟨N,fun r => min_le_right _ _⟩
+
+theorem capped_norm (G : Boundary) (N : ℕ) : ‖vec (capTest G N)‖ ≤ size G := by
+  apply le_sqrt_of_sq_le
+  rw [vec_sq]
+  exact integral_mono_of_nonneg (.of_forall fun _=>sq_nonneg _) G.sq
+    (.of_forall fun r=>pow_le_pow_left₀ ((capTest G N).nn r) (min_le_left _ _) _)
+
+theorem all_endpoints (ht : 0<T) :
+    ∃ C>0,∀ G F : Boundary,
+      (∫⁻ p,volumeTerm P.V G.f F.f p ∂neutralContinuousRadialLaw ht) ≤
+        ENNReal.ofReal (size G*(C*size F)) := by
+  obtain ⟨K,hK,k⟩ := cut_tail P
+  refine ⟨exp (T*rate K),exp_pos _,fun G F=>?_⟩
+  let f (N : ℕ) := @volumeTerm T (clipped P N) (capTest G N).f (capTest F N).f
+  have m (N) : Measurable (f N) :=
+    volumeTerm_meas ht (clip_m P N) (capTest G N).m (capTest F N).m
+  apply fatou_cap _ m
+  · intro p
+    apply tendsto_const_nhds.congr'
+    filter_upwards [uncapped P ht p,
+      tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (G.f (p.val 0))),
+      tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (F.f (p.val T)))] with N u g a
+    simp only [f,volumeTerm,capTest,min_eq_left g,min_eq_left a,u]
+  exact .of_forall fun N => (clipped_path P ht hK k N _ _).trans
+    (ENNReal.ofReal_le_ofReal (mul_le_mul (capped_norm G N)
+      (mul_le_mul_of_nonneg_left (capped_norm F N) (exp_nonneg _))
+      (by positivity) (Real.sqrt_nonneg _)))
+
+theorem boundary_finite (ht : 0<T) (G F : Boundary) :
+    Integrable (fun p : RadialHistory T=>G.f (p.val 0) * exp (neutralRadialOccupation P.V p) *
+      F.f (p.val T)) (neutralContinuousRadialLaw ht) := by
+  obtain ⟨_,_,h⟩ := all_endpoints P ht
+  have m := ((G.m.comp (observe 0)).mul
+    (UV.OpticalPairVolume.path_occupation_measurable ht.le P.measurable).exp).mul (F.m.comp (observe T))
+  refine ⟨m.aestronglyMeasurable,?_⟩
+  rw [hasFiniteIntegral_iff_enorm]
+  simp_rw [←ofReal_norm_eq_enorm,Real.norm_of_nonneg
+    (mul_nonneg (mul_nonneg (G.nn _) (exp_nonneg _)) (F.nn _))]
+  exact (h G F).trans_lt ENNReal.ofReal_lt_top
 
 end UV.OpticalMoment
 

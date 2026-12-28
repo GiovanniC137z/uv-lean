@@ -3030,10 +3030,12 @@ import UV.OpticalEndpointChain
 import UV.OpticalEndpointChainRule
 import UV.OpticalEndpointClock
 import UV.OpticalEndpointConjugation
+import UV.OpticalEndpointEndpoints
 import UV.OpticalEndpointEnergy
+import UV.OpticalEndpointMoment
 import UV.OpticalEndpointPayment
 import UV.OpticalEndpointPrepared
-import UV.OpticalEndpointQuadrature
+import UV.OpticalEndpointSample
 import UV.OpticalEndpointSpectrum
 import UV.OpticalEndpointTail
 import UV.OpticalEndpointTilt

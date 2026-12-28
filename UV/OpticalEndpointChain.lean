@@ -64,7 +64,7 @@ def gridPay (N : ℕ) (t : ℝ) (G F : Test) (n : ℕ) (p : NeutralGrid) :=
 theorem gridPay_meas (N : ℕ) (t : ℝ) (G F : Test) (n : ℕ) :
     Measurable (gridPay P N t G F n) := by
   have m : Measurable (fun p => bill P N t p n) :=
-    Finset.measurable_sum _ fun i _ => measurable_const.mul
+    Finset.measurable_fun_sum _ fun i _ => measurable_const.mul
       ((clip_m P N).comp (measurable_pi_apply _))
   exact (((G.m.comp (measurable_pi_apply n)).mul m.exp).mul
     (F.m.comp (measurable_pi_apply 0))).ennreal_ofReal

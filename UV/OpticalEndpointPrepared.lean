@@ -12,19 +12,20 @@ open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.Char
 
 set_option maxHeartbeats 1600000
 
-open UV.NeutralTipCharge
+open UV.NeutralTipCharge UV.OpticalCurrentCone
 open private UV.OpticalPairVolume.prepared_weight_measure UV.OpticalPairVolume.prepared_weight_measurable
   UV.OpticalPairVolume.preparedWeight from UV.NeutralTipGroundKernel
 
 abbrev law := quarticRadiusLaw neutralChargeDensity
 local instance lawProb : IsProbabilityMeasure law := neutral_density_data.1
+def baseScale := sqrt (∫ y,y^4*regularProfile y^2 ∂interior)
 abbrev mode := neutralEigenfunction neutralFrequency
 abbrev energy := neutralFrequency^2
 def unitWave (r : ℝ) := r^2*neutralProfile r
 
 theorem wave_read {r : ℝ} (hr : r∈Ioo (0:ℝ) 1) :
-    unitWave r=mode r/groundNormalizer := by
-  unfold unitWave neutralProfile regularProfile groundNormalizer
+    unitWave r=mode r/baseScale := by
+  unfold unitWave neutralProfile regularProfile baseScale
   rw [←mul_div_assoc,←mul_div_assoc,mul_div_cancel_left₀ _ (pow_ne_zero 2 hr.1.ne')]
 
 theorem wave_m : Measurable unitWave :=
