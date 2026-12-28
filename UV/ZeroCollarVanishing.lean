@@ -21,7 +21,7 @@ theorem loss_error_limit (F G : ℝ → ℝ → ℝ)
   have hn' : 0<(n:ℝ) := (sq_nonneg _).trans_lt hn
   have hN : 1≤n := Nat.one_le_iff_ne_zero.mpr (Nat.ne_of_gt (by exact_mod_cast hn'))
   have hl : 1080/√(n:ℝ)<ε := by
-    have hg : 1080/ε<√(n:ℝ) := (lt_sqrt (by positivity) hn'.le).mpr hn
+    have hg : 1080/ε<√(n:ℝ) := (lt_sqrt (by positivity)).mpr hn
     exact (div_lt_iff₀ (by positivity)).mpr
       ((div_lt_iff₀ hε).mp hg |>.trans_eq (mul_comm ..))
   have ht : Tendsto (fun s : ℝ => 1080/√(n:ℝ)+(18+36*n)*s) (𝓝[>] 0)

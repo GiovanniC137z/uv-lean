@@ -11,7 +11,7 @@ namespace UV.HorizontalField
 
 set_option maxHeartbeats 1200000
 
-def planeMeasure : Measure ℝ := volume.restrict (Ioi 0)
+abbrev planeMeasure : Measure ℝ := volume.restrict (Ioi 0)
 
 structure Band (b : ℝ) where
   μ : Measure ℝ
@@ -56,7 +56,9 @@ def bands {X : Type*} [MeasurableSpace X] {b d : ℝ} (hd : 0<d) (ν : Measure X
   intro s hs
   rw [integral_map hw.aemeasurable (by fun_prop)]
   change d*(∫ z,((fun x => exp (-s*x)) ∘ w) z ∂ν.prod planeMeasure)=_
-  rw [ep,integral_prod_mul,plane_laplace hs]
+  rw [ep]
+  dsimp only
+  rw [integral_prod_mul (fun x => exp (-s*u x)) (fun y => exp (-s*y)),plane_laplace hs]
   exact he s hs
 
 def freeBand : Band 0 :=
@@ -70,9 +72,9 @@ def level (b : ℝ) (j : ℕ) := (2*(j:ℝ)+1)*|b|
 
 theorem level_summable {b s : ℝ} (hb : b≠0) (hs : 0<s) :
     Summable (fun j => exp (-s*level b j)) := by
-  have hx : 0 < |b|*s := by positivity
+  have hx : 0 < |b| * s := by positivity
   apply ((summable_geometric_of_lt_one (exp_nonneg _)
-    (exp_lt_one_iff.mpr (by linarith : -2*(|b|*s)<0))).mul_left (exp (-(|b|*s)))).congr
+    (exp_lt_one_iff.mpr (by linarith : -2*(|b| * s)<0))).mul_left (exp (-(|b| * s)))).congr
   intro j
   dsimp
   rw [←exp_nat_mul,←exp_add]
@@ -83,11 +85,11 @@ theorem level_summable {b s : ℝ} (hb : b≠0) (hs : 0<s) :
 def fieldBand {b : ℝ} (hb : b≠0) : Band b := by
   have hi (s : ℝ) (hs : 0<s) :
       Integrable (fun j => exp (-s*level b j)) Measure.count :=
-    integrable_count_iff.mpr (level_summable hb hs)
+    integrable_count_iff.mpr (level_summable hb hs).norm
   refine bands (d:= |b|/(2*π)/(4*π)) (by positivity) Measure.count (level b)
     (measurable_of_countable _) (.of_forall fun j => by unfold level;positivity) hi ?_
   intro s hs
-  have he (j : ℕ) : -s*level b j= -((2*(j:ℝ)+1)*(|b|*s)) := by unfold level;ring
+  have he (j : ℕ) : -s*level b j= -((2*(j:ℝ)+1)*(|b| * s)) := by unfold level;ring
   rw [integral_countable' (hi s hs),scalarMagneticDiagonal_landau hb hs]
   simp only [Measure.real,Measure.count_singleton,ENNReal.toReal_one,one_smul,he]
   ring
