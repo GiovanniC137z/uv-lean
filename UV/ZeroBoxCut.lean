@@ -32,7 +32,8 @@ omit [Fintype E] [DecidableEq E] in
 theorem cut_cross (U : Finset (Fin n)) (i : E) :
     S G U i ≠ 0 ↔ ctCrosses U (G.src i) (G.dst i) := by
   unfold S ctCrosses
-  cases G.dst i <;> cases G.src i <;> simp [cutSign,ctSide] <;> (try split_ifs) <;> simp_all
+  cases G.dst i <;> cases G.src i <;> simp [cutSign,ctSide]
+  split_ifs <;> simp_all
 
 omit [Fintype E] in
 theorem pivot (e : R.tree) :

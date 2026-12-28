@@ -17,7 +17,7 @@ def transition (g : ℝ) (z : ℂ) := (g:ℂ)/(1+g*z)
 
 theorem absorption {z : ℂ} (hz : 0<z.im) {g : ℝ} (hg : 0<g) :
     1+(g:ℂ)*z≠0 ∧ (transition g z).im < 0 := by
-  have hp : 0<(1+(g:ℂ)*z).im := by simp [Complex.im_ofReal_mul,mul_pos hg hz]
+  have hp : 0<(1+(g:ℂ)*z).im := by simp [mul_pos hg hz]
   have he : 1+(g:ℂ)*z≠0 := fun h => by rw [h,Complex.zero_im] at hp;exact lt_irrefl _ hp
   refine ⟨he,?_⟩
   rw [transition,div_eq_mul_inv,Complex.im_ofReal_mul,Complex.inv_im]

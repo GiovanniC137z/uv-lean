@@ -33,7 +33,7 @@ theorem moving_majorant (hF : ∀ n,AEStronglyMeasurable (F n) μ) (hf : AEStron
   have ht : Tendsto (fun n => ∫ x,U n x ∂μ) atTop (𝓝 0) := by
     rw [←integral_zero X ℝ (μ:=μ)]
     refine tendsto_integral_of_dominated_convergence (fun x => 2*h x)
-      (fun n => (im n).1) ?_ (hh.const_mul _) ?_
+      (fun n => (im n).1) (hh.const_mul _) ?_ ?_
     · intro n
       filter_upwards [hB n,hb] with x hx hy
       rw [U,Real.norm_of_nonneg (le_max_right _ _)]
@@ -50,6 +50,7 @@ theorem moving_majorant (hF : ∀ n,AEStronglyMeasurable (F n) μ) (hf : AEStron
   have hle : (∫ x, ‖F n x-f x‖ ∂μ) ≤ ∫ x,U n x+(H n x-h x) ∂μ :=
     integral_mono ((iF n).sub jf).norm ((im n).add ((hH n).sub hh))
       (fun x => sub_le_iff_le_add.mp (le_max_left _ _))
-  rwa [integral_add (im n) ((hH n).sub hh),integral_sub (hH n) hh,hI,sub_self,add_zero] at hle
+  have ih : Integrable (fun x => H n x-h x) μ := (hH n).sub hh
+  rwa [integral_add (im n) ih,integral_sub (hH n) hh,hI,sub_self,add_zero] at hle
 
 end UV.BoxLimit

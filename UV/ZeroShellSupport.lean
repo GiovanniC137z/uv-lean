@@ -9,7 +9,7 @@ open MeasureTheory Filter Set UV.SectorPlane
 open scoped Topology ComplexConjugate RealInnerProductSpace
 namespace UV.MassShell
 
-set_option maxHeartbeats 900000
+set_option maxHeartbeats 1800000
 
 open scoped InnerProductSpace
 
@@ -19,6 +19,13 @@ def Kills (gap : ℝ) (g : W → ℂ) :=
 theorem scalar_form (a k : W) (r : ℝ) :
     form a (r • k) = form a k*r := by
   simpa only [one_smul,one_mul,mul_comm r] using form_scale 1 r a k
+
+theorem character_meas {E X : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [CompleteSpace E] {t : ℝ} (D : Massive E t)
+    [MeasurableSpace X] {μ : Measure X} {h : X → ℝ} {u : X → E}
+    (hh : AEStronglyMeasurable h μ) (hu : AEStronglyMeasurable u μ) :
+    AEStronglyMeasurable (fun x => D.U (h x) (u x)) μ :=
+  D.action_cont.comp_aestronglyMeasurable (hh.prodMk hu)
 
 variable {gap : ℝ} (D : Massive Internal gap) {g : W → ℂ} (hg : Integrable g)
   (hk : Kills gap g) (f h : Packets)
@@ -33,8 +40,8 @@ theorem Massive.matrix_int :
   have hi := hg.norm.mul_prod (pairing_bound h f)
   apply hi.mono'
   · exact hg.aestronglyMeasurable.comp_fst.mul ((Lp.memLp h).1.comp_snd.inner
-      (𝕜:=ℂ) (D.action_cont.comp_aestronglyMeasurable
-        (hc.aestronglyMeasurable.prodMk (Lp.memLp f).1.comp_snd)))
+      (𝕜:=ℂ) (character_meas D (u:=fun p : W × Vel => f p.2)
+        hc.aestronglyMeasurable (Lp.memLp f).1.comp_snd))
   filter_upwards with p
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left ((norm_inner_le_norm (𝕜:=ℂ) _ _).trans_eq

@@ -2902,3 +2902,9 @@ import UV.ZeroBoxCompare
 import UV.ZeroBoxConvergence
 import UV.ZeroBoxPhoton
 import UV.ZeroBoxBudget
+import UV.ZeroBoxMajor
+import UV.ZeroBoxFixed
+import UV.ZeroBoxFar
+import UV.ZeroBoxLimit
+import UV.ZeroBoxTransfer
+import UV.ZeroBoxLift
