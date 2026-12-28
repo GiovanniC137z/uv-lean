@@ -148,7 +148,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:carrier-blocked-uv](../paper/current/UV.tex#L23326) | verified |
 | [thm:carrier-flight-dressed-uv](../paper/current/UV.tex#L23395) | pending |
 | [prop:carrier-mass-visits-uv](../paper/current/UV.tex#L23702) | partial |
-| [prop:repair-dirac-uv](../paper/current/UV.tex#L24017) | partial |
+| [prop:repair-dirac-uv](../paper/current/UV.tex#L24017) | verified |
 | [prop:repair-projector-uv](../paper/current/UV.tex#L24129) | verified |
 | [prop:repair-boost-tail-uv](../paper/current/UV.tex#L24202) | verified |
 | [prop:carrier-invariant-current-uv](../paper/current/UV.tex#L24327) | verified |

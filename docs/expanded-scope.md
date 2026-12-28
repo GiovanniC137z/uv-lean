@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 165 proved named results, 20 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 166 proved named results, 19 partial results, 12 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -322,6 +322,97 @@ The comparison passes to every limit in which the two tested forms
 converge. The [bulk corollary](../paper/current/UV.tex#L44350) also asks
 for stationary limits, time-reflection positivity and a positive spectral
 representation. Those claims remain separate.
+
+### Fixed-width Dirac graphs
+
+The [fixed-width proposition](../paper/current/UV.tex#L23965-L24113)
+uses a prescribed harmonic mode on a finite spatial torus and the particle,
+hole and photon vacuum boundary conditions on a slab of duration $T>0$.
+Keep $a,\tau,m>0$ fixed. On the selected sector plane the spatial mode $k$
+enters the Hamiltonian through
+
+$$
+ h_g(k)=\beta c(k)+g\boldsymbol\alpha\cdot k\, e^{-\tau |k|^2},
+ \qquad c(k)^2=m^2+|k|^2\bigl(1-e^{-2\tau |k|^2}\bigr).
+$$
+
+[Unit hopping](../UV/PairDiracRepairAllOrders.lean) gives
+$h_1(k)^2=(m^2+|k|^2)I$. The convergence proof works for every finite
+real $g$. The Clifford entries in this formula are Hamiltonian coefficients.
+The real angular frequency conjugate to carrier time remains independent
+of $k$. The Euclidean estimate uses no deformation of the pole prescription.
+
+**Which terms occur in the vacuum?** The
+[slab evolution](../UV/PairDiracRepairEvolution.lean) yields the exact
+[compressed determinant](../UV/PairDiracRepairVacuum.lean). Its logarithm
+after division by the empty evolution is nonnegative, bounded at each mode
+by twice $T$ times the hopping norm, and summable over the full lattice.
+Consequently the zero-charge vacuum factor is finite and at least one.
+For marked times the [retarded transfer](../UV/PairDiracRepairPulses.lean)
+has triangular interior elimination. The
+[boundary determinant](../UV/PairDiracRepairTransfer.lean) splits into
+the background determinant and the determinant of the Green matrix with
+the insertions. This calculation fixes the value just before a jump.
+
+Write $D,S$ for the full and empty slab Green functions and $C,P$ for
+the nonempty kinetic and off-diagonal contacts. The
+[relative source](../UV/PairDiracRepairVariationSeries.lean)
+has the Taylor germ of $\det(1+D(C+P))/\det(1+SC)$ on finite sections.
+[Expanding into ordered words](../UV/PairDiracRepairElectric.lean) gives
+only finitely many lengths at a fixed electric degree. Before integrating,
+[telescope](../UV/PairDiracRepairRemoval.lean) the two trace powers with
+
+$$
+ D(C+P)-SC=(D-S)(C+P)+SP.
+$$
+
+The single $SP$ term has zero spin trace. The [resolvent
+identity](../UV/PairDiracRepairSplit.lean) replaces $D-S$ by $-S K_0 D$
+with a genuine time integral and an unmarked pair hop $K_0$. The jump is
+identical in both inverses. Every surviving closed word therefore has at
+least two segments and a summable hop. This removal of pure diagonal
+cycles uses the empty particle–hole normalization in the action.
+
+**Why the integration is absolute.** The derivative estimates on
+$l=\sqrt{c-m}$ include the small-momentum extension and the
+[order-one-half symbol bound](../UV/PairDiracRepairWeight.lean).
+The [kinetic contact](../UV/PairDiracRepairChords.lean) uses both halves of
+$l_A^*l_A$ with their common intermediate momentum. Each temporal difference
+is integrated along a straight segment with a unit direction and a separate
+factor $|p|$. The [contact bounds](../UV/PairDiracRepairCertificates.lean)
+absorb these transfer costs into half of the optical width. Translated
+vector Gaussian derivatives supply a summable hop even at order zero.
+
+For a closed word of length $r\ge2$, [angular Parseval and
+Cauchy–Schwarz](../UV/PairDiracRepairCycle.lean) retain all $r$ real
+carrier integrations. The signed integral divided by $(2\pi)^r$ is the
+[sewn operator trace](../UV/PairDiracRepairSew.lean). For
+[open words](../UV/PairDiracRepairPath.lean) the two square-summable
+endpoint amplitudes suffice even when every marked vertex is diagonal.
+The endpoint scalar phase keeps its own time primitive. A
+[spatial torus basis](../UV/PairDiracRepairSpaceTests.lean) and
+[slab Parseval](../UV/PairDiracRepairSlabTests.lean) include smooth tests.
+
+In the [graph theorem](../UV/PairDiracRepairWiring.lean) the input is
+a finite [diagram](../UV/PairDiracRepairDiagrams.lean) with a matching of
+its individual ends to the two ends of each Wick pair. The matching records
+mode, orientation up to sign in the norms, frequency and photon kind.
+It supplies no integrability bound. After the two matter ends are attached,
+the [line majorants](../UV/PairDiracRepairLight.lean) at $p\ne0$ are
+
+$$
+ \frac{e^{-a|p|}}{\nu^2+|p|^2},\qquad
+ \frac{e^{-a|p|}}{|p|^2(1+|\nu|)^2}.
+$$
+
+Pairs involving one or two photon tests use the same positive covariances
+and an $L^2$ estimate. The [coefficient result](../UV/PairDiracRepairAllOrders.lean)
+takes finite lists of these contractions, with all carrier and photon
+variables still present. It also proves absolute bounds after formal
+vacuum division and for the logarithmic derivative. The small variation
+used to extract the finite-section Taylor coefficients places no
+smallness condition on $g$. Neither a uniform limit as a width vanishes
+nor convergence of the infinite electric series follows from this result.
 
 ### An observable change in the magnetic channel
 
