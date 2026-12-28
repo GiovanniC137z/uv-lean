@@ -3026,8 +3026,6 @@ import UV.ZeroCollarImproper
 import UV.ZeroFieldExpansion
 import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
-import UV.PairDiracContourHeat
-import UV.PairDiracGaussian
-import UV.PairDiracRectangle
+import UV.PairDiracDecay
 import UV.PairDiracStrip
-import UV.PairDiracWalls
+import UV.PairDiracSymbol
