@@ -50,7 +50,7 @@ variable {X Y Z : Type} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace
 def Block (a : Bool) (l r : List (Fin n)) (ν : Measure Y) [SFinite ν]
     (F : M.Point X Y n→ℂ) :=
   Measurable F ∧ ∃ P : Power,∀ p : M.Path,M.inside p→∀ x : X,
-    ∃ W : Y→Modes4 n→ℝ≥0∞, Word photonLaw (M.pay M.lineCost p) l r (M.pay P p) ν W ∧
+    ∃ W : Y→Modes4 n→ℝ≥0∞, Word beamLaw (M.pay M.lineCost p) l r (M.pay P p) ν W ∧
       ∀ z,∀ᵐ y ∂ν,spend a (fun k=>F ((p,x,z),y,k)) (W y z)
 
 variable {M} {F : M.Point X Y n→ℂ} {A : M.Point X Z n→ℂ} {a : Bool}

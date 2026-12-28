@@ -23,7 +23,7 @@ variable {X Y Z : Type} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace
 
 def Diagram (l r : List (Fin n)) (ν : Measure Y) (F : M.Base X n × Y→ℂ) :=
   Measurable F ∧ ∃ P : Power,∀ p : M.Path,M.inside p→∀ x : X,
-    Chart photonLaw (M.pay M.lineCost p) l r (M.pay P p) ν (fun z y=>F ((p,x,z),y))
+    Chart beamLaw (M.pay M.lineCost p) l r (M.pay P p) ν (fun z y=>F ((p,x,z),y))
 
 theorem identity_line (X : Type) [MeasurableSpace X] (n : ℕ) :
     M.Diagram ([] : List (Fin n)) [] (Measure.dirac ()) (fun _ : M.Base X n × Unit=>1) := by
@@ -31,7 +31,7 @@ theorem identity_line (X : Type) [MeasurableSpace X] (n : ℕ) :
   intro p _ _
   rw [pay_one]
   refine ⟨measurable_const,?_⟩
-  exact ((empty_word photonLaw (M.pay M.lineCost p) n).2).mono
+  exact ((empty_word beamLaw (M.pay M.lineCost p) n).2).mono
     (by simp only [enorm_one,lintegral_const]; exact measurable_const)
     (fun _=>by simp) le_rfl
 

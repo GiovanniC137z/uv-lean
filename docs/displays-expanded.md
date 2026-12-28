@@ -2,7 +2,7 @@
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 
-263 definition_or_hypothesis · 2 external_dependency · 199 partial · 110 unreviewed · 543 verified
+263 definition_or_hypothesis · 2 external_dependency · 198 partial · 110 unreviewed · 544 verified
 
 The source links include the full display. An archived link uses a reviewed identical formula with its original proof scope. A named link identifies a reviewed conclusion inside that statement. Unreviewed entries have no individual verdict. A display may already occur in a proof.
 
@@ -483,7 +483,7 @@ The source links include the full display. An archived link uses a reviewed iden
 | [22267–22271](../paper/current/UV.tex#L22267-L22271) · unnumbered-473 | verified | The massive spatial sum over the full reciprocal lattice, including zero, is summable and bounded by a constant times 1+\|log a\| for every positive measured depth. `UV.ClosedReturn.singlet_line_log` |
 | [22309–22313](../paper/current/UV.tex#L22309-L22313) · unnumbered-474 | definition_or_hypothesis | Specifies the undressed Euclidean bubble integrand in the comparison with the measured singlet. The following divergence argument is separate. |
 | [22333–22336](../paper/current/UV.tex#L22333-L22336) · unnumbered-475 | definition_or_hypothesis | Specifies the free half-space quadratic form, with the boundary and vacuum choices given in prose. |
-| [22377–22379](../paper/current/UV.tex#L22377-L22379) · unnumbered-476 | partial | The scaling and first inverse-power decay used for the integrated contraction are proved. The stated endpoint estimate for every N is stronger. `UV.OpticalBulk.sineReadout_scaling`, `UV.OpticalBulk.sineIntegral_decay`, `UV.OpticalBulk.sine_contraction_log` |
+| [22377–22379](../paper/current/UV.tex#L22377-L22379) · unnumbered-476 | verified | For the prescribed smooth unit half-line packet, odd extension gives a Schwartz Fourier transform. Its order-zero and order-N seminorm bounds give the displayed bound for every natural N, uniformly for positive depth and nonnegative normal momentum. The exponent 3/2 includes the Wilson displacement and the isometric square-root scaling. `UV.OpticalBulk.sineReadout_scaling`, `UV.OpticalBulk.sineIntegral_decay`, `UV.OpticalBulk.sine_contraction_log`, `UV.OpticalMoment.NormalPacket.cycles`, `UV.OpticalMoment.NormalPacket.rapid`, `UV.OpticalMoment.NormalPacket.rapid_endpoint` |
 | [22462–22464](../paper/current/UV.tex#L22462-L22464) · unnumbered-477 | verified | For t in the slab, subtracting the root phase gives twice the minimum of one and the displayed time, depth and displacement budget. `UV.ClosedReturn.soft_root_difference` |
 | [22495–22498](../paper/current/UV.tex#L22495-L22498) · unnumbered-478 | partial | The temporal Parseval estimate and logarithmic spatial shell mechanism are checked. The full continuum marked-end comparison giving both envelopes remains separate. `UV.MovingChargedDepth.coulomb_interval_pair`, `UV.ClosedReturn.singlet_line_log` |
 | [22569–22571](../paper/current/UV.tex#L22569-L22571) · unnumbered-479 | definition_or_hypothesis | Defines the magnitude of the scalar or degree-one optical slot as a polynomial times the radial heat multiplier. |

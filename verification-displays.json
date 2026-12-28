@@ -3142,13 +3142,16 @@
       "scope": "Specifies the free half-space quadratic form, with the boundary and vacuum choices given in prose."
     },
     "unnumbered-476": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.OpticalBulk.sineReadout_scaling",
         "UV.OpticalBulk.sineIntegral_decay",
-        "UV.OpticalBulk.sine_contraction_log"
+        "UV.OpticalBulk.sine_contraction_log",
+        "UV.OpticalMoment.NormalPacket.cycles",
+        "UV.OpticalMoment.NormalPacket.rapid",
+        "UV.OpticalMoment.NormalPacket.rapid_endpoint"
       ],
-      "scope": "The scaling and first inverse-power decay used for the integrated contraction are proved. The stated endpoint estimate for every N is stronger."
+      "scope": "For the prescribed smooth unit half-line packet, odd extension gives a Schwartz Fourier transform. Its order-zero and order-N seminorm bounds give the displayed bound for every natural N, uniformly for positive depth and nonnegative normal momentum. The exponent 3/2 includes the Wilson displacement and the isometric square-root scaling."
     },
     "unnumbered-477": {
       "status": "verified",

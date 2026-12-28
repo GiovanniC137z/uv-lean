@@ -18,11 +18,11 @@ namespace Model
 variable (M : Model)
 
 def multiplicity : Tip→ℕ
-  | .space => 1
+  | .space | .bulk _ => 1
   | _ => 0
 
 def readField (p : M.Path) (t : ℝ) (z : Photon) : Tip→ℂ
-  | .space => ((exp (-(M.width (p.val t)*‖M.momentum z.1‖))*sqrt (M.lineT z)):ℂ)*
+  | .space | .bulk _ => ((exp (-(M.width (p.val t)*‖M.momentum z.1‖))*sqrt (M.lineT z)):ℂ)*
         UV.openingFourierWave z.2 t
   | .gauss => M.halfG p t z
   | .test f => f.f z
@@ -34,11 +34,19 @@ theorem stripping (e : Bool) (p : M.Path) (t : ℝ) (z : Photon) (a : Tip) :
     M.face e p t z a = (M.pulse (p.val t):ℂ)^multiplicity a*M.oriented e p t z a := by
   cases e <;> cases a <;> simp [face,oriented,multiplicity,tip,readField,trans,mul_assoc]
 
+def wideRead (e : Bool) (p : M.Path) (t : ℝ) (z : Beam) (d : Tip) :=
+  (M.ratioAt z d:ℂ)*((vertical (M.aperture p t) z.2 d:ℂ)*M.oriented e p t z.1 d)
+
+theorem strip_beam (e : Bool) (p : M.Path) (t : ℝ) (z : Beam) (d : Tip) :
+    M.beamEnd e p t z d = (M.pulse (p.val t):ℂ)^multiplicity d*M.wideRead e p t z d := by
+  rw [beamEnd,stripping,wideRead]
+  ring
+
 variable {n : ℕ}
 
 def degree (A : Bundle n) := (A.ids.map fun i=>multiplicity (A.tip i)).sum
 def fields (e : Bool) (A : Bundle n) (p : M.Path) (t : ℝ) (z : Modes4 n) :=
-  (A.ids.map fun i=>M.oriented e p t (z i) (A.tip i)).prod
+  (A.ids.map fun i=>M.wideRead e p t (z i) (A.tip i)).prod
 
 theorem transverse_count (e : Bool) (A : Bundle n) (p : M.Path) (t : ℝ) (z : Modes4 n) :
     M.tips e A p t z=(M.pulse (p.val t):ℂ)^degree A*M.fields e A p t z := by
@@ -48,7 +56,7 @@ theorem transverse_count (e : Bool) (A : Bundle n) (p : M.Path) (t : ℝ) (z : M
   | nil => simp
   | cons i l ih =>
     simp only [List.map_cons,List.sum_cons,List.prod_cons,pow_add,ih]
-    rw [M.stripping]
+    rw [M.strip_beam]
     ring
 
 theorem link (p : M.Path) (z : Photon) (s t : ℝ) :
