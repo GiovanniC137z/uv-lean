@@ -35,7 +35,7 @@ theorem edge_exp_le (hx : 0≤x) (ht : 0<t) (r : ℝ) (hr : r∈Ioo (0:ℝ) 1) :
 theorem simple_major (hx : 0≤x) (ht : 0<t) : simpleTrace x t ≤ free t * exp (-t*x) := by
   apply mul_le_mul_of_nonneg_left _ (free_pos ht).le
   apply (intervalIntegral.integral_mono_on_of_le_Ioo zero_le_one
-    ((density_mono hx ht.le).intervalIntegrable 0 1) intervalIntegrable_const
+    ((density_mono hx ht.le).intervalIntegrable) intervalIntegrable_const
     (edge_exp_le hx ht)).trans_eq
   simp
 

@@ -39,7 +39,7 @@ theorem density_product (x t : ℝ) {r : ℝ} (hr : 0<r) :
 theorem drop_inverse_square (hx : 0≤x) (ht : 0<t) :
     |proxy x t-simpleTrace x t| ≤ free t*(2*√(t*2)) := by
   have hi := model_int hx ht.le
-  have hj := (density_mono hx ht.le).intervalIntegrable 0 1 (μ:=volume)
+  have hj : IntervalIntegrable (density x t) volume 0 1 := (density_mono hx ht.le).intervalIntegrable
   have hn (r : ℝ) (hr : r∈Ioo (0:ℝ) 1) : density x t r ≤ model x t r := by
     rw [density_product x t hr.1]
     exact mul_le_of_le_one_right (model_range hx ht.le _).1

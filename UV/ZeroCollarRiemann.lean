@@ -50,7 +50,7 @@ theorem cell_bounds (hx : 0≤x) (ht : 0<t) (hn : 0<n) (i : Fin n) :
   let a := edge n i.val
   let b := edge n (i.val+1)
   have hp : a≤b := (cut_strict zero_lt_one hn).monotone (Nat.le_succ i.val)
-  have hi := h.intervalIntegrable a b (μ:=volume)
+  have hi : IntervalIntegrable (density x t) volume a b := h.intervalIntegrable
   have he (r : ℝ) : density x t r*(free t/n)=free t*(∫ _ in a..b,density x t r) := by
     rw [intervalIntegral.integral_const,smul_eq_mul,show b-a=(n:ℝ)⁻¹ from edge_step _ _]
     ring
@@ -68,7 +68,7 @@ theorem simple_bounds (hx : 0≤x) (ht : 0<t) (hn : 0<n) :
     rw [←Finset.mul_sum,Fin.sum_univ_eq_sum_range
       (fun i => ∫ r in edge n i..edge n (i+1),density x t r)]
     exact congrArg (free t * ·) (cut_sum zero_lt_one hn
-      ((density_mono hx ht.le).intervalIntegrable 0 1)).symm
+      ((density_mono hx ht.le).intervalIntegrable)).symm
   rw [he]
   exact ⟨Finset.sum_le_sum (fun i _ => (cell_bounds hx ht hn i).1),
     Finset.sum_le_sum (fun i _ => (cell_bounds hx ht hn i).2)⟩

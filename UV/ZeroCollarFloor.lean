@@ -31,7 +31,7 @@ theorem system_orthonormal (hn : 0<n) : Orthonormal ℝ (system n) := by
   apply local_disjoint
   rcases lt_or_gt_of_ne h₁ with hl|hl
   · exact Or.inl (h.monotone (show i.val+1≤j.val from hl))
-  · exact Or.inr (h.monotone (show j.val+1≤i.val from hl))
+  · exact Or.inr (h.monotone (show j.val+1 ≤ i.val from hl))
 
 def left_loss (x t : ℝ) (n : ℕ) (p : Fin n × ℕ) :=
   if 0<edge n p.1.val then levels t n (wall x (edge n p.1.val)) p.2 else 0
@@ -53,7 +53,7 @@ theorem left_diagonal (B : Tower x) (hx : 0≤x) (ht : 0<t) (hn : 0<n) (p : Fin 
     apply exp_le_exp.mpr
     apply mul_le_mul_of_nonpos_left _ (neg_nonpos.mpr ht.le)
     apply (local_estimate hx ha hab hb p.2).trans_eq
-    rw [waveNumber,price,edge_step,div_inv_eq_mul,Nat.cast_add,Nat.cast_one]
+    rw [waveNumber,price,show cut 0 1 n (p.1.val+1)-edge n p.1.val=(n:ℝ)⁻¹ from edge_step _ _,div_inv_eq_mul,Nat.cast_add,Nat.cast_one]
     ring
   exact tsum_nonneg fun i => mul_nonneg (kernel_pos B i).le (sq_nonneg _)
 
