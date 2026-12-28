@@ -14,7 +14,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 variable {gap t : ℝ} (D : Massive E gap) (ht : 0≤t)
 
 theorem Massive.opNorm : ‖D.R ht‖ ≤ (gap+t)⁻¹ :=
-  (D.R ht).opNorm_le_bound _ (inv_nonneg.mpr (add_nonneg D.pos.le ht))
+  (D.R ht).opNorm_le_bound (inv_nonneg.mpr (add_nonneg D.pos.le ht))
     (fun f => D.norm_bound ht (D.inverse ht f))
 
 theorem Massive.exchange (x y : E) : ⟪D.R ht x,y⟫_ℂ = ⟪x,D.R ht y⟫_ℂ := by
