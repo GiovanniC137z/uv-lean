@@ -46,6 +46,8 @@ theorem first_block {m a : ℝ} (hm : 0<m) (ha : 0<a) (e : ℝ)
   have h := H _ _ (toward_unit (osAxis i)) _ hk l r hl hr
   have hj := transverse_projection (toward (osAxis i)) l r hr
   rw [toward_unit] at hj
-  by_cases hx : l=r <;> simpa [hj,hx] using And.intro h.1 (h.2 d hd)
+  have ht := And.intro h.1 (h.2 d hd)
+  rw [hj] at ht
+  by_cases hx : l=r <;> simpa [hx] using ht
 
 end UV.HeatRotation

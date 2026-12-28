@@ -54,6 +54,9 @@ structure Lorentz where
   time : ∀ x,Future (L x) ↔ Future x
   haar : MeasurePreserving L
 
+instance coordinate_haar : (volume : Measure W).IsAddHaarMeasure :=
+  inferInstanceAs (((volume : Measure ℝ).prod (volume : Measure Spatial)).IsAddHaarMeasure)
+
 theorem unit_det_haar (L : W ≃L[ℝ] W)
     (h : |LinearMap.det (L : W →ₗ[ℝ] W)| = 1) : MeasurePreserving L := by
   have hn := (LinearEquiv.isUnit_det' L.toLinearEquiv).ne_zero
