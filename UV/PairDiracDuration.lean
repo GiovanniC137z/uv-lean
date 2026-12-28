@@ -52,11 +52,12 @@ theorem bill_int (hL : 0<L) (hm : 0<m) : Integrable (timeBill d N L m) dt := by
 theorem evolved_eq (L m : ℝ) (B : Mat J) (t : ℝ) :
     evolved d V S L m B t=(timeBill d S.card L m t:ℂ) •
       coefficient .closed (Real.sqrt t • B) V S := by
-  rw [evolved,timeBill,Complex.ofReal_mul,Complex.ofReal_pow,mul_smul]
+  rw [evolved,timeBill,Complex.ofReal_mul,Complex.ofReal_pow,MulAction.mul_smul]
   by_cases h : S=∅
   · subst S
     rw [Finset.card_empty,pow_zero,one_smul]
-    exact congrArg _ (source_local _ _ (by simp))
+    congr 1
+    exact source_local _ _ (by simp)
   rw [coefficient_scale _ _ h,Finset.prod_const]
 
 variable [Nonempty J]

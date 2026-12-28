@@ -22,6 +22,7 @@ variable {ι J : Type} [Fintype J] [DecidableEq J] [Nonempty J] [DecidableEq ι]
 def dominator (L m t : ℝ) :=
   ‖timeBill d S.card L m t‖ * (‖denomC⁻¹‖*(2*((∫ w,costR w)*costPacket V packet S)))
 
+omit [Nonempty J] in
 include hL hm in
 theorem dominator_int : Integrable (dominator d V S L m) dt :=
   (bill_int d _ hL hm).norm.mul_const _
@@ -54,7 +55,7 @@ theorem evolved_step (L m t : ℝ) :
   have hh (r : ℝ) : u • B+r • U i=u • (B+r • V i) := by
     rw [he,smul_comm r u,smul_add]
   simp_rw [hh] at hd
-  exact hd.const_smul _
+  exact hd.const_smul (massWeight d L m t:ℂ)
 
 theorem evolved_line (L m t r : ℝ) :
     HasDerivAt (fun y : ℝ => evolved d V S L m (B+y • V i) t)

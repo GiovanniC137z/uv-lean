@@ -50,7 +50,12 @@ theorem node_flow (β : Fin n → Momentum) (z : Chords R) (v : Fin n) :
   ext k
   have he := congrFun (R.balance β z k) v
   simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Matrix.row_apply] at he
-  simpa only [PiLp.sum_apply,PiLp.smul_apply,smul_eq_mul,mul_comm] using he
+  change (EuclideanSpace.proj (𝕜:=ℝ) k) (∑ e,groundedNetworkIncidence src dst e v • R.flow β z e)=_
+  rw [map_sum]
+  apply Eq.trans _ he
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [map_smul,smul_eq_mul,mul_comm]
+  rfl
 
 theorem all_balances (J : Option (Fin n) → Momentum)
     (hJ : ∑ v,J v=∑ i,transfers x i) (z : Chords R) (v : Option (Fin n)) :

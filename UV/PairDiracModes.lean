@@ -55,6 +55,7 @@ theorem open_model [Fintype ι] (hS : S≠∅) :
   obtain ⟨_,_,hb⟩ := chain_cost hf a hS
   simp only [complete,Bool.false_eq_true,if_false,radial,gain,Complex.ofReal_one,
     Finset.prod_const_one,one_mul,measureAt]
+  change _=∫ w : ℝ,P (chainDensity hf a S x w)
   rw [P.integral_comp_comm (hb x).1,chain_value _ _ hS]
 
 theorem closed_model [Fintype ι] (hS : 2≤S.card) :
@@ -64,6 +65,7 @@ theorem closed_model [Fintype ι] (hS : 2≤S.card) :
     hA.1 measurable_fst continuous_fst)
   refine ⟨fun x w => P (A x.1 w),h.1,fun _ => h.2,fun x => ?_⟩
   simp only [complete,if_true,radial,gain,←Complex.ofReal_prod,measureAt]
+  change _= ((∏ i∈S,lengthAt x.1 i):ℂ)*(∫ w : ℝ × ℝ × Momentum,P (A x.1 w) ∂closedMeasure)
   rw [(hA.2 x.1).2,P.integral_comp_comm (fiber_int hA.1 _),
     ←real_spin,map_smul,smul_eq_mul]
 

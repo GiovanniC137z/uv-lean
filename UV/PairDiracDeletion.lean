@@ -17,7 +17,7 @@ def connectedAfter (e : E) :=
   ∃ G' : SimpleGraph (Option (Fin n)),G'.Connected ∧
     NetworkOrientationCovers G' (fun j : {j : E // j≠e} => src j) (fun j => dst j)
 
-theorem no_bridges (h : ∀ e,connectedAfter src dst e) :
+theorem no_bridges [DecidableEq E] (h : ∀ e,connectedAfter src dst e) :
     ProperGraph (groundedNetworkIncidence src dst).row := by
   intro e
   obtain ⟨G',hc,ho⟩ := h e

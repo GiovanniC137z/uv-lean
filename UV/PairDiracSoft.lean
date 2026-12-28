@@ -47,7 +47,9 @@ theorem soft_limit (hL : 0<L) (h : Bound ν F) (hc : Limit ν F)
     Quadratic (fun r => ∫ p,density T R a b L F (fun _ => true) maxwell
       (beam e u v r) (d r) p ∂(freeMeasure R).prod ν) := by
   have hq := graph_limit T R a b hL h hc hg (beam_cont e u v).continuousAt hd
-  refine ⟨⟨_,(beam_probes T e u v L).continuousAt.mul hq⟩,fun r => ?_⟩
+  refine ⟨⟨fun r => probes T L (beam e u v r) * (∫ p,
+    graph T R a b L F (fun _ _ => 1) (beam e u v r) (d r) p ∂(freeMeasure R).prod ν),
+    (beam_probes T e u v L).continuousAt.mul hq⟩,fun r => ?_⟩
   rw [closed_formula,integral_const_mul,Fintype.prod_bool]
   simp only [beam,lengthAt,Complex.ofReal_mul]
   ring

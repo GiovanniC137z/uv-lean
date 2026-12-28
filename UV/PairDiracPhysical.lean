@@ -41,8 +41,10 @@ theorem endpoint_bound (p : V → Momentum) :
   bound_pull h.1 (measurable_id.prodMk measurable_const)
 
 theorem fixed_limit (hc : ∀ v,s v=true) (p : V → Momentum) :
-    Limit (chargedMeasure s) (fixedEnds s F p) :=
-  Continuous.comp (h.2.1 hc) (continuous_id.prodMk continuous_const)
+    Limit (chargedMeasure s) (fixedEnds s F p) := by
+  have ht := h.2.1 hc
+  unfold Limit at ht
+  exact ht.comp (show Continuous (fun x : Data (Leg E X) => (x,p)) by fun_prop)
 
 theorem assemble_value (D : OSFourSpace → ℝ) (x : Data X) (p : V → Momentum)
     (β : Fin n → OSFourSpace) (z : Chords R) :

@@ -33,10 +33,10 @@ theorem quadratic_sum {ι : Type} [Fintype ι] (c : ι → ℂ) {f : ι → ℝ 
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [hg i];ring
 
-theorem massless (Πt : ℕ → Fin 3 → Fin 3 → ℝ → ℂ)
-    (h : ∀ n i j,Quadratic (Πt n i j)) :
+theorem massless (selfEnergy : ℕ → Fin 3 → Fin 3 → ℝ → ℂ)
+    (h : ∀ n i j,Quadratic (selfEnergy n i j)) :
     ∃ J : ℕ → Transverse,
-      (∀ n i j r,Πt n i j r=(r:ℂ)^2*(J n i j).val r) ∧
+      (∀ n i j r,selfEnergy n i j r=(r:ℂ)^2*(J n i j).val r) ∧
       treeSeries J*inverseSeries J=1 ∧ inverseSeries J*treeSeries J=1 ∧
       (∀ i,(diagonalResidue J 0 i i).val 0=1) ∧
       ∀ n i j,Tendsto (fun r : ℝ => (r:ℂ)^2*transversePole J n i j r)

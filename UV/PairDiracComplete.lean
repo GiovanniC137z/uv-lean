@@ -46,13 +46,14 @@ theorem completion (hn : ∀ v,enough (s v) (labels home v)) :
   have hb (v) : Bound (measureAt (s v)) (U v) :=
     bound_pull (hH v).1 (g:=g v) (by unfold g;fun_prop)
   refine ⟨assemble U,vertex_bound hb,fun hc => vertex_limit (fun v => ?_),fun x p => ?_⟩
-  · exact Continuous.comp ((hH v).2.1 (hc v)) (show Continuous (g v) by unfold g;fun_prop)
+  · have ht := (hH v).2.1 (hc v)
+    unfold Limit at ht
+    exact ht.comp (show Continuous (g v) by unfold g;fun_prop)
   · have he (v) := (hH v).2.2 (x,p v)
     unfold productValue
     simp_rw [he]
     rw [Finset.prod_mul_distrib,partition_legs]
     unfold assemble chargedMeasure
     rw [integral_fintype_prod_eq_prod (fun v y => U v (x,p) y)]
-    rfl
 
 end UV.PairPlane.Diagonal
