@@ -33,7 +33,8 @@ theorem normal_meas : Measurable normal := by
     measurable_const (measurable_id.norm.inv.smul measurable_id)
 
 theorem normal_cont {k : OSFourSpace} (hk : k≠0) : ContinuousAt normal k := by
-  apply ContinuousAt.subtype_mk
+  change Tendsto normal (𝓝 k) (𝓝 (normal k))
+  rw [tendsto_subtype_rng]
   have e : (fun p : OSFourSpace => if p=0 then (osAxis 0).val else ‖p‖⁻¹ • p)
       =ᶠ[𝓝 k] (fun p => ‖p‖⁻¹ • p) := by
     filter_upwards [eventually_ne_nhds hk] with p hp using if_neg hp
@@ -63,7 +64,8 @@ theorem projection_meas (a b : Direction) : Measurable (projectionT a b) := by
 
 theorem projection_cont (a b : Direction) {k : OSFourSpace} (hk : k≠0) :
     ContinuousAt (projectionT a b) k := by
-  have h := (normal_cont hk).subtype_val
+  have h : ContinuousAt (fun p => (normal p).val) k :=
+    continuousAt_subtype_val.comp (f:=normal) (normal_cont hk)
   have e : projectionT a b =ᶠ[𝓝 k] (fun p =>
       ⟪a.val,b.val⟫-⟪a.val,(normal p).val⟫*⟪b.val,(normal p).val⟫) := by
     filter_upwards [eventually_ne_nhds hk] with p hp using if_neg hp

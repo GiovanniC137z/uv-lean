@@ -56,11 +56,11 @@ theorem closed_link (a b : Direction) (q : OSFourSpace) :
     exact_mod_cast (norm_ne_zero_iff.mpr h)))]
 
 def IRBound (P : OSFourSpace → ℝ) (C : ℝ) :=
-  Measurable P ∧ 0≤C ∧ ∀ q,|P q|*(1+‖q‖)^2≤C
+  Measurable P ∧ 0≤C ∧ ∀ q,|P q| *(1+‖q‖)^2≤C
 
 def cap (r : ℝ) (q : OSFourSpace) := (max r ‖q‖ ^2)⁻¹
 
-theorem cap_bound {r : ℝ} (hr : 0<r) : IRBound (cap r) (r⁻¹+1)^2 := by
+theorem cap_bound {r : ℝ} (hr : 0<r) : IRBound (cap r) ((r⁻¹+1)^2) := by
   refine ⟨by unfold cap;fun_prop,sq_nonneg _,fun q => ?_⟩
   have hh := hr.trans_le (le_max_left r ‖q‖)
   rw [cap,abs_of_nonneg (by positivity),inv_mul_le_iff₀ (by positivity),←mul_pow]

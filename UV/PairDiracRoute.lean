@@ -38,10 +38,12 @@ theorem routes_cont {b : ℝ → Fin n → OSFourSpace} (hb : Continuous b) (z :
   by_cases h : e∈R.tree
   · let j : R.tree := ⟨e,h⟩
     have hc : Continuous (fun r => R.offset (b r) j) := by
-      apply continuous_piLp.mpr
-      intro k
-      exact (R.basis.coord j).continuous_of_finiteDimensional.comp
-        (show Continuous (fun r i => b r i k) by fun_prop)
+      have ht : Continuous (fun r (k : Fin 4) => R.basis.coord j (fun v => b r v k)) := by
+        apply continuous_pi
+        intro k
+        exact (R.basis.coord j).continuous_of_finiteDimensional.comp
+          (show Continuous (fun r i => b r i k) by fun_prop)
+      exact (PiLp.continuous_toLp 2 _).comp ht
     simp only [WilsonIncidenceBasis.flow,dif_pos h,WilsonIncidenceBasis.onTree,
       wilsonAffineTransfer]
     exact hc.add continuous_const
@@ -59,7 +61,7 @@ theorem nonzero_route (h : ProperGraph A) (b : Fin n → OSFourSpace) :
   · simp only [WilsonIncidenceBasis.flow,dif_neg he]
     exact (Measure.quasiMeasurePreserving_eval (fun _ : R.Chord =>
       (volume : Measure OSFourSpace)) (⟨e,he⟩ : R.Chord)).ae
-      (ae_neq (0 : OSFourSpace))
+      (show ∀ᵐ x : OSFourSpace,x≠0 from ae_iff.mpr (by simp))
 
 variable {δ : Type} [Fintype δ] (T : OSFourSpace →ₗᵢ[ℝ] WilsonBallSpace δ)
 
