@@ -3017,3 +3017,4 @@ import UV.ZeroCollarRectangle
 import UV.ZeroCollarArea
 import UV.ZeroCollarEnvelope
 import UV.ZeroCollarMultiplicity
+import UV.ZeroFieldBands

@@ -67,7 +67,7 @@ theorem model_multiplicity (hs : 0<s) :
     rw [constant,Real.sqrt_mul (by norm_num),show √(4:ℝ)=2 by norm_num]
     have hp := Real.sqrt_pos.2 Real.pi_pos
     field_simp
-    <;> ring
+    ring
   rw [radius_identity (by positivity),free_scale hs,←he,
     show ∀ z : ℝ,s^8*(constant/s^4*z)=constant*(s^4*z) by intro z;field_simp,
     ←mul_sub,abs_mul,abs_of_pos constant_pos]

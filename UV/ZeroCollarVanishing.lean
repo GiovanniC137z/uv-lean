@@ -17,7 +17,7 @@ theorem loss_error_limit (F G : ℝ → ℝ → ℝ)
     Tendsto (fun s => loss (F s) a-loss (G s) a) (𝓝[>] (0:ℝ)) (𝓝 0) := by
   apply Metric.tendsto_nhds.mpr
   intro ε hε
-  obtain ⟨n,hn⟩ := exists_nat_gt (1080/ε)^2
+  obtain ⟨n,hn⟩ := exists_nat_gt ((1080/ε)^2)
   have hn' : 0<(n:ℝ) := (sq_nonneg _).trans_lt hn
   have hN : 1≤n := Nat.one_le_iff_ne_zero.mpr (Nat.ne_of_gt (by exact_mod_cast hn'))
   have hl : 1080/√(n:ℝ)<ε := by

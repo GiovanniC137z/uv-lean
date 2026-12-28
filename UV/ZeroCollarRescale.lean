@@ -29,6 +29,7 @@ theorem rescale_loss (hs : 0<s) (a : ℝ) :
     refine h.symm.trans (congrArg (s * ·) ?_)
     apply intervalIntegral.integral_congr
     intro r _
+    dsimp only
     rw [mul_pow,div_mul_eq_div_div,div_self ht.ne',one_div]
   rw [proxy_loss ht,free_scale hs,he]
   unfold limitDensity
