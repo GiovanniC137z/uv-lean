@@ -34,7 +34,7 @@ theorem finite_coe (v : I → Lp ℂ 2 μ) (s : Finset I) :
     ∀ᵐ x ∂μ,(∑ i∈s, v i : Lp ℂ 2 μ) x = ∑ i∈s,v i x := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.sum_empty];exact Lp.coeFn_zero ℂ 2 μ
   | @insert a s ha ih =>
     simp only [Finset.sum_insert ha]
     filter_upwards [Lp.coeFn_add (v a) (∑ i∈s,v i),ih] with x hx hi
