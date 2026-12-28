@@ -42,7 +42,7 @@ theorem sep_shift {s : ℝ} (hs : 0<s) (x : V) :
   apply lintegral_mono
   intro y
   obtain ⟨w,hw⟩ := short b x y
-  apply le_trans _ (ENNReal.le_tsum _ w)
+  apply le_trans _ (ENNReal.le_tsum w)
   simp only [hw,fade,sub_eq_add_neg,add_assoc,le_refl]
 
 end UV.SlabPhoton.Periodic

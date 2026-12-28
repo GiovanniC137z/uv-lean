@@ -60,14 +60,14 @@ theorem folded (hb : Spaced b) (ha : 0<a) (x y : V) :
 theorem folded_moment (hb : Spaced b) (ha : 0<a) (x y : V) (j : ℕ) :
     Summable (fun w : Net b => ‖path x y w‖^j*liftSize a (path x y w)) ∧
     (∑' w : Net b, ‖path x y w‖^j*liftSize a (path x y w))≤liftCost a j*pixels (2*a) := by
-  have hh := (lift_sum b (wider ha) (y-x)).mul_left (liftCost a j)
+  have hh := (lift_sum b (show 0<2*a by positivity) (y-x)).mul_left (liftCost a j)
   have hp := hh.of_nonneg_of_le
     (fun w => mul_nonneg (pow_nonneg (norm_nonneg (path x y w)) j) (lift_nn a (path x y w)))
     (fun w => lift_moment ha j (path x y w))
   refine ⟨hp,(hp.tsum_le_tsum (fun w => lift_moment ha j (path x y w)) hh).trans ?_⟩
   rw [tsum_mul_left]
   apply mul_le_mul_of_nonneg_left _ (lift_cost_pos ..)
-  exact (folded hb (wider ha) x y).trans (mul_le_of_le_one_right (pixels_nonneg _)
+  exact (folded hb (show 0<2*a by positivity) x y).trans (mul_le_of_le_one_right (pixels_nonneg _)
     (exp_le_one_iff.mpr (by nlinarith [sep_pos b x y])))
 
 end UV.SlabPhoton.Periodic

@@ -16,7 +16,7 @@ open Metric
 def Spaced (b : Frame) := ∀ w : Net b,w≠0 → 2≤‖(w:V)‖
 def ballMass := (volume : Measure V).real (ball 0 1)
 def ceiling (s : ℝ) := (Real.exp s*mass s)/ballMass
-theorem ball_pos : 0<ballMass := measureReal_ball_pos _ _ (by norm_num)
+theorem ball_pos : 0<ballMass := ENNReal.toReal_pos (measure_ball_pos volume (0:V) (show (0:ℝ)<1 by norm_num)).ne' measure_ball_lt_top.ne
 theorem ceiling_nonneg (s : ℝ) : 0≤ceiling s :=
   div_nonneg (mul_nonneg (Real.exp_pos _).le (mass_nonneg _)) ball_pos.le
 
@@ -24,11 +24,14 @@ variable {b : Frame} (hb : Spaced b) {s : ℝ} (hs : 0<s) (z : V)
 def piece (s : ℝ) (p : V) := (ball p 1).indicator (fun _ => fade s p)
 
 theorem piece_int (p : V) : Integrable (piece s p) :=
-  (integrableOn_const (measure_ball_lt_top p (1:ℝ)).ne).indicator measurableSet_ball
+  (integrableOn_const (s:=ball p 1) (C:=fade s p) measure_ball_lt_top.ne).integrable_indicator measurableSet_ball
 theorem piece_value (p : V) : (∫ x,piece s p x)=fade s p*ballMass := by
   rw [piece,integral_indicator measurableSet_ball,setIntegral_const,smul_eq_mul,mul_comm]
   unfold ballMass
-  rw [measureReal_def,measureReal_def,measure_ball_center]
+  have he : ball (0:V) 1 = (fun x => p+x) ⁻¹' ball p 1 := by
+    ext x
+    simp only [mem_ball,mem_preimage,dist_zero_right,dist_eq_norm,add_sub_cancel_left]
+  rw [he,measureReal_def,measureReal_def,measure_preimage_add]
 
 include hb hs
 theorem packing (S : Finset (Net b)) : (∑ w∈S,fade s ((w:V)+z)) ≤ ceiling s := by
@@ -39,7 +42,8 @@ theorem packing (S : Finset (Net b)) : (∑ w∈S,fade s ((w:V)+z)) ≤ ceiling 
     · obtain ⟨w,hw,hx⟩ := hh
       rw [Finset.sum_eq_single_of_mem w hw]
       · rw [piece,indicator_of_mem hx,fade,fade,←Real.exp_add,Real.exp_le_exp]
-        have ht := norm_le_norm_add_dist x (p w)
+        have ht := dist_triangle x (p w) 0
+        rw [dist_zero_right,dist_zero_right] at ht
         nlinarith [mem_ball.mp hx]
       intro v _ hv
       apply indicator_of_notMem
@@ -52,7 +56,7 @@ theorem packing (S : Finset (Net b)) : (∑ w∈S,fade s ((w:V)+z)) ≤ ceiling 
       rw [he,dist_comm (p w)] at ht
       linarith [mem_ball.mp hy,mem_ball.mp hx]
     push Not at hh
-    rw [Finset.sum_eq_zero fun w hw => indicator_of_notMem (hh w hw) _]
+    rw [Finset.sum_eq_zero (f:=fun w => piece s (p w) x) fun w hw => indicator_of_notMem (hh w hw) _]
     exact mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le
   have ha := integral_mono
     (integrable_finset_sum S fun w _ => piece_int (s:=s) (p w)) ((fade_int hs).const_mul _) h

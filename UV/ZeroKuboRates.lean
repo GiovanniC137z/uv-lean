@@ -73,7 +73,7 @@ theorem mirror_dressed : Mirror (dressed D M) := by
     Matrix.one_apply]
   by_cases h : i=j
   · subst j;rfl
-  rw [if_neg h.symm,if_neg h]
+  rw [if_neg (Ne.symm h),if_neg h]
 
 theorem mirror_pair : Mirror (dressed D M*bare D M*dressed D M) := by
   let S := dressed D M
