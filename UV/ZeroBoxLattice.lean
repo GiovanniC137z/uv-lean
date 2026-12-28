@@ -49,7 +49,9 @@ theorem Grid.gap (hp : Grid d p) (hd : 0<d) (hn : p≠0) : d ≤ ‖p‖ := by
   obtain ⟨j,hj⟩ := he
   obtain ⟨k,hk⟩ := hp j
   have hn' : k≠0 := fun he => hj (by rw [hk,he];simp)
-  have hi : 1 ≤ |(k:ℝ)| := by exact_mod_cast (show (1:ℤ) ≤ |k| by omega)
+  have hi : 1 ≤ |(k:ℝ)| := by
+    have ht : (0:ℤ)<|k| := abs_pos.mpr hn'
+    exact_mod_cast (show (1:ℤ) ≤ |k| by omega)
   refine le_trans ?_ (PiLp.norm_apply_le p j)
   rw [hk,Real.norm_eq_abs,abs_mul,abs_of_pos hd]
   exact le_mul_of_one_le_right hd.le hi

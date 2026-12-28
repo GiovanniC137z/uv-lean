@@ -20,12 +20,20 @@ theorem scalar_form (a k : W) (r : ℝ) :
     form a (r • k) = form a k*r := by
   simpa only [one_smul,one_mul,mul_comm r] using form_scale 1 r a k
 
+theorem pair_meas {E X : Type} [NormedAddCommGroup E] (T : ℝ → E → E)
+    (ht : Continuous (fun p : ℝ × E => T p.1 p.2)) [MeasurableSpace X]
+    {μ : Measure X} {h : X → ℝ} {u : X → E}
+    (hh : AEStronglyMeasurable h μ) (hu : AEStronglyMeasurable u μ) :
+    AEStronglyMeasurable (fun x => T (h x) (u x)) μ := by
+  have hw := ht.comp_aestronglyMeasurable (hh.prodMk hu)
+  exact hw
+
 theorem character_meas {E X : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] {t : ℝ} (D : Massive E t)
     [MeasurableSpace X] {μ : Measure X} {h : X → ℝ} {u : X → E}
     (hh : AEStronglyMeasurable h μ) (hu : AEStronglyMeasurable u μ) :
     AEStronglyMeasurable (fun x => D.U (h x) (u x)) μ :=
-  D.action_cont.comp_aestronglyMeasurable (hh.prodMk hu)
+  pair_meas (fun t x => D.U t x) D.action_cont hh hu
 
 variable {gap : ℝ} (D : Massive Internal gap) {g : W → ℂ} (hg : Integrable g)
   (hk : Kills gap g) (f h : Packets)

@@ -36,7 +36,8 @@ theorem moving_majorant (hF : ∀ n,AEStronglyMeasurable (F n) μ) (hf : AEStron
       (fun n => (im n).1) (hh.const_mul _) ?_ ?_
     · intro n
       filter_upwards [hB n,hb] with x hx hy
-      rw [U,Real.norm_of_nonneg (le_max_right _ _)]
+      unfold U
+      rw [Real.norm_of_nonneg (le_max_right _ _)]
       exact max_le (by linarith [norm_sub_le (F n x) (f x)]) (by linarith [norm_nonneg (f x)])
     filter_upwards [hC,hD] with x hx hy
     have lim := (((hx.sub_const (f x)).norm.sub (hy.sub_const (h x))).max

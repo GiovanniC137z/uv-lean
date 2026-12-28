@@ -20,7 +20,7 @@ theorem affine_null {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     have hn : A ≠ 0 := h.elim id (fun hz h₀ => hz (by rw [h₀];rfl))
     have hk : LinearMap.ker A≠⊤ := mt LinearMap.ker_eq_top.mp hn
     have ht : ∀ᵐ x : X,x ∉ LinearMap.ker A :=
-      ae_iff.mpr (Measure.addHaar_submodule volume (LinearMap.ker A) hk)
+      ae_iff.mpr (by simpa using Measure.addHaar_submodule volume (LinearMap.ker A) hk)
     filter_upwards [(measurePreserving_add_right (volume : Measure X) (-z)).quasiMeasurePreserving.ae ht]
       with x hx
     exact fun hz => hx (LinearMap.mem_ker.mpr (by rw [map_add,map_neg,hz,add_neg_cancel]))
