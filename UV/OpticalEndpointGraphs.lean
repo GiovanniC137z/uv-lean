@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {n : ℕ} {l r : List (Fin n)} {ν : Measure Y}
 

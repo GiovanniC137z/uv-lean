@@ -49,7 +49,7 @@ theorem uniform_kernelAt_bound :
     rw [←ofReal_norm,Complex.norm_real,Real.norm_of_nonneg M.decay_pos.le,ENNReal.ofReal_le_one]
     exact M.decay_le
   refine (mul_le_of_le_one_left' a).trans ?_
-  rw [amplitude,halfAmp,entrance,enorm_mul,enorm_mul,←ofReal_norm (conj _),Complex.norm_conj,
+  rw [amplitude,halfAmp,entrance,if_pos rfl,enorm_mul,enorm_mul,←ofReal_norm (conj _),Complex.norm_conj,
     ofReal_norm,mass,mul_right_comm]
   exact mul_le_mul' le_rfl (by rw [←ofReal_norm];exact ENNReal.ofReal_le_ofReal (b y q hq))
 

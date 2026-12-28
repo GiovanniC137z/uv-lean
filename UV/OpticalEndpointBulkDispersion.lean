@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 def freeDen (z : Photon) := z.2^2+‖M.momentum z.1‖^2
 def bulkLine (z : Beam) :=
   if z.1.1=0 then 0 else (M.freeDen z.1+z.2^2)⁻¹

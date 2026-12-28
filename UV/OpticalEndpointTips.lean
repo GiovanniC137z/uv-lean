@@ -30,7 +30,7 @@ inductive Tip where
   | moving (U : MovingPacket) (d : ℕ)
 
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open Tip
 
 def capacity := 1+M.AT+2*π*M.AC
@@ -95,14 +95,14 @@ theorem face_cost {p : M.Path} (hp : M.inside p) {t : ℝ} (ht : t∈Icc (0:ℝ)
     change (∫⁻ z,‖M.face e p t z space‖ₑ^2 ∂photonLaw)≤_
     simp only [←ofReal_norm_eq_enorm,face_norm,space_norm,←ENNReal.ofReal_pow (M.trans_nn _ _)]
     refine (M.transverse _ ⟨p.property t ht,hp t ht⟩).trans (ENNReal.ofReal_le_ofReal ?_)
-    exact ((le_add_of_nonneg_left zero_le_one).trans
-      (le_add_of_nonneg_right (mul_nonneg (by positivity : 0≤2*π) g.le))).trans
-      (le_mul_of_one_le_right (zero_le_one.trans c) b)
+    exact (M.transPrice_bound (p:=p) ht).trans (mul_le_mul_of_nonneg_right
+      ((le_add_of_nonneg_left zero_le_one).trans (le_add_of_nonneg_right
+        (mul_nonneg (by positivity : 0≤2*π) g.le))) (M.size_nn p))
   | gauss =>
     simp only [←ofReal_norm_eq_enorm,face_norm,gauss_norm,←ENNReal.ofReal_pow (M.coulomb_nn _ _ _)]
     refine (M.temporal p ht).trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul (le_add_of_nonneg_left (add_nonneg zero_le_one h.le))
-      (le_add_of_nonneg_left zero_le_one) (M.B_nonneg p) (zero_le_one.trans c)
+      (M.size_B p) (M.B_nonneg p) (zero_le_one.trans c)
   | moving U d =>
     have hw (z : Photon) : ‖M.face e p t z (moving U d)‖ₑ=‖M.packed U d p t z‖ₑ := by
       rw [←ofReal_norm_eq_enorm,face_norm,tip,ofReal_norm_eq_enorm]

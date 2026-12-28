@@ -32,7 +32,7 @@ theorem contraction (x u : Spatial) (R : Kernel) (s : ℝ) :
     zero_band,smul_eq_mul,mul_zero,zero_add,add_zero]
   rw [add_comm]
 
-theorem trace_splice (M : Model) (p : M.Path) {φ : ℝ→ℂ} (c : Continuous φ)
+theorem trace_splice {cal : Bool} (M : Model cal) (p : M.Path) {φ : ℝ→ℂ} (c : Continuous φ)
     (k : Site) {s : ℝ} (hs : s∈Icc (0:ℝ) M.T) (u : Spatial) :
     (M.spinG p φ k s s * alpha u).trace =
       let h (i : Bool) := ∫ t,(M.onsite p k t:ℂ)*M.bridge p φ k i s t ∂M.slab

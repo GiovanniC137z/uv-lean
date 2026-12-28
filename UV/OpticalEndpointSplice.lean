@@ -17,7 +17,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def gate (i : Bool) (s : ℝ) := if i then Ioo s M.T else Ioo (0:ℝ) s
 

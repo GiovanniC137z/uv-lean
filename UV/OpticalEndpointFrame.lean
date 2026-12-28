@@ -59,7 +59,7 @@ theorem U_sq (x : Spatial) : U x*U x=1 := by
   unfold U alpha
   simp [diracSlash_sq,b]
 
-theorem optical_spin (M : Model) (hb : M.E.b=1) {r : ℝ} (hr : 0<r) (x : Spatial) :
+theorem optical_spin {cal : Bool} (M : Model cal) (hb : M.E.b=1) {r : ℝ} (hr : 0<r) (x : Spatial) :
     alpha (M.zoomSymbol M.spinSeed r x)=(M.symbol r x:ℂ) • U x := by
   rw [M.vector_symbol hb hr,alpha_mul,Model.symbol,hb,pow_one,U]
   have h : (‖x‖:ℂ) • alpha (bearing x).val=alpha x := by rw [←alpha_mul,polar]

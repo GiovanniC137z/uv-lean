@@ -17,7 +17,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 namespace Model
 
-variable (M : Model) {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {s : Ω→ℝ} {z : Ω→Photon}
+variable {cal : Bool} (M : Model cal) {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {s : Ω→ℝ} {z : Ω→Photon}
 
 theorem eval_m (hp : Measurable p) (hs : Measurable s) :
     Measurable (fun u=> (p u).val (s u)) := by

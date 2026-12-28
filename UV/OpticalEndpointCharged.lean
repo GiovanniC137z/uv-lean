@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 def spend (a : Bool) (f : Site→ℂ) (w : ℝ≥0∞) : Prop :=
   if a then (∫⁻ k,‖f k‖ₑ ∂Measure.count)≤w else ∀ k,‖f k‖ₑ≤w

@@ -15,14 +15,14 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 variable {X : Type} [MeasurableSpace X] {n : ℕ}
 
 def meeting (V : ℝ→ℂ) (A B : Bundle n) (q : M.Point X ℝ n) :=
   V (q.1.1.val q.2.1)*(M.tips false A q.1.1 q.2.1 q.1.2.2*M.tips true B q.1.1 q.2.1 q.1.2.2)
 
 theorem meeting_rule {V : ℝ→ℂ} (m : Measurable V) {C : ℝ} (hC : 0≤C)
-    (cost : ∀ r∈Ioc (0:ℝ) 1,‖V r‖≤C*M.E.cost.V r)
+    (cost : ∀ r∈Ioc (0:ℝ) 1,‖V r‖≤C*M.E.rate r)
     (A B : Bundle n) :
     M.Block false A.ids B.ids M.slab (M.meeting (X:=X) V A B) := by
   let P:=Power.const C hC

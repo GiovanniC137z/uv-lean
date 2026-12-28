@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {n : ℕ} {l r : List (Fin n)} {ν : Measure Y}
 
@@ -44,7 +44,7 @@ theorem charged_cost {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
   rw [lintegral_const_mul' _ _ enorm_ne_top]
   exact mul_le_mul' le_rfl (b p hp x)
 
-theorem integrated {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
+theorem integrated (M : Model) {F : M.Base X n × Y→ℂ} (h : M.Diagram l r ν F)
     (u : exactList l) (z : exactList r) (μ : Measure X) [IsFiniteMeasure μ] (N : ℕ) :
     ∃ D : ℝ,0≤D ∧ ∀ φ : M.Phase X,∀ v w : RadialL2,∀ j : ℤ,
       (∫⁻ q,‖M.integrand (M.weight N φ v w j) F q‖ₑ ∂M.ensemble n μ ν)≤

@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 def increment (p : M.Path) (s t : ℝ) :=
   spot (M.clock p M.T) (M.clock p t)-spot (M.clock p M.T) (M.clock p s)

@@ -15,7 +15,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 attribute [local instance] RadialCut.lawProb
 local instance radial_stationary : IsProbabilityMeasure M.law := neutral_continuous_radial_probability M.ht

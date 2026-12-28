@@ -1,3 +1,4 @@
+import UV.OpticalEndpointGapShort
 import UV.OpticalEndpointCirclePrefixProduct
 
 /-! On the common probability space the dyadic transfers converge weakly on every bounded continuous terminal test. All endpoint representatives are changed only on pullbacks of null sets. -/
@@ -15,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 attribute [local instance] RadialCut.lawProb radial_stationary
 
@@ -50,22 +51,39 @@ theorem short_eq (n : ℕ) :
   rfl
 
 theorem short_values (n : ℕ) (q : M.History) :
-    M.shortForm l N v f n q=M.entrance v q*(M.shorter n).stock l N (M.prefixAt q n)*
+    M.shortForm l N v f n q=conj (v (M.endAt 0 q))*((M.shorter n).hold (M.prefixAt q n).1:ℂ)*
+      (M.shorter n).stock l N (M.prefixAt q n)*
       injectTest f (M.endAt (M.shorter n).T q) := by
-  rw [shortForm,amplitude,halfAmp,entrance,entrance,
+  rw [shortForm,amplitude,halfAmp,entrance_value,
     M.prefix_values q n (left_mem_Icc.mpr (M.shorter n).ht.le),
     M.prefix_values q n (right_mem_Icc.mpr (M.shorter n).ht.le)]
 
 theorem short_dominated :
     ∃ R : M.History→ℝ,Integrable R M.geometry ∧ ∀ n,∀ᵐ q ∂M.geometry,
       ‖M.shortForm l N v f n q‖≤R q := by
-  obtain ⟨c,_,b⟩:=M.prefix_bound l N
-  obtain ⟨_,_,i⟩:=M.roof_bound c
-  refine ⟨_,((i v (Lp.const 2 stationary (1:ℂ))).1.mul_const ‖f‖),fun n=>?_⟩
-  filter_upwards [M.test_here f (M.shorter n).T,M.one_here M.T,M.good_geo] with q hf ho h
-  rw [M.short_values,hf,norm_mul,norm_mul,entrance,Complex.norm_conj,roof,ho,norm_one,mul_one]
-  exact mul_le_mul (mul_le_mul_of_nonneg_left (b q h n) (norm_nonneg _))
-    (f.norm_coe_le_norm _) (norm_nonneg _) (by positivity)
+  cases cal with
+  | true =>
+    obtain ⟨c,_,b⟩:=M.prefix_bound l N
+    obtain ⟨_,_,i⟩:=M.roof_bound c
+    refine ⟨_,((i v (Lp.const 2 stationary (1:ℂ))).1.mul_const ‖f‖),fun n=>?_⟩
+    filter_upwards [M.test_here f (M.shorter n).T,M.one_here M.T,M.good_geo] with q hf ho h
+    rw [M.short_values,hf,norm_mul,norm_mul,hold,strength,if_pos rfl,zero_mul,neg_zero,exp_zero,
+      Complex.ofReal_one,mul_one,Complex.norm_conj,roof,ho,norm_one,mul_one,allowance,if_pos rfl]
+    exact mul_le_mul (mul_le_mul_of_nonneg_left (b q h n) (norm_nonneg _))
+      (f.norm_coe_le_norm _) (norm_nonneg _) (by positivity)
+  | false =>
+    obtain ⟨K,k,b⟩:=M.gapped_prefix l N
+    have m:Integrable (fun q=>‖v (M.endAt 0 q)‖) M.geometry := by
+      have i:Integrable (fun x=>‖v x‖) (M.geometry.map (M.endAt 0)) := by
+        rw [M.here]
+        exact ((Lp.memLp v).integrable (by norm_num)).norm
+      exact i.comp_measurable (M.end_m _)
+    refine ⟨_,((m.mul_const K).mul_const ‖f‖),fun n=>?_⟩
+    filter_upwards [M.test_here f (M.shorter n).T,M.good_geo] with q hf h
+    rw [M.short_values,hf,norm_mul,norm_mul,norm_mul,Complex.norm_conj,Complex.norm_real,
+      Real.norm_of_nonneg ((M.shorter n).hold_pos _).le,mul_assoc ‖_‖]
+    exact mul_le_mul (mul_le_mul_of_nonneg_left (b q h n) (norm_nonneg _))
+      (f.norm_coe_le_norm _) (norm_nonneg _) (by positivity)
 
 theorem short_pointwise :
     ∀ᵐ q ∂M.geometry, Tendsto (fun n=>M.shortForm l N v f n q) atTop
@@ -75,8 +93,9 @@ theorem short_pointwise :
   have c : Continuous (fun t=>M.endAt t q) := q.1.val.continuous.prodMk (M.angle_c q)
   have lim := ((f.continuous.comp c).continuousAt (x:=0)).tendsto.comp M.to_origin
   rw [hz,RCLike.inner_apply,mul_comm]
-  have a:=((M.prefix_stock l N q h).const_mul (M.entrance v q)).mul lim
-  rw [mul_one] at a
+  have a:=(((M.prefix_gate q).const_mul (conj (v (M.endAt 0 q)))).mul
+    (M.prefix_stock l N q h)).mul lim
+  rw [mul_one,mul_one] at a
   exact a.congr fun n=>by rw [M.short_values,hall];rfl
 
 end Model

@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 def vertical (a η : ℝ) : Tip→ℝ
   | .bulk H => H.read a η
   | _ => wall η

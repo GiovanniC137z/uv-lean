@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
     {n : ℕ} {l r : List (Fin n)} {ν : Measure Y} [SFinite ν]
@@ -39,7 +39,7 @@ def major (v w : RadialL2) (C : ℝ) (p : M.Path) :=
 theorem major_nn (v w : RadialL2) (C : ℝ) (p : M.Path) : 0≤M.major v w C p :=
   mul_nonneg (mul_nonneg (ratio_nn _ _) (exp_nonneg _)) (ratio_nn _ _)
 
-theorem reserve (P : Power) (C : ℝ) :
+theorem reserve (M : Model) (P : Power) (C : ℝ) :
     ∃ D : ℝ,0≤D ∧ ∀ v w : RadialL2,
       (∫⁻ p,ENNReal.ofReal (M.major v w C p)*M.pay P p ∂M.law)≤
         ENNReal.ofReal (‖v‖*(D*‖w‖)) := by
@@ -49,7 +49,8 @@ theorem reserve (P : Power) (C : ℝ) :
   let f:=volumePay M.E.cost P.n C v w (T:=M.T)
   have e (p : M.Path) : ENNReal.ofReal (M.major v w C p)*M.pay P p=ENNReal.ofReal (P.c*f p) := by
     rw [pay,←ENNReal.ofReal_mul (M.major_nn _ _ _ _)]
-    unfold f volumePay major price size B
+    unfold f volumePay major price size
+    rw [if_pos rfl,show M.B p=occupy M.E.cost p from rfl]
     congr 1
     ring
   have a (p : M.Path) : 0≤f p :=

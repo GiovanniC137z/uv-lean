@@ -51,7 +51,7 @@ theorem rotate_diagonal (z : ℂ) (h : ‖z‖=1) (m : ℝ) (v : Continuous V) (
 end Flow
 
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 theorem rotate (N : ℕ) (p : M.Path) {φ : ℝ→ℂ} (c : Continuous φ)
     (z : ℂ) (h : ‖z‖=1) :
     M.determinant N p (fun s=>z*φ s)=M.determinant N p φ := by

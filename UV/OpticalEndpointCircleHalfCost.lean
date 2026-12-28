@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 open CircleClock RadialCut ProbabilityTheory
 attribute [local instance] RadialCut.lawProb radial_stationary
 
@@ -32,20 +32,20 @@ theorem cut_inside (p : M.Path) (h : M.inside p) (r : Bool) : M.half.inside (M.c
 
 theorem B_halves (p : M.Path) :
     M.half.B (M.cut false p)+M.half.B (M.cut true p)=M.B p := by
-  let V:=M.E.cost.V
+  let V:=M.E.rate
   have a : M.half.B (M.cut false p)=∫ s in (0:ℝ)..M.half.T,V (p.val s) := by
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le M.half.ht.le]
     intro s hs
-    change M.E.cost.V ((M.cut false p).val s)=V (p.val s)
+    change M.E.rate ((M.cut false p).val s)=V (p.val s)
     rw [M.cut_val false p hs,if_neg Bool.false_ne_true]
   have b : M.half.B (M.cut true p)=∫ s in (0:ℝ)..M.half.T,V (p.val (M.T-s)) := by
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le M.half.ht.le]
     intro s hs
-    change M.E.cost.V ((M.cut true p).val s)=V (p.val (M.T-s))
+    change M.E.rate ((M.cut true p).val s)=V (p.val (M.T-s))
     rw [M.cut_val true p hs,if_pos rfl]
-  have c := sampled_cont M.E.cost p
+  have c := M.E.rate_c p
   rw [a,b,intervalIntegral.integral_comp_sub_left (fun s=>V (p.val s)),sub_zero,
     show M.T-M.half.T=M.half.T by change M.T-M.T/2=M.T/2;ring]
   exact intervalIntegral.integral_add_adjacent_intervals
@@ -64,19 +64,45 @@ theorem edge_right (q : M.History) :
   rw [endAt,location,M.segment_angle _ _ h,M.segment_r _ _ h,if_pos rfl,sub_zero]
   rfl
 
-def entrance (v : State) (q : M.History) := conj (v (M.endAt 0 q))
-theorem entrance_m (v : State) : Measurable (M.entrance v) :=
-  continuous_star.measurable.comp ((state_m v).comp (M.end_m _))
+theorem hold_halves (p:M.Path) :
+    M.half.hold (M.cut false p)*M.half.hold (M.cut true p)=M.hold p := by
+  rw [hold,hold,hold,←exp_add,←M.timer_sum p]
+  change exp (-(M.strength*M.timer p false) + -(M.strength*M.timer p true))=_
+  congr 1;ring
+
+def entrance (v : State) (q : M.History) :=
+  if cal then conj (v (M.endAt 0 q)) else conj (v (M.endAt 0 q))*(M.hold q.1:ℂ)
+theorem entrance_value (v : State) (q : M.History) :
+    M.entrance v q=conj (v (M.endAt 0 q))*(M.hold q.1:ℂ) := by
+  cases cal <;> simp [entrance,hold,strength]
+
+theorem entrance_m (v : State) : Measurable (M.entrance v) := by
+  rw [show M.entrance v=fun q=>conj (v (M.endAt 0 q))*(M.hold q.1:ℂ) from
+    funext (M.entrance_value v)]
+  exact (continuous_star.measurable.comp ((state_m v).comp (M.end_m _))).mul
+    (Complex.measurable_ofReal.comp (M.hold_m.comp measurable_fst))
 
 theorem both_ends (v : State) (q : M.History) :
     M.reflected (M.half.entrance v) q=M.entrance v q*v (M.endAt M.T q) := by
-  rw [reflected,entrance,entrance,M.edge_left,M.edge_right,starRingEnd_self_apply]
-  rfl
+  rw [reflected,M.half.entrance_value,M.half.entrance_value,M.entrance_value,
+    M.edge_left,M.edge_right,map_mul,starRingEnd_self_apply,Complex.conj_ofReal,
+    ←M.hold_halves q.1,Complex.ofReal_mul]
+  change conj (v (M.endAt 0 q))*(M.half.hold (M.cut false q.1):ℂ)*
+    (v (M.endAt M.T q)*(M.half.hold (M.cut true q.1):ℂ))=_
+  ring
 
 def roof (v w : State) (c : ℝ) (q : M.History) :=
-  ‖v (M.endAt 0 q)‖*‖w (M.endAt M.T q)‖*exp (c*M.B q.1)
+  ‖v (M.endAt 0 q)‖*‖w (M.endAt M.T q)‖*M.allowance c q.1
 theorem roof_nn (v w : State) (c : ℝ) (q : M.History) : 0≤M.roof v w c q :=
-  mul_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (exp_nonneg _)
+  mul_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (M.allowance_pos ..).le
+
+theorem under_roof (v w:State) (c:ℝ) (q:M.History) {y:ℂ} (h:‖y‖≤exp (c*M.B q.1)) :
+    ‖M.entrance v q*w (M.endAt M.T q)*y‖≤M.roof v w c q := by
+  rw [M.entrance_value,norm_mul,norm_mul,norm_mul,Complex.norm_conj,Complex.norm_real,
+    Real.norm_of_nonneg (M.hold_pos _).le,roof,M.hold_factor]
+  have a:=M.hold_pos q.1
+  exact (mul_le_mul_of_nonneg_left h (by positivity :
+    0≤‖v (M.endAt 0 q)‖*M.hold q.1*‖w (M.endAt M.T q)‖)).trans_eq (by ring)
 
 theorem roof_bound (c : ℝ) :
     ∃ D : ℝ,0≤D ∧ ∀ v w : State, Integrable (M.roof v w c) M.geometry ∧
@@ -85,7 +111,7 @@ theorem roof_bound (c : ℝ) :
   refine ⟨D,d,fun v w=>?_⟩
   have m : Measurable (M.roof v w c) :=
     (((state_m v).comp (M.end_m _)).norm.mul ((state_m w).comp (M.end_m _)).norm).mul
-      (measurable_const.mul (M.B_m.comp measurable_fst)).exp
+      ((M.allowance_m c).comp measurable_fst)
   have h (q : M.History) : ‖M.roof v w c q‖ₑ=M.mass v w q*M.toll Power.unit c q.1 := by
     rw [←ofReal_norm,Real.norm_of_nonneg (M.roof_nn ..),roof,mass,toll,M.pay_one,mul_one,
       ENNReal.ofReal_mul (by positivity),ENNReal.ofReal_mul (by positivity),ofReal_norm,ofReal_norm]

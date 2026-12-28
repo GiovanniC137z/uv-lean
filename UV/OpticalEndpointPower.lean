@@ -31,7 +31,7 @@ def raise (P : Power) (m : ℕ) : Power := ⟨P.c^m,pow_nonneg P.nn _,P.n*m⟩
 end Power
 
 namespace Model
-variable (M : Model) (P Q : Power) (p : M.Path)
+variable {cal : Bool} (M : Model cal) (P Q : Power) (p : M.Path)
 
 def price := P.c*M.size p^P.n
 def pay := ENNReal.ofReal (M.price P p)
@@ -72,7 +72,7 @@ theorem tariff_cost :
     (∫⁻ t,M.tariff P p t ∂M.slab)≤M.pay (P.times Power.inc) p := by
   unfold tariff
   rw [lintegral_const_mul _ (M.demand_m p).ennreal_ofReal,M.demand_total,pay_times,pay_inc]
-  exact mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_left zero_le_one))
+  exact mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal (M.size_B p))
 
 end Model
 

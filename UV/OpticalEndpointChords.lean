@@ -16,7 +16,7 @@ open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
 open Product
 namespace Model
-variable (M : Model)
+variable {cal : Bool} (M : Model cal)
 
 open UV.FixedShell
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
