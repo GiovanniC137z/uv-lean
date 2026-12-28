@@ -2878,12 +2878,24 @@
       "scope": "The displayed comparison integral is logarithmic at moment thirty and finite below it. Uniform tube and upper estimates transferring that threshold to the physical boundary transition remain open."
     },
     "unnumbered-438": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ClosedReturn.exchange_angular_lower",
-        "UV.ClosedReturn.exchange_angular_absorbs_gauss"
+        "UV.ClosedReturn.exchange_angular_absorbs_gauss",
+        "UV.BandExchange.circle_shifts",
+        "UV.BandExchange.append_action",
+        "UV.BandExchange.alternating_action",
+        "UV.BandExchange.simultaneous",
+        "UV.BandExchange.apart_angle",
+        "UV.BandExchange.same_angle",
+        "UV.BandExchange.nested_angle",
+        "UV.BandExchange.crossed_angle",
+        "UV.BandExchange.mesh_dist",
+        "UV.BandExchange.charge_clock",
+        "UV.BandExchange.direct_slicing",
+        "UV.BandExchange.quad_slicing"
       ],
-      "scope": "The stated occupation-square angular factor obeys the short-window lower estimate and absorbs the Gauss powers. The full piecewise angular propagator identification for a four-hop word is separate."
+      "scope": "On each ordered four-hop history the circle characters and occupied intervals give the angular multipliers of the three successive sectors. Their product is the exponential of minus ℓ² times the clock weighted by the squared pair count, with middle charge 0 or 2ℓ as appropriate. Lean passes the sampled clock to that multiplier in both the direct and the crossed path integrals."
     },
     "unnumbered-439": {
       "status": "verified",
