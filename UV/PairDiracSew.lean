@@ -19,6 +19,7 @@ variable {X Ω Q : Type} [MeasurableSpace X] [MeasurableSpace Ω] [MeasurableSpa
 def sew (F : X → Ω → ℂ) (g : Q → X) (P : Q → ℂ) (z : Q × Ω) :=
   P z.1*F (g z.1) z.2
 
+omit [SFinite μ] in
 theorem sew_int (h : Bound ν F) {g : Q → X} (hg : Measurable g)
     {P : Q → ℂ} (hp : Measurable P) (hi : Integrable P μ) :
     Integrable (sew F g P) (μ.prod ν) := by

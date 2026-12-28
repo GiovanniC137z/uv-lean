@@ -26,6 +26,7 @@ def density (L : ℝ) (F : Data (Leg E X) → Ω → ℂ) (c : Leg E X → Bool)
   probes T L x * ((∏ l,((gain (c l) (lengthAt y l)):ℂ)) *
     ((∏ e,(P (q e):ℂ)*link T L (a e) (b e) (q e))*F y z.2))
 
+omit [MeasurableSpace Ω] in
 theorem collect_lines (x : Data X) (c : Leg E X → Bool) (P : OSFourSpace → ℝ)
     (d : Fin n → OSFourSpace) :
     density T R a b L F c P x d =
@@ -42,6 +43,7 @@ theorem open_graph (hL : 0<L) (h : Bound ν F) (c : Leg E X → Bool)
   exact (graph_bound T R a b hL h hir.2.1 (residual_bound c hir)
     (residual_meas c hir) x d).const_mul _
 
+omit [MeasurableSpace Ω] in
 theorem closed_formula (x : Data X) (d : Fin n → OSFourSpace) :
     density T R a b L F (fun _ => true) maxwell x d =
       fun z => (probes T L x * ↑(∏ i,lengthAt x i))*

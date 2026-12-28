@@ -14,6 +14,15 @@ namespace UV.PairPlane.Diagonal
 
 set_option maxHeartbeats 1500000
 
+theorem local_product {E : Type} (U : Finset E) {f : E → ℝ → ℂ}
+    (h : ∀ e∈U,ContinuousAt (f e) 0) : ContinuousAt (fun r => ∏ e∈U,f e r) 0 := by
+  classical
+  induction U using Finset.induction_on with
+  | empty => simp only [Finset.prod_empty];exact continuousAt_const
+  | @insert e S he ih =>
+    simp only [Finset.prod_insert he]
+    exact (h e (Finset.mem_insert_self _ _)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
 variable {E X Ω δ : Type} [Fintype E] [DecidableEq E] [Fintype δ] {n : ℕ}
     {A : E → Fin n → ℝ} (T : OSFourSpace →ₗᵢ[ℝ] WilsonBallSpace δ)
     (R : WilsonIncidenceBasis A) (a b : E → Direction)
@@ -51,7 +60,9 @@ theorem graph_limit (hL : 0<L) (h : Bound ν F) (hc : Limit ν F)
     exact sockets_soft a b hx (routes_cont R hd z).continuousAt hz
   filter_upwards [nonzero_route R hg (d 0)] with z hz
   unfold lines
-  refine ContinuousAt.finset_prod _ (fun e _ => continuousAt_const.mul ?_)
+  refine local_product Finset.univ
+    (f:=fun e r => W e (R.flow (d r) z e)*link T L (a e) (b e) (R.flow (d r) z e))
+    (fun e _ => continuousAt_const.mul ?_)
   exact (link_cont T L (a e) (b e) (hz e)).comp
     (f:=fun r => R.flow (d r) z e) (continuousAt_pi.mp (routes_cont R hd z).continuousAt e)
 

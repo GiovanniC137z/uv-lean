@@ -19,6 +19,7 @@ import UV.PairPlanePhoton
 import UV.ContinueWilsonIncidenceRouting
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-! Resolvent formula on the Euclidean spectral strip. The two
 horizontal lines concern the dimensionless Dirac eigenvalue only.
@@ -3355,6 +3356,7 @@ variable {X Ω Q : Type} [MeasurableSpace X] [MeasurableSpace Ω] [MeasurableSpa
 def sew (F : X → Ω → ℂ) (g : Q → X) (P : Q → ℂ) (z : Q × Ω) :=
   P z.1*F (g z.1) z.2
 
+omit [SFinite μ] in
 theorem sew_int (h : Bound ν F) {g : Q → X} (hg : Measurable g)
     {P : Q → ℂ} (hp : Measurable P) (hi : Integrable P μ) :
     Integrable (sew F g P) (μ.prod ν) := by
@@ -3773,6 +3775,15 @@ namespace UV.PairPlane.Diagonal
 
 set_option maxHeartbeats 1500000
 
+theorem local_product {E : Type} (U : Finset E) {f : E → ℝ → ℂ}
+    (h : ∀ e∈U,ContinuousAt (f e) 0) : ContinuousAt (fun r => ∏ e∈U,f e r) 0 := by
+  classical
+  induction U using Finset.induction_on with
+  | empty => simp only [Finset.prod_empty];exact continuousAt_const
+  | @insert e S he ih =>
+    simp only [Finset.prod_insert he]
+    exact (h e (Finset.mem_insert_self _ _)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
 variable {E X Ω δ : Type} [Fintype E] [DecidableEq E] [Fintype δ] {n : ℕ}
     {A : E → Fin n → ℝ} (T : OSFourSpace →ₗᵢ[ℝ] WilsonBallSpace δ)
     (R : WilsonIncidenceBasis A) (a b : E → Direction)
@@ -3810,7 +3821,9 @@ theorem graph_limit (hL : 0<L) (h : Bound ν F) (hc : Limit ν F)
     exact sockets_soft a b hx (routes_cont R hd z).continuousAt hz
   filter_upwards [nonzero_route R hg (d 0)] with z hz
   unfold lines
-  refine ContinuousAt.finset_prod _ (fun e _ => continuousAt_const.mul ?_)
+  refine local_product Finset.univ
+    (f:=fun e r => W e (R.flow (d r) z e)*link T L (a e) (b e) (R.flow (d r) z e))
+    (fun e _ => continuousAt_const.mul ?_)
   exact (link_cont T L (a e) (b e) (hz e)).comp
     (f:=fun r => R.flow (d r) z e) (continuousAt_pi.mp (routes_cont R hd z).continuousAt e)
 
@@ -3851,7 +3864,7 @@ omit [Fintype E] [Fintype X] in
 theorem residual_bound (c : Leg E X → Bool) {P : OSFourSpace → ℝ} {C : ℝ}
     (h : IRBound P C) (e : E) (q : OSFourSpace) : ‖residual c P e q‖≤C := by
   have h₁ (d : Bool) : |gain d ‖q‖| ≤ 1+‖q‖ := by
-    cases d <;> simp [gain] <;> linarith [norm_nonneg q]
+    cases d <;> simp [gain]
   rw [residual,norm_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,
     Real.norm_eq_abs,ends,abs_mul,mul_comm _ |P q|]
   apply le_trans _ (h.2.2 q)
@@ -3910,6 +3923,7 @@ def density (L : ℝ) (F : Data (Leg E X) → Ω → ℂ) (c : Leg E X → Bool)
   probes T L x * ((∏ l,((gain (c l) (lengthAt y l)):ℂ)) *
     ((∏ e,(P (q e):ℂ)*link T L (a e) (b e) (q e))*F y z.2))
 
+omit [MeasurableSpace Ω] in
 theorem collect_lines (x : Data X) (c : Leg E X → Bool) (P : OSFourSpace → ℝ)
     (d : Fin n → OSFourSpace) :
     density T R a b L F c P x d =
@@ -3926,6 +3940,7 @@ theorem open_graph (hL : 0<L) (h : Bound ν F) (c : Leg E X → Bool)
   exact (graph_bound T R a b hL h hir.2.1 (residual_bound c hir)
     (residual_meas c hir) x d).const_mul _
 
+omit [MeasurableSpace Ω] in
 theorem closed_formula (x : Data X) (d : Fin n → OSFourSpace) :
     density T R a b L F (fun _ => true) maxwell x d =
       fun z => (probes T L x * ↑(∏ i,lengthAt x i))*
@@ -4002,6 +4017,537 @@ theorem tree_residue (J : ℕ → Transverse) (i : Fin 3) :
   rw [diagonalResidue,PowerSeries.coeff_zero_eq_constantCoeff_apply,(formal_inverse J).2.2,
     Matrix.one_apply_eq]
   rfl
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! A marked open line has no charged loop momentum. Keep its two
+spectral boundaries inside the joint integration and treat the
+endpoint momentum as a free parameter. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {ι : Type} [DecidableEq ι] {f : ℂ → ℂ} (hf : Frame f)
+    (a : ℝ) {S : Finset ι}
+
+def rescale (a : ℝ) (x : Data ι) (i : ι) := a⁻¹ • transfers x i
+def endpoint (S : Finset ι) (s : Bool) (x : Data ι × Momentum) :=
+  lineTerm (.charged f hf) (pol x.1) (rescale a x.1) S (a⁻¹ • x.2) s
+
+theorem endpoint_cont (S : Finset ι) (s : Bool) :
+    Continuous (Function.uncurry (endpoint hf a S s)) := by
+  have h := jets_word (X:=(Data ι × Momentum) × ℝ)
+    (u:=fun p => pol p.1.1) (q:=fun p => rescale a p.1.1)
+    s continuous_snd (fun i => by unfold pol;fun_prop)
+    (fun p i => (p.1.1.1 i).property.le)
+    (fun i => by unfold rescale transfers lengthAt direction;fun_prop) ∅ [false] S
+  have hc : Continuous (fun p : (Data ι × Momentum) × ℝ => (p,a⁻¹ • p.1.2)) := by fun_prop
+  exact ((mult_cont (.charged f hf) s).comp continuous_snd).smul ((smooth h).comp hc)
+
+def chainDensity (S : Finset ι) (x : Data ι × Momentum) (w : ℝ) :=
+  ((a:ℂ)⁻¹^S.card*denomC⁻¹) • (endpoint hf a S false x w-endpoint hf a S true x w)
+
+theorem endpoint_int (hS : S≠∅) (s) (x : Data ι × Momentum) :
+    Integrable (endpoint hf a S s x) := term_int _ _ _ hS _ _
+
+theorem chain_value (hS : S≠∅) (x : Data ι × Momentum) :
+    (∫ w,chainDensity hf a S x w) =
+      ((a:ℂ)⁻¹^S.card) • rowValue (.charged f hf) (pol x.1) (rescale a x.1) S
+        (a⁻¹ • x.2) := by
+  unfold chainDensity
+  rw [integral_smul,integral_sub (endpoint_int hf a hS false x)
+    (endpoint_int hf a hS true x),rowValue,smul_smul]
+  rfl
+
+theorem chain_cost (hS : S≠∅) :
+    ∃ C : ℝ,0≤C ∧ ∀ x,Integrable (chainDensity hf a S x) ∧
+      (∫ w,‖chainDensity hf a S x w‖)≤C := by
+  obtain ⟨C,hc,h⟩ := chain_uniform hf hS
+  let c := (a:ℂ)⁻¹^S.card*denomC⁻¹
+  refine ⟨‖c‖*(C+C),by positivity,fun x => ?_⟩
+  have hi := endpoint_int hf a hS false x
+  have hj := endpoint_int hf a hS true x
+  refine ⟨(hi.sub hj).smul c,?_⟩
+  simp only [chainDensity,norm_smul,integral_const_mul]
+  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg c)
+  have hh (s) : (∫ w,‖endpoint hf a S s x w‖)≤C :=
+    h (pol x.1) (fun i => (x.1.1 i).property.le) _ _ s
+  apply (integral_mono (hi.sub hj).norm (hi.norm.add hj.norm)
+    (fun w => norm_sub_le _ _)).trans
+  simp only [Pi.add_apply]
+  rw [integral_add hi.norm hj.norm]
+  exact add_le_add (hh false) (hh true)
+
+theorem open_element [Fintype ι] (hS : S≠∅) (P : Spin →L[ℂ] ℂ) :
+    Bound volume (fun x w => P (chainDensity hf a S x w)) := by
+  apply element_cost P _ (chain_cost hf a hS)
+  have h := (endpoint_cont hf a S false).sub (endpoint_cont hf a S true)
+  exact (continuous_const.smul h).measurable
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! One label per source incidence. Open legs use the inverse of the
+same kinetic operator. The closed coefficients carry one signed
+length per incidence and use the proper-time measure. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+def sample : Bool → Type
+  | true => ℝ × ℝ × Momentum
+  | false => ℝ
+instance sampleSpace : (b : Bool) → MeasurableSpace (sample b)
+  | true => inferInstanceAs (MeasurableSpace (ℝ × ℝ × Momentum))
+  | false => inferInstanceAs (MeasurableSpace ℝ)
+
+def measureAt : (b : Bool) → Measure (sample b)
+  | true => closedMeasure
+  | false => volume (α:=ℝ)
+
+instance sampleSigma : (b : Bool) → SigmaFinite (measureAt b)
+  | true => inferInstanceAs (SigmaFinite closedMeasure)
+  | false => inferInstanceAs (SigmaFinite (volume (α:=ℝ)))
+
+variable {ι : Type} [DecidableEq ι] {L a : ℝ} (d : ℕ) (hL : 0<L) (ha : 0<a)
+    (P : Spin →L[ℂ] ℂ) (S : Finset ι)
+abbrev EndpointData (ι : Type) := Data ι × Momentum
+
+def radial (c : Bool) (x : Data ι) := ∏ i∈S,(gain c (lengthAt x i) : ℂ)
+
+def complete (s : Bool) (x : EndpointData ι) :=
+  if s then P (∫ t,charged d L (2*a) S x.1 t ∂dt)
+  else P (((a:ℂ)⁻¹^S.card) • rowValue (.charged _ (open_frame d hL ha)) (pol x.1)
+    (rescale a x.1) S (a⁻¹ • x.2))
+
+def enough (s : Bool) (S : Finset ι) := if s then 2≤S.card else S≠∅
+
+def models (s : Bool) (H : EndpointData ι → sample s → ℂ) :=
+  Bound (measureAt s) H ∧ (s=true → Limit (measureAt s) H) ∧
+  ∀ x,complete d hL ha P S s x = radial S s x.1 * (∫ w,H x w ∂measureAt s)
+
+theorem open_model [Fintype ι] (hS : S≠∅) :
+    ∃ H,models d hL ha P S false H := by
+  let hf := open_frame d hL ha
+  refine ⟨fun x w => P (chainDensity hf a S x w),open_element hf a hS P,
+    fun h => Bool.noConfusion h,fun x => ?_⟩
+  obtain ⟨_,_,hb⟩ := chain_cost hf a hS
+  simp only [complete,Bool.false_eq_true,if_false,radial,gain,Complex.ofReal_one,
+    Finset.prod_const_one,one_mul,measureAt]
+  rw [P.integral_comp_comm (hb x).1,chain_value _ _ hS]
+
+theorem closed_model [Fintype ι] (hS : 2≤S.card) :
+    ∃ H,models d hL ha P S true H := by
+  obtain ⟨A,hA⟩ := closed_vertex d hL (show 0<2*a by positivity) S hS
+  have h := element_uniform P (fiber_pull (T:=Prod.fst (β:=Momentum))
+    hA.1 measurable_fst continuous_fst)
+  refine ⟨fun x w => P (A x.1 w),h.1,fun _ => h.2,fun x => ?_⟩
+  simp only [complete,if_true,radial,gain,←Complex.ofReal_prod,measureAt]
+  rw [(hA.2 x.1).2,P.integral_comp_comm (fiber_int hA.1 _),
+    ←real_spin,map_smul,smul_eq_mul]
+
+theorem vertex_model [Fintype ι] (s : Bool) (hS : enough s S) :
+    ∃ H,models d hL ha P S s H := by
+  cases s
+  · exact open_model d hL ha P S hS
+  · exact closed_model d hL ha P S hS
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Assemble arbitrary complete vertices, before the photon
+integration. Each incidence belongs to a unique vertex. The product
+of signed lengths is taken over precisely the closed incidences. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {ι V : Type} [Fintype ι] [DecidableEq ι] [Fintype V] [DecidableEq V]
+    {L a : ℝ} (d : ℕ) (hL : 0<L) (ha : 0<a) (P : V → Spin →L[ℂ] ℂ)
+    (home : ι → V) (s : V → Bool)
+
+def labels (v : V) := Finset.univ.filter (fun i => home i=v)
+def factors (x : Data ι) := ∏ i,(gain (s (home i)) (lengthAt x i):ℂ)
+def productValue (x : Data ι) (p : V → Momentum) :=
+  ∏ v,complete d hL ha (P v) (labels home v) (s v) (x,p v)
+
+omit [DecidableEq ι] in
+theorem partition_legs (x : Data ι) :
+    (∏ v,radial (labels home v) (s v) x)=factors home s x := by
+  unfold factors
+  rw [← Finset.prod_fiberwise Finset.univ home]
+  exact Finset.prod_congr rfl fun _ _ => Finset.prod_congr rfl fun _ h =>
+    by rw [(Finset.mem_filter.mp h).2]
+
+abbrev Charges (s : V → Bool) := ∀ v,sample (s v)
+abbrev chargedMeasure := Measure.pi (fun v => measureAt (s v))
+
+def realizesAll (F : Data ι × (V → Momentum) → Charges s → ℂ) :=
+  Bound (chargedMeasure s) F ∧ ((∀ v,s v=true) → Limit (chargedMeasure s) F) ∧
+    ∀ x p,productValue d hL ha P home s x p =
+      factors home s x * (∫ y,F (x,p) y ∂chargedMeasure s)
+
+theorem completion (hn : ∀ v,enough (s v) (labels home v)) :
+    ∃ F,realizesAll d hL ha P home s F := by
+  choose H hH using (fun v => vertex_model d hL ha (P v) (labels home v) (s v) (hn v))
+  let g := fun v (z : Data ι × (V → Momentum)) => (z.1,z.2 v)
+  let U := fun v (z : Data ι × (V → Momentum)) => H v (g v z)
+  have hb (v) : Bound (measureAt (s v)) (U v) :=
+    bound_pull (hH v).1 (g:=g v) (by unfold g;fun_prop)
+  refine ⟨assemble U,vertex_bound hb,fun hc => vertex_limit (fun v => ?_),fun x p => ?_⟩
+  · exact Continuous.comp ((hH v).2.1 (hc v)) (show Continuous (g v) by unfold g;fun_prop)
+  · have he (v) := (hH v).2.2 (x,p v)
+    unfold productValue
+    simp_rw [he]
+    rw [Finset.prod_mul_distrib,partition_legs]
+    unfold assemble chargedMeasure
+    rw [integral_fintype_prod_eq_prod (fun v y => U v (x,p) y)]
+    rfl
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! A one-incidence closed vertex is forced to have zero transfer.
+Its complete integral is identically zero at every positive time,
+so that omitting one-leg loops is exact. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem zero_mark (x : Data ι) (i : ι) (h : transfers x i=0) :
+    lengthAt x i=0 := by
+  have e := transfer_length x i
+  rw [h,norm_zero] at e
+  exact abs_eq_zero.mp e.symm
+
+theorem one_point (d : ℕ) (L m t : ℝ) (x : Data ι) (i : ι)
+    (h : (∑ j∈({i} : Finset ι),transfers x j)=0) :
+    charged d L m {i} x t=0 := by
+  rw [Finset.sum_singleton] at h
+  obtain ⟨A,_,e⟩ := closed_rows ({i} : Finset ι)
+  rw [charged,(e x t).2,Finset.prod_singleton,zero_mark x i h,mul_zero,zero_smul,smul_zero]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Iterate genuine real derivatives on Hermitian sections and
+complexify independently in each labelled direction. This fixes
+the meaning of arbitrary plane-wave source variations. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {J ι : Type} [Fintype J] [DecidableEq J] [DecidableEq ι] {B : Mat J}
+    (D : Rule) (V : ι → Mat J)
+
+def mixed (G : Mat J → Mat J) : List ι → Mat J → Mat J
+  | [],B => G B
+  | i::l,B =>
+    deriv (fun r : ℝ => mixed G l (B+r • cosPart (V i))) 0+
+      Complex.I • deriv (fun r : ℝ => mixed G l (B+r • sinPart (V i))) 0
+
+theorem source_local {U : ι → Mat J} {S : Finset ι} (he : ∀ i∈S,V i=U i) :
+    coefficient D B V S=coefficient D B U S := by
+  unfold coefficient part
+  simp_rw [response_local he]
+
+variable [Nonempty J]
+
+theorem single_label {S : Finset ι} {i : ι} (hi : i∉S) {A : Mat J}
+    (h : IsHermitian B) (hA : IsHermitian A) :
+    HasDerivAt (fun r : ℝ => coefficient D (B+r • A) V S)
+      (coefficient D B (Function.update V i A) (insert i S)) 0 := by
+  have e (j) (hj : j∈S) : Function.update V i A j=V j :=
+    Function.update_of_ne (by rintro rfl;contradiction) _ _
+  have hh := coefficient_step D h (Function.update V i A) S hi
+    (by rw [Function.update_self];exact hA)
+  simp only [Function.update_self,source_local D _ e] at hh
+  exact hh
+
+theorem mixed_identification {G : Mat J → Mat J}
+    (he : ∀ B : Mat J,IsHermitian B → G B=coefficient D B V ∅)
+    (l : List ι) (hl : l.Nodup) (h : IsHermitian B) :
+    mixed V G l B=coefficient D B V l.toFinset := by
+  induction l generalizing B with
+  | nil => exact he B h
+  | cons i l ih =>
+    obtain ⟨hi,hl⟩ := List.nodup_cons.mp hl
+    have hn : i∉l.toFinset := by simpa using hi
+    have hd {A : Mat J} (ha : IsHermitian A) :
+        deriv (fun r : ℝ => mixed V G l (B+r • A)) 0 =
+          coefficient D B (Function.update V i A) (insert i l.toFinset) := by
+      have heq (r : ℝ) := ih hl (real_vary h ha r)
+      simp_rw [heq]
+      exact (single_label D V hn h ha).deriv
+    rw [mixed,List.toFinset_cons,hd (cos_hermitian _),hd (sin_hermitian _)]
+    exact (polarization D h (Finset.mem_insert_self i l.toFinset)).symm
+
+theorem mixed_heat (l : List ι) (hl : l.Nodup) (h : IsHermitian B) :
+    mixed V (fun A => NormedSpace.exp ℂ (-(A*A))) l B=
+      coefficient .closed B V l.toFinset :=
+  mixed_identification .closed V (fun _ h => (heat_zero h V).symm) l hl h
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The heat jet integrated over the whole positive time axis on a
+finite Fourier section. The square-root factors are derivatives of
+the dimensionless Dirac operator, including repeated directions. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {ι J : Type} [Fintype J] [DecidableEq J] [DecidableEq ι] {B : Mat J}
+    (V : ι → Mat J) (S : Finset ι) (h : IsHermitian B)
+
+omit [Fintype J] [DecidableEq J] in
+theorem hermitian_scale (h : IsHermitian B) (r : ℝ) : IsHermitian (r • B) := by
+  change star (r • B)=_
+  rw [star_smul,star_trivial,show star B=B from h]
+
+include h
+theorem response_scale_cont (z : Line) (cs : List Bool) :
+    Continuous (fun t : ℝ => response z (t • B) V cs S) := by
+  induction cs,S using jet_induct with
+  | start S => simp only [response];exact continuous_const
+  | stepper c cs S ih jf =>
+    have hc : Continuous (fun t : ℝ => blockR (chooseLine z c) (t • B)) := by
+      rw [continuous_iff_continuousAt]
+      intro t
+      exact (block_vary (hermitian_scale h t) (chooseLine z c)
+        ((hasDerivAt_id' t).smul_const B) rfl).continuousAt
+    conv => arg 1;ext t;rw [response_cons]
+    exact hc.mul (ih.add (continuous_finset_sum _ fun i hi => continuous_const.mul (jf i hi)))
+
+variable [Nonempty J]
+theorem closed_majorant (s : Bool) (w : ℝ) :
+    ‖part .closed s B V S w‖≤costR w*costPacket V packet S := by
+  simp only [part,mult,profile,base,zero_smul,ite_self,sub_zero,norm_smul]
+  have hw : ‖weight (rim w s)‖ ≤ costR w := by
+    simpa only [rim,point_re] using weight_bound _ (rim_mem w s)
+  exact mul_le_mul hw (response_bound h V (w,s) packet S) (norm_nonneg _) (costR_pos _)
+
+theorem closed_cont :
+    Continuous (fun t : ℝ => coefficient .closed (t • B) V S) := by
+  have hc (s) : Continuous (fun t : ℝ => ∫ w,part .closed s (t • B) V S w) := by
+    rw [continuous_iff_continuousAt]
+    intro t
+    refine continuousAt_of_dominated (bound:=fun w => costR w*costPacket V packet S)
+      (.of_forall fun r => (part_cont .closed (hermitian_scale h r) V S s).aestronglyMeasurable)
+      (.of_forall fun r => ae_of_all _ (closed_majorant V S (hermitian_scale h r) s))
+      (costR_int.mul_const _) (ae_of_all _ fun w => ?_)
+    exact (continuous_const.smul ((response_scale_cont V S h (w,s) packet).sub
+      continuous_const)).continuousAt
+  exact continuous_const.add (continuous_const.smul ((hc false).sub (hc true)))
+
+theorem closed_cost :
+    ‖coefficient .closed B V S‖≤‖denomC⁻¹‖*
+      (2*((∫ w,costR w)*costPacket V packet S)) := by
+  have hs (s) : ‖∫ w,part .closed s B V S w‖ ≤ (∫ w,costR w)*costPacket V packet S := by
+    rw [←integral_mul_const]
+    exact (norm_integral_le_integral_norm _).trans
+      (integral_mono (part_int .closed h V S s).norm (costR_int.mul_const _)
+        (closed_majorant V S h s))
+  simp only [coefficient,origin,zero_smul,ite_self,zero_add,norm_smul]
+  rw [two_mul]
+  exact mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add (hs false) (hs true)))
+    (norm_nonneg _)
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Absolute integration of a finite-section coefficient over proper
+time. Bounds for the next derivative are global on the Hermitian
+slice. No small-time cutoff enters. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {ι J : Type} [Fintype J] [DecidableEq J] [DecidableEq ι]
+    {m L : ℝ} (d N : ℕ) {B : Mat J} (V : ι → Mat J) (S : Finset ι)
+
+def massWeight (L m t : ℝ) := W d L t/(2*t)*Real.exp (-(m^2)*t)
+def timeBill (L m t : ℝ) := massWeight d L m t*(Real.sqrt t)^N
+def evolved (L m : ℝ) (B : Mat J) (t : ℝ) :=
+  (massWeight d L m t:ℂ) • coefficient .closed (Real.sqrt t • B)
+    (fun i => ((Real.sqrt t:ℝ):ℂ) • V i) S
+
+theorem bill_meas (L m : ℝ) : Measurable (timeBill d N L m) := by
+  have hw := W_measurable d L
+  unfold timeBill massWeight
+  fun_prop
+
+theorem bill_int (hL : 0<L) (hm : 0<m) : Integrable (timeBill d N L m) dt := by
+  refine ((cost_int d le_rfl hL hm).add (cost_int d (N:=N+2) (by omega) hL hm)).mono'
+    (bill_meas _ _ _ _).aestronglyMeasurable ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+  have ht' : 0<t := ht
+  have hw := (W_le d hL ht').1
+  have hh : 0≤massWeight d L m t := by unfold massWeight;positivity
+  have he (n : ℕ) : cost d (n+2) L m t=massWeight d L m t*t^n := by
+    rw [cost,pow_add,mul_div_cancel_right₀ _ (pow_ne_zero _ ht'.ne')]
+    rfl
+  have h : (Real.sqrt t)^N ≤ 1+t^N := by
+    rcases le_total t 1 with h|h
+    · exact (pow_le_one₀ (Real.sqrt_nonneg t) (Real.sqrt_le_one.mpr h)).trans
+        (le_add_of_nonneg_right (by positivity))
+    exact (pow_le_pow_left₀ (Real.sqrt_nonneg t) (Real.sqrt_le_iff.mpr ⟨ht'.le,by nlinarith⟩) _).trans
+      (le_add_of_nonneg_left zero_le_one)
+  simp only [Pi.add_apply,timeBill,Real.norm_of_nonneg (mul_nonneg hh (pow_nonneg
+    (Real.sqrt_nonneg t) N)),he N,show cost d 2 L m t=massWeight d L m t from
+      by simpa only [pow_zero,mul_one] using he 0]
+  simpa only [mul_add,mul_one] using mul_le_mul_of_nonneg_left h hh
+
+theorem evolved_eq (L m : ℝ) (B : Mat J) (t : ℝ) :
+    evolved d V S L m B t=(timeBill d S.card L m t:ℂ) •
+      coefficient .closed (Real.sqrt t • B) V S := by
+  rw [evolved,timeBill,Complex.ofReal_mul,Complex.ofReal_pow,mul_smul]
+  by_cases h : S=∅
+  · subst S
+    rw [Finset.card_empty,pow_zero,one_smul]
+    exact congrArg _ (source_local _ _ (by simp))
+  rw [coefficient_scale _ _ h,Finset.prod_const]
+
+variable [Nonempty J]
+theorem evolved_meas (L m : ℝ) (h : IsHermitian B) :
+    AEStronglyMeasurable (evolved d V S L m B) dt := by
+  conv => arg 1;ext t;rw [evolved_eq]
+  exact (Complex.continuous_ofReal.measurable.comp (bill_meas _ _ _ _)).aestronglyMeasurable.smul
+    ((closed_cont V S h).comp Real.continuous_sqrt).aestronglyMeasurable
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Every finite-section jet is obtained by differentiating the
+untruncated two-record heat functional on a physical Hermitian
+slice. The integrable derivative majorant is independent of the
+background. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {ι J : Type} [Fintype J] [DecidableEq J] [Nonempty J] [DecidableEq ι]
+    {L m : ℝ} (d : ℕ) (hL : 0<L) (hm : 0<m)
+    (V : ι → Mat J) (S : Finset ι)
+
+def dominator (L m t : ℝ) :=
+  ‖timeBill d S.card L m t‖ * (‖denomC⁻¹‖*(2*((∫ w,costR w)*costPacket V packet S)))
+
+include hL hm in
+theorem dominator_int : Integrable (dominator d V S L m) dt :=
+  (bill_int d _ hL hm).norm.mul_const _
+
+variable {B : Mat J} (h : IsHermitian B)
+include h
+theorem evolved_bound (L m t : ℝ) :
+    ‖evolved d V S L m B t‖≤dominator d V S L m t := by
+  rw [evolved_eq,norm_smul,Complex.norm_real,dominator]
+  exact mul_le_mul_of_nonneg_left (closed_cost V S (hermitian_scale h _)) (norm_nonneg _)
+
+include hL hm in
+theorem evolved_int : Integrable (evolved d V S L m B) dt :=
+  (dominator_int d hL hm V S).mono' (evolved_meas d V S L m h)
+    (ae_of_all _ (evolved_bound d V S h L m))
+
+variable {i : ι} (hi : i∉S) (hv : IsHermitian (V i))
+include hi hv
+
+theorem evolved_step (L m t : ℝ) :
+    HasDerivAt (fun r : ℝ => evolved d V S L m (B+r • V i) t)
+      (evolved d V (insert i S) L m B t) 0 := by
+  let u := Real.sqrt t
+  let U : ι → Mat J := fun j => (u:ℂ) • V j
+  have he : U i=u • V i := by
+    ext p q
+    simp [U,Complex.real_smul]
+  have hU : IsHermitian (U i) := by rw [he];exact hermitian_scale hv _
+  have hd := coefficient_step .closed (hermitian_scale h u) U S hi hU
+  have hh (r : ℝ) : u • B+r • U i=u • (B+r • V i) := by
+    rw [he,smul_comm r u,smul_add]
+  simp_rw [hh] at hd
+  exact hd.const_smul _
+
+theorem evolved_line (L m t r : ℝ) :
+    HasDerivAt (fun y : ℝ => evolved d V S L m (B+y • V i) t)
+      (evolved d V (insert i S) L m (B+r • V i) t) r := by
+  have hd := evolved_step d V S (real_vary h hv r) hi hv L m t
+  have hd' : HasDerivAt (fun y : ℝ => evolved d V S L m (B+r • V i+y • V i) t)
+      (evolved d V (insert i S) L m (B+r • V i) t) (r-r) := by rw [sub_self];exact hd
+  have he (y : ℝ) : r+(y-r)=y := by abel
+  simpa only [add_assoc,←add_smul,he] using HasDerivAt.comp_sub_const r r hd'
+
+include hL hm in
+theorem duration_step :
+    HasDerivAt (fun r : ℝ => ∫ t,evolved d V S L m (B+r • V i) t ∂dt)
+      (∫ t,evolved d V (insert i S) L m B t ∂dt) 0 := by
+  have hB (r : ℝ) := real_vary h hv r
+  have hh := (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F:=fun r => evolved d V S L m (B+r • V i))
+    (F':=fun r => evolved d V (insert i S) L m (B+r • V i))
+    (μ:=dt) (x₀:=0) (bound:=dominator d V (insert i S) L m) zero_lt_one
+    (.of_forall fun r => evolved_meas d V S L m (hB r))
+    (evolved_int d hL hm V S (hB 0))
+    (evolved_meas d V _ L m (hB 0))
+    (ae_of_all _ fun t r _ => evolved_bound d V _ (hB r) L m t)
+    (dominator_int d hL hm V _)
+    (ae_of_all _ fun t r _ => evolved_line d V S h hi hv L m t r)).2
+  simpa only [zero_smul,add_zero] using hh
 
 end UV.PairPlane.Diagonal
 

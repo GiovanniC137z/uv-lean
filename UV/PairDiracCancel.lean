@@ -34,7 +34,7 @@ omit [Fintype E] [Fintype X] in
 theorem residual_bound (c : Leg E X → Bool) {P : OSFourSpace → ℝ} {C : ℝ}
     (h : IRBound P C) (e : E) (q : OSFourSpace) : ‖residual c P e q‖≤C := by
   have h₁ (d : Bool) : |gain d ‖q‖| ≤ 1+‖q‖ := by
-    cases d <;> simp [gain] <;> linarith [norm_nonneg q]
+    cases d <;> simp [gain]
   rw [residual,norm_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,
     Real.norm_eq_abs,ends,abs_mul,mul_comm _ |P q|]
   apply le_trans _ (h.2.2 q)
