@@ -39,7 +39,7 @@ theorem solve_good {a : ℕ → Coeff} {b : ℕ → ℕ → Coeff} (ha : ∀ n,G
 
 theorem solve_value (a : ℕ → Coeff) (b : ℕ → ℕ → Coeff) (n : ℕ) :
     sum (solve a b n) = sum (a n)+∑ i : Fin n,sum (b n i.val)*sum (solve a b i.val) := by
-  rw [solve a b n,sum_append,flatten_sum,List.map_ofFn,Fin.sum_ofFn]
+  rw [solve,sum_append,flatten_sum,List.map_ofFn,Fin.sum_ofFn]
   congr 1
   exact Finset.sum_congr rfl fun _ _ => sum_times _ _
 

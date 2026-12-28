@@ -13,6 +13,8 @@ open UV.SectorPlane UV.FurtherOptical Real
 
 set_option maxHeartbeats 1600000
 
+local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+
 abbrev Space := Lp ℂ 2 (volume : Measure (UnitAddTorus (Fin 3)))
 def basis (j : Site) : Space := UnitAddTorus.mFourierBasis j
 

@@ -37,7 +37,7 @@ theorem exponential_step (c : ℂ) (L : ℕ → Coeff) (n : ℕ) :
   rw [solve_value,if_neg (Nat.succ_ne_zero _),show sum [] = 0 from rfl,
     zero_add,Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have hn : ((n+1:ℕ):ℂ) ≠ 0 := by simp
+  have hn : ((n+1:ℕ):ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
   rw [sum_scale,←mul_assoc,←mul_assoc,←mul_assoc,mul_inv_cancel₀ hn,one_mul]
 
 def derivative (D : ℕ → Coeff) (n : ℕ) := scale ((n+1:ℕ):ℂ) (D (n+1))

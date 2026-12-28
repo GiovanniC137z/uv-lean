@@ -3028,6 +3028,7 @@ import UV.ZeroFieldCanonical
 import UV.ZeroFieldProduct
 import UV.PairDiracRepairAbsolute
 import UV.PairDiracRepairAction
+import UV.PairDiracRepairAllOrders
 import UV.PairDiracRepairBare
 import UV.PairDiracRepairBoundary
 import UV.PairDiracRepairBridge
@@ -3064,6 +3065,7 @@ import UV.PairDiracRepairLoop
 import UV.PairDiracRepairMatch
 import UV.PairDiracRepairNormalize
 import UV.PairDiracRepairOpen
+import UV.PairDiracRepairOrientation
 import UV.PairDiracRepairParseval
 import UV.PairDiracRepairPath
 import UV.PairDiracRepairPorts
@@ -3082,6 +3084,7 @@ import UV.PairDiracRepairShift
 import UV.PairDiracRepairSlabTests
 import UV.PairDiracRepairSpaceTests
 import UV.PairDiracRepairSpin
+import UV.PairDiracRepairSplit
 import UV.PairDiracRepairSquare
 import UV.PairDiracRepairTails
 import UV.PairDiracRepairTemporal

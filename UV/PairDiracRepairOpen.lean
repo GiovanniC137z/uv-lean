@@ -8,7 +8,7 @@ open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 3400000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
@@ -44,20 +44,25 @@ theorem run_meas :
       ((s.hin i).comp (measurable_snd.comp measurable_snd))
       ((s.hout i).comp (measurable_snd.comp measurable_snd))
 
+theorem run_section (x : X) : Measurable (runOpen M D s f g x) := by
+  have h := (run_meas M D s f g).comp
+    ((show Measurable (fun _ : Site × Y => x) from measurable_const).prodMk measurable_id)
+  simpa only [Function.comp_def,id_eq] using h
+
 theorem run_bound (c : Fin n → X → ℝ) (hc : ∀ i,BoundedSite (D i).source (c i))
     (ν : Measure Y) [IsFiniteMeasure ν] (x : X) :
     Absolute (Measure.count.prod ν) (runOpen M D s f g x)
       (ν.real univ*(f.test.cost+g.test.cost) * ∏ i,2*c i x) := by
   have hn (i : Fin n) := ((D i).source.nonneg x 0).trans (hc i x 0)
   refine two_tests (A:=runOpen M D s f g x) f.test g.test (f.shift x) (g.shift x)
-    ((run_meas M D s f g).comp (measurable_const.prodMk measurable_id)) _
+    (run_section M D s f g x) _
     (Finset.prod_nonneg (fun i _ => mul_nonneg (by norm_num) (hn i))) (fun j y => ?_)
   unfold runOpen
   rw [norm_mul,norm_mul,Complex.norm_conj,norm_prod]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   apply Finset.prod_le_prod (fun i _ => norm_nonneg _)
   intro i _
-  exact ((chargedEdge M (D i) x j).bounded _ _).trans
+  exact ((chargedEdge M (D i) x j).bounded (s.inTime i y) (s.outTime i y)).trans
     (mul_le_mul_of_nonneg_left (hc i x j) (by norm_num))
 
 end UV.FixedShell

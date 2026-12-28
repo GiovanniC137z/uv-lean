@@ -3068,7 +3068,7 @@ open scoped Topology ContDiff RealInnerProductSpace
 namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 3400000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
@@ -3104,20 +3104,25 @@ theorem run_meas :
       ((s.hin i).comp (measurable_snd.comp measurable_snd))
       ((s.hout i).comp (measurable_snd.comp measurable_snd))
 
+theorem run_section (x : X) : Measurable (runOpen M D s f g x) := by
+  have h := (run_meas M D s f g).comp
+    ((show Measurable (fun _ : Site × Y => x) from measurable_const).prodMk measurable_id)
+  simpa only [Function.comp_def,id_eq] using h
+
 theorem run_bound (c : Fin n → X → ℝ) (hc : ∀ i,BoundedSite (D i).source (c i))
     (ν : Measure Y) [IsFiniteMeasure ν] (x : X) :
     Absolute (Measure.count.prod ν) (runOpen M D s f g x)
       (ν.real univ*(f.test.cost+g.test.cost) * ∏ i,2*c i x) := by
   have hn (i : Fin n) := ((D i).source.nonneg x 0).trans (hc i x 0)
   refine two_tests (A:=runOpen M D s f g x) f.test g.test (f.shift x) (g.shift x)
-    ((run_meas M D s f g).comp (measurable_const.prodMk measurable_id)) _
+    (run_section M D s f g x) _
     (Finset.prod_nonneg (fun i _ => mul_nonneg (by norm_num) (hn i))) (fun j y => ?_)
   unfold runOpen
   rw [norm_mul,norm_mul,Complex.norm_conj,norm_prod]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   apply Finset.prod_le_prod (fun i _ => norm_nonneg _)
   intro i _
-  exact ((chargedEdge M (D i) x j).bounded _ _).trans
+  exact ((chargedEdge M (D i) x j).bounded (s.inTime i y) (s.outTime i y)).trans
     (mul_le_mul_of_nonneg_left (hc i x j) (by norm_num))
 
 end UV.FixedShell
@@ -4167,7 +4172,7 @@ theorem solve_good {a : ℕ → Coeff} {b : ℕ → ℕ → Coeff} (ha : ∀ n,G
 
 theorem solve_value (a : ℕ → Coeff) (b : ℕ → ℕ → Coeff) (n : ℕ) :
     sum (solve a b n) = sum (a n)+∑ i : Fin n,sum (b n i.val)*sum (solve a b i.val) := by
-  rw [solve a b n,sum_append,flatten_sum,List.map_ofFn,Fin.sum_ofFn]
+  rw [solve,sum_append,flatten_sum,List.map_ofFn,Fin.sum_ofFn]
   congr 1
   exact Finset.sum_congr rfl fun _ _ => sum_times _ _
 
@@ -4233,7 +4238,7 @@ theorem exponential_step (c : ℂ) (L : ℕ → Coeff) (n : ℕ) :
   rw [solve_value,if_neg (Nat.succ_ne_zero _),show sum [] = 0 from rfl,
     zero_add,Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have hn : ((n+1:ℕ):ℂ) ≠ 0 := by simp
+  have hn : ((n+1:ℕ):ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
   rw [sum_scale,←mul_assoc,←mul_assoc,←mul_assoc,mul_inv_cancel₀ hn,one_mul]
 
 def derivative (D : ℕ → Coeff) (n : ℕ) := scale ((n+1:ℕ):ℂ) (D (n+1))
@@ -4645,7 +4650,7 @@ end UV.FixedShell
 
 end
 
-/-! Extract fixed electric orders without a small-hopping condition. The noncommutative fields can be arbitrary finite collections of contacts with strictly positive marked order. -/
+/-! Split the difference at the distinguished position of a cyclic word. The auxiliary hop has no photon end. Each term after this exact split is an instance of the same diagram theorem. -/
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -4657,46 +4662,53 @@ set_option maxHeartbeats 1600000
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
-variable {A : Type} [Ring A] [Algebra ℂ A] {J : Type} [Fintype J]
+variable {X : Type} [MeasurableSpace X] (p : Parameters)
 
-def jet (V : J → A) (order : J → ℕ) (z : ℂ) (j : J) := z^(order j) • V j
-def chainWord (V : J → A) {n : ℕ} (w : Fin n → J) := (List.ofFn (fun i => V (w i))).prod
-def electricDegree (order : J → ℕ) {n : ℕ} (w : Fin n → J) := ∑ i,order (w i)
+def splice (d : Reading X) (k : Slot) (tail : ℕ → Reading X) : ℕ → Reading X
+  | 0 => ⟨.unmarked d.translation,false,false,d.translation,d.left,k⟩
+  | 1 => {d with active := true, pre := false, left := k}
+  | n+2 => tail n
 
-omit [Fintype J] in
-theorem degree_ge (order : J → ℕ) (ho : ∀ j,0<order j) {n : ℕ} (w : Fin n → J) :
-    n ≤ electricDegree order w := by
-  simpa only [electricDegree,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
-    smul_eq_mul,mul_one] using
-    (Finset.sum_le_sum (s:=Finset.univ) (f:=fun _ : Fin n => 1)
-      (g:=fun i => order (w i)) (fun i _ => ho (w i)))
+def supplied (d : Reading X) (x : X) (j : Site) := atSite p.model (j+d.translation.move x)
+def slotEdge (d : Reading X) (x : X) (j : Site) := chargedEdge p.model (d.segment p) x j
 
-omit [Fintype J] [Algebra ℂ A] in
-theorem word_cons (V : J → A) {n : ℕ} (j : J) (w : Fin n → J) :
-    chainWord V (Fin.cons j w) = V j * chainWord V w := by
-  simp [chainWord,List.ofFn_succ]
+theorem splice_entry (d : Reading X) (tail : ℕ → Reading X)
+    (x : X) (j : Site) {t s : ℝ} (ht : t∈Icc 0 p.T) (hs : s∈Icc 0 p.T) :
+    let r := supplied p d x j
+    ((before r p.T t s - before (empty r) p.T t s) * d.event.value p.model p.a x j s)
+        d.left d.right =
+      -(∫ u, ∑ k : Slot, (slotEdge p (splice d k tail 0) x j).val t u *
+        (slotEdge p (splice d k tail 1) x j).val u s ∂spanTime p.T) := by
+  intro r
+  refine (difference_entry r ht hs _ _ _).trans ?_
+  apply congrArg Neg.neg
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioc (a:=0) (b:=p.T))] with u hu
+  have h := Ioc_subset_Icc_self hu
+  refine Finset.sum_congr rfl (fun k _ => ?_)
+  unfold slotEdge
+  rw [Reading.entry _ _ _ _ h ht,Reading.entry _ _ _ _ hs h]
+  rfl
 
-omit [Fintype J] in
-theorem degree_cons (order : J → ℕ) {n : ℕ} (j : J) (w : Fin n → J) :
-    electricDegree order (Fin.cons j w) = order j + electricDegree order w := by
-  simp [electricDegree,Fin.sum_univ_succ]
+theorem split_loop (n : ℕ) (d : Reading X) (k : Slot) (tail : ℕ → Reading X) :
+    Diagram p (traceLaw n) (loopValue p n (splice d k tail))
+      (loopEnds n (splice d k tail)) :=
+  .loop n (splice d k tail) (r:=0) (by omega) (by exact True.intro)
 
-theorem expansion (V : J → A) (order : J → ℕ) (z : ℂ) (n : ℕ) :
-    (∑ j,jet V order z j)^n =
-      ∑ w : Fin n → J, z^(electricDegree order w) • chainWord V w := by
-  induction n with
-  | zero => simp [electricDegree,chainWord]
-  | succ n ih =>
-    rw [pow_succ',ih,Finset.sum_mul,
-      ←(Fin.consEquiv (fun _ : Fin (n+1) => J)).sum_comp
-        (fun w => z^(electricDegree order w) • chainWord V w),Fintype.sum_prod_type]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    change jet V order z j * (z^(electricDegree order w) • chainWord V w) =
-      z^(electricDegree order (Fin.cons j w)) • chainWord V (Fin.cons j w)
-    rw [jet,degree_cons,word_cons,pow_add,mul_smul,smul_mul_assoc,mul_smul_comm]
+def marked {m : ℕ} (b : Route X) (l : Chord X m) (d : Reading X)
+    (tail : ℕ → Reading X) : ℕ → Reading X
+  | 0 => {d with event := .pair b l, active := false, pre := true}
+  | n+1 => tail n
+
+theorem marked_loop {m : ℕ} (n : ℕ) (b : Route X) (l : Chord X m)
+    (d : Reading X) (tail : ℕ → Reading X) :
+    Diagram p (traceLaw n) (loopValue p n (marked b l d tail))
+      (loopEnds n (marked b l d tail)) :=
+  .loop n (marked b l d tail) (r:=0) (by omega) (by exact True.intro)
+
+theorem cycle_pivot {I : Type} [Fintype I] (b w a : Sq I) :
+    (b*w*a).trace=(w*(a*b)).trace := by
+  rw [Matrix.mul_assoc,Matrix.trace_mul_comm,Matrix.mul_assoc]
 
 end UV.FixedShell
 
@@ -4778,6 +4790,8 @@ namespace UV.FixedShell
 open UV.SectorPlane UV.FurtherOptical Real
 
 set_option maxHeartbeats 1600000
+
+local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 
 abbrev Space := Lp ℂ 2 (volume : Measure (UnitAddTorus (Fin 3)))
 def basis (j : Site) : Space := UnitAddTorus.mFourierBasis j
@@ -4879,6 +4893,219 @@ theorem probe_finite (ht : 0≤T) (hf : Continuous f) :
 
 def photonTest (ht : 0≤T) (hf : Continuous f) : Probe :=
   ⟨probeMap f T,probe_meas hf T,probe_finite ht hf⟩
+
+end UV.FixedShell
+
+end
+
+/-! Extract fixed electric orders without a small-hopping condition. The noncommutative fields can be arbitrary finite collections of contacts with strictly positive marked order. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable {A : Type} [Ring A] [Algebra ℂ A] {J : Type} [Fintype J]
+
+def jet (V : J → A) (order : J → ℕ) (z : ℂ) (j : J) := z^(order j) • V j
+def chainWord (V : J → A) {n : ℕ} (w : Fin n → J) := (List.ofFn (fun i => V (w i))).prod
+def electricDegree (order : J → ℕ) {n : ℕ} (w : Fin n → J) := ∑ i,order (w i)
+
+omit [Fintype J] in
+theorem degree_ge (order : J → ℕ) (ho : ∀ j,0<order j) {n : ℕ} (w : Fin n → J) :
+    n ≤ electricDegree order w := by
+  simpa only [electricDegree,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
+    smul_eq_mul,mul_one] using
+    (Finset.sum_le_sum (s:=Finset.univ) (f:=fun _ : Fin n => 1)
+      (g:=fun i => order (w i)) (fun i _ => ho (w i)))
+
+omit [Fintype J] [Algebra ℂ A] in
+theorem word_cons (V : J → A) {n : ℕ} (j : J) (w : Fin n → J) :
+    chainWord V (Fin.cons j w) = V j * chainWord V w := by
+  simp [chainWord,List.ofFn_succ]
+
+omit [Fintype J] in
+theorem degree_cons (order : J → ℕ) {n : ℕ} (j : J) (w : Fin n → J) :
+    electricDegree order (Fin.cons j w) = order j + electricDegree order w := by
+  simp [electricDegree,Fin.sum_univ_succ]
+
+theorem expansion (V : J → A) (order : J → ℕ) (z : ℂ) (n : ℕ) :
+    (∑ j,jet V order z j)^n =
+      ∑ w : Fin n → J, z^(electricDegree order w) • chainWord V w := by
+  induction n with
+  | zero => simp [electricDegree,chainWord]
+  | succ n ih =>
+    rw [pow_succ',ih,Finset.sum_mul,
+      ←(Fin.consEquiv (fun _ : Fin (n+1) => J)).sum_comp
+        (fun w => z^(electricDegree order w) • chainWord V w),Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun w _ => ?_)
+    change jet V order z j * (z^(electricDegree order w) • chainWord V w) =
+      z^(electricDegree order (Fin.cons j w)) • chainWord V (Fin.cons j w)
+    rw [jet,degree_cons,word_cons,pow_add,mul_smul,smul_mul_assoc,mul_smul_comm]
+
+end UV.FixedShell
+
+end
+
+/-! Concrete oriented marks use the actual reciprocal mode and its independent angular frequency. Every mark may take its own unit-interval coordinate, including repeated marks at the same photon transfer. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
+
+variable {n m : ℕ} (M : Model) (i : Fin n) (b : Kind) (r : Bool)
+
+def signed (r : Bool) (k : K) := if r then -k else k
+def signedFreq (r : Bool) (ν : ℝ) := if r then -ν else ν
+
+structure Polarization (M : Model) (b : Kind) (r : Bool) where
+  val : Site → UnitVector Spatial
+  aligned : ∀ j,b=.coulomb →
+      signed r (orderedTorusMomentum M.δ j) =
+        ‖signed r (orderedTorusMomentum M.δ j)‖ • (val j).val
+  transverse : ∀ j,b=.transverse →
+      ⟪signed r (orderedTorusMomentum M.δ j),(val j).val⟫ = 0
+
+def radial (p : K) (u : UnitVector Spatial) : UnitVector Spatial :=
+  if h : p=0 then u else ⟨‖p‖⁻¹ • p,by
+    rw [norm_smul,Real.norm_of_nonneg (by positivity),inv_mul_cancel₀ (norm_ne_zero_iff.mpr h)]⟩
+
+theorem radial_identity (p : K) (u : UnitVector Spatial) :
+    p=‖p‖ • (radial p u).val := by
+  unfold radial
+  split_ifs with h
+  · simp [h]
+  · exact (smul_inv_smul₀ (norm_ne_zero_iff.mpr h) p).symm
+
+def radial_axis (u : UnitVector Spatial) : Polarization M .coulomb r where
+  val j := radial (signed r (orderedTorusMomentum M.δ j)) u
+  aligned _ _ := radial_identity _ u
+  transverse _ he := by cases he
+
+abbrev Cube (m : ℕ) := Fin m → ℝ
+
+variable {M b r}
+
+def directed (u : Polarization M b r) (s : Fin m) : Leg (Sample n (Cube m)) where
+  kind := b
+  mode z := (z.1 i).1
+  measurable := (measurable_pi_apply i |>.comp measurable_fst).fst
+  momentum j := signed r (orderedTorusMomentum M.δ j)
+  direction := u.val
+  aligned := u.aligned
+  transverse := u.transverse
+  freq z := signedFreq r (z.1 i).2
+  freq_meas := by
+    cases r <;> simp [signedFreq] <;> fun_prop
+  fraction z := max 0 (min 1 (z.2 s))
+  fraction_meas := by fun_prop
+  inside _ := ⟨le_max_left _ _,max_le zero_le_one (min_le_left _ _)⟩
+
+theorem directed_wired (u : Polarization M b r) (s : Fin m) :
+    Wired M i b none [directed i u s] := by
+  refine Wired.mark _ rfl (fun z => ?_) (fun z => ?_)
+  · change ‖signed r (orderedTorusMomentum M.δ (z.1 i).1)‖ = _
+    cases r <;> simp [signed]
+  change |signedFreq r (z.1 i).2| = _
+  cases r <;> simp [signedFreq]
+
+theorem unit_coordinate (u : Polarization M b r) (s : Fin m) (q : Momenta (Fin n)) :
+    ∀ᵐ x ∂twoBandPathFractions m,(directed i u s).fraction (q,x)=x s := by
+  have h : ∀ᵐ x ∂twoBandPathFractions m,x s ∈ Icc (0:ℝ) 1 :=
+    (Measure.quasiMeasurePreserving_eval
+      (fun _ : Fin m => (volume : Measure ℝ).restrict (Icc 0 1)) s).ae
+        (ae_restrict_mem measurableSet_Icc)
+  filter_upwards [h] with x hx
+  exact (congrArg (max (0:ℝ)) (min_eq_right hx.2)).trans (max_eq_right hx.1)
+
+end UV.FixedShell
+
+end
+
+/-! Fixed-width bare coefficients. The data of a contraction record incidence, vertices, tests and finite auxiliary coordinates. The proof supplies finiteness for every input term, the connected vacuum coefficients and the divided tested coefficients. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+structure Contraction (p : Parameters) where
+  n : ℕ
+  lines : Fin n → Line
+  aux : Type
+  [ma : MeasurableSpace aux]
+  fractions : Measure aux
+  [fa : IsFiniteMeasure fractions]
+  carrier : Type
+  [mc : MeasurableSpace carrier]
+  law : Measure carrier
+  [fc : SFinite law]
+  amplitude : Sample n aux → carrier → ℂ
+  ends : List (Leg (Sample n aux))
+  form : Diagram p law amplitude ends
+  pairing : Matched p.model lines ends
+
+attribute [instance] Contraction.ma Contraction.mc Contraction.fa Contraction.fc
+
+namespace Contraction
+variable {p : Parameters}
+
+def term (u : Contraction p) :=
+  Term.graph p u.lines u.fractions u.law u.amplitude
+
+theorem absolute (u : Contraction p) : u.term.good :=
+  Term.graph_good p u.lines u.fractions u.law u.amplitude u.form u.pairing
+
+def order (u : ℕ → List (Contraction p)) (n : ℕ) : Coeff := (u n).map term
+
+theorem order_good (u : ℕ → List (Contraction p)) (n : ℕ) : Coeff.Good (order u n) := by
+  intro t ht
+  obtain ⟨v,_,rfl⟩ := List.mem_map.mp ht
+  exact v.absolute
+
+end Contraction
+
+open Contraction
+
+theorem fixed_width (p : Parameters) (vac tested : ℕ → List (Contraction p)) (n : ℕ) :
+    let c := (zeroChargeVacuum p.model p.T:ℂ)
+    let D := order vac
+    let A := order tested
+    let Q := Coeff.quotient c A D
+    let W := Coeff.quotient c (Coeff.derivative D) D
+    c ≠ 0 ∧ Coeff.Good (D n) ∧ Coeff.Good (A n) ∧ Coeff.Good (Q n) ∧
+      Coeff.Good (W n) ∧ ‖Coeff.sum (Q n)‖ ≤ Coeff.weight (Q n) ∧
+      c*Coeff.sum (Q n) + (∑ i : Fin n,Coeff.sum (D (n-i.val))*Coeff.sum (Q i.val)) =
+        Coeff.sum (A n) := by
+  intro c D A Q W
+  obtain ⟨hc,hq,hw,he⟩ := Coeff.normalize_source p (order_good vac) (order_good tested) n
+  exact ⟨hc,order_good vac _,order_good tested _,hq,hw,Coeff.abs_sum _,he⟩
+
+theorem unit_hopping (M : Model) (hg : M.g=1) (k : Site) :
+    let u := atSite M k
+    generator u * generator u =
+      (((energy M.m (orderedTorusMomentum M.δ k))^2:ℝ):ℂ) • (1:Spin) := by
+  intro u
+  unfold generator u atSite
+  simp only [hg]
+  exact repair_hamiltonian_shell M.ht.le _
 
 end UV.FixedShell
 
