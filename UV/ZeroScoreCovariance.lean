@@ -26,7 +26,7 @@ def variance :=
 theorem unweighted (n : ℕ) :
     moment L (fun _ => 1) n 0 = ((∫ X, (L X)^n ∂P : ℝ):ℂ) := by
   simp only [moment,marked,Complex.ofReal_zero,zero_mul,Complex.exp_zero,mul_one,
-    one_mul,integral_complex_ofReal,Complex.ofReal_pow]
+    one_mul,←Complex.ofReal_pow,integral_complex_ofReal]
 
 variable (hl : Score h L) (hw : Bounded W)
   {a c : ℝ} (mean : (∫ X,L X ∂P)=0) (sq : (∫ X,L X^2 ∂P)=a)

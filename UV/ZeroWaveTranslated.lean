@@ -43,23 +43,26 @@ theorem component_shift (X : Sample) (hx : X ∈ regularSet)
          (if k = F.l then (F.d*F.v.val i) • realTorusMode F.l else 0)) := by
     simp only [L,Y,term,read,sample,if_pos hx,if_pos hy,raw_translated]
     by_cases hu : k=F.k <;> by_cases hv : k=F.l
-    · simp only [if_pos hu,if_pos hv,←hu,←hv,responseStep,
+    · simp only [if_pos hu,if_pos hv]
+      simp only [←hu,←hv,responseStep,
         show ‖D.mom k‖=q from hu.symm ▸ F.left]
       module
-    · simp only [if_pos hu,if_neg hv,←hu,responseStep,
+    · simp only [if_pos hu,if_neg hv]
+      simp only [←hu,responseStep,
         show ‖D.mom k‖=q from hu.symm ▸ F.left]
       module
-    · simp only [if_neg hu,if_pos hv,←hv,responseStep,
+    · simp only [if_neg hu,if_pos hv]
+      simp only [←hv,responseStep,
         show ‖D.mom k‖=q from hv.symm ▸ F.right]
       module
     · simp [hu,hv]
   have hs (k : MeanZeroMode) (a : ContinuousField) :
-      HasSum (fun j => if j=k then a else 0) a := hasSum_ite_eq' k a
+      HasSum (fun j => if j=k then a else 0) a := hasSum_ite_eq k a
   apply sub_eq_iff_eq_add'.mp
   apply hh.unique
   exact (((hs F.k ((F.c*F.u.val i) • realTorusMode F.k)).add
     (hs F.l ((F.d*F.v.val i) • realTorusMode F.l))).const_smul (t*responseStep q r)).congr_fun
-      (fun k => (he k).symm)
+      (fun k => he k)
 
 def standingProfile (x : V) :=
   (F.c*modeOnCover F.k (pull D x)) • F.u.val + (F.d*modeOnCover F.l (pull D x)) • F.v.val

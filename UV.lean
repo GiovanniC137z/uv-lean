@@ -2779,3 +2779,9 @@ import UV.ZeroHeatFrequency
 import UV.ZeroHeatRapid
 import UV.ZeroHeatSpectral
 import UV.ZeroHeatMagnetic
+import UV.ZeroRealJacobi
+import UV.ZeroQuadraticJacobi
+import UV.ZeroMatrixPath
+import UV.ZeroHessianLimit
+import UV.ZeroSpinTrace
+import UV.ZeroMagneticWaves
