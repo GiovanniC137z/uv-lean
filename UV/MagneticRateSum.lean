@@ -15,7 +15,7 @@ set_option maxHeartbeats 1200000
 variable {t b : ℝ} (m : Medium)
 
 theorem moment_abs (ht : 0<t) (b : ℝ) :
-    Summable (fun n => |momentLoss b m.M t n|*m.D^n) := by
+    Summable (fun n => |momentLoss b m.M t n| * m.D^n) := by
   have hm := m.pos
   have h : |m.D|<m.M := (abs_of_pos hm).trans_lt m.decay
   have hs := (moment_sum (horizontal 0) ht h).summable.add
@@ -53,7 +53,7 @@ theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
     exact norm_tsum_le_tsum_norm (hd.prod_symm.prod_factor i)
   have hh : Summable (Function.uncurry f) := hd.of_norm
   have ht : HasSum (fun n => tr (P n)) (∑' n,∑' i,f n i) := hh.prod.hasSum
-  rw [hh.tsum_comm] at ht
+  rw [←hh.tsum_comm] at ht
   simp_rw [he] at ht
   exact ht
 
@@ -62,7 +62,7 @@ theorem horizontal_trace (ht : 0<t) (b : ℝ) :
       HasSum (fun n => momentLoss b m.M t n • tr (ordered m.W n t)) (tr (lossOp m b t)) := by
   obtain ⟨B,_,hb⟩ := trace_est m ht
   let a := momentLoss b m.M t
-  have hd (n : ℕ) : dominates (a n • ordered m.W n t) (B/t*(|a n|*m.D^n)) := by
+  have hd (n : ℕ) : dominates (a n • ordered m.W n t) (B/t*(|a n| * m.D^n)) := by
     have ⟨h,hb'⟩ := hb t ht le_rfl n
     unfold dominates
     simp only [ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,

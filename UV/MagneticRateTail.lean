@@ -52,7 +52,7 @@ theorem higher_integrable (k : ℕ) (hk : 2≤k) :
   obtain ⟨C,hc,h⟩ := trace_est m zero_lt_one
   have hp := m.center
   have hd := m.pos
-  apply (integrable_const (|analyticLoss.coeff k|*C*(m.M+m.D)^k) (μ:=unitTime)).mono'
+  apply (integrable_const (|analyticLoss.coeff k| * C*(m.M+m.D)^k) (μ:=unitTime)).mono'
     (trace_meas m k)
   filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioo (a:=(0:ℝ)) (b:=1))] with t ht
   have ht' := ht.1
@@ -68,7 +68,7 @@ def scaledTerm (m : Medium) (b t : ℝ) (k : ℕ) : ℂ :=
   t • (b^(k+2) • traceCoefficient m k t)
 
 def fieldMajor (m : Medium) (b C t : ℝ) (k : ℕ) :=
-  b^2*C*‖(|b|*(t*(m.M+m.D)))^k*analyticLoss.coeff k‖
+  b^2*C*‖(|b| * (t*(m.M+m.D)))^k*analyticLoss.coeff k‖
 
 theorem scaled_est (ht : 0<t)
     (h : ∀ n,dominates (ordered m.W n t) (B/t*m.D^n)) (b : ℝ) (k : ℕ) :
@@ -79,7 +79,7 @@ theorem scaled_est (ht : 0<t)
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (coefficient_bound m ht h k) (pow_nonneg (abs_nonneg b) _)) ht.le).trans_eq
   rw [fieldMajor,norm_mul,Real.norm_of_nonneg (by positivity :
-    0≤(|b|*(t*(m.M+m.D)))^k),Real.norm_eq_abs,mul_pow,mul_pow,pow_add,sq_abs]
+    0≤(|b| * (t*(m.M+m.D)))^k),Real.norm_eq_abs,mul_pow,mul_pow,pow_add,sq_abs]
   field_simp <;> ring
 
 theorem fieldMajor_mono (b : ℝ) (hB : 0<B) {s : ℝ} (hs : 0<s) (hst : s≤t) (k : ℕ) :
@@ -89,8 +89,8 @@ theorem fieldMajor_mono (b : ℝ) (hB : 0<B) {s : ℝ} (hs : 0<s) (hst : s≤t) 
   have ht := hs.trans_le hst
   unfold fieldMajor
   rw [norm_mul,norm_mul _ (analyticLoss.coeff k),
-    Real.norm_of_nonneg (by positivity : 0≤(|b|*(s*(m.M+m.D)))^k),
-    Real.norm_of_nonneg (by positivity : 0≤(|b|*(t*(m.M+m.D)))^k)]
+    Real.norm_of_nonneg (by positivity : 0≤(|b| * (s*(m.M+m.D)))^k),
+    Real.norm_of_nonneg (by positivity : 0≤(|b| * (t*(m.M+m.D)))^k)]
   gcongr
 
 theorem scaled_term_limit (b : ℝ) (k : ℕ) :
@@ -127,7 +127,7 @@ theorem full_short_time (b : ℝ) :
       (gt_mem_nhds (by simpa using analyticLoss.pos))
   obtain ⟨τ,hτ,hb⟩ := ((self_mem_nhdsWithin (a:=(0:ℝ)) (s:=Ioi 0)).and hδ).exists
   have hτ' : 0<τ := hτ
-  have hb' : | |b|*(τ*(m.M+m.D)) | < analyticLoss.radius := by
+  have hb' : |(|b| * (τ*(m.M+m.D)))| < analyticLoss.radius := by
     rw [abs_mul,abs_abs]
     rwa [abs_mul] at hb
   have hs := (analyticLoss.series _ hb').summable.norm.mul_left (b^2*C)

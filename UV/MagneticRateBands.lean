@@ -37,13 +37,14 @@ theorem fibre_sum (ht : 0<t) (hx : 0≤x) :
 
 theorem fibre_est (ht : 0<t) (hx : 0≤x) :
     ‖fibre m x t‖ ≤ exp (-(t*(m.M-m.D))*x) := by
-  have h := (fibre_sum m ht hx).summable.norm
   have hp := poisson_sum m.M t x m.D
+  have h := hp.summable.of_nonneg_of_le (fun n => norm_nonneg _) (fibre_major m ht hx)
   exact (norm_tsum_le_tsum_norm h).trans
     ((h.tsum_le_tsum (fibre_major m ht hx) hp.summable).trans_eq hp.tsum_eq)
 
 theorem fibre_integrable (B : Band b) (ht : 0<t) :
     Integrable (fun x => fibre m x t) B.μ := by
+  letI : SecondCountableTopologyEither ℝ NOp := ⟨Or.inl inferInstance⟩
   refine (B.finite _ (mul_pos ht (sub_pos.mpr m.decay))).mono' ?_
     (B.support.mono fun _ hx => fibre_est m ht hx)
   refine aestronglyMeasurable_of_tendsto_ae atTop
@@ -55,6 +56,7 @@ theorem fibre_integrable (B : Band b) (ht : 0<t) :
 
 theorem band_sum (B : Band b) (ht : 0<t) :
     HasSum (fun n => moment B m.M t n • ordered m.W n t) (bandHeat m B t) := by
+  letI : SecondCountableTopologyEither ℝ NOp := ⟨Or.inl inferInstance⟩
   have hh : HasSum
       (fun n => ∫ x,poisson m.M t n x • ordered m.W n t ∂B.μ)
       (∫ x,fibre m x t ∂B.μ) := by

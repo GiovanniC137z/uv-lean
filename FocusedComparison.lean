@@ -1,109 +1,4 @@
-import UV.MagneticRateTrace
-
-/-! Uniform bounds after summing the entire normal spectrum. The linear
-factor n+1 in the reciprocal of the longest gap can be absorbed in any
-strictly larger radius below the free horizontal decay rate. -/
-
-noncomputable section
-open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
-open scoped Topology ENNReal InnerProductSpace
-namespace UV.HorizontalField
-
-set_option maxHeartbeats 1200000
-
-
-/-- A bounded perturbation of the normal generator on a horizontal
-spectral fibre. The diffusivity is M times the identity minus W. -/
-structure Medium where
-  M : ℝ
-  K : ℝ
-  D : ℝ
-  W : NOp
-  norm_le : ‖W‖≤K
-  margin : K<D
-  decay : D<M
-
-variable (m : Medium) {t T : ℝ}
-
-theorem Medium.nn : 0≤m.K := (norm_nonneg _).trans m.norm_le
-
-theorem Medium.pos : 0<m.D := m.nn.trans_lt m.margin
-
-theorem Medium.center : 0<m.M := m.pos.trans m.decay
-
-theorem Medium.op_est (ht : 0<t) (n : ℕ) : ‖ordered m.W n t‖≤1*m.D^n := by
-  rw [one_mul]
-  exact ((ordered_bounds m.norm_le n).2 t ht).trans (pow_le_pow_left₀ m.nn m.margin.le n)
-
-theorem enlarge {K D : ℝ} (hp : 0≤K) (h : K<D) (n : ℕ) :
-    ((n:ℝ)+1)*K^n≤D/(D-K)*D^n := by
-  have hn : 0<D-K := sub_pos.mpr h
-  have h' : ((n:ℝ)+1)*K^n*(D-K)≤D^(n+1) := by
-    have hb := Finset.single_le_sum
-      (f:=fun i => (D-K)^i*K^(n+1-i)*((n+1).choose i:ℝ))
-      (fun i (_ : i∈Finset.range (n+1+1)) => by positivity)
-      (show 1∈Finset.range (n+1+1) from Finset.mem_range.mpr (by omega))
-    dsimp only at hb
-    rw [←add_pow,sub_add_cancel,pow_one,Nat.add_sub_cancel,Nat.choose_one_right,
-      Nat.cast_add_one] at hb
-    exact (by ring : ((n:ℝ)+1)*K^n*(D-K)=(D-K)*K^n*((n:ℝ)+1)).trans_le hb
-  rw [div_mul_eq_mul_div,le_div_iff₀ hn,←pow_succ']
-  exact h'
-
-theorem multiplicity_local (hT : 0<T) :
-    ∃ C : ℝ,0<C ∧ ∀ s,0<s → s≤T → s*mult s≤C := by
-  obtain ⟨δ,hδ,hu⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
-    ((multiplicity shiftBasis).eventually (gt_mem_nhds (by norm_num : (1:ℝ)/10<1)))
-  refine ⟨max 1 (T*mult δ),lt_max_of_lt_left zero_lt_one,?_⟩
-  intro s hs hsT
-  rcases lt_or_ge s δ with h|h
-  · exact (show s*mult s<1 from hu ⟨hs,h⟩).le.trans (le_max_left _ _)
-  exact (mul_le_mul hsT (mult_antitone hδ h) (mult_nonneg hs) hT.le).trans (le_max_right _ _)
-
-theorem gap_est {C : ℝ} (hc : 0<C) (h : ∀ s,0<s → s≤T → s*mult s≤C)
-    (ht : 0<t) (htu : t≤T) (n : ℕ) :
-    mult (gap n t)*m.K^n ≤ (C*(m.D/(m.D-m.K)))/t*m.D^n := by
-  have hn : 0<(n:ℝ)+1 := by positivity
-  have hg := gap_pos n ht
-  have hu : gap n t ≤ t := div_le_self ht.le (by simp)
-  have hb := (le_div_iff₀ hg).mpr ((mul_comm _ _).trans_le (h _ hg (hu.trans htu)))
-  apply (mul_le_mul_of_nonneg_right hb (pow_nonneg m.nn n)).trans
-  calc
-    _ = C/t*(((n:ℝ)+1)*m.K^n) := by unfold gap;field_simp
-    _ ≤ C/t*(m.D/(m.D-m.K)*m.D^n) :=
-      mul_le_mul_of_nonneg_left (enlarge m.nn m.margin n) (by positivity)
-    _ = _ := by ring
-
-def entry (A : NOp) (i : ModeIndex) := ⟪modes i,A (modes i)⟫_ℂ
-
-def tr (A : NOp) := ∑' i,entry A i
-
-theorem trace_est (hT : 0<T) :
-    ∃ B : ℝ,0<B ∧ ∀ t,0<t → t≤T → ∀ n,
-      dominates (ordered m.W n t) (B/t*m.D^n) := by
-  obtain ⟨C,hC,h⟩ := multiplicity_local hT
-  have hp := m.pos
-  have hd := sub_pos.mpr m.margin
-  refine ⟨C*(m.D/(m.D-m.K)),by positivity,?_⟩
-  intro t ht hT n
-  apply ((ordered_cost m.norm_le n t ht).mono (gap_est m hC h ht hT n)).diagonal
-  positivity
-
-theorem dominates.trace_le {A : NOp} {c : ℝ} (h : dominates A c) : ‖tr A‖ ≤ c :=
-  (norm_tsum_le_tsum_norm h.1).trans h.2
-
-theorem trace_zero (ht : 0<t) :
-    tr (normalModeHeat t)=(mult t : ℂ) := by
-  have h (i : ModeIndex) : entry (normalModeHeat t) i=(exp (-t*modeRate i):ℂ) := by
-    rw [entry,heat_on_mode ht,inner_smul_right,inner_self_eq_norm_sq_to_K,
-      modes.orthonormal.norm_eq_one]
-    simp
-  simp_rw [tr,h]
-  rw [←Complex.ofReal_tsum,(canonical_trace ht).tsum_eq]
-
-end UV.HorizontalField
-
-end
+import UV.MagneticRateBudget
 
 /-! The fibre evolution is integrated over the continuous horizontal plane
 and over every Landau level in the other plane. The free comparison uses
@@ -142,13 +37,14 @@ theorem fibre_sum (ht : 0<t) (hx : 0≤x) :
 
 theorem fibre_est (ht : 0<t) (hx : 0≤x) :
     ‖fibre m x t‖ ≤ exp (-(t*(m.M-m.D))*x) := by
-  have h := (fibre_sum m ht hx).summable.norm
   have hp := poisson_sum m.M t x m.D
+  have h := hp.summable.of_nonneg_of_le (fun n => norm_nonneg _) (fibre_major m ht hx)
   exact (norm_tsum_le_tsum_norm h).trans
     ((h.tsum_le_tsum (fibre_major m ht hx) hp.summable).trans_eq hp.tsum_eq)
 
 theorem fibre_integrable (B : Band b) (ht : 0<t) :
     Integrable (fun x => fibre m x t) B.μ := by
+  letI : SecondCountableTopologyEither ℝ NOp := ⟨Or.inl inferInstance⟩
   refine (B.finite _ (mul_pos ht (sub_pos.mpr m.decay))).mono' ?_
     (B.support.mono fun _ hx => fibre_est m ht hx)
   refine aestronglyMeasurable_of_tendsto_ae atTop
@@ -160,6 +56,7 @@ theorem fibre_integrable (B : Band b) (ht : 0<t) :
 
 theorem band_sum (B : Band b) (ht : 0<t) :
     HasSum (fun n => moment B m.M t n • ordered m.W n t) (bandHeat m B t) := by
+  letI : SecondCountableTopologyEither ℝ NOp := ⟨Or.inl inferInstance⟩
   have hh : HasSum
       (fun n => ∫ x,poisson m.M t n x • ordered m.W n t ∂B.μ)
       (∫ x,fibre m x t ∂B.μ) := by
@@ -213,7 +110,7 @@ set_option maxHeartbeats 1200000
 variable {t b : ℝ} (m : Medium)
 
 theorem moment_abs (ht : 0<t) (b : ℝ) :
-    Summable (fun n => |momentLoss b m.M t n|*m.D^n) := by
+    Summable (fun n => |momentLoss b m.M t n| * m.D^n) := by
   have hm := m.pos
   have h : |m.D|<m.M := (abs_of_pos hm).trans_lt m.decay
   have hs := (moment_sum (horizontal 0) ht h).summable.add
@@ -251,7 +148,7 @@ theorem trace_series {P : ℕ → NOp} {A : NOp} {B : ℕ → ℝ}
     exact norm_tsum_le_tsum_norm (hd.prod_symm.prod_factor i)
   have hh : Summable (Function.uncurry f) := hd.of_norm
   have ht : HasSum (fun n => tr (P n)) (∑' n,∑' i,f n i) := hh.prod.hasSum
-  rw [hh.tsum_comm] at ht
+  rw [←hh.tsum_comm] at ht
   simp_rw [he] at ht
   exact ht
 
@@ -260,7 +157,7 @@ theorem horizontal_trace (ht : 0<t) (b : ℝ) :
       HasSum (fun n => momentLoss b m.M t n • tr (ordered m.W n t)) (tr (lossOp m b t)) := by
   obtain ⟨B,_,hb⟩ := trace_est m ht
   let a := momentLoss b m.M t
-  have hd (n : ℕ) : dominates (a n • ordered m.W n t) (B/t*(|a n|*m.D^n)) := by
+  have hd (n : ℕ) : dominates (a n • ordered m.W n t) (B/t*(|a n| * m.D^n)) := by
     have ⟨h,hb'⟩ := hb t ht le_rfl n
     unfold dominates
     simp only [ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
@@ -358,7 +255,7 @@ theorem higher_integrable (k : ℕ) (hk : 2≤k) :
   obtain ⟨C,hc,h⟩ := trace_est m zero_lt_one
   have hp := m.center
   have hd := m.pos
-  apply (integrable_const (|analyticLoss.coeff k|*C*(m.M+m.D)^k) (μ:=unitTime)).mono'
+  apply (integrable_const (|analyticLoss.coeff k| * C*(m.M+m.D)^k) (μ:=unitTime)).mono'
     (trace_meas m k)
   filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioo (a:=(0:ℝ)) (b:=1))] with t ht
   have ht' := ht.1
@@ -374,7 +271,7 @@ def scaledTerm (m : Medium) (b t : ℝ) (k : ℕ) : ℂ :=
   t • (b^(k+2) • traceCoefficient m k t)
 
 def fieldMajor (m : Medium) (b C t : ℝ) (k : ℕ) :=
-  b^2*C*‖(|b|*(t*(m.M+m.D)))^k*analyticLoss.coeff k‖
+  b^2*C*‖(|b| * (t*(m.M+m.D)))^k*analyticLoss.coeff k‖
 
 theorem scaled_est (ht : 0<t)
     (h : ∀ n,dominates (ordered m.W n t) (B/t*m.D^n)) (b : ℝ) (k : ℕ) :
@@ -385,7 +282,7 @@ theorem scaled_est (ht : 0<t)
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (coefficient_bound m ht h k) (pow_nonneg (abs_nonneg b) _)) ht.le).trans_eq
   rw [fieldMajor,norm_mul,Real.norm_of_nonneg (by positivity :
-    0≤(|b|*(t*(m.M+m.D)))^k),Real.norm_eq_abs,mul_pow,mul_pow,pow_add,sq_abs]
+    0≤(|b| * (t*(m.M+m.D)))^k),Real.norm_eq_abs,mul_pow,mul_pow,pow_add,sq_abs]
   field_simp <;> ring
 
 theorem fieldMajor_mono (b : ℝ) (hB : 0<B) {s : ℝ} (hs : 0<s) (hst : s≤t) (k : ℕ) :
@@ -395,8 +292,8 @@ theorem fieldMajor_mono (b : ℝ) (hB : 0<B) {s : ℝ} (hs : 0<s) (hst : s≤t) 
   have ht := hs.trans_le hst
   unfold fieldMajor
   rw [norm_mul,norm_mul _ (analyticLoss.coeff k),
-    Real.norm_of_nonneg (by positivity : 0≤(|b|*(s*(m.M+m.D)))^k),
-    Real.norm_of_nonneg (by positivity : 0≤(|b|*(t*(m.M+m.D)))^k)]
+    Real.norm_of_nonneg (by positivity : 0≤(|b| * (s*(m.M+m.D)))^k),
+    Real.norm_of_nonneg (by positivity : 0≤(|b| * (t*(m.M+m.D)))^k)]
   gcongr
 
 theorem scaled_term_limit (b : ℝ) (k : ℕ) :
@@ -433,7 +330,7 @@ theorem full_short_time (b : ℝ) :
       (gt_mem_nhds (by simpa using analyticLoss.pos))
   obtain ⟨τ,hτ,hb⟩ := ((self_mem_nhdsWithin (a:=(0:ℝ)) (s:=Ioi 0)).and hδ).exists
   have hτ' : 0<τ := hτ
-  have hb' : | |b|*(τ*(m.M+m.D)) | < analyticLoss.radius := by
+  have hb' : |(|b| * (τ*(m.M+m.D)))| < analyticLoss.radius := by
     rw [abs_mul,abs_abs]
     rwa [abs_mul] at hb
   have hs := (analyticLoss.series _ hb').summable.norm.mul_left (b^2*C)
@@ -499,6 +396,331 @@ theorem prepared_coefficient (hs : Summable p) (hp : ∀ i,0≤p i) (hn : ∃ i,
     ¬IntegrableOn (fun t => scalarMagneticQuadratic * prepared p v (normalModeHeat t)/t)
       (Ioc 0 T) := by
   exact ⟨fun _ ht => read_quadratic m ht hs hv,normalMode_divergence hs hp hn hv hT⟩
+
+end UV.HorizontalField
+
+end
+
+/-! Remove the scalar damping exp(−t M x) on the horizontal spectral
+fibre x. The resulting Volterra equation has bounded perturbation x W.
+All products keep the order of the normal heat and the insertions. -/
+
+noncomputable section
+open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
+open scoped Topology ENNReal InnerProductSpace
+namespace UV.HorizontalField
+
+set_option maxHeartbeats 1200000
+
+
+variable {x t T : ℝ} (m : Medium) (v : ModeSpace)
+
+theorem contraction (u : ℝ) (v : ModeSpace) : ‖normalModeHeat u v‖≤‖v‖ :=
+  ((normalModeHeat u).le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _)
+    (normalModeHeat_contracts _))
+
+theorem joint_heat :
+    Continuous (fun p : ℝ × ModeSpace => normalModeHeat p.1 p.2) := by
+  apply continuous_iff_continuousAt.mpr
+  intro p
+  have hh : Tendsto (fun z : ℝ × ModeSpace => normalModeHeat z.1 p.2)
+      (𝓝 p) (𝓝 (normalModeHeat p.1 p.2)) :=
+    ((normalModeHeat_continuous p.2).comp continuous_fst).continuousAt
+  have hz : Tendsto (fun z : ℝ × ModeSpace => ‖z.2-p.2‖) (𝓝 p) (𝓝 0) := by
+    simpa using (show Continuous (fun z : ℝ × ModeSpace => ‖z.2-p.2‖) by fun_prop).tendsto p
+  have hd : Tendsto (fun z : ℝ × ModeSpace =>
+      normalModeHeat z.1 z.2 - normalModeHeat z.1 p.2) (𝓝 p) (𝓝 0) := by
+    refine squeeze_zero_norm' ?_ hz
+    exact .of_forall fun z => by rw [←map_sub];exact contraction _ _
+  simpa only [sub_add_cancel,zero_add] using hd.add hh
+
+def correction (m : Medium) (x : ℝ) (v : ModeSpace) (n : ℕ) (t : ℝ) :=
+  ((t*x)^n/(n.factorial:ℝ)) • ordered m.W n t v
+
+def evolved (m : Medium) (x : ℝ) (v : ModeSpace) (t : ℝ) :=
+  ∑' n,correction m x v n t
+
+def convolution (A : NOp) (z : ℝ → ModeSpace) (t s : ℝ) :=
+  normalModeHeat (t-s) (A (z s))
+
+theorem correction_zero (x : ℝ) (t : ℝ) :
+    correction m x v 0 t=normalModeHeat t v := by
+  simp [correction,ordered]
+
+theorem correction_start (x : ℝ) (n : ℕ) : correction m x v (n+1) 0=0 := by
+  simp [correction,zero_pow (Nat.succ_ne_zero _)]
+
+theorem correction_bound (hx : 0≤x) (n : ℕ) (ht : 0≤t) :
+    ‖correction m x v n t‖ ≤ (t*x*m.K)^n/(n.factorial:ℝ)*‖v‖ := by
+  have hK := m.nn
+  rcases ht.eq_or_lt with he|hp
+  · subst t
+    cases n with
+    | zero => simp [correction_zero,heat_zero]
+    | succ k => rw [correction_start,norm_zero];positivity
+  rw [correction,norm_smul,Real.norm_of_nonneg (by positivity :
+    0≤(t*x)^n/(n.factorial:ℝ)),mul_pow (t*x)]
+  have h := ((ordered m.W n t).le_opNorm v).trans (mul_le_mul_of_nonneg_right
+    ((ordered_bounds m.norm_le n).2 t hp) (norm_nonneg _))
+  exact (mul_le_mul_of_nonneg_left h (by positivity :
+    0≤(t*x)^n/(n.factorial:ℝ))).trans_eq (by ring)
+
+theorem correction_cont (hx : 0≤x) (n : ℕ) :
+    ContinuousOn (correction m x v n) (Ici 0) := by
+  cases n with
+  | zero =>
+    simp_rw [show correction m x v 0=(fun t => normalModeHeat t v) from
+      funext (correction_zero m v x)]
+    exact (normalModeHeat_continuous v).continuousOn
+  | succ n =>
+    intro t ht
+    rcases (show 0≤t from ht).eq_or_lt with h|hp
+    · subst t
+      rw [ContinuousWithinAt,correction_start]
+      have hc : Continuous (fun t => (t*x*m.K)^(n+1)/((n+1).factorial:ℝ)*‖v‖) := by
+        fun_prop
+      have hz := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s:=Ici 0))
+      simp only [zero_mul,zero_pow (Nat.succ_ne_zero _),zero_div] at hz
+      apply squeeze_zero_norm' _ hz
+      filter_upwards [self_mem_nhdsWithin] with s hs
+      exact correction_bound m v hx _ hs
+    have hc := (ordered_bounds m.norm_le (n+1)).1.continuousAt (Ioi_mem_nhds hp)
+    exact ((show ContinuousAt (fun s => (s*x)^(n+1)/((n+1).factorial:ℝ)) t by
+      fun_prop).smul (hc.clm_apply continuousAt_const)).continuousWithinAt
+
+theorem correction_majorant (hx : 0≤x) (n : ℕ) (ht : t ∈ Icc 0 T) :
+    ‖correction m x v n t‖ ≤ (T*x*m.K)^n/(n.factorial:ℝ)*‖v‖ := by
+  have hK := m.nn
+  have h0 := ht.1
+  apply (correction_bound m v hx n h0).trans
+  gcongr
+  exact ht.2
+
+theorem correction_sum (hx : 0≤x) (ht : 0≤t) :
+    HasSum (fun n => correction m x v n t) (evolved m x v t) :=
+  (Summable.of_norm_bounded ((Real.summable_pow_div_factorial (t*x*m.K)).mul_right ‖v‖)
+    (fun n => correction_bound m v hx n ht)).hasSum
+
+theorem evolved_cont (hx : 0≤x) (T : ℝ) :
+    ContinuousOn (evolved m x v) (Icc 0 T) :=
+  continuousOn_tsum (fun n => (correction_cont m v hx n).mono Icc_subset_Ici_self)
+    ((Real.summable_pow_div_factorial (T*x*m.K)).mul_right ‖v‖)
+    (fun n _ ht => correction_majorant m v hx n ht)
+
+theorem evolved_start (x : ℝ) : evolved m x v 0=v := by
+  have hh : HasSum (fun n => correction m x v n 0) (correction m x v 0 0) := by
+    simpa using (finite_row (k:=0) (f:=fun n => correction m x v n 0) (by
+      intro n hn
+      cases n with
+      | zero => exact False.elim ((lt_irrefl 0) hn)
+      | succ n => exact correction_start m v x n))
+  simpa [correction_zero,heat_zero] using hh.tsum_eq
+
+theorem fibre_evolved (hx : 0≤x) (ht : 0<t) :
+    fibre m x t v=exp (-(t*m.M)*x) • evolved m x v t := by
+  have h := (ContinuousLinearMap.apply ℂ ModeSpace v).hasSum (fibre_sum m ht hx)
+  apply h.unique
+  refine ((correction_sum m v hx ht.le).const_smul (exp (-(t*m.M)*x))).congr_fun ?_
+  intro n
+  simp only [ContinuousLinearMap.apply_apply,ContinuousLinearMap.smul_apply,poisson,
+    correction,mul_smul]
+
+end UV.HorizontalField
+
+end
+
+/-! The insertion series solves the actual vector-valued Duhamel equation
+on every finite interval. In particular it is determined by the normal
+heat generator and the given rate, independently of a path law. -/
+
+noncomputable section
+open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
+open scoped Topology ENNReal InnerProductSpace
+namespace UV.HorizontalField
+
+set_option maxHeartbeats 1200000
+
+
+variable (m : Medium) (v : ModeSpace) {x t T : ℝ}
+
+def kick (m : Medium) (x : ℝ) : NOp := x • m.W
+
+theorem convolution_cont {A : NOp} {z : ℝ → ModeSpace} {s : Set ℝ}
+    (hc : ContinuousOn z s) (t : ℝ) : ContinuousOn (convolution A z t) s :=
+  joint_heat.comp_continuousOn ((continuousOn_const.sub continuousOn_id').prodMk
+    (A.continuous.comp_continuousOn hc))
+
+theorem correction_succ (x : ℝ) (ht : 0<t) (n : ℕ) :
+    correction m x v (n+1) t = ∫ s in (0:ℝ)..t,
+      convolution (kick m x) (correction m x v n) t s := by
+  let F := convolution (kick m x) (correction m x v n) t
+  have he : t • (∫ u,F (t*u) ∂unitTime) = ∫ s in (0:ℝ)..t,F s := by
+    rw [unitTime,setIntegral_congr_set Ioo_ae_eq_Ioc,
+      ←intervalIntegral.integral_of_le zero_le_one,intervalIntegral.smul_integral_comp_mul_left,
+      mul_zero,mul_one]
+  rw [←he,correction,ordered,ContinuousLinearMap.integral_apply (insert_int m.W n ht),
+    ←integral_smul,←integral_smul]
+  apply integral_congr_ae
+  refine .of_forall fun u => ?_
+  simp only [F,convolution,kick,correction,insert,ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.mul_apply,(normalModeHeat _).map_smul_of_tower,m.W.map_smul_of_tower,←mul_smul]
+  congr 1
+  rw [density,Nat.factorial_succ,Nat.cast_mul,Nat.cast_add_one,pow_succ,mul_pow,mul_pow]
+  field_simp <;> ring
+
+theorem convolution_majorant (hx : 0≤x) (_ht : 0<t) (n : ℕ) {s : ℝ} (hs : s ∈ Ioc 0 t) :
+    ‖convolution (kick m x) (correction m x v n) t s‖ ≤
+      ‖kick m x‖ * ((t*x*m.K)^n/(n.factorial:ℝ)*‖v‖) :=
+  (contraction _ _).trans (((kick m x).le_opNorm _).trans
+    (mul_le_mul_of_nonneg_left (correction_majorant m v hx n ⟨hs.1.le,hs.2⟩) (norm_nonneg _)))
+
+theorem convolution_sum (hx : 0≤x) (ht : 0<t) :
+    HasSum (fun n => correction m x v (n+1) t)
+      (∫ s in (0:ℝ)..t,convolution (kick m x) (evolved m x v) t s) := by
+  simp_rw [correction_succ m v x ht,intervalIntegral.integral_of_le ht.le]
+  have hs := ((Real.summable_pow_div_factorial (t*x*m.K)).mul_right ‖v‖).mul_left ‖kick m x‖
+  apply hasSum_integral_of_dominated_convergence
+    (fun n _ => ‖kick m x‖*((t*x*m.K)^n/(n.factorial:ℝ)*‖v‖))
+  · intro n
+    exact (convolution_cont (A:=kick m x) ((correction_cont m v hx n).mono
+      (show Ioc (0:ℝ) t ⊆ Ici 0 from fun _ h => h.1.le)) t).aestronglyMeasurable
+        measurableSet_Ioc
+  · intro n
+    filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioc (a:=(0:ℝ)) (b:=t))]
+      with s hs'
+    exact convolution_majorant m v hx ht n hs'
+  · exact .of_forall fun _ => hs
+  · exact integrable_const _
+  filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioc (a:=(0:ℝ)) (b:=t))]
+    with s hs'
+  exact ((correction_sum m v hx hs'.1.le).mapL (kick m x)).mapL (normalModeHeat (t-s))
+
+structure Mild (A : NOp) (v : ModeSpace) (z : ℝ → ModeSpace) : Prop where
+  cont : ∀ T,ContinuousOn z (Icc 0 T)
+  value : ∀ t,0≤t → z t=normalModeHeat t v+∫ s in (0:ℝ)..t,convolution A z t s
+
+theorem evolved_mild (hx : 0≤x) : Mild (kick m x) v (evolved m x v) := by
+  refine ⟨evolved_cont m v hx,?_⟩
+  intro t ht
+  rcases ht.eq_or_lt with he|hp
+  · subst t
+    simp [evolved_start,heat_zero]
+  rw [evolved,(correction_sum m v hx ht).summable.tsum_eq_zero_add,correction_zero,
+    (convolution_sum m v hx hp).tsum_eq]
+
+end UV.HorizontalField
+
+end
+
+/-! Uniqueness of the bounded-perturbation evolution and its composition
+law. The iteration works on an arbitrary finite interval and makes
+no smallness assumption on the horizontal spectral variable. -/
+
+noncomputable section
+open Real Set Filter MeasureTheory UV.ContinueNormalHolonomy UV.QuarticTrace
+open scoped Topology ENNReal InnerProductSpace
+namespace UV.HorizontalField
+
+set_option maxHeartbeats 1200000
+
+
+variable {A : NOp} {v : ModeSpace} {z w : ℝ → ModeSpace} {t r T : ℝ}
+
+theorem Mild.int (h : Mild A v z) (ht : 0≤t) (r : ℝ) :
+    IntervalIntegrable (convolution A z r) volume 0 t :=
+  (convolution_cont (h.cont t) r).intervalIntegrable_of_Icc ht
+
+theorem Mild.iterate (h : Mild A v z) (g : Mild A v w) {B : ℝ}
+    (hb : ∀ t∈Icc 0 T,‖z t-w t‖≤B) (n : ℕ) :
+    ∀ t∈Icc 0 T,‖z t-w t‖≤B*((‖A‖*t)^n/(n.factorial:ℝ)) := by
+  induction n with
+  | zero => simpa using hb
+  | succ n ih =>
+    intro t ht
+    let C := B*‖A‖^(n+1)/(n.factorial:ℝ)
+    have hn (s : ℝ) (hs : s ∈ Ioc 0 t) :
+        ‖convolution A z t s-convolution A w t s‖ ≤ C*s^n := by
+      rw [convolution,convolution,←map_sub,←map_sub]
+      refine (contraction _ _).trans (((A.le_opNorm _).trans
+        (mul_le_mul_of_nonneg_left (ih s ⟨hs.1.le,hs.2.trans ht.2⟩) (norm_nonneg _))).trans_eq ?_)
+      dsimp only [C]
+      rw [mul_pow,pow_succ]
+      ring
+    rw [h.value t ht.1,g.value t ht.1,add_sub_add_left_eq_sub,
+      ←intervalIntegral.integral_sub (h.int ht.1 t) (g.int ht.1 t)]
+    apply (intervalIntegral.norm_integral_le_of_norm_le ht.1 (.of_forall hn)
+      ((show Continuous (fun s : ℝ => C*s^n) by fun_prop).intervalIntegrable _ _)).trans_eq
+    rw [intervalIntegral.integral_const_mul,integral_pow,zero_pow (Nat.succ_ne_zero _),sub_zero,
+      Nat.factorial_succ,Nat.cast_mul,Nat.cast_add_one,mul_pow]
+    dsimp [C]
+    field_simp
+
+theorem Mild.unique (h : Mild A v z) (g : Mild A v w) (ht : 0≤t) : z t=w t := by
+  obtain ⟨B,hB⟩ := isCompact_Icc.bddAbove_image
+    (f:=fun s => ‖z s-w s‖) ((h.cont t).sub (g.cont t)).norm
+  have hb (s : ℝ) (hs : s∈Icc 0 t) : ‖z s-w s‖≤B :=
+    hB (mem_image_of_mem _ hs)
+  apply sub_eq_zero.mp
+  apply norm_le_zero_iff.mp
+  have hl := (Real.summable_pow_div_factorial (‖A‖*t)).tendsto_atTop_zero.const_mul B
+  rw [mul_zero] at hl
+  exact ge_of_tendsto' hl fun n => h.iterate g hb n t ⟨ht,le_rfl⟩
+
+theorem Mild.restart (h : Mild A v z) (hr : 0≤r) :
+    Mild A (z r) (fun t => z (t+r)) := by
+  constructor
+  · intro T
+    exact (h.cont (T+r)).comp (by fun_prop : ContinuousOn (fun t => t+r) (Icc 0 T))
+      (fun _ ht => ⟨add_nonneg ht.1 hr,by linarith [ht.2]⟩)
+  intro t ht
+  have hj : IntervalIntegrable (convolution A z (t+r)) volume r (t+r) :=
+    ((convolution_cont (A:=A) (h.cont (t+r)) (t+r)).mono
+      (Icc_subset_Icc hr le_rfl)).intervalIntegrable_of_Icc (le_add_of_nonneg_left ht)
+  have h1 : (∫ s in (0:ℝ)..r,convolution A z (t+r) s) =
+      normalModeHeat t (∫ s in (0:ℝ)..r,convolution A z r s) := by
+    rw [←(normalModeHeat t).intervalIntegral_comp_comm (h.int hr r)]
+    apply intervalIntegral.integral_congr
+    intro s hs
+    rw [uIcc_of_le hr] at hs
+    simp only [convolution,add_sub_assoc,heat_add ht (sub_nonneg.mpr hs.2),
+      ContinuousLinearMap.mul_apply]
+  have h2 : (∫ s in (0:ℝ)..t,convolution A (fun u => z (u+r)) t s) =
+      ∫ s in r..(t+r),convolution A z (t+r) s := by
+    have he := intervalIntegral.integral_comp_add_right (a:=0) (b:=t)
+      (convolution A z (t+r)) r
+    rw [zero_add] at he
+    rw [←he]
+    apply intervalIntegral.integral_congr
+    intro s _
+    simp only [convolution,add_sub_add_right_eq_sub]
+  rw [h.value _ (add_nonneg ht hr),←intervalIntegral.integral_add_adjacent_intervals
+    (h.int hr (t+r)) hj,h1,h2,h.value r hr,map_add,heat_add ht hr,
+    ContinuousLinearMap.mul_apply,add_assoc]
+
+theorem evolved_add (m : Medium) {x : ℝ} (hx : 0≤x) (v : ModeSpace)
+    (ht : 0≤t) (hr : 0≤r) :
+    evolved m x v (t+r)=evolved m x (evolved m x v r) t :=
+  ((evolved_mild m v hx).restart hr).unique (evolved_mild m _ hx) ht
+
+theorem fibre_zero (m : Medium) (x : ℝ) : fibre m x 0=1 := by
+  have h : HasSum (fun n => poisson m.M 0 n x • ordered m.W n 0)
+      (poisson m.M 0 0 x • ordered m.W 0 0) := by
+    simpa using (finite_row (k:=0) (f:=fun n => poisson m.M 0 n x • ordered m.W n 0)
+      fun n hn => by simp [poisson,zero_pow hn.ne'])
+  simpa [poisson,ordered,heat_zero] using h.tsum_eq
+
+theorem fibre_add (m : Medium) {x : ℝ} (hx : 0≤x) (ht : 0≤t) (hr : 0≤r) :
+    fibre m x (t+r)=fibre m x t*fibre m x r := by
+  rcases ht.eq_or_lt with h|ht
+  · subst t;simp [fibre_zero]
+  rcases hr.eq_or_lt with h|hr
+  · subst r;simp [fibre_zero]
+  apply ContinuousLinearMap.ext
+  intro y
+  rw [ContinuousLinearMap.mul_apply,fibre_evolved m y hx hr,
+    (fibre m x t).map_smul_of_tower,fibre_evolved m _ hx ht,fibre_evolved m _ hx (add_pos ht hr),
+    evolved_add m hx _ ht.le hr.le,←mul_smul,←exp_add]
+  rw [show -((t+r)*m.M)*x= -(r*m.M)*x+ -(t*m.M)*x by ring]
 
 end UV.HorizontalField
 
