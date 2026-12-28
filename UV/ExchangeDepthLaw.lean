@@ -37,7 +37,10 @@ def light : Prop := ∀ j,Integrable (marksAt P j) P.μ
 theorem mark_meas (j : ℕ) : Measurable (marksAt P j) := P.mw.mul (P.ml.pow_const j)
 theorem mark_nn {j : ℕ} (hj : Even j) (q : Ω) : 0≤marksAt P j q :=
   mul_nonneg (P.pw q) (hj.pow_nonneg _)
-theorem full_light (h : full P) : light P := fun j => by simpa [bare] using h 0 j
+theorem full_light (h : full P) : light P := fun j => by
+  have i := h 0 j
+  unfold bare at i
+  simpa using i
 
 def realJet (j : ℕ) := lap P.μ (marksAt P j) P.y
 def mass (n j : ℕ) := ∫ q,bare P n j q ∂P.μ

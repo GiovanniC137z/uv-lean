@@ -20,7 +20,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {w c : Ω→ℝ}
 theorem capped_int (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
     {h : ℝ} (ph : 0<h) (n : ℕ) :
     Integrable (fun q => w q * cap h (c q)^n) μ := by
-  simpa [tested] using tested_int iw mc pc ph (le_refl 0) n
+  have i := tested_int iw mc pc ph (le_refl 0) n
+  unfold tested at i
+  simpa using i
 
 theorem fd_finite (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
     (n : ℕ) (i : Integrable (fun q=>w q*c q^n) μ) :
@@ -65,8 +67,7 @@ theorem fd_infinite (iw : Integrable w μ) (pw : ∀ q,0≤w q)
   change 0<h k at hk
   change _ = ENNReal.ofReal (fd (h k) (lap μ w c) n 0)
   rw [fd_zero iw mc pc hk,ofReal_integral_eq_lintegral_ofReal (capped_int iw mc pc hk n)]
-  · rfl
-  · exact ae_of_all _ fun q=>mul_nonneg (pw q) (pow_nonneg (cap_bounds hk (pc q)).1 _)
+  exact ae_of_all _ fun q=>mul_nonneg (pw q) (pow_nonneg (cap_bounds hk (pc q)).1 _)
 
 theorem fd_sub (h : ℝ) (F G : ℝ → ℝ) (n : ℕ) (x : ℝ) :
     fd h (fun a => F a - G a) n x=fd h F n x-fd h G n x := by

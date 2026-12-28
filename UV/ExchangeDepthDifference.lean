@@ -54,7 +54,9 @@ theorem tested_int (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c 
   · have me : Measurable (fun q => exp (-(x*c q))*cap h (c q)^n) := by
       unfold cap
       fun_prop
-    simpa only [tested,mul_assoc] using iw.aestronglyMeasurable.mul me.aestronglyMeasurable
+    unfold tested
+    simp only [mul_assoc]
+    exact iw.aestronglyMeasurable.mul me.aestronglyMeasurable
   apply ae_of_all
   intro q
   have a := cap_bounds ph (pc q)
@@ -71,12 +73,13 @@ theorem fd_lap (iw : Integrable w μ) (mc : Measurable c) (pc : ∀ q,0≤c q)
   induction n generalizing x with
   | zero => simp [fd,lap,tested]
   | succ n ih =>
-    rw [fd,ih px,ih (add_nonneg px ph.le),←integral_sub (tested_int iw mc pc ph px n)
+    simp only [fd]
+    rw [ih px,ih (add_nonneg px ph.le),←integral_sub (tested_int iw mc pc ph px n)
       (tested_int iw mc pc ph (add_nonneg px ph.le) n),←integral_div]
     apply integral_congr_ae
     apply ae_of_all
     intro q
-    unfold tested cap
+    simp only [Pi.sub_apply,tested,cap]
     rw [add_mul,neg_add,Real.exp_add,pow_succ]
     ring
 
