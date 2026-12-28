@@ -21,7 +21,7 @@ variable (a m s : ℝ) {n : ℕ} (v w : Fin n → SpinSpace periodBasis)
 
 def finitePacket (ω : Sample) := packet m a (carriers maxwellFrame q)
   (axisOf S) (waveOf S) (attenuated S a s ω)
-  (rows maxwellFrame q v) (columns maxwellFrame q w) l
+  (spinBorderRows maxwellFrame q v) (columns maxwellFrame q w) l
 
 theorem packet_form :
     Expansion (coordinate S) (fun ω => finitePacket a m s v w l q S ω * boundaryRead φ S ω ^ k) := by
@@ -31,7 +31,7 @@ theorem packet_form :
       (fun X hx => ?_)
     simp only [attenuated,c,sample,if_pos hx]
   exact expansion_mul (expand_packet (a:=attenuated S a s) h a (axisOf S) (waveOf S)
-    (carriers maxwellFrame q) m (rows maxwellFrame q v) (columns maxwellFrame q w) l)
+    (carriers maxwellFrame q) m (spinBorderRows maxwellFrame q v) (columns maxwellFrame q w) l)
     (expansion_pow (boundary_expansion φ S) k)
 
 def graphWindow : Windows := fun Q R =>
