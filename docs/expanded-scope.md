@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 179 proved named results, 9 partial results, 9 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 180 proved named results, 9 partial results, 8 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -1025,6 +1025,30 @@ $$
 Consequently the sum with a factor $1/a!$ for $a$ unmarked cycles is finite even with absolute values inside every duration integral. For a marked [graph](../UV/OpticalEndpointOrderedSample.lean) each photon has its own momentum variables and both ends must occur exactly once. Each unmarked stretch includes its entire length sum. The [joint estimate](../UV/OpticalEndpointOrderedExponential.lean) integrates this product against the same radial law. [Vacuum division and connected subtractions](../UV/OpticalEndpointOrderedConnected.lean) take place after the average with the [same zero-charge reference](../UV/OpticalEndpointOrderedVacuum.lean).
 
 This proof works directly with the ordered onsite transfer and its ordinary relative determinant. The separately listed assertions about self-adjointness and the spectrum of the interacting Hamiltonian require their own proofs. The finite-order statement gives no convergence radius for the electric series.
+
+### Neutral endpoints at positive time
+
+The [neutral scalar proposition](../paper/current/UV.tex#L20867-L20987) uses $\tau(r)=\kappa r^\alpha$ and $a(r)=a_*r^\gamma$ on the same path, with $0<\alpha<4/3$, $0<\gamma\le\alpha/2$, $2|g|<m$, and positive reference constants. The [specialization](../UV/OpticalEndpointInteriorConventions.lean) sets the derivative count to zero. Thus $3\alpha/2<2$ pays the spatial trace and $\sqrt{\tau}/a$ stays bounded all the way down to the tip. The angular index is exactly zero.
+
+**Why the denominator is positive.** Nonnegativity of a transition kernel would still permit two disjoint endpoint supports to have zero pairing. Lean proves [strict positivity](../UV/OpticalEndpointInteriorPositive.lean) for every $t>0$ and every $0<r,s<1$. A ground-normalized row has mass one. Symmetry and composition through an open neighborhood give a positive diagonal. The points reachable in some positive time and their complement are both relatively open, so [connectedness](../UV/OpticalEndpointInteriorReach.lean) gives reachability. A zero at $T$ would persist back to every shorter positive time by composition with the positive diagonal.
+
+To extend such a zero forward, put $X=P_{T/(4n)}$ for the Friedrichs heat and take the two [end columns](../UV/OpticalEndpointInteriorColumn.lean) at $T/8$. Then $\langle u,X^k v\rangle=0$ through $k=3n$. By spectral calculus $\|2X-I\|\le1$. In the binomial expansion of $(I+(2X-I))^{4n}$ only terms above $3n$ survive. Bounding their sum by $2^{-3n}3^{4n}$ and dividing by $2^{4n}$ gives
+
+$$
+|\langle u,P_T v\rangle| \le (81/128)^n\,\|u\|\,\|v\|.
+$$
+
+The [estimate](../UV/OpticalEndpointInteriorBinomial.lean) holds for every positive $n$. Passing to the limit gives a zero at $5T/4$. Iterating contradicts reachability. No positive lower bound uniform up to the two boundaries is used.
+
+**Which preparation?** The [map](../UV/OpticalEndpointInteriorQuartic.lean) $v\mapsto r^2v$ preserves the entire $L^2(r^4\,dr)$ norm in $L^2(dr)$. With normalized radial profile $\psi$ and ground energy $E_0$, the physical weight on the stationary path is
+
+$$
+e^{-E_0 T}\,\overline{v(X_0)/\psi(X_0)}\,w(X_T)/\psi(X_T).
+$$
+
+Lean [identifies the factors](../UV/OpticalEndpointInteriorPhysicalEnds.lean) almost everywhere. For nonnegative, nonzero $v,w$ this gives a finite measure of [strictly positive mass](../UV/OpticalEndpointInteriorSupport.lean), even for disjoint supports. Integrating the positive real-charge determinant gives the physical bare denominator. For complex tests the [absolute bound](../UV/OpticalEndpointInteriorUniform.lean) for each fully expanded graph is $D\|v\|\|w\|$. Cancellation can make a complex pairing zero, so normalization then uses a separate nonzero vacuum.
+
+The [ordered result](../UV/OpticalEndpointInteriorConclusion.lean) includes the unmarked cycle sum, both photon components and the common radial integral. For open strings [Parseval](../UV/OpticalEndpointInteriorPackets.lean) allows a pair of spatial $L^2$ tests with independent momentum translations, including smooth tests. The [temporal telescoping identity](../UV/OpticalEndpointOrderedPrimitive.lean) leaves the two canonical charges with opposite signs. All estimates are at fixed electric order.
 
 ### Ward contractions and directed continuation
 
