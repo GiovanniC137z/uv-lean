@@ -33,8 +33,8 @@ include hK
 theorem middle_bound {A G : Mat I} (hh : Firm (1+A)) (hg : (1+A)*G=1)
     (hi : G*(1+A)=1) (h : ∀ i j, ‖A i j‖≤B*shell M 1 i j) (i j : I) :
     ‖(G-1) i j‖≤reserve B K * (M.r i*M.r j) := by
-  have hi' := row_square M hr hB (h i)
-  have hj' := row_square M hr hB (i:=j) (v:=fun u => A u j) (fun u =>
+  have hi' := row_square M hr (h i)
+  have hj' := row_square M hr (i:=j) (v:=fun u => A u j) (fun u =>
     (h u j).trans_eq (by rw [shell_symm M 1 j u]))
   have ha : ‖(A*(G*A)) i j‖ ≤ 2*B^2*K*(M.r i*M.r j) := by
     apply le_of_sq_le_sq _ (mul_nonneg (by positivity) (mul_nonneg (M.r0 i) (M.r0 j)))
@@ -69,10 +69,10 @@ theorem inverse_bound {A : Mat I} (ha : ∀ i j, ‖A i j‖≤B*shell M 3 i j)
     exact (mul_le_of_le_one_left (norm_nonneg _) ht.2).trans (conjugate_row M hs hu hB ha j k l)
   have hh : ‖twist p (inverseAt A t-1) i j‖ ≤ reserve B K * (M.r i*M.r j) := by
     rw [twist_sub,twist_one,twist_inverse p h t hf]
-    exact middle_bound M hK hr hB hf hg hi hb i j
+    exact middle_bound M hK hr hf hg hi hb i j
   rw [twist_norm] at hh
   simp only [p,weight,Complex.ofReal_re,M.diag,mul_zero,sub_zero] at hh
-  rw [shell_eq,decay,neg_mul,Real.exp_neg,←mul_assoc,mul_inv_eq_div,le_div_iff₀ (Real.exp_pos _),mul_comm]
+  rw [shell_eq,decay,neg_mul,Real.exp_neg,←mul_assoc,←div_eq_mul_inv,le_div_iff₀ (Real.exp_pos _),mul_comm]
   exact hh
 
 end UV.SlabPhoton.FiniteHop

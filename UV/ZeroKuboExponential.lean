@@ -41,7 +41,7 @@ theorem exp_penny {d s : ℝ} (hd : 0≤d) (hs : 0≤s) (hu : s≤1) :
   rw [mul_assoc,←Real.exp_add,show -1*d= -d by ring]
   calc
     _ ≤ s*Real.exp d*Real.exp (s*d+ -3*d) :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (Real.le_exp d) hs)
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (show d≤Real.exp d by linarith [Real.add_one_le_exp d]) hs)
         (Real.exp_pos _).le
     _ ≤ _ := by
       rw [mul_assoc,←Real.exp_add]
