@@ -50,7 +50,7 @@ theorem rooted_estimate (hS : 2≤S.card) :
         ((Real.sqrt t)^S.card*∏ i∈S,lengthAt x i)=
         heatScale m t S.card * ∏ i∈S,lengthAt x i := by
       rw [heatScale,pow_sub₀ _ ht.ne' hS,←mul_assoc,div_mul_eq_mul_div,
-        mul_assoc _ ((Real.sqrt t)^S.card),←mul_pow,Real.mul_self_sqrt ht.le,mul_div_assoc]
+        mul_assoc _ ((Real.sqrt t)^S.card),←mul_pow,Real.mul_self_sqrt ht.le,mul_div_assoc,div_eq_mul_inv]
     rw [unweightedRow,(h x t).2,smul_smul,he,←real_spin,smul_smul,integral_smul,
       scaledMarks,Complex.ofReal_mul]
     simp only [weightedMark,Finset.prod_mul_distrib,Complex.ofReal_prod]
