@@ -6,6 +6,7 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import UV.CliffordWard
 import Mathlib.Analysis.CStarAlgebra.Matrix
+import UV.ContinueNormalPhotonEnvelope
 
 /-! Resolvent formula on the Euclidean spectral strip. The two
 horizontal lines concern the dimensionless Dirac eigenvalue only.
@@ -341,8 +342,17 @@ theorem gap_kernel (z : Line) (p : Momentum) : gap z p*kernel z p=1 := by
     abel
   rw [h,inv_smul_smul₀ (denom_ne z p)]
 
-theorem kernel_gap (z : Line) (p : Momentum) : kernel z p*gap z p=1 :=
-  mul_eq_one_comm.mp (gap_kernel z p)
+theorem kernel_gap (z : Line) (p : Momentum) : kernel z p*gap z p=1 := by
+  rw [kernel,smul_mul_assoc]
+  have h : numerator z p*gap z p=denom z p • (1 : Spin) := by
+    rw [gap,numerator,add_mul,mul_sub,mul_sub,diracSlash_sq]
+    simp only [smul_mul_assoc,mul_smul_comm,one_mul,mul_one,smul_smul]
+    have he : denom z p=param z*param z-↑(‖p‖^2:ℝ) := by
+      rw [denom,Complex.ofReal_neg,Complex.ofReal_pow]
+      ring
+    rw [he,sub_smul]
+    abel
+  rw [h,inv_smul_smul₀ (denom_ne z p)]
 
 theorem kernel_shift (z : Line) (p q : Momentum) :
     kernel z (p+q)-kernel z p=kernel z (p+q)*diracSlash q*kernel z p := by
@@ -353,15 +363,15 @@ theorem kernel_shift (z : Line) (p q : Momentum) :
 
 theorem kernel_cont (s : Bool) : Continuous (fun a : ℝ × Momentum => kernel (a.1,s) a.2) := by
   have hd : Continuous (fun a : ℝ × Momentum => denom (a.1,s) a.2) := by
-    unfold denom param rim point
+    simp only [denom,param,rim,point]
     fun_prop
   have hn : Continuous (fun a : ℝ × Momentum => numerator (a.1,s) a.2) := by
-    unfold numerator param rim point
+    simp only [numerator,param,rim,point]
     exact Continuous.add (by fun_prop) (slash_cont.comp continuous_snd)
   exact (hd.inv₀ (fun _ => denom_ne _ _)).smul hn
 
 theorem kernel_at (z : Line) : Continuous (kernel z) :=
-  (kernel_cont z.2).comp (continuous_const.prodMk continuous_id)
+  (kernel_cont z.2).comp (show Continuous (fun k : Momentum => (z.1,k)) by fun_prop)
 
 end UV.PairPlane.Diagonal
 
@@ -463,6 +473,7 @@ inductive Word (X : Type) [TopologicalSpace X] : ℕ → Symbol X → Prop where
       Word X 0 (fun x k => kernel (z x,s) (k+p x))
   | anchor {p : X → Momentum} (hp : Continuous p) :
       Word X 1 (fun x k => kernel fixed (k+p x))
+  | neg {n F} (hf : Word X n F) : Word X n (fun x k => -F x k)
   | add {n F G} (hf : Word X n F) (hg : Word X n G) :
       Word X n (fun x k => F x k + G x k)
   | mul {n m F G} (hf : Word X n F) (hg : Word X m G) :
@@ -474,11 +485,13 @@ theorem smooth (h : Word X n F) : Continuous (Function.uncurry F) := by
   induction h with
   | vanish | id => exact continuous_const
   | spin hu _ => exact (slash_cont.comp hu).comp continuous_fst
-  | pole s hz hp =>
-    exact (kernel_cont s).comp ((hz.comp continuous_fst).prodMk
-      (continuous_snd.add (hp.comp continuous_fst)))
-  | anchor hp =>
-    exact (kernel_at _).comp (continuous_snd.add (hp.comp continuous_fst))
+  | @pole z s hz p hp =>
+    exact (kernel_cont s).comp (show Continuous
+      (fun a : X × Momentum => (z a.1,a.2+p a.1)) by fun_prop)
+  | @anchor p hp =>
+    exact (kernel_at fixed).comp (show Continuous
+      (fun a : X × Momentum => a.2+p a.1) by fun_prop)
+  | neg _ i => exact i.neg
   | add _ _ i j => exact i.add j
   | mul _ _ i j => exact i.mul j
 
@@ -488,8 +501,9 @@ theorem shift {q : X → Momentum} (hq : Continuous q) (h : Word X n F) :
   | vanish => exact .vanish _
   | id => exact .id
   | spin hu hb => exact .spin hu hb
-  | pole s hz hp => simpa only [drag,add_assoc] using Word.pole s hz (hq.add hp)
-  | anchor hp => simpa only [drag,add_assoc] using Word.anchor (hq.add hp)
+  | pole s hz hp => unfold drag;simpa only [add_assoc] using Word.pole s hz (hq.add hp)
+  | anchor hp => unfold drag;simpa only [add_assoc] using Word.anchor (hq.add hp)
+  | neg _ i => exact i.neg
   | add _ _ i j => exact i.add j
   | mul _ _ i j => exact i.mul j
 
@@ -535,16 +549,24 @@ theorem take_mark {r : X → ℝ} {v : X → Momentum}
   | @pole z s hz p hp =>
     refine ⟨_, ((Word.pole s hz (hq.add hp)).mul hs).mul (Word.pole s hz hp),?_⟩
     intro x k
+    dsimp only
     rw [show k+r x • v x+p x=k+p x+r x • v x by abel,kernel_shift,diracSlash_real_smul,
       mul_smul_comm,smul_mul_assoc,Complex.ofReal_smul]
-    simp only [q,Pi.add_apply,add_comm (p x) _,add_assoc]
+    rw [add_assoc,add_comm (p x)]
   | @anchor p hp =>
     refine ⟨_, ((Word.pole (z:=fun _ : X => 0) true continuous_const
       (hq.add hp)).mul hs).mul (Word.anchor hp),?_⟩
     intro x k
+    dsimp only
     rw [show k+r x • v x+p x=k+p x+r x • v x by abel,kernel_shift,diracSlash_real_smul,
       mul_smul_comm,smul_mul_assoc,Complex.ofReal_smul]
-    simp only [fixed,q,Pi.add_apply,add_comm (p x) _,add_assoc]
+    rw [add_assoc,add_comm (p x)]
+  | neg _ i =>
+    obtain ⟨A,hA,eA⟩ := i
+    refine ⟨_,hA.neg,?_⟩
+    intro x k
+    rw [smul_neg,← eA]
+    abel
   | add _ _ i j =>
     obtain ⟨A,hA,eA⟩ := i
     obtain ⟨B,hB,eB⟩ := j
@@ -558,6 +580,450 @@ theorem take_mark {r : X → ℝ} {v : X → Momentum}
     intro x k
     rw [smul_add,← mul_smul_comm,← smul_mul_assoc,← eD,← eC]
     simp only [drag,q,mul_sub,sub_mul]
+    abel
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Each word is bounded by one of finitely many translates. The
+choice of center can depend on all momenta. In particular it is
+unnecessary to assume bounded internal photon transfers. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+open ContinuousMap
+variable {X : Type} [TopologicalSpace X] {n m : ℕ} {F G : Symbol X}
+
+def BoundedWord (n : ℕ) (F : Symbol X) : Prop :=
+  ∃ B : ℝ, 0≤B ∧ ∃ S : Finset C(X,Momentum), ∀ x k, ∃ p∈S,
+    ‖F x k‖≤ B*normalPhotonWeight n (k+p x)
+
+theorem weight_mono {u v : Momentum} (h : ‖u‖ ≤ ‖v‖) (n : ℕ) :
+    normalPhotonWeight n v ≤ normalPhotonWeight n u := by
+  unfold normalPhotonWeight
+  gcongr
+
+theorem bound_one {B : ℝ} (hb : 0 ≤ B) (p : C(X,Momentum))
+    (hf : ∀ x k,‖F x k‖≤B*normalPhotonWeight n (k+p x)) : BoundedWord n F :=
+  ⟨B,hb,{p},fun x k => ⟨p,Finset.mem_singleton_self _,hf x k⟩⟩
+
+theorem fixed_decay (k : Momentum) :
+    ‖kernel fixed k‖≤4*normalPhotonWeight 1 k := by
+  apply (fixed_bound k).trans
+  unfold ray normalPhotonWeight
+  rw [pow_one,← div_eq_mul_inv,← div_eq_mul_inv]
+  have h : 1+‖k‖≤2*Real.sqrt (1+‖k‖^2) := by
+    apply le_of_sq_le_sq _ (by positivity)
+    rw [mul_pow,Real.sq_sqrt (by positivity)]
+    nlinarith [sq_nonneg (1-‖k‖)]
+  rw [div_le_div_iff₀ (by positivity) (by positivity)]
+  linarith
+
+theorem bound_add (hf : BoundedWord n F) (hg : BoundedWord n G) :
+    BoundedWord n (fun x k => F x k+G x k) := by
+  classical
+  obtain ⟨A,ha,S,hs⟩ := hf
+  obtain ⟨B,hb,T,ht⟩ := hg
+  refine ⟨A+B,add_nonneg ha hb,S∪T,fun x k => ?_⟩
+  obtain ⟨p,hp,h⟩ := hs x k
+  obtain ⟨q,hq,g⟩ := ht x k
+  rcases le_total ‖k+p x‖ ‖k+q x‖ with d|d
+  · refine ⟨p,Finset.mem_union_left _ hp,?_⟩
+    rw [add_mul]
+    exact (norm_add_le _ _).trans (add_le_add h (g.trans
+      (mul_le_mul_of_nonneg_left (weight_mono d n) hb)))
+  · refine ⟨q,Finset.mem_union_right _ hq,?_⟩
+    rw [add_mul]
+    exact (norm_add_le _ _).trans (add_le_add (h.trans
+      (mul_le_mul_of_nonneg_left (weight_mono d n) ha)) g)
+
+theorem weight_mul (u : Momentum) (a b : ℕ) :
+    normalPhotonWeight (a+b) u=normalPhotonWeight a u*normalPhotonWeight b u := by
+  simp only [normalPhotonWeight,pow_add,mul_inv]
+
+theorem bound_mul (hf : BoundedWord n F) (hg : BoundedWord m G) :
+    BoundedWord (n+m) (fun x k => F x k*G x k) := by
+  classical
+  obtain ⟨A,ha,S,hs⟩ := hf
+  obtain ⟨B,hb,T,ht⟩ := hg
+  refine ⟨A*B,mul_nonneg ha hb,S∪T,fun x k => ?_⟩
+  obtain ⟨p,hp,h⟩ := hs x k
+  obtain ⟨q,hq,g⟩ := ht x k
+  rcases le_total ‖k+p x‖ ‖k+q x‖ with d|d
+  · refine ⟨p,Finset.mem_union_left _ hp,?_⟩
+    rw [weight_mul,mul_mul_mul_comm]
+    exact (norm_mul_le _ _).trans (mul_le_mul h
+      (g.trans (mul_le_mul_of_nonneg_left (weight_mono d m) hb))
+      (norm_nonneg _) ((norm_nonneg _).trans h))
+  · refine ⟨q,Finset.mem_union_right _ hq,?_⟩
+    rw [weight_mul,mul_mul_mul_comm]
+    have h' := h.trans (mul_le_mul_of_nonneg_left (weight_mono d n) ha)
+    exact (norm_mul_le _ _).trans (mul_le_mul h' g (norm_nonneg _) ((norm_nonneg _).trans h'))
+
+theorem word_bound (h : Word X n F) : BoundedWord n F := by
+  induction h with
+  | vanish => exact bound_one (B:=0) le_rfl 0 (by simp)
+  | id => exact bound_one (B:=1) zero_le_one 0 (by simp [normalPhotonWeight])
+  | spin _ hu =>
+    exact bound_one (B:=1) zero_le_one 0 (by
+      intro x k
+      simpa [normalPhotonWeight,slash_norm] using hu x)
+  | @pole z s hz p hp =>
+    exact bound_one (B:=2) (by norm_num) ⟨_,hp⟩ (by
+      intro x k
+      simpa [normalPhotonWeight] using kernel_two (z x,s) (k+p x)
+      )
+  | anchor hp => exact bound_one (B:=4) (by norm_num) ⟨_,hp⟩ fun _ _ => fixed_decay _
+  | neg _ i =>
+    obtain ⟨A,ha,S,hs⟩ := i
+    exact ⟨A,ha,S,by simpa only [norm_neg] using hs⟩
+  | add _ _ i j => exact bound_add i j
+  | mul _ _ i j => exact bound_mul i j
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The charged loop integral is absolutely convergent with a uniform
+bound on its full norm integral. A local envelope gives actual
+continuity through exceptional momenta, with directions retained. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {X : Type} [TopologicalSpace X] {F : Symbol X}
+
+def tail (k : Momentum) := normalPhotonWeight 5 k
+
+theorem tail_int : Integrable tail :=
+  normal_photon_weight_integrable volume (by rw [finrank_euclideanSpace_fin];decide)
+theorem tail_pos (k : Momentum) : 0≤tail k := by
+  unfold tail normalPhotonWeight
+  positivity
+
+theorem joint_cont (h : Word X 5 F) (x : X) : Continuous (F x) :=
+  (smooth h).comp (show Continuous (fun k : Momentum => (x,k)) by fun_prop)
+
+theorem uniform_word (h : Word X 5 F) :
+    ∃ B : ℝ,0≤B ∧ ∀ x,Integrable (F x) ∧ (∫ k,‖F x k‖) ≤ B := by
+  obtain ⟨A,ha,S,hs⟩ := word_bound h
+  refine ⟨∑ _p∈S,A*(∫ k,tail k), Finset.sum_nonneg (fun _ _ =>
+    mul_nonneg ha (integral_nonneg tail_pos)),fun x => ?_⟩
+  let f := fun (p : C(X,Momentum)) (k : Momentum) => A*tail (k+p x)
+  have hi (p) : Integrable (f p) := (tail_int.comp_add_right (p x)).const_mul _
+  have hm (k) : ‖F x k‖ ≤ ∑ p∈S,f p k := by
+    obtain ⟨p,hp,g⟩ := hs x k
+    exact g.trans (Finset.single_le_sum (f:=fun p => f p k)
+      (fun i _ => mul_nonneg ha (tail_pos _)) hp)
+  have hsum := integrable_finset_sum S fun p _ => hi p
+  have hint := hsum.mono' (joint_cont h x).aestronglyMeasurable (ae_of_all _ hm)
+  refine ⟨hint,(integral_mono hint.norm hsum hm).trans_eq ?_⟩
+  rw [integral_finset_sum S (fun p _ => hi p)]
+  exact Finset.sum_congr rfl fun p _ => by
+    rw [show f p=fun k => A*tail (k+p x) by rfl,integral_const_mul,integral_add_right_eq_self]
+
+theorem word_int (h : Word X 5 F) (x : X) : Integrable (F x) := by
+  obtain ⟨_,_,u⟩ := uniform_word h
+  exact (u x).1
+
+theorem local_word (h : Word X 5 F) (y : X) :
+    ∃ M : ℝ,∀ᶠ x in 𝓝 y,∀ k,‖F x k‖≤M*tail k := by
+  obtain ⟨A,ha,S,hs⟩ := word_bound h
+  let f := fun x => ∑ p∈S,A*(1+‖p x‖)^5
+  have hc : Continuous f := by
+    unfold f
+    exact continuous_finsetSum _ fun p _ => by fun_prop
+  refine ⟨f y+1,?_⟩
+  filter_upwards [hc.continuousAt.eventually (ge_mem_nhds
+    (show f y<f y+1 by linarith))] with x hx k
+  obtain ⟨p,hp,g⟩ := hs x k
+  have hh := normal_photon_weight_cell (k+p x)
+    (x:= -p x) (R:=‖p x‖) (le_of_eq (norm_neg _)) 5
+  rw [add_neg_cancel_right] at hh
+  apply (g.trans (mul_le_mul_of_nonneg_left hh ha)).trans
+  rw [←mul_assoc]
+  apply mul_le_mul_of_nonneg_right _ (tail_pos k)
+  exact (Finset.single_le_sum (f:=fun p : C(X,Momentum) => A*(1+‖p x‖)^5)
+    (fun _ _ => by positivity) hp).trans hx
+
+theorem word_cont [FirstCountableTopology X] (h : Word X 5 F) :
+    Continuous (fun x => ∫ k,F x k) := by
+  rw [continuous_iff_continuousAt]
+  intro x
+  obtain ⟨M,hm⟩ := local_word h x
+  refine continuousAt_of_dominated (Eventually.of_forall fun y =>
+    (word_int h y).aestronglyMeasurable) (hm.mono fun y h' => ae_of_all _ h')
+    (tail_int.const_mul M) (ae_of_all _ fun k => ?_)
+  exact ((smooth h).comp (show Continuous (fun y : X => (y,k)) by fun_prop)).continuousAt
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! S is a set of distinct source labels, not a set of momenta.
+Labels can carry equal momenta. The recursion is the coefficient
+equation after multiplying on the left by the first Dirac factor. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {ι : Type} [DecidableEq ι]
+def chooseLine (z : Line) (c : Bool) := if c then fixed else z
+def grade : List Bool → ℕ
+  | [] => 0
+  | c::cs => (if c then 1 else 0)+grade cs
+
+def packet : List Bool := [false,true,true,true,true,true]
+theorem packet_grade : grade packet=5 := by decide
+
+def walk (M : Finset ι) (q : ι → Momentum) (i : ι) (f : Momentum → Spin) (k : Momentum) :=
+  if i∈M then f (k+q i)-f k else f (k+q i)
+
+def jet (z : Line) (u q : ι → Momentum) (M : Finset ι) :
+    List Bool → Finset ι → Momentum → Spin
+  | [], S, _ => if S=∅ then 1 else 0
+  | c::cs,S,k => kernel (chooseLine z c) k *
+    (jet z u q M cs S k + ∑ i∈S, diracSlash (u i) *
+      walk M q i (jet z u q M (c::cs) (S.erase i)) k)
+termination_by cs S _ => cs.length+S.card
+decreasing_by
+  all_goals simp only [List.length_cons]
+  all_goals first | omega | exact Nat.add_lt_add_left (Finset.card_erase_lt_of_mem (by assumption)) _
+
+theorem step (z : Line) (u q : ι → Momentum) (M : Finset ι)
+    (c : Bool) (cs : List Bool) (S : Finset ι) (k : Momentum) :
+    gap (chooseLine z c) k * jet z u q M (c::cs) S k =
+      jet z u q M cs S k+∑ i∈S,diracSlash (u i)*walk M q i
+        (jet z u q M (c::cs) (S.erase i)) k := by
+  rw [jet,← mul_assoc,gap_kernel,one_mul]
+
+theorem jet_induct (P : List Bool → Finset ι → Prop)
+    (start : ∀ S,P [] S)
+    (stepper : ∀ c cs S,P cs S → (∀ i∈S,P (c::cs) (S.erase i)) → P (c::cs) S)
+    (cs : List Bool) (S : Finset ι) : P cs S := by
+  induction cs generalizing S with
+  | nil => exact start _
+  | cons c cs ih =>
+    induction S using Finset.strongInductionOn with
+    | h S h =>
+      exact stepper c cs S (ih S) (fun i hi => h _ (Finset.erase_ssubset hi))
+
+theorem empty_walk (M : Finset ι) (i : ι) (q : ι → Momentum) (h : i∉M)
+    (f : Momentum → Spin) (k : Momentum) :
+    walk M q i f k=f (k+q i) := if_neg h
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! All labelled expansions with an arbitrary subset of potentials
+subtracted at the root are smooth words in the sense of the
+translation estimates. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {X ι : Type} [TopologicalSpace X] [DecidableEq ι] {n : ℕ}
+    {w : X → ℝ} {u q : X → ι → Momentum} {F : Symbol X}
+
+theorem walk_word (M : Finset ι) (i : ι) (hq : Continuous (fun x => q x i))
+    (h : Word X n F) : Word X n (fun x k => walk M (q x) i (F x) k) := by
+  by_cases hi : i∈M
+  · simp only [walk,if_pos hi,sub_eq_add_neg]
+    exact (shift hq h).add h.neg
+  · simp only [walk,if_neg hi]
+    exact shift hq h
+
+theorem pole_word (s c : Bool) (hw : Continuous w) :
+    Word X (if c then 1 else 0) (fun x k => kernel (chooseLine (w x,s) c) k) := by
+  cases c
+  · simpa [chooseLine] using (Word.pole s hw (p:=fun _ => 0) continuous_const)
+  · simpa [chooseLine] using (Word.anchor (p:=fun _ : X => 0) continuous_const)
+
+theorem jets_word (s : Bool) (hw : Continuous w) (hu : ∀ i,Continuous (fun x => u x i))
+    (hn : ∀ x i,‖u x i‖≤1) (hq : ∀ i,Continuous (fun x => q x i))
+    (M : Finset ι) (cs : List Bool) (S : Finset ι) :
+    Word X (grade cs) (fun x k => jet (w x,s) (u x) (q x) M cs S k) := by
+  induction cs,S using jet_induct with
+  | start S =>
+    simp only [jet,grade]
+    by_cases h : S=∅
+    · simp only [if_pos h];exact .id
+    · simp only [if_neg h];exact .vanish _
+  | stepper c cs S ih jf =>
+    conv => arg 3; ext x k; rw [jet]
+    rw [grade]
+    refine (pole_word s c hw).mul (ih.add (word_sum S ?_))
+    intro i hi
+    have h := (Word.spin (hu i) (fun x => hn x i)).mul (walk_word M i (hq i) (jf i hi))
+    rw [zero_add] at h
+    exact h
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Extract one transfer length for each labelled potential. A
+single continuous word realizes the quotient at all lengths, with
+no division by a zero momentum. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open scoped Matrix.Norms.L2Operator
+variable {X ι : Type} [TopologicalSpace X] [DecidableEq ι]
+    {w : X → ℝ} {u v : X → ι → Momentum} {r : X → ι → ℝ}
+
+theorem normalize_jet (s : Bool) (hw : Continuous w)
+    (hu : ∀ i,Continuous (fun x => u x i)) (hn : ∀ x i,‖u x i‖≤1)
+    (hr : ∀ i,Continuous (fun x => r x i)) (hv : ∀ i,Continuous (fun x => v x i))
+    (hd : ∀ x i,‖v x i‖≤1) (M : Finset ι) (cs : List Bool) (S : Finset ι) (hs : S⊆M) :
+    ∃ F,Word X (grade cs) F ∧ ∀ x k,
+      jet (w x,s) (u x) (fun i => r x i • v x i) M cs S k=
+        (∏ i∈S,r x i) • F x k := by
+  induction cs,S using jet_induct with
+  | start S =>
+    by_cases h : S=∅
+    · exact ⟨_,.id,by simp [h,jet]⟩
+    · exact ⟨_,.vanish _,by simp [h,jet]⟩
+  | stepper c cs S ih jf =>
+    obtain ⟨A,hA,eA⟩ := ih hs
+    have hm (i) (hi : i∈S) : ∃ F,Word X (grade (c::cs)) F ∧ ∀ x k,
+        diracSlash (u x i)*walk M (fun j => r x j • v x j) i
+          (jet (w x,s) (u x) (fun j => r x j • v x j) M (c::cs) (S.erase i)) k =
+          (∏ j∈S,r x j) • F x k := by
+      obtain ⟨B,hB,eB⟩ := jf i hi ((Finset.erase_subset i S).trans hs)
+      obtain ⟨C,hC,eC⟩ := take_mark (hr i) (hv i) (fun x => hd x i) hB
+      have h := (Word.spin (hu i) (fun x => hn x i)).mul hC
+      rw [zero_add] at h
+      refine ⟨_,h,?_⟩
+      intro x k
+      rw [walk,if_pos (hs hi),eB,eB,←smul_sub,eC,smul_smul,
+        Finset.prod_erase_mul _ _ hi,mul_smul_comm]
+    choose! B hB eB using hm
+    refine ⟨_,(pole_word s c hw).mul (hA.add (word_sum S hB)),?_⟩
+    intro x k
+    rw [jet,eA,Finset.sum_congr rfl (fun i hi => eB i hi x k),←Finset.smul_sum,
+      ←smul_add,mul_smul_comm]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! A labelled coefficient only depends on source data at its
+own labels. This permits changing one transfer, including to zero,
+without a distinctness assumption on the other modes. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {ι : Type} [DecidableEq ι] {S M N : Finset ι}
+    {u q r : ι → Momentum} {z : Line} {cs : List Bool}
+
+theorem jet_local (hm : ∀ i∈S, i∈M ↔ i∈N) (hq : ∀ i∈S,q i=r i) :
+    jet z u q M cs S=jet z u r N cs S := by
+  induction cs,S using jet_induct with
+  | start => funext k;rw [jet,jet]
+  | stepper c cs S ih jf =>
+    funext k
+    rw [jet z u q M,jet z u r N,ih hm hq]
+    congr 2
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have e := jf i hi (fun j hj => hm j (Finset.mem_of_mem_erase hj))
+      (fun j hj => hq j (Finset.mem_of_mem_erase hj))
+    simp only [e,walk,hm i hi,hq i hi]
+
+theorem jet_omit {a : ι} (ha : a∉S) (hr : ∀ i,i≠a → q i=r i) :
+    jet z u q M cs S=jet z u r M cs S :=
+  jet_local (fun _ _ => Iff.rfl) (fun i hi => hr i (by rintro rfl;contradiction))
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The finite Ward identity inserts one longitudinal displacement in
+all possible positions, including the boundaries between consecutive
+resolvents. No differentiation of momentum conservation is involved. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+variable {ι : Type} [DecidableEq ι] {S M : Finset ι} {a : ι}
+    {u q r : ι → Momentum} {z : Line} {cs : List Bool} {t : ℝ}
+
+theorem shift_walk {A B : Momentum → Spin} (i : ι) (v : Momentum)
+    (e : ∀ k,A (k+v)-A k=t • B k) (he : q i=r i) (k : Momentum) :
+    walk M q i A (k+v)-walk M q i A k=t • walk M r i B k := by
+  unfold walk
+  by_cases h : i∈M
+  · rw [if_pos h,if_pos h,if_pos h,←he,show k+v+q i=k+q i+v by abel,
+      sub_sub_sub_comm,e,e,smul_sub]
+  · rw [if_neg h,if_neg h,if_neg h,←he,show k+v+q i=k+q i+v by abel,e]
+
+theorem shift_gap (w : Line) (v k : Momentum) (A B : Spin) :
+    gap w k*(A-B)=gap w (k+v)*A-gap w k*B+diracSlash v*A := by
+  rw [gap,gap,diracSlash_add,mul_sub,←sub_sub,sub_mul]
+  abel
+
+theorem shift_insert (hm : a∉M) (ha : a∉S)
+    (hr : ∀ i,i≠a → q i=r i) (hv : r a=t • u a) (k : Momentum) :
+    jet z u q M cs S (k+t • u a)-jet z u q M cs S k=
+      t • jet z u r M cs (insert a S) k := by
+  induction cs,S using jet_induct generalizing k with
+  | start S => simp [jet]
+  | stepper c cs S ih jf =>
+    have hs : ∀ i∈S,i≠a := fun i hi => by rintro rfl;contradiction
+    apply_fun (fun T => gap (chooseLine z c) k*T) using
+      Function.LeftInverse.injective (g:=fun T => kernel (chooseLine z c) k*T)
+        (by intro T;dsimp;rw [←mul_assoc,kernel_gap,one_mul])
+    dsimp only
+    rw [shift_gap,step,step,mul_smul_comm,step,Finset.sum_insert ha,
+      Finset.erase_insert ha,empty_walk _ _ _ hm,hv,jet_omit ha hr (u:=u) (z:=z)
+        (M:=M) (cs:=c::cs),diracSlash_real_smul,Complex.ofReal_smul,smul_mul_assoc,
+      add_sub_add_comm,ih ha,←Finset.sum_sub_distrib,smul_add,smul_add,Finset.smul_sum]
+    have eq (i) (hi : i∈S) :
+        diracSlash (u i) * walk M q i (jet z u q M (c::cs) (S.erase i)) (k+t • u a) -
+        diracSlash (u i) * walk M q i (jet z u q M (c::cs) (S.erase i)) k =
+        t • (diracSlash (u i) * walk M r i
+          (jet z u r M (c::cs) ((insert a S).erase i)) k) := by
+      have hh : a∉S.erase i := fun h => ha (Finset.mem_of_mem_erase h)
+      rw [Finset.erase_insert_of_ne (hs i hi),←mul_sub,
+        shift_walk i _ (jf i hi hh) (hr i (hs i hi)),mul_smul_comm]
+    rw [Finset.sum_congr rfl eq]
     abel
 
 end UV.PairPlane.Diagonal

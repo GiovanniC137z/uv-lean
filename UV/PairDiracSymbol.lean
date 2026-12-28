@@ -56,8 +56,17 @@ theorem gap_kernel (z : Line) (p : Momentum) : gap z p*kernel z p=1 := by
     abel
   rw [h,inv_smul_smul₀ (denom_ne z p)]
 
-theorem kernel_gap (z : Line) (p : Momentum) : kernel z p*gap z p=1 :=
-  mul_eq_one_comm.mp (gap_kernel z p)
+theorem kernel_gap (z : Line) (p : Momentum) : kernel z p*gap z p=1 := by
+  rw [kernel,smul_mul_assoc]
+  have h : numerator z p*gap z p=denom z p • (1 : Spin) := by
+    rw [gap,numerator,add_mul,mul_sub,mul_sub,diracSlash_sq]
+    simp only [smul_mul_assoc,mul_smul_comm,one_mul,mul_one,smul_smul]
+    have he : denom z p=param z*param z-↑(‖p‖^2:ℝ) := by
+      rw [denom,Complex.ofReal_neg,Complex.ofReal_pow]
+      ring
+    rw [he,sub_smul]
+    abel
+  rw [h,inv_smul_smul₀ (denom_ne z p)]
 
 theorem kernel_shift (z : Line) (p q : Momentum) :
     kernel z (p+q)-kernel z p=kernel z (p+q)*diracSlash q*kernel z p := by
@@ -68,14 +77,14 @@ theorem kernel_shift (z : Line) (p q : Momentum) :
 
 theorem kernel_cont (s : Bool) : Continuous (fun a : ℝ × Momentum => kernel (a.1,s) a.2) := by
   have hd : Continuous (fun a : ℝ × Momentum => denom (a.1,s) a.2) := by
-    unfold denom param rim point
+    simp only [denom,param,rim,point]
     fun_prop
   have hn : Continuous (fun a : ℝ × Momentum => numerator (a.1,s) a.2) := by
-    unfold numerator param rim point
+    simp only [numerator,param,rim,point]
     exact Continuous.add (by fun_prop) (slash_cont.comp continuous_snd)
   exact (hd.inv₀ (fun _ => denom_ne _ _)).smul hn
 
 theorem kernel_at (z : Line) : Continuous (kernel z) :=
-  (kernel_cont z.2).comp (continuous_const.prodMk continuous_id)
+  (kernel_cont z.2).comp (show Continuous (fun k : Momentum => (z.1,k)) by fun_prop)
 
 end UV.PairPlane.Diagonal

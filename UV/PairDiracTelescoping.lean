@@ -28,16 +28,24 @@ theorem take_mark {r : X → ℝ} {v : X → Momentum}
   | @pole z s hz p hp =>
     refine ⟨_, ((Word.pole s hz (hq.add hp)).mul hs).mul (Word.pole s hz hp),?_⟩
     intro x k
+    dsimp only
     rw [show k+r x • v x+p x=k+p x+r x • v x by abel,kernel_shift,diracSlash_real_smul,
       mul_smul_comm,smul_mul_assoc,Complex.ofReal_smul]
-    simp only [q,Pi.add_apply,add_comm (p x) _,add_assoc]
+    rw [add_assoc,add_comm (p x)]
   | @anchor p hp =>
     refine ⟨_, ((Word.pole (z:=fun _ : X => 0) true continuous_const
       (hq.add hp)).mul hs).mul (Word.anchor hp),?_⟩
     intro x k
+    dsimp only
     rw [show k+r x • v x+p x=k+p x+r x • v x by abel,kernel_shift,diracSlash_real_smul,
       mul_smul_comm,smul_mul_assoc,Complex.ofReal_smul]
-    simp only [fixed,q,Pi.add_apply,add_comm (p x) _,add_assoc]
+    rw [add_assoc,add_comm (p x)]
+  | neg _ i =>
+    obtain ⟨A,hA,eA⟩ := i
+    refine ⟨_,hA.neg,?_⟩
+    intro x k
+    rw [smul_neg,← eA]
+    abel
   | add _ _ i j =>
     obtain ⟨A,hA,eA⟩ := i
     obtain ⟨B,hB,eB⟩ := j

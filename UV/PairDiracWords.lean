@@ -29,6 +29,7 @@ inductive Word (X : Type) [TopologicalSpace X] : ℕ → Symbol X → Prop where
       Word X 0 (fun x k => kernel (z x,s) (k+p x))
   | anchor {p : X → Momentum} (hp : Continuous p) :
       Word X 1 (fun x k => kernel fixed (k+p x))
+  | neg {n F} (hf : Word X n F) : Word X n (fun x k => -F x k)
   | add {n F G} (hf : Word X n F) (hg : Word X n G) :
       Word X n (fun x k => F x k + G x k)
   | mul {n m F G} (hf : Word X n F) (hg : Word X m G) :
@@ -40,11 +41,13 @@ theorem smooth (h : Word X n F) : Continuous (Function.uncurry F) := by
   induction h with
   | vanish | id => exact continuous_const
   | spin hu _ => exact (slash_cont.comp hu).comp continuous_fst
-  | pole s hz hp =>
-    exact (kernel_cont s).comp ((hz.comp continuous_fst).prodMk
-      (continuous_snd.add (hp.comp continuous_fst)))
-  | anchor hp =>
-    exact (kernel_at _).comp (continuous_snd.add (hp.comp continuous_fst))
+  | @pole z s hz p hp =>
+    exact (kernel_cont s).comp (show Continuous
+      (fun a : X × Momentum => (z a.1,a.2+p a.1)) by fun_prop)
+  | @anchor p hp =>
+    exact (kernel_at fixed).comp (show Continuous
+      (fun a : X × Momentum => a.2+p a.1) by fun_prop)
+  | neg _ i => exact i.neg
   | add _ _ i j => exact i.add j
   | mul _ _ i j => exact i.mul j
 
@@ -54,8 +57,9 @@ theorem shift {q : X → Momentum} (hq : Continuous q) (h : Word X n F) :
   | vanish => exact .vanish _
   | id => exact .id
   | spin hu hb => exact .spin hu hb
-  | pole s hz hp => simpa only [drag,add_assoc] using Word.pole s hz (hq.add hp)
-  | anchor hp => simpa only [drag,add_assoc] using Word.anchor (hq.add hp)
+  | pole s hz hp => unfold drag;simpa only [add_assoc] using Word.pole s hz (hq.add hp)
+  | anchor hp => unfold drag;simpa only [add_assoc] using Word.anchor (hq.add hp)
+  | neg _ i => exact i.neg
   | add _ _ i j => exact i.add j
   | mul _ _ i j => exact i.mul j
 
