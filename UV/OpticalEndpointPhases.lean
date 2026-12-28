@@ -19,6 +19,7 @@ variable (M : Model)
 
 def multiplicity : Tip→ℕ
   | .space | .bulk _ => 1
+  | .moving _ d => d
   | _ => 0
 
 def readField (p : M.Path) (t : ℝ) (z : Photon) : Tip→ℂ
@@ -26,13 +27,14 @@ def readField (p : M.Path) (t : ℝ) (z : Photon) : Tip→ℂ
         UV.openingFourierWave z.2 t
   | .gauss => M.halfG p t z
   | .test f => f.f z
+  | .moving U _ => U.value (p.val t) t z
 
 def oriented (e : Bool) (p : M.Path) (t : ℝ) (z : Photon) (a : Tip) : ℂ :=
   if e then conj (M.readField p t z a) else M.readField p t z a
 
 theorem stripping (e : Bool) (p : M.Path) (t : ℝ) (z : Photon) (a : Tip) :
     M.face e p t z a = (M.pulse (p.val t):ℂ)^multiplicity a*M.oriented e p t z a := by
-  cases e <;> cases a <;> simp [face,oriented,multiplicity,tip,readField,trans,mul_assoc]
+  cases e <;> cases a <;> simp [face,oriented,multiplicity,tip,packed,readField,trans,mul_assoc]
 
 def wideRead (e : Bool) (p : M.Path) (t : ℝ) (z : Beam) (d : Tip) :=
   (M.ratioAt z d:ℂ)*((vertical (M.aperture p t) z.2 d:ℂ)*M.oriented e p t z.1 d)

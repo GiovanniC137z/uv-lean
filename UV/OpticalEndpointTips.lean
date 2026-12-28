@@ -1,3 +1,4 @@
+import UV.OpticalEndpointSingletPacket
 import UV.OpticalEndpointBulkPacket
 import UV.OpticalEndpointReadout
 import UV.OpticalEndpointPower
@@ -26,6 +27,7 @@ inductive Tip where
   | gauss
   | test (f : Packet)
   | bulk (f : NormalPacket)
+  | moving (U : MovingPacket) (d : ℕ)
 
 namespace Model
 variable (M : Model)
@@ -42,6 +44,7 @@ def tip (p : M.Path) (t : ℝ) (z : Photon) : Tip→ℂ
   | space | bulk _ => (M.trans (p.val t) z:ℂ)*UV.openingFourierWave z.2 t
   | gauss => M.halfG p t z
   | test f => f.f z
+  | moving U d => M.packed U d p t z
 def face (e : Bool) (p : M.Path) (t : ℝ) (z : Photon) (a : Tip) : ℂ :=
   if e then conj (M.tip p t z a) else M.tip p t z a
 
@@ -74,6 +77,7 @@ theorem face_m {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {t : Ω→ℝ
         measurable_const ((M.primitive_m hp ht hz).div
           (Complex.continuous_ofReal.measurable.comp (M.waveNumber hz)))
     | test f => exact f.m.comp hz
+    | moving U d => exact M.packed_m hp ht hz U d
   cases e
   · exact h
   · exact continuous_star.measurable.comp h
@@ -99,6 +103,12 @@ theorem face_cost {p : M.Path} (hp : M.inside p) {t : ℝ} (ht : t∈Icc (0:ℝ)
     refine (M.temporal p ht).trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul (le_add_of_nonneg_left (add_nonneg zero_le_one h.le))
       (le_add_of_nonneg_left zero_le_one) (M.B_nonneg p) (zero_le_one.trans c)
+  | moving U d =>
+    have hw (z : Photon) : ‖M.face e p t z (moving U d)‖ₑ=‖M.packed U d p t z‖ₑ := by
+      rw [←ofReal_norm_eq_enorm,face_norm,tip,ofReal_norm_eq_enorm]
+    simp only [hw]
+    exact (M.packed_cost p t ⟨p.property t ht,hp t ht⟩ U d).trans
+      (ENNReal.one_le_ofReal.mpr (one_le_mul_of_one_le_of_one_le c b))
   | test f =>
     have hw (z : Photon) : ‖M.face e p t z (test f)‖ₑ=‖f.f z‖ₑ := by
       rw [←ofReal_norm_eq_enorm,face_norm,tip,ofReal_norm_eq_enorm]
