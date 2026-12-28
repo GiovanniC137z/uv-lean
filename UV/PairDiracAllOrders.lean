@@ -18,6 +18,7 @@ variable {ι J : Type} [Fintype J] [DecidableEq J] [Nonempty J] [DecidableEq ι]
     (D : Rule) {B : Mat J} (h : IsHermitian B) (V : ι → Mat J) (S : Finset ι)
     {a : ι} (ha : a∉S) (hv : IsHermitian (V a))
 
+omit [Fintype J] [DecidableEq J] [Nonempty J] in
 theorem real_vary {A B : Mat J} (h : IsHermitian B) (u : IsHermitian A) (y : ℝ) :
     IsHermitian (B+y • A) := by
   change star B=B at h
@@ -32,7 +33,7 @@ theorem part_step (s : Bool) :
   let P := fun t : ℝ => B+t • V a
   have hc (t : ℝ) : IsHermitian (P t) := real_vary h hv t
   have hp (t : ℝ) : HasDerivAt P (V a) t := by
-    simpa using ((hasDerivAt_id' t).smul_const (V a)).const_add B
+    simpa only [one_smul,P] using ((hasDerivAt_id' t).smul_const (V a)).const_add B
   obtain ⟨g,hg,he⟩ := part_dom D V (insert a S) (‖B‖+‖V a‖)
   have hb (t : ℝ) (ht : t∈Metric.ball (0:ℝ) 1) : ‖P t‖≤‖B‖+‖V a‖ := by
     apply (norm_add_le _ _).trans
@@ -53,6 +54,7 @@ theorem coefficient_step :
       (coefficient D B V (insert a S)) 0 := by
   simp only [coefficient,Finset.insert_ne_empty,if_false,zero_add]
   exact (((part_step D h V S ha hv false).fun_sub
-    (part_step D h V S ha hv true)).const_smul _).const_add _
+    (part_step D h V S ha hv true)).const_smul denomC⁻¹).const_add
+    (if S=∅ then origin D • (1 : Mat J) else 0)
 
 end UV.PairPlane.Diagonal

@@ -21,6 +21,7 @@ theorem ray_int : Integrable (fun w : ℝ => ray w^2) := by
 theorem rim_ray (w : ℝ) (s : Bool) : ‖rim w s‖⁻¹=ray w := by
   simpa using rim_abs w 0 s
 
+omit [Nonempty J] in
 theorem sub_identity {B : Mat J} (h : IsHermitian B) (z : Line) :
     blockR z B-(param z)⁻¹ • 1=(param z)⁻¹ • (B*blockR z B) := by
   have hi := block_id h z
@@ -29,7 +30,7 @@ theorem sub_identity {B : Mat J} (h : IsHermitian B) (z : Line) :
   have e := congrArg (fun A : Mat J => (param z)⁻¹ • A) hi
   dsimp only at e
   rw [inv_smul_smul₀ hp,smul_add] at e
-  rw [e,add_sub_cancel_left]
+  exact sub_eq_iff_eq_add.mpr (e.trans (add_comm _ _))
 
 theorem raw_bound (V : ι → Mat J) (S : Finset ι)
     {B : Mat J} (h : IsHermitian B) {R : ℝ} (hr : ‖B‖≤R) (w : ℝ) (s : Bool) :

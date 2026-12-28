@@ -1641,7 +1641,8 @@ theorem part_fresh (D : Rule) (s : Bool) (V : ι → Mat J) (S : Finset ι)
     HasDerivAt (fun r => part D s (P r) V S w) (part D s (P t) V (insert a S) w) t := by
   unfold part
   simp only [Finset.insert_ne_empty,if_false,sub_zero]
-  exact ((response_fresh (w,s) V (profile D) S ha hp h).sub_const _).const_smul _
+  exact ((response_fresh (w,s) V (profile D) S ha hp h).sub_const
+    (if S=∅ then base D (rim w s) • (1 : Mat J) else 0)).const_smul (mult D (rim w s))
 
 end UV.PairPlane.Diagonal
 
@@ -1668,6 +1669,7 @@ theorem ray_int : Integrable (fun w : ℝ => ray w^2) := by
 theorem rim_ray (w : ℝ) (s : Bool) : ‖rim w s‖⁻¹=ray w := by
   simpa using rim_abs w 0 s
 
+omit [Nonempty J] in
 theorem sub_identity {B : Mat J} (h : IsHermitian B) (z : Line) :
     blockR z B-(param z)⁻¹ • 1=(param z)⁻¹ • (B*blockR z B) := by
   have hi := block_id h z
@@ -1676,7 +1678,7 @@ theorem sub_identity {B : Mat J} (h : IsHermitian B) (z : Line) :
   have e := congrArg (fun A : Mat J => (param z)⁻¹ • A) hi
   dsimp only at e
   rw [inv_smul_smul₀ hp,smul_add] at e
-  rw [e,add_sub_cancel_left]
+  exact sub_eq_iff_eq_add.mpr (e.trans (add_comm _ _))
 
 theorem raw_bound (V : ι → Mat J) (S : Finset ι)
     {B : Mat J} (h : IsHermitian B) {R : ℝ} (hr : ‖B‖≤R) (w : ℝ) (s : Bool) :
@@ -1753,6 +1755,7 @@ variable {ι J : Type} [Fintype J] [DecidableEq J] [Nonempty J] [DecidableEq ι]
     (D : Rule) {B : Mat J} (h : IsHermitian B) (V : ι → Mat J) (S : Finset ι)
     {a : ι} (ha : a∉S) (hv : IsHermitian (V a))
 
+omit [Fintype J] [DecidableEq J] [Nonempty J] in
 theorem real_vary {A B : Mat J} (h : IsHermitian B) (u : IsHermitian A) (y : ℝ) :
     IsHermitian (B+y • A) := by
   change star B=B at h
@@ -1767,7 +1770,7 @@ theorem part_step (s : Bool) :
   let P := fun t : ℝ => B+t • V a
   have hc (t : ℝ) : IsHermitian (P t) := real_vary h hv t
   have hp (t : ℝ) : HasDerivAt P (V a) t := by
-    simpa using ((hasDerivAt_id' t).smul_const (V a)).const_add B
+    simpa only [one_smul,P] using ((hasDerivAt_id' t).smul_const (V a)).const_add B
   obtain ⟨g,hg,he⟩ := part_dom D V (insert a S) (‖B‖+‖V a‖)
   have hb (t : ℝ) (ht : t∈Metric.ball (0:ℝ) 1) : ‖P t‖≤‖B‖+‖V a‖ := by
     apply (norm_add_le _ _).trans
@@ -1788,7 +1791,8 @@ theorem coefficient_step :
       (coefficient D B V (insert a S)) 0 := by
   simp only [coefficient,Finset.insert_ne_empty,if_false,zero_add]
   exact (((part_step D h V S ha hv false).fun_sub
-    (part_step D h V S ha hv true)).const_smul _).const_add _
+    (part_step D h V S ha hv true)).const_smul denomC⁻¹).const_add
+    (if S=∅ then origin D • (1 : Mat J) else 0)
 
 end UV.PairPlane.Diagonal
 
@@ -1914,7 +1918,6 @@ theorem scalar_value (D : Rule) (p : ℝ) :
   | charged f hf =>
     rw [origin,scalar_open,scalar_open,side_open_value hf,value,denomC]
     have hπ : (Real.pi:ℂ)≠0 := by exact_mod_cast Real.pi_ne_zero
-    simp only [ofReal_zero]
     field_simp
     <;> ring
 
@@ -1945,15 +1948,13 @@ theorem finite_spectrum (f : J → ℂ) :
     diagMap h f=∑ i,f i • projection h i := by
   have he : diagonal f=∑ i,f i • (Matrix.single i i 1 : Mat J) := by
     ext a b
-    by_cases h' : a=b
-    · subst b
-      simp [Matrix.sum_apply,Matrix.single_apply]
-    · rw [Matrix.diagonal_apply_ne _ h',Matrix.sum_apply]
-      symm
-      exact Finset.sum_eq_zero fun i _ => by
-        by_cases hi : a=i
-        · subst i; simp [Matrix.single_apply,h',h'.symm]
-        · simp [Matrix.single_apply,hi,hi.symm]
+    rw [Matrix.sum_apply,Finset.sum_eq_single a]
+    · by_cases ha : a=b
+      · subst b; simp [Matrix.single]
+      · simp [Matrix.single,ha]
+    · intro i _ hi
+      simp [Matrix.single,hi]
+    · simp
   rw [diagMap,he]
   simp only [Finset.mul_sum,Finset.sum_mul,mul_smul_comm,smul_mul_assoc,projection]
 
@@ -1987,6 +1988,439 @@ theorem free_operator (D : Rule) (V : ι → Mat J) :
     rw [diagMap,diagMap,diagMap,←diagonal_add,mul_add,add_mul]
   rw [ha]
   simp only [mul_one,scalar_value]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Polarization of the labelled finite variations. No linearity
+of a pointwise diagonalization is assumed. The resolvent recursion
+is multilinear precisely because labels are distinct. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {ι J : Type} [Fintype J] [DecidableEq J] [DecidableEq ι] {z : Line} {B : Mat J}
+    {V U T : ι → Mat J} {cs : List Bool} {S : Finset ι}
+
+theorem response_local (he : ∀ i∈S,V i=U i) :
+    response z B V cs S=response z B U cs S := by
+  induction cs,S using jet_induct with
+  | start => simp only [response.eq_1]
+  | stepper c cs S ih jf =>
+    rw [response_cons,response_cons z B U,ih he]
+    congr 2
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [he i hi,jf i hi (fun j hj => he _ (Finset.mem_of_mem_erase hj))]
+
+theorem response_linear {a : ι} {r : ℂ} (ha : a∈S)
+    (he : T a=U a+r • V a) (ho : ∀ i,i≠a → T i=U i ∧ T i=V i) :
+    response z B T cs S=response z B U cs S+r • response z B V cs S := by
+  induction cs,S using jet_induct with
+  | start S =>
+    have h : S≠∅ := Finset.nonempty_iff_ne_empty.mp ⟨_,ha⟩
+    simp only [response.eq_1,if_neg h,smul_zero,add_zero]
+  | stepper c cs S ih jf =>
+    rw [response_cons,response_cons z B U,response_cons z B V,←mul_smul_comm,
+      ←mul_add,ih ha,smul_add,Finset.smul_sum]
+    have h (i) (hi : i∈S) :
+        T i*response z B T (c::cs) (S.erase i)=U i*response z B U (c::cs) (S.erase i)+
+        r • (V i*response z B V (c::cs) (S.erase i)) := by
+      by_cases hia : i=a
+      · subst i
+        rw [he,add_mul,smul_mul_assoc]
+        have hu := response_local (V:=T) (U:=U) (B:=B) (z:=z) (cs:=c::cs) (S:=S.erase a)
+          (fun i hi => (ho i (Finset.ne_of_mem_erase hi)).1)
+        have hv := response_local (V:=T) (U:=V) (B:=B) (z:=z) (cs:=c::cs) (S:=S.erase a)
+          (fun i hi => (ho i (Finset.ne_of_mem_erase hi)).2)
+        rw [←hu,←hv]
+      · rw [jf i hi (Finset.mem_erase.mpr ⟨hia.symm,ha⟩),mul_add,mul_smul_comm,
+          ←(ho i hia).1,←(ho i hia).2]
+    rw [Finset.sum_congr rfl h,Finset.sum_add_distrib]
+    congr 1
+    abel
+
+theorem response_scale (c : ι → ℂ) (S : Finset ι) (cs : List Bool) :
+    response z B (fun i => c i • V i) cs S=
+      (∏ i∈S,c i) • response z B V cs S := by
+  induction cs,S using jet_induct with
+  | start S => by_cases h : S=∅ <;> simp [response.eq_1,h]
+  | stepper b cs S ih jf =>
+    rw [response_cons,response_cons z B V,ih,←mul_smul_comm,smul_add,Finset.smul_sum]
+    congr 2
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [jf i hi,smul_mul_assoc,mul_smul_comm,smul_smul,Finset.mul_prod_erase _ _ hi]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! An arbitrary complex Fourier direction splits into two real
+Hermitian directions at the same background. This permits
+individual traveling waves as well as paired standing waves. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {ι J : Type} [Fintype J] [DecidableEq J] [DecidableEq ι] {B : Mat J}
+    {V U T : ι → Mat J} {S : Finset ι}
+
+def cosPart (A : Mat J) := (1/2:ℂ) • (A+star A)
+def sinPart (A : Mat J) := (-I/2) • (A-star A)
+
+theorem cos_hermitian (A : Mat J) : IsHermitian (cosPart A) := by
+  change star (cosPart A)=_
+  simp only [cosPart,star_smul,star_add,star_star,Complex.star_def,map_div₀,map_one,map_ofNat]
+  rw [add_comm]
+
+theorem sin_hermitian (A : Mat J) : IsHermitian (sinPart A) := by
+  change star (sinPart A)=_
+  rw [sinPart,star_smul,star_sub,star_star,Complex.star_def,map_div₀,map_neg,conj_I,
+    map_ofNat,neg_neg,neg_div,neg_smul,←smul_neg,neg_sub]
+
+theorem polar_decompose (A : Mat J) : A=cosPart A+I • sinPart A := by
+  rw [cosPart,sinPart,smul_smul,show I*(-I/2)=(1/2:ℂ) by
+    rw [←mul_div_assoc,mul_neg,I_mul_I,neg_neg],←smul_add,show A+star A+(A-star A)=A+A by abel,
+    ←two_smul ℂ,smul_smul]
+  norm_num
+
+variable [Nonempty J] (D : Rule) (h : IsHermitian B)
+include h
+
+theorem coefficient_linear {a : ι} {r : ℂ} (ha : a∈S)
+    (he : T a=U a+r • V a) (ho : ∀ i,i≠a → T i=U i ∧ T i=V i) :
+    coefficient D B T S=coefficient D B U S+r • coefficient D B V S := by
+  have hs : S≠∅ := Finset.nonempty_iff_ne_empty.mp ⟨_,ha⟩
+  have eq (s : Bool) : (∫ w,part D s B T S w)=(∫ w,part D s B U S w)+
+      r • (∫ w,part D s B V S w) := by
+    rw [←integral_smul,←integral_add (part_int D h U S s) ((part_int D h V S s).smul r)]
+    apply integral_congr_ae
+    filter_upwards with w
+    simp only [part,if_neg hs,sub_zero,response_linear ha he ho,smul_add]
+    rw [smul_comm]
+  simp only [coefficient,if_neg hs,zero_add,eq]
+  rw [add_sub_add_comm,←smul_sub,smul_add,smul_comm]
+
+theorem polarization {a : ι} (ha : a∈S) :
+    coefficient D B V S=coefficient D B (Function.update V a (cosPart (V a))) S+
+      I • coefficient D B (Function.update V a (sinPart (V a))) S := by
+  exact coefficient_linear D h ha (by
+    rw [Function.update_self,Function.update_self,←polar_decompose])
+    (fun i hi => by simp [Function.update_of_ne hi])
+
+omit h [Nonempty J] in
+theorem coefficient_scale (c : ι → ℂ) (hs : S≠∅) :
+    coefficient D B (fun i => c i • V i) S=(∏ i∈S,c i) • coefficient D B V S := by
+  have eq (s) (w) : part D s B (fun i => c i • V i) S w=(∏ i∈S,c i) • part D s B V S w := by
+    simp only [part,if_neg hs,sub_zero,response_scale]
+    rw [smul_comm]
+  simp only [coefficient,if_neg hs,zero_add,eq,integral_smul]
+  rw [←smul_sub,smul_comm]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! A finite set of Fourier modes with its four-component spin
+fiber. Both the free symbol and each Fourier source act on the
+same Hilbert space. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+open Classical
+variable {K : Type} [Fintype K] [DecidableEq K]
+
+abbrev Grid (K : Type) := Mat (K × Fin 4)
+
+def slot (A : Grid K) (i j : K) := Matrix.of (fun a b : Fin 4 => A (i,a) (j,b))
+
+def grid (p : K → Momentum) : Grid K :=
+  Matrix.of fun i j => if i.1=j.1 then diracSlash (p i.1) i.2 j.2 else 0
+
+def vertex (p : K → Momentum) (q u : Momentum) : Grid K :=
+  Matrix.of fun i j => if p j.1=p i.1+q then diracSlash u i.2 j.2 else 0
+
+omit [Fintype K] in
+theorem grid_hermitian (p : K → Momentum) : IsHermitian (grid p) := by
+  change (grid p)ᴴ=grid p
+  ext ⟨i,a⟩ ⟨j,b⟩
+  simp only [Matrix.conjTranspose_apply,grid,of_apply]
+  by_cases h : i=j
+  · subst j
+    simp only [if_true]
+    exact congrFun (congrFun (slash_star (p i)) a) b
+  · simp only [if_neg h,if_neg h.symm,star_zero]
+
+omit [Fintype K] in
+theorem slot_one (i j : K) :
+    slot (1 : Grid K) i j=if i=j then 1 else 0 := by
+  ext a b
+  by_cases h : i=j
+  · subst j;simp [slot,Matrix.one_apply]
+  · simp [slot,Matrix.one_apply,h]
+
+theorem slot_const (p : K → Momentum) (z : Line) (i j : K) :
+    slot (blockGap z (grid p)) i j=if i=j then gap z (p i) else 0 := by
+  ext a b
+  by_cases h : i=j
+  · subst j;simp [slot,blockGap,grid,gap,Matrix.one_apply]
+  · simp [slot,blockGap,grid,Matrix.one_apply,h]
+
+omit [Fintype K] [DecidableEq K] in
+theorem slot_vertex (p : K → Momentum) (q u : Momentum) (i j : K) :
+    slot (vertex p q u) i j=if p j=p i+q then diracSlash u else 0 := by
+  by_cases h : p j=p i+q <;> ext a b <;> simp [slot,vertex,h]
+
+theorem slot_mul (A B : Grid K) (i j : K) :
+    slot (A*B) i j=∑ k,slot A i k*slot B k j := by
+  ext a b
+  simp only [Matrix.sum_apply,slot,of_apply,Matrix.mul_apply,Fintype.sum_prod_type]
+
+theorem apply_gap (p : K → Momentum) (z : Line) (A : Grid K) (i j : K) :
+    slot (blockGap z (grid p)*A) i j=gap z (p i)*slot A i j := by
+  simp [slot_mul,slot_const,ite_mul]
+
+theorem apply_vertex {p : K → Momentum} (hp : Function.Injective p)
+    (q u : Momentum) (A : Grid K) {i l : K} (j : K) (h : p l=p i+q) :
+    slot (vertex p q u*A) i j=diracSlash u*slot A l j := by
+  simp [slot_mul,slot_vertex,←h,hp.eq_iff,ite_mul]
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The required Fourier sector contains the subset sums, with
+no assumption of generic transfers. This finite sector always
+exists, including when several routes coincide. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Classical
+variable {K ι : Type} [DecidableEq ι] {p : K → Momentum} {q : ι → Momentum}
+    {S : Finset ι} {i : K}
+
+def Contains (p : K → Momentum) (q : ι → Momentum) (i : K) (S : Finset ι) :=
+  ∀ T⊆S, ∃ j,p j=p i+∑ a∈T,q a
+
+theorem sector_exists (k : Momentum) (q : ι → Momentum) (S : Finset ι) :
+    ∃ P : Finset Momentum,∃ i : P,i.val=k ∧ Contains (fun j : P => j.val) q i S := by
+  let P := S.powerset.image (fun T => k+∑ a∈T,q a)
+  have h (T : Finset ι) (ht : T⊆S) : k+(∑ a∈T,q a)∈P :=
+    Finset.mem_image.mpr ⟨T,Finset.mem_powerset.mpr ht,rfl⟩
+  have hk : k∈P := by simpa using h ∅ (Finset.empty_subset S)
+  exact ⟨P,⟨k,hk⟩,rfl,fun T ht => ⟨⟨_,h T ht⟩,rfl⟩⟩
+
+theorem next_site (h : Contains p q i S) {a : ι} (ha : a∈S) :
+    ∃ l,p l=p i+q a := by
+  simpa using h {a} (Finset.singleton_subset_iff.mpr ha)
+
+theorem rest_sites (h : Contains p q i S) {a : ι} (ha : a∈S) {l : K}
+    (he : p l=p i+q a) : Contains p q l (S.erase a) := by
+  intro T ht
+  have hn : a∉T := fun h' => Finset.notMem_erase a S (ht h')
+  obtain ⟨j,hj⟩ := h (insert a T) (Finset.insert_subset ha
+    (ht.trans (Finset.erase_subset _ _)))
+  rw [Finset.sum_insert hn,← add_assoc,←he] at hj
+  exact ⟨j,hj⟩
+
+variable [Fintype K]
+open scoped Matrix.Norms.L2Operator
+
+def project (i j : K) : Grid K →L[ℂ] Spin :=
+  LinearMap.toContinuousLinearMap {
+    toFun := fun A => slot A i j
+    map_add' := by intros;rfl
+    map_smul' := by intros;rfl }
+
+theorem project_eq (A : Grid K) (i j : K) : project i j A=slot A i j := rfl
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! Each finite response has exactly the original total transfer.
+On every sufficiently large section the selected spin block is
+the unrooted jet of the full packet. No convergence of truncated
+matrix products is required. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Classical
+open scoped Matrix.Norms.L2Operator
+variable {K ι : Type} [Fintype K] [DecidableEq K] [DecidableEq ι]
+    (z : Line) (u q : ι → Momentum) {p : K → Momentum} (hp : Function.Injective p)
+
+def waves (p : K → Momentum) (u q : ι → Momentum) (a : ι) := vertex p (q a) (u a)
+
+include hp
+theorem identify (cs : List Bool) (S : Finset ι) (i j : K)
+    (hs : Contains p q i S) :
+    slot (response z (grid p) (waves p u q) cs S) i j=
+      if p j=p i+∑ a∈S,q a then jet z u q ∅ cs S (p i) else 0 := by
+  induction cs,S using jet_induct generalizing i with
+  | start S =>
+    by_cases h : S=∅
+    · simp only [h,jet.eq_1,response.eq_1,if_true,slot_one,Finset.sum_empty,add_zero,
+        hp.eq_iff,eq_comm (a:=i) (b:=j)]
+    · simp only [jet.eq_1,response.eq_1,if_neg h,ite_self];rfl
+  | stepper c cs S ih jf =>
+    let V := waves p u q
+    let w := chooseLine z c
+    have hclear : blockGap w (grid p)*response z (grid p) V (c::cs) S =
+        response z (grid p) V cs S+∑ a∈S,V a*response z (grid p) V (c::cs) (S.erase a) := by
+      rw [response_cons,←mul_assoc,block_id (grid_hermitian p),one_mul]
+    have he := congrArg (project i j) hclear
+    simp only [map_add,map_sum,project_eq,V,apply_gap,ih i hs] at he
+    have hx (a : ι) (ha : a∈S) :
+        slot (waves p u q a*response z (grid p) (waves p u q) (c::cs) (S.erase a)) i j=
+        if p j=p i+∑ b∈S,q b then diracSlash (u a) *
+          walk ∅ q a (jet z u q ∅ (c::cs) (S.erase a)) (p i) else 0 := by
+      obtain ⟨l,hl⟩ := next_site hs ha
+      rw [waves,apply_vertex hp _ _ _ j hl,jf a ha l (rest_sites hs ha hl),hl,
+        add_assoc,Finset.add_sum_erase S q ha,empty_walk _ _ _ (Finset.notMem_empty a),
+        mul_ite,mul_zero]
+    rw [Finset.sum_congr rfl hx,Finset.sum_ite_irrel,Finset.sum_const_zero] at he
+    apply_fun (fun A => gap w (p i)*A) using
+      Function.LeftInverse.injective (g:=fun A => kernel w (p i)*A)
+        (by intro A;dsimp;rw [←mul_assoc,kernel_gap,one_mul])
+    dsimp only
+    rw [he]
+    split
+    · exact (step z u q ∅ c cs S (p i)).symm
+    · simp
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The selected Fourier coefficient stabilizes exactly on each
+sufficiently large section. For a physical plane of transfer Q,
+the row-to-column increment in these formulas is q = −Q.
+Original momentum conservation is imposed before rooting. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Classical
+open scoped Matrix.Norms.L2Operator
+variable {K ι : Type} [Fintype K] [DecidableEq K] [DecidableEq ι]
+    (D : Rule) (u q : ι → Momentum) {S : Finset ι} (hS : S≠∅)
+
+def lineTerm (S : Finset ι) (k : Momentum) (s : Bool) (w : ℝ) :=
+  mult D (rim w s) • jet (w,s) u q ∅ (profile D) S k
+
+def rowValue (S : Finset ι) (k : Momentum) :=
+  denomC⁻¹ • ((∫ w,lineTerm D u q S k false w)-(∫ w,lineTerm D u q S k true w))
+
+include hS
+theorem project_term {p : K → Momentum} (hp : Function.Injective p) {i j : K}
+    (hc : Contains p q i S) (he : p j=p i+∑ a∈S,q a) (s : Bool) (w : ℝ) :
+    project i j (part D s (grid p) (waves p u q) S w)=lineTerm D u q S (p i) s w := by
+  rw [part,if_neg hS,sub_zero,map_smul,project_eq,identify (w,s) u q hp _ S i j hc,
+    if_pos he,lineTerm]
+
+theorem transport {p : K → Momentum} (hp : Function.Injective p) {i j : K}
+    (hc : Contains p q i S) (he : p j=p i+∑ a∈S,q a) :
+    slot (coefficient D (grid p) (waves p u q) S) i j=rowValue D u q S (p i) := by
+  letI : Nonempty K := ⟨i⟩
+  have h (s) := part_int D (grid_hermitian p) (waves p u q) S s
+  rw [←project_eq,coefficient,if_neg hS,zero_add,map_smul,map_sub,
+    ← (project i j).integral_comp_comm (h false),← (project i j).integral_comp_comm (h true)]
+  simp_rw [project_term D u q hS hp hc he]
+  rfl
+
+theorem diagonal_term {p : K → Momentum} (hp : Function.Injective p) (i : K)
+    (hc : Contains p q i S) (he : ∑ a∈S,q a=0) :
+    slot (coefficient D (grid p) (waves p u q) S) i i=rowValue D u q S (p i) :=
+  transport D u q hS hp hc (by rw [he,add_zero])
+
+theorem term_int (k : Momentum) (s : Bool) : Integrable (lineTerm D u q S k s) := by
+  obtain ⟨P,i,hi,hc⟩ := sector_exists k q S
+  obtain ⟨j,hj⟩ := hc S (Finset.Subset.refl S)
+  letI : Nonempty P := ⟨i⟩
+  have h := part_int D (grid_hermitian (fun i : P => i.val)) (waves (fun i : P => i.val) u q) S s
+  refine ((project i j).integrable_comp h).congr (ae_of_all _ fun w => ?_)
+  rw [←hi]
+  exact project_term D u q hS Subtype.val_injective hc hj s w
+
+end UV.PairPlane.Diagonal
+
+end
+
+/-! The resulting differentiated closed operator at every base
+point is the heat of the full square. The second-order contact is
+already present in this square. No vertex is assigned separately. -/
+
+noncomputable section
+open MeasureTheory Filter Set Complex
+open scoped Topology ComplexConjugate
+namespace UV.PairPlane.Diagonal
+
+set_option maxHeartbeats 1500000
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+variable {J ι : Type} [Fintype J] [DecidableEq J] [DecidableEq ι]
+
+theorem heat_zero {B : Mat J} (h : IsHermitian B) (V : ι → Mat J) :
+    coefficient .closed B V ∅=NormedSpace.exp ℂ (-(B*B)) := by
+  have he : -(B*B)=(rotation h).val*
+      diagonal (fun i => -((h.eigenvalues i:ℂ)^2))*((rotation h)⁻¹).val := by
+    have hg : B*B=diagMap h (fun i => (h.eigenvalues i:ℂ)^2) := by
+      simpa only [←sq,←diag_matrix] using
+        diag_mul h (fun i => (h.eigenvalues i:ℂ)) (fun i => (h.eigenvalues i:ℂ))
+    rw [hg,diagMap,←Matrix.diagonal_neg,mul_neg,neg_mul]
+  rw [free_operator h,he,NormedSpace.exp_units_conj,Matrix.exp_diagonal,diagMap]
+  congr 2
+  funext i
+  rw [Pi.coe_exp,value,Complex.ofReal_exp,Complex.ofReal_neg,Complex.ofReal_pow,
+    Complex.exp_eq_exp_ℂ]
+
+theorem contact_square (D U V : Mat J) :
+    HasDerivAt (fun t : ℝ =>
+      deriv (fun r : ℝ => (D+t • U+r • V)*(D+t • U+r • V)) 0)
+      (U*V+V*U) 0 := by
+  have hh (A B : Mat J) : HasDerivAt (fun s : ℝ => A+s • B) B 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id' (0:ℝ)).smul_const B).const_add A
+  have hk (t : ℝ) : deriv (fun r : ℝ => (D+t • U+r • V)*(D+t • U+r • V)) 0 =
+      V*(D+t • U)+(D+t • U)*V := by
+    simpa using ((hh (D+t • U) V).fun_mul (hh (D+t • U) V)).deriv
+  simp_rw [hk]
+  rw [add_comm (U*V)]
+  exact ((hh D U).const_mul V).fun_add ((hh D U).mul_const V)
 
 end UV.PairPlane.Diagonal
 

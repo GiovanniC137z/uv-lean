@@ -79,6 +79,7 @@ theorem part_fresh (D : Rule) (s : Bool) (V : ι → Mat J) (S : Finset ι)
     HasDerivAt (fun r => part D s (P r) V S w) (part D s (P t) V (insert a S) w) t := by
   unfold part
   simp only [Finset.insert_ne_empty,if_false,sub_zero]
-  exact ((response_fresh (w,s) V (profile D) S ha hp h).sub_const _).const_smul _
+  exact ((response_fresh (w,s) V (profile D) S ha hp h).sub_const
+    (if S=∅ then base D (rim w s) • (1 : Mat J) else 0)).const_smul (mult D (rim w s))
 
 end UV.PairPlane.Diagonal

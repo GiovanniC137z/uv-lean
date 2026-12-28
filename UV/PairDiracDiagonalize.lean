@@ -25,15 +25,13 @@ theorem finite_spectrum (f : J → ℂ) :
     diagMap h f=∑ i,f i • projection h i := by
   have he : diagonal f=∑ i,f i • (Matrix.single i i 1 : Mat J) := by
     ext a b
-    by_cases h' : a=b
-    · subst b
-      simp [Matrix.sum_apply,Matrix.single_apply]
-    · rw [Matrix.diagonal_apply_ne _ h',Matrix.sum_apply]
-      symm
-      exact Finset.sum_eq_zero fun i _ => by
-        by_cases hi : a=i
-        · subst i; simp [Matrix.single_apply,h',h'.symm]
-        · simp [Matrix.single_apply,hi,hi.symm]
+    rw [Matrix.sum_apply,Finset.sum_eq_single a]
+    · by_cases ha : a=b
+      · subst b; simp [Matrix.single]
+      · simp [Matrix.single,ha]
+    · intro i _ hi
+      simp [Matrix.single,hi]
+    · simp
   rw [diagMap,he]
   simp only [Finset.mul_sum,Finset.sum_mul,mul_smul_comm,smul_mul_assoc,projection]
 

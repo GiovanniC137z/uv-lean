@@ -49,7 +49,6 @@ theorem scalar_value (D : Rule) (p : ℝ) :
   | charged f hf =>
     rw [origin,scalar_open,scalar_open,side_open_value hf,value,denomC]
     have hπ : (Real.pi:ℂ)≠0 := by exact_mod_cast Real.pi_ne_zero
-    simp only [ofReal_zero]
     field_simp
     <;> ring
 
