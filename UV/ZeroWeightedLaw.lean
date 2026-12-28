@@ -6,7 +6,6 @@ unnormalized density and the original rapid depth law. -/
 
 noncomputable section
 open MeasureTheory Filter UV.SectorPlane UV.RelativeSoft UV.HeatLinkMarks
-open UV.CellSpectrum Matrix
 open scoped Topology ComplexInnerProductSpace ComplexConjugate Matrix.Norms.L2Operator
 namespace UV.RelativeSpectrum
 
@@ -15,7 +14,6 @@ set_option maxHeartbeats 1300000
 
 open UV.RelativeSoft.Chord UV.RelativeSoft.FlatPhoton UV.HeatLinkGround
 open UV.FurtherCurvatureShell UV.HeatLinkMaxwell UV.NextCurvatureLaw
-open UV.ContinueRelativeSpectralMoment
 attribute [local instance] Measure.Subtype.measureSpace
 
 local notation "V" => OSFourSpace

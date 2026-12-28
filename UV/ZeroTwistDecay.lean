@@ -53,6 +53,7 @@ theorem tail_decay {m : ℝ} (hm : 0 < m) (q a : V) :
   refine (cmul (cmul (cmul (cmul h₀ (le_refl ‖shiftSymbol a‖)) h₂)
     (le_refl ‖shiftSymbol a‖)) h₁).trans_eq ?_
   unfold remainderCost
+  simp only [div_eq_mul_inv,←inv_pow]
   ring
 
 theorem tail_summable {m : ℝ} (hm : 0 < m) :
@@ -61,6 +62,7 @@ theorem tail_summable {m : ℝ} (hm : 0 < m) :
     (fun _ => sq_nonneg _) (fun k => ?_)
   refine (pow_le_pow_left₀ (norm_nonneg _) (tail_decay hm (D.mom k) a) 2).trans_eq ?_
   unfold normalPacketWeight
-  ring
+  rw [div_pow,←pow_mul,div_eq_mul_inv]
+  rfl
 
 end UV.RelativeSpectrum.Twist

@@ -45,7 +45,7 @@ theorem pulse_obstruction (p q : ℝ) (hk : 0 < k.val 0) (hp : D.mom k = axis p)
       (c * Real.cos ⟪F.mom k,x⟫) • (osAxis 1).val := by
     rw [rescaled_cosine D k _ _ hu hk,mul_one]
     unfold c
-    exact (mul_assoc L _ _).symm
+    rw [←mul_assoc L,show F.mom k = L • D.mom k from rfl]
   apply band_nonzero F k.val k.property (Real.sqrt r.val) (axis q)
   filter_upwards [pulse_mark_zero D k (osAxis 1) r L s e (axis q) hu hk he h] with x hx
   have hb := band_entry (Real.sqrt_pos.mpr r.property.1) (osAxis 1) (F.mom k) (axis q)

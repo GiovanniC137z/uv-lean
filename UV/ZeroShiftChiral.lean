@@ -36,7 +36,7 @@ theorem shifted_kinetic (s : Finset TorusMode) :
   · ext i j
     rw [handed,mul_diagonal,diagonal_mul,neg_apply,kineticShift,blockDiagonal_apply]
     split
-    · apply Chiral.odd
+    · apply odd
       intro u x y
       simp [diracSlash,Matrix.sum_apply,gamma_same]
     · simp

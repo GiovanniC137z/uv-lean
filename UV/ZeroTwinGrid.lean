@@ -63,6 +63,6 @@ theorem neighbor_bound {m T : ℝ} (l : TorusMode) (hl : D.mom l = a+a)
     change _ = comparison D hs (a-D.mom l) e ha m (k+l)
     rw [neighbor,comparison,diagonal_reindex,FlatPhoton.momentum_add,hl,add_assoc]
   rw [eq]
-  exact ⟨(Equiv.addRight l).summable_iff.mpr H.1,by rw [(Equiv.addRight l).tsum_eq f]; exact H.2⟩
+  exact ⟨(Equiv.addRight l).summable_iff.mpr H.1,by simp only [Function.comp_apply]; rw [(Equiv.addRight l).tsum_eq f]; exact H.2⟩
 
 end UV.RelativeSpectrum.Twist
