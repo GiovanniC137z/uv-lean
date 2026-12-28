@@ -54,33 +54,41 @@ theorem uniform_joint (h : Measurable (fun z : Args × RootMomentum => F z.1 z.2
   rw [Real.norm_of_nonneg (integral_nonneg fun _ => norm_nonneg _)]
   exact (hC (s,q)).2
 
+theorem average_correction {X : Type*} [MeasurableSpace X]
+    {f : S × X → ℂ} {B : ℝ → S × X → ℂ} (hi : Measurable f) (hb : ∀ d,Measurable (B d))
+    (h : Corrects B f) :
+    Corrects (fun d x => ∫ s,B d (s,x) ∂μ) (fun x => ∫ s,f (s,x) ∂μ) ∧
+      ∀ d,Measurable (fun x => ∫ s,B d (s,x) ∂μ) := by
+  have integ {g : S × X → ℂ} (hg : Measurable g) {A : ℝ} (ha : ∀ y,‖g y‖≤A) (x : X) :
+      Integrable (fun s => g (s,x)) μ :=
+    (integrable_const A).mono' (hg.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable
+      (.of_forall fun s => ha (s,x))
+  obtain ⟨A,hA,ha⟩ := h.1
+  obtain ⟨_,_,hc⟩ := h.bound
+  refine ⟨⟨⟨A,hA,fun x => ?_⟩,?_⟩,fun d => (hb d).stronglyMeasurable.integral_prod_left'.measurable⟩
+  · simpa using norm_integral_le_of_norm_le_const (μ:=μ)
+      (f:=fun s => f (s,x)) (ae_of_all _ fun s => ha (s,x))
+  intro n
+  obtain ⟨D,hD,hd⟩ := h.2 n
+  refine ⟨D,hD,fun d hp hu x => ?_⟩
+  rw [←integral_sub (integ (hb d) (hc d hp hu) x) (integ hi ha x)]
+  simpa using norm_integral_le_of_norm_le_const
+    (μ:=μ) (f:=fun s => B d (s,x)-f (s,x)) (ae_of_all _ fun s => hd d hp hu (s,x))
+
 include hm hr hI
+
+omit [DecidableEq L] [Fintype L] in
+theorem loop_correction (h : CTCombination (ctLoop H m (r ∘ Prod.fst)) F) :
+    Corrects (fun d z => boxIntegral d (F z)) (full F) := by
+  refine ⟨full_bound hm (hr.comp measurable_fst) (fun x => hI x.1) h,fun n => ?_⟩
+  obtain ⟨A,hA,ha⟩ := winding H hm (fun x => hI x.1) h n
+  exact ⟨A,hA,fun d hd hd' x => (ha d hd hd' x).2⟩
 
 omit [DecidableEq L] [Fintype L] in
 theorem average_winding (h : CTCombination (ctLoop H m (r ∘ Prod.fst)) F) :
     Corrects (imageSum μ F) (total μ F) ∧ ∀ d,Measurable (imageSum μ F d) := by
-  obtain ⟨hu,C,hC⟩ := ct_loop_bounds hm (hr.comp measurable_fst) (fun x => hI x.1) h
+  have hu := (ct_loop_bounds hm (hr.comp measurable_fst) (fun x => hI x.1) h).1
   have hi := full_meas hm (hr.comp measurable_fst) (fun x => hI x.1) h
-  have hb := image_meas hu
-  refine ⟨⟨?_,?_⟩,fun d => (hb d).stronglyMeasurable.integral_prod_left'.measurable⟩
-  · obtain ⟨A,hA,ha⟩ := full_bound hm (hr.comp measurable_fst) (fun x => hI x.1) h
-    refine ⟨A,hA,fun q => ?_⟩
-    simpa using norm_integral_le_of_norm_le_const (μ:=μ)
-      (ae_of_all _ fun s => ha (s,q))
-  intro n
-  obtain ⟨A,hA,ha⟩ := winding H hm (fun x => hI x.1) h n
-  refine ⟨A,hA,fun d hd hd' q => ?_⟩
-  have ht : Integrable (fun s => full F (s,q)) μ :=
-    (uniform_joint μ hu hC q).integral_prod_left
-  have hdif : Integrable (fun s => boxIntegral d (F (s,q))-full F (s,q)) μ :=
-    (integrable_const (A*d^n)).mono' (((hb d).sub hi).comp
-      (measurable_id.prodMk measurable_const)).aestronglyMeasurable
-      (ae_of_all _ fun s => (ha d hd hd' (s,q)).2)
-  have he : Integrable (fun s => boxIntegral d (F (s,q))) μ := by
-    simpa only [Pi.add_def,sub_add_cancel] using hdif.add ht
-  unfold imageSum total
-  rw [←integral_sub he ht]
-  simpa using norm_integral_le_of_norm_le_const
-    (μ:=μ) (ae_of_all _ fun s => (ha d hd hd' (s,q)).2)
+  exact average_correction μ hi (image_meas hu) (loop_correction hm hr hI h)
 
 end UV.BoxLimit

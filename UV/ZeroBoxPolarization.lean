@@ -46,7 +46,11 @@ theorem regular_longitudinal (hq : Continuous q) (j : E × Bool) (i : Fin 3) :
   let p := fun z => point (if j.2 then -q z j.1 else q z j.1)
   have hp : Continuous p := by
     apply spatial_continuous.comp
-    by_cases h : j.2=true <;> simp only [h,if_true,if_false] <;> fun_prop
+    by_cases h : j.2=true
+    · simp only [if_pos h]
+      exact ((continuous_apply _).comp hq).neg
+    · simp only [if_neg h]
+      exact (continuous_apply _).comp hq
   have hc : Continuous (fun z => p z i) := (PiLp.continuous_apply 2 _ i).comp hp
   refine ⟨⟨Complex.continuous_ofReal.measurable.comp (hc.measurable.div hp.norm.measurable),
     1,fun z => ?_⟩,fun z hz => ?_⟩

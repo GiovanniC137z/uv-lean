@@ -31,19 +31,37 @@ theorem route_regular (U : CTShift H m r P K) (hm : 0<m) (hr : Measurable r)
       ContinuousAt (fun s => ctJet (v::vs) (U.D i j s (x s)) 0) z)
     (w : CTVariation P) (i j : K) :
     Regular q (fun s => U.openRoute (a s) s (x s) w i j) := by
-  refine ⟨U.open_bound hm hr (fun vs => (ha vs).1) hx w i j,?_⟩
-  intro z hz
-  have greenC (l : K) : Continuous (fun s => U.green l s (x s)) :=
-    (H.inverse_continuous hm).comp (hr'.prodMk (hc.add (hS l)))
+  have greenB (l : K) : CTBound (fun q => U.green l q (x q)) := by
+    have harg : Measurable (fun q => (r q,x q+U.shift l q)) := hr.prodMk (hx.add (U.measurable l))
+    have hc : Measurable (fun z : ℝ × RootMomentum => H.inverse m z.1 z.2) :=
+      (H.inverse_continuous hm).measurable
+    unfold green
+    refine ⟨?_,m⁻¹,fun q => ?_⟩
+    · simpa only [Function.comp_def] using hc.comp harg
+    exact (((H.data (x q + U.shift l q).2).scale (r q)).resolvent_bound hm (x q + U.shift l q).1).trans (twoBand_resolvent_bound hm 0 _).2
+  have greenR (l : K) : Regular q (fun z => U.green l z (x z)) := by
+    refine ⟨greenB l,fun z _ => ?_⟩
+    have h : Continuous (fun z => H.inverse m (r z) (x z+U.shift l z)) :=
+      (H.inverse_continuous hm).comp (hr'.prodMk (hc.add (hS l)))
+    exact h.continuousAt
+  have markR (v : P) (vs : List P) (i k : K) :
+      Regular q (fun z => ctJet (v::vs) (U.D i k z (x z)) 0) :=
+    ⟨open_vertex (U.contact v vs i k) hx,hD v vs i k⟩
   induction w generalizing i with
   | root vs =>
-    exact (greenC i).continuousAt.mul (((ha vs).2 z hz).smul continuousAt_const)
-  | neg b hb => exact (hb i).neg
-  | add b c hb hc' => exact (hb i).add (hc' i)
+    simp only [CTShift.openRoute]
+    exact (greenR i).mul ((ha vs).smul (.const _))
+  | neg b hb =>
+    simp only [CTShift.openRoute]
+    exact (hb i).neg
+  | add b c hb hc' =>
+    simp only [CTShift.openRoute]
+    exact (hb i).add (hc' i)
   | insert v vs b hb =>
     simp only [CTShift.openRoute]
-    exact tendsto_finset_sum _ fun k _ =>
-      ((greenC i).continuousAt.mul (hD v vs i k z hz)).mul (hb k)
+    exact Regular.sum _ (F:=fun k z => U.green i z (x z) *
+      ctJet (v::vs) (U.D i k z (x z)) 0 * U.openRoute (a z) z (x z) b k j)
+      fun k => ((greenR i).mul (markR v vs i k)).mul (hb k)
 
 local notation "Slot" => EuclideanSpace ℂ ι
 variable {v a : ℝ} (g : GradedGaugeCutoff v) (hv : 0<v) (ha : 0<a)
