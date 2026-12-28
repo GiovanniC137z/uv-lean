@@ -36,7 +36,7 @@ theorem regular_boundary :
   have hd : DifferentiableAt ℝ f 0 := by
     have h : DifferentiableAt ℝ (massDensity L m w) (0+s) := by
       rw [zero_add];exact density_diff hL hs w
-    exact h.comp 0 ((differentiableAt_id' (𝕜:=ℝ) (x:=(0:ℝ))).add_const s)
+    exact h.comp 0 ((differentiableAt_fun_id (𝕜:=ℝ) (x:=(0:ℝ))).add_const s)
   have hi : Integrable f := by
     apply Integrable.of_integral_ne_zero
     exact ((integral_add_right_eq_self (massDensity L m w) volume s).trans

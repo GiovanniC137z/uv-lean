@@ -24,8 +24,8 @@ theorem rate_bound {b t : ℝ} (hb : 0<b) (ht : t∈Ioc (0:ℝ) 1) :
   have h₂ : t^((2:ℝ)/3) ≤ 1 := rpow_le_one h.le ht.2 (by norm_num)
   have h₃ : exp (-b*t^((2:ℝ)/3)) ≤ 1 :=
     exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity))
-  rw [rate,norm_mul,norm_mul,norm_mul,norm_neg,norm_one,one_mul,
-    Real.norm_of_nonneg (by positivity : 0≤5*t^4),Real.norm_of_nonneg (exp_pos _).le,
+  rw [rate,norm_mul,Real.norm_of_nonneg (by positivity : 0≤5*t^4),norm_mul,norm_mul,norm_neg,norm_one,one_mul,
+    Real.norm_of_nonneg (exp_pos _).le,
     Real.norm_of_nonneg (by positivity : 0≤t^((2:ℝ)/3))]
   exact (mul_le_of_le_one_right (by positivity) (mul_le_one₀ h₃ (by positivity) h₂)).trans
     (by linarith)
@@ -33,7 +33,7 @@ theorem rate_bound {b t : ℝ} (hb : 0<b) (ht : t∈Ioc (0:ℝ) 1) :
 theorem profile_diff {b : ℝ} (hb : 0<b) :
     DifferentiableAt ℝ (fun x => ∫ t in Ioc (0:ℝ) 1,density x t) b := by
   have hd (x : ℝ) : Continuous (density x) := by unfold density;fun_prop (disch:=norm_num)
-  have hi := (hd b).continuousOn.integrableOn_Icc (a:=0) (b:=1)
+  have hi : IntegrableOn (density b) (Icc 0 1) := (hd b).continuousOn.integrableOn_Icc (a:=0) (b:=1)
   refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (μ:=volume.restrict (Ioc 0 1)) (F:=density) (F':=rate) (x₀:=b) (bound:=fun _ => 5) hb
     (Eventually.of_forall fun x => (hd x).aestronglyMeasurable)
@@ -49,7 +49,7 @@ theorem density_diff {m s L : ℝ} (hL : 0<L) (hs : 4*m^2<s) (w : ℝ) :
     DifferentiableAt ℝ (massDensity L m w) s := by
   have h : 0<s/4-m^2 := by linarith
   have hr : DifferentiableAt ℝ (radius m) s :=
-    (((differentiableAt_id' (𝕜:=ℝ) (x:=s)).div_const 4).sub_const (m^2)).sqrt h.ne'
+    (((differentiableAt_fun_id (𝕜:=ℝ) (x:=s)).div_const 4).sub_const (m^2)).sqrt h.ne'
   have hp : 0 < radius m s := sqrt_pos.mpr h
   have hf := (profile_diff (show 0 < (L*radius m s)^2 by positivity)).comp s
     ((hr.const_mul L).pow 2)

@@ -30,7 +30,7 @@ theorem two_substitute (m : ℝ) (G : ℝ → ℝ) :
     have h := (((hasDerivAt_id' r).pow 2).const_add (m^2)).const_mul 4
     convert h using 1
     simp
-    <;> ring
+    ring
   have hm : MonotoneOn (twoMass m) (Ioi 0) := by
     intro r hr s _ h
     exact mul_le_mul_of_nonneg_left (add_le_add_left

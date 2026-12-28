@@ -31,12 +31,22 @@ theorem Massive.exchangeRotation (h : D.scalarSpin) (R : Rot) (t : ℝ) (x : Int
     internal R (D.U t x) = D.U t (internal R x) :=
   DFunLike.congr_fun (D.commute t (h R)).eq.symm x
 
+theorem continuous_apply_pair {X Y Z T : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] [TopologicalSpace T] (f : X → Y → Z)
+    (h : Continuous (fun p : X × Y => f p.1 p.2)) {a : T → X} {b : T → Y}
+    (ha : Continuous a) (hb : Continuous b) :
+    Continuous (fun t => f (a t) (b t)) :=
+  h.comp (ha.prodMk hb)
+
+theorem varying_roll {Z : Type*} [TopologicalSpace Z] (A : Lorentz)
+    {v : Z → Vel} (hv : Continuous v) :
+    Continuous (fun p : Z × Spatial => roll A (v p.1) p.2) :=
+  continuous_apply_pair (roll A) (roll_cont A) (hv.comp continuous_fst) continuous_snd
+
 theorem rotate_state_cont (A : Lorentz) :
-    Continuous (fun p : Vel × Internal => internal (rotation A p.1) p.2) := by
-  have hp : Continuous (fun p : (Vel × Internal) × Spatial => roll A p.1.1 p.2) :=
-    (roll_cont A).comp (show Continuous (fun p : (Vel × Internal) × Spatial =>
-      (p.1.1,p.2)) from (continuous_fst.comp continuous_fst).prodMk continuous_snd)
-  exact internal_cont (fun p : Vel × Internal => rotation A p.1) hp (f:=Prod.snd) continuous_snd
+    Continuous (fun p : Vel × Internal => internal (rotation A p.1) p.2) :=
+  internal_cont (fun p : Vel × Internal => rotation A p.1)
+    (varying_roll (Z:=Vel × Internal) A continuous_fst) (f:=Prod.snd) continuous_snd
 
 def Massive.boost (a : W) (A : Lorentz) : Family Vel Internal where
   op v := (D.U (form a v.val)).comp (internal (rotation A.back v)).toContinuousLinearMap
@@ -46,7 +56,8 @@ def Massive.boost (a : W) (A : Lorentz) : Family Vel Internal where
   continuous := by
     have ht : Continuous (fun p : Vel × Internal => form a p.1.val) :=
       form_cont.comp (show Continuous (fun p : Vel × Internal => (a,p.1.val)) by fun_prop)
-    exact D.action_cont.comp (ht.prodMk (rotate_state_cont A.back))
+    change Continuous (fun p : Vel × Internal => D.U (form a p.1.val) (internal (rotation A.back p.1) p.2))
+    exact continuous_apply_pair (fun t u => D.U t u) D.action_cont ht (rotate_state_cont A.back)
 
 def Massive.act (a : W) (A : Lorentz) : Packets →ₗᵢ[ℂ] Packets :=
   ((D.boost a A).lift shellMeasure).comp (shift A)

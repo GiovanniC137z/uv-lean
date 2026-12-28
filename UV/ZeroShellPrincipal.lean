@@ -17,7 +17,7 @@ theorem local_test_integrable {f : ℝ → ℝ} (hf : Continuous f)
     (hf.measurable.sub (hf.measurable.comp measurable_neg)).div measurable_id
   have hneg : DifferentiableAt ℝ (fun x => f (-x)) 0 := by
     exact (show DifferentiableAt ℝ f (-(0:ℝ)) by simpa using hd).comp 0
-      ((differentiableAt_id' (𝕜:=ℝ) (x:=(0:ℝ))).neg)
+      ((differentiableAt_fun_id (𝕜:=ℝ) (x:=(0:ℝ))).neg)
   let d := deriv (fun x => f x - f (-x)) 0
   have ht : Tendsto (symmetricTest f) (𝓝[>] 0) (𝓝 d) := by
     simpa only [Pi.sub_apply,zero_add,neg_zero,sub_self,sub_zero,smul_eq_mul,←div_eq_inv_mul]
