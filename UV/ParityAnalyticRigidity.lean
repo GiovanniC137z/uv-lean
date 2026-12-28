@@ -15,7 +15,7 @@ set_option maxHeartbeats 1200000
 theorem vertical_approach (z : ℂ) :
     Tendsto (fun t : ℝ => z+t*I) (𝓝[>] 0) (𝓝 z) := by
   have h : ContinuousAt (fun t : ℝ => z+t*I) 0 := by fun_prop
-  simpa using h.continuousWithinAt (s:=Ioi (0:ℝ))
+  simpa using (h.tendsto.mono_left (nhdsWithin_le_nhds (s:=Ioi (0:ℝ))))
 
 theorem upper_rigid {F : ℂ → ℂ} (hf : UpperAnalytic F) (hr : ∀ z : ℂ,0<z.im → (F z).im=0) :
     ∃ c : ℂ,∀ z : ℂ,0<z.im → F z=c := by

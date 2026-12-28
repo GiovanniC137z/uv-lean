@@ -42,7 +42,7 @@ theorem physical_jump (ha : 0<a) :
       apply ((Complex.continuous_im.comp_aestronglyMeasurable hm).const_mul
         (-Real.pi)⁻¹).congr
       filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
-      simp only [Function.comp_apply,rim_identity G hg ha hy S hu,F]
+      simp only [rim_identity G hg ha hy S hu,F]
       field_simp
     · filter_upwards [self_mem_nhdsWithin] with y hy
       filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu

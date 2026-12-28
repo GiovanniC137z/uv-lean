@@ -32,8 +32,8 @@ theorem inward {h : ℝ} (hh : 0<h) :
     Tendsto (fun y : ℝ => h*y) (𝓝[>] 0) (𝓝[>] 0) := by
   apply tendsto_nhdsWithin_iff.mpr
   constructor
-  · simpa using (show ContinuousAt (fun y : ℝ => h*y) 0 by fun_prop).continuousWithinAt
-      (s:=Ioi (0:ℝ))
+  · simpa using ((show ContinuousAt (fun y : ℝ => h*y) 0 by fun_prop).tendsto.mono_left
+      (nhdsWithin_le_nhds (s:=Ioi (0:ℝ))))
   filter_upwards [self_mem_nhdsWithin] with y hy
   exact mul_pos hh hy
 
@@ -51,7 +51,7 @@ theorem rim_identity (ha : 0<a) (hy : 0<y) (S : ℝ) {u : ℝ} (hu : u∈Ioo (0:
   rw [panel_scale G.phase _ _ hu,he,←Complex.ofReal_mul,mul_im,ofReal_im,zero_mul,add_zero,
     ofReal_re,physical_im G hg (mul_pos hh ha) hz]
   simp only [paritySymbol,rim,add_re,add_im,ofReal_re,ofReal_im,mul_im,mul_re,I_im,I_re,
-    zero_mul,mul_zero,add_zero,sub_zero,mul_one,zero_add,neg_neg,Covariance.interior]
+    mul_zero,add_zero,sub_zero,mul_one,zero_add,neg_neg,Covariance.interior]
   field_simp
   <;> ring
 

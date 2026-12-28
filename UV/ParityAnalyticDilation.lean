@@ -23,7 +23,6 @@ theorem dilate_transform (b : ℝ → ℝ) (x z : ℂ) {h : ℝ} (hh : 0<h) :
   refine integral_congr_ae (.of_forall fun v => ?_)
   simp only [resolvent,Complex.ofReal_mul,←mul_add,mul_inv]
   field_simp
-  ring
 
 def layer (b : ℝ → ℝ) (u v : ℝ) := parityFeynman u*b (parityFeynman u*v)
 def panel (b : ℝ → ℝ) (a z : ℂ) (u : ℝ) := transform (layer b u) a z

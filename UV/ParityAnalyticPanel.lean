@@ -42,7 +42,7 @@ theorem panel_identity (ha : Guard a D) (hz : Guard z E) :
   rw [integral_integral_swap (panel_joint hb hm ha hz)]
   apply integral_congr_ae
   exact .of_forall fun v => by
-    simp only [resolvent,parityPhaseCut,layer,integral_mul_const,Complex.ofReal_integral]
+    simp only [resolvent,parityPhaseCut,layer,integral_mul_const,integral_complex_ofReal]
 
 def continuation (b : ℝ → ℝ) (a z : ℂ) := transform (parityPhaseCut b) a z
 
