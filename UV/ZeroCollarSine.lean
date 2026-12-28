@@ -89,7 +89,7 @@ theorem sine_norm (h : a<b) (k : ℕ) :
   have hn : (∫ r in a..b,sine a b k r^2)=1 := by
     apply mul_left_cancel₀ (pow_ne_zero 2 hw.ne')
     linarith
-  exact ⟨hn,by rw [he,hn,mul_one];rfl⟩
+  exact ⟨hn,by rw [he,hn,mul_one]⟩
 
 theorem sine_orthogonal (h : a<b) {j k : ℕ} (hk : j≠k) :
     (∫ r in a..b,sine a b j r*sine a b k r)=0 := by
@@ -100,8 +100,10 @@ theorem sine_orthogonal (h : a<b) {j k : ℕ} (hk : j≠k) :
   have hm : StrictMono (fun i => waveNumber a b i^2) := by
     intro i l hil
     have hp := sub_pos.mpr h
+    change waveNumber a b i^2<waveNumber a b l^2
     unfold waveNumber
-    gcongr
+    exact pow_lt_pow_left₀ (div_lt_div_of_pos_right (mul_lt_mul_of_pos_right
+      (add_lt_add_left (Nat.cast_lt.mpr hil) 1) pi_pos) hp) (by positivity) (by decide)
   exact (mul_eq_mul_right_iff.mp he).resolve_left (hm.injective.ne hk)
 
 end UV.QuarticTrace

@@ -65,6 +65,6 @@ theorem waves_form :
   simp_rw [ho] at h
   unfold cross at h
   rw [gram_form] at h
-  exact ⟨h.1,by simpa [pow_two] using h.2⟩
+  exact ⟨h.1,by simpa [quad,pow_two] using h.2⟩
 
 end UV.QuarticTrace

@@ -49,8 +49,8 @@ theorem cut_integrable {f : ℝ → ℝ} (hab : a<b) (hn : 0<n)
 
 theorem cut_sum {f : ℝ → ℝ} (hab : a<b) (hn : 0<n) (h : IntervalIntegrable f volume a b) :
     (∑ i∈Finset.range n,∫ r in cut a b n i..cut a b n (i+1),f r)=∫ r in a..b,f r := by
-  rw [intervalIntegral.sum_integral_adjacent_intervals
-    (fun i hi => cut_integrable hab hn h hi),cut_zero,cut_last _ _ hn]
+  rw [intervalIntegral.sum_integral_adjacent_intervals (a:=cut a b n) (n:=n)
+    (fun i hi => cut_integrable hab hn h (i:=i) hi),cut_zero,cut_last _ _ hn]
 
 theorem local_cost (hx : 0≤x) (ha : 0≤a) (hab : a<b) (hb : b≤1)
     (u g : ℝ → ℝ) (hu : Continuous u) (hg : Continuous g)
