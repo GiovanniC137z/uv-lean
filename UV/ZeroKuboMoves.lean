@@ -50,8 +50,7 @@ theorem base_int (F : Connection b) (d : V) :
 theorem diff_int (F : Connection b) (o d : V) :
     Integrable (fun x => ‖diff F.A (x+o) d‖^2) (cellVolume b) := by
   have hc := F.ha
-  apply bounded_int _ (B:=(2*F.M)^2)
-  · unfold diff;fun_prop
+  refine bounded_int _ (B:=(2*F.M)^2) (by unfold diff;fun_prop) ?_
   intro x
   rw [abs_of_nonneg (sq_nonneg _)]
   exact pow_le_pow_left₀ (norm_nonneg _) (diff_bound ..) _
@@ -60,7 +59,7 @@ include hB
 
 theorem control_at (o : V) : (∫ x,‖B.A (x+o)‖^2 ∂cellVolume (frame hr)) ≤ R^2*U :=
   le_trans (invariant (b:=frame hr) (fun x => ‖B.A x‖^2) (B.ha.norm.pow _)
-    (fun w x => by rw [B.periodic w]) o).le hB.base
+    (fun w x => by simp only [B.periodic w]) o).le hB.base
 
 theorem control_diff (o d : V) :
     (∫ x,‖diff B.A (x+o) d‖^2 ∂cellVolume (frame hr)) ≤ ‖d‖^2*U := by

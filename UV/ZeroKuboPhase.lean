@@ -27,11 +27,12 @@ theorem unit_lip (x : ℝ) : ‖unit x-1‖≤|x| := by
   have h (t : ℝ) : HasDerivAt f (f t*(1*z)) t :=
     ((Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const z).cexp
   have hs (t : ℝ) : ‖f t‖=1 := by
-    rw [f,show (t:ℂ)*z=((t*x:ℝ):ℂ)*Complex.I by simp [z,mul_assoc]]
+    unfold f
+    rw [show (t:ℂ)*z=((t*x:ℝ):ℂ)*Complex.I by simp [z,mul_assoc]]
     exact unit_size _
   have hh := norm_image_sub_le_of_norm_deriv_le_segment_01' (f:=f)
     (f':=fun t => f t*(1*z)) (C:=|x|) (fun t _ => (h t).hasDerivWithinAt)
-    (fun t _ => by simp [norm_mul,hs,z])
+    (fun t _ => by simp [hs,z])
   simpa [f,z,unit] using hh
 
 theorem unit_second (x : ℝ) : ‖(unit x-1)+(unit (-x)-1)‖≤x^2 := by

@@ -49,12 +49,12 @@ theorem winding_bounds {A B C : ℂ} (hk : Summable k) (hj : Summable (fun w => 
     let L := ∑' w,k w*J w^2
     ‖B-A‖^2 ≤ D*L ∧ ‖C-A‖^2 ≤ D*L ∧ ‖(B-A)+(C-A)‖≤L := by
   intro D L
-  have hu := hk.hasSum.mul hj.hasSum
-  have ht := hp.sub ha
-  have hs := hm.sub ha
+  have hu := Tendsto.mul hk.hasSum hj.hasSum
+  have ht := Tendsto.sub hp ha
+  have hs := Tendsto.sub hm ha
   exact ⟨le_of_tendsto_of_tendsto' (ht.norm.pow 2) hu
-      (difference_aux hn hb (fun w => unit_lip (J w))),
-    le_of_tendsto_of_tendsto' (hs.norm.pow 2) hu (difference_aux hn hb
+      (difference_aux (J:=J) hn hb (fun w => unit_lip (J w))),
+    le_of_tendsto_of_tendsto' (hs.norm.pow 2) hu (difference_aux (J:=J) hn hb
       (fun w => (unit_lip (-J w)).trans_eq (abs_neg _))),
     le_of_tendsto_of_tendsto' (ht.add hs).norm hj.hasSum (combined_aux hn hb J)⟩
 

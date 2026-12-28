@@ -49,7 +49,7 @@ theorem residual_eq (B : Connection (frame hr)) (o x z y : V)
     ht.integrableOn_Icc.mono_set Ioc_subset_Icc_self
   rw [residual,line,intervalIntegral.integral_of_le zero_le_one]
   simp_rw [h]
-  rw [integral_sub hi (integrable_const _),integral_const,probReal_univ,one_smul]
+  rw [integral_sub hi (integrable_const _),integral_const,segment_one,one_smul]
   rfl
 
 theorem link_formula (B : Connection (frame hr)) (o x u y : V) (w v : Net (frame hr)) :

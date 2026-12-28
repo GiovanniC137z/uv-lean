@@ -53,6 +53,7 @@ theorem slope_price (o d z : V) {t : ℝ} (ht : t∈Ioc (0:ℝ) 1) :
   rw [←integral_const_mul]
   apply integral_mono hi ((diff_int B o (d+t • z)).const_mul _)
   intro y
+  dsimp only
   rw [←mul_pow,←sq_abs]
   exact pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm ..) _
 

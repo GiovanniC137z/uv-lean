@@ -44,7 +44,8 @@ theorem component_price (d z : ℝ) :
     refine norm_image_sub_le_of_norm_deriv_le_segment_01'
       (f':=g) (fun t _ => (h t).hasDerivWithinAt) ?_
     intro t ht
-    rw [g,Real.norm_eq_abs,abs_mul,abs_sub_comm]
+    unfold g
+    rw [Real.norm_eq_abs,abs_mul,abs_sub_comm]
     apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
     apply (cos_distance _).trans
     rw [abs_div,abs_of_pos hr]

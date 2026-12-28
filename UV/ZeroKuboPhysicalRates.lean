@@ -36,7 +36,7 @@ theorem factor_pos (i j : I × Fin 4) : 0≤factor P m i j :=
 theorem model_entry (m : ℝ) (i j : I × Fin 4) :
     model P y e F.A a m i j = (factor P m i j:ℂ)* endpointSpin b a e F.A
       (sample P y i.1) (sample P y j.1) (i.2,j.2) := by
-  simp only [model,weightedData,data,Matrix.of_apply,factor,Complex.ofReal_div,
+  simp only [model,weightedData,data,Matrix.of_apply,factor,Complex.ofReal_inv,
     Complex.ofReal_mul,div_eq_mul_inv]
 
 include ha

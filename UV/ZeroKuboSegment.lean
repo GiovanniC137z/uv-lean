@@ -19,6 +19,8 @@ instance : IsProbabilityMeasure segmentLaw := by
   constructor
   simp [segmentLaw,Real.volume_Ioc]
 
+theorem segment_one : segmentLaw.real univ=1 := by simp [measureReal_def]
+
 theorem bounded_int {Y : Type} [MeasurableSpace Y] (μ : Measure Y) [IsFiniteMeasure μ]
     {f : Y → ℝ} (hf : AEStronglyMeasurable f μ) {B : ℝ} (h : ∀ y, |f y|≤B) :
     Integrable f μ :=
@@ -32,7 +34,7 @@ theorem average_square {f : ℝ → ℝ} (hf : Integrable f segmentLaw)
     (show (fun t => 2*c*f t)-(fun _ => c^2) ≤ fun t => f t^2 from
       fun t => by simp only [Pi.sub_apply];nlinarith [sq_nonneg (c-f t)])
   simp only [Pi.sub_def,integral_sub (hf.const_mul _) (integrable_const _),
-    integral_const_mul,integral_const,probReal_univ,one_smul] at h
+    integral_const_mul,integral_const,segment_one,one_smul] at h
   change 2*c*c-c^2 ≤ _ at h
   exact le_trans (show c^2≤2*c*c-c^2 by linarith) h
 
@@ -56,9 +58,10 @@ theorem segment_bound {Y : Type} [MeasurableSpace Y] (μ : Measure Y) [IsFiniteM
       (hm.stronglyMeasurable.integral_prod_right'.measurable.pow_const 2).aestronglyMeasurable
       (ae_of_all _ fun y => (Real.norm_of_nonneg (sq_nonneg _)).le.trans (hj y))
   refine ⟨hp,(integral_mono hp hi.integral_prod_left hj).trans ?_⟩
+  change (∫ y, ∫ t,f y t^2 ∂segmentLaw ∂μ)≤C
   rw [integral_integral_swap hi]
   apply le_trans (integral_mono_ae hi.integral_prod_right (integrable_const C)
     ((ae_restrict_mem measurableSet_Ioc).mono hc))
-  simp
+  rw [integral_const,segment_one,one_smul]
 
 end UV.SlabPhoton.Periodic
