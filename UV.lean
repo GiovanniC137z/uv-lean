@@ -3037,5 +3037,7 @@ import UV.OpticalEndpointPayment
 import UV.OpticalEndpointPrepared
 import UV.OpticalEndpointSample
 import UV.OpticalEndpointSpectrum
+import UV.OpticalEndpointSubcritical
 import UV.OpticalEndpointTail
 import UV.OpticalEndpointTilt
+import UV.OpticalEndpointVectors

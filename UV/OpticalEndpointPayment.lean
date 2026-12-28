@@ -56,6 +56,7 @@ theorem pay_step (hK : 0≤K) (cut : 4*exp 1*(∫ r,tail P K r ∂radialMeasure)
   let B := 8*t*exp 1*‖energyVec t f‖^2
   refine (integral_mono_of_nonneg (ae_of_all _ fun _ => mul_nonneg (sq_nonneg _) (sq_nonneg _))
     ((i.const_mul A).add ((tail_int P hK).const_mul B)) (step_dom P ht h f)).trans ?_
+  simp only [Pi.add_apply]
   rw [integral_add (i.const_mul A) ((tail_int P hK).const_mul B),
     integral_const_mul,integral_const_mul,half_norm]
   have a : 1≤A := le_add_of_nonneg_right (by positivity)

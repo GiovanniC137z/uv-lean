@@ -17,7 +17,7 @@ def node (N : ℕ) (t r : ℝ) := exp (t*clipped P N r)
 
 def tilted (N : ℕ) (ht : 0<t) (F : Test) : Test where
   f r := node P N t r * evolve t F r
-  m := ((measurable_const.mul (clip_m P N)).exp).mul (evolve_meas ht F)
+  m := ((measurable_const.mul (clip_m P N)).exp).mul (evolve_meas t F)
   nn r := mul_nonneg (exp_nonneg _) (evolve_pos ..)
   bound := by
     obtain ⟨C,b⟩ := F.bound

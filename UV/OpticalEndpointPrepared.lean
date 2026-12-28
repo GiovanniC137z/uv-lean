@@ -38,8 +38,8 @@ theorem wave_integral (f : ℝ→ℝ) :
     UV.OpticalPairVolume.prepared_weight_measurable (.of_forall fun _=>ENNReal.ofReal_lt_top)]
   apply integral_congr_ae
   exact ae_of_all _ fun r => by
-    rw [UV.OpticalPairVolume.preparedWeight,ENNReal.toReal_ofReal (by positivity),
-      smul_eq_mul,unitWave]
+    change (ENNReal.ofReal (r^4*neutralProfile r^2)).toReal*f r=_
+    rw [ENNReal.toReal_ofReal (by positivity),unitWave]
     ring
 
 structure Test where
@@ -58,7 +58,7 @@ theorem wave_mem (F : Test) : MemLp (wave F) 2 radialMeasure := by
   change ‖wave F r‖ ≤ C*‖neutralPreparedMode r‖
   rw [wave,Complex.norm_real,norm_mul,Real.norm_of_nonneg (F.nn r),hr,
     Complex.norm_real,mul_comm]
-  exact mul_le_mul_of_nonneg_right (h r) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (h r) (norm_nonneg (unitWave r))
 
 def vec (F : Test) := (wave_mem F).toLp (wave F)
 theorem vec_coe (F : Test) : (vec F:ℝ→ℂ) =ᵐ[radialMeasure] wave F :=

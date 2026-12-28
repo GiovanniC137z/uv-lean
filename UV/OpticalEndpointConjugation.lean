@@ -24,8 +24,7 @@ theorem test_integrable (F : Test) (μ : Measure ℝ) [IsFiniteMeasure μ] : Int
   apply Integrable.of_bound F.m.aestronglyMeasurable C
   exact ae_of_all _ fun x => (Real.norm_of_nonneg (F.nn x)).trans_le (h x)
 
-theorem evolve_meas (ht : 0<t) (F : Test) : Measurable (evolve t F) := by
-  letI := neutral_ground_kernel_markov ht
+theorem evolve_meas (t : ℝ) (F : Test) : Measurable (evolve t F) := by
   have a : evolve t F=fun r =>
       (∫⁻ s,ENNReal.ofReal (F.f s) ∂neutralGroundKernel t r).toReal := by
     funext r

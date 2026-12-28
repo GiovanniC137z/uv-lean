@@ -2,6 +2,7 @@ import UV.NeutralTipCellCoulombForm
 import UV.NeutralTipHeatIncrement
 import UV.NeutralTipContinuousPath
 import UV.ContinueSeamClockLimit
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-! The heat step pays for the full form energy of its output, including the inverse spectrum at zero. -/
 
@@ -251,6 +252,7 @@ theorem pay_step (hK : 0≤K) (cut : 4*exp 1*(∫ r,tail P K r ∂radialMeasure)
   let B := 8*t*exp 1*‖energyVec t f‖^2
   refine (integral_mono_of_nonneg (ae_of_all _ fun _ => mul_nonneg (sq_nonneg _) (sq_nonneg _))
     ((i.const_mul A).add ((tail_int P hK).const_mul B)) (step_dom P ht h f)).trans ?_
+  simp only [Pi.add_apply]
   rw [integral_add (i.const_mul A) ((tail_int P hK).const_mul B),
     integral_const_mul,integral_const_mul,half_norm]
   have a : 1≤A := le_add_of_nonneg_right (by positivity)
@@ -307,8 +309,8 @@ theorem wave_integral (f : ℝ→ℝ) :
     UV.OpticalPairVolume.prepared_weight_measurable (.of_forall fun _=>ENNReal.ofReal_lt_top)]
   apply integral_congr_ae
   exact ae_of_all _ fun r => by
-    rw [UV.OpticalPairVolume.preparedWeight,ENNReal.toReal_ofReal (by positivity),
-      smul_eq_mul,unitWave]
+    change (ENNReal.ofReal (r^4*neutralProfile r^2)).toReal*f r=_
+    rw [ENNReal.toReal_ofReal (by positivity),unitWave]
     ring
 
 structure Test where
@@ -327,7 +329,7 @@ theorem wave_mem (F : Test) : MemLp (wave F) 2 radialMeasure := by
   change ‖wave F r‖ ≤ C*‖neutralPreparedMode r‖
   rw [wave,Complex.norm_real,norm_mul,Real.norm_of_nonneg (F.nn r),hr,
     Complex.norm_real,mul_comm]
-  exact mul_le_mul_of_nonneg_right (h r) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (h r) (norm_nonneg (unitWave r))
 
 def vec (F : Test) := (wave_mem F).toLp (wave F)
 theorem vec_coe (F : Test) : (vec F:ℝ→ℂ) =ᵐ[radialMeasure] wave F :=
@@ -367,8 +369,7 @@ theorem test_integrable (F : Test) (μ : Measure ℝ) [IsFiniteMeasure μ] : Int
   apply Integrable.of_bound F.m.aestronglyMeasurable C
   exact ae_of_all _ fun x => (Real.norm_of_nonneg (F.nn x)).trans_le (h x)
 
-theorem evolve_meas (ht : 0<t) (F : Test) : Measurable (evolve t F) := by
-  letI := neutral_ground_kernel_markov ht
+theorem evolve_meas (t : ℝ) (F : Test) : Measurable (evolve t F) := by
   have a : evolve t F=fun r =>
       (∫⁻ s,ENNReal.ofReal (F.f s) ∂neutralGroundKernel t r).toReal := by
     funext r
@@ -434,7 +435,7 @@ def node (N : ℕ) (t r : ℝ) := exp (t*clipped P N r)
 
 def tilted (N : ℕ) (ht : 0<t) (F : Test) : Test where
   f r := node P N t r * evolve t F r
-  m := ((measurable_const.mul (clip_m P N)).exp).mul (evolve_meas ht F)
+  m := ((measurable_const.mul (clip_m P N)).exp).mul (evolve_meas t F)
   nn r := mul_nonneg (exp_nonneg _) (evolve_pos ..)
   bound := by
     obtain ⟨C,b⟩ := F.bound
@@ -891,6 +892,142 @@ theorem boundary_finite (ht : 0<T) (G F : Boundary) :
   simp_rw [←ofReal_norm_eq_enorm,Real.norm_of_nonneg
     (mul_nonneg (mul_nonneg (G.nn _) (exp_nonneg _)) (F.nn _))]
   exact (h G F).trans_lt ENNReal.ofReal_lt_top
+
+end UV.OpticalMoment
+
+end
+
+/-! The ground-state change of density is exact for every radial L² vector, even unbounded vectors and either singular endpoint. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.NeutralTipPair UV.NeutralTipCharge UV.OpticalCurrentCone
+open private UV.OpticalPairVolume.prepared_weight_measure UV.OpticalPairVolume.prepared_weight_measurable
+  UV.OpticalPairVolume.preparedWeight from UV.NeutralTipGroundKernel
+
+def ratio (v : RadialL2) (r : ℝ) := ‖v r‖/|unitWave r|
+
+theorem wave_pos {r : ℝ} (hr : r∈Ioo (0:ℝ) 1) : 0<unitWave r :=
+  mul_pos (sq_pos_of_pos hr.1) (neutral_profile_normalized.2.1 _ hr)
+
+theorem scaled_square (v : RadialL2) {r : ℝ} (hr : r∈Ioo (0:ℝ) 1) :
+    unitWave r^2*ratio v r^2=‖v r‖^2 := by
+  rw [ratio,div_pow,sq_abs,←mul_div_assoc,mul_div_cancel_left₀ _ (pow_ne_zero 2 (wave_pos hr).ne')]
+
+def endpoint (v : RadialL2) : Boundary where
+  f := ratio v
+  nn r := div_nonneg (norm_nonneg _) (abs_nonneg _)
+  m := (Lp.stronglyMeasurable v).measurable.norm.div wave_m.abs
+  sq := by
+    unfold law
+    rw [UV.OpticalPairVolume.prepared_weight_measure,integrable_withDensity_iff_integrable_smul'
+      UV.OpticalPairVolume.prepared_weight_measurable (.of_forall fun _=>ENNReal.ofReal_lt_top)]
+    have i := (memLp_two_iff_integrable_sq_norm
+      (Lp.stronglyMeasurable v).aestronglyMeasurable).mp (Lp.memLp _)
+    apply i.congr
+    filter_upwards [radial_in] with r hr
+    change ‖v r‖^2=(ENNReal.ofReal (r^4*neutralProfile r^2)).toReal*ratio v r^2
+    rw [ENNReal.toReal_ofReal (by positivity),←scaled_square v hr,unitWave]
+    ring
+
+theorem endpoint_norm (v : RadialL2) : size (endpoint v) = ‖v‖ := by
+  have h : (∫ r,(endpoint v).f r^2 ∂law)=‖v‖^2 := by
+    rw [wave_integral,←half_norm]
+    exact integral_congr_ae (radial_in.mono fun _ hr => scaled_square v hr)
+  rw [size,h,sqrt_sq (norm_nonneg _)]
+
+def markedPath (P : Cost) {T : ℝ} (v w : RadialL2) (p : RadialHistory T) :=
+  ratio v (p.val 0)*exp (neutralRadialOccupation P.V p)*ratio w (p.val T)
+
+theorem positive_moment (P : Cost) {T : ℝ} (ht : 0<T) :
+    ∃ C>0,∀ v w : RadialL2,
+      Integrable (markedPath P v w) (neutralContinuousRadialLaw ht) ∧
+      (∫ p,markedPath P v w p ∂neutralContinuousRadialLaw ht) ≤ ‖v‖*(C*‖w‖) := by
+  obtain ⟨C,c,b⟩ := all_endpoints P ht
+  refine ⟨C,c,fun v w=>?_⟩
+  have i : Integrable (markedPath P v w) (neutralContinuousRadialLaw ht) :=
+    boundary_finite P ht (endpoint v) (endpoint w)
+  have a := b (endpoint v) (endpoint w)
+  rw [endpoint_norm,endpoint_norm] at a
+  refine ⟨i,?_⟩
+  apply (ENNReal.ofReal_le_ofReal_iff (by positivity : 0≤‖v‖*(C*‖w‖))).mp
+  rw [ofReal_integral_eq_lintegral_ofReal i (.of_forall fun p=>
+    mul_nonneg (mul_nonneg ((endpoint v).nn _) (exp_nonneg _)) ((endpoint w).nn _))]
+  exact a
+
+end UV.OpticalMoment
+
+end
+
+/-! Below the inverse-square endpoint the occupied potential is infinitesimal in form norm, without restricting its coupling constant. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.NeutralTipPair
+def inverse (s r : ℝ) := |r|^(-s)
+theorem inverse_nn (s r : ℝ) : 0 ≤ inverse s r := Real.rpow_nonneg (abs_nonneg _) _
+theorem inverse_ct (s : ℝ) : ContinuousOn (inverse s) (Ioi 0) := by
+  apply continuous_abs.continuousOn.rpow_const
+  exact fun r hr => Or.inl (abs_ne_zero.mpr (show 0<r from hr).ne')
+
+def power {s : ℝ} (hs : s<2) : Cost where
+  V := inverse s
+  nn := inverse_nn _
+  measurable := continuous_abs.measurable.pow_const _
+  cont := inverse_ct s
+  small := by
+    have i : IntegrableOn (fun r:ℝ=>r^(-s+1)) (Ioc 0 1) := by
+      rw [integrableOn_Ioc_iff_integrableOn_Ioo,intervalIntegral.integrableOn_Ioo_rpow_iff zero_lt_one]
+      linarith
+    apply Integrable.congr i
+    filter_upwards [radial_in] with r hr
+    rw [inverse,abs_of_pos hr.1,Real.rpow_add_one hr.1.ne',mul_comm]
+
+def scale (P : Cost) {c : ℝ} (hc : 0≤c) : Cost where
+  V r := c*P.V r
+  nn r := mul_nonneg hc (P.nn _)
+  measurable := measurable_const.mul P.measurable
+  cont := continuousOn_const.mul P.cont
+  small := (P.small.const_mul c).congr (.of_forall fun _=>by ring)
+
+def plus (P Q : Cost) : Cost where
+  V r := P.V r+Q.V r
+  nn r := add_nonneg (P.nn _) (Q.nn _)
+  measurable := P.measurable.add Q.measurable
+  cont := P.cont.add Q.cont
+  small := (P.small.add Q.small).congr (.of_forall fun r=>by simp [mul_add])
+
+def occupy (P : Cost) {T : ℝ} (p : RadialHistory T) := neutralRadialOccupation P.V p
+
+theorem sampled_cont (P : Cost) {T : ℝ} (p : RadialHistory T) :
+    ContinuousOn (fun t=>P.V (p.val t)) (Icc 0 T) :=
+  P.cont.comp p.val.continuous.continuousOn p.property
+
+theorem occupy_nonneg (P : Cost) {T : ℝ} (ht : 0<T) (p : RadialHistory T) :
+    0≤occupy P p := intervalIntegral.integral_nonneg ht.le fun _ _ => P.nn _
+
+theorem occupy_scale (P : Cost) {T c : ℝ} (hc : 0≤c) (p : RadialHistory T) :
+    occupy (scale P hc) p=c*occupy P p :=
+  intervalIntegral.integral_const_mul c _
+
+theorem occupy_add (P Q : Cost) {T : ℝ} (ht : 0<T) (p : RadialHistory T) :
+    occupy (plus P Q) p=occupy P p+occupy Q p :=
+  intervalIntegral.integral_add ((sampled_cont P p).intervalIntegrable_of_Icc ht.le)
+    ((sampled_cont Q p).intervalIntegrable_of_Icc ht.le)
 
 end UV.OpticalMoment
 
