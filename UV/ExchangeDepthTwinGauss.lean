@@ -19,6 +19,19 @@ variable {T d κ m : ℝ}
 def gaussSingle (d : ℝ) (q : ReturnHistory T) (v : ℝ) :=
   coulombEnergy (fun _=>d) ((2*π/d)^3) (q.1.2.val v) (active q v)
 
+theorem constant_charge {a b V : ℝ} (hd : 0<d) (hv : 0<V)
+    (r : C(ℝ,ℝ)) (z : Spatial) (p : ∀ v∈Icc a b,0<r v) :
+    IntegrableOn (fun v => coulombEnergy (fun _=>d) V (r v) z) (Ioc a b) := by
+  have mf := (measurable_coulomb_energy (fun _=>d) V).comp
+    (r.continuous.measurable.prodMk (show Measurable (fun _ : ℝ => z) from measurable_const))
+  have i : IntegrableOn (fun v => (r v)⁻¹) (Ioc a b) :=
+    (r.continuous.continuousOn.inv₀ (fun v hv => (p v hv).ne')).integrableOn_Icc.mono_set
+      Ioc_subset_Icc_self
+  apply (i.const_mul (26/(V*d^3))).mono' mf.aestronglyMeasurable
+  filter_upwards [ae_restrict_mem (μ:=volume) (measurableSet_Ioc (a:=a) (b:=b))] with v h
+  have w := (coulomb_energy_bound (δ:=fun _ => d) hd (fun _=>le_rfl) hv (p _ (Ioc_subset_Icc_self h)) z).2
+  exact (Real.norm_of_nonneg w.1).le.trans w.2
+
 theorem activeSingle (hd : 0<d) (q : ReturnHistory T) (h : onSlab q) :
     Integrable (gaussSingle d q) (slab T) ∧
       (∫ v,gaussSingle d q v ∂slab T)=returnGauss d q := by
@@ -32,16 +45,7 @@ theorem activeSingle (hd : 0<d) (q : ReturnHistory T) (h : onSlab q) :
   have j : IntegrableOn f (span q) := by
     have pos (v : ℝ) (hv : v∈Icc q.1.1.1 q.1.1.2) :=
       q.1.2.property v ⟨h.1.le.trans hv.1,hv.2.trans h.2.2.le⟩
-    have i : IntegrableOn (fun v => (q.1.2.val v)⁻¹) (span q) :=
-      (q.1.2.val.continuous.continuousOn.inv₀ (fun v hv => (pos v hv).ne')).integrableOn_Icc.mono_set
-        Ioc_subset_Icc_self
-    have mf : Measurable f := (measurable_coulomb_energy (fun _=>d) V).comp
-      (q.1.2.val.continuous.measurable.prodMk (show Measurable (fun _ : ℝ => firstLift q) from measurable_const))
-    apply (i.const_mul (26/(V*d^3))).mono' mf.aestronglyMeasurable
-    filter_upwards [ae_restrict_mem (μ:=volume) (show MeasurableSet (span q) from measurableSet_Ioc)] with v hv
-    have b := (coulomb_energy_bound (δ:=fun _ => d) hd (fun _=>le_rfl) (show 0<V by unfold V; positivity)
-      (pos _ (Ioc_subset_Icc_self hv)) (firstLift q)).2
-    exact (Real.norm_of_nonneg b.1).le.trans b.2
+    exact constant_charge hd (show 0<V by unfold V; positivity) q.1.2.val (firstLift q) pos
   rw [eqn]
   exact ⟨span_int q h j,span_integral q h f⟩
 

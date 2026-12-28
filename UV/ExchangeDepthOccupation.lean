@@ -98,6 +98,7 @@ theorem both_lower (q : Twin T) (hq : onSlab (left q) ∧ onSlab (right q)) :
   intro v
   have nn : 0≤clock p v := by unfold clock; positivity
   by_cases x : v∈span (left q) <;> by_cases y : v∈span (right q) <;>
-    norm_num [U,pairCount,countAt,x,y] <;> linarith
+    norm_num [U,pairCount,countAt,x,y]
+  linarith
 
 end UV.BandExchange
