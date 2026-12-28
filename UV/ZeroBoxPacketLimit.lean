@@ -67,7 +67,10 @@ theorem packet_limit :
   · exact (hB.mul_prod hF).const_mul _
   filter_upwards [hc,packet_nonzero G R (J:=J)] with z hz hz'
   have he := read_limit G R hd ht z
+  have he₁ := (continuous_fst.tendsto z).comp he
+  have he₂ := (continuous_snd.tendsto z).comp he
+  have he₃ := (continuous_fst.tendsto z.2).comp he₂
   exact hz.mul (((ψ.continuous.tendsto _).comp
-    (he.snd.fst.prodMk_nhds he.fst)).mul (packetLine_cont G R g L hv he.snd hz'))
+    (he₃.prodMk_nhds he₁)).mul (packetLine_cont G R g L hv he₂ hz'))
 
 end UV.BoxLimit

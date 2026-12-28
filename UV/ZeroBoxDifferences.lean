@@ -27,16 +27,19 @@ def Mixed (τ : I → ℝ → Q → Q) : ℕ → ℝ → (Q → ℂ) → Prop
   | 0,A,f => ∀ s,‖f s‖≤A
   | k+1,A,f => (∀ s,‖f s‖≤A) ∧ ∀ i t,Mixed τ k (A*‖t‖) (delta τ i t f)
 
+omit [MeasurableSpace Q] in
 theorem Mixed.bound (h : Mixed τ k A f) : ∀ s,‖f s‖≤A := by
   cases k with
   | zero => exact h
   | succ => exact h.1
 
+omit [MeasurableSpace Q] in
 theorem Mixed.drop (h : Mixed τ (k+1) A f) : Mixed τ k A f := by
   induction k generalizing A f with
   | zero => exact h.1
   | succ k ih => exact ⟨h.1,fun j t => ih (h.2 j t)⟩
 
+omit [MeasurableSpace Q] in
 theorem Mixed.mono (h : Mixed τ k A f) (ht : A≤B) : Mixed τ k B f := by
   induction k generalizing f A B with
   | zero => exact fun s => (h.bound s).trans ht
@@ -56,6 +59,7 @@ theorem Mixed.shift (h : Mixed τ k A f) (ha : Translations τ) (i : I) (t : ℝ
     rw [he]
     exact ih (h.2 j a)
 
+omit [MeasurableSpace Q] in
 theorem Mixed.scale (h : Mixed τ k A f) (t : ℝ) :
     Mixed τ k (A*‖t‖) (fun s => t • f s) := by
   induction k generalizing f A with
@@ -68,7 +72,8 @@ theorem Mixed.scale (h : Mixed τ k A f) (t : ℝ) :
     · rw [norm_smul,mul_comm]
       exact mul_le_mul_of_nonneg_right (h.bound _) (norm_nonneg _)
     have he : delta τ i a (fun s => t • f s) = fun s => t • delta τ i a f s := by
-      simp only [delta,smul_sub]
+      funext s
+      exact (smul_sub t _ _).symm
     rw [he,mul_right_comm A]
     exact ih (h.2 i a)
 

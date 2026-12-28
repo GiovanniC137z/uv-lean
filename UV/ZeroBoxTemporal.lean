@@ -81,9 +81,13 @@ theorem temporal_cancellation (hr : |r|≤1) (hn : ν≠0) (w : Cycle) :
     change f z = a⁻¹ • (g z-g (advanceTime ν z))
     rw [←show a • f z=g z-g (advanceTime ν z) from hs,inv_smul_smul₀ ha]
   have hi : Integrable g := cycle_integrable H hm r hr w
+  have hp : MeasurePreserving (fun z : RootMomentum => z+(ν,0)) volume volume :=
+    (measurePreserving_add_right volume ν).prod (measurePreserving_add_right volume (0:Spatial))
+  have hj : Integrable (fun z : RootMomentum => g (z+(ν,0))) := hi.comp_measurePreserving hp
+  have hu : (∫ z : RootMomentum,g (z+(ν,0)))=∫ z,g z :=
+    hp.integral_comp (Homeomorph.addRight _).measurableEmbedding g
   rw [he]
-  refine ⟨(hi.sub (hi.comp_add_right _)).smul _,?_⟩
-  rw [integral_smul,integral_sub hi (hi.comp_add_right _),integral_add_right_eq_self,sub_self,
-    smul_zero]
+  refine ⟨(hi.sub hj).smul _,?_⟩
+  rw [integral_smul,integral_sub hi hj,hu,sub_self,smul_zero]
 
 end UV.BoxLimit

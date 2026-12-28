@@ -74,7 +74,7 @@ theorem Raw.plus (h : Raw A F) (k : Raw B G) : Raw (A+B) (fun z => F z+G z) := b
       (∫ p,‖f p+g p‖)≤A+B := by
     apply (integral_mono (hf.add hg).norm (hf.norm.add hg.norm)
       (fun x => norm_add_le _ _)).trans
-    rw [integral_add hf.norm hg.norm]
+    simp only [Pi.add_apply,integral_add hf.norm hg.norm]
     exact add_le_add ha hb
   refine ⟨h.meas.add k.meas,h.joint.add k.joint,bound h.joint k.joint h.total k.total,?_,?_⟩
   · intro d hd hd' a
@@ -90,7 +90,7 @@ theorem Raw.plus (h : Raw A F) (k : Raw B G) : Raw (A+B) (fun z => F z+G z) := b
 
 theorem Raw.scale (h : Raw A F) {u : ℂ} (hu : ‖u‖≤B) :
     Raw (B*A) (fun z => u • F z) := by
-  have bound {f : RootMomentum → ℂ} (hf : Integrable f) (ha : (∫ p,‖f p‖)≤A) :
+  have bound {f : RootMomentum → ℂ} (_hf : Integrable f) (ha : (∫ p,‖f p‖)≤A) :
       (∫ p,‖u • f p‖)≤B*A := by
     simp only [norm_smul,integral_const_mul]
     exact mul_le_mul hu ha (integral_nonneg fun _ => norm_nonneg _) ((norm_nonneg _).trans hu)
