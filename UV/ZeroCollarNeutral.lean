@@ -43,14 +43,14 @@ theorem neutral_solution {e : ℝ} (he : 0<e) {f : RealRadialL2} (hf : ‖f‖=1
   have ht : r^2≤1 := by nlinarith [ha.2]
   simp only [wall,zero_div,add_zero,abs_mul]
   have hm : |2/r^2-e⁻¹|≤2/r^2+e⁻¹ := by
-    simpa only [abs_of_pos (show 0<(2:ℝ)/r^2 by positivity),abs_of_pos (inv_pos.mpr he)]
-      using abs_sub (2/r^2) e⁻¹
+    apply (abs_sub _ _).trans_eq
+    rw [abs_of_nonneg (by positivity : (0:ℝ)≤2/r^2),abs_of_pos (inv_pos.mpr he)]
   calc
     _ ≤ (2/r^2+e⁻¹)*(A*r^2) := mul_le_mul hm (hb e f he hf hef r ha)
       (abs_nonneg _) (by positivity)
     _ = (2+e⁻¹*r^2)*A := by field_simp
-    _ ≤ (2+e⁻¹)*A := mul_le_mul_of_nonneg_right (by gcongr;exact mul_le_of_le_one_right
-      (inv_pos.mpr he).le ht) hA
+    _ ≤ (2+e⁻¹)*A := mul_le_mul_of_nonneg_right
+      (add_le_add le_rfl (mul_le_of_le_one_right (inv_pos.mpr he).le ht)) hA
 
 theorem neutral_tower {ι : Type} (b : HilbertBasis ι ℝ RealRadialL2) (e : ι → ℝ)
     (hp : ∀ i,0<e i) (he : ∀ i,neutralGreenOperator (b i)=e i • b i) :

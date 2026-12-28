@@ -59,7 +59,7 @@ theorem translated_jets (L : CTTranslation Z P) (H : RootedHopping ι)
 
 theorem contact_cont [FirstCountableTopology Z] (H : RootedHopping ι)
     (w : CTRootedVertex Z P) (hw : Flowing w) {x : Z → RootMomentum}
-    (hx : Continuous x) (hm : Measurable x) (v : P) (vs : List P) :
+    (hx : Continuous x) (_hm : Measurable x) (v : P) (vs : List P) :
     Continuous (fun s => ctJet (v::vs) (w.W H s (x s)) 0) := by
   cases w with
   | temporal => exact continuous_const
@@ -72,9 +72,7 @@ theorem contact_cont [FirstCountableTopology Z] (H : RootedHopping ι)
         (w.base s) (fun j => w.photon j s) (x s).2).2]
       rfl
     simp only [he,ctJet_amp (ha.sub contDiff_const)]
-    have hr := open_hop (fun _ : Z => fun _ : Empty => (0:OSFourSpace)) H w hw.1 hw.2 hm hx
-    exact continuous_const.smul (continuous_iff_continuousAt.mpr
-      fun z => hr.2 z (fun e => e.elim))
+    exact continuous_const.smul (open_hop H w hw.1 hw.2 hx)
   | translated L u a ha =>
     have he (s : Z) :
         (CTRootedVertex.translated L u a ha).W H s (x s) =

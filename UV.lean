@@ -2986,3 +2986,7 @@ import UV.ZeroCollarMatch
 import UV.ZeroCollarUpper
 import UV.ZeroCollarGaussian
 import UV.ZeroCollarCostSum
+import UV.ZeroCollarTop
+import UV.ZeroCollarSine
+import UV.ZeroCollarLocal
+import UV.ZeroCollarWell
