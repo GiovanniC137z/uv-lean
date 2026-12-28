@@ -59,7 +59,7 @@ theorem gauss_mode_nn (δ : Fin 3→ℝ) (r : ℝ) (x z : Fin 2→Spatial) (k : 
 
 theorem gauss_nn {V : ℝ} (hV : 0<V) (δ : Fin 3→ℝ) (r : ℝ) (x z : Fin 2→Spatial) :
     0≤exchangeGaussEnergy δ V r x z :=
-  div_nonneg (tsum_nonneg (gauss_mode_nn ..)) hV.le
+  div_nonneg (tsum_nonneg (gauss_mode_nn δ r x z)) hV.le
 
 theorem meas_gauss (δ : Fin 3→ℝ) (V : ℝ) {X : Ω→ℝ}
     {x z : Ω→Fin 2→Spatial} (mX : Measurable X)
