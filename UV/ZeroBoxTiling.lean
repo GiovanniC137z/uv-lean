@@ -53,7 +53,7 @@ theorem floor_shift (x : Spatial) : ‖floorAt d x - x‖ ≤ 3*d := by
     exact abs_le.mpr ⟨by linarith [h.2],by linarith [h.1]⟩
   have hu : u = ∑ j : Fin 3,EuclideanSpace.single j (u j) := by
     ext i
-    change _ = (EuclideanSpace.proj i : Spatial →L[ℝ] ℝ) _
+    change u i = (EuclideanSpace.proj i : Spatial →L[ℝ] ℝ) (∑ j : Fin 3,EuclideanSpace.single j (u j))
     rw [map_sum]
     change _ = ∑ j : Fin 3,(EuclideanSpace.single j (u j)) i
     simp [EuclideanSpace.single_apply]

@@ -2919,3 +2919,7 @@ import UV.ZeroBoxStep
 import UV.ZeroBoxRate
 import UV.ZeroBoxWilsonJet
 import UV.ZeroBoxWilsonLine
+import UV.ZeroBoxWeighted
+import UV.ZeroBoxWilsonGrid
+import UV.ZeroBoxRaw
+import UV.ZeroBoxUniform

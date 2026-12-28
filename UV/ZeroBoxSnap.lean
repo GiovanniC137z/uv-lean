@@ -30,7 +30,7 @@ theorem sample_meas (d : ℝ) : Measurable (sample d) :=
         ((index_meas d).comp orderedPhotonChart.measurable.snd)))
 
 theorem sample_time (d : ℝ) (x : V) : sample d x 0=x 0 := by
-  rw [←ordered_photon_chart_time,sample,MeasurableEquiv.apply_symm_apply]
+  rw [←ordered_photon_chart_time (p:=sample d x),sample,MeasurableEquiv.apply_symm_apply]
 
 theorem sample_point (d : ℝ) (x : V) :
     point (sample d x) = node d (index d (point x)) := by
@@ -59,7 +59,8 @@ theorem sample_error (x : V) : ‖sample d x - x‖ ≤ 4*d := by
     | succ j =>
       have h := (index_cell hd (point x) _).mp rfl j
       change ‖sample d x j.succ-x j.succ‖ ≤ _
-      rw [←ordered_photon_chart_space,←ordered_photon_chart_space]
+      rw [←ordered_photon_chart_space (p:=sample d x) (j:=j),
+        ←ordered_photon_chart_space (p:=x) (j:=j)]
       change ‖point (sample d x) j-point x j‖ ≤ _
       rw [sample_point,Real.norm_eq_abs]
       change |d*(index d (point x) j:ℝ)-point x j|≤d
@@ -67,7 +68,7 @@ theorem sample_error (x : V) : ‖sample d x - x‖ ≤ 4*d := by
   let u := sample d x-x
   have hu : u = ∑ j : Fin 4,EuclideanSpace.single j (u j) := by
     ext i
-    change _ = (EuclideanSpace.proj i : V →L[ℝ] ℝ) _
+    change u i = (EuclideanSpace.proj i : V →L[ℝ] ℝ) (∑ j : Fin 4,EuclideanSpace.single j (u j))
     rw [map_sum]
     change _ = ∑ j : Fin 4,(EuclideanSpace.single j (u j)) i
     simp [EuclideanSpace.single_apply]

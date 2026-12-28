@@ -59,7 +59,7 @@ theorem across_cube {d M : ℝ} (hd : 0<d) {F : Spatial → ℂ}
   let v (i : Fin 3) := y i • (axis i).val
   have hv : ∑ i,v i = y := by
     ext j
-    change (EuclideanSpace.proj j : Spatial →L[ℝ] ℝ) _ = _
+    change (EuclideanSpace.proj j : Spatial →L[ℝ] ℝ) (∑ i,v i) = y j
     rw [map_sum]
     change (∑ i,v i j) = y j
     simp [v,axis,EuclideanSpace.single_apply]
