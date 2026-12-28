@@ -57,7 +57,7 @@ theorem link_row (w : Wind) (x y : Step) :
   rw [Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro i _
-  rw [Fintype.sum_prod_type]
+  conv_rhs => rw [Fintype.sum_prod_type]
   simp only [signal,sum_inner,real_inner_smul_left]
   rfl
 

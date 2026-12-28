@@ -19,7 +19,7 @@ variable {m σ g R : ℝ} (hs : 0<σ) (hg : 2*|g|<m) (hR : 1≤R) (L q : ℝ)
 
 include hs hg hR
 theorem closed_value (k : ℕ) :
-    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith)
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
     let hp := side_pos (zero_lt_one.trans_le hR)
     (contribution m σ g R L q (read R B k) : ℂ) =
       twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k / (k+1) := by
@@ -41,7 +41,7 @@ theorem closed_value (k : ℕ) :
     Complex.ofReal_one]
 
 theorem determinant {I : Type*} [DecidableEq I] (b : HilbertBasis I ℂ (Lp ℂ 2 (slab L R))) :
-    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith)
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
     let hp := side_pos (zero_lt_one.trans_le hR)
     let U := twoBandSlabOperator true L B.cf B.cs hm q g hs hp hp hp
     let V := twoBandSlabOperator false L B.cf B.cs hm q g hs hp hp hp

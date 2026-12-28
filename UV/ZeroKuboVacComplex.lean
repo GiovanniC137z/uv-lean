@@ -30,7 +30,9 @@ theorem wave_norm (m σ g : ℝ) (P : Path k) :
 
 theorem wave_re (m σ g : ℝ) (P : Path k) :
     (wave m σ g R q B P).re=realPart m σ g R q (read R B k) P := by
-  simp [wave,Complex.exp_mul_I,realPart,read,Complex.mul_re]
+  rw [wave,Complex.exp_mul_I,←Complex.ofReal_cos,←Complex.ofReal_sin]
+  simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,
+    Complex.I_re,zero_mul,mul_zero,sub_zero,add_zero,realPart,read]
 
 def liftIndex (n : ℕ) := Equiv.arrowCongr (Equiv.refl (Fin n)) winding
 
@@ -42,7 +44,8 @@ theorem wave_identity (m σ g : ℝ) (w : Fin (2*k+2) → Wind) (v : Walk (2*k+2
     signed,sign,stepsOf,cycle_step,Complex.ofReal_prod,charge,line,link,
     Complex.ofReal_mul,Complex.ofReal_sum,←Finset.mul_sum]
   congr 2
-  change (q:ℂ)*_ * Complex.I = Complex.I*q*_
+  have hi (i : Fin (2*k+2)) : liftIndex _ w i = winding (w i) := rfl
+  simp only [hi]
   ring
 
 include hs hg hR
@@ -52,7 +55,7 @@ theorem wave_int (k : ℕ) :
     (ae_of_all _ fun P => (wave_norm q B m σ g P).le)
 
 theorem wave_cycle (k : ℕ) :
-    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith)
+    let hm : 0 ≤ m := (abs_nonneg g).trans (by linarith [abs_nonneg g])
     let hp := side_pos (zero_lt_one.trans_le hR)
     (∫ P,wave m σ g R q B P ∂words L R k) =
       twoBandSlabClosedCycle L B.cf B.cs hm q g hs hp hp hp k := by

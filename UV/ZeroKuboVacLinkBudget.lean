@@ -37,7 +37,7 @@ theorem vertical_le (R a : ℝ) (r : Bool) :
   rw [norm_mul,harmonic_unit,one_mul,Complex.norm_real,Real.norm_eq_abs] at hp
   rw [verticalSource,norm_smul,Real.norm_eq_abs,abs_mul,mul_pow,mul_pow,sq_abs,gate_sq]
   have htt := pow_le_pow_left₀ (abs_nonneg _) hp 2
-  rw [sq_abs,div_pow] at htt
+  rw [sq_abs (gain R a k/freq R k),div_pow] at htt
   rw [tariff,mul_right_comm (unitMass R ^2) |y.1-x.1|]
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left htt (sq_nonneg _)) (abs_nonneg _)

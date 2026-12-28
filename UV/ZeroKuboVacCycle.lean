@@ -56,9 +56,9 @@ theorem uniform_budget :
   obtain ⟨C,hC,h⟩ := fees hs hg
   refine ⟨C,hC,fun R hR => ?_⟩
   obtain ⟨_,hb,hb'⟩ := h R hR
-  have hi : Function.Injective (fun k : ℕ => 2*k+1) := by intro a b e;omega
+  have hi : Function.Injective (fun k : ℕ => 2*k+1) := by intro a b e;dsimp at e;omega
   have hu : Summable (price m σ g R) := hb.comp_injective hi
-  exact ⟨hu,(hu.tsum_le_tsum_of_inj _ hi (fun _ _ => bill_nn hs ..)
+  exact ⟨hu,(hu.tsum_le_tsum_of_inj (g:=bill m σ g R) _ hi (fun i _ => bill_nn hs m g R i)
     (fun _ => le_rfl) hb).trans hb'⟩
 
 include hR
@@ -69,12 +69,12 @@ theorem price_sum : Summable (price m σ g R) := by
 include hj
 theorem real_int : Integrable (realPart m σ g R q J) (words L R k) :=
   (absolute hs hg hR L (2*k+1)).1.mono' (real_meas m σ g R q hj).aestronglyMeasurable
-    (ae_of_all _ (real_le ..))
+    (ae_of_all _ (real_le m σ g R q J))
 
 theorem cycle_le : ‖contribution m σ g R L q J‖ ≤ capacity L R * price m σ g R k := by
   apply (divide_down ..).trans
   apply (norm_integral_le_integral_norm _).trans
   exact (integral_mono (real_int hs hg hR L q hj).norm
-    (absolute hs hg hR L (2*k+1)).1 (real_le ..)).trans (absolute hs hg hR L (2*k+1)).2
+    (absolute hs hg hR L (2*k+1)).1 (real_le m σ g R q J)).trans (absolute hs hg hR L (2*k+1)).2
 
 end UV.SlabPhoton.Vacuum
