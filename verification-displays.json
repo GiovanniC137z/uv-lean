@@ -941,8 +941,8 @@
       "lean": []
     },
     "unnumbered-150": {
-      "status": "partial",
-      "scope": "The coefficient holds in operator norm for the endpoint representation and directly for constant positive diffusivity. The Banach-valued spectral moment calculation also recovers it under a geometric bound on the normal coefficients. The identification for variable radial diffusivity remains open.",
+      "status": "verified",
+      "scope": "The unique fibre evolution with radial diffusivity between the stated positive bounds gives the quadratic coefficient in operator norm after both horizontal integrations. No normal endpoint is contracted in this limit.",
       "lean": [
         "UV.ContinueNormalHolonomy.scalarMagneticDiagonal_landau",
         "UV.ContinueNormalHolonomy.scalarMagneticLoss_uniform",
@@ -952,7 +952,14 @@
         "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable",
         "UV.ContinueNormalHolonomy.product_quadratic",
         "UV.HorizontalField.Expansion.lift",
-        "UV.HorizontalField.moment_quadratic"
+        "UV.HorizontalField.moment_quadratic",
+        "UV.HorizontalField.landau_coordinates",
+        "UV.HorizontalField.byLevel_heat",
+        "UV.HorizontalField.two_planes",
+        "UV.HorizontalField.physical_rate",
+        "UV.HorizontalField.physical_identification",
+        "UV.HorizontalField.loss_sum_op",
+        "UV.HorizontalField.physical_quadratic"
       ]
     },
     "unnumbered-151": {
@@ -4162,12 +4169,20 @@
       "scope": "On the tested matrix space the two opposite mass inverses combine to the numerator m−D against the squared denominator. The proof assumes only the required inverse identities and nonzero shifted mass."
     },
     "unnumbered-611": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.wilson_line_gauge_shift",
-        "UV.wilson_link_gauge_covariant"
+        "UV.wilson_link_gauge_covariant",
+        "UV.PairPlane.Diagonal.mixed_heat",
+        "UV.PairPlane.Diagonal.heat_row",
+        "UV.PairPlane.Diagonal.marked_action",
+        "UV.PairPlane.Diagonal.source_phase",
+        "UV.PairPlane.Diagonal.subtract_one",
+        "UV.PairPlane.Diagonal.gauge_at_root",
+        "UV.PairPlane.Diagonal.diagonal_replacement",
+        "UV.PairPlane.Diagonal.all_balances"
       ],
-      "scope": "A smooth gradient shift contributes inverse endpoint phases to the Wilson link. Linear gauge functions generate constant shifts. Implementing the cancellation in the multilinear diagonal spin heat kernel at fixed time remains open."
+      "scope": "At each positive proper time, every labelled plane variation of the complete diagonal heat operator admits the indicated subtraction at any root. Resolvent translation cancels the constant part in the charged integral, while the original plane character and the original momentum balance are preserved."
     },
     "unnumbered-612": {
       "status": "verified",
@@ -4298,39 +4313,61 @@
       "scope": "Definition of the parity-even scalar logarithm by the half sum of trace logarithms at opposite roots, with arguments fixed by the two half-planes."
     },
     "unnumbered-637": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ParityFinish.log_difference",
         "UV.ParityFinish.step_reference",
-        "UV.ParityFinish.saturation_reference"
+        "UV.ParityFinish.saturation_reference",
+        "UV.ParityFinish.phase_ae",
+        "UV.ParityFinish.phase_poisson",
+        "UV.ParityFinish.physical_im",
+        "UV.ParityFinish.dispersion_upper",
+        "UV.ParityFinish.dispersion_axis"
       ],
-      "scope": "The subtracted reciprocal integral is evaluated for a step phase and under the full-rank saturation hypotheses. Identifying it with the analytic trace-log difference for arbitrary matrix covariances requires the general Poisson representation."
+      "scope": "For the analytic sign-definite matrix covariance the boundary density exists almost everywhere. The Poisson extension and constancy of the analytic difference prove the exact anchored reciprocal formula on the upper half-plane and the positive ray."
     },
     "unnumbered-638": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ParityFinish.cut_int",
         "UV.ParityFinish.step_cut",
         "UV.ParityFinish.optical_includes",
-        "UV.parity_phase_fibre_cutoff"
+        "UV.parity_phase_fibre_cutoff",
+        "UV.ParityFinish.source_hessian",
+        "UV.ParityFinish.pair_trace",
+        "UV.ParityFinish.detector_value",
+        "UV.ParityFinish.anchored_source",
+        "UV.ParityFinish.response_analytic",
+        "UV.ParityFinish.physical_jump",
+        "UV.ParityFinish.density_limit",
+        "UV.ParityFinish.density_ae"
       ],
-      "scope": "The normalized Feynman-parameter integral is used for the phase cut, and the Dirac step and regulated resolvent comparison are proved. A derivation of this density as the discontinuity of the general trace logarithm is still missing."
+      "scope": "The differentiated minimally gauged square gives the full transverse contact and separated heat terms. Continuing the difference of their integrated coefficients and taking the upper rim gives the h-weighted phase integral divided by 2π² almost everywhere, multiplied by the common readout norm squared."
     },
     "unnumbered-639": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.parity_phase_fibre_cutoff",
-        "UV.parity_phase_cutoff_comparison"
+        "UV.parity_phase_cutoff_comparison",
+        "UV.ParityFinish.dilation_sharp",
+        "UV.ParityFinish.fraction_shift",
+        "UV.ParityFinish.band",
+        "UV.ParityFinish.average_error",
+        "UV.ParityFinish.sharp_average"
       ],
-      "scope": "The phase integral and dispersion integral differ by a bounded error for exponential cutoffs. The sharp logarithmic interval comparison at arbitrary fixed lower limits is separate."
+      "scope": "For all positive lower endpoints A and B and R ≥ A, the sharp shell integral differs from the signed phase interval divided by 12π² by at most M(2 + |log(A/B)|)/(2π²), where M bounds the absolute phase."
     },
     "unnumbered-640": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ParityFinish.optical_includes",
-        "UV.ParityFinish.log_lower"
+        "UV.ParityFinish.log_lower",
+        "UV.ParityFinish.optical_of_physical",
+        "UV.ParityFinish.compare_sharp",
+        "UV.ParityFinish.threshold_sharp",
+        "UV.ParityFinish.sharp_lower"
       ],
-      "scope": "The optical lower bound gives the sharp logarithmic lower coefficient for the proper-time expression. The sharp-cutoff integral of b(v)/v would also need the interval comparison."
+      "scope": "Under the physical cut inclusion, the sharp phase integral from any fixed B > 0 to R is at least r log(R/B) minus a constant independent of R for every R ≥ m²."
     },
     "unnumbered-641": {
       "status": "partial",
