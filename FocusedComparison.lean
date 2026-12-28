@@ -1,23 +1,786 @@
-import UV.NeutralTipCellCoulombForm
-import UV.NeutralTipHeatIncrement
-import UV.NeutralTipContinuousPath
-import UV.ContinueSeamClockLimit
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import UV.MovingIntervalFourier
-import UV.ContinueOrderedTorusPhoton
-import UV.ContinueOrderedTorusGaussian
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import UV.NeutralTipCellCoulombForm
+import UV.NeutralTipHeatIncrement
+import UV.NeutralTipContinuousPath
+import UV.ContinueSeamClockLimit
+import UV.MovingIntervalFourier
+import UV.ContinueOrderedTorusPhoton
+import UV.ContinueOrderedTorusGaussian
 import UV.OpticalVolumeFull
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import UV.MovingSeamTrace
+import UV.OpticalVacuumTensor
+import UV.ContinueRepairResultKinetic
+import UV.GaussianSymbol
+import UV.ContinueOrderedTorusShell
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import UV.ContinueOrderedTorusMarks
+
+/-! Time-dependent off-diagonal hopping on one polarized pair. Construct the incoming column by a convergent ordered expansion without assuming small hopping. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+abbrev Pair := ℂ × ℂ
+
+def drive (m : ℝ) (w : ℂ) : Pair →ₗ[ℂ] Pair where
+  toFun z := (-m*z.1+w*z.2,conj w*z.1+m*z.2)
+  map_add' x y := by apply Prod.ext <;> simp [mul_add] <;> ring
+  map_smul' c x := by
+    apply Prod.ext <;> simp only [Prod.smul_fst,Prod.smul_snd,smul_eq_mul,RingHom.id_apply]; all_goals ring
+
+theorem velocity (m : ℝ) (w : ℂ) (z : Pair) :
+    ‖drive m w z‖ ≤ (|m|+‖w‖)*‖z‖ := by
+  have a := norm_fst_le z
+  have b := norm_snd_le z
+  rw [add_mul,Prod.norm_def]
+  apply max_le
+  · refine (norm_add_le (-((m:ℂ))*z.1) (w*z.2)).trans ?_
+    rw [norm_mul,norm_neg,Complex.norm_real,Real.norm_eq_abs,norm_mul]
+    exact add_le_add (mul_le_mul_of_nonneg_left a (abs_nonneg _))
+      (mul_le_mul_of_nonneg_left b (norm_nonneg _))
+  · refine (norm_add_le (conj w*z.1) ((m:ℂ)*z.2)).trans ?_
+    rw [norm_mul,RCLike.norm_conj,norm_mul,Complex.norm_real,Real.norm_eq_abs,add_comm]
+    exact add_le_add (mul_le_mul_of_nonneg_left b (abs_nonneg _))
+      (mul_le_mul_of_nonneg_left a (norm_nonneg _))
+
+theorem driven {V : ℝ→ℂ} {Z : ℝ→Pair} (m : ℝ) (v : Continuous V) (z : Continuous Z) :
+    Continuous (fun s=>drive m (V s) (Z s)) :=
+  ((continuous_const.mul z.fst).add (v.mul z.snd)).prodMk
+    (((continuous_star.comp v).mul z.fst).add (continuous_const.mul z.snd))
+
+variable (m : ℝ) (V : ℝ→ℂ)
+
+def iter : ℕ→ℝ→Pair
+  | 0, _ => (0,1)
+  | n+1,t => ∫ s in (0:ℝ)..t,drive m (V s) (iter n s)
+
+theorem iter_ct (v : Continuous V) (n : ℕ) : Continuous (iter m V n) := by
+  induction n with
+  | zero => exact continuous_const
+  | succ n ih =>
+    exact intervalIntegral.continuous_primitive (fun a b => (driven m v ih).intervalIntegrable a b) 0
+
+def lump (C : ℝ) (n : ℕ) (t : ℝ) := (C*t)^n/(n.factorial:ℝ)
+
+theorem next_lump (C : ℝ) (n : ℕ) (t : ℝ) :
+    (∫ s in (0:ℝ)..t,C*lump C n s)=lump C (n+1) t := by
+  simp only [lump,mul_pow]
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_div,
+    intervalIntegral.integral_const_mul,integral_pow,zero_pow (Nat.succ_ne_zero n),sub_zero,
+    Nat.factorial_succ]
+  push_cast
+  rw [div_mul_eq_div_div]
+  ring
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! Factorial control on every bounded time interval, also for the reversed and complex-phase hopping. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {m C R t : ℝ} {V : ℝ→ℂ}
+
+theorem majorant_step {F : ℝ→Pair} {n : ℕ}
+    (bound : ∀ s, |s|≤R → ‖F s‖≤C*lump C n |s|) (ht : |t|≤R) :
+    ‖∫ s in (0:ℝ)..t,F s‖ ≤ lump C (n+1) |t| := by
+  rw [←next_lump]
+  have i : IntervalIntegrable (fun s=>C*lump C n s) volume 0 |t| :=
+    (show Continuous (fun s=>C*lump C n s) from by unfold lump; fun_prop).intervalIntegrable _ _
+  rcases le_total 0 t with p|p
+  · rw [abs_of_nonneg p] at i ht ⊢
+    refine intervalIntegral.norm_integral_le_of_norm_le p ?_ i
+    exact ae_of_all _ fun s hs=>by
+      have h := abs_of_pos hs.1
+      simpa only [h] using bound s (h.trans_le (hs.2.trans ht))
+  · have e : (∫ s in (0:ℝ)..t,F s) = -(∫ s in (0:ℝ)..|t|,F (-s)) := by
+      rw [intervalIntegral.integral_comp_neg,abs_of_nonpos p,neg_neg,neg_zero,
+        intervalIntegral.integral_symm]
+    rw [e,norm_neg]
+    refine intervalIntegral.norm_integral_le_of_norm_le (abs_nonneg _) ?_ i
+    exact ae_of_all _ fun s hs=>by
+      have h : |-s|=s := (abs_neg _).trans (abs_of_pos hs.1)
+      simpa only [h] using bound (-s) (h.trans_le (hs.2.trans ht))
+
+theorem iter_bound (hc : 0≤C) (b : ∀ s,|s|≤R → |m|+‖V s‖≤C) (n : ℕ) :
+    ∀ t,|t|≤R → ‖iter m V n t‖ ≤ lump C n |t| := by
+  induction n with
+  | zero =>
+    intro t _
+    simp [iter,lump,Prod.norm_def]
+  | succ n ih =>
+    intro t ht
+    rw [iter]
+    refine majorant_step (fun s hs=>?_) ht
+    exact (velocity ..).trans (mul_le_mul (b s hs) (ih s hs) (norm_nonneg _) hc)
+
+theorem iter_disk (hc : 0≤C) (b : ∀ s,|s|≤R → |m|+‖V s‖≤C) (n : ℕ)
+    (ht : |t|≤R) : ‖iter m V n t‖ ≤ lump C n R := by
+  apply (iter_bound hc b n t ht).trans
+  exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity)
+    (mul_le_mul_of_nonneg_left ht hc) _) (by positivity)
+
+theorem disk_bound (m : ℝ) (v : Continuous V) (R : ℝ) :
+    ∃ C : ℝ,0≤C ∧ ∀ s,|s|≤R → |m|+‖V s‖≤C := by
+  obtain ⟨B,h⟩ := (isCompact_Icc (a:=-R) (b:=R)).exists_bound_of_continuousOn v.continuousOn
+  exact ⟨|m|+|B|,by positivity,fun s hs =>
+    add_le_add le_rfl ((h s (abs_le.mp hs)).trans (le_abs_self _))⟩
+
+def series (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := ∑' n,iter m V n t
+
+theorem series_sum (m : ℝ) (v : Continuous V) (t : ℝ) :
+    HasSum (fun n=>iter m V n t) (series m V t) := by
+  obtain ⟨C,h,b⟩ := disk_bound m v |t|
+  exact ((Real.summable_pow_div_factorial (C*|t|)).of_norm_bounded
+    (fun n=>iter_disk h b n le_rfl)).hasSum
+
+theorem series_ct (m : ℝ) (v : Continuous V) : Continuous (series m V) := by
+  apply continuous_iff_continuousAt.mpr
+  intro t
+  obtain ⟨C,h,b⟩ := disk_bound m v (|t|+1)
+  have a : ContinuousOn (series m V) (Icc (-(|t|+1)) (|t|+1)) :=
+    continuousOn_tsum (fun n=>(iter_ct m V v n).continuousOn)
+      (Real.summable_pow_div_factorial (C*(|t|+1)))
+      (fun n _ hs=>iter_disk h b n (abs_le.mpr hs))
+  exact a.continuousAt (Icc_mem_nhds (by linarith [neg_abs_le t]) (by linarith [le_abs_self t]))
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! The incoming transfer solves the exact carrier equation with the occupied onsite initial condition. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable (m : ℝ) {V : ℝ→ℂ}
+
+theorem series_fixed (v : Continuous V) (t : ℝ) :
+    series m V t = ((0,1):Pair) + ∫ s in (0:ℝ)..t,drive m (V s) (series m V s) := by
+  obtain ⟨C,h,b⟩ := disk_bound m v |t|
+  have a : ∀ s∈uIoc 0 t,|s|≤|t| := by
+    intro s hs
+    rcases le_total 0 t with p|p
+    · rw [uIoc_of_le p] at hs
+      rw [abs_of_nonneg p,abs_of_pos hs.1]
+      exact hs.2
+    · rw [uIoc_of_ge p] at hs
+      rw [abs_of_nonpos hs.2,abs_of_nonpos p]
+      exact neg_le_neg hs.1.le
+  let f (n : ℕ) (s : ℝ) := drive m (V s) (iter m V n s)
+  have lim : HasSum (fun n => iter m V (n+1) t)
+      (∫ s in (0:ℝ)..t,drive m (V s) (series m V s)) := by
+    refine intervalIntegral.hasSum_integral_of_dominated_convergence
+      (F:=f) (f:=fun s=>drive m (V s) (series m V s))
+      (fun n _=>C*lump C n |t|) (fun n=>(driven m v (iter_ct m V v n)).aestronglyMeasurable)
+      (fun n=>ae_of_all _ fun s hs=>?_) (ae_of_all _ fun s _=>?_) intervalIntegrable_const
+      (ae_of_all _ fun s _=>?_)
+    · exact (velocity ..).trans (mul_le_mul (b s (a s hs)) (iter_disk h b n (a s hs)) (norm_nonneg _) h)
+    · exact (Real.summable_pow_div_factorial (C*|t|)).mul_left C
+    · exact (series_sum m v s).mapL (drive m (V s)).toContinuousLinearMap
+  have hsum := (series_sum m v t).summable
+  rw [series,hsum.tsum_eq_zero_add,lim.tsum_eq]
+  rfl
+
+theorem series_zero (v : Continuous V) : series m V 0=(0,1) := by
+  rw [series_fixed m v,intervalIntegral.integral_same,add_zero]
+
+theorem series_deriv (v : Continuous V) (t : ℝ) :
+    HasDerivAt (series m V) (drive m (V t) (series m V t)) t := by
+  have h := driven m v (series_ct m v)
+  have g := intervalIntegral.integral_hasDerivAt_right (h.intervalIntegrable 0 t)
+    h.stronglyMeasurable.stronglyMeasurableAtFilter h.continuousAt
+  have e : series m V = fun u=> ((0,1):Pair) + ∫ s in (0:ℝ)..u,drive m (V s) (series m V s) :=
+    funext (series_fixed m v)
+  exact (g.const_add ((0,1):Pair)).congr_of_eventuallyEq (.of_forall fun s=>congrFun e s)
+
+def x (V : ℝ→ℂ) (t : ℝ) := (series m V t).1
+def y (V : ℝ→ℂ) (t : ℝ) := (series m V t).2
+
+theorem x_zero (v : Continuous V) : x m V 0=0 := by rw [x,series_zero m v]
+theorem y_zero (v : Continuous V) : y m V 0=1 := by rw [y,series_zero m v]
+
+theorem dx (v : Continuous V) (t : ℝ) :
+    HasDerivAt (x m V) (-m*x m V t+V t*y m V t) t :=
+  (ContinuousLinearMap.fst ℝ ℂ ℂ).hasFDerivAt.comp_hasDerivAt t (series_deriv m v t)
+
+theorem dy (v : Continuous V) (t : ℝ) :
+    HasDerivAt (y m V) (conj (V t)*x m V t+m*y m V t) t :=
+  (ContinuousLinearMap.snd ℝ ℂ ℂ).hasFDerivAt.comp_hasDerivAt t (series_deriv m v t)
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! The indefinite onsite flux is strictly positive along every incoming column, even with a varying angular character. Removing the free onsite exponential still leaves a positive lower bound. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {m : ℝ} {V : ℝ→ℂ}
+
+def flux (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := ‖y m V t‖^2-‖x m V t‖^2
+def mass (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := ‖y m V t‖^2+‖x m V t‖^2
+def off (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := (V t*y m V t*conj (x m V t)).re
+
+theorem sq_derivative {f : ℝ→ℂ} {z : ℂ} {t : ℝ} (h : HasDerivAt f z t) :
+    HasDerivAt (fun s=>‖f s‖^2) (2*(z*conj (f t)).re) t := by
+  have a := h.norm_sq
+  change HasDerivAt _ (2*⟪f t,z⟫_ℝ) t at a
+  exact a
+
+theorem dx2 (m : ℝ) (v : Continuous V) (t : ℝ) :
+    HasDerivAt (fun s=>‖x m V s‖^2)
+      (2*(-m*‖x m V t‖^2 + off m V t)) t := by
+  convert sq_derivative (dx m v t) using 1
+  simp only [off,Complex.sq_norm,Complex.normSq_apply,Complex.add_re,Complex.add_im,Complex.mul_re,
+    Complex.mul_im,Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im,
+    Complex.conj_re,Complex.conj_im]
+  ring
+
+theorem dy2 (m : ℝ) (v : Continuous V) (t : ℝ) :
+    HasDerivAt (fun s=>‖y m V s‖^2)
+      (2*(m*‖y m V t‖^2 + off m V t)) t := by
+  convert sq_derivative (dy m v t) using 1
+  simp only [off,Complex.sq_norm,Complex.normSq_apply,Complex.add_re,Complex.add_im,Complex.mul_re,
+    Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.conj_re,Complex.conj_im]
+  ring
+
+theorem dflux (m : ℝ) (v : Continuous V) (t : ℝ) :
+    HasDerivAt (flux m V) (2*m*mass m V t) t := by
+  convert (dy2 m v t).sub (dx2 m v t) using 1
+  unfold mass
+  ring
+
+theorem dmass (m : ℝ) (v : Continuous V) (t : ℝ) :
+    HasDerivAt (mass m V) (2*m*flux m V t+4*off m V t) t := by
+  convert (dy2 m v t).add (dx2 m v t) using 1
+  unfold flux
+  ring
+
+theorem flux_mono (hm : 0<m) (v : Continuous V) : Monotone (flux m V) :=
+  monotone_of_hasDerivAt_nonneg (dflux m v) fun t =>
+    mul_nonneg (by positivity) (add_nonneg (sq_nonneg _) (sq_nonneg _))
+
+theorem flux_one (hm : 0<m) (v : Continuous V) {t : ℝ} (ht : 0≤t) :
+    1≤flux m V t := by
+  have a := flux_mono hm v ht
+  simpa only [show flux m V 0=1 by simp [flux,x_zero m v,y_zero m v]] using a
+
+theorem separation (hm : 0<m) (v : Continuous V) {t : ℝ} (ht : 0≤t) :
+    ‖x m V t‖<‖y m V t‖ := by
+  have a:=flux_one hm v ht
+  unfold flux at a
+  nlinarith only [a,norm_nonneg (x m V t),norm_nonneg (y m V t)]
+
+theorem flux_grows (hm : 0<m) (v : Continuous V) :
+    Monotone (fun t=>exp (-(2*m*t))*flux m V t) := by
+  apply monotone_of_hasDerivAt_nonneg (fun t=>
+    ((((hasDerivAt_id' t).const_mul (2*m)).neg).exp).mul (dflux m v t))
+  intro t
+  change 0 ≤ exp (-(2*m*t)) * (-(2*m*1)) * flux m V t +
+    exp (-(2*m*t)) * (2*m*mass m V t)
+  unfold flux mass
+  nlinarith only [mul_nonneg (mul_nonneg (exp_nonneg (-(2*m*t))) hm.le) (sq_nonneg ‖x m V t‖)]
+
+theorem normalized_lower (hm : 0<m) (v : Continuous V) {t : ℝ} (ht : 0≤t) :
+    1 ≤ exp (-(m*t))*‖y m V t‖ := by
+  have a := flux_grows hm v ht
+  have e : flux m V 0=1 := by simp [flux,x_zero m v,y_zero m v]
+  dsimp only at a
+  rw [e,mul_zero,neg_zero,exp_zero,mul_one] at a
+  have z : 1≤(exp (-(m*t))*‖y m V t‖)^2 := by
+    rw [mul_pow,sq (exp _),←exp_add,show -(m*t)+ -(m*t)=-(2*m*t) by ring]
+    exact a.trans (mul_le_mul_of_nonneg_left (sub_le_self _ (sq_nonneg _)) (exp_nonneg _))
+  nlinarith only [z,mul_nonneg (exp_nonneg (-(m*t))) (norm_nonneg (y m V t))]
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! Control the cone aperture by the time integral of the squared hopping. In particular there is no path minimum in this estimate. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {V : ℝ→ℂ} {m t : ℝ}
+
+theorem flow_quant {f : ℝ→ℝ} (h : ∀ t,0≤t → ∃ a≤0,HasDerivAt f a t) :
+    AntitoneOn f (Ici 0) := by
+  have u (t : ℝ) (p : t∈Ici (0:ℝ)) : DifferentiableAt ℝ f t ∧ deriv f t ≤ 0 := by
+    obtain ⟨a,ha,hd⟩ := h t p
+    exact ⟨hd.differentiableAt,hd.deriv.trans_le ha⟩
+  exact antitoneOn_of_deriv_nonpos (convex_Ici _) (fun t ht=>(u t ht).1.continuousAt.continuousWithinAt)
+    (fun t ht=>(u t (interior_subset ht)).1.differentiableWithinAt)
+    (fun t ht=>(u t (interior_subset ht)).2)
+
+def accum (V : ℝ→ℂ) (t : ℝ) := ∫ s in (0:ℝ)..t,‖V s‖^2
+
+theorem accum_d (v : Continuous V) (t : ℝ) : HasDerivAt (accum V) (‖V t‖^2) t :=
+  intervalIntegral.integral_hasDerivAt_right ((v.norm.pow 2).intervalIntegrable 0 t)
+    (v.norm.pow 2).stronglyMeasurable.stronglyMeasurableAtFilter (v.norm.pow 2).continuousAt
+
+theorem accum_mono (v : Continuous V) : Monotone (accum V) :=
+  monotone_of_hasDerivAt_nonneg (accum_d v) fun _ => sq_nonneg _
+
+theorem accum_nn (V : ℝ→ℂ) (ht : 0≤t) : 0≤accum V t :=
+  intervalIntegral.integral_nonneg ht fun _ _ => sq_nonneg _
+
+theorem off_le (m : ℝ) (V : ℝ→ℂ) (t : ℝ) :
+    off m V t ≤ ‖V t‖*‖y m V t‖*‖x m V t‖ := by
+  unfold off
+  exact (Complex.re_le_norm _).trans_eq (by rw [norm_mul,norm_mul,Complex.norm_conj])
+
+theorem quotient_slope {a b u c j : ℝ} (hm : 0<m) (hj : 0<j) (e : j=b^2-a^2)
+    (hc : c≤u*b*a) :
+    4*m * ((2*(-m*a^2+c)*j - a^2*(2*m*(b^2+a^2)))/j^2) - u^2 ≤ 0 := by
+  rw [sub_nonpos,←mul_div_assoc,div_le_iff₀ (sq_pos_of_pos hj)]
+  have h := mul_le_mul_of_nonneg_right hc (show 0≤8*m*j by positivity)
+  have k := sq_nonneg (4*m*a*b-u*j)
+  nlinarith only [h,k,congrArg (fun z=>8*m^2*a^2*z) e]
+
+theorem aperture (hm : 0<m) (v : Continuous V) (ht : 0≤t) :
+    4*m*(‖x m V t‖^2/flux m V t) ≤ accum V t := by
+  let f (s : ℝ) := 4*m*(‖x m V s‖^2/flux m V s)-accum V s
+  have h : AntitoneOn f (Ici 0) := by
+    apply flow_quant
+    intro s hs
+    have j := zero_lt_one.trans_le (flux_one hm v hs)
+    refine ⟨_,?_,(((dx2 m v s).div (dflux m v s) j.ne').const_mul (4*m)).sub (accum_d v s)⟩
+    exact quotient_slope hm j rfl (off_le ..)
+  have a := h (mem_Ici.mpr le_rfl) (mem_Ici.mpr ht) ht
+  have z : f 0=0 := by simp [f,x_zero m v,accum]
+  exact sub_nonpos.mp (a.trans_eq z)
+
+def expense (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := 1+accum V t/(4*m)
+
+theorem expense_pos (hm : 0<m) (V : ℝ→ℂ) (ht : 0≤t) : 0<expense m V t := by
+  have p:=accum_nn V ht
+  unfold expense
+  positivity
+
+theorem y_budget (hm : 0<m) (v : Continuous V) (ht : 0≤t) :
+    ‖y m V t‖^2≤expense m V t*flux m V t := by
+  have p:=zero_lt_one.trans_le (flux_one hm v ht)
+  have a:=aperture hm v ht
+  rw [←mul_div_assoc,div_le_iff₀ p] at a
+  rw [expense,add_mul,one_mul]
+  have b : ‖y m V t‖^2=flux m V t+‖x m V t‖^2 := by simp [flux]
+  rw [b,add_le_add_iff_left,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
+  exact (mul_comm ..).trans_le a
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! Backward column from the empty onsite boundary. The sewing determinant is constant, including at coincident visits. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {m T t : ℝ} {V : ℝ→ℂ}
+
+def turn (T : ℝ) (V : ℝ→ℂ) (s : ℝ) := conj (V (T-s))
+
+theorem turn_ct (T : ℝ) (v : Continuous V) : Continuous (turn T V) :=
+  continuous_star.comp (v.comp (continuous_const.sub continuous_id))
+
+def a (m T : ℝ) (V : ℝ→ℂ) (s : ℝ) := x m (turn T V) (T-s)
+def b (m T : ℝ) (V : ℝ→ℂ) (s : ℝ) := y m (turn T V) (T-s)
+
+theorem da (m T : ℝ) (v : Continuous V) (s : ℝ) :
+    HasDerivAt (a m T V) (m*a m T V s-conj (V s)*b m T V s) s := by
+  have h := (dx m (turn_ct T v) (T-s)).scomp s ((hasDerivAt_id' s).const_sub T)
+  change HasDerivAt (a m T V)
+    ((-(1:ℝ)) • (-(m:ℂ)*a m T V s+turn T V (T-s)*b m T V s)) s at h
+  have e : turn T V (T-s)=conj (V s) := by rw [turn,sub_sub_cancel]
+  rw [e,neg_one_smul,neg_add,neg_mul,neg_neg,←sub_eq_add_neg] at h
+  exact h
+
+theorem db (m T : ℝ) (v : Continuous V) (s : ℝ) :
+    HasDerivAt (b m T V) (-V s*a m T V s-m*b m T V s) s := by
+  have h := (dy m (turn_ct T v) (T-s)).scomp s ((hasDerivAt_id' s).const_sub T)
+  change HasDerivAt (b m T V)
+    ((-(1:ℝ)) • (conj (turn T V (T-s))*a m T V s+(m:ℂ)*b m T V s)) s at h
+  have e : conj (turn T V (T-s))=V s := by rw [turn,sub_sub_cancel,starRingEnd_self_apply]
+  rw [e,neg_one_smul,neg_add,←neg_mul,←sub_eq_add_neg] at h
+  exact h
+
+def wronskian (m T : ℝ) (V : ℝ→ℂ) (s : ℝ) :=
+  x m V s*a m T V s+y m V s*b m T V s
+
+theorem dw (m T : ℝ) (v : Continuous V) (s : ℝ) :
+    HasDerivAt (wronskian m T V) 0 s := by
+  convert ((dx m v s).mul (da m T v s)).add ((dy m v s).mul (db m T v s)) using 1
+  ring
+
+theorem constant_w (m T : ℝ) (v : Continuous V) (s : ℝ) :
+    wronskian m T V s=y m V T := by
+  have e : wronskian m T V s=wronskian m T V T :=
+    is_const_of_deriv_eq_zero (fun u=>(dw m T v u).differentiableAt)
+      (fun u=>(dw m T v u).deriv) s T
+  rw [e,wronskian,a,b,sub_self,x_zero _ (turn_ct T v),y_zero _ (turn_ct T v),
+    mul_zero,mul_one,zero_add]
+
+theorem W_ne (hm : 0<m) (v : Continuous V) (hT : 0≤T) :
+    y m V T ≠ 0 := norm_pos_iff.mp ((norm_nonneg _).trans_lt (separation hm v hT))
+
+theorem cost_turn (T : ℝ) (V : ℝ→ℂ) : accum (turn T V) T=accum V T := by
+  simp only [accum,turn,Complex.norm_conj]
+  rw [intervalIntegral.integral_comp_sub_left (fun s=>‖V s‖^2),sub_self,sub_zero]
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! The time-inverted and forward columns keep one incoming normalization. Their Wronskian pays for the product of the two fluxes at any ordered pair of times. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {m T t s : ℝ} {V : ℝ→ℂ}
+
+theorem cone_product {x y a b : ℂ} (h : ‖x‖≤‖y‖) (k : ‖a‖≤‖b‖) :
+    (‖y‖^2-‖x‖^2)*(‖b‖^2-‖a‖^2) ≤ ‖x*a+y*b‖^2 := by
+  have n:=sub_nonneg.mpr (mul_le_mul h k (norm_nonneg _) (norm_nonneg _))
+  have p : ‖y‖*‖b‖-‖x‖*‖a‖ ≤ ‖x*a+y*b‖ := by
+    have u:=norm_sub_norm_le (y*b) (-(x*a))
+    rw [norm_neg,sub_neg_eq_add,norm_mul,norm_mul,add_comm] at u
+    exact u
+  refine le_trans ?_ (pow_le_pow_left₀ n p 2)
+  nlinarith only [sq_nonneg (‖x‖*‖b‖-‖y‖*‖a‖)]
+
+theorem separate_flux (hm : 0<m) (v : Continuous V) (hs : 0≤s) (hst : s≤t) (ht : t≤T) :
+    flux m V s*flux m (turn T V) (T-t)≤‖y m V T‖^2 := by
+  have w:=turn_ct T v
+  have e:=flux_mono hm v hst
+  have u:=zero_lt_one.trans_le (flux_one hm w (sub_nonneg.mpr ht))
+  have h:=separation hm v (hs.trans hst)
+  have k:=separation hm w (sub_nonneg.mpr ht)
+  rw [←constant_w m T v t]
+  exact (mul_le_mul_of_nonneg_right e u.le).trans (cone_product h.le k.le)
+
+theorem incoming_cap (hm : 0<m) (v : Continuous V) (hs : 0≤s) (ht : s≤T) :
+    ‖y m V s‖^2≤expense m V T*flux m V s :=
+  (y_budget hm v hs).trans (mul_le_mul_of_nonneg_right
+    (add_le_add le_rfl (div_le_div_of_nonneg_right (accum_mono v ht) (by positivity)))
+    (zero_le_one.trans (flux_one hm v hs)))
+
+theorem outgoing_cap (hm : 0<m) (v : Continuous V) (hs : 0≤s) (ht : s≤T) :
+    ‖b m T V s‖^2≤expense m V T*flux m (turn T V) (T-s) := by
+  have h := incoming_cap hm (turn_ct T v) (sub_nonneg.mpr ht) (sub_le_self T hs)
+  rw [expense,cost_turn] at h
+  exact h
+
+theorem entry_limit (hm : 0<m) (v : Continuous V) (hs : 0≤s) (hst : s≤t) (ht : t≤T) :
+    ‖y m V s‖ * ‖b m T V t‖ / ‖y m V T‖ ≤ expense m V T := by
+  have hT := (hs.trans hst).trans ht
+  have p := expense_pos hm V hT
+  have h := incoming_cap hm v hs (hst.trans ht)
+  have k := outgoing_cap hm v (hs.trans hst) ht
+  rw [div_le_iff₀ (norm_pos_iff.mpr (W_ne hm v hT))]
+  have a : (‖y m V s‖ * ‖b m T V t‖)^2 ≤ (expense m V T * ‖y m V T‖)^2 := by
+    rw [mul_pow,mul_pow]
+    refine (mul_le_mul h k (sq_nonneg _) ((sq_nonneg _).trans h)).trans ?_
+    rw [mul_mul_mul_comm,←sq]
+    exact mul_le_mul_of_nonneg_left (separate_flux hm v hs hst ht) (sq_nonneg _)
+  exact le_of_sq_le_sq a (by positivity)
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! The two one-sided Green values implement the onsite reference, with the upper slot propagated from the left and the lower slot from the right. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable (m T : ℝ) (V : ℝ→ℂ)
+
+def incoming (i : Bool) (s : ℝ) := if i then y m V s else x m V s
+def outgoing (i : Bool) (s : ℝ) := if i then -a m T V s else b m T V s
+def incomingDual (j : Bool) (s : ℝ) := if j then -x m V s else y m V s
+def outgoingDual (j : Bool) (s : ℝ) := if j then b m T V s else a m T V s
+
+def past (i j : Bool) (t s : ℝ) := -incoming m V i t * outgoingDual m T V j s / y m V T
+def future (i j : Bool) (t s : ℝ) := outgoing m T V i t * incomingDual m V j s / y m V T
+
+def green (i j : Bool) (t s : ℝ) :=
+  if s≤t then future m T V i j t s else past m T V i j t s
+
+variable {m T V} {s t : ℝ}
+
+theorem jump (hm : 0<m) (v : Continuous V) (hT : 0≤T) (i j : Bool) (t : ℝ) :
+    future m T V i j t t - past m T V i j t t = if i=j then 1 else 0 := by
+  unfold future past
+  rw [←sub_div,div_eq_iff (W_ne hm v hT)]
+  have w := constant_w m T v t
+  unfold wronskian at w
+  cases i <;> cases j <;>
+    simp [outgoing,incoming,outgoingDual,incomingDual,←w] <;> ring
+
+theorem boundary (m T : ℝ) (v : Continuous V) (j : Bool) (s : ℝ) :
+    past m T V false j 0 s=0 ∧ future m T V true j T s=0 := by
+  simp [past,future,incoming,outgoing,a,x_zero _ v,x_zero _ (turn_ct T v)]
+
+theorem point_bound (hm : 0<m) (v : Continuous V) (hs : s∈Icc (0:ℝ) T)
+    (ht : t∈Icc (0:ℝ) T) (i j : Bool) :
+    ‖green m T V i j t s‖≤expense m V T := by
+  have in1 (z : ℝ) (p : 0≤z) : ‖incoming m V i z‖≤‖y m V z‖ := by
+    cases i
+    · exact (separation hm v p).le
+    · exact le_rfl
+  have in2 (z : ℝ) (p : 0≤z) : ‖incomingDual m V j z‖≤‖y m V z‖ := by
+    cases j
+    · exact le_rfl
+    · simpa [incomingDual] using (separation hm v p).le
+  have out1 (z : ℝ) (p : z≤T) : ‖outgoing m T V i z‖≤‖b m T V z‖ := by
+    cases i
+    · exact le_rfl
+    · simpa [outgoing,a,b] using (separation hm (turn_ct T v) (sub_nonneg.mpr p)).le
+  have out2 (z : ℝ) (p : z≤T) : ‖outgoingDual m T V j z‖≤‖b m T V z‖ := by
+    cases j
+    · exact (separation hm (turn_ct T v) (sub_nonneg.mpr p)).le
+    · exact le_rfl
+  unfold green
+  split
+  next h =>
+    rw [future,norm_div,norm_mul,mul_comm]
+    exact (div_le_div_of_nonneg_right
+      (mul_le_mul (in2 _ hs.1) (out1 _ ht.2) (norm_nonneg _) (norm_nonneg _))
+      (norm_nonneg _)).trans (entry_limit hm v hs.1 h ht.2)
+  next h =>
+    rw [past,norm_div,norm_mul,norm_neg]
+    exact (div_le_div_of_nonneg_right
+      (mul_le_mul (in1 _ ht.1) (out2 _ hs.2) (norm_nonneg _) (norm_nonneg _))
+      (norm_nonneg _)).trans (entry_limit hm v ht.1 (le_of_not_ge h) hs.2)
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! Joint path, momentum and time measurability for the exact columns. This argument integrates only deterministic ordered times. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+
+theorem moving_window {u v : Ω→ℝ} {F : Ω→ℝ→E}
+    (hu : Measurable u) (hv : Measurable v) (h : Measurable (Function.uncurry F)) :
+    Measurable (fun q => ∫ t in Ioc (u q) (v q),F q t) := by
+  let S := {z : Ω × ℝ | z.2∈Ioc (u z.1) (v z.1)}
+  have m : MeasurableSet S :=
+    (measurableSet_lt (hu.comp measurable_fst) measurable_snd).inter
+      (measurableSet_le measurable_snd (hv.comp measurable_fst))
+  have a := (h.indicator m).stronglyMeasurable.integral_prod_right' (ν:=volume)
+  convert a.measurable using 1
+  funext q
+  rw [←integral_indicator measurableSet_Ioc]
+  apply integral_congr_ae
+  exact ae_of_all _ fun t => by simp [Set.indicator,S]
+
+theorem moving_integral {u v : Ω→ℝ} {F : Ω→ℝ→E}
+    (hu : Measurable u) (hv : Measurable v) (h : Measurable (Function.uncurry F)) :
+    Measurable (fun q => ∫ t in u q..v q,F q t) :=
+  (moving_window hu hv h).sub (moving_window hv hu h)
+
+variable {V : Ω→ℝ→ℂ} (m : ℝ)
+theorem iter_m (mV : Measurable (Function.uncurry V)) (n : ℕ) :
+    Measurable (fun z : Ω × ℝ=>iter m (V z.1) n z.2) := by
+  induction n with
+  | zero => exact measurable_const
+  | succ n ih =>
+    let j : (Ω × ℝ) × ℝ → Ω × ℝ := fun z=>(z.1.1,z.2)
+    have h : Measurable j := measurable_fst.fst.prodMk measurable_snd
+    have b : Measurable (fun z : (Ω × ℝ) × ℝ =>
+        drive m (V z.1.1 z.2) (iter m (V z.1.1) n z.2)) :=
+      ((measurable_const.mul (ih.comp h).fst).add ((mV.comp h).mul (ih.comp h).snd)).prodMk
+        (((continuous_star.measurable.comp (mV.comp h)).mul (ih.comp h).fst).add
+          (measurable_const.mul (ih.comp h).snd))
+    simp only [iter]
+    exact moving_integral (Ω:=Ω × ℝ) (E:=Pair) (v:=Prod.snd) (u:=fun _=>0) (F:=fun z t=>
+      drive m (V z.1 t) (iter m (V z.1) n t)) measurable_const measurable_snd b
+
+theorem series_m (mV : Measurable (Function.uncurry V)) (c : ∀ q,Continuous (V q)) :
+    Measurable (fun z : Ω × ℝ=>series m (V z.1) z.2) :=
+  measurable_of_tendsto_metrizable' (atTop : Filter (Finset ℕ))
+    (fun s => Finset.measurable_sum s (fun n _ => iter_m m mV n))
+    (tendsto_pi_nhds.mpr fun z => series_sum m (c z.1) z.2)
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! The causal branch, coincident branch, and both propagating columns are measurable jointly in a varying potential and both vertex times. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {Ω : Type*} [MeasurableSpace Ω] (m T : ℝ)
+    {V : Ω→ℝ→ℂ} {s t : Ω→ℝ}
+
+theorem turn_m (v : Measurable (Function.uncurry V)) :
+    Measurable (fun z : Ω × ℝ=>turn T (V z.1) z.2) :=
+  continuous_star.measurable.comp (v.comp
+    (measurable_fst.prodMk (measurable_const.sub measurable_snd)))
+
+theorem x_m (v : Measurable (Function.uncurry V)) (h : ∀ a,Continuous (V a))
+    (hs : Measurable s) : Measurable (fun a=>x m (V a) (s a)) :=
+  ((series_m m v h).comp (measurable_id.prodMk hs)).fst
+
+theorem y_m (v : Measurable (Function.uncurry V)) (h : ∀ a,Continuous (V a))
+    (hs : Measurable s) : Measurable (fun a=>y m (V a) (s a)) :=
+  ((series_m m v h).comp (measurable_id.prodMk hs)).snd
+
+theorem in_m (v : Measurable (Function.uncurry V)) (h : ∀ a,Continuous (V a))
+    (hs : Measurable s) (i : Bool) :
+    Measurable (fun a=>incoming m (V a) i (s a)) ∧
+    Measurable (fun a=>incomingDual m (V a) i (s a)) := by
+  cases i
+  · exact ⟨x_m m v h hs,y_m m v h hs⟩
+  · exact ⟨y_m m v h hs,(x_m m v h hs).neg⟩
+
+theorem out_m (v : Measurable (Function.uncurry V)) (h : ∀ a,Continuous (V a))
+    (hs : Measurable s) (i : Bool) :
+    Measurable (fun a=>outgoing m T (V a) i (s a)) ∧
+    Measurable (fun a=>outgoingDual m T (V a) i (s a)) := by
+  have f:=x_m m (V:=fun a=>turn T (V a)) (turn_m T v)
+    (fun a=>turn_ct T (h a)) (show Measurable (fun a=>T-s a) from measurable_const.sub hs)
+  have g:=y_m m (V:=fun a=>turn T (V a)) (turn_m T v)
+    (fun a=>turn_ct T (h a)) (show Measurable (fun a=>T-s a) from measurable_const.sub hs)
+  cases i
+  · exact ⟨g,f⟩
+  · exact ⟨f.neg,g⟩
+
+theorem green_m (v : Measurable (Function.uncurry V)) (h : ∀ a,Continuous (V a))
+    (hs : Measurable s) (ht : Measurable t) (i j : Bool) :
+    Measurable (fun a=>green m T (V a) i j (t a) (s a)) := by
+  have d:=y_m m v h (s:=fun _=>T) measurable_const
+  exact Measurable.ite (measurableSet_le hs ht)
+    (((out_m m T v h ht i).1.mul (in_m m v h hs j).2).div d)
+    (((in_m m v h ht i).1.neg.mul (out_m m T v h hs j).2).div d)
+
+end Flow
+
+end UV.OpticalMoment
+
+end
 
 /-! The heat step pays for the full form energy of its output, including the inverse spectrum at zero. -/
 
@@ -1278,6 +2041,612 @@ end UV.OpticalMoment
 
 end
 
+/-! One common slab budget pays an unsewn vertex, the square at a Fourier end, and the spatial trace at an independent retained hop. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
+
+namespace Model
+
+variable (M : Model)
+
+def loss (r : ℝ) := (M.pulse r)⁻¹^M.E.b
+def heat (r : ℝ) (x : Spatial) := exp (-(M.κ/2*M.pulse r^2)*‖x‖^2)
+def envelope (r : ℝ) (x : Spatial) := M.loss r*M.heat r x
+def symbol (r : ℝ) (x : Spatial) := M.g * ‖x‖^M.E.b * exp (-(M.κ*M.pulse r^2)*‖x‖^2)
+
+theorem pulse_cont : Continuous M.pulse :=
+  continuous_abs.rpow_const (p:=M.E.α/2) fun _ => Or.inr (half_pos M.E.ha).le
+
+theorem cost_one {r : ℝ} (h : 0<r) : 1≤M.E.cost.V r := by
+  rw [M.E.formula h]
+  exact ((le_add_of_nonneg_right (rpow_nonneg h.le _)).trans
+    (le_add_of_nonneg_right (rpow_nonneg h.le _))).trans
+    (le_add_of_nonneg_right (rpow_nonneg h.le _))
+
+theorem loss_nn (r : ℝ) : 0≤M.loss r :=
+  pow_nonneg (inv_nonneg.mpr (rpow_nonneg (abs_nonneg _) _)) _
+theorem heat_one (r : ℝ) (x : Spatial) : M.heat r x≤1 :=
+  exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
+    (neg_nonpos.mpr (mul_nonneg (half_pos M.hk).le (sq_nonneg _))) (sq_nonneg _))
+theorem envelope_nn (r : ℝ) (x : Spatial) : 0≤M.envelope r x :=
+  mul_nonneg (M.loss_nn _) (exp_nonneg _)
+theorem local_bound (r : ℝ) (x : Spatial) : M.envelope r x≤M.loss r :=
+  mul_le_of_le_one_right (M.loss_nn _) (M.heat_one r x)
+
+theorem price_power {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) (n : ℕ)
+    (hn : (n:ℝ)*M.E.α/2≤M.E.detPower) :
+    (M.pulse r)⁻¹^n≤M.E.cost.V r := by
+  have e : (M.pulse r)⁻¹^n=r^(-((n:ℝ)*M.E.α/2)) := by
+    rw [pulse,abs_of_pos hr.1,←rpow_neg hr.1.le,←rpow_mul_natCast hr.1.le]
+    congr 1
+    ring
+  rw [e]
+  exact (le_add_of_nonneg_left zero_le_one).trans (M.E.dominates hr.1 hr.2 hn)
+
+theorem loss_le {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r≤M.E.cost.V r :=
+  M.price_power hr _ M.E.powers.2.2.2.1
+
+theorem loss_square {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r^2≤M.E.cost.V r := by
+  rw [loss,←pow_mul]
+  apply M.price_power hr
+  unfold Exponents.detPower
+  push_cast
+  linarith [M.E.ha]
+
+theorem loss_trace {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) :
+    M.loss r*(M.pulse r)⁻¹^3≤M.E.cost.V r := by
+  rw [loss,←pow_add]
+  apply M.price_power hr
+  push_cast
+  rw [add_comm]
+  exact M.E.powers.2.2.1
+
+theorem trace_price :
+    ∃ C : ℝ,0≤C ∧ ∀ r∈Ioc (0:ℝ) 1,∀ y : Spatial,
+      Summable (fun k=>M.envelope r (M.momentum k+y)) ∧
+      (∑' k,M.envelope r (M.momentum k+y)) ≤ C*M.E.cost.V r := by
+  obtain ⟨C,h,b⟩:=ordered_torus_gaussian_shift M.spacings (half_pos M.hk)
+  refine ⟨C,h,?_⟩
+  intro r hr y
+  have u:=M.pulse_pos hr.1
+  obtain ⟨s,p⟩:=b (M.pulse r^2) (sq_pos_of_pos u)
+    (pow_le_one₀ u.le (M.comparison hr).2.2) y
+  rw [sqrt_sq u.le] at p
+  refine ⟨s.mul_left _,?_⟩
+  unfold envelope
+  rw [tsum_mul_left]
+  refine (mul_le_mul_of_nonneg_left p (M.loss_nn r)).trans ?_
+  rw [mul_left_comm]
+  exact mul_le_mul_of_nonneg_left (M.loss_trace hr) h
+
+end Model
+
+end UV.OpticalMoment
+
+end
+
+/-! The actual scalar or first-derivative hop. A unit complex phase may depend on the whole time history. The square pays precisely the split-end power. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
+
+open private UV.OpticalPairVolume.scaled_envelope from UV.OpticalVolumeFull
+
+namespace Model
+variable (M : Model)
+
+theorem symbol_bound :
+    ∃ L : ℝ,0≤L ∧ ∀ r>0,∀ x : Spatial, |M.symbol r x|≤L*M.envelope r x := by
+  obtain ⟨D,hD,b⟩:=UV.OpticalPairVolume.scaled_envelope M.hk M.E.b
+  refine ⟨|M.g| * D,mul_nonneg (abs_nonneg _) hD,?_⟩
+  intro r hr x
+  have h:=M.pulse_pos hr
+  have g:=b (M.pulse r*‖x‖) (mul_nonneg h.le (norm_nonneg _))
+  have E : (M.pulse r)⁻¹^M.E.b*(M.pulse r*‖x‖)^M.E.b = ‖x‖^M.E.b := by
+    rw [←mul_pow,inv_mul_cancel_left₀ h.ne']
+  have J:=mul_le_mul_of_nonneg_left g (mul_nonneg (abs_nonneg M.g) (M.loss_nn r))
+  rw [show -(M.κ*(M.pulse r*‖x‖)^2)= -(M.κ*M.pulse r^2)*‖x‖^2 by ring,
+    show -(M.κ/2*(M.pulse r*‖x‖)^2)= -(M.κ/2*M.pulse r^2)*‖x‖^2 by ring] at J
+  unfold symbol
+  rw [abs_mul,abs_mul,abs_of_nonneg (pow_nonneg (norm_nonneg _) _),abs_of_pos (exp_pos _)]
+  unfold envelope heat loss
+  unfold loss at J
+  rw [←mul_assoc, mul_assoc |M.g|, E] at J
+  exact J.trans_eq (by ring)
+
+theorem symbol_cont : Continuous (fun q : ℝ × Spatial=>M.symbol q.1 q.2) := by
+  unfold symbol
+  have h:=M.pulse_cont
+  fun_prop
+
+def drive (p : M.Path) (x : Spatial) (φ : ℝ→ℂ) (t : ℝ) : ℂ :=
+  (M.symbol (p.val t) x:ℂ)*φ t
+
+theorem drive_c (p : M.Path) (x : Spatial) {φ : ℝ→ℂ} (u : Continuous φ) :
+    Continuous (M.drive p x φ) :=
+  (Complex.continuous_ofReal.comp (M.symbol_cont.comp
+    (p.val.continuous.prodMk continuous_const))).mul u
+
+theorem drive_norm (p : M.Path) (x : Spatial) {φ : ℝ→ℂ} (u : ∀ t,‖φ t‖=1) (t : ℝ) :
+    ‖M.drive p x φ t‖ = |M.symbol (p.val t) x| := by
+  rw [drive,norm_mul,u,mul_one,Complex.norm_real,Real.norm_eq_abs]
+
+theorem inside_point {p : M.Path} (hp : M.inside p) {t : ℝ} (h : t∈Icc (0:ℝ) M.T) :
+    p.val t∈Ioc (0:ℝ) 1 := ⟨p.property t h,hp t h⟩
+
+theorem accumulated :
+    ∃ C : ℝ,0≤C ∧ ∀ p : M.Path,M.inside p → ∀ x : Spatial,∀ φ : ℝ→ℂ,Continuous φ →
+      (∀ t,‖φ t‖=1) → Flow.accum (M.drive p x φ) M.T ≤ C*M.B p := by
+  obtain ⟨L,_,q⟩:=M.symbol_bound
+  refine ⟨L^2,sq_nonneg _,?_⟩
+  intro p hp x φ u v
+  have c:=M.drive_c p x u
+  unfold Flow.accum B occupy neutralRadialOccupation
+  rw [←intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_mono_on M.ht.le ((c.norm.pow 2).intervalIntegrable _ _)
+    (((sampled_cont M.E.cost p).intervalIntegrable_of_Icc M.ht.le).const_mul _)
+  intro t ht
+  have r:=M.inside_point hp ht
+  rw [M.drive_norm p x v]
+  refine (pow_le_pow_left₀ (abs_nonneg _) (q _ r.1 x) 2).trans ?_
+  rw [mul_pow]
+  exact mul_le_mul_of_nonneg_left ((pow_le_pow_left₀ (M.envelope_nn _ _)
+    (M.local_bound _ _) 2).trans (M.loss_square r)) (sq_nonneg _)
+
+end Model
+
+end UV.OpticalMoment
+
+end
+
+/-! The occupied diagonal determinant divided by the onsite vacuum. The modulus is bounded below by one and above by the exponential of the actual integrated symbol. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {V : ℝ→ℂ} {m t : ℝ}
+
+def area (V : ℝ→ℂ) (t : ℝ) := ∫ s in (0:ℝ)..t,‖V s‖
+
+theorem area_d (v : Continuous V) (t : ℝ) : HasDerivAt (area V) ‖V t‖ t :=
+  intervalIntegral.integral_hasDerivAt_right (v.norm.intervalIntegrable 0 t)
+    v.norm.stronglyMeasurable.stronglyMeasurableAtFilter v.norm.continuousAt
+
+theorem mass_ge (hm : 0<m) (v : Continuous V) (ht : 0≤t) : 1≤mass m V t :=
+  (flux_one hm v ht).trans ((sub_le_self _ (sq_nonneg _)).trans (le_add_of_nonneg_right (sq_nonneg _)))
+
+theorem slope_bound (hm : 0<m) (V : ℝ→ℂ) (t : ℝ) :
+    2*m*flux m V t+4*off m V t ≤ 2*(m+‖V t‖)*mass m V t := by
+  have a:=off_le m V t
+  unfold flux mass
+  nlinarith only [a,mul_nonneg hm.le (sq_nonneg ‖x m V t‖),
+    mul_nonneg (norm_nonneg (V t)) (sq_nonneg (‖y m V t‖-‖x m V t‖))]
+
+theorem growth (hm : 0<m) (v : Continuous V) (ht : 0≤t) :
+    mass m V t ≤ exp (2*(m*t+area V t)) := by
+  let G (s : ℝ) := Real.log (mass m V s) - 2*(m*s+area V s)
+  have h : AntitoneOn G (Ici 0) := by
+    apply flow_quant
+    intro s hs
+    have p:=zero_lt_one.trans_le (mass_ge hm v hs)
+    refine ⟨_,?_,((dmass m v s).log p.ne').sub
+      ((((hasDerivAt_id' s).const_mul m).add (area_d v s)).const_mul 2)⟩
+    rw [sub_nonpos,div_le_iff₀ p,mul_one]
+    exact slope_bound hm V s
+  have e : G 0 = 0 := by simp [G,mass,area,x_zero m v,y_zero m v]
+  exact (Real.log_le_iff_le_exp (zero_lt_one.trans_le (mass_ge hm v ht))).mp
+    (sub_nonpos.mp ((h (mem_Ici.mpr le_rfl) ht ht).trans_eq e))
+
+def diagonal (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := (exp (-(m*t)):ℂ)*y m V t
+
+theorem vacuum_band (hm : 0<m) (v : Continuous V) (ht : 0≤t) :
+    1≤‖diagonal m V t‖ ∧ ‖diagonal m V t‖≤exp (area V t) := by
+  rw [diagonal,norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_nonneg _)]
+  refine ⟨normalized_lower hm v ht,?_⟩
+  have h : ‖y m V t‖^2 ≤ exp (m*t+area V t)^2 := by
+    rw [sq (exp _),←exp_add,←two_mul]
+    exact (le_add_of_nonneg_right (sq_nonneg _)).trans (growth hm v ht)
+  have b : ‖y m V t‖ ≤ exp (m*t+area V t) := by
+    nlinarith only [h,norm_nonneg (y m V t),exp_nonneg (m*t+area V t)]
+  exact (mul_le_mul_of_nonneg_left b (exp_nonneg _)).trans_eq (by rw [←exp_add,neg_add_cancel_left])
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! A real hopping profile has a strictly positive onsite-relative diagonal. The sign is fixed at the incoming boundary and the flux excludes a zero. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+def mirror : Pair →L[ℝ] Pair :=
+  (Complex.conjCLE.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ ℂ ℂ)).prod
+    (Complex.conjCLE.toContinuousLinearMap.comp (ContinuousLinearMap.snd ℝ ℂ ℂ))
+
+theorem mirror_pair (z : Pair) : mirror z=(conj z.1,conj z.2) := rfl
+theorem mirror_drive (m : ℝ) {w : ℂ} (h : conj w=w) (z : Pair) :
+    mirror (drive m w z)=drive m w (mirror z) := by
+  change (conj (-(m:ℂ)*z.1+w*z.2),conj (conj w*z.1+(m:ℂ)*z.2)) =
+    (-(m:ℂ)*conj z.1+w*conj z.2,conj w*conj z.1+(m:ℂ)*conj z.2)
+  simp only [h,map_add,map_mul,map_neg,Complex.conj_ofReal]
+
+variable {V : ℝ→ℂ} {m t : ℝ}
+
+theorem real_iter (m : ℝ) (v : Continuous V) (h : ∀ s,conj (V s)=V s) (n : ℕ) (t : ℝ) :
+    mirror (iter m V n t)=iter m V n t := by
+  induction n generalizing t with
+  | zero => simp [iter,mirror_pair]
+  | succ n ih =>
+    rw [iter,←mirror.intervalIntegral_comp_comm ((driven m v (iter_ct m V v n)).intervalIntegrable 0 t)]
+    simp_rw [mirror_drive m (h _),ih]
+
+theorem real_y (m : ℝ) (v : Continuous V) (h : ∀ s,conj (V s)=V s) (t : ℝ) :
+    ((y m V t).re:ℂ)=y m V t := by
+  have a := (series_sum m v t).mapL mirror
+  simp_rw [real_iter m v h] at a
+  have e := congrArg Prod.snd (a.unique (series_sum m v t))
+  change conj (y m V t)=y m V t at e
+  have i := congrArg Complex.im e
+  rw [Complex.conj_im] at i
+  exact Complex.ext rfl (show (0:ℝ)=(y m V t).im by linarith)
+
+theorem diagonal_pos (hm : 0<m) (v : Continuous V) (h : ∀ s,conj (V s)=V s) (ht : 0≤t) :
+    1≤(diagonal m V t).re ∧ ((diagonal m V t).re:ℂ)=diagonal m V t := by
+  have p : 0<(y m V t).re := by
+    by_contra! b
+    have c : Continuous (fun s=>(y m V s).re) :=
+      Complex.continuous_re.comp (series_ct m v).snd
+    obtain ⟨s,hs,e⟩ := intermediate_value_Icc' ht c.continuousOn
+      (show 0∈Icc (y m V t).re (y m V 0).re from ⟨b,by simp [y_zero m v]⟩)
+    have q:=real_y m v h s
+    rw [show (y m V s).re=0 from e,Complex.ofReal_zero] at q
+    have u := (norm_nonneg _).trans_lt (separation hm v hs.1)
+    rw [←q,norm_zero] at u
+    exact lt_irrefl _ u
+  have eq : ((exp (-(m*t))*(y m V t).re:ℝ):ℂ)=diagonal m V t := by
+    rw [Complex.ofReal_mul,real_y m v h,diagonal]
+  have r := normalized_lower hm v ht
+  have a : ‖y m V t‖=(y m V t).re := by
+    calc
+      _ = ‖((y m V t).re:ℂ)‖ := congrArg norm (real_y m v h t).symm
+      _ = _ := by rw [Complex.norm_real,Real.norm_of_nonneg p.le]
+  rw [a] at r
+  rw [←eq,Complex.ofReal_re]
+  exact ⟨r,rfl⟩
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! Polynomial propagation and a single path integral controlling every finite spatial cutoff of the normalized matter determinant. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
+
+namespace Model
+variable (M : Model)
+
+def field (p : M.Path) (φ : ℝ→ℂ) (k : Site) := M.drive p (M.momentum k) φ
+def G (p : M.Path) (φ : ℝ→ℂ) (k : Site) := Flow.green M.m M.T (M.field p φ k)
+def factor (p : M.Path) (φ : ℝ→ℂ) (k : Site) := Flow.diagonal M.m (M.field p φ k) M.T
+
+theorem dressed_bound :
+    ∃ C : ℝ,0<C ∧ ∀ p : M.Path,M.inside p → ∀ φ : ℝ→ℂ,Continuous φ → (∀ t,‖φ t‖=1) →
+      ∀ k : Site,∀ i j : Bool,∀ t∈Icc (0:ℝ) M.T,∀ s∈Icc (0:ℝ) M.T,
+        ‖M.G p φ k i j t s‖≤C*M.size p := by
+  obtain ⟨C,hC,q⟩:=M.accumulated
+  have m:=M.hm
+  refine ⟨1+C/(4*M.m),by positivity,?_⟩
+  intro p hp φ u v k i j t ht s hs
+  refine (Flow.point_bound m (M.drive_c p (M.momentum k) u) hs ht i j).trans ?_
+  unfold Flow.expense size
+  have a:=div_le_div_of_nonneg_right (q p hp (M.momentum k) φ u v) (by positivity : 0≤4*M.m)
+  rw [mul_div_right_comm] at a
+  nlinarith only [a,M.B_nonneg p,show 0≤C/(4*M.m) by positivity]
+
+theorem finite_cost :
+    ∃ C : ℝ,0≤C ∧ ∀ p : M.Path,M.inside p → ∀ φ : ℝ→ℂ,Continuous φ → (∀ t,‖φ t‖=1) →
+      ∀ s : Finset Site,(∑ k ∈ s, Flow.area (M.field p φ k) M.T) ≤ C*M.B p := by
+  obtain ⟨L,hL,b⟩:=M.symbol_bound
+  obtain ⟨C,hC,q⟩:=M.trace_price
+  refine ⟨L*C,mul_nonneg hL hC,?_⟩
+  intro p hp φ u v s
+  have h (k : Site) (_ : k∈s) : IntervalIntegrable (fun t=>‖M.field p φ k t‖) volume 0 M.T :=
+    (M.drive_c p (M.momentum k) u).norm.intervalIntegrable _ _
+  unfold Flow.area B occupy neutralRadialOccupation
+  rw [←intervalIntegral.integral_finset_sum h,←intervalIntegral.integral_const_mul]
+  have i : IntervalIntegrable (fun t=>∑ k∈s,‖M.field p φ k t‖) volume 0 M.T := by
+    have eq : (fun t=>∑ k∈s,‖M.field p φ k t‖) = ∑ k∈s,fun t=>‖M.field p φ k t‖ :=
+      funext fun t=>by rw [Finset.sum_apply]
+    rw [eq]
+    exact IntervalIntegrable.sum s h
+  apply intervalIntegral.integral_mono_on M.ht.le i
+    (((sampled_cont M.E.cost p).intervalIntegrable_of_Icc M.ht.le).const_mul _)
+  intro t ht
+  have r:=M.inside_point hp ht
+  obtain ⟨a,g⟩:=q _ r 0
+  simp only [add_zero] at a g
+  simp only [field,M.drive_norm p _ v]
+  refine (Finset.sum_le_sum (fun k _=>b _ r.1 (M.momentum k))).trans ?_
+  rw [←Finset.mul_sum,mul_assoc]
+  exact mul_le_mul_of_nonneg_left ((a.sum_le_tsum s (fun _ _=>M.envelope_nn _ _)).trans g) hL
+
+theorem single_cost (p : M.Path) {φ : ℝ→ℂ} (u : Continuous φ) (k : Site) :
+    1≤‖M.factor p φ k‖ ∧ log ‖M.factor p φ k‖ ≤ Flow.area (M.field p φ k) M.T := by
+  obtain ⟨l,h⟩:=Flow.vacuum_band M.hm (M.drive_c p (M.momentum k) u) M.ht.le
+  exact ⟨l,(log_le_iff_le_exp (zero_lt_one.trans_le l)).mpr h⟩
+
+end Model
+
+end UV.OpticalMoment
+
+end
+
+/-! The two columns away from the jump solve the same pointwise carrier equation. Integrate the one-sided onsite evolution before any absolute estimates. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {V : ℝ→ℂ} {m T : ℝ}
+
+def link (V : ℝ→ℂ) (i : Bool) (s : ℝ) := if i then conj (V s) else V s
+def rate (m : ℝ) (i : Bool) := if i then m else -m
+
+theorem d_in (m : ℝ) (v : Continuous V) (i : Bool) (t : ℝ) :
+    HasDerivAt (incoming m V i)
+      ((rate m i:ℂ)*incoming m V i t+link V i t*incoming m V (!i) t) t := by
+  cases i
+  · simpa [incoming,rate,link] using dx m v t
+  · simpa [incoming,rate,link,add_comm] using dy m v t
+
+theorem d_out (m T : ℝ) (v : Continuous V) (i : Bool) (t : ℝ) :
+    HasDerivAt (outgoing m T V i)
+      ((rate m i:ℂ)*outgoing m T V i t+link V i t*outgoing m T V (!i) t) t := by
+  cases i
+  · convert db m T v t using 1
+    simp [rate,outgoing,link]
+    ring
+  · convert (da m T v t).neg using 1
+    simp [rate,outgoing,link]
+    ring
+
+theorem past_d (m T : ℝ) (v : Continuous V) (i j : Bool) (s t : ℝ) :
+    HasDerivAt (fun u=>past m T V i j u s)
+      ((rate m i:ℂ)*past m T V i j t s+link V i t*past m T V (!i) j t s) t := by
+  convert (((d_in m v i t).neg.mul_const (outgoingDual m T V j s)).div_const (y m V T)) using 1
+  unfold past
+  ring
+
+theorem future_d (m T : ℝ) (v : Continuous V) (i j : Bool) (s t : ℝ) :
+    HasDerivAt (fun u=>future m T V i j u s)
+      ((rate m i:ℂ)*future m T V i j t s+link V i t*future m T V (!i) j t s) t := by
+  convert ((d_out m T v i t).mul_const (incomingDual m V j s)).div_const (y m V T) using 1
+  unfold future
+  ring
+
+theorem link_ct (v : Continuous V) (i : Bool) : Continuous (link V i) := by
+  cases i
+  · exact v
+  · exact continuous_star.comp v
+
+def decay (r s t : ℝ) : ℂ := exp (r*(s-t))
+
+theorem decay_d (r s t : ℝ) :
+    HasDerivAt (decay r s) (-(r:ℂ)*decay r s t) t := by
+  convert ((((hasDerivAt_id' t).const_sub s).const_mul r).exp).ofReal_comp using 1
+  simp [decay,mul_comm]
+
+theorem incoming_step {F G : ℝ→ℂ} (r u v s : ℝ)
+    (hf : ∀ t,HasDerivAt F ((r:ℂ)*F t+G t) t) (hg : Continuous G) :
+    (∫ t in u..v,decay r s t*G t)=decay r s v*F v-decay r s u*F u := by
+  have d (t : ℝ) : HasDerivAt (fun t=>decay r s t*F t) (decay r s t*G t) t := by
+    convert (decay_d r s t).mul (hf t) using 1
+    ring
+  have c : Continuous (decay r s) := continuous_iff_continuousAt.mpr fun t=>(decay_d r s t).continuousAt
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _=>d t)
+    ((c.mul hg).intervalIntegrable _ _)
+
+theorem decay_same (r s : ℝ) : decay r s s=1 := by simp [decay]
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! The vacuum relative to the filled onsite slot differs from one by an absolutely summable majorant, even with a complex angular character. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open Real
+
+set_option maxHeartbeats 1600000
+
+namespace Flow
+
+variable {V : ℝ→ℂ} {m T : ℝ}
+
+theorem area_nn (V : ℝ→ℂ) (ht : 0≤T) : 0≤area V T :=
+  intervalIntegral.integral_nonneg ht fun _ _ => norm_nonneg _
+
+theorem area_mono (v : Continuous V) : Monotone (area V) :=
+  monotone_of_hasDerivAt_nonneg (area_d v) fun _ => norm_nonneg _
+
+theorem defect (hm : 0<m) (v : Continuous V) (ht : 0≤T) :
+    ‖diagonal m V T-1‖≤exp (area V T)*area V T := by
+  have q:=incoming_step (F:=y m V) (G:=fun t=>conj (V t)*x m V t) m 0 T 0
+    (fun t=> by rw [add_comm]; exact dy m v t)
+    ((link_ct v true).mul (continuous_iff_continuousAt.mpr (fun t=>(dx m v t).continuousAt)))
+  rw [y_zero m v,decay_same,one_mul] at q
+  have id0 (t : ℝ) : decay m 0 t=(exp (-(m*t)):ℂ) := by simp [decay]
+  rw [id0] at q
+  rw [diagonal,←q,show exp (area V T)*area V T =
+    ∫ t in (0:ℝ)..T,exp (area V T)*‖V t‖ by rw [intervalIntegral.integral_const_mul];rfl]
+  apply intervalIntegral.norm_integral_le_of_norm_le ht _ ((v.norm.intervalIntegrable _ _).const_mul _)
+  filter_upwards with t h
+  simp only [id0,norm_mul,RCLike.norm_conj]
+  rw [mul_comm ‖V t‖,←mul_assoc]
+  apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+  refine (mul_le_mul_of_nonneg_left (separation hm v h.1.le).le (norm_nonneg _)).trans ?_
+  rw [←norm_mul]
+  exact (vacuum_band hm v h.1.le).2.trans (exp_le_exp.mpr (area_mono v h.2))
+
+end Flow
+
+end UV.OpticalMoment
+
+end
+
+/-! Take the actual unrestricted product of normalized diagonal entries over the spatial mode lattice. The price is a single exponential of the optical occupation. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff InnerProductSpace
+namespace UV.OpticalMoment
+open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
+
+set_option maxHeartbeats 1600000
+
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
+
+namespace Model
+variable (M : Model)
+
+def determinant (N : ℕ) (p : M.Path) (φ : ℝ→ℂ) : ℂ := (∏' k,M.factor p φ k)^N
+
+theorem product_one {ι : Type} {s : Finset ι} {f : ι→ℝ}
+    (h : ∀ i∈s,1≤f i) : 1≤∏ i∈s,f i := by
+  simpa only [Finset.prod_const_one] using
+    (Finset.prod_le_prod (f:=fun _=>(1:ℝ)) (fun _ _=>zero_le_one) h)
+
+theorem absolute_product :
+    ∃ C : ℝ,0≤C ∧ ∀ p : M.Path,M.inside p → ∀ φ : ℝ→ℂ,Continuous φ → (∀ t,‖φ t‖=1) →
+      Summable (fun k=>‖M.factor p φ k-1‖) ∧ Multipliable (M.factor p φ) ∧
+      ∀ s : Finset Site,1≤‖∏ k ∈ s,M.factor p φ k‖ ∧
+        ‖∏ k ∈ s,M.factor p φ k‖≤exp (C*M.B p) := by
+  obtain ⟨C,hC,b⟩:=M.finite_cost
+  refine ⟨C,hC,?_⟩
+  intro p hp φ u v
+  let a (k : Site):=Flow.area (M.field p φ k) M.T
+  have n (k):0≤a k:=Flow.area_nn _ M.ht.le
+  have s : Summable a:=summable_of_sum_le n (b p hp φ u v)
+  have h (k) : a k≤C*M.B p :=
+    (le_of_eq (Finset.sum_singleton (f:=a) k).symm).trans (b p hp φ u v {k})
+  have d : Summable (fun k=>‖M.factor p φ k-1‖) := by
+    apply (s.mul_left (exp (C*M.B p))).of_nonneg_of_le fun _=>norm_nonneg _
+    intro k
+    exact (Flow.defect M.hm (M.drive_c p (M.momentum k) u) M.ht.le).trans
+      (mul_le_mul_of_nonneg_right (exp_le_exp.mpr (h k)) (n k))
+  refine ⟨d,?_,?_⟩
+  · have m:=Complex.multipliable_one_add_of_summable (f:=fun k=>M.factor p φ k-1) d.of_norm
+    simpa only [show ∀ z : ℂ,1+(z-1)=z by intro z; ring] using m
+  intro l
+  rw [norm_prod]
+  refine ⟨product_one (fun k _=>(M.single_cost p u k).1),?_⟩
+  refine (Finset.prod_le_prod (fun _ _=>norm_nonneg _) (fun k _=>
+    (Flow.vacuum_band M.hm (M.drive_c p (M.momentum k) u) M.ht.le).2)).trans ?_
+  rw [←exp_sum]
+  exact exp_le_exp.mpr (b p hp φ u v l)
+
+theorem determinant_band (N : ℕ) :
+    ∃ C : ℝ,0≤C ∧ ∀ p : M.Path,M.inside p → ∀ φ : ℝ→ℂ,Continuous φ → (∀ t,‖φ t‖=1) →
+      1≤‖M.determinant N p φ‖ ∧ ‖M.determinant N p φ‖≤exp (C*M.B p) := by
+  obtain ⟨C,hC,b⟩:=M.absolute_product
+  refine ⟨(N:ℝ)*C,by positivity,?_⟩
+  intro p hp φ u v
+  obtain ⟨_,h,q⟩:=b p hp φ u v
+  have t:= (show Tendsto (fun s : Finset Site=>∏ k ∈ s,M.factor p φ k)
+    atTop (𝓝 (∏' k,M.factor p φ k)) from h.hasProd).norm
+  rw [determinant,norm_pow,mul_assoc,exp_nat_mul]
+  exact ⟨one_le_pow₀ (ge_of_tendsto t (Eventually.of_forall fun s=>(q s).1)),
+    pow_le_pow_left₀ (norm_nonneg _) (le_of_tendsto t (Eventually.of_forall fun s=>(q s).2)) N⟩
+
+theorem determinant_real (N : ℕ) (p : M.Path) (hp : M.inside p) :
+    (M.determinant N p (fun _=>1)).im=0 ∧ 1≤(M.determinant N p (fun _=>1)).re := by
+  let φ : ℝ→ℂ:=fun _=>1
+  have u : Continuous φ:=continuous_const
+  obtain ⟨_,_,b⟩:=M.absolute_product
+  obtain ⟨_,h,_⟩:=b p hp φ u (fun _=>norm_one)
+  have q (k : Site) : 1≤(M.factor p φ k).re ∧ ((M.factor p φ k).re:ℂ)=M.factor p φ k :=
+    Flow.diagonal_pos M.hm (M.drive_c p (M.momentum k) u)
+      (fun t=>by simp [field,drive,φ]) M.ht.le
+  have t:= (show Tendsto (fun s : Finset Site=>∏ k ∈ s,M.factor p φ k)
+    atTop (𝓝 (∏' k,M.factor p φ k)) from h.hasProd).pow N
+  have w (s : Finset Site) :
+      (∏ k ∈ s,M.factor p φ k)^N=(((∏ k ∈ s,(M.factor p φ k).re)^N:ℝ):ℂ) := by
+    rw [Complex.ofReal_pow,Complex.ofReal_prod]
+    exact congrArg (·^N) (Finset.prod_congr rfl (fun k _=>(q k).2.symm))
+  constructor
+  · exact tendsto_nhds_unique (Complex.continuous_im.continuousAt.tendsto.comp t)
+      (tendsto_const_nhds.congr (fun s=>by simp [Function.comp_def,w]))
+  · apply ge_of_tendsto (Complex.continuous_re.continuousAt.tendsto.comp t)
+    exact Eventually.of_forall fun s=>by
+      simp only [Function.comp_apply,w,Complex.ofReal_re]
+      exact one_le_pow₀ (product_one fun k _=>(q k).1)
+
+end Model
+
+end UV.OpticalMoment
+
+end
+
 /-! The time connection is integrated at its actual moving readout depth. Square each endpoint in its own carrier frequency before summing the full spatial Coulomb kernel. -/
 
 noncomputable section
@@ -1473,299 +2842,6 @@ end UV.OpticalMoment
 
 end
 
-/-! Time-dependent off-diagonal hopping on one polarized pair. Construct the incoming column by a convergent ordered expansion without assuming small hopping. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff InnerProductSpace
-namespace UV.OpticalMoment
-open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
-
-set_option maxHeartbeats 1600000
-
-namespace Flow
-
-abbrev Pair := ℂ × ℂ
-
-def drive (m : ℝ) (w : ℂ) : Pair →ₗ[ℂ] Pair where
-  toFun z := (-m*z.1+w*z.2,conj w*z.1+m*z.2)
-  map_add' x y := by apply Prod.ext <;> simp [mul_add] <;> ring
-  map_smul' c x := by
-    apply Prod.ext <;> simp only [Prod.smul_fst,Prod.smul_snd,smul_eq_mul,RingHom.id_apply]; all_goals ring
-
-theorem velocity (m : ℝ) (w : ℂ) (z : Pair) :
-    ‖drive m w z‖ ≤ (|m|+‖w‖)*‖z‖ := by
-  have a := norm_fst_le z
-  have b := norm_snd_le z
-  rw [add_mul,Prod.norm_def]
-  apply max_le
-  · refine (norm_add_le (-((m:ℂ))*z.1) (w*z.2)).trans ?_
-    rw [norm_mul,norm_neg,Complex.norm_real,Real.norm_eq_abs,norm_mul]
-    exact add_le_add (mul_le_mul_of_nonneg_left a (abs_nonneg _))
-      (mul_le_mul_of_nonneg_left b (norm_nonneg _))
-  · refine (norm_add_le (conj w*z.1) ((m:ℂ)*z.2)).trans ?_
-    rw [norm_mul,RCLike.norm_conj,norm_mul,Complex.norm_real,Real.norm_eq_abs,add_comm]
-    exact add_le_add (mul_le_mul_of_nonneg_left b (abs_nonneg _))
-      (mul_le_mul_of_nonneg_left a (norm_nonneg _))
-
-theorem driven {V : ℝ→ℂ} {Z : ℝ→Pair} (m : ℝ) (v : Continuous V) (z : Continuous Z) :
-    Continuous (fun s=>drive m (V s) (Z s)) :=
-  ((continuous_const.mul z.fst).add (v.mul z.snd)).prodMk
-    (((continuous_star.comp v).mul z.fst).add (continuous_const.mul z.snd))
-
-variable (m : ℝ) (V : ℝ→ℂ)
-
-def iter : ℕ→ℝ→Pair
-  | 0, _ => (0,1)
-  | n+1,t => ∫ s in (0:ℝ)..t,drive m (V s) (iter n s)
-
-theorem iter_ct (v : Continuous V) (n : ℕ) : Continuous (iter m V n) := by
-  induction n with
-  | zero => exact continuous_const
-  | succ n ih =>
-    exact intervalIntegral.continuous_primitive (fun a b => (driven m v ih).intervalIntegrable a b) 0
-
-def lump (C : ℝ) (n : ℕ) (t : ℝ) := (C*t)^n/(n.factorial:ℝ)
-
-theorem next_lump (C : ℝ) (n : ℕ) (t : ℝ) :
-    (∫ s in (0:ℝ)..t,C*lump C n s)=lump C (n+1) t := by
-  simp only [lump,mul_pow]
-  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_div,
-    intervalIntegral.integral_const_mul,integral_pow,zero_pow (Nat.succ_ne_zero n),sub_zero,
-    Nat.factorial_succ]
-  push_cast
-  rw [div_mul_eq_div_div]
-  ring
-
-end Flow
-
-end UV.OpticalMoment
-
-end
-
-/-! Factorial control on every bounded time interval, also for the reversed and complex-phase hopping. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff InnerProductSpace
-namespace UV.OpticalMoment
-open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
-
-set_option maxHeartbeats 1600000
-
-namespace Flow
-
-variable {m C R t : ℝ} {V : ℝ→ℂ}
-
-theorem majorant_step {F : ℝ→Pair} {n : ℕ}
-    (bound : ∀ s, |s|≤R → ‖F s‖≤C*lump C n |s|) (ht : |t|≤R) :
-    ‖∫ s in (0:ℝ)..t,F s‖ ≤ lump C (n+1) |t| := by
-  rw [←next_lump]
-  have i : IntervalIntegrable (fun s=>C*lump C n s) volume 0 |t| :=
-    (show Continuous (fun s=>C*lump C n s) from by unfold lump; fun_prop).intervalIntegrable _ _
-  rcases le_total 0 t with p|p
-  · rw [abs_of_nonneg p] at i ht ⊢
-    refine intervalIntegral.norm_integral_le_of_norm_le p ?_ i
-    exact ae_of_all _ fun s hs=>by
-      have h := abs_of_pos hs.1
-      simpa only [h] using bound s (h.trans_le (hs.2.trans ht))
-  · have e : (∫ s in (0:ℝ)..t,F s) = -(∫ s in (0:ℝ)..|t|,F (-s)) := by
-      rw [intervalIntegral.integral_comp_neg,abs_of_nonpos p,neg_neg,neg_zero,
-        intervalIntegral.integral_symm]
-    rw [e,norm_neg]
-    refine intervalIntegral.norm_integral_le_of_norm_le (abs_nonneg _) ?_ i
-    exact ae_of_all _ fun s hs=>by
-      have h : |-s|=s := (abs_neg _).trans (abs_of_pos hs.1)
-      simpa only [h] using bound (-s) (h.trans_le (hs.2.trans ht))
-
-theorem iter_bound (hc : 0≤C) (b : ∀ s,|s|≤R → |m|+‖V s‖≤C) (n : ℕ) :
-    ∀ t,|t|≤R → ‖iter m V n t‖ ≤ lump C n |t| := by
-  induction n with
-  | zero =>
-    intro t _
-    simp [iter,lump,Prod.norm_def]
-  | succ n ih =>
-    intro t ht
-    rw [iter]
-    refine majorant_step (fun s hs=>?_) ht
-    exact (velocity ..).trans (mul_le_mul (b s hs) (ih s hs) (norm_nonneg _) hc)
-
-theorem iter_disk (hc : 0≤C) (b : ∀ s,|s|≤R → |m|+‖V s‖≤C) (n : ℕ)
-    (ht : |t|≤R) : ‖iter m V n t‖ ≤ lump C n R := by
-  apply (iter_bound hc b n t ht).trans
-  exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity)
-    (mul_le_mul_of_nonneg_left ht hc) _) (by positivity)
-
-theorem disk_bound (m : ℝ) (v : Continuous V) (R : ℝ) :
-    ∃ C : ℝ,0≤C ∧ ∀ s,|s|≤R → |m|+‖V s‖≤C := by
-  obtain ⟨B,h⟩ := (isCompact_Icc (a:=-R) (b:=R)).exists_bound_of_continuousOn v.continuousOn
-  exact ⟨|m|+|B|,by positivity,fun s hs =>
-    add_le_add le_rfl ((h s (abs_le.mp hs)).trans (le_abs_self _))⟩
-
-def series (m : ℝ) (V : ℝ→ℂ) (t : ℝ) := ∑' n,iter m V n t
-
-theorem series_sum (m : ℝ) (v : Continuous V) (t : ℝ) :
-    HasSum (fun n=>iter m V n t) (series m V t) := by
-  obtain ⟨C,h,b⟩ := disk_bound m v |t|
-  exact ((Real.summable_pow_div_factorial (C*|t|)).of_norm_bounded
-    (fun n=>iter_disk h b n le_rfl)).hasSum
-
-theorem series_ct (m : ℝ) (v : Continuous V) : Continuous (series m V) := by
-  apply continuous_iff_continuousAt.mpr
-  intro t
-  obtain ⟨C,h,b⟩ := disk_bound m v (|t|+1)
-  have a : ContinuousOn (series m V) (Icc (-(|t|+1)) (|t|+1)) :=
-    continuousOn_tsum (fun n=>(iter_ct m V v n).continuousOn)
-      (Real.summable_pow_div_factorial (C*(|t|+1)))
-      (fun n _ hs=>iter_disk h b n (abs_le.mpr hs))
-  exact a.continuousAt (Icc_mem_nhds (by linarith [neg_abs_le t]) (by linarith [le_abs_self t]))
-
-end Flow
-
-end UV.OpticalMoment
-
-end
-
-/-! The incoming transfer solves the exact carrier equation with the occupied onsite initial condition. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff InnerProductSpace
-namespace UV.OpticalMoment
-open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
-
-set_option maxHeartbeats 1600000
-
-namespace Flow
-
-variable (m : ℝ) {V : ℝ→ℂ}
-
-theorem series_fixed (v : Continuous V) (t : ℝ) :
-    series m V t = ((0,1):Pair) + ∫ s in (0:ℝ)..t,drive m (V s) (series m V s) := by
-  obtain ⟨C,h,b⟩ := disk_bound m v |t|
-  have a : ∀ s∈uIoc 0 t,|s|≤|t| := by
-    intro s hs
-    rcases le_total 0 t with p|p
-    · rw [uIoc_of_le p] at hs
-      rw [abs_of_nonneg p,abs_of_pos hs.1]
-      exact hs.2
-    · rw [uIoc_of_ge p] at hs
-      rw [abs_of_nonpos hs.2,abs_of_nonpos p]
-      exact neg_le_neg hs.1.le
-  let f (n : ℕ) (s : ℝ) := drive m (V s) (iter m V n s)
-  have lim : HasSum (fun n => iter m V (n+1) t)
-      (∫ s in (0:ℝ)..t,drive m (V s) (series m V s)) := by
-    refine intervalIntegral.hasSum_integral_of_dominated_convergence
-      (F:=f) (f:=fun s=>drive m (V s) (series m V s))
-      (fun n _=>C*lump C n |t|) (fun n=>(driven m v (iter_ct m V v n)).aestronglyMeasurable)
-      (fun n=>ae_of_all _ fun s hs=>?_) (ae_of_all _ fun s _=>?_) intervalIntegrable_const
-      (ae_of_all _ fun s _=>?_)
-    · exact (velocity ..).trans (mul_le_mul (b s (a s hs)) (iter_disk h b n (a s hs)) (norm_nonneg _) h)
-    · exact (Real.summable_pow_div_factorial (C*|t|)).mul_left C
-    · exact (series_sum m v s).mapL (drive m (V s)).toContinuousLinearMap
-  have hsum := (series_sum m v t).summable
-  rw [series,hsum.tsum_eq_zero_add,lim.tsum_eq]
-  rfl
-
-theorem series_zero (v : Continuous V) : series m V 0=(0,1) := by
-  rw [series_fixed m v,intervalIntegral.integral_same,add_zero]
-
-theorem series_deriv (v : Continuous V) (t : ℝ) :
-    HasDerivAt (series m V) (drive m (V t) (series m V t)) t := by
-  have h := driven m v (series_ct m v)
-  have g := intervalIntegral.integral_hasDerivAt_right (h.intervalIntegrable 0 t)
-    h.stronglyMeasurable.stronglyMeasurableAtFilter h.continuousAt
-  have e : series m V = fun u=> ((0,1):Pair) + ∫ s in (0:ℝ)..u,drive m (V s) (series m V s) :=
-    funext (series_fixed m v)
-  exact (g.const_add ((0,1):Pair)).congr_of_eventuallyEq (.of_forall fun s=>congrFun e s)
-
-def x (V : ℝ→ℂ) (t : ℝ) := (series m V t).1
-def y (V : ℝ→ℂ) (t : ℝ) := (series m V t).2
-
-theorem x_zero (v : Continuous V) : x m V 0=0 := by rw [x,series_zero m v]
-theorem y_zero (v : Continuous V) : y m V 0=1 := by rw [y,series_zero m v]
-
-theorem dx (v : Continuous V) (t : ℝ) :
-    HasDerivAt (x m V) (-m*x m V t+V t*y m V t) t :=
-  (ContinuousLinearMap.fst ℝ ℂ ℂ).hasFDerivAt.comp_hasDerivAt t (series_deriv m v t)
-
-theorem dy (v : Continuous V) (t : ℝ) :
-    HasDerivAt (y m V) (conj (V t)*x m V t+m*y m V t) t :=
-  (ContinuousLinearMap.snd ℝ ℂ ℂ).hasFDerivAt.comp_hasDerivAt t (series_deriv m v t)
-
-end Flow
-
-end UV.OpticalMoment
-
-end
-
-/-! Joint path, momentum and time measurability for the exact columns. This argument integrates only deterministic ordered times. -/
-
-noncomputable section
-open MeasureTheory Filter Set
-open scoped Topology ContDiff InnerProductSpace
-namespace UV.OpticalMoment
-open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
-
-set_option maxHeartbeats 1600000
-
-namespace Flow
-
-variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
-
-theorem moving_window {u v : Ω→ℝ} {F : Ω→ℝ→E}
-    (hu : Measurable u) (hv : Measurable v) (h : Measurable (Function.uncurry F)) :
-    Measurable (fun q => ∫ t in Ioc (u q) (v q),F q t) := by
-  let S := {z : Ω × ℝ | z.2∈Ioc (u z.1) (v z.1)}
-  have m : MeasurableSet S :=
-    (measurableSet_lt (hu.comp measurable_fst) measurable_snd).inter
-      (measurableSet_le measurable_snd (hv.comp measurable_fst))
-  have a := (h.indicator m).stronglyMeasurable.integral_prod_right' (ν:=volume)
-  convert a.measurable using 1
-  funext q
-  rw [←integral_indicator measurableSet_Ioc]
-  apply integral_congr_ae
-  exact ae_of_all _ fun t => by simp [Set.indicator,S]
-
-theorem moving_integral {u v : Ω→ℝ} {F : Ω→ℝ→E}
-    (hu : Measurable u) (hv : Measurable v) (h : Measurable (Function.uncurry F)) :
-    Measurable (fun q => ∫ t in u q..v q,F q t) :=
-  (moving_window hu hv h).sub (moving_window hv hu h)
-
-variable {V : Ω→ℝ→ℂ} (m : ℝ)
-theorem iter_m (mV : Measurable (Function.uncurry V)) (n : ℕ) :
-    Measurable (fun z : Ω × ℝ=>iter m (V z.1) n z.2) := by
-  induction n with
-  | zero => exact measurable_const
-  | succ n ih =>
-    let j : (Ω × ℝ) × ℝ → Ω × ℝ := fun z=>(z.1.1,z.2)
-    have h : Measurable j := measurable_fst.fst.prodMk measurable_snd
-    have b : Measurable (fun z : (Ω × ℝ) × ℝ =>
-        drive m (V z.1.1 z.2) (iter m (V z.1.1) n z.2)) :=
-      ((measurable_const.mul (ih.comp h).fst).add ((mV.comp h).mul (ih.comp h).snd)).prodMk
-        (((continuous_star.measurable.comp (mV.comp h)).mul (ih.comp h).fst).add
-          (measurable_const.mul (ih.comp h).snd))
-    simp only [iter]
-    exact moving_integral (Ω:=Ω × ℝ) (E:=Pair) (v:=Prod.snd) (u:=fun _=>0) (F:=fun z t=>
-      drive m (V z.1 t) (iter m (V z.1) n t)) measurable_const measurable_snd b
-
-theorem series_m (mV : Measurable (Function.uncurry V)) (c : ∀ q,Continuous (V q)) :
-    Measurable (fun z : Ω × ℝ=>series m (V z.1) z.2) :=
-  measurable_of_tendsto_metrizable' (atTop : Filter (Finset ℕ))
-    (fun s => Finset.measurable_sum s (fun n _ => iter_m m mV n))
-    (tendsto_pi_nhds.mpr fun z => series_sum m (c z.1) z.2)
-
-end Flow
-
-end UV.OpticalMoment
-
-end
-
 /-! Joint measurability, including the moving limit of the temporal primitive. No differentiability of the radial history is used. -/
 
 noncomputable section
@@ -1832,7 +2908,7 @@ end UV.OpticalMoment
 
 end
 
-/-! One common slab budget pays an unsewn vertex, the square at a Fourier end, and the spatial trace at an independent retained hop. -/
+/-! Borel amplitude and determinant, including angular phases. Extend the latter by zero off the physical wall, a null set of the neutral law. -/
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -1845,79 +2921,65 @@ set_option maxHeartbeats 1600000
 
 open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
+open scoped Classical
+
 namespace Model
 
-variable (M : Model)
+variable (M : Model) {Ω : Type*} [MeasurableSpace Ω] {p : Ω→M.Path} {s t : Ω→ℝ}
+    {k : Ω→Site} {φ : Ω→ℝ→ℂ}
 
-def loss (r : ℝ) := (M.pulse r)⁻¹^M.E.b
-def heat (r : ℝ) (x : Spatial) := exp (-(M.κ/2*M.pulse r^2)*‖x‖^2)
-def envelope (r : ℝ) (x : Spatial) := M.loss r*M.heat r x
-def symbol (r : ℝ) (x : Spatial) := M.g * ‖x‖^M.E.b * exp (-(M.κ*M.pulse r^2)*‖x‖^2)
+theorem field_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Function.uncurry φ)) :
+    Measurable (Function.uncurry (fun a=>M.field (p a) (φ a) (k a))) := by
+  have v : Measurable (fun z : Ω × ℝ=>(p z.1).val z.2) :=
+    M.eval_m (hp.comp measurable_fst) measurable_snd
+  have x : Measurable (fun z : Ω × ℝ=>M.momentum (k z.1)) :=
+    (measurable_of_countable M.momentum).comp (hk.comp measurable_fst)
+  exact (Complex.continuous_ofReal.measurable.comp
+    (M.symbol_cont.measurable.comp (v.prodMk x))).mul ho
 
-theorem pulse_cont : Continuous M.pulse :=
-  continuous_abs.rpow_const (p:=M.E.α/2) fun _ => Or.inr (half_pos M.E.ha).le
+theorem G_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Function.uncurry φ))
+    (hu : ∀ a,Continuous (φ a)) (i j : Bool) (ht : Measurable t) (hs : Measurable s) :
+    Measurable (fun a=>M.G (p a) (φ a) (k a) i j (t a) (s a)) :=
+  Flow.green_m M.m M.T (V:=fun a=>M.field (p a) (φ a) (k a)) (M.field_m hp hk ho)
+    (fun a=>M.drive_c (p a) (M.momentum (k a)) (hu a)) hs ht i j
 
-theorem cost_one {r : ℝ} (h : 0<r) : 1≤M.E.cost.V r := by
-  rw [M.E.formula h]
-  exact ((le_add_of_nonneg_right (rpow_nonneg h.le _)).trans
-    (le_add_of_nonneg_right (rpow_nonneg h.le _))).trans
-    (le_add_of_nonneg_right (rpow_nonneg h.le _))
+theorem factor_m (hp : Measurable p) (hk : Measurable k) (ho : Measurable (Function.uncurry φ))
+    (hu : ∀ a,Continuous (φ a)) :
+    Measurable (fun a=>M.factor (p a) (φ a) (k a)) :=
+  measurable_const.mul (Flow.y_m M.m (s:=fun _=>M.T) (V:=fun a=>M.field (p a) (φ a) (k a))
+    (M.field_m hp hk ho) (fun a=>M.drive_c (p a) (M.momentum (k a)) (hu a)) measurable_const)
 
-theorem loss_nn (r : ℝ) : 0≤M.loss r :=
-  pow_nonneg (inv_nonneg.mpr (rpow_nonneg (abs_nonneg _) _)) _
-theorem heat_one (r : ℝ) (x : Spatial) : M.heat r x≤1 :=
-  exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
-    (neg_nonpos.mpr (mul_nonneg (half_pos M.hk).le (sq_nonneg _))) (sq_nonneg _))
-theorem envelope_nn (r : ℝ) (x : Spatial) : 0≤M.envelope r x :=
-  mul_nonneg (M.loss_nn _) (exp_nonneg _)
-theorem local_bound (r : ℝ) (x : Spatial) : M.envelope r x≤M.loss r :=
-  mul_le_of_le_one_right (M.loss_nn _) (M.heat_one r x)
-
-theorem price_power {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) (n : ℕ)
-    (hn : (n:ℝ)*M.E.α/2≤M.E.detPower) :
-    (M.pulse r)⁻¹^n≤M.E.cost.V r := by
-  have e : (M.pulse r)⁻¹^n=r^(-((n:ℝ)*M.E.α/2)) := by
-    rw [pulse,abs_of_pos hr.1,←rpow_neg hr.1.le,←rpow_mul_natCast hr.1.le]
-    congr 1
-    ring
+theorem inside_m : MeasurableSet {p : M.Path|M.inside p} := by
+  have e : {p : M.Path|M.inside p} =
+      ⋂ t, ⋂ (_ : t∈Icc (0:ℝ) M.T),{p : M.Path|p.val t≤1} := by
+    ext p
+    simp [inside]
   rw [e]
-  exact (le_add_of_nonneg_left zero_le_one).trans (M.E.dominates hr.1 hr.2 hn)
+  exact (isClosed_iInter fun t=> isClosed_iInter fun _=>isClosed_le
+    ((continuous_eval_const t).comp continuous_subtype_val) continuous_const).measurableSet
 
-theorem loss_le {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r≤M.E.cost.V r :=
-  M.price_power hr _ M.E.powers.2.2.2.1
+def relative (N : ℕ) (p : M.Path) (φ : ℝ→ℂ) :=
+  if M.inside p then M.determinant N p φ else (0:ℂ)
 
-theorem loss_square {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) : M.loss r^2≤M.E.cost.V r := by
-  rw [loss,←pow_mul]
-  apply M.price_power hr
-  unfold Exponents.detPower
-  push_cast
-  linarith [M.E.ha]
-
-theorem loss_trace {r : ℝ} (hr : r∈Ioc (0:ℝ) 1) :
-    M.loss r*(M.pulse r)⁻¹^3≤M.E.cost.V r := by
-  rw [loss,←pow_add]
-  apply M.price_power hr
-  push_cast
-  rw [add_comm]
-  exact M.E.powers.2.2.1
-
-theorem trace_price :
-    ∃ C : ℝ,0≤C ∧ ∀ r∈Ioc (0:ℝ) 1,∀ y : Spatial,
-      Summable (fun k=>M.envelope r (M.momentum k+y)) ∧
-      (∑' k,M.envelope r (M.momentum k+y)) ≤ C*M.E.cost.V r := by
-  obtain ⟨C,h,b⟩:=ordered_torus_gaussian_shift M.spacings (half_pos M.hk)
-  refine ⟨C,h,?_⟩
-  intro r hr y
-  have u:=M.pulse_pos hr.1
-  obtain ⟨s,p⟩:=b (M.pulse r^2) (sq_pos_of_pos u)
-    (pow_le_one₀ u.le (M.comparison hr).2.2) y
-  rw [sqrt_sq u.le] at p
-  refine ⟨s.mul_left _,?_⟩
-  unfold envelope
-  rw [tsum_mul_left]
-  refine (mul_le_mul_of_nonneg_left p (M.loss_nn r)).trans ?_
-  rw [mul_left_comm]
-  exact mul_le_mul_of_nonneg_left (M.loss_trace hr) h
+theorem relative_m (N : ℕ) (hp : Measurable p) (ho : Measurable (Function.uncurry φ))
+    (hu : ∀ a,Continuous (φ a)) (v : ∀ a t,‖φ a t‖=1) :
+    Measurable (fun a=>M.relative N (p a) (φ a)) := by
+  obtain ⟨_,_,h⟩:=M.absolute_product
+  let f (s : Finset Site) (a : Ω) :=
+    if M.inside (p a) then (∏ k∈s,M.factor (p a) (φ a) k)^N else (0:ℂ)
+  have mf (s : Finset Site) : Measurable (f s) :=
+    Measurable.ite (M.inside_m.preimage hp)
+      ((Finset.measurable_prod s (fun k _=>M.factor_m hp (k:=fun _=>k) measurable_const ho hu)).pow_const N)
+      measurable_const
+  apply measurable_of_tendsto_metrizable' (atTop : Filter (Finset Site)) mf
+  apply tendsto_pi_nhds.mpr
+  intro a
+  by_cases ha : M.inside (p a)
+  · have j : Tendsto (fun s : Finset Site=>∏ k∈s,M.factor (p a) (φ a) k) atTop
+        (𝓝 (∏' k,M.factor (p a) (φ a) k)) := (h (p a) ha (φ a) (hu a) (v a)).2.1.hasProd
+    simpa only [f,relative,if_pos ha,determinant] using j.pow N
+  · simp only [f,relative,if_neg ha]
+    exact tendsto_const_nhds
 
 end Model
 
@@ -2632,221 +3694,763 @@ end UV.OpticalMoment
 
 end
 
-/-! Absolute integration over an entire independent real carrier variable. The time endpoints are split only after the two Fourier transforms, and Parseval recovers the sewn value. -/
+/-! Local factors left after the independent photon and hop weights have been extracted. Time ordering, spin contractions, phases and any finite number of dressed columns can be multiplied before Fourier transformation. -/
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology ContDiff InnerProductSpace
 namespace UV.OpticalMoment
 open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
 
 set_option maxHeartbeats 1600000
 
-namespace Product
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
-open UV.MovingChargedDepth
+open Product
+namespace Model
+variable (M : Model)
 
-def port (T : ℝ) (f g : ℝ→ℂ) (ξ : ℝ) :=
-  (intervalAmplitude 0 T f (-ξ)*intervalAmplitude 0 T g ξ)/((2*π:ℝ):ℂ)
+abbrev Base (X : Type) (n : ℕ) := M.Path × X × Modes4 n
+abbrev Point (X Y : Type) (n : ℕ) := M.Base X n × Y × Site
 
-def proper (f : ℝ→ℂ) := Measurable f ∧ ∃ C : ℝ, ∀ t, ‖f t‖≤C
-abbrev times (T : ℝ) := (volume : Measure ℝ).restrict (Ioc 0 T)
+variable {Ω : Type} [MeasurableSpace Ω] (p : Ω→M.Path)
 
-theorem proper_sq {f : ℝ→ℂ} (h : proper f) (T : ℝ) :
-    Integrable (fun s=>‖f s‖^2) (times T) := by
-  obtain ⟨m,C,b⟩ := h
-  apply Integrable.of_bound (m.norm.pow_const (2:ℕ)).aestronglyMeasurable (C^2)
-  exact ae_of_all _ fun s => (Real.norm_of_nonneg (sq_nonneg _)).trans_le
-    (pow_le_pow_left₀ (norm_nonneg _) (b s) 2)
+structure Mask where
+  value : Ω→ℂ
+  m : Measurable value
+  order : Power
+  local_bound : ∀ u,M.inside (p u)→‖value u‖ₑ≤M.pay order (p u)
 
-theorem square_real {f : ℝ→ℂ} (h : proper f) {T : ℝ} {a : ℝ→ℝ≥0∞}
-    (b : ∀ᵐ s ∂times T, ‖f s‖ₑ^2 ≤ a s) :
-    ENNReal.ofReal (∫ s,‖f s‖^2 ∂times T) ≤ ∫⁻ s,a s ∂times T := by
-  rw [ofReal_integral_eq_lintegral_ofReal (proper_sq h T) (ae_of_all _ fun _=>sq_nonneg _)]
-  apply lintegral_mono_ae
-  filter_upwards [b] with s hs
-  rwa [ENNReal.ofReal_pow (norm_nonneg _),ofReal_norm_eq_enorm]
+namespace Mask
+variable {M p}
 
-theorem port_sewn {T : ℝ} (ht : 0<T) {f g : ℝ→ℂ} (p : proper f) (q : proper g) :
-    Integrable (port T f g) ∧ (∫ ξ,port T f g ξ)=∫ s,f s*g s ∂times T := by
-  obtain ⟨m,M,h⟩:=p
-  obtain ⟨n,N,k⟩:=q
-  obtain ⟨i,e,_⟩:=charged_seam_trace ht f g m n M N h k
-  refine ⟨i.div_const _,?_⟩
-  unfold port
-  rw [integral_div,e,mul_div_cancel_left₀ _ (by exact_mod_cast (by positivity : (2*π:ℝ)≠0))]
+def fixed (p : Ω→M.Path) (f : Ω→ℂ) (m : Measurable f)
+    {C : ℝ} (h : 0≤C) (b : ∀ u,‖f u‖≤C) : M.Mask p where
+  value := f
+  m := m
+  order := Power.const C h
+  local_bound u _ := by
+    rw [pay_const,←ofReal_norm_eq_enorm]
+    exact ENNReal.ofReal_le_ofReal (b u)
 
-theorem port_pay {T : ℝ} (ht : 0<T) {f g : ℝ→ℂ} (p : proper f) (q : proper g)
-    {a b : ℝ→ℝ≥0∞} (h : ∀ᵐ s ∂times T, ‖f s‖ₑ^2≤a s) (k : ∀ᵐ s ∂times T, ‖g s‖ₑ^2≤b s) :
-    (∫⁻ ξ,‖port T f g ξ‖ₑ)≤root ((∫⁻ s,a s ∂times T)*(∫⁻ s,b s ∂times T)) := by
-  have ia:=square_real p h
-  have ib:=square_real q k
-  rw [←ofReal_integral_norm_eq_lintegral_enorm (port_sewn ht p q).1]
-  apply root_le
-  refine le_trans ?_ (mul_le_mul' ia ib)
-  rw [←ENNReal.ofReal_pow (integral_nonneg (fun _=>norm_nonneg _)),←ENNReal.ofReal_mul
-    (integral_nonneg fun _=>sq_nonneg _)]
-  apply ENNReal.ofReal_le_ofReal
-  obtain ⟨m,M,u⟩:=p
-  obtain ⟨n,N,v⟩:=q
-  have bnd:= (charged_seam_trace ht f g m n M N u v).2.2
-  have A : 0≤∫ s,‖f s‖^2 ∂times T := integral_nonneg fun _=>sq_nonneg _
-  have B : 0≤∫ s,‖g s‖^2 ∂times T := integral_nonneg fun _=>sq_nonneg _
-  have bound : (∫ ξ,‖port T f g ξ‖) ≤
-      sqrt (∫ s,‖f s‖^2 ∂times T) * sqrt (∫ s,‖g s‖^2 ∂times T) := by
-    simp_rw [port,norm_div,Complex.norm_real,Real.norm_of_nonneg
-      (show 0≤2*π by positivity)]
-    rw [integral_div]
-    exact bnd
-  exact (pow_le_pow_left₀ (integral_nonneg (fun _=>norm_nonneg _)) bound 2).trans_eq
-    (by rw [mul_pow,sq_sqrt A,sq_sqrt B])
+def one (M : Model) (p : Ω→M.Path) : M.Mask p :=
+  fixed p (fun _=>1) measurable_const zero_le_one (fun _=>norm_one.le)
 
-end Product
+def mul (f g : M.Mask p) : M.Mask p where
+  value u := f.value u*g.value u
+  m := f.m.mul g.m
+  order := f.order.times g.order
+  local_bound u h := by
+    rw [enorm_mul,pay_times]
+    exact mul_le_mul' (f.local_bound u h) (g.local_bound u h)
+
+def restrict (f : M.Mask p) {A : Set Ω} (h : MeasurableSet A) : M.Mask p where
+  value := A.indicator f.value
+  m := f.m.indicator h
+  order := f.order
+  local_bound u a := by
+    by_cases b : u∈A
+    · rw [indicator_of_mem b]
+      exact f.local_bound u a
+    · rw [indicator_of_notMem b,enorm_zero]
+      exact zero_le _
+
+def pull {Y : Type} [MeasurableSpace Y] (f : M.Mask p) {g : Y→Ω} (h : Measurable g) :
+    M.Mask (p ∘ g) where
+  value := f.value ∘ g
+  m := f.m.comp h
+  order := f.order
+  local_bound u := f.local_bound (g u)
+
+end Mask
+
+def clip (t : ℝ) := min M.T (max 0 t)
+theorem clip_in (t : ℝ) : M.clip t∈Icc (0:ℝ) M.T :=
+  ⟨le_min M.ht.le (le_max_left _ _),min_le_left _ _⟩
+theorem clip_self {t : ℝ} (h : t∈Icc (0:ℝ) M.T) : M.clip t=t := by
+  rw [clip,max_eq_right h.1,min_eq_right h.2]
+theorem clip_m : Measurable M.clip := (continuous_const.min (continuous_const.max continuous_id)).measurable
+
+def flight (φ : Ω→ℝ→ℂ) (k : Ω→Site) (i j : Bool) (t s : Ω→ℝ) (u : Ω) :=
+  M.G (p u) (φ u) (k u) i j (M.clip (t u)) (M.clip (s u))
+
+theorem flight_price (φ : Ω→ℝ→ℂ) (k : Ω→Site) (i j : Bool) (t s : Ω→ℝ)
+    (hp : Measurable p) (hk : Measurable k) (ht : Measurable t) (hs : Measurable s)
+    (m : Measurable (Function.uncurry φ)) (c : ∀ u,Continuous (φ u)) (h : ∀ u t,‖φ u t‖=1) :
+    ∃ H : M.Mask p,H.value=M.flight p φ k i j t s := by
+  obtain ⟨C,hC,b⟩:=M.dressed_bound
+  refine ⟨⟨M.flight p φ k i j t s,
+    M.G_m hp hk m c i j (M.clip_m.comp ht) (M.clip_m.comp hs),Power.linear C hC.le,?_⟩,rfl⟩
+  intro u a
+  rw [pay_linear,←ofReal_norm_eq_enorm]
+  exact ENNReal.ofReal_le_ofReal (b _ a _ (c u) (h u) (k u) i j _ (M.clip_in _) _ (M.clip_in _))
+
+end Model
 
 end UV.OpticalMoment
 
 end
 
-/-! Any finite number of unsplit visits on one path. Each time or chord parameter is integrated once, even for a vertex with many photons. -/
+/-! Identify the normalized real incoming column with the Fock vacuum diagonal. Finite mode restrictions retain both singly occupied spectator states and every spin copy. -/
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology ContDiff InnerProductSpace
 namespace UV.OpticalMoment
 open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
 
 set_option maxHeartbeats 1600000
 
-namespace Product
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
-variable {X Y Z : Type} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
-  {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} [SFinite ν] [SFinite ρ] {n : ℕ}
-  {R K H : ℝ≥0∞} {l r j k : List (Fin n)}
+namespace Model
+open UV.OpticalPairVolume.Tensor UV.OpticalPairVolume.Tensor.Occupation
 
-def Word (μ : Measure X) (R : ℝ≥0∞) (l r : List (Fin n)) (K : ℝ≥0∞) (ν : Measure Y)
-    (F : Y→Modes X n→ℝ≥0∞) :=
-  Measurable (Function.uncurry F) ∧ Bound μ R l r K (fun z=>∫⁻ y,F y z ∂ν)
+variable (M : Model)
 
-variable {F : Y→Modes X n→ℝ≥0∞} {G : Z→Modes X n→ℝ≥0∞}
+def onsite (p : M.Path) (k : Site) (t : ℝ) := M.symbol (p.val t) (M.momentum k)
+def bare (p : M.Path) (k : Site) := M.field p (fun _=>1) k
+def slot (p : M.Path) (k : Site) (t : ℝ) := exp (-(M.m*t))*(Flow.y M.m (M.bare p k) t).re
+def doublet (p : M.Path) (k : Site) (t : ℝ) := exp (-(M.m*t))*(Flow.x M.m (M.bare p k) t).re
 
-theorem Word.join (f : Word μ R l r K ν F) (g : Word μ R j k H ρ G) :
-    Word μ R (l++j) (r++k) (K*H) (ν.prod ρ)
-      (fun a z=>F a.1 z*G a.2 z) := by
-  have m : Measurable (fun a : (Y×Z)×Modes X n=>F a.1.1 a.2*G a.1.2 a.2) :=
-    (f.1.comp (measurable_fst.fst.prodMk measurable_snd)).mul
-      (g.1.comp (measurable_fst.snd.prodMk measurable_snd))
-  refine ⟨m,(f.2.mul g.2).mono m.lintegral_prod_left' (fun z=>?_) le_rfl⟩
-  exact le_of_eq (lintegral_prod_mul (f.1.comp (measurable_prodMk_right (y:=z))).aemeasurable
-    (g.1.comp (measurable_prodMk_right (y:=z))).aemeasurable)
+theorem bare_cont (p : M.Path) (k : Site) : Continuous (M.bare p k) :=
+  M.drive_c p (M.momentum k) continuous_const
 
-theorem paid_visit (A B : Side X Y n) {w : Y→ℝ≥0∞} (m : Measurable w)
-    (cap : (∫⁻ y,w y ∂ν)≤K) (a : A.small μ ν R) (b : B.small μ ν R) :
-    Word μ R A.labels B.labels (2*K) ν (together A B w) := by
-  have u : Measurable (Function.uncurry (together A B w)) :=
-    (m.comp measurable_fst).mul (root_m.comp (A.joint.mul B.joint))
-  have h := (simple_bound μ R 2 n).mul (separated_bound A B m cap a b)
-  exact ⟨u,h.mono u.lintegral_prod_left' (shared_visit A B m) le_rfl⟩
+theorem bare_real (p : M.Path) (k : Site) (t : ℝ) : M.bare p k t=(M.onsite p k t:ℂ) := by
+  simp [bare,field,drive,onsite]
 
-theorem empty_word (μ : Measure X) (R : ℝ≥0∞) (n : ℕ) :
-    Word μ R ([]:List (Fin n)) [] 1 (Measure.dirac ()) (fun _ _=>1) := by
-  refine ⟨measurable_const,(simple_bound μ R 1 n).mono measurable_const ?_ le_rfl⟩
-  simp
+theorem slot_eq (p : M.Path) (k : Site) :
+    (M.slot p k M.T:ℂ)=M.factor p (fun _=>1) k := by
+  have a:=Flow.real_y M.m (M.bare_cont p k) (fun s=>by simp [M.bare_real]) M.T
+  rw [slot,Complex.ofReal_mul,a]
+  rfl
 
-theorem Word.fixed (f : Word μ R l r K ν F) (C : ℝ≥0∞) :
-    Word μ R l r (C*K) ν (fun y z=>C*F y z) := by
-  have m : Measurable (fun a : Y × Modes X n => C*F a.1 a.2) := measurable_const.mul f.1
-  refine ⟨m,((simple_bound μ R C n).mul f.2).mono m.lintegral_prod_left' (fun z=>?_) le_rfl⟩
-  exact le_of_eq (lintegral_const_mul C (f.1.comp (measurable_prodMk_right (y:=z))))
+theorem slot_d (p : M.Path) (k : Site) (t : ℝ) :
+    HasDerivAt (M.slot p k) (M.onsite p k t*M.doublet p k t) t := by
+  have d:=Complex.reCLM.hasFDerivAt.comp_hasDerivAt t
+    (Flow.dy M.m (M.bare_cont p k) t)
+  apply (((((hasDerivAt_id' t).const_mul M.m).neg).exp).mul d).congr_deriv
+  simp [doublet,M.bare_real]
+  ring
 
-end Product
+theorem doublet_d (p : M.Path) (k : Site) (t : ℝ) :
+    HasDerivAt (M.doublet p k) (M.onsite p k t*M.slot p k t-2*M.m*M.doublet p k t) t := by
+  have d:=Complex.reCLM.hasFDerivAt.comp_hasDerivAt t
+    (Flow.dx M.m (M.bare_cont p k) t)
+  apply (((((hasDerivAt_id' t).const_mul M.m).neg).exp).mul d).congr_deriv
+  simp [doublet,slot,M.bare_real]
+  ring
+
+def normalized (p : M.Path) (k : Site) : PairEvolution M.m M.T (M.onsite p k) where
+  vacuum := M.slot p k
+  pair := M.doublet p k
+  vacuum_zero := by simp [slot,Flow.y_zero M.m (M.bare_cont p k)]
+  pair_zero := by simp [doublet,Flow.x_zero M.m (M.bare_cont p k)]
+  continuous_vacuum := (continuous_iff_continuousAt.mpr
+    (fun t=>(M.slot_d p k t).continuousAt)).continuousOn
+  continuous_pair := (continuous_iff_continuousAt.mpr
+    (fun t=>(M.doublet_d p k t).continuousAt)).continuousOn
+  deriv_vacuum t _ := M.slot_d p k t
+  deriv_pair t _ := M.doublet_d p k t
+
+theorem occupation (N : ℕ) (s : Finset Site) (p : M.Path) :
+    let b := fun i : Fin N × ↥s=>M.onsite p i.2.val
+    ∃ ψ : ℝ→((Fin N × ↥s)→Occupation)→ℝ,
+      (∀ z, ψ 0 z = if z = fun _=>empty then 1 else 0) ∧
+      (∀ z, ContinuousOn (fun t=>ψ t z) (Icc 0 M.T) ∧
+        ∀ t ∈ Ioo 0 M.T, HasDerivAt (fun w=>ψ w z) (UV.OpticalPairVolume.Tensor.rate M.m b t (ψ t) z) t) ∧
+      (ψ M.T (fun _=>empty):ℂ) = (∏ k∈s,M.factor p (fun _=>1) k)^N := by
+  intro b
+  let x:=fun i : Fin N × ↥s=> M.normalized p i.2.val
+  refine ⟨amplitude x,tensor_initial x,tensor_evolution x,?_⟩
+  simp only [amplitude,component,x,normalized,Fintype.prod_prod_type,Finset.prod_const,
+    Finset.card_univ,Fintype.card_fin,Complex.ofReal_pow,Complex.ofReal_prod,slot_eq]
+  rw [Finset.prod_subtype s (fun _=>Iff.rfl)]
+
+end Model
 
 end UV.OpticalMoment
 
 end
 
-/-! A charged component leaves all remaining momenta, fractions and times independent. Neither an open line nor a closed one assumes that the charged spatial shifts are bounded. -/
+/-! A compact smooth chart for the order-one-half kinetic square root. The added boundary s = 0 represents large spatial momentum. It does not change the temporal component of the sector plane. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+abbrev K := ChargeSpatialMomentum
+abbrev Z := ℝ × K
+
+def scaledTail (τ : ℝ) (z : Z) := expNegInvGlue (z.1^2/(2*τ*‖z.2‖^2))
+def shellRad (m τ : ℝ) (z : Z) := (m*z.1)^2+‖z.2‖^2*(1-scaledTail τ z)
+def shell (m τ : ℝ) (z : Z) := Real.sqrt (Real.sqrt (shellRad m τ z)-m*z.1)
+def outside : Set Z := {z | z.2 ≠ 0}
+
+theorem outside_open : IsOpen outside :=
+  isOpen_ne_fun continuous_snd continuous_const
+
+theorem tail_lt (τ : ℝ) (z : Z) : scaledTail τ z < 1 := by
+  unfold scaledTail expNegInvGlue
+  split_ifs with h
+  · exact zero_lt_one
+  · exact exp_lt_one_iff.mpr (neg_neg_of_pos (inv_pos.mpr (lt_of_not_ge h)))
+
+theorem strict_radical (m τ : ℝ) (z : Z) (hz : z ∈ outside) :
+    (m*z.1)^2 < shellRad m τ z :=
+  lt_add_of_pos_right _ (mul_pos (sq_pos_of_pos (norm_pos_iff.mpr hz))
+    (sub_pos.mpr (tail_lt τ z)))
+
+theorem shell_smooth (m : ℝ) {τ : ℝ} (hτ : 0<τ) :
+    ContDiffOn ℝ ∞ (shell m τ) outside := by
+  intro z hz
+  have hu : 0 < ‖z.2‖ := norm_pos_iff.mpr hz
+  have hs : ContDiffAt ℝ ∞ (fun y : Z => m*y.1) z := contDiffAt_const.mul contDiffAt_fst
+  have hr : ContDiffAt ℝ ∞ (fun y : Z => ‖y.2‖^2) z :=
+    ((contDiff_norm_sq ℝ).comp contDiff_snd).contDiffAt
+  have ha : ContDiffAt ℝ ∞ (scaledTail τ) z :=
+    expNegInvGlue.contDiff.contDiffAt.comp z
+      ((contDiffAt_fst.pow 2).div (contDiffAt_const.mul hr)
+        (show (2*τ:ℝ)*‖z.2‖^2 ≠ 0 by positivity))
+  have hf : ContDiffAt ℝ ∞ (shellRad m τ) z :=
+    (hs.pow 2).add (hr.mul (contDiffAt_const.sub ha))
+  have hb := strict_radical m τ z hz
+  have hp := (sq_nonneg _).trans_lt hb
+  have hl : m*z.1 < Real.sqrt (shellRad m τ z) :=
+    (le_abs_self _).trans_lt (by rw [←Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) hb)
+  exact (((hf.sqrt hp.ne').sub hs).sqrt (sub_pos.mpr hl).ne').contDiffWithinAt
+
+def zoom (s : ℝ) (k : K) : Z := (s,s • k)
+
+theorem zoom_radius {m τ s : ℝ} (hτ : 0 < τ) (hs : 0 < s) (k : K) :
+    shellRad m τ (zoom s k) = (s * diagonal m τ k)^2 := by
+  rw [shellRad,mul_pow s,diagonal_sq hτ.le,energy_sq]
+  by_cases hk : k = 0
+  · simp [zoom,hk,mul_pow,mul_comm]
+  have hu : 0 < ‖k‖ := norm_pos_iff.mpr hk
+  have he : scaledTail τ (zoom s k) = attenuation τ k ^ 2 := by
+    simp only [scaledTail,zoom,norm_smul,Real.norm_of_nonneg hs.le,expNegInvGlue,if_neg
+      (show ¬ s^2/(2*τ*(s*‖k‖)^2) ≤ 0 by exact not_le_of_gt (by positivity))]
+    rw [attenuation,pow_two (Real.exp _),←Real.exp_add]
+    congr 1
+    field_simp
+    ring
+  rw [he]
+  simp only [zoom,norm_smul,Real.norm_of_nonneg hs.le]
+  ring
+
+theorem shell_zoom {m τ s : ℝ} (hm : 0<m) (hτ : 0<τ) (hs : 0<s) (k : K) :
+    shell m τ (zoom s k) = Real.sqrt s * repairKineticRoot m τ k := by
+  obtain hd := hm.trans_le (repair_diagonal_lower hm hτ.le k)
+  rw [shell,zoom_radius hτ hs,Real.sqrt_sq (mul_pos hs hd).le,repairKineticRoot,
+    ←Real.sqrt_mul hs.le]
+  congr 1
+  change s * diagonal m τ k - m*s = _
+  ring
+
+end UV.FixedShell
+
+end
+
+/-! Uniform jet bounds on the closed chart, including its boundary at spatial infinity. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+def rim : Set Z := Icc (0:ℝ) 1 ×ˢ Metric.sphere (0:K) 1
+
+theorem rim_inside : rim ⊆ outside := by
+  intro z hz
+  have h : ‖z.2‖ = 1 := by simpa [Metric.mem_sphere] using hz.2
+  exact norm_pos_iff.mp (h.symm ▸ (by norm_num : (0:ℝ) < 1) : 0 < ‖z.2‖)
+
+theorem finite_shell_bound (m : ℝ) {τ : ℝ} (hτ : 0<τ) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ j : ℕ, j ≤ n → ∀ z ∈ rim,
+      ‖iteratedFDerivWithin ℝ j (shell m τ) outside z‖ ≤ C := by
+  have hc : IsCompact rim := isCompact_Icc.prod (isCompact_sphere _ _)
+  have hn (j : ℕ) := hc.exists_bound_of_continuousOn
+    (((shell_smooth m hτ).continuousOn_iteratedFDerivWithin
+      (m := j) (by exact_mod_cast le_top) outside_open.uniqueDiffOn).mono rim_inside)
+  induction n with
+  | zero =>
+    obtain ⟨C,hC⟩ := hn 0
+    refine ⟨max 1 C,lt_of_lt_of_le zero_lt_one (le_max_left _ _),fun j hj z hz => ?_⟩
+    obtain rfl := Nat.eq_zero_of_le_zero hj
+    exact (hC z hz).trans (le_max_right _ _)
+  | succ n ih =>
+    obtain ⟨C,hC,hd⟩ := ih
+    obtain ⟨D,hD⟩ := hn (n+1)
+    refine ⟨max C D,hC.trans_le (le_max_left _ _),fun j hj z hz => ?_⟩
+    rcases Nat.eq_or_lt_of_le hj with rfl|hs
+    · exact (hD z hz).trans (le_max_right _ _)
+    · exact (hd j (by omega) z hz).trans (le_max_left _ _)
+
+def planeMap (s : ℝ) : K →L[ℝ] Z := s • ContinuousLinearMap.inr ℝ ℝ K
+
+theorem planeMap_apply (s : ℝ) (k : K) : planeMap s k = (0,s • k) := by
+  simp [planeMap]
+
+theorem zoom_smooth (s : ℝ) : ContDiff ℝ ∞ (zoom s) :=
+  contDiff_const.prodMk (contDiff_const.smul contDiff_id)
+
+theorem zoom_d (s : ℝ) : fderiv ℝ (zoom s) = fun _ => planeMap s := by
+  have he : zoom s = fun k => (s,(0:K)) + planeMap s k := by
+    funext k
+    rw [planeMap_apply]
+    simp [zoom]
+  rw [he]
+  funext k
+  exact (((planeMap s).hasFDerivAt).const_add _).fderiv
+
+theorem zoom_bound {s : ℝ} (hs : 0≤s) (k : K) (i : ℕ) (hi : 1 ≤ i) :
+    ‖iteratedFDeriv ℝ i (zoom s) k‖ ≤ s^i := by
+  obtain _|j := i
+  · omega
+  rw [←norm_iteratedFDeriv_fderiv,zoom_d]
+  cases j with
+  | zero =>
+    rw [norm_iteratedFDeriv_zero,pow_one]
+    refine ContinuousLinearMap.opNorm_le_bound _ hs (fun x => ?_)
+    simp [planeMap_apply,Prod.norm_def,norm_smul,Real.norm_of_nonneg hs,
+      mul_nonneg hs (norm_nonneg x)]
+  | succ j =>
+    rw [iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]
+    exact pow_nonneg hs _
+
+end UV.FixedShell
+
+end
+
+/-! Exact derivative rescaling. Estimates of different orders follow from the same smooth chart, without a cut in the reciprocal lattice. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+theorem all_orders (n : ℕ) : (n : WithTop ℕ∞) ≤ ∞ := by exact_mod_cast le_top
+
+theorem zoom_to {s : ℝ} (hs : 0<s) :
+    MapsTo (zoom s) ({0}ᶜ : Set K) outside := by
+  intro k hk
+  exact smul_ne_zero hs.ne' (show k ≠ 0 from hk)
+
+theorem zoom_ext {k : K} (hk : 1 ≤ ‖k‖) :
+    zoom ‖k‖⁻¹ k ∈ rim := by
+  have h : 0 < ‖k‖ := zero_lt_one.trans_le hk
+  refine ⟨⟨(inv_pos.mpr h).le,inv_le_one_of_one_le₀ hk⟩,?_⟩
+  simp [zoom,norm_smul,Real.norm_of_nonneg (inv_pos.mpr h).le,h.ne']
+
+theorem kinetic_rescale {m τ s : ℝ} (hm : 0<m) (hτ : 0<τ) (hs : 0<s)
+    (k : K) (n : ℕ) :
+    ‖iteratedFDeriv ℝ n (shell m τ ∘ zoom s) k‖ =
+      Real.sqrt s * ‖iteratedFDeriv ℝ n (repairKineticRoot m τ) k‖ := by
+  have ha : shell m τ ∘ zoom s = Real.sqrt s • repairKineticRoot m τ := funext (shell_zoom hm hτ hs)
+  rw [ha,iteratedFDeriv_const_smul_apply
+    ((repair_kinetic_root_contDiff hm hτ).of_le (all_orders n)).contDiffAt,norm_smul,
+    Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+
+theorem high_kinetic {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ k : K, 1 ≤ ‖k‖ →
+      Real.sqrt ‖k‖⁻¹ * ‖iteratedFDeriv ℝ n (repairKineticRoot m τ) k‖ ≤ C * (‖k‖⁻¹)^n := by
+  obtain ⟨C,hC,hd⟩ := finite_shell_bound m hτ n
+  refine ⟨(n.factorial:ℝ)*C,by positivity,fun k hk => ?_⟩
+  let s := ‖k‖⁻¹
+  have hn : 0 < ‖k‖ := zero_lt_one.trans_le hk
+  have hs : 0 < s := inv_pos.mpr hn
+  have hx : k ∈ ({0}ᶜ : Set K) := norm_pos_iff.mp hn
+  have ho : UniqueDiffOn ℝ ({0}ᶜ : Set K) := isClosed_singleton.isOpen_compl.uniqueDiffOn
+  have hm' : ContDiff ℝ ∞ (shell m τ ∘ zoom s) := by
+    have he : shell m τ ∘ zoom s = fun y => Real.sqrt s * repairKineticRoot m τ y :=
+      funext (shell_zoom hm hτ hs)
+    rw [he]
+    exact contDiff_const.mul (repair_kinetic_root_contDiff hm hτ)
+  have hu (i : ℕ) (hi : 1 ≤ i) (_ : i ≤ n) :
+      ‖iteratedFDerivWithin ℝ i (zoom s) ({0}ᶜ : Set K) k‖ ≤ s^i := by
+    rw [iteratedFDerivWithin_eq_iteratedFDeriv ho
+      ((zoom_smooth s).of_le (all_orders i)).contDiffAt hx]
+    exact zoom_bound hs.le k i hi
+  have ht := norm_iteratedFDerivWithin_comp_le (shell_smooth m hτ)
+    (zoom_smooth s).contDiffOn (all_orders n) outside_open.uniqueDiffOn ho (zoom_to hs)
+    hx (fun i hi => hd i hi (zoom s k) (zoom_ext hk)) hu
+  rw [iteratedFDerivWithin_eq_iteratedFDeriv ho
+    (hm'.of_le (all_orders n)).contDiffAt hx,kinetic_rescale hm hτ hs] at ht
+  exact ht
+
+end UV.FixedShell
+
+end
+
+/-! Order bounds in the exact bracket ⟨k⟩ = √(1 + |k|²). The constants cover the origin and the entire exterior. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+def bracket (k : K) := Real.sqrt (1+‖k‖^2)
+
+theorem one_bracket (k : K) : 1 ≤ bracket k := by
+  unfold bracket
+  exact Real.one_le_sqrt.mpr (by nlinarith [sq_nonneg ‖k‖])
+
+theorem norm_bracket (k : K) : ‖k‖ ≤ bracket k := by
+  unfold bracket
+  exact Real.le_sqrt_of_sq_le (by linarith)
+
+theorem bracket_le (k : K) : bracket k ≤ 1+‖k‖ :=
+  Real.sqrt_le_iff.mpr ⟨by positivity,by nlinarith [norm_nonneg k]⟩
+
+theorem root_bracket (k : K) : 1 ≤ Real.sqrt (bracket k) :=
+  Real.one_le_sqrt.mpr (one_bracket k)
+
+theorem exterior {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (n : ℕ) :
+    ∃ B : ℝ, 0 < B ∧ ∀ k : K, 1 ≤ ‖k‖ →
+      ‖iteratedFDeriv ℝ n (repairKineticRoot m τ) k‖ * bracket k ^ n ≤
+        B * Real.sqrt (bracket k) := by
+  obtain ⟨C,hC,hd⟩ := high_kinetic hm hτ n
+  refine ⟨C*2^n,by positivity,fun k hk => ?_⟩
+  have h := hd k hk
+  rw [Real.sqrt_inv,inv_mul_le_iff₀ (Real.sqrt_pos.mpr (zero_lt_one.trans_le hk))] at h
+  have hu : ‖k‖⁻¹ * bracket k ≤ 2 := by
+    rw [inv_mul_le_iff₀ (zero_lt_one.trans_le hk)]
+    linarith [bracket_le k]
+  have hp := zero_lt_one.trans_le (one_bracket k)
+  calc
+    _ ≤ Real.sqrt ‖k‖ * (C * (‖k‖⁻¹)^n) * bracket k^n :=
+      mul_le_mul_of_nonneg_right h (pow_nonneg hp.le _)
+    _ = C*(‖k‖⁻¹ * bracket k)^n * Real.sqrt ‖k‖ := by rw [mul_pow]; ring
+    _ ≤ _ := mul_le_mul
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hu n) hC.le)
+      (Real.sqrt_le_sqrt (norm_bracket k)) (by positivity) (by positivity)
+
+theorem symbol_order {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (n : ℕ) :
+    ∃ B : ℝ, 0 < B ∧ ∀ k : K,
+      ‖iteratedFDeriv ℝ n (repairKineticRoot m τ) k‖ * bracket k ^ n ≤
+        B * Real.sqrt (bracket k) := by
+  obtain ⟨C,hC,hd⟩ := exterior hm hτ n
+  obtain ⟨D,hD⟩ := (isCompact_closedBall (0:K) 1).exists_bound_of_continuousOn
+    ((repair_kinetic_root_contDiff hm hτ).continuous_iteratedFDeriv (all_orders n)).continuousOn
+  let B := max C (D*2^n)
+  have hp : 0 < B := hC.trans_le (le_max_left _ _)
+  refine ⟨B,hp,fun k => ?_⟩
+  rcases le_total 1 ‖k‖ with hk|hk
+  · exact (hd k hk).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _))
+  have hu := hD k (by simpa [Metric.mem_closedBall] using hk)
+  have hb : bracket k ≤ 2 := by linarith [bracket_le k]
+  calc
+    _ ≤ D*2^n := mul_le_mul hu
+      (pow_le_pow_left₀ (zero_le_one.trans (one_bracket k)) hb n)
+      (pow_nonneg (zero_le_one.trans (one_bracket k)) _) ((norm_nonneg _).trans hu)
+    _ ≤ B := le_max_right _ _
+    _ ≤ _ := le_mul_of_one_le_right hp.le (root_bracket k)
+
+end UV.FixedShell
+
+end
+
+/-! Uniform bounds on kinetic contacts with their two transported factors at different momenta. Each spatial polarization is a unit vector in the fixed plane. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+theorem shift_ratio (x y : K) :
+    Real.sqrt (bracket x) ≤ (2+‖x-y‖)*Real.sqrt (bracket y) := by
+  have hh : bracket x ≤ (2+‖x-y‖)*bracket y := by
+    have h := norm_add_le (x-y) y
+    rw [sub_add_cancel] at h
+    nlinarith [one_bracket y,bracket_le x,norm_bracket y,
+      mul_le_mul_of_nonneg_left (one_bracket y) (norm_nonneg (x-y))]
+  refine (Real.sqrt_le_sqrt hh).trans ?_
+  rw [Real.sqrt_mul (by positivity)]
+  exact mul_le_mul_of_nonneg_right
+    (Real.sqrt_le_iff.mpr ⟨by positivity,by nlinarith [norm_nonneg (x-y)]⟩) (sqrt_nonneg _)
+
+abbrev Directions (n : ℕ) := Fin n → UnitVector Spatial
+
+def mark {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : K → E) {n : ℕ} (u : Directions n) (k : K) : E :=
+  iteratedFDeriv ℝ n f k (fun j => (u j).val)
+
+theorem mark_norm {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : K → E) {n : ℕ} (u : Directions n) (k : K) :
+    ‖mark f u k‖ ≤ ‖iteratedFDeriv ℝ n f k‖ := by
+  have h := (iteratedFDeriv ℝ n f k).le_opNorm (fun j => (u j).val)
+  have hu (j : Fin n) : ‖(u j).val‖ = 1 := (u j).property
+  simpa only [hu,Finset.prod_const_one,mul_one,mark] using h
+
+abbrev lmark (m τ : ℝ) {n : ℕ} (u : Directions n) := mark (repairKineticRoot m τ) u
+
+theorem root_mark {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ (u : Directions n) (k : K),
+      ‖lmark m τ u k‖ ≤ C*Real.sqrt (bracket k) ∧
+      (0<n → ‖lmark m τ u k‖*Real.sqrt (bracket k) ≤ C) := by
+  obtain ⟨C,hC,he⟩ := symbol_order hm hτ n
+  refine ⟨C,hC,fun u k => ?_⟩
+  have hk := one_bracket k
+  have hb := zero_lt_one.trans_le hk
+  have h := (mul_le_mul_of_nonneg_right (mark_norm (repairKineticRoot m τ) u k)
+    (pow_nonneg hb.le n)).trans (he k)
+  refine ⟨(le_mul_of_one_le_right (norm_nonneg _) (one_le_pow₀ hk)).trans h,fun hn => ?_⟩
+  apply le_of_mul_le_mul_right _ (Real.sqrt_pos.mpr hb)
+  rw [mul_assoc,←sq,Real.sq_sqrt hb.le]
+  exact (mul_le_mul_of_nonneg_left (le_self_pow₀ hk hn.ne') (norm_nonneg _)).trans h
+
+theorem pair_right {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (i j : ℕ) (hj : 0<j) :
+    ∃ C : ℝ, 0<C ∧ ∀ (u : Directions i) (v : Directions j) (x y : K),
+    ‖lmark m τ u x‖ * ‖lmark m τ v y‖ ≤ C*(2+‖x-y‖) := by
+  obtain ⟨B,hB,hu⟩ := root_mark hm hτ i
+  obtain ⟨D,hD,hv⟩ := root_mark hm hτ j
+  refine ⟨B*D,by positivity,fun u v x y => ?_⟩
+  have he := (hu u x).1.trans (mul_le_mul_of_nonneg_left (shift_ratio x y) hB.le)
+  calc
+    _ ≤ B*((2+‖x-y‖)*Real.sqrt (bracket y))*‖lmark m τ v y‖ :=
+      mul_le_mul_of_nonneg_right he (norm_nonneg _)
+    _ = B*(‖lmark m τ v y‖*Real.sqrt (bracket y))*(2+‖x-y‖) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left ((hv v y).2 hj) hB.le) (by positivity)
+
+theorem kinetic_contact {m τ : ℝ} (hm : 0<m) (hτ : 0<τ) (i j : ℕ) (hij : 0 < i+j) :
+    ∃ C : ℝ, 0<C ∧ ∀ (u : Directions i) (v : Directions j) (x y k : K),
+    ‖lmark m τ u (k+x)‖ * ‖lmark m τ v (k+y)‖ ≤ C*(2+‖x-y‖) := by
+  by_cases hj : 0<j
+  · obtain ⟨C,hC,h⟩ := pair_right hm hτ i j hj
+    exact ⟨C,hC,fun u v x y k => by simpa only [add_sub_add_left_eq_sub] using h u v (k+x) (k+y)⟩
+  obtain ⟨C,hC,h⟩ := pair_right hm hτ j i (by omega)
+  refine ⟨C,hC,fun u v x y k => ?_⟩
+  rw [mul_comm,norm_sub_rev]
+  simpa only [add_sub_add_left_eq_sub] using h v u (k+y) (k+x)
+
+end UV.FixedShell
+
+end
+
+/-! Absorb the polynomial cost of Wilson transfers in a strictly positive fraction of the optical width, and Gaussian momentum powers in half of a charged lapse. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+theorem polynomial_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n ≤ C*exp (a*x) := by
+  refine ⟨a⁻¹^n * n.factorial * exp a,by positivity,fun x hx => ?_⟩
+  have hf : 0<(n.factorial:ℝ) := by positivity
+  have h := (div_le_iff₀ hf).mp (pow_div_factorial_le_exp (a*(1+x)) (by positivity) n)
+  calc
+    _ = a⁻¹^n * (a*(1+x))^n := by rw [←mul_pow,←mul_assoc,inv_mul_cancel₀ ha.ne',one_mul]
+    _ ≤ a⁻¹^n * (exp (a*(1+x))*n.factorial) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = _ := by rw [mul_add,mul_one,exp_add]; ring
+
+theorem gaussian_loss {τ : ℝ} (hτ : 0<τ) (n : ℕ) :
+    ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n * exp (-(τ*x^2)) ≤ C*exp (-(τ/2*x^2)) := by
+  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos hτ) n
+  refine ⟨2^n*C,by positivity,fun x hx => ?_⟩
+  have hr : 1+x ≤ 2*(1+x^2) := by nlinarith [sq_nonneg (x-1/4)]
+  have hv := (pow_le_pow_left₀ (by positivity) hr n)
+  rw [mul_pow] at hv
+  have hu := hv.trans (mul_le_mul_of_nonneg_left (h (x^2) (sq_nonneg x)) (by positivity))
+  refine (mul_le_mul_of_nonneg_right hu (exp_pos _).le).trans_eq ?_
+  rw [←mul_assoc, mul_assoc (_ * C),←exp_add]
+  ring_nf
+
+theorem temporal_loss {a : ℝ} (ha : 0<a) (n : ℕ) :
+    ∃ B : ℝ, 0<B ∧ ∀ x : ℝ, 0≤x →
+      (1+x)^n * exp (-(a*x)) ≤ B*exp (-(a/2*x)) := by
+  obtain ⟨C,hC,h⟩ := polynomial_loss (half_pos ha) n
+  refine ⟨C,hC,fun x hx => ?_⟩
+  refine (mul_le_mul_of_nonneg_right (h x hx) (exp_pos _).le).trans_eq ?_
+  rw [mul_assoc,←exp_add]
+  ring_nf
+
+end UV.FixedShell
+
+end
+
+/-! The heat-damped Clifford vector differentiated on a Wilson chord. All orders retain a Gaussian with half the original lapse. -/
+
+noncomputable section
+open MeasureTheory Filter Set
+open scoped Topology ContDiff RealInnerProductSpace
+namespace UV.FixedShell
+open UV.SectorPlane UV.FurtherOptical Real
+
+set_option maxHeartbeats 1600000
+
+def vhop (g τ : ℝ) (k : K) : K := twoBandSpatialHop g (Real.sqrt τ) k • k
+
+theorem vhop_apply {τ : ℝ} (hτ : 0<τ) (g : ℝ) (x : K) :
+    vhop g τ x = (g*attenuation τ x) • x := by
+  simp only [vhop,twoBandSpatialHop,attenuation,sq_sqrt hτ.le,neg_mul]
+
+theorem vhop_smooth (g τ : ℝ) : ContDiff ℝ ∞ (vhop g τ) :=
+  (twoBand_gaussian_hop_smooth g _).smul contDiff_id
+
+theorem index_derivative (n : ℕ) (x : K) :
+    ‖iteratedFDeriv ℝ n (id : K → K) x‖ ≤ 1+‖x‖ := by
+  cases n with
+  | zero => rw [norm_iteratedFDeriv_zero,id]; linarith
+  | succ i =>
+    have he : fderiv ℝ (id : K → K) = fun _ => ContinuousLinearMap.id ℝ K :=
+      funext fun x => (hasFDerivAt_id x).fderiv
+    rw [← norm_iteratedFDeriv_fderiv,he]
+    cases i with
+    | zero =>
+      rw [norm_iteratedFDeriv_zero]
+      refine (ContinuousLinearMap.opNorm_le_bound _ zero_le_one ?_).trans
+        (le_add_of_nonneg_right (norm_nonneg _))
+      intro y
+      simp
+    | succ i =>
+      rw [iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero]
+      positivity
+
+theorem heating {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
+    ∃ C : ℝ, 0≤C ∧ ∀ k : K,
+      ‖iteratedFDeriv ℝ n (twoBandSpatialHop g (sqrt τ)) k‖*(1+‖k‖) ≤
+        C * exp (-(τ/2*‖k‖^2)) := by
+  obtain ⟨C,hC,hh⟩ := gaussian_loss hτ (n+1)
+  let A := |g| * n.factorial*(1+2*τ)^n
+  have ha : 0 ≤ A := by unfold A; positivity
+  refine ⟨A*C,by positivity,fun k => ?_⟩
+  have h := twoBand_gaussian_hop_derivative_norm g (sqrt τ) n k
+  rw [sq_sqrt hτ.le,mul_pow] at h
+  refine (mul_le_mul_of_nonneg_right h (show 0≤1+‖k‖ by positivity)).trans ?_
+  calc
+    _ = A*((1+‖k‖)^(n+1)*exp (-(τ*‖k‖^2))) := by unfold A; rw [pow_succ]; ring
+    _ ≤ _ := by rw [mul_assoc A C]; exact mul_le_mul_of_nonneg_left (hh ‖k‖ (norm_nonneg k)) ha
+
+theorem hop_derivatives {τ : ℝ} (hτ : 0<τ) (g : ℝ) (n : ℕ) :
+    ∃ B : ℝ, 0≤B ∧ ∀ k : K,
+      ‖iteratedFDeriv ℝ n (vhop g τ) k‖ ≤ B * exp (-(τ/2*‖k‖^2)) := by
+  choose C hc using fun i => heating hτ g i
+  refine ⟨∑ i ∈ Finset.range (n+1),(n.choose i:ℝ)*C i,
+    Finset.sum_nonneg (fun i _ => mul_nonneg (by positivity) (hc i).1),fun k => ?_⟩
+  have h := norm_iteratedFDeriv_smul_le (twoBand_gaussian_hop_smooth g (sqrt τ))
+    (contDiff_id (E := K)) k (all_orders n)
+  refine h.trans ?_
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i _
+  rw [mul_assoc,mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  exact (mul_le_mul_of_nonneg_left (index_derivative _ k) (norm_nonneg _)).trans ((hc i).2 k)
+
+end UV.FixedShell
+
+end
+
+/-! Exact optical scaling of every unit-direction Wilson derivative. Differentiate at the translated physical momentum before averaging over chord parameters. -/
 
 noncomputable section
 open MeasureTheory Filter Set
 open scoped Topology ContDiff InnerProductSpace
 namespace UV.OpticalMoment
 open scoped ComplexInnerProductSpace ComplexConjugate ENNReal
-open Real
+open UV.CollarEigenmode UV.ContinueCollarHSIdentity UV.OpticalPairVolume UV.ChargedBridge UV.SeamResummed Real
 
 set_option maxHeartbeats 1600000
 
-namespace Product
+open UV.SectorPlane UV.NeutralTipPair UV.MovingChargedDepth
 
-variable {X Y Z : Type} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
-  {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} [SFinite ν] [SFinite ρ] {n : ℕ}
-  {R K H : ℝ≥0∞} {l r j k : List (Fin n)}
+namespace Model
+variable (M : Model)
+open UV.FixedShell
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def Chart (μ : Measure X) (R : ℝ≥0∞) (l r : List (Fin n)) (K : ℝ≥0∞) (ν : Measure Y)
-    (F : Modes X n→Y→ℂ) :=
-  Measurable (Function.uncurry F) ∧ Bound μ R l r K (fun z=>∫⁻ y,‖F z y‖ₑ ∂ν)
+def zoomSymbol (F : Spatial→E) (r : ℝ) (x : Spatial) : E :=
+  M.loss r • F (M.pulse r • x)
 
-variable {F : Modes X n→Y→ℂ} {G : Modes X n→Z→ℂ}
+theorem zoom_mark (F : Spatial→E) (h : ContDiff ℝ ∞ F) (r : ℝ) {n : ℕ}
+    (u : Directions n) (x : Spatial) :
+    mark (M.zoomSymbol F r) u x =
+      (M.loss r*M.pulse r^n) • mark F u (M.pulse r • x) := by
+  let A := M.pulse r • ContinuousLinearMap.id ℝ Spatial
+  have f : ContDiff ℝ n F := h.of_le (by exact_mod_cast le_top)
+  have g : ContDiff ℝ n (F ∘ A) := f.comp A.contDiff
+  unfold mark
+  change iteratedFDeriv ℝ n (M.loss r • (F ∘ A)) x _ = _
+  rw [iteratedFDeriv_const_smul_apply g.contDiffAt,ContinuousMultilinearMap.smul_apply,
+    A.iteratedFDeriv_comp_right f x le_rfl]
+  change M.loss r • (iteratedFDeriv ℝ n F (M.pulse r • x))
+    (fun i=>M.pulse r • (u i).val) = _
+  rw [ContinuousMultilinearMap.map_smul_univ]
+  simp [smul_smul]
 
-theorem Chart.join (f : Chart μ R l r K ν F) (g : Chart μ R j k H ρ G) :
-    Chart μ R (l++j) (r++k) (K*H) (ν.prod ρ) (fun z p=>F z p.1*G z p.2) := by
-  have m : Measurable (fun a : Modes X n×Y×Z=>F a.1 a.2.1*G a.1 a.2.2) :=
-    (f.1.comp (measurable_fst.prodMk measurable_snd.fst)).mul
-      (g.1.comp (measurable_fst.prodMk measurable_snd.snd))
-  refine ⟨m,(f.2.mul g.2).mono m.enorm.lintegral_prod_right' (fun z=>?_) le_rfl⟩
-  simp_rw [enorm_mul]
-  exact le_of_eq (lintegral_prod_mul
-    (f.1.comp (measurable_prodMk_left (x:=z))).enorm.aemeasurable
-    (g.1.comp (measurable_prodMk_left (x:=z))).enorm.aemeasurable)
+theorem zoom_bound (F : Spatial→E) (h : ContDiff ℝ ∞ F) {n : ℕ} {D : ℝ}
+    (price : ∀ (u : Directions n) (x : Spatial),‖mark F u x‖ ≤ D*exp (-(M.κ/2*‖x‖^2)))
+    (r : ℝ) (u : Directions n) (x : Spatial) :
+    ‖mark (M.zoomSymbol F r) u x‖ ≤ D*M.envelope r x*M.pulse r^n := by
+  have a : 0≤M.pulse r:=rpow_nonneg (abs_nonneg _) _
+  have b:=mul_nonneg (M.loss_nn r) (pow_nonneg a n)
+  rw [M.zoom_mark F h,norm_smul,Real.norm_of_nonneg b]
+  refine (mul_le_mul_of_nonneg_left (price u (M.pulse r • x)) b).trans_eq ?_
+  rw [norm_smul,Real.norm_of_nonneg a,mul_pow,envelope,heat,
+    show -(M.κ/2*(M.pulse r^2*‖x‖^2))= -(M.κ/2*M.pulse r^2)*‖x‖^2 by ring]
+  ring
 
-omit [SFinite ν] in
-theorem Chart.close [SigmaFinite μ] (f : Chart μ R l r K ν F)
-    (p : exactList l) (q : exactList r) :
-    (∫⁻ z,‖Function.uncurry F z‖ₑ ∂(tuples μ n).prod ν) ≤ 2*(K*R^n) :=
-  (lintegral_prod_le _).trans (f.2.finish p q)
+def scalarSeed := twoBandSpatialHop M.g (sqrt M.κ)
+def spinSeed := vhop M.g M.κ
 
-theorem open_word {W : Y→Modes X n→ℝ≥0∞} (f : Word μ R l r K ν W)
-    {A : Modes X n→Y×Z→ℂ} (m : Measurable (Function.uncurry A))
-    (b : ∀ z, ∀ᵐ y ∂ν,(∫⁻ k,‖A z (y,k)‖ₑ ∂ρ)≤W y z) :
-    Chart μ R l r K (ν.prod ρ) A :=
-  ⟨m,f.2.mono m.enorm.lintegral_prod_right'
-    (fun z=>(lintegral_prod_le _).trans (lintegral_mono_ae (b z))) le_rfl⟩
+theorem zero_symbol (hb : M.E.b=0) (r : ℝ) (x : Spatial) :
+    M.zoomSymbol M.scalarSeed r x=M.symbol r x := by
+  have e : 0≤M.pulse r:=rpow_nonneg (abs_nonneg _) _
+  simp only [zoomSymbol,loss,scalarSeed,symbol,hb,pow_zero,one_smul,mul_one,
+    twoBandSpatialHop,sq_sqrt M.hk.le,norm_smul,Real.norm_of_nonneg e]
+  congr 2
+  ring
 
-variable {T : ℝ} (D : Modes X n → Y → Z → ℂ)
-  (f g : Modes X n → Y → Z → ℝ → ℂ)
+theorem vector_symbol (hb : M.E.b=1) {r : ℝ} (hr : 0<r) (x : Spatial) :
+    M.zoomSymbol M.spinSeed r x =
+      (M.g * exp (-(M.κ*M.pulse r^2)*‖x‖^2)) • x := by
+  have e:=M.pulse_pos hr
+  simp only [zoomSymbol,loss,spinSeed,hb,pow_one,vhop,twoBandSpatialHop,
+    sq_sqrt M.hk.le,norm_smul,Real.norm_of_nonneg e.le,smul_smul]
+  rw [show -(M.κ*(M.pulse r*‖x‖)^2)= -(M.κ*M.pulse r^2)*‖x‖^2 by ring]
+  rw [mul_comm (M.g * exp (-(M.κ*M.pulse r^2)*‖x‖^2)) (M.pulse r),inv_mul_cancel_left₀ e.ne']
 
-def diagonal (T : ℝ) (z : Modes X n) (p : Y×Z×ℝ) :=
-  D z p.1 p.2.1 * port T (f z p.1 p.2.1) (g z p.1 p.2.1) p.2.2
+theorem scalar_mark (n : ℕ) :
+    ∃ D : ℝ,0≤D ∧ ∀ r (u : Directions n) x,
+      ‖mark (M.zoomSymbol M.scalarSeed r) u x‖≤D*M.envelope r x*M.pulse r^n := by
+  obtain ⟨D,hD,w⟩:=twoBand_gaussian_mark_envelope M.g (sqrt_pos.mpr M.hk) n
+  rw [sq_sqrt M.hk.le] at w
+  exact ⟨D,hD,M.zoom_bound _ (twoBand_gaussian_hop_smooth _ _) w⟩
 
-theorem trace_word (ht : 0<T) {W : Y→Modes X n→ℝ≥0∞} (u : Word μ R l r K ν W)
-    {A B : Side X ℝ n} {w : ℝ→ℝ≥0∞} (mw : Measurable w) (cap : (∫⁻ t,w t ∂times T)≤H)
-    (a : A.small μ (times T) R) (b : B.small μ (times T) R)
-    (m : Measurable (Function.uncurry (diagonal D f g T)))
-    (price : ∀ z, ∀ᵐ y ∂ν,Measurable (D z y) ∧ (∫⁻ k,‖D z y k‖ₑ ∂ρ)≤W y z ∧
-      ∀ᵐ k ∂ρ, proper (f z y k) ∧ proper (g z y k) ∧
-        (∀ᵐ t ∂times T,‖f z y k t‖ₑ^2≤w t*A.pay t z) ∧
-        (∀ᵐ t ∂times T,‖g z y k t‖ₑ^2≤w t*B.pay t z)) :
-    Chart μ R (l++A.labels) (r++B.labels) (K*H) (ν.prod (ρ.prod volume)) (diagonal D f g T) := by
-  refine ⟨m,(u.2.mul (separated_bound A B mw cap a b)).mono m.enorm.lintegral_prod_right'
-    (fun z=>?_) le_rfl⟩
-  let Q := separated A B (times T) w z
-  refine (lintegral_prod_le _).trans ?_
-  change _ ≤ (∫⁻ y,W y z ∂ν)*Q
-  have my : Measurable (fun y=>W y z) := u.1.comp (measurable_prodMk_right (y:=z))
-  rw [←lintegral_mul_const _ my]
-  apply lintegral_mono_ae
-  filter_upwards [price z] with y c
-  refine (lintegral_prod_le _).trans ?_
-  refine le_trans ?_ (mul_le_mul' c.2.1 (le_refl Q))
-  rw [←lintegral_mul_const _ c.1.enorm]
-  apply lintegral_mono_ae
-  filter_upwards [c.2.2] with j d
-  simp only [diagonal,enorm_mul]
-  rw [lintegral_const_mul' _ _ enorm_ne_top]
-  exact mul_le_mul' le_rfl (port_pay ht d.1 d.2.1 d.2.2.1 d.2.2.2)
+theorem spin_mark (n : ℕ) :
+    ∃ D : ℝ,0≤D ∧ ∀ r (u : Directions n) x,
+      ‖mark (M.zoomSymbol M.spinSeed r) u x‖≤D*M.envelope r x*M.pulse r^n := by
+  obtain ⟨D,hD,w⟩:=hop_derivatives M.hk M.g n
+  exact ⟨D,hD,M.zoom_bound _ (vhop_smooth _ _)
+    (fun u x=>(mark_norm _ u x).trans (w x))⟩
 
-end Product
+end Model
 
 end UV.OpticalMoment
 
