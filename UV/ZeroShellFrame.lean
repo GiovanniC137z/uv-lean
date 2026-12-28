@@ -48,7 +48,7 @@ def frame (v : Vel) (x : W) := (form x (beam v)/baseTime v) • beam v - x
 theorem frame_cont : Continuous (fun p : Vel × W => frame p.1 p.2) := by
   unfold frame beam baseTime form
   have h (p : Vel × W) : 1+p.1.val.1 ≠ 0 := (time_pos p.1).ne'
-  fun_prop
+  exact ((show Continuous (fun p : Vel × W => p.2.1*(origin+p.1.val).1-⟪p.2.2,(origin+p.1.val).2⟫) by fun_prop).div (by fun_prop) h).smul (by fun_prop) |>.sub continuous_snd
 
 theorem frame_origin (v : Vel) : frame v origin = v.val := by
   have h : form origin (beam v)=baseTime v := origin_left _
@@ -59,10 +59,10 @@ theorem frame_twice (v : Vel) (x : W) : frame v (frame v x) = x := by
     rw [frame,form_sub,form_smul,beam_self]
     field_simp [(time_pos v).ne']
     ring
-  rw [frame v (frame v x),h,frame,sub_sub_cancel]
+  rw [frame,h,frame,sub_sub_cancel]
 
 theorem frame_pull (v : Vel) (x y : W) : form (frame v x) y = form x (frame v y) := by
-  rw [frame,form_sub,form_smul,form_swap x,frame,form_sub,form_smul,
+  rw [frame,form_sub,form_smul,form_swap x (frame v y),frame,form_sub,form_smul,
     form_swap y x,form_swap (beam v) x,form_swap (beam v) y]
   ring
 

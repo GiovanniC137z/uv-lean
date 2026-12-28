@@ -50,7 +50,7 @@ theorem Massive.fourier_action (u : E) :
   have hi := D.signal_int hg hs
   rw [←D.base.integral_comp_comm (D.orbit_int hg hs u),←L.integral_comp_comm hi,
     ContinuousLinearMap.integral_apply (L.integrable_comp hi)]
-  exact integral_congr_ae (ae_of_all _ fun x => by rw [map_smul,map_smul,ha]; rfl)
+  exact integral_congr_ae (ae_of_all _ fun x => by dsimp only; rw [map_smul,map_smul,ha,ContinuousLinearMap.smul_apply])
 
 theorem Massive.positive_spectrum
     (h : ∀ m : ℝ,Real.sqrt gap ≤ m →

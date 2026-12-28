@@ -62,14 +62,13 @@ theorem inside_family {X : Type*} [TopologicalSpace X] (R : X → Rot)
     (h : Continuous (fun p : X × Spatial => R p.1 p.2)) :
     Continuous (fun x => (⟨inside (R x),inside_cont _⟩ : C(Channels,Channels))) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
-  rw [←continuous_swap_iff]
   apply continuous_iff_continuousAt.mpr
-  rintro ⟨⟨n,k⟩,x⟩
-  have hc : Continuous (fun p : Relative n × X => (⟨n,fun i => R p.2 (p.1 i)⟩ : Channels)) :=
+  rintro ⟨x,⟨n,k⟩⟩
+  have hc : Continuous (fun p : X × Relative n => (⟨n,fun i => R p.1 (p.2 i)⟩ : Channels)) :=
     continuous_sigmaMk.comp (continuous_pi fun i =>
-      h.comp (continuous_snd.prodMk ((continuous_apply i).comp continuous_fst)))
-  rw [ContinuousAt,nhds_prod_eq,Sigma.nhds_mk,Filter.map_prod_eq,Filter.tendsto_map'_iff]
-  exact hc.tendsto (k,x)
+      h.comp (continuous_fst.prodMk ((continuous_apply i).comp continuous_snd)))
+  rw [ContinuousAt,nhds_prod_eq,Sigma.nhds_mk,Filter.prod_map_right,←nhds_prod_eq,Filter.Tendsto,Filter.map_map]
+  exact hc.tendsto (x,k)
 
 theorem internal_cont {X : Type*} [TopologicalSpace X] (R : X → Rot)
     (h : Continuous (fun p : X × Spatial => R p.1 p.2))

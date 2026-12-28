@@ -12,8 +12,9 @@ set_option maxHeartbeats 900000
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
-  [SecondCountableTopology X]
+  [SecondCountableTopology X] [TopologicalSpace.PseudoMetrizableSpace X]
 
+omit [TopologicalSpace X] [BorelSpace X] [SecondCountableTopology X] [TopologicalSpace.PseudoMetrizableSpace X] in
 theorem pairing_bound {μ : Measure X} (g f : Lp E 2 μ) :
     Integrable (fun x => ‖g x‖*‖f x‖) μ := by
   have hg := (Lp.memLp g).norm

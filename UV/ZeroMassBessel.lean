@@ -59,8 +59,8 @@ theorem Massive.expectation (x : E) :
   have hk := hj.const_inner (𝕜:=ℂ) x
   refine ⟨hk.re,?_⟩
   rw [recoil,ContinuousLinearMap.smul_apply,←Complex.coe_smul,inner_smul_right,
-    Complex.re_ofReal_mul,ContinuousLinearMap.integral_apply hi,←integral_inner hj,
-    ←integral_re hk]
+    Complex.re_ofReal_mul,ContinuousLinearMap.integral_apply hi,←integral_inner hj]
+  exact congrArg (π⁻¹ * ·) (integral_re hk).symm
 
 theorem Massive.trace_bound (hb : Orthonormal ℂ b) (s : Finset ι) :
     (∑ i ∈ s, (⟪b i,D.recoil χ hg q (b i)⟫_ℂ).re) ≤ g/(2*√(gap+q)) := by

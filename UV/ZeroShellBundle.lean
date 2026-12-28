@@ -15,7 +15,7 @@ set_option maxHeartbeats 900000
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
-  [SecondCountableTopology X]
+  [SecondCountableTopology X] [TopologicalSpace.PseudoMetrizableSpace X]
 
 structure Family (X E : Type) [TopologicalSpace X] [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] where

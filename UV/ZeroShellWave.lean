@@ -57,7 +57,7 @@ theorem packet_channel (c : ℕ → ℂ) (n : ℕ) :
   have hi : Integrable (fun k : Relative n => ∏ i,singleWave L (k i)^2) :=
     Integrable.fintype_prod (f:=fun _ k => singleWave L k^2) (μ:=fun _ => volume)
       (fun _ => (single_square hL).1)
-  simp_rw [he]
+  rw [show f = _ from funext he]
   refine ⟨hi.const_mul _,?_⟩
   rw [integral_const_mul,integral_fintype_prod_volume_eq_prod
     (fun _ : Fin (n+1) => fun k => singleWave L k^2)]
