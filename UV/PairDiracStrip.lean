@@ -18,7 +18,7 @@ def band := {z : ℂ | |z.im|≤1}
 def Frame (f : ℂ → ℂ) : Prop :=
   DifferentiableOn ℂ f band ∧ ∃ C : ℝ,∀ z∈band,‖f z‖≤C
 
-def point (x y : ℝ) : ℂ := x+y*I
+def point (x y : ℝ) : ℂ := x+y*Complex.I
 def rim (x : ℝ) (s : Bool) := point x (if s then 1 else -1)
 def boundary (f : ℂ → ℂ) (p x : ℝ) :=
   f (rim x false)/(rim x false-p)-f (rim x true)/(rim x true-p)
@@ -38,7 +38,7 @@ theorem no_zero (x : ℝ) (s : Bool) (p : ℝ) : rim x s-(p:ℂ)≠0 :=
 
 theorem rim_diff (x p : ℝ) :
     (rim x false-(p:ℂ))⁻¹-(rim x true-(p:ℂ))⁻¹=
-      (2*I)*(((1+(x-p)^2)⁻¹:ℝ):ℂ) := by
+      (2*Complex.I)*(((1+(x-p)^2)⁻¹:ℝ):ℂ) := by
   have he : (rim x false-(p:ℂ))*(rim x true-(p:ℂ))=↑(1+(x-p)^2:ℝ) := by
     rw [Complex.ext_iff]
     simp only [mul_re,mul_im,sub_re,sub_im,ofReal_re,ofReal_im,rim,point_re,point_im]
@@ -52,7 +52,7 @@ theorem rim_diff (x p : ℝ) :
 
 theorem divide_rim (f : ℂ → ℂ) (p x : ℝ) :
     boundary f p x=dslope f (p:ℂ) (rim x false)-dslope f (p:ℂ) (rim x true)+
-      (2*I*f p)*(((1+(x-p)^2)⁻¹:ℝ):ℂ) := by
+      (2*Complex.I*f p)*(((1+(x-p)^2)⁻¹:ℝ):ℂ) := by
   rw [dslope_of_ne f (sub_ne_zero.mp (no_zero x false p)),
     dslope_of_ne f (sub_ne_zero.mp (no_zero x true p)),slope_def_field,slope_def_field,
     boundary]
