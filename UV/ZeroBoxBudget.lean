@@ -59,7 +59,7 @@ theorem budget_at (e : CTPhoton) (s d : Bool) (q : V) (i j : Bool)
   have b₂ := side_bound v a ha hδ d q hp j hj
   dsimp only at b₁ b₂
   refine le_trans (le_of_eq ?_) (mul_le_mul b₁ b₂ ?_ ?_)
-  · unfold K W;ring
+  · ring
   · unfold bulk; positivity
   · change 0 ≤ if i then K v a δ else W v a q
     split; exact hK; exact hW q
