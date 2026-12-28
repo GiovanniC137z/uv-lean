@@ -3090,9 +3090,13 @@
       "status": "verified",
       "lean": [
         "UV.omega_rotor_pair_covariance",
-        "UV.omega_rotor_pair_integrable"
+        "UV.omega_rotor_pair_integrable",
+        "UV.OpticalMoment.Rotor.full_wick",
+        "UV.OpticalMoment.Rotor.spectral_covariance",
+        "UV.OpticalMoment.Model.harmonic_pair",
+        "UV.OpticalMoment.Model.inserted_value"
       ],
-      "scope": "Frequency integration of the interval transforms equals min(s,t) after the 2π normalization. The spatial Kronecker factor and volume scale are scalar prefactors."
+      "scope": "For the continuous free-end lift the two interval transforms give the Cartesian Kronecker covariance min(s,t)/V, including coincident and split endpoint times. Lean derives the same line from the actual harmonic packet in the charged graph, with the exact volume and 2π normalization."
     },
     "unnumbered-468": {
       "status": "verified",

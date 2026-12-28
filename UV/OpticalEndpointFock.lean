@@ -19,13 +19,13 @@ open UV.OpticalPairVolume.Tensor UV.OpticalPairVolume.Tensor.Occupation
 
 variable (M : Model)
 
-def onsite (p : M.Path) (k : Site) (t : ℝ) := M.symbol (p.val t) (M.momentum k)
+def onsite (p : M.Path) (k : Site) (t : ℝ) := M.symbol (p.val t) (M.charged k)
 def bare (p : M.Path) (k : Site) := M.field p (fun _=>1) k
 def slot (p : M.Path) (k : Site) (t : ℝ) := exp (-(M.m*t))*(Flow.y M.m (M.bare p k) t).re
 def doublet (p : M.Path) (k : Site) (t : ℝ) := exp (-(M.m*t))*(Flow.x M.m (M.bare p k) t).re
 
 theorem bare_cont (p : M.Path) (k : Site) : Continuous (M.bare p k) :=
-  M.drive_c p (M.momentum k) continuous_const
+  M.drive_c p (M.charged k) continuous_const
 
 theorem bare_real (p : M.Path) (k : Site) (t : ℝ) : M.bare p k t=(M.onsite p k t:ℂ) := by
   simp [bare,field,drive,onsite]

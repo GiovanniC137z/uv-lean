@@ -35,6 +35,8 @@ structure Model where
   ha : 0<a
   hd : 0<d
   gap : ∀ i,d≤δ i
+  /-- Static flat connection in momentum units. Photons use the unshifted lattice. -/
+  bias : Spatial := 0
 
 namespace Model
 variable (M : Model)
@@ -43,6 +45,14 @@ abbrev Path := RadialHistory M.T
 abbrev law := neutralContinuousRadialLaw M.ht
 abbrev slab := (volume : Measure ℝ).restrict (Ioc 0 M.T)
 def momentum (k : Site) := orderedTorusMomentum M.δ k
+def charged (k : Site) := M.momentum k+M.bias
+def placed (y : Spatial) : Model := {M with bias:=y}
+
+theorem placed_zero (k : Site) : (M.placed 0).charged k=M.momentum k := add_zero _
+theorem placed_momentum (y : Spatial) (k : Site) :
+    (M.placed y).charged k=M.momentum k+y ∧ (M.placed y).momentum k=M.momentum k := ⟨rfl,rfl⟩
+theorem placed_original : M.placed M.bias=M := rfl
+
 def pulse (r : ℝ) := |r|^(M.E.α/2)
 def width (r : ℝ) := M.a * |r|^M.E.γ
 def aperture (p : M.Path) (t : ℝ) := M.width (p.val t)

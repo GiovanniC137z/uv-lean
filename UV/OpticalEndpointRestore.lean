@@ -26,7 +26,7 @@ def spliceProduct (H : M.Vertex X n) (E : M.Edge X n) (A B : Bundle n)
 theorem swap_times (H : M.Vertex X n) (E : M.Edge X n) (A B : Bundle n)
     (q : M.Base X n) (k : Site) (h : M.inside q.1) :
     Integrable (Function.uncurry (M.spliceProduct H E A B q k)) (M.slab.prod M.slab) := by
-  have l:=M.symbol_cont.comp (q.1.val.continuous.prodMk (continuous_const (y:=M.momentum k)))
+  have l:=M.symbol_cont.comp (q.1.val.continuous.prodMk (continuous_const (y:=M.charged k)))
   have j:=Complex.continuous_ofReal.comp l
   have x : Continuous (fun t=>M.extra (q,t,k)) := j
   obtain ⟨c,b⟩:=isCompact_Icc.exists_bound_of_continuousOn
