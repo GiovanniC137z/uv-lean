@@ -18,6 +18,7 @@ variable {gap q g : ℝ} (D : Massive E gap) (χ : E) (hg : 0≤g) (hq : 0≤q)
 
 include hq h
 
+omit [CompleteSpace E] in
 theorem Massive.resolve_vector {t : ℝ} (ht : 0<t) :
     D.vector_integrand q (y+(q:ℂ) • x) t =
       (√t)⁻¹ • x - √t • D.res (q+t) x := by

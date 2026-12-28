@@ -2870,3 +2870,6 @@ import UV.ZeroShellFrame
 import UV.ZeroShellRotation
 import UV.ZeroShellChannels
 import UV.ZeroShellPullback
+import UV.ZeroShellWave
+import UV.ZeroShellInvariant
+import UV.ZeroShellBundle

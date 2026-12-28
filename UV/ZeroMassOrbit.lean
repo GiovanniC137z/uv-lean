@@ -16,6 +16,7 @@ variable {gap : ℝ} (D : Massive E gap)
 def Massive.signal (t : ℝ) : C(spectrum ℂ D.base,ℂ) :=
   ⟨_,(damp_each t).continuousOn.restrict⟩
 
+omit [CompleteSpace E] in
 theorem Massive.signal_cont : Continuous D.signal := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   exact damp_cont.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))

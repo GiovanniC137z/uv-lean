@@ -59,7 +59,7 @@ instance coordinate_haar : (volume : Measure W).IsAddHaarMeasure :=
 
 theorem unit_det_haar (L : W ≃L[ℝ] W)
     (h : |LinearMap.det (L : W →ₗ[ℝ] W)| = 1) : MeasurePreserving L := by
-  have hn := (LinearEquiv.isUnit_det' L.toLinearEquiv).ne_zero
+  have hn : LinearMap.det (L : W →ₗ[ℝ] W) ≠ 0 := (LinearEquiv.isUnit_det' L.toLinearEquiv).ne_zero
   refine ⟨L.continuous.measurable,?_⟩
   change Measure.map (L : W →ₗ[ℝ] W) volume = volume
   rw [Measure.map_linearMap_addHaar_eq_smul_addHaar volume hn,
