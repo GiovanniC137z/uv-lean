@@ -35,7 +35,7 @@ theorem W_cont (v a : ℝ) {q : V} (hq : (orderedPhotonChart q).2 ≠ 0) :
   have hs := spatial_continuous.norm
   have hc := hs.continuousAt (x:=q) |>.inv₀ (norm_ne_zero_iff.mpr hq)
   have he : Continuous (fun p => exp (-(a*‖(orderedPhotonChart p).2‖))) :=
-    (continuous_const.mul hs).neg.exp
+    Real.continuous_exp.comp (continuous_const.mul hs).neg
   have h : Continuous (fun p => (1+|(orderedPhotonChart p).1|)^2) :=
     (continuous_const.add ht.abs).pow 2
   exact continuousAt_const.mul ((he.continuousAt.div h.continuousAt

@@ -81,15 +81,17 @@ theorem value_cont (e : CTPhoton) (s d : Bool) (a : ℝ)
     exact (EuclideanSpace.proj 0 : V →L[ℝ] ℝ).continuous
   have hp := spatial_continuous.norm
   have he : Continuous (fun p => exp (-(2*a*‖(orderedPhotonChart p).2‖))) :=
-    (continuous_const.mul hp).neg.exp
+    Real.continuous_exp.comp (continuous_const.mul hp).neg
   have h0 := norm_ne_zero_iff.mpr hq
   have hq' : uncutValue e g a s d =ᶠ[𝓝 q] e.value g a s d := by
     filter_upwards [hp.continuousAt.eventually_ne h0] with p h
-    simp only [CTPhoton.value,if_neg h,uncutValue]
+    cases e <;> simp only [CTPhoton.value,if_neg h,uncutValue]
   refine ContinuousAt.congr ?_ hq'
   cases e with
   | transverse i j =>
-    exact ((projector_cont i j hq).comp spatial_continuous.continuousAt).mul
+    have hpr : ContinuousAt (fun x => orderedSpatialProjector i j (orderedPhotonChart x).2) q :=
+      (projector_cont i j hq).tendsto.comp (spatial_continuous.tendsto q)
+    exact hpr.mul
       (he.continuousAt.mul ((endpoint_cont g hv none s ht hq).mul
         (endpoint_cont g hv none d ht.neg hq)))
   | coulomb i j =>
