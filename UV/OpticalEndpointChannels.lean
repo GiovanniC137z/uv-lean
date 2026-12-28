@@ -35,6 +35,7 @@ theorem Chart.join (f : Chart μ R l r K ν F) (g : Chart μ R j k H ρ G) :
     (f.1.comp (measurable_prodMk_left (x:=z))).enorm.aemeasurable
     (g.1.comp (measurable_prodMk_left (x:=z))).enorm.aemeasurable)
 
+omit [SFinite ν] in
 theorem Chart.close [SigmaFinite μ] (f : Chart μ R l r K ν F)
     (p : exactList l) (q : exactList r) :
     (∫⁻ z,‖Function.uncurry F z‖ₑ ∂(tuples μ n).prod ν) ≤ 2*(K*R^n) :=
@@ -77,7 +78,7 @@ theorem trace_word (ht : 0<T) {W : Y→Modes X n→ℝ≥0∞} (u : Word μ R l 
   apply lintegral_mono_ae
   filter_upwards [c.2.2] with j d
   simp only [diagonal,enorm_mul]
-  rw [lintegral_const_mul' _ _ (enorm_ne_top _)]
+  rw [lintegral_const_mul' _ _ enorm_ne_top]
   exact mul_le_mul' le_rfl (port_pay ht d.1 d.2.1 d.2.2.1 d.2.2.2)
 
 end Product

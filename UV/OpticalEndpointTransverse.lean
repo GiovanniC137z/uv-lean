@@ -59,7 +59,7 @@ theorem calibrated (r : ℝ) (h : r∈Ioc (0:ℝ) 1) :
   have H:=mul_le_mul q e (exp_nonneg _) (sq_nonneg _)
   unfold AT
   field_simp
-  nlinarith only [H]
+  convert H using 1 <;> ring
 
 theorem transverse (r : ℝ) (hr : r∈Ioc (0:ℝ) 1) :
     (∫⁻ z,ENNReal.ofReal (M.trans r z ^2) ∂photonLaw)≤ENNReal.ofReal M.AT := by
