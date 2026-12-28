@@ -55,8 +55,7 @@ theorem matrix_inverse_path (d : HasDerivAt A H t) (h : IsUnit (A t)) :
   let u := h.unit
   exact ((hasFDerivAt_ringInverse (𝕜:=ℝ) u).comp_hasDerivAt t d).congr_deriv (by
     simp only [ContinuousLinearMap.neg_apply,ContinuousLinearMap.mulLeftRight_apply]
-    rw [← h.unit_spec,Ring.inverse_unit]
-    rfl)
+    rw [← h.unit_spec,Ring.inverse_unit])
 
 omit [DecidableEq ι] in
 theorem trace_path (d : HasDerivAt A H t) :

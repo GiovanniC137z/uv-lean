@@ -33,7 +33,6 @@ theorem response_positive (r : ℝ) : 0 < responseStep q r := by
   unfold responseStep
   positivity
 
-omit F
 
 theorem profile_regular :
     ContDiff ℝ ∞ (standingProfile F) ∧ LatticePeriodic D.basis (standingProfile F) := by

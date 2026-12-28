@@ -2785,3 +2785,13 @@ import UV.ZeroMatrixPath
 import UV.ZeroHessianLimit
 import UV.ZeroSpinTrace
 import UV.ZeroMagneticWaves
+import UV.ZeroThermalPacket
+import UV.ZeroThermalRiemann
+import UV.ZeroBeamAssignments
+import UV.ZeroBeamContact
+import UV.ZeroBeamPair
+import UV.ZeroReturnCut
+import UV.ZeroReturnLimit
+import UV.ZeroAxisVariation
+import UV.ZeroFractionLaws
+import UV.ZeroOrientedChord
