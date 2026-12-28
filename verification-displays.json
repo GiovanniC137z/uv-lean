@@ -941,8 +941,8 @@
       "lean": []
     },
     "unnumbered-150": {
-      "status": "verified",
-      "scope": "The unique fibre evolution with radial diffusivity between the stated positive bounds gives the quadratic coefficient in operator norm after both horizontal integrations. No normal endpoint is contracted in this limit.",
+      "status": "partial",
+      "scope": "The coefficient holds in operator norm for the endpoint representation and directly for constant positive diffusivity. The Banach-valued spectral moment calculation also recovers it under a geometric bound on the normal coefficients. The identification for variable radial diffusivity remains open.",
       "lean": [
         "UV.ContinueNormalHolonomy.scalarMagneticDiagonal_landau",
         "UV.ContinueNormalHolonomy.scalarMagneticLoss_uniform",
@@ -952,14 +952,7 @@
         "UV.ContinueNormalHolonomy.higherMagneticProperTime_integrable",
         "UV.ContinueNormalHolonomy.product_quadratic",
         "UV.HorizontalField.Expansion.lift",
-        "UV.HorizontalField.moment_quadratic",
-        "UV.HorizontalField.landau_coordinates",
-        "UV.HorizontalField.byLevel_heat",
-        "UV.HorizontalField.two_planes",
-        "UV.HorizontalField.physical_rate",
-        "UV.HorizontalField.physical_identification",
-        "UV.HorizontalField.loss_sum_op",
-        "UV.HorizontalField.physical_quadratic"
+        "UV.HorizontalField.moment_quadratic"
       ]
     },
     "unnumbered-151": {
