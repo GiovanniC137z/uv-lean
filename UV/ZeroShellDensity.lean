@@ -33,7 +33,7 @@ theorem two_substitute (m : ℝ) (G : ℝ → ℝ) :
     <;> ring
   have hm : MonotoneOn (twoMass m) (Ioi 0) := by
     intro r hr s _ h
-    exact mul_le_mul_of_nonneg_left (add_le_add_right
+    exact mul_le_mul_of_nonneg_left (add_le_add_left
       (pow_le_pow_left₀ (le_of_lt hr) h 2) _) (by norm_num)
   rw [←two_range,integral_image_eq_integral_deriv_smul_of_monotoneOn
     measurableSet_Ioi (f':=fun x => 8*x) (fun r _ => (hd r).hasDerivWithinAt) hm]
@@ -52,8 +52,8 @@ theorem two_density (L m w : ℝ) (F : ℝ → ℝ) :
     apply integral_congr_ae
     filter_upwards with s
     by_cases h : 4*m^2<s
-    · rw [indicator_of_mem h]
-    · rw [indicator_of_notMem h,density_zero (le_of_not_gt h),zero_mul]
+    · rw [indicator_of_mem (show s∈Ioi (4*m^2) from h)]
+    · rw [indicator_of_notMem (show s∉Ioi (4*m^2) from h),density_zero (le_of_not_gt h),zero_mul]
   rw [hq,two_substitute]
   simp only [finrank_euclideanSpace,Fintype.card_fin,Nat.reduceSub,nsmul_eq_mul,smul_eq_mul]
   rw [←integral_const_mul,←integral_const_mul]
@@ -61,7 +61,7 @@ theorem two_density (L m w : ℝ) (F : ℝ → ℝ) :
   intro r hr
   have hi : radius m (twoMass m r)=r := by
     rw [radius,twoMass,show 4*(m^2+r^2)/4-m^2=r^2 by ring,sqrt_sq (le_of_lt hr)]
-  rw [massDensity,hi,surface]
+  simp only [massDensity,hi,surface]
   ring
 
 end UV.MassShell
