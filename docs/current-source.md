@@ -55,9 +55,9 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [cor:geo-free-slope-uv](../paper/current/UV.tex#L8840) | verified |
 | [cor:s6-depth](../paper/current/UV.tex#L8964) | verified |
 | [prop:dualrev-uvheat-depth](../paper/current/UV.tex#L9081) | verified |
-| [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | partial |
-| [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | partial |
-| [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | partial |
+| [thm:dualrev-uvheat-real](../paper/current/UV.tex#L9184) | verified |
+| [prop:uvheat-critical-charge](../paper/current/UV.tex#L9316) | verified |
+| [cor:uv-geom-charge-origin](../paper/current/UV.tex#L9503) | verified |
 | [prop:phys-uv-relative-chord](../paper/current/UV.tex#L9758) | verified |
 | [prop:spec-uv-soft-variance](../paper/current/UV.tex#L10105) | verified |
 | [prop:uv-relative-spectrum](../paper/current/UV.tex#L10285) | verified |
