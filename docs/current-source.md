@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-710 of 758 labels have an individual mapping, including 545 verified, 38 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+711 of 758 labels have an individual mapping, including 546 verified, 38 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -317,7 +317,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:s6-massres](../paper/current/UV.tex#L8049) | verified |
 | [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | verified |
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | verified |
-| [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | No separate equation mapping |
+| [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | verified |
 | [eq:softward-anisotropic-uv](../paper/current/UV.tex#L8571) | verified |
 | [eq:s6-square-response](../paper/current/UV.tex#L8604) | No separate equation mapping |
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |

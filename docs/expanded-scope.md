@@ -20,6 +20,32 @@ $$
 
 The [second derivative](../UV/HeatLinkPolygonPhase.lean) of the product of all the phases for $B+t b$ is the product times $-e^2J_b(x)^2$. Squaring the sum retains marks on distinct sides and marks on the same side. The [integral of its absolute value](../UV/HeatLinkPolygonVariation.lean) is at most $e^2(1+1/(2\pi))^2\,\ell^4\|\nabla b\|_2^2$ at every real charge and background.
 
+### The magnetic inverse on the cover and the torus
+
+The [all-mass argument](../paper/current/UV.tex#L8445-L8500) uses an inverse on the cover before imposing periodicity. Let $T_B$ be the straight Wilson heat hop at width $a>0$ on $L^2(\mathbb R^4;\mathbb C^4)$. The [infinite-volume Schur estimate](../UV/HeatLinkCoverSchur.lean) controls this operator using both its rows and its columns. [Reversing the chord](../UV/HeatLinkCoverWilson.lean) proves skew adjointness. For $v\ge m>0$, write $R=(vI+T_B)^{-1}$. The exact identity
+
+$$
+R-v^{-1}I=v^{-2}(-T_B+T_B R T_B)
+$$
+
+expresses the last product through a row, the bounded inverse and a column. [Absolute integrability against every square-integrable input](../UV/HeatLinkCoverAction.lean) identifies the resulting kernel $L$. [Norm continuity of the rows](../UV/HeatLinkCoverContinuous.lean) gives a jointly continuous representative, including the diagonal. This matters for taking a winding trace.
+
+For a bounded real $\eta$-Lipschitz exponent $\phi$, the conjugation multiplies the kernel by $e^{\phi(x)-\phi(y)}$. The [explicit rate](../UV/HeatLinkCoverRate.lean) depends only on $a,m$. The [perturbation bound](../UV/HeatLinkCoverPerturb.lean) and [conjugated inverse bound](../UV/HeatLinkCoverConjugate.lean) give a cost of at most $2/v$ for the inverse, uniformly in the cap on $\phi$. Taking $\phi(t)=\eta\min(\|t-y\|,\|x-y\|)$ proves the [four-spin operator estimate](../UV/HeatLinkCoverResolvent.lean)
+
+$$
+\|L(x,y)\|_{\mathrm{op}} \le C(a,m)v^{-2}e^{-\eta(a,m)\|x-y\|}.
+$$
+
+At fixed base point $x$, the direction $b(\cdot)-b(x)$ subtracts a constant on the cover. [Conjugation by a unit character](../UV/HeatLinkCoverWinding.lean) gives
+
+$$
+L_{B+\lambda b}(x,x+w)=
+ e^{ie\lambda\,w\cdot b(x)}
+ L_{B+\lambda(b-b(x))}(x,x+w).
+$$
+
+At $w=0$ the phase is one. The multiple of the identity has zero variation and is never evaluated as a continuous kernel. For period $2\pi R$ with $R\ge1$, the [absolute image bound](../UV/HeatLinkCoverPhysical.lean) allows all windings. Lean [unfolds the convolution](../UV/HeatLinkCoverConvolution.lean), proves the [right-inverse equation](../UV/HeatLinkCoverTorus.lean), and identifies $v^{-1}I$ plus the image sum with the same massive inverse used for the finite-cell source. These checks hold at every real charge. The upper bound for the interacting photon covariance still requires the separate smallness condition on $C(a,m)e^2$ in the susceptibility theorem.
+
 ### Flat normal holonomy and the magnetic trace
 
 The [relative heat-trace proposition](../paper/current/UV.tex#L6960-L6973) is verified for the periodic scalar Friedrichs realization. An integer shift just relabels the angular modes. For a fixed noninteger shift $a$, write $D_t(a)=T_t(0)-T_t(a)$. Lean proves
@@ -1544,7 +1570,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 545 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 48 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 578 verified displays, 172 partial proofs, 263 definitions or hypotheses, two external dependencies and 102 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 546 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 47 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 579 verified displays, 171 partial proofs, 263 definitions or hypotheses, two external dependencies and 102 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

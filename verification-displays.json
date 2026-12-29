@@ -1177,11 +1177,24 @@
       ]
     },
     "unnumbered-182": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.HeatLinkMarks.continuum_flat_chord"
+        "UV.HeatLinkMarks.continuum_flat_chord",
+        "UV.SlabPhoton.Cover.sub_line",
+        "UV.SlabPhoton.Cover.phase",
+        "UV.SlabPhoton.Cover.gauge",
+        "UV.SlabPhoton.Cover.constant_shift",
+        "UV.SlabPhoton.Cover.winding",
+        "UV.SlabPhoton.Cover.diagonal",
+        "UV.SlabPhoton.Cover.Weight.Moves.inverse",
+        "UV.SlabPhoton.Cover.Weight.Moves.column",
+        "UV.SlabPhoton.Cover.Weight.Moves.pair",
+        "UV.SlabPhoton.Cover.Weight.Moves.remainder",
+        "UV.SlabPhoton.Cover.Weight.Moves.solve_pair",
+        "UV.SlabPhoton.Cover.block_cont",
+        "UV.SlabPhoton.Cover.magnetic"
       ],
-      "scope": "Adding a constant connection produces the exact endpoint phase on a continuum chord. The corresponding identity for the full inverse kernel in a nonconstant background at every winding remains open."
+      "scope": "For a smooth real periodic connection and direction, Lean proves the exact change of the pointwise inverse remainder at each winding by the phase exp(i e λ w·b(x)) upon freezing the subtracted constant at the base. The proof uses the full cover inverse in the nonconstant background. At zero winding the continuous remainders agree, and the identity term is unchanged."
     },
     "unnumbered-184": {
       "status": "partial",
