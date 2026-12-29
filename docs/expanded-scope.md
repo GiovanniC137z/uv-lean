@@ -197,6 +197,33 @@ The norm is taken on the full real space of square-summable Fourier coordinates.
 
 This proves the expansion by finite differences. The separate score identities and the classical expected Hessian in the manuscript's intermediate argument have their own entries in the [display ledger](displays-expanded.md). The operator estimate alone does not determine the sign at soft momentum.
 
+### Stationary limits of the heat-link law
+
+The [soft-limit theorem](../UV/HeatBulkSoftLimit.lean) fixes $a,m>0$ and obtains a radius $r$, a strength $c$ and a charge window $\varepsilon$, all positive. For each real $|e|<\varepsilon$ and each sequence of radii tending to infinity, the exact normalized laws have a subsequence converging as random tempered distributions. Every limit is stationary and centered. Almost surely it annihilates every gradient simultaneously. No uniqueness of the limit is required.
+
+For a real four-component Schwartz test $F$, write $\widehat F(p)=\int e^{-i\langle p,x\rangle} F(x)\,dx$ and $\delta=C(a,m)e^2$. The [exponential estimate](../UV/HeatBulkMomentBound.lean) bounds the moment generating function of the real reading at source $s$ by $\exp(s^2 V_R/2)$, where
+
+$$
+V_R=\frac{1}{(1-\delta)(2\pi R)^4}
+\sum_{p\in R^{-1}\mathbb Z^4\setminus\{0\}}
+\frac{\|\widehat F(p)\|^2}{\|p\|^2}.
+$$
+
+The [lattice bound](../UV/HeatBulkFreeSum.lean) and [Schwartz estimate](../UV/HeatBulkGaugeProxy.lean) control $V_R$ uniformly for $R\ge1$. The extraction proof uses an auxiliary smoothing multiplier. It [cancels exactly](../UV/HeatBulkFourierCancel.lean) in the periodized test. The [weak convergence](../UV/HeatBulkConverges.lean) is against every bounded continuous observation on the weak dual. A [further subsequence](../UV/HeatBulkLimitLaw.lean) identifies arbitrary convergent laws with a realization of this construction. Equality of two-dimensional marginals transfers [integrability and covariance](../UV/HeatBulkAgreeMoments.lean), including to realizations on other probability spaces.
+
+The [density representation](../UV/HeatBulkSpectral.lean) pairs the cosine and sine amplitudes against the same even real covariance matrix $G(p)$ with measure $d^4p/(2\pi)^4$. Almost everywhere away from the origin, $G(p)p=0$. On $p^\perp$ the bounds are, almost everywhere,
+
+$$
+\frac{I}{\|p\|^2(1+\delta e^{-2a\|p\|})}
+\preceq G(p)\preceq
+\frac{I}{\|p\|^2(1-\delta e^{-2a\|p\|})},
+\qquad
+G(p)\preceq\frac{1-ce^2}{\|p\|^2} I
+\quad(0<\|p\|<r).
+$$
+
+Here the last bound is strict relative to free Maxwell on nonzero transverse vectors when $e\ne0$. Its sign comes from the [one-loop Hessian](../UV/HeatBulkWirePhase.lean), [moving nonzero lattice momenta](../UV/HeatBulkGainLimit.lean) and the uniform fourth-order bound. The rotational reduction concerns the continuum Hessian. Translation and inversion of the exact law suffice for the [diagonal expansion](../UV/HeatBulkGramPair.lean). One common sequence of [positive tail averages](../UV/HeatBulkSelectDensity.lean) controls all sixteen entries on one conull set. The [mixed-test identity](../UV/HeatBulkAverageDensity.lean) shows these averages represent the covariance of the specified limit. No rotational invariance of that state is assumed.
+
 ### Massless susceptibility at real charge
 
 For the [two susceptibility theorems](../paper/current/UV.tex#L8338-L8445)

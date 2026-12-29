@@ -2417,12 +2417,23 @@
       "scope": "The bound holds for any measurable set at distance at least d from a and bounded above by U. A compact interval permits U equal to its supremum."
     },
     "unnumbered-370": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.ExpandedFredholm.maxwell_transverse_coordinate_covariance",
-        "UV.ExpandedFredholm.maxwell_photon_covariance_norm_le_inverse_square"
+        "UV.ExpandedFredholm.maxwell_photon_covariance_norm_le_inverse_square",
+        "UV.HeatBulk.Volume.finite_exp",
+        "UV.HeatBulk.Volume.cut_exp",
+        "UV.HeatBulk.Volume.full_exp",
+        "UV.HeatBulk.Volume.Fourier.uniform_proxy",
+        "UV.HeatBulk.Volume.Fourier.paired_free",
+        "UV.HeatBulk.Volume.Fourier.packed_proxy",
+        "UV.HeatBulk.Volume.Model.proxy_bound",
+        "UV.HeatBulk.Volume.Model.price_at_zero",
+        "UV.HeatBulk.Volume.Model.subGaussian",
+        "UV.HeatBulk.Volume.Model.sample_exp",
+        "UV.HeatBulk.Volume.Model.limit_exp"
       ],
-      "scope": "The free torus Maxwell covariance gives the transverse inverse-square weight at each momentum. A sub-Gaussian moment bound under the tilted interacting law, uniform in the box size, remains open."
+      "scope": "The centered moment generating function of a real vector test at source s is bounded by exp(s² V/2). For δ = C(a,m)e² < 1 in the weak regime, V is the sum over all nonzero torus momenta of the squared modulus of the unsmoothed Fourier test divided by ‖p‖², by (2πR)⁴ and by 1−δ. Lean proves summability and a uniform bound by a continuous Schwartz seminorm squared, with separate cosine and sine slots. The seminorm bound passes to every limit law."
     },
     "unnumbered-371": {
       "status": "partial",
@@ -7553,6 +7564,44 @@
         "UV.PhotonLimit.long_slab"
       ],
       "scope": "For the complete, normalized neutral slab at weak charge, every real t and every source of finite free norm, the exponential moment exists and is bounded by exp(t²‖u‖²/(2(1−δ))). The source norm squared is the free variance. Opposite tilts give a product bound, exact joint reversal gives its square root and a capped-integral limit removes the finite projections."
+    },
+    "unnumbered-369": {
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Soft.rotated",
+        "UV.HeatBulk.Soft.reduction",
+        "UV.HeatBulk.Soft.negative",
+        "UV.HeatBulk.Soft.fromGrid_limit",
+        "UV.HeatBulk.Soft.Line.pure_log",
+        "UV.HeatBulk.Volume.exact_gain",
+        "UV.HeatBulk.Volume.gain_limit",
+        "UV.HeatBulk.Volume.cone_limit",
+        "UV.HeatBulk.Volume.window",
+        "UV.HeatBulk.Volume.strict_unit",
+        "UV.HeatBulk.Volume.suppression",
+        "UV.HeatBulk.Volume.Fourier.cancel",
+        "UV.HeatBulk.Volume.Fourier.packed_sum",
+        "UV.HeatBulk.Volume.Fourier.packed_grad",
+        "UV.HeatBulk.Volume.Model.choose_run",
+        "UV.HeatBulk.Volume.Model.Run.covariance",
+        "UV.HeatBulk.Volume.Model.realizable",
+        "UV.HeatBulk.Volume.Model.Run.realizable",
+        "UV.HeatBulk.Volume.Model.Run.converges",
+        "UV.HeatBulk.Volume.Model.Run.stationary",
+        "UV.HeatBulk.Volume.Model.paired_sum",
+        "UV.HeatBulk.Volume.Model.identify",
+        "UV.HeatBulk.Volume.Agreement.annihilates",
+        "UV.HeatBulk.Volume.Model.Run.Density.comparison",
+        "UV.HeatBulk.Volume.Model.Run.Density.deficit",
+        "UV.HeatBulk.Volume.Model.Run.Density.exact_covariance",
+        "UV.HeatBulk.Volume.Model.Run.Density.represents",
+        "UV.HeatBulk.Volume.Model.Run.Density.spectrum",
+        "UV.HeatBulk.Volume.Model.describe",
+        "UV.HeatBulk.Volume.Model.accumulates",
+        "UV.HeatBulk.Volume.Model.all_limits",
+        "UV.HeatBulk.Volume.Model.soft_limit"
+      ],
+      "scope": "At every fixed a,m > 0 there are common positive r,c,ε such that for real |e| < ε every subsequential limit of the exact transverse heat-link laws admits an even measurable spectral matrix. On one conull set and for every real transverse v it obeys vᵀG(p)v ≤ (1−ce²)‖v‖²/‖p‖² at 0 < ‖p‖ < r. The deficit is strict on nonzero transverse vectors for e ≠ 0. The proof needs convergence at fixed nonzero momentum and does not assert a uniform-in-momentum error at the origin."
     }
   }
 }
