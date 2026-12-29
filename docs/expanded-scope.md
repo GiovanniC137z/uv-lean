@@ -8,6 +8,28 @@ The [current source index](current-source.md) records 197 proved named results a
 
 The [proof guide to the 39 previously open statements](named-review.md) links the source statements to selected Lean declarations. The [companion file](../FocusedComparison.lean) prints the theorem types and checks the declarations.
 
+### Mixed contacts and the relative determinant
+
+In the [strict-case estimate](../paper/current/UV.tex#L9269), a mark differentiates the real connection along a smooth periodic direction $a_i$. A list of marks retains repeated labels and permits all of them on one chord. With $n$ marks write $L_J=\prod_i |e|\sup_x\|a_i(x)\|$. The [line factors](../UV/HeatLinkContactList.lean) arise by differentiating the Wilson exponential. They multiply before periodization. A [quadratic remainder](../UV/HeatLinkContactRemainder.lean) justifies the [derivatives in both norms](../UV/HeatLinkContactVariations.lean). For $0<\sigma\le1$ the [two estimates](../UV/HeatLinkContactBounds.lean) are
+
+$$
+\|\partial_J T\|_{\mathrm{op}}\le C_n L_J\sigma^{n-1},
+\qquad
+\|\partial_J T\|_2\le C_{n,V} L_J\sigma^{n-3}.
+$$
+
+The Hilbert–Schmidt norm is the square root of the sum of squared column norms in the full spin basis. The [mass-scaled source](../UV/HeatLinkContactSource.lean) $U=m^{-1}T$ is skew, and the zero chiral trace identifies its regularized determinant with the real weight $\mathcal D_m$.
+
+Here is a direct way to keep that weight on the right of the derivative estimate. Bound $\|U\|_2$ by $J_0/\sigma^3$ and take $r=\sigma^3/(1+J_0)$. In a finite section write $A$ for the unperturbed matrix and $W=(1+A)^{-1}\Delta$ with $\|\Delta\|_2\le r$. Skewness gives $\|W\|_2\le r$. The [cross trace](../UV/HeatLinkContactTrace.lean) has real part at least $-1$ because $r\|A\|_2\le1$. The regularized determinant product formula then bounds the modulus on the [whole complex ball](../UV/HeatLinkContactSections.lean) by $\exp(2)$ times its value in modulus at the center. This relative estimate is uniform in the section.
+
+A first marked source has Hilbert–Schmidt cost of order $\sigma^{-2}$ times its direction factor. Dividing by the ball radius costs a further $\sigma^{-3}$. [Complex derivative bounds](../UV/HeatLinkContactCompose.lean) and the [ordered product rule](../UV/HeatLinkContactProduct.lean) give the power $\sigma^{-5n}$. At fixed width, a bound one order higher gives [uniform quadratic remainders](../UV/HeatLinkContactTaylor.lean) for each preceding derivative. The [limit argument](../UV/HeatLinkContactLimits.lean) identifies the derivatives of the infinite determinant. This proves the [relative mixed estimate](../UV/HeatLinkContactEstimate.lean)
+
+$$
+|\partial_J\mathcal D_m(b)|\le C_{n,V,m}\,L_J\,\mathcal D_m(b)\,\sigma^{-5n}.
+$$
+
+The argument accommodates arbitrary real charges and smooth periodic backgrounds. No claim of a bound uniform in the derivative order or convergence of a perturbation series is needed.
+
 ### Wilson phases at nonzero winding
 
 In the [polygon estimate](../paper/current/UV.tex#L8362-L8381), the steps $z_i$ add to a lattice period $w$, which need not vanish on the cover. Write $\ell=\sum_i\|z_i\|$ and let $J_b(x)$ be the sum of the oriented line integrals at base point $x$. Subtracting $b(x)$ [splits the current](../UV/HeatLinkPolygonCurrent.lean) into a residual and $w\cdot b(x)$. [Parseval on the physical cell](../UV/HeatLinkPolygonParseval.lean) gives the translation estimate with constant one. Each translated point of the polygon lies at distance at most $\ell$ from its start. The residual therefore costs at most $\ell^2\|\nabla b\|_2$.
