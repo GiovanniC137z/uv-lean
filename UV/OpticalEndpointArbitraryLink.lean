@@ -31,11 +31,11 @@ variable {I:Type} [Countable I] [DecidableEq I] (b:HilbertBasis I ℂ (Lp ℂ 2 
 open UV.ExpandedFredholm
 
 
-def slabTerms := Terms.fold b (M.fullOp K μ false) (M.fullOp K μ true)
+def slabTerms := Terms.fold b (M.fullOp K.toEntry μ false) (M.fullOp K.toEntry μ true)
     (operator_square_columns _ _ b) (operator_square_columns _ _ b)
 
 omit [Countable I] in
-theorem slab_operator : (M.slabTerms K μ b).op=M.fullOp K μ false*M.fullOp K μ true :=
+theorem slab_operator : (M.slabTerms K μ b).op=M.fullOp K.toEntry μ false*M.fullOp K.toEntry μ true :=
   Terms.fold_op _ _ _ _ _
 
 omit [Countable I] in
@@ -49,8 +49,8 @@ theorem slab_live : (M.slabTerms K μ b).live := by
 
 omit [Countable I] in
 theorem slab_open :
-    let solve:=(M.slabTerms K μ b).solve (M.fullOp K μ false) (M.fullOp K μ true)
-    let slots:=Terms.slots (M.fullOp K μ false) (M.fullOp K μ true)
+    let solve:=(M.slabTerms K μ b).solve (M.fullOp K.toEntry μ false) (M.fullOp K.toEntry μ true)
+    let slots:=Terms.slots (M.fullOp K.toEntry μ false) (M.fullOp K.toEntry μ true)
     Function.LeftInverse solve slots ∧ Function.RightInverse solve slots :=
   Terms.dressed_slots _ _ _ (M.slab_operator K μ b) (M.slab_live K μ b)
 

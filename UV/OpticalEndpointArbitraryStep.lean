@@ -23,7 +23,7 @@ attribute [local instance] RadialCut.lawProb radial_stationary
 
 
 open SlabKernel AllStrength
-variable {X:Type} [MeasurableSpace X] (K:Background X) (μ:Measure X) [IsFiniteMeasure μ]
+variable {X:Type} [MeasurableSpace X] (K:Entry X) (μ:Measure X) [IsFiniteMeasure μ]
 
 def fullEdge (i:Bool) : Bounded (ℝ × X) where
   val u v := M.directSlot i u.1 v.1*K.hop v.1 u.2 v.2

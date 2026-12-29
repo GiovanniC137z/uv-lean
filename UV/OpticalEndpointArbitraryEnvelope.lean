@@ -34,9 +34,9 @@ theorem complete_envelope :
   refine ⟨C,mul_nonneg (mul_nonneg measureReal_nonneg measureReal_nonneg) d,
     fun p hp A e=>?_⟩
   let K:=M.movingBackground p A e
-  have c (i:Bool) : squareCost (M.spaceTime M.meshLaw) (M.fullEdge K i)≤C*M.B p :=
+  have c (i:Bool) : squareCost (M.spaceTime M.meshLaw) (M.fullEdge K.toEntry i)≤C*M.B p :=
     M.edge_square K M.meshLaw p (h p hp A e) i
-  have a:=minor_budget (M.spaceTime M.meshLaw) b (M.fullEdge K true) (M.fullEdge K false)
+  have a:=minor_budget (M.spaceTime M.meshLaw) b (M.fullEdge K.toEntry true) (M.fullEdge K.toEntry false)
   rw [←Complex.norm_real,movingDet,←M.slab_real]
   exact a.trans (exp_le_exp.mpr (by linarith [c false,c true]))
 

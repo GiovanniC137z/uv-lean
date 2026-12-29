@@ -24,29 +24,29 @@ open SlabKernel AllStrength
 variable {X:Type} [MeasurableSpace X] (K:Background X) (μ:Measure X) [IsFiniteMeasure μ]
 
 theorem no_full_mode (r:ℝ) (hr:0≤r) (v:Lp ℂ 2 (M.spaceTime μ))
-    (h:v=(r:ℂ) • M.fullOp K μ false (M.fullOp K μ true v)) : v=0 := by
+    (h:v=(r:ℂ) • M.fullOp K.toEntry μ false (M.fullOp K.toEntry μ true v)) : v=0 := by
   let ρ:=M.spaceTime μ
-  let g:=output ρ (M.fullEdge K true) v
-  let f:=M.slotSample K μ false g
-  have a:g.vec ρ=M.fullOp K μ true v:=output_vec ..
-  have b:f.vec ρ=M.fullOp K μ false (g.vec ρ):=M.slot_vec ..
+  let g:=output ρ (M.fullEdge K.toEntry true) v
+  let f:=M.slotSample K.toEntry μ false g
+  have a:g.vec ρ=M.fullOp K.toEntry μ true v:=output_vec ..
+  have b:f.vec ρ=M.fullOp K.toEntry μ false (g.vec ρ):=M.slot_vec ..
   have e:v=(r:ℂ) • f.vec ρ:=by rw [b,a];exact h
-  have back:g.vec ρ=(r:ℂ) • M.fullOp K μ true (f.vec ρ):=by
+  have back:g.vec ρ=(r:ℂ) • M.fullOp K.toEntry μ true (f.vec ρ):=by
     rw [a,←map_smul]
     exact congrArg _ e
-  have I:M.m*‖f.vec ρ‖^2≤⟪(K.applySpace μ g).vec ρ,f.vec ρ⟫.re := by
-    rw [b];exact M.joint_forward K μ g
-  have J:⟪(K.applySpace μ g).vec ρ,f.vec ρ⟫.re≤0 := by
-    rw [M.space_symmetry K μ g f,←inner_conj_symm,Complex.conj_re,back,
+  have I:M.m*‖f.vec ρ‖^2≤⟪(K.toEntry.applySpace μ g).vec ρ,f.vec ρ⟫.re := by
+    rw [b];exact M.joint_forward K.toEntry μ g
+  have J:⟪(K.toEntry.applySpace μ g).vec ρ,f.vec ρ⟫.re≤0 := by
+    rw [M.space_symmetry μ g f K,←inner_conj_symm,Complex.conj_re,back,
       inner_smul_right,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
-    exact mul_nonpos_of_nonneg_of_nonpos hr (M.joint_backward K μ f)
+    exact mul_nonpos_of_nonneg_of_nonpos hr (M.joint_backward K.toEntry μ f)
   have z:‖f.vec ρ‖^2≤0:=le_of_not_gt fun hz=>
     (not_lt_of_ge (I.trans J)) (mul_pos M.hm hz)
   have u:f.vec ρ=0:=norm_eq_zero.mp (by nlinarith [norm_nonneg (f.vec ρ)])
   rw [e,u,smul_zero]
 
 theorem full_injective (r:ℝ) (hr:0≤r) :
-    Function.Injective (fun v=>v-(r:ℂ) • M.fullOp K μ false (M.fullOp K μ true v)) := by
+    Function.Injective (fun v=>v-(r:ℂ) • M.fullOp K.toEntry μ false (M.fullOp K.toEntry μ true v)) := by
   intro x y h
   apply sub_eq_zero.mp
   apply M.no_full_mode K μ r hr

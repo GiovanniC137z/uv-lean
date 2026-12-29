@@ -21,7 +21,7 @@ attribute [local instance] RadialCut.lawProb radial_stationary
 
 
 open SlabKernel AllStrength
-variable {X:Type} [MeasurableSpace X] (K:Background X) (μ:Measure X) [IsFiniteMeasure μ]
+variable {X:Type} [MeasurableSpace X] (K:Entry X) (μ:Measure X) [IsFiniteMeasure μ]
 
 variable (f g:AllStrength.Sample (ℝ × X))
 
@@ -35,14 +35,19 @@ theorem space_action (t:ℝ) :
   filter_upwards [(f.atX t).rep μ] with y hy
   rw [hy];rfl
 
-theorem space_symmetry :
+theorem space_duality :
     ⟪(K.applySpace μ f).vec (M.spaceTime μ),g.vec (M.spaceTime μ)⟫=
-    ⟪f.vec (M.spaceTime μ),(K.applySpace μ g).vec (M.spaceTime μ)⟫ := by
+    ⟪f.vec (M.spaceTime μ),(K.dagger.applySpace μ g).vec (M.spaceTime μ)⟫ := by
   rw [AllStrength.Sample.inner_space,AllStrength.Sample.inner_space]
   apply integral_congr_ae
   refine ae_of_all _ fun t=>?_
   dsimp only
-  rw [space_action,space_action,K.spatial_pair]
+  rw [space_action,space_action,K.space_pair]
+
+theorem space_symmetry (L:Background X) :
+    ⟪(L.applySpace μ f).vec (M.spaceTime μ),g.vec (M.spaceTime μ)⟫=
+    ⟪f.vec (M.spaceTime μ),(L.applySpace μ g).vec (M.spaceTime μ)⟫ := by
+  rw [M.space_duality,L.self]
 
 theorem joint_forward :
     M.m*‖M.fullOp K μ false (f.vec (M.spaceTime μ))‖^2 ≤

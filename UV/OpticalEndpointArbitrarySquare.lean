@@ -26,9 +26,9 @@ variable {X:Type} [MeasurableSpace X] (K:Background X) (μ:Measure X) [IsFiniteM
 
 theorem edge_square {D:ℝ} (p:M.Path) (h:∀ t∈Ioc 0 M.T,∀ y:X,
     (∫ x,‖K.hop t y x‖^2 ∂μ)≤D*M.demand p t) (i:Bool) :
-    squareCost (M.spaceTime μ) (M.fullEdge K i) ≤
+    squareCost (M.spaceTime μ) (M.fullEdge K.toEntry i) ≤
       (M.slab.real univ*μ.real univ*D)*M.B p := by
-  let F:=M.fullEdge K i
+  let F:=M.fullEdge K.toEntry i
   let ρ:=M.spaceTime μ
   have q:Integrable (fun z:(ℝ × X) × (ℝ × X)=>‖F.val z.1 z.2‖^2) (ρ.prod ρ):=by
     apply Integrable.of_bound (F.measurable.norm.pow_const 2).aestronglyMeasurable (F.bound^2)
