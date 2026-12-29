@@ -2066,7 +2066,6 @@
   },
   "eq:dualrev-uvheat-real-cond": {
     "status": "verified",
-    "scope": "For σ²=r^α and B=V/(32π²m²), the paired straight-Wilson finite-section vacuum is integrable, at least one after averaging, and continuous in real charge in both displayed regimes. Lean instantiates the zero-mean transverse Gaussian readout on the standard period-2π four-torus and admits jointly measurable continuous periodic readouts on arbitrary full cells. Equality at B=2|j|/p has weighted majorant C r^d. This sufficient-regime result concerns the vacuum. Open probes and charge differentiability require further arguments.",
     "lean": [
       "UV.HeatLinkMarks.wilson_lift_hs_upper",
       "UV.HeatLinkDeterminant.cap_matches_width",
@@ -2074,8 +2073,25 @@
       "UV.HeatLinkMarks.actual_hopping_budget",
       "UV.HeatLinkMarks.joint_background_vacuum",
       "UV.HeatLinkMarks.vacuum_charge_law",
-      "UV.HeatLinkMaxwell.maxwell_vacuum"
-    ]
+      "UV.HeatLinkMaxwell.maxwell_vacuum",
+      "UV.CriticalWilson.Chords.det_one",
+      "UV.CriticalWilson.Chords.raw_meas",
+      "UV.CriticalWilson.Chords.Ground.mass",
+      "UV.CriticalWilson.Chords.coefficient",
+      "UV.CriticalWilson.Chords.at_threshold",
+      "UV.CriticalWilson.Chords.strict",
+      "UV.CriticalWilson.Chords.zeroth",
+      "UV.CriticalWilson.Chords.strict_orders",
+      "UV.CriticalWilson.Chords.twice",
+      "UV.CriticalWilson.Chords.all_orders",
+      "UV.CriticalWilson.Chords.partition",
+      "UV.CriticalWilson.Chords.nonzero",
+      "UV.CriticalWilson.Chords.normalized_twice",
+      "UV.CriticalWilson.Chords.normalized_smooth",
+      "UV.CriticalWilson.Chords.matched_critical_charge",
+      "UV.CriticalWilson.Chords.real_charge"
+    ],
+    "scope": "The positive radial ODE mode and the actual Maxwell product on the locked period cell give a continuous integrated real vacuum of mass at least one under either displayed condition, including equality. The same comparison controls the joint integral of finite L² open minors and the mixed physical probes."
   },
   "eq:physical-moving-radial-cost-uv": {
     "status": "verified",

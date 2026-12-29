@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 187 proved named results, 6 partial results, 4 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 191 proved named results, 3 partial results, 3 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -772,11 +772,61 @@ The [relative Wilson chord proposition](../paper/current/UV.tex#L9758) has two c
 
 **Using the general statements in Lean.** For a position basis `b`, use `D := UV.RelativeSoft.ChordFrame.ofBasis b`. The Fourier proofs take `D` where the earlier versions took a proof `hd : 0 < d`. The original spacing is recovered by passing `UV.RelativeSoft.cube hd`. The [periodicity equivalence](../UV/ChordFlatLattice.lean) identifies `D.reciprocal` as the momentum basis for the graph patterns. The [cubic Maxwell theorem](../UV/ChordFinishMaxwell.lean) remains available with its earlier arguments.
 
-#### Weak charge at the matched endpoint
+### Relativistic flights at finite joint order
+
+[Moving-depth bounds](../paper/current/UV.tex#L23206) use the finite slab, the spatial torus, the calibrated depth law and the harmonic photon held at zero. Let $E(p)=\sqrt{m^2+|p|^2}$ with $m>0$. This is the Euclidean transfer rate in oriented carrier time. A reciprocal vector $p$ tests the lifted position on the cover. The jump $z$ ranges over the cover even though the waves are periodic.
+
+**Construction.** In the [heat mixture](../UV/RelativisticFlightJump.lean) put $v=h^{-1/2}$ and $z=v^{-1}Z$, with $Z$ a centered three-dimensional Gaussian of covariance $2I$. The intensity in $v$ is $e^{-(m/v)^2}dv/\sqrt{\pi}$. The [kinetic identity](../UV/RelativisticFlightKinetic.lean) and [characteristic function](../UV/RelativisticFlightLaw.lean) give
+
+$$
+\tfrac12\int |1-e^{ip\cdot z}|^2j_m(z)\,dz=E(p)-m,\qquad
+e^{-mt}\,\mathbb E e^{ip\cdot X_t}=e^{-tE(p)}.
+$$
+
+Independent Poisson samples on successive ranges of $v$ define the [position and the position before a jump](../UV/RelativisticFlightHistory.lean). The two vertical legs of the Wilson line and its straight chord at $a+|z|$ [telescope](../UV/RelativisticFlightFinish.lean) on a pure gauge to the endpoint difference at $a$. The temporal readout stays at $a$.
+
+**Why the small jumps work.** For a transverse component, reflect one Gaussian displacement in the plane orthogonal to the polarization. Its own contribution changes sign and the other phases retain their longitudinal projections. This gives [second moments](../UV/RelativisticFlightSign.lean) and [higher moments](../UV/RelativisticFlightCurrent.lean) by sign averaging. The [mean-square limit](../UV/RelativisticFlightExhaustion.lean) includes the change in the positions of subsequent jumps. The [full covariance norm](../UV/RelativisticFlightFeatureMoments.lean) also satisfies $\int\|F\|^{2n}j_m\le C_n(1+a^{-1})$ for every $n\ge1$. Absolute convergence concerns the completed current. Summing absolute values of the individual small jumps would lose the compensation.
+
+**Two different frequency estimates.** For any finite $h\ge2$, the [magnetic mark](../UV/RelativisticFlightSharp.lean) costs a polynomial in the radial additive bound times $e^{-a_{\min}|p|/2}/(1+|p|)$. For the [temporal mark](../UV/RelativisticFlightMaximal.lean), discrete integration by parts and the conditional increments give $C_{h,T}(1+|p|)M_p(\nu)$, where $M_p$ is the maximal deterministic interval primitive. No derivative of the depth path appears. The [Coulomb sum](../UV/RelativisticFlightCoulombSum.lean) with both factors of $1+|p|$ costs at most $C_V\int_0^T(1+a_t^{-3})\,dt$. In the calibrated model $a_t^{-3}=r_t^{-1}$.
+
+**Scope of the absolute integral.** [The ordered graph construction](../UV/RelativisticFlightGraph.lean) starts a nonempty closed word at a heat vertex and retains its translated spatial sum. The diagonal reference vacuum contributes one. A tested open word starts with a pair of square-summable probes. Any number of marks can share a flight, including repeated occurrences of a jump. [Pairing the ends](../UV/RelativisticFlightJoint.lean) integrates independent photon modes against the common history. [The preparation estimate](../UV/RelativisticFlightPrepared.lean) bounds the absolute integral by a constant times the squared normal preparation norm. Finite signs, products and vacuum subtractions preserve this conclusion. This result at finite joint order requires neither absolute convergence of the infinite hopping series nor an estimate in Fourier variables for the charged times.
+
+### Real charge at fluctuating depth
 
 The [angular bound](../UV/ChordAngular.lean) controls the entire three-sphere by $64\pi^4/(1+s\lVert k\rVert)$. The proof rotates one coordinate to the direction of the momentum and integrates a product of four Cauchy kernels. It includes zero momentum and zero radius.
 
-For the [matched weak-charge expansion](../paper/current/UV.tex#L9503), the [choice of split](../UV/ChordChargeWindow.lean) is possible precisely for $N<4(d+1)/(6-7\alpha)$ below $6/7$, with $d=1+3\alpha$. Every finite order is possible at $6/7$. Lean [derives the integrated coefficients and two remainder powers](../UV/ChordChargeExpansion.lean) for complex densities under the unmarked size bound and the shrinking-interval derivative estimates. It also obtains the little-o conclusion. Establishing the required derivative estimates for the interacting source and identifying all its coefficients with bare graphs remain open. Feasibility of the second-derivative split above $6/11$ alone does not prove that source has a third derivative.
+Three results now use the [same source](../UV/CriticalWilsonModel.lean). On a fixed Euclidean period cell of volume $V$, write $\sigma^2=r^\alpha$, $p=d-1$, $A_j=2|j|/p$ and $B_V=V/(32\pi^2m^2)$. The mass $m$ and exponent $\alpha$ are positive. The [radial data](../UV/CriticalWilsonRadial.lean) are the normalized positive angular ODE mode with $d>1$, $j\ne0$ and zero tip trace. The depth law is $|u(r)|^2\,dr$ on $(0,1]$. A single free transverse Maxwell field has the constant mode fixed. Its harmonic continuation at the same $r$ supplies every straight chord.
+
+| Regime | Conclusion for the integrated source and all finite mixed probe derivatives |
+| --- | --- |
+| $p>3\alpha$, or $p=3\alpha$ and $B_V<A_j$ | [Smooth in real electric charge](../UV/CriticalWilsonResults.lean) |
+| $p=3\alpha$ and $B_V=A_j$ | [Two continuous charge derivatives](../UV/CriticalWilsonRegular.lean) for every $\alpha>0$, and all orders if $\alpha>6/7$ |
+| Matched, $\alpha=6/7$ | [Expansion at zero](../UV/CriticalWilsonAtZero.lean) through every finite order |
+| Matched, $0<\alpha<6/7$ | The expansion holds for $N<4(d+1)/(6-7\alpha)$ |
+| Matched, $\alpha>6/11$ | A third ordinary derivative at zero, also for the [quotient](../UV/CriticalWilsonOrdinary.lean) |
+
+**What is differentiated.** [Before translation](../UV/CriticalWilsonShifted.lean), multiply the determinant by a finite minor of massive inverse entries tested on arbitrary $L^2$ spinors and the exponential of a linear Maxwell probe. The shift acts on the boundary field before readout. The probe sees the undamped field. [Smooth periodic test functions](../UV/CriticalWilsonSmoothTest.lean) have rapidly decaying standing-wave coefficients, and [zero divergence](../UV/CriticalWilsonSolenoidal.lean) gives transversality. The unit axes and the actual reciprocal vectors of the locked cell enter both calculations. For a mean-zero shift $h$, the [density](../UV/CriticalWilsonCameron.lean) in the real spectral convention is
+
+$$
+\exp\left(\sum_{k\ne0}|k|^2\langle h_k,A_k\rangle
+-\tfrac12\sum_{k\ne0}|k|^2\|h_k\|^2\right).
+$$
+
+[Changing variables](../UV/CriticalWilsonTranslation.lean) also subtracts $h$ in the linear probe. [Mixed derivatives](../UV/CriticalWilsonInterchange.lean) commute in either order with the indicated charge derivatives at arbitrary real amplitudes. The unshifted vacuum is [continuous and at least one](../UV/CriticalWilsonPartition.lean). Division takes place once, after both integrations.
+
+**Why the equality case works.** At $B_V=A_j$ the leading determinant bound cancels the exponential suppression of the ground density. The resulting $O(r^d)$ bound by itself says too little about derivatives. A [chiral estimate](../UV/CriticalWilsonBounded.lean) and the [inverse minor estimates](../UV/CriticalWilsonSource.lean) control the first two derivatives. The [integrated bounds](../UV/CriticalWilsonRadialPower.lean) hold with each exponent $z<\alpha-1$, so one may choose $z>-1$. Higher orders use a [Fourier tail estimate](../UV/CriticalWilsonRank.lean) obtained by translating the input endpoint. A [column determinant bound](../UV/CriticalWilsonColumns.lean) detects the trace lost to the logarithm. [Uniform estimates on a mesh](../UV/CriticalWilsonUniformNet.lean) and [compression](../UV/CriticalWilsonGradientRoom.lean) give arbitrarily large polynomial savings on $|e|\le K r^\lambda$ if $\lambda\ge0$ and $7\alpha-6+4\lambda>0$. In particular $\lambda=0$ is available above $6/7$. The proof of the named results needs these polynomial estimates. It leaves the sharper exponential estimate in display 221 separate.
+
+**At the origin.** For $\lambda>0$ satisfying the strict inequality, [split the integral](../UV/CriticalWilsonOrigin.lean) at $r=|e|^{1/\lambda}$. With $F$ the unnormalized averaged radial density, the result for either sign of $e$ is
+
+$$
+\int_0^1 F(r,e)\,dr=\sum_{k=0}^N c_k e^k+
+O\left(|e|^{N+1}+|e|^{(d+1)/\lambda}\right),
+\qquad c_k=\frac{1}{k!}\int_0^1\partial_e^kF(r,0)\,dr.
+$$
+
+The [choice of split](../UV/CriticalWilsonThird.lean) gives the strict order range in the table. Applying the argument to the second derivative itself gives the third derivative when $\alpha>6/11$. The two thresholds are sufficient. The argument gives no failure theorem below them and asserts no convergence of the infinite series.
+
+**Which coefficients.** [Finite spin sections](../UV/CriticalWilsonGraphPacket.lean) retain the signed paths, contacts and open endpoints. The [Wick contractions](../UV/CriticalWilsonGraphSeries.lean) first exhaust the transverse modes, then the charged modes and then integrate the common radial density. [Absolute convergence](../UV/CriticalWilsonGraphAbsolute.lean) controls each original labelled pattern with the free determinant included exactly once. For fixed external Fourier legs, [the coefficient identity](../UV/CriticalWilsonAtZero.lean) holds with the Taylor factorial. For smooth tests the [external Fourier limit](../UV/CriticalWilsonSmeared.lean) gives the coefficients. At nonzero amplitudes the [probe exponential](../UV/CriticalWilsonOriginal.lean) is expanded separately at each electric order. [Triangular division](../UV/CriticalWilsonQuotient.lean) gives the normalized coefficients.
 
 #### Optical logarithm
 
@@ -1157,7 +1207,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 555 verified displays, 188 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 562 verified displays, 181 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

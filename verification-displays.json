@@ -1334,14 +1334,28 @@
       "scope": "The two chiral blocks share the full spin cost. The real-background determinant bound uses the diagonal coefficient and the exponentially small overlap of distinct lifts for widths at most one."
     },
     "unnumbered-207": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.HeatLinkMaxwell.gaussian_translation",
         "UV.HeatLinkMaxwell.smooth_shift_law",
         "UV.HeatLinkMaxwell.shift_mode_covariance",
-        "UV.HeatLinkMaxwell.readout_shift"
+        "UV.HeatLinkMaxwell.readout_shift",
+        "UV.CriticalWilson.Modes.Test.standing",
+        "UV.CriticalWilson.Modes.Test.rapid",
+        "UV.CriticalWilson.Modes.finite_rapid",
+        "UV.CriticalWilson.Modes.Test.divergence_free",
+        "UV.CriticalWilson.Modes.Transverse.lift_boundary",
+        "UV.CriticalWilson.Modes.Rapid.energy_sum",
+        "UV.CriticalWilson.Modes.Rapid.compensation",
+        "UV.CriticalWilson.Modes.Input.external_leg",
+        "UV.CriticalWilson.Modes.Input.inverse_covariance",
+        "UV.CriticalWilson.Modes.Input.before_readout",
+        "UV.CriticalWilson.Modes.Input.cameron",
+        "UV.CriticalWilson.Tame.cutoff",
+        "UV.CriticalWilson.Tame.translate",
+        "UV.CriticalWilson.Family.shift_joint"
       ],
-      "scope": "The Gaussian translation formula and harmonic shift are proved in independent real Fourier coordinates for Schwartz probe data. Identification of the exponent with the displayed continuum energy pairing for every smooth transverse shift remains separate."
+      "scope": "For every smooth real divergence-free shift with the constant mode omitted, the Maxwell spectral convention gives the exact density exp(∑ |k|²⟨hₖ,Aₖ⟩ − ∑ |k|²‖hₖ‖²/2). Both sums converge on the common regular set. The proof derives rapid decay from the smooth period-cell test, retains the probe counter-shift and identifies the original translated harmonic field mode by mode."
     },
     "unnumbered-208": {
       "status": "partial",
@@ -1386,9 +1400,14 @@
     "unnumbered-216": {
       "status": "partial",
       "lean": [
-        "UV.HeatLinkDeterminant.gradient_tail"
+        "UV.HeatLinkDeterminant.gradient_tail",
+        "UV.CriticalWilson.gradient_shift",
+        "UV.CriticalWilson.finite_sobolev",
+        "UV.CriticalWilson.tail",
+        "UV.CriticalWilson.sampled_gradient",
+        "UV.CriticalWilson.sampled_net"
       ],
-      "scope": "For the actual diagonal of the positive Gram operator in an input Fourier basis, the mass-scaled high-frequency trace has the displayed bound given the squared Fourier gradient budget. The physical Parseval identification and the random gradient estimate are separate."
+      "scope": "An input translation estimate on the physical Wilson kernel gives the actual weighted Fourier-square bound and the high-mode trace estimate at every positive threshold. A random envelope with a small power loss and every fixed moment suffices for the named theorem. The exact common √h moment budget of display 215 remains separate."
     },
     "unnumbered-217": {
       "status": "verified",
@@ -1420,14 +1439,40 @@
       "scope": "The fourth power bound holds with constant eight for every positive radius at most one and α at most two, which includes the specified endpoint interval."
     },
     "unnumbered-222": {
-      "status": "partial",
-      "scope": "For a complex density satisfying the size and derivative estimates on the shrinking charge interval, the radial split gives exactly the displayed integral coefficients and remainder, including negative charges. The exponential estimate for the particular determinant density in unnumbered-221 still needs proof.",
+      "status": "verified",
       "lean": [
         "UV.HeatLinkDeterminant.charge_exponential_power",
         "UV.HeatLinkDeterminant.integrated_charge_split",
         "UV.HeatLinkDeterminant.charge_remainder_small",
-        "UV.HeatLinkDeterminant.weak_charge_expansion"
-      ]
+        "UV.HeatLinkDeterminant.weak_charge_expansion",
+        "UV.CriticalWilson.Chords.origin_absolute",
+        "UV.CriticalWilson.Chords.split_order",
+        "UV.CriticalWilson.Chords.origin_quantitative",
+        "UV.CriticalWilson.split_mean",
+        "UV.CriticalWilson.Chords.choose_split",
+        "UV.CriticalWilson.Chords.expansion",
+        "UV.CriticalWilson.Chords.third",
+        "UV.CriticalWilson.Chords.normalized_expansion",
+        "UV.CriticalWilson.Chords.ordinary",
+        "UV.CriticalWilson.Chords.quotient_three",
+        "UV.CriticalWilson.Chords.ordinary_normalized",
+        "UV.CriticalWilson.Chords.charge_jet",
+        "UV.CriticalWilson.Chords.weak_charge_origin",
+        "UV.CriticalWilson.field_sum",
+        "UV.CriticalWilson.field_normal",
+        "UV.CriticalWilson.osc_variance",
+        "UV.CriticalWilson.chord_normal",
+        "UV.CriticalWilson.sampled_gradient",
+        "UV.CriticalWilson.sampled_net",
+        "UV.CriticalWilson.Chords.readouts",
+        "UV.CriticalWilson.Chords.feasible",
+        "UV.CriticalWilson.Chords.window_price",
+        "UV.CriticalWilson.Chords.low_paid",
+        "UV.CriticalWilson.Chords.window_paid",
+        "UV.CriticalWilson.Chords.critical_two",
+        "UV.CriticalWilson.Chords.window_orders"
+      ],
+      "scope": "For the actual integrated charged determinant and open tests, including arbitrary mixed probe variations, proves the displayed factorial coefficients and the two remainder powers for either sign of charge. The estimate uses arbitrary polynomial savings on the shrinking charge interval, which suffice independently of the sharper exponential bound in display 221."
     },
     "unnumbered-223": {
       "status": "partial",
@@ -3348,25 +3393,96 @@
       "scope": "With optical depth a+|z|, the square root of the complete transverse variance is bounded by C times |z|+|z|/(a+|z|) for all positive a."
     },
     "unnumbered-495": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.ClosedReturn.flight_variance"
+        "UV.ClosedReturn.flight_variance",
+        "UV.Flight.heat_invariant",
+        "UV.Flight.wave_mass",
+        "UV.Flight.campbell",
+        "UV.Flight.tensor_complex",
+        "UV.Flight.travel_ae",
+        "UV.Flight.left_ae",
+        "UV.Flight.travel_parallel",
+        "UV.Flight.characteristic",
+        "UV.Flight.free_transfer",
+        "UV.Flight.advance",
+        "UV.Flight.lapse_mass",
+        "UV.Flight.jump_integral",
+        "UV.Flight.displacement_energy",
+        "UV.Flight.kinetic_energy",
+        "UV.Flight.same_chord",
+        "UV.Flight.jump_powers",
+        "UV.Flight.fraction_mass",
+        "UV.Flight.feature_moments"
       ],
-      "scope": "The Fourier feature estimate is proved. The jump-intensity integral still needs a uniform radial density bound and moment integration."
+      "scope": "At every positive integer n the full transverse Fourier feature has integrated 2n-th power at most Cₙ(1+a⁻¹) against the stated spatial jump density. The change of variables includes the three-dimensional heat Jacobian. One bound integrates the displacement and a second integrates the ratio to the raised height."
     },
     "unnumbered-496": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.ClosedReturn.flight_variance"
+        "UV.ClosedReturn.flight_variance",
+        "UV.Flight.heat_invariant",
+        "UV.Flight.wave_mass",
+        "UV.Flight.campbell",
+        "UV.Flight.tensor_complex",
+        "UV.Flight.travel_ae",
+        "UV.Flight.left_ae",
+        "UV.Flight.travel_parallel",
+        "UV.Flight.characteristic",
+        "UV.Flight.free_transfer",
+        "UV.Flight.advance",
+        "UV.Flight.lapse_mass",
+        "UV.Flight.jump_integral",
+        "UV.Flight.displacement_energy",
+        "UV.Flight.kinetic_energy",
+        "UV.Flight.horizontal_odd",
+        "UV.Flight.signed_variance",
+        "UV.Flight.geometric_ae",
+        "UV.Flight.fee_cost",
+        "UV.Flight.shell_convergence",
+        "UV.Flight.all_moments",
+        "UV.Flight.pair_cost",
+        "UV.Flight.current_joint",
+        "UV.Flight.current_sum",
+        "UV.Flight.normalized_current",
+        "UV.Flight.current_exhaustion",
+        "UV.OpticalMoment.Model.span_pay",
+        "UV.OpticalMoment.Model.flightPrice_afford",
+        "UV.OpticalMoment.Model.flight_moment",
+        "UV.Flight.radial_moment",
+        "UV.Flight.jump_moment",
+        "UV.OpticalMoment.Model.minimum_pay",
+        "UV.OpticalMoment.Model.sharp_transverse"
       ],
-      "scope": "Pointwise control of the jump size is established. The Lʰ bound for the compensated flight with its specified frequency decay remains open."
+      "scope": "On every deterministic subinterval and for every finite moment index, the completed transverse current has the polynomial bound times exp(−r|p|/2)/(1+|p|) for any positive lower depth r. Reflection of individual jumps keeps the other longitudinal phases fixed. Finite exhaustions converge in mean square with the running positions truncated as well."
     },
     "unnumbered-497": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.ClosedReturn.flight_variance"
+        "UV.ClosedReturn.flight_variance",
+        "UV.Flight.heat_invariant",
+        "UV.Flight.wave_mass",
+        "UV.Flight.campbell",
+        "UV.Flight.tensor_complex",
+        "UV.Flight.travel_ae",
+        "UV.Flight.left_ae",
+        "UV.Flight.travel_parallel",
+        "UV.Flight.characteristic",
+        "UV.Flight.free_transfer",
+        "UV.Flight.advance",
+        "UV.Flight.lapse_mass",
+        "UV.Flight.jump_integral",
+        "UV.Flight.displacement_energy",
+        "UV.Flight.kinetic_energy",
+        "UV.OpticalMoment.Model.span_pay",
+        "UV.OpticalMoment.Model.flightPrice_afford",
+        "UV.OpticalMoment.Model.flight_moment",
+        "UV.Flight.radial_moment",
+        "UV.Flight.jump_moment",
+        "UV.OpticalMoment.Model.minimum_pay",
+        "UV.OpticalMoment.Model.sharp_transverse"
       ],
-      "scope": "Lean bounds a single measured jump. The full Lévy intensity estimate at every integer moment requires a separate evaluation."
+      "scope": "For every integer order at least two, integrates the normalized jump against the massive intensity. The two bounds retain the factor (1+|p|) exp(−ℓa|p|/2) and then replace it by 1+a⁻¹ using the nonzero reciprocal gap."
     },
     "unnumbered-498": {
       "status": "definition_or_hypothesis",
@@ -3374,18 +3490,46 @@
       "scope": "Defines the deterministic maximal Fourier primitive used in temporal flight estimates."
     },
     "unnumbered-499": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.MovingChargedDepth.directed_interval_parseval"
+        "UV.MovingChargedDepth.directed_interval_parseval",
+        "UV.Flight.heat_invariant",
+        "UV.Flight.wave_mass",
+        "UV.Flight.campbell",
+        "UV.Flight.tensor_complex",
+        "UV.Flight.travel_ae",
+        "UV.Flight.left_ae",
+        "UV.Flight.travel_parallel",
+        "UV.Flight.characteristic",
+        "UV.Flight.free_transfer",
+        "UV.Flight.advance",
+        "UV.Flight.lapse_mass",
+        "UV.Flight.jump_integral",
+        "UV.Flight.displacement_energy",
+        "UV.Flight.kinetic_energy",
+        "UV.Flight.Past.expected",
+        "UV.Flight.propagation",
+        "UV.Flight.summation_step",
+        "UV.Flight.temporal_limit",
+        "UV.Flight.temporal_even",
+        "UV.OpticalMoment.Model.sharp_temporal"
       ],
-      "scope": "Deterministic interval Fourier integration is available. The Lʰ bound for a moving flight phase against its maximal primitive is separate."
+      "scope": "For every finite h on every deterministic flight interval the random occupation phase costs at most C(h,T)(1+|p|) times the supremum of the deterministic interval primitive. The argument uses conditional increments, discrete summation by parts and convergence of the sampled phases."
     },
     "unnumbered-500": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.MovingChargedDepth.coulomb_interval_pair"
+        "UV.MovingChargedDepth.coulomb_interval_pair",
+        "UV.OpticalMoment.Model.flight_signal",
+        "UV.OpticalMoment.Model.paid_rows",
+        "UV.OpticalMoment.Model.width_cube",
+        "UV.OpticalMoment.Model.moving_estimate",
+        "UV.OpticalMoment.Model.flightRoof_afford",
+        "UV.OpticalMoment.Model.flightRoof_covers",
+        "UV.OpticalMoment.Model.inverseCube_bound",
+        "UV.OpticalMoment.Model.flight_coulomb"
       ],
-      "scope": "The equal-time temporal product has the exact Parseval bound. The spatial sum with the two extra powers from the moving position estimate is separate."
+      "scope": "The nonzero spatial Coulomb sum with both linear frequency losses is bounded by a box constant times the time integral of 1+a⁻³. The cube cost is controlled by the radial estimate. A separate maximal envelope controls the contracted time frequencies."
     },
     "unnumbered-501": {
       "status": "verified",
