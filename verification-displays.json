@@ -2436,15 +2436,28 @@
       "scope": "The centered moment generating function of a real vector test at source s is bounded by exp(s² V/2). For δ = C(a,m)e² < 1 in the weak regime, V is the sum over all nonzero torus momenta of the squared modulus of the unsmoothed Fourier test divided by ‖p‖², by (2πR)⁴ and by 1−δ. Lean proves summability and a uniform bound by a continuous Schwartz seminorm squared, with separate cosine and sine slots. The seminorm bound passes to every limit law."
     },
     "unnumbered-371": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.RevisionSpectrum.gaussian_weighted_response",
-        "UV.Pushforward.source_score_hessian"
+        "UV.Pushforward.source_score_hessian",
+        "UV.HeatBulk.Score.finite_identities",
+        "UV.HeatBulk.Score.full_identities",
+        "UV.HeatBulk.Score.exact_split",
+        "UV.HeatBulk.Score.inverse_direction",
+        "UV.HeatBulk.Score.physical_covariance",
+        "UV.HeatBulk.Score.mixed_covariance",
+        "UV.HeatBulk.Score.variance_bounds",
+        "UV.HeatBulk.Score.average_form",
+        "UV.HeatBulk.Score.operator_identity",
+        "UV.HeatBulk.Score.panel_add",
+        "UV.HeatBulk.Score.panel_smul",
+        "UV.HeatBulk.Score.add_ae",
+        "UV.HeatBulk.Score.smul_ae"
       ],
-      "scope": "Lean gives the scalar weighted Gaussian identity and the general decomposition of a logarithmic Hessian into the mean second variation and connected score product under domination. The full torus operator statement requires applying both identities to the same Maxwell source."
+      "scope": "For the same normalized unprojected Maxwell law and all real charges Lean proves the identity on pairs of unit-variance directions, with the polarized field Hessian inside the integral and the product of the two centered ordinary log scores. For a physical transverse probe the inverse Maxwell multiplier appears before harmonic sampling. When δ < 1 the two corrections also have explicit bounded operators on the full real Hilbert space."
     },
     "unnumbered-373": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.HeatMaxwell.heat_native_determinant_hessian",
         "UV.HeatMaxwell.heat_native_response_trace",
@@ -2460,9 +2473,24 @@
         "UV.HeatBulk.Volume.clocks",
         "UV.HeatBulk.Volume.mark",
         "UV.HeatBulk.Volume.finite_fourth",
-        "UV.HeatBulk.Volume.uniform_four"
+        "UV.HeatBulk.Volume.uniform_four",
+        "UV.HeatBulk.Variation.link",
+        "UV.HeatBulk.Variation.delta_eq",
+        "UV.HeatBulk.Variation.at_zero",
+        "UV.HeatBulk.Variation.stencil_limit",
+        "UV.HeatBulk.Variation.weighted_limit",
+        "UV.HeatBulk.Variation.vacuum_limit",
+        "UV.HeatBulk.Variation.mean_limit",
+        "UV.HeatBulk.Variation.mean_diff",
+        "UV.HeatBulk.Variation.integrable_hessian",
+        "UV.HeatBulk.Variation.derivative_limit",
+        "UV.HeatBulk.Variation.expected_hessian",
+        "UV.HeatBulk.Score.expectation",
+        "UV.HeatBulk.Score.average_form",
+        "UV.HeatBulk.Score.average_sq",
+        "UV.HeatBulk.Score.average_remainder"
       ],
-      "scope": "For every finite Fourier projection the expected central difference differs from the zero-field central difference by at most a volume-independent constant times e⁴ times the squared free direction norm and squared step. Lean proves the limit of the deterministic difference and the full covariance expansion. This route does not yet identify the expected classical second derivative at a random background with the differentiated integral in the display."
+      "scope": "For δ ≤ 1/8 the true second directional derivative at a random background is integrable. Lean passes the central difference to expectation and compares it with the zero-background derivative at unit charge, times e². The error is at most a volume-independent L(a,m)e⁴ times the free Maxwell cost on all real directions, including unprojected ones."
     },
     "unnumbered-374": {
       "status": "verified",
@@ -7720,6 +7748,127 @@
         "UV.HeatBulk.Volume.Model.soft_limit"
       ],
       "scope": "At every fixed a,m > 0 there are common positive r,c,ε such that for real |e| < ε every subsequential limit of the exact transverse heat-link laws admits an even measurable spectral matrix. On one conull set and for every real transverse v it obeys vᵀG(p)v ≤ (1−ce²)‖v‖²/‖p‖² at 0 < ‖p‖ < r. The deficit is strict on nonzero transverse vectors for e ≠ 0. The proof needs convergence at fixed nonzero momentum and does not assert a uniform-in-momentum error at the origin."
+    },
+    "unnumbered-179": {
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Variation.term_error",
+        "UV.HeatBulk.Variation.jet_budget",
+        "UV.HeatBulk.Variation.jet_error",
+        "UV.HeatBulk.Variation.mark_derivative",
+        "UV.HeatBulk.Variation.original",
+        "UV.HeatBulk.Variation.smooth_weight",
+        "UV.HeatBulk.Variation.smooth",
+        "UV.HeatBulk.Variation.ratio",
+        "UV.HeatBulk.Variation.hessian_bound",
+        "UV.HeatBulk.Variation.difference_limit",
+        "UV.HeatBulk.Variation.raw_regular",
+        "UV.HeatBulk.Variation.cost_sum",
+        "UV.HeatBulk.Variation.contraction",
+        "UV.HeatBulk.Variation.cut_limit",
+        "UV.HeatBulk.Variation.panels",
+        "UV.HeatBulk.Variation.all_modes",
+        "UV.HeatBulk.Variation.maxwell_hessian",
+        "UV.HeatBulk.Score.actual_cost",
+        "UV.HeatBulk.Score.filtered_cost",
+        "UV.HeatBulk.Score.coordinate_mode",
+        "UV.HeatBulk.Score.physical_direction",
+        "UV.HeatBulk.Score.direction_cost",
+        "UV.HeatBulk.Score.active",
+        "UV.HeatBulk.Score.classical"
+      ],
+      "scope": "For every real background and every transverse finite-Maxwell-norm direction, the ordinary real logarithm of the heat-link determinant is smooth on the variation line. The magnitude of its second derivative is bounded by C(a,m)e² times the free form, uniformly in R ≥ 1. The proof applies for all positive mass, including the large-mass case in the display."
+    },
+    "unnumbered-180": {
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Score.uniform_jet",
+        "UV.HeatBulk.Score.all_derivatives",
+        "UV.HeatBulk.Score.speed_formula",
+        "UV.HeatBulk.Score.hessian_formula",
+        "UV.HeatBulk.Score.speed_bound",
+        "UV.HeatBulk.Score.jets",
+        "UV.HeatBulk.Score.speeds",
+        "UV.HeatBulk.Score.hessians",
+        "UV.HeatBulk.Score.Regular.test_step",
+        "UV.HeatBulk.Score.Regular.mass_step",
+        "UV.HeatBulk.Score.translated_moment",
+        "UV.HeatBulk.Score.differentiated",
+        "UV.HeatBulk.Score.with_linear",
+        "UV.HeatBulk.Score.by_parts",
+        "UV.HeatBulk.Score.balance",
+        "UV.HeatBulk.Score.marginal",
+        "UV.HeatBulk.Score.moments",
+        "UV.HeatBulk.Score.evaluate",
+        "UV.HeatBulk.Score.valid",
+        "UV.HeatBulk.Score.actual_balance",
+        "UV.HeatBulk.Score.measurable_score",
+        "UV.HeatBulk.Score.measurable_second",
+        "UV.HeatBulk.Score.hessian_limit",
+        "UV.HeatBulk.Score.projected",
+        "UV.HeatBulk.Score.second_limit",
+        "UV.HeatBulk.Score.square_limit",
+        "UV.HeatBulk.Score.product_limit",
+        "UV.HeatBulk.Score.transfer",
+        "UV.HeatBulk.Score.reading_limit",
+        "UV.HeatBulk.Score.power_limit",
+        "UV.HeatBulk.Score.score_limit",
+        "UV.HeatBulk.Score.second_limit_field",
+        "UV.HeatBulk.Score.score_lp",
+        "UV.HeatBulk.Score.full",
+        "UV.HeatBulk.Score.integrate",
+        "UV.HeatBulk.Score.finite_identities",
+        "UV.HeatBulk.Score.full_identities"
+      ],
+      "scope": "Both score identities hold in every finite Maxwell projection. With free reading L, log-determinant score U and second variation H, the directional derivatives of the negative log density are L−U and ‖u‖²−H. Lean proves centering, the exact mixed product, the exact squared score expectation and its upper bound. The identities also pass to square-summable tests of the full law. No weak-charge restriction is needed."
+    },
+    "unnumbered-183": {
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Variation.term_error",
+        "UV.HeatBulk.Variation.jet_budget",
+        "UV.HeatBulk.Variation.jet_error",
+        "UV.HeatBulk.Variation.mark_derivative",
+        "UV.HeatBulk.Variation.original",
+        "UV.HeatBulk.Variation.smooth_weight",
+        "UV.HeatBulk.Variation.smooth",
+        "UV.HeatBulk.Variation.ratio",
+        "UV.HeatBulk.Variation.hessian_bound",
+        "UV.HeatBulk.Variation.difference_limit",
+        "UV.HeatBulk.Variation.raw_regular",
+        "UV.HeatBulk.Variation.cost_sum",
+        "UV.HeatBulk.Variation.contraction",
+        "UV.HeatBulk.Variation.cut_limit",
+        "UV.HeatBulk.Variation.panels",
+        "UV.HeatBulk.Variation.all_modes",
+        "UV.HeatBulk.Variation.maxwell_hessian",
+        "UV.HeatBulk.Score.actual_cost",
+        "UV.HeatBulk.Score.filtered_cost",
+        "UV.HeatBulk.Score.coordinate_mode",
+        "UV.HeatBulk.Score.physical_direction",
+        "UV.HeatBulk.Score.direction_cost",
+        "UV.HeatBulk.Score.active",
+        "UV.HeatBulk.Score.classical"
+      ],
+      "scope": "For every a,m > 0 and R ≥ 1, the ordinary directional Hessian on the sampled transverse field is bounded by C(a,m)e² times the sum of |p|²exp(−2a|p|) times the squared real mode amplitude. The active direction reconstructs exp(−a|p|)h on each nonzero mode, while the free cost has no sampling multiplier."
+    },
+    "unnumbered-372": {
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Score.unit",
+        "UV.HeatBulk.Score.grid",
+        "UV.HeatBulk.Score.aspect",
+        "UV.HeatBulk.Score.optimum",
+        "UV.HeatBulk.Score.comparison",
+        "UV.HeatBulk.Score.shifted_upper",
+        "UV.HeatBulk.Score.excess",
+        "UV.HeatBulk.Score.projected",
+        "UV.HeatBulk.Score.score_variance",
+        "UV.HeatBulk.Score.fluctuations",
+        "UV.HeatBulk.Score.variance_bounds",
+        "UV.HeatBulk.Score.variance_norm"
+      ],
+      "scope": "For δ = C(a,m)e² < 1, the centered log-determinant score has variance at most δ²/(1−δ) times the free Maxwell cost. The proof uses an optimized rectangle estimate for finite Gaussian tilts and convergence of the actual score and density. It holds for all square-summable directions and gives the same bound in operator norm."
     }
   }
 }

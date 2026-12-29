@@ -7143,9 +7143,24 @@
       "UV.HeatBulk.Volume.op_identity",
       "UV.HeatBulk.Volume.unique_operator",
       "UV.HeatBulk.Volume.bulk_uniform_four",
-      "UV.HeatBulk.Volume.operator_expansion"
+      "UV.HeatBulk.Volume.operator_expansion",
+      "UV.HeatBulk.Score.improved_nonneg",
+      "UV.HeatBulk.Score.smaller",
+      "UV.HeatBulk.Score.rate",
+      "UV.HeatBulk.Score.fourth",
+      "UV.HeatBulk.Score.fourth_all",
+      "UV.HeatBulk.Score.all_residual",
+      "UV.HeatBulk.Score.all_operator",
+      "UV.HeatBulk.Score.improved_operator",
+      "UV.HeatBulk.Score.exact_split",
+      "UV.HeatBulk.Score.score_variance",
+      "UV.HeatBulk.Score.mixed_covariance",
+      "UV.HeatBulk.Score.variance_norm",
+      "UV.HeatBulk.Score.average_form",
+      "UV.HeatBulk.Score.average_remainder",
+      "UV.HeatBulk.Score.charge_sensitive"
     ],
-    "scope": "For a,m > 0, R ≥ 1 and δ = C(a,m)e² ≤ 1/8, the exact covariance in unit free-variance coordinates differs from identity plus e² times the whitened deterministic Hessian by at most K(a,m)e⁴ in operator norm. The coefficient is the unique continuous symmetric extension of the field Hessian on every finite Fourier direction, computed by the ordinary log determinant at unit charge. The actual normalized photon tilt gives the covariance, including the zero-charge case. The proof uses finite differences, with no assumption on independence under that tilt."
+    "scope": "For a,m > 0, R ≥ 1 and δ = C(a,m)e² ≤ 1/8, the exact covariance in unit free-variance coordinates differs from identity plus e² times the whitened deterministic Hessian by at most K(a,m)e⁴ in operator norm. The coefficient is the unique continuous symmetric extension of the field Hessian on every finite Fourier direction, computed by the ordinary log determinant at unit charge. The actual normalized photon tilt gives the covariance, including the zero-charge case. The proof uses finite differences, with no assumption on independence under that tilt. The score proof identifies the ordinary Hessian on all square-summable directions. It gives L(a,m)e⁴ + δ²/(1−δ), hence the strictly smaller fourth-order constant L(a,m)+(8/7)C(a,m)² in place of L(a,m)+24C(a,m)²."
   },
   "eq:softward-real-charge-uv": {
     "status": "verified",

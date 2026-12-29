@@ -195,7 +195,38 @@ The norm is taken on the full real space of square-summable Fourier coordinates.
 * At every root, [all winding images](../UV/HeatBulkWinding.lean) use the same gauge. Two marked insertions and the contact term are bounded together with the [variations of the radial inverses](../UV/HeatBulkGap.lean). The widened kernel is used only for bounds. [One common translation](../UV/HeatBulkChoose.lean) per quadrature suffices to [pass to the true determinant](../UV/HeatBulkExact.lean).
 * The [finite-direction estimate](../UV/HeatBulkUniform.lean) survives removal of the projection. Comparing the scaled covariances at two weak charges cancels the deterministic Hessian. Polarization gives [convergence in operator norm](../UV/HeatBulkNormLimit.lean). The limit is the [unique symmetric extension](../UV/HeatBulkIdentity.lean) from all finite directions of the ordinary log determinant's [unit-charge Hessian](../UV/HeatBulkHessian.lean).
 
-This proves the expansion by finite differences. The separate score identities and the classical expected Hessian in the manuscript's intermediate argument have their own entries in the [display ledger](displays-expanded.md). The operator estimate alone does not determine the sign at soft momentum.
+### The determinant score and the sharper remainder
+
+The [ordinary logarithm](../UV/HeatLinkVariationSmooth.lean) is smooth on real lines through every background. Here $W_e$ includes the harmonic readout. Write $S_u=D_u W_e$ for its first derivative and $H_u=D_u^2W_e$ for its second derivative in unit free-variance coordinates. For $h$ transverse, the [physical direction](../UV/HeatLinkScoreDirection.lean) uses $u_k=|p_k|h_k$ in the active real slots. The determinant sees $e^{-a|p_k|}h_k$. For a boundary probe $f$ the [inverse Maxwell insertion](../UV/HeatLinkScoreCovariance.lean) instead gives $e^{-a|p_k|}|p_k|^{-2}f_k$. Only the determinant is sampled.
+
+Let $X_u$ be the linear Maxwell reading in direction $u$. Under the normalized tilted measure, $X_u$ and $S_u$ are centered. The score of the **negative log density** is $X_u-S_u$. The [two integrations by parts](../UV/HeatLinkScoreResponse.lean) give
+
+$$
+\mathbb E[X_u(X_u-S_u)]=\|u\|^2,\qquad
+\mathbb E[(X_u-S_u)^2]=\|u\|^2-\mathbb E H_u
+ \le (1+\delta)\|u\|^2 .
+$$
+
+These hold for every real charge. The proof [translates the projected Gaussian](../UV/HeatLinkScoreTranslate.lean) and differentiates its integrals. [Uniform derivative estimates](../UV/HeatLinkScoreJets.lean) control shifts of the same determinant. [Convergence with changing weights and probes](../UV/HeatLinkScoreTransfer.lean) gives the identities without a Fourier cutoff.
+
+The [mixed covariance theorem](../UV/HeatLinkScorePair.lean) proves, for every pair of real directions,
+
+$$
+\mathbb E[X_u X_v]=\langle u,v\rangle+
+\mathbb E\left[\frac{H_{u+v}-H_u-H_v}{2}\right]+\mathbb E[S_u S_v].
+$$
+
+This is the [source identity](../paper/current/UV.tex#L17909-L17931) in free coordinates. Lean checks [linearity of the projected score](../UV/HeatLinkScoreProjectedLinear.lean) and [passes it to the normalized law](../UV/HeatLinkScoreHilbert.lean). For $\delta=C(a,m)e^2<1$ the [score covariance operator](../UV/HeatLinkScoreRepresentation.lean) is positive semidefinite with norm at most $\delta^2/(1-\delta)$. The proof [tiles a parallelogram](../UV/HeatLinkScoreRectangle.lean) and [optimizes the ratio](../UV/HeatLinkScoreSharp.lean) in a finite Gaussian comparison. It does not assume a bound on the score variance.
+
+For $\delta\le1/8$ the [mean Hessian estimate](../UV/HeatLinkVariationExpected.lean) costs at most $L(a,m)e^4$ in operator norm after subtracting the quadratic term. The [coefficient identification](../UV/HeatLinkScoreOperator.lean) holds on all square-summable directions. Together the [two separate errors](../UV/HeatLinkScoreDecomposition.lean) give
+
+$$
+\left\|Q_R^{1/2}G_RQ_R^{1/2}-I-e^2Q_R^{-1/2}B_RQ_R^{-1/2}\right\|
+\le L(a,m)e^4+\frac{\delta^2}{1-\delta}
+\le\left(L(a,m)+\tfrac87 C(a,m)^2\right)e^4.
+$$
+
+The [comparison of constants](../UV/HeatLinkScoreFourth.lean) keeps the same $L$ and $C$ as the finite-difference proof. Its score contribution to the uniform constant was $24C^2$. This improvement concerns a bound on the error. Determining the sign at soft momentum still requires the one-loop coefficient and control of the large-volume limit.
 
 ### Stationary limits of the heat-link law
 
@@ -1499,7 +1530,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 545 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 48 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 571 verified displays, 174 partial proofs, 263 definitions or hypotheses, two external dependencies and 107 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 545 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 48 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 577 verified displays, 172 partial proofs, 263 definitions or hypotheses, two external dependencies and 103 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
