@@ -993,7 +993,7 @@ $$
  \le e^{TB}\sum_i\|v_i\|^2 < \infty .
 $$
 
-The finite-order estimates and the real-charge bound do not establish convergence of an infinite electric series or equality of its sum with the Hamiltonian transfer. The proof of positivity does not require that identification.
+The [column independence proof](../UV/OpticalAngularVacuumIdentified.lean) identifies the same value for any two Hilbert–Schmidt factors of the same density. The finite-order estimates and the real-charge bound do not establish convergence of an infinite electric series or equality of its sum with the Hamiltonian transfer. The proof of positivity does not require that identification.
 
 ### Relativistic flights at finite joint order
 
@@ -1162,7 +1162,7 @@ $$
 
 **Endpoint and normalization checks.** The [heat form estimate](../UV/OpticalEndpointEnergy.lean) and [truncated step estimate](../UV/OpticalEndpointTilt.lean) pass through the [actual radial grids](../UV/OpticalEndpointChainRule.lean) to [continuous paths](../UV/OpticalEndpointMoment.lean). They control $(1+B)^n\exp(CB)$ between [arbitrary radial $L^2$ vectors](../UV/OpticalEndpointLift.lean). In the unitary radial coordinate the endpoints are divided by $r^2$ times the normalized profile. At integer $j$, the extra factor $\exp(-j^2\int_0^T r_t^{-8}\,dt)$ is at most one. Thus the [joint numerator](../UV/OpticalEndpointSectors.lean) is bounded by $C_\Gamma\|v\|_2\|w\|_2$ uniformly in $j$, including zero. The same proof integrates the absolute values over counting measure in $j$ for square-summable endpoint families.
 
-[Individual contractions](../UV/OpticalEndpointCoefficient.lean) contain no premise that their joint integrals converge. [Finite division and connected subtraction](../UV/OpticalEndpointConnected.lean) use the chosen vacuum's nonzero constant term. The [neutral ground preparation](../UV/OpticalEndpointNormalization.lean) supplies an explicit nonzero example. This establishes a bare bound at each finite electric order. The time-dependent angular extension is proved below. A real-charge interacting Hamiltonian and convergence of an infinite electric series are separate questions.
+[Individual contractions](../UV/OpticalEndpointCoefficient.lean) contain no premise that their joint integrals converge. [Finite division and connected subtraction](../UV/OpticalEndpointConnected.lean) use the chosen vacuum's nonzero constant term. The [neutral ground preparation](../UV/OpticalEndpointNormalization.lean) supplies an explicit nonzero example. This establishes a bare bound at each finite electric order. The time-dependent angular extension is proved below. The [real-charge diagonal](#the-real-charge-vacuum-in-angular-sectors) is proved separately for the calibrated conserved sectors. Convergence of the infinite electric series remains a separate question.
 
 ### Angular transitions through zero
 
@@ -1179,7 +1179,48 @@ At each hop [multiplication by a character](../UV/OpticalEndpointCircleTwist.lea
 
 **Why the vacuum is strictly positive.** A complex determinant on one trajectory need not be positive. Lean [cuts the radial process](../UV/OpticalEndpointCircleBisection.lean) and [the angular path](../UV/OpticalEndpointCircleSplit.lean) at half time. The two outward histories have [conditionally independent, identical laws](../UV/OpticalEndpointCircleSharing.lean) given their common polar point. Each term of the [finite occupation expansion](../UV/OpticalEndpointCircleExpansion.lean) therefore integrates to a square. Keeping only the vacuum at the cut supplies a lower bound that [survives the lattice limit](../UV/OpticalEndpointCircleDyadicNull.lean). A zero diagonal would force every half-time vacuum matrix element from that input to vanish. Repeating the argument gives the same conclusion on all dyadic prefixes. The [prefix product converges to one](../UV/OpticalEndpointCirclePrefixProduct.lean) and the [short-time matrix elements](../UV/OpticalEndpointCircleStrict.lean) recover the inner product on a dense class. The input must be zero. This proves strict positivity directly for the defined transfer.
 
-**One normalization.** A positive trace-class preparation $SS^*$ uses the square-summable columns of $S$ in any countable Hilbert basis. The [absolute trace estimate](../UV/OpticalEndpointCirclePreparation.lean) sums the same joint integral over those columns. Any nonzero column gives a [strictly positive vacuum contribution](../UV/OpticalEndpointCircleNormalize.lean). The [order recursion](../UV/OpticalEndpointCircleConnected.lean) uses precisely that vacuum, with the same geometric transfer and the same preparation for every marked coefficient. This covers the single character and its adjoint in the named corollary. General bounded matrix-valued hopping sums in the following paragraph and convergence as a series in the electric charge are outside this result.
+**One normalization.** A positive trace-class preparation $SS^*$ uses the square-summable columns of $S$ in any countable Hilbert basis. The [absolute trace estimate](../UV/OpticalEndpointCirclePreparation.lean) sums the same joint integral over those columns. Any nonzero column gives a [strictly positive vacuum contribution](../UV/OpticalEndpointCircleNormalize.lean). The [order recursion](../UV/OpticalEndpointCircleConnected.lean) uses precisely that vacuum, with the same geometric transfer and the same preparation for every marked coefficient. The [real-charge diagonal](#the-real-charge-vacuum-in-angular-sectors) is also finite and strictly positive on this preparation. This covers the single character and its adjoint in the named corollary. General bounded matrix-valued hopping sums in the following paragraph and convergence as a series in the electric charge are outside this result.
+
+### The real-charge vacuum in angular sectors
+
+The [moving boundary corollary](../paper/current/UV.tex#L20262-L20275), the [common-gap proposition](../paper/current/UV.tex#L20367-L20445) and the [optical shift corollary](../paper/current/UV.tex#L21386-L21399) use a single vacuum for a nonzero positive preparation. The [joint statements](../UV/OpticalAngularVacuumJoint.lean) distinguish two questions. Finite electric-order division needs the constant coefficient of the vacuum. At arbitrary real electric charge one can also ask directly whether the Hamiltonian has a finite strictly positive diagonal. Both statements hold for these preparations on the finite slab and torus. The second proof uses no sum of a perturbative series.
+
+**The actual modes.** Write $\vartheta$ for the flat angular offset, $k$ for the block index, $\ell$ for the creation character and $N_+$ for the number of occupied particle modes. In that block the physical frequency is
+
+$$
+ \nu=\vartheta+k+\ell N_+.
+$$
+
+The [creation term](../UV/OpticalAngularVacuumGrading.lean) raises $N_+$ by one and the adjoint lowers it by one. This reproduces their angular Fourier selection rules. When $\ell\ne0$, the physical frequency can change during a return while the block index stays fixed. The [projection to zero net charge](../UV/OpticalAngularVacuumCharge.lean) fixes the initial and evolved columns and allows arbitrarily many intermediate pairs.
+
+The [Wilson link](../UV/OpticalAngularVacuumLink.lean) uses the same lifted spatial kernel and equal-time Maxwell field, with opposite hole momentum and the spatial photon zero mode omitted. At zero electric charge, the Fourier block for $k_{\rm p}=-k_{\rm h}$ has the [exact drive](../UV/OpticalAngularVacuumDrives.lean)
+
+$$
+ g_b\,|p|^b\exp(-\kappa r^\alpha |p|^2)\,\phi(t)\,U_b(p).
+$$
+
+Here $g_0=g$, $g_1=v$ in the paper’s notation and $\phi(t)$ is the angular phase. All other spatial blocks vanish at zero electric charge. The scalar has $U_0=1$. For the derivative spinor the [compressed Clifford corner](../UV/OpticalAngularVacuumRotation.lean) has $U_1^*=U_1$ and $U_1^2=1$ on the two active slots. The spatial bearing has unit norm even at $p=0$, where the spinor multiplier vanishes. A fixed change of hole basis thus gives exactly the one or two copies used by the graph calculation, for both the drive and its adjoint.
+
+**Where the gap matters.** The [unshifted form](../UV/OpticalAngularVacuumPhysical.lean) has radial weight $r^4\,dr$, kinetic cost, the term $\nu^2/r^8$, the matter rest mass, Maxwell and positive Coulomb energies, and the signed Wilson interaction. After absorbing half the matter cost, the remaining interaction is bounded in form by $A r^{-s}$ with $s=(3+2b)\alpha/2$. There are three cases.
+
+| Angular representation | Control of the interaction | Graph restriction |
+| --- | --- | --- |
+| [Conserved nonzero integers](../UV/OpticalAngularVacuumResults.lean) | $\lvert\nu\rvert\ge1$, including the derivative spinor with $s=5/2$ | Arbitrary finite hopping |
+| [Shifted flat bundle](../UV/OpticalAngularVacuumAngular.lean) | $\lvert\vartheta+k+\ell d\rvert\ge\delta>0$ for every integer $d$ | Scalar with $2\lvert g\rvert<m$ |
+| [Calibrated periodic circle](../UV/OpticalAngularVacuumPackets.lean) | Zero frequency allowed, $s<2$ | Arbitrary finite hopping with $0<\gamma\le\alpha/2$ |
+
+On a uniformly gapped orbit, [centrifugal absorption](../UV/OpticalAngularVacuumPrice.lean) gives $A r^{-s}\le\delta^2/(2r^8)+C/r$ for $0<s<8$. The [remainder](../UV/OpticalAngularVacuumAbsorb.lean) is controlled by the radial Hardy estimate. At zero gap the original condition $s<2$ applies directly. In particular, this argument does not extend the unscaled derivative hop through zero.
+
+**A unique transfer.** The comparison gap $\delta$ only affects the estimates. After undoing the auxiliary lower shift, the energy on the common core is identical for any two admissible bounds. [Polarization and completion](../UV/OpticalAngularVacuumChange.lean) give the same operator graph, including the domain. Pairing a forward solution with a backward solution proves [equality of the transfers](../UV/OpticalAngularVacuumUniqueness.lean) at every nonnegative time. Thus [changing the lower bound](../UV/OpticalAngularVacuumGapChoice.lean) leaves every matrix entry unchanged for fixed physical labels. At $\ell=\vartheta=0$ the calibrated calculation recovers the [original conserved-sector Hamiltonian](../UV/OpticalAngularVacuumConserved.lean).
+
+**Independence of the preparation columns.** For a positive density $\rho\ne0$ with finite trace, [functional calculus](../UV/OpticalAngularVacuumDensity.lean) supplies the columns of $\sqrt{\rho}$. More generally, choose any square-summable columns $v_i$ satisfying $\sum_i|\langle v_i,x\rangle|^2=\langle\rho x,x\rangle$ for all $x$. The [bounded linear maps](../UV/OpticalAngularVacuumLinear.lean) $J_k$ take the radial component or the weighted polar Fourier coefficient into the empty matter and photon sector. They satisfy $\sum_k\|J_kv\|^2=\|v\|^2$. For a common lower bound $H_k\ge-B$ the [trace result](../UV/OpticalAngularVacuumIdentified.lean) gives
+
+$$
+ 0<Z_\rho(T)=\sum_{i,k}\langle J_k v_i,e^{-TH_k}J_k v_i\rangle
+ \le e^{TB}\operatorname{Tr}\rho<\infty .
+$$
+
+The sum is absolutely convergent. The half-time square and [Parseval](../UV/OpticalAngularVacuumIntrinsic.lean) give the same value for [every such factorization](../UV/OpticalAngularVacuumFactor.lean), including for the [dispersive flight diagonal](../UV/RelativisticFlightVacuumDressed.lean). Strict positivity concerns the diagonal. It gives no sign for arbitrary off-diagonal matrix elements. Identifying the heat-hop entries leaves two further questions open. Does a nonperturbative determinant integral reproduce this transfer, and does the infinite electric series converge to it?
 
 ### The physical electromagnetic quotient
 
@@ -1247,7 +1288,7 @@ $$
 
 the [all-degree estimate](../UV/OpticalEndpointGapTolerance.lean) puts $(1+B+R^2)^n\exp(A B+D R^{3/2}-\epsilon C)$ in $L^2$ for every fixed $n$, real $A,D$ and $\epsilon>0$. The term $D R^{3/2}$ can be set to zero for the conserved-sector graph. Pairing with the two observations now yields the [uniform joint bound](../UV/OpticalEndpointGapSample.lean) $C_{T,\Gamma}\|v\|_2\|w\|_2$ before normalization, including the independent carrier frequencies, photon four-momenta, hop times and spatial sums.
 
-**One normalization.** For each nonzero $j$ the [reflected transfer](../UV/OpticalEndpointGapPositive.lean) contains the same centrifugal factor on both half slabs. A zero diagonal would force zero pairings on every successive half slab. The [short-time limit](../UV/OpticalEndpointCircleStrict.lean) rules this out for every nonzero endpoint vector, including sign-changing data. The [direct sum](../UV/OpticalEndpointGapDirect.lean) is over $\ell^2(\mathbb Z\setminus\{0\};L^2(dr))$. A positive trace-class preparation can be supplied by the columns of a nonzero Hilbert–Schmidt factor. Both sums converge absolutely. The [vacuum](../UV/OpticalEndpointGapTrace.lean) is strictly positive and is used once for the [quotient and connected coefficients](../UV/OpticalEndpointGapResult.lean). The statement concerns the given graph representation at each fixed electric order. It does not assert convergence of the electric series or construct the interacting Hamiltonian at nonzero real electric charge.
+**One normalization.** For each nonzero $j$ the [reflected transfer](../UV/OpticalEndpointGapPositive.lean) contains the same centrifugal factor on both half slabs. A zero diagonal would force zero pairings on every successive half slab. The [short-time limit](../UV/OpticalEndpointCircleStrict.lean) rules this out for every nonzero endpoint vector, including sign-changing data. The [direct sum](../UV/OpticalEndpointGapDirect.lean) is over $\ell^2(\mathbb Z\setminus\{0\};L^2(dr))$. A positive trace-class preparation can be supplied by the columns of a nonzero Hilbert–Schmidt factor. Both sums converge absolutely. The [vacuum](../UV/OpticalEndpointGapTrace.lean) is strictly positive and is used once for the [quotient and connected coefficients](../UV/OpticalEndpointGapResult.lean). The statement concerns the given graph representation at each fixed electric order. The [real-charge diagonal](#the-real-charge-vacuum-in-angular-sectors) is finite and strictly positive for this same preparation. Neither argument establishes convergence of the electric series.
 
 ### Moving charged ground and the original carrier trace
 
@@ -1287,7 +1328,7 @@ The [ordered character calculation](../UV/OpticalEndpointShiftCharacter.lean) ho
 
 **Joint bound.** With $d$ marked returns and $a$ unmarked ones, [one transform in $d+a$ variables](../UV/OpticalEndpointShiftFourier.lean) places $W$ on the opened-hop side. Its diagonal integral restores all cut times. The integral of its modulus is at most the product of the two $L^2$ norms per line. Leaving one heat hop unbounded until the lattice sum gives a [single-loop cost](../UV/OpticalEndpointShiftCycleSum.lean) at most $C B$, where $B$ is the time integral in the conserved-sector estimate. The [sum over all unmarked loops](../UV/OpticalEndpointShiftAllCycles.lean) costs at most $\exp(C B)$. The common angular penalty pays for this exponential even with the polynomial costs of fixed electric order. A shift is a permutation of the admitted labels, so $\sum_k\|v_k\|_2\|w_{k+\ell d}\|_2\le\|v\|\|w\|$. The [joint estimate](../UV/OpticalEndpointShiftSample.lean) allows arbitrary square-summable radial $L^2$ data and the columns of a Hilbert–Schmidt factor for a positive trace-class preparation.
 
-**Strict positivity.** Reflection reverses the lifted displacement. A vanishing diagonal of the twisted pairing would force every pairing against that boundary vector to vanish on all the shorter half slabs. Its [short-time limit](../UV/OpticalEndpointShiftStrict.lean) is the original inner product. A nonzero positive preparation therefore has a [strictly positive trace](../UV/OpticalEndpointShiftPositive.lean). The [normalized and connected estimates](../UV/OpticalEndpointShiftResult.lean) use this single denominator at every fixed electric order. The gap hypothesis is essential to this proof. The separately calibrated optical theorem uses a different relation between the heat and readout exponents when a word crosses zero.
+**Strict positivity.** Reflection reverses the lifted displacement. A vanishing diagonal of the twisted pairing would force every pairing against that boundary vector to vanish on all the shorter half slabs. Its [short-time limit](../UV/OpticalEndpointShiftStrict.lean) is the original inner product. A nonzero positive preparation therefore has a [strictly positive trace](../UV/OpticalEndpointShiftPositive.lean). The [normalized and connected estimates](../UV/OpticalEndpointShiftResult.lean) use this single denominator at every fixed electric order. The [real-charge diagonal](#the-real-charge-vacuum-in-angular-sectors) uses the same gapped angular module. The gap hypothesis is essential to this proof. The separately calibrated optical theorem uses a different relation between the heat and readout exponents when a word crosses zero.
 
 ### Ordered electromagnetic graphs at moving depth
 

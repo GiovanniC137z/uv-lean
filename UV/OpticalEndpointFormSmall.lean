@@ -19,7 +19,7 @@ namespace Link
 variable (L:Link Ω I) [IsFiniteMeasure μ]
 include ip ih
 
-theorem interaction_fibre : Fibre (L.interaction P p h):=by
+theorem interaction_fibre {cap:ℝ} (L:Link Ω I cap) : Fibre (L.interaction P p h):=by
   refine ⟨L.interaction_pair P ip ih,L.interaction_m P ip ih,?_⟩
   intro x y F a b
   have u:ContinuousOn (fun r:ℝ=>r^(-L.s)) interval:=

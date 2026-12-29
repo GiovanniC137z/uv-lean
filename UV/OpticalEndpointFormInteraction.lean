@@ -16,7 +16,7 @@ variable {Ω:Type} [MeasurableSpace Ω] {μ:Measure Ω} (P:HilbertBasis Γ ℂ (
 variable {p h:I→K} (ip:Function.Injective p) (ih:Function.Injective h)
 
 namespace Link
-variable (L:Link Ω I)
+variable {cap:ℝ} (L:Link Ω I cap)
 def interaction (p h:I→K):Form (Test K Γ):=fun r x y=>
   L.mean P p h r x y+conj (L.mean P p h r y x)
 

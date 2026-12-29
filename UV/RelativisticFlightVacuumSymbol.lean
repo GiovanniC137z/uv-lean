@@ -51,7 +51,7 @@ def channel (i j:Fin n):M.HeatChannel:=
   if h:M.E.b=0 then .scalar h (folded u bitRead i j)
   else .spin (M.E.slots.resolve_left h) (folded u cornerRead i j)
 
-def bare (r:ℝ) (x:Spatial) (a b:Slot):ℂ:=
+def bare {cal:Bool} (M:OpticalMoment.Model cal) (r:ℝ) (x:Spatial) (a b:Slot):ℂ:=
   if M.E.b=0 then scalarBit a b*(M.symbol r x:ℂ) else corner (M.zoomSymbol M.spinSeed r x) a b
 
 theorem compressed (r:ℝ) (x:Spatial) (i j:Fin n):

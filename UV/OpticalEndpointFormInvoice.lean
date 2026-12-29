@@ -38,8 +38,8 @@ theorem square_bill :
 def columns (u v:I→Lp ℂ 2 M.meshLaw) (e r:ℝ) (A:Flux) (i j:I) :=
   ⟪u i,operator M.meshLaw (spatial M e r A) (v j)⟫
 
-def wilson (hs:M.E.detPower<2) (e:ℝ) {A:ℝ×Ω→Flux} (ma:flux_m A)
-    {u v:I→Lp ℂ 2 M.meshLaw} (a:Orthonormal ℂ u) (b:Orthonormal ℂ v):Link Ω I where
+def wilson {cap:ℝ} (hs:M.E.detPower<cap) (e:ℝ) {A:ℝ×Ω→Flux} (ma:flux_m A)
+    {u v:I→Lp ℂ 2 M.meshLaw} (a:Orthonormal ℂ u) (b:Orthonormal ℂ v):Link Ω I cap where
   val r t:=columns M u v e r (A (r,t))
   m i j:=matrix_m M.meshLaw (fun z:ℝ×Ω=>spatial M e z.1 (A z)) (spatial_m M e ma) (u i) (v j)
   s:=M.E.detPower

@@ -24,18 +24,21 @@ theorem clamp_mem (r:ℝ):clamp r∈Ioc (0:ℝ) 1:=by
   exact ⟨zero_lt_one,le_rfl⟩
 theorem clamp_m:Measurable clamp:=Measurable.ite measurableSet_Ioo measurable_id measurable_const
 
-structure Link (Ω I:Type) [MeasurableSpace Ω] where
+/-- The exponent limit is two for radial Hardy absorption. A uniform positive
+angular gap also permits exponents below eight by centrifugal absorption.
+Only the pointwise estimate is common to the two arguments. -/
+structure Link (Ω I:Type) [MeasurableSpace Ω] (cap:ℝ:=2) where
   val:ℝ→Ω→I→I→ℂ
   m:∀ i j,Measurable (fun z:ℝ×Ω=>val z.1 z.2 i j)
   s:ℝ
   C:ℝ
   pos:0<s
-  sub:s<2
+  sub:s<cap
   nn:0≤C
   hs:∀ r t,∀ F G:Finset I,∑ i∈F,∑ j∈G,‖val r t i j‖^2≤C*clamp r^(-s)
 
 namespace Link
-variable (L:Link Ω I)
+variable {cap:ℝ} (L:Link Ω I cap)
 def kernel (p h:I→K) (x y:Test K Γ) (r:ℝ) (t:Ω):ℂ:=
   raise P p h (L.val r t) t x y
 include ip ih

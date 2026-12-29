@@ -14,13 +14,14 @@ open UV.OpticalMoment UV.MovingGauss UV.SectorPlane UV.SlabPhoton
 open UV.OpticalMoment.Model UV.OpticalMoment.SlabOrder
 open UV.FixedShell UV.OpticalMoment.AllStrength UV.OpticalMoment.Clifford
 open UV.NeutralTipPair SlabKernel
-variable (M:OpticalMoment.Model) {n:ℕ} (u:SpinFrame n)
+section
+variable {cal:Bool} (M:OpticalMoment.Model cal) {n:ℕ} (u:SpinFrame n)
 
 variable (r:ℝ) (w:Waves)
 
-theorem column (hr:r∈interval) (v i:Mode n):
+theorem bare_column (hr:r∈Ioc (0:ℝ) 1) (v i:Mode n):
     ⟪modeVec M u i,operator M.meshLaw (kernel0 M r w) (modeVec M u v)⟫=
-      if i.2=v.2 then M.originalHop (channel M u) r (M.momentum v.2) i.1 v.1 else 0:=by
+      if i.2=v.2 then compress u (bare M r (M.momentum v.2)) i.1 v.1 else 0:=by
   let F:=fun x=>basisTone M v.2 x*conj (basisTone M i.2 x)
   let G:=fun a=>(∑ b,bare M r (M.momentum v.2) a b*u v.1 b)*conj (u i.1 a)
   have t:∀ᵐ x ∂M.meshLaw,x.1∈M.cell:=
@@ -29,14 +30,24 @@ theorem column (hr:r∈interval) (v i:Mode n):
       conj (modeVec M u i x))=ᵐ[M.meshLaw] fun x=>F x.1*G x.2:=by
     filter_upwards [t,(mode_mem M u i).coeFn_toLp] with x hx a
     obtain ⟨x,b⟩:=x
-    rw [mode_action M u r w hr v hx b,modeVec,a,modeFn,map_mul]
+    rw [mode_action_closed M u r w hr v hx b,modeVec,a,modeFn,map_mul]
     unfold F G
     ring
-  rw [Lowest.matrix_entry,integral_congr_ae k,integral_prod_mul F G,integral_count,
-    compressed]
+  rw [Lowest.matrix_entry,integral_congr_ae k,integral_prod_mul F G,integral_count]
   unfold F G compress
   rw [wave_inner]
   split <;>simp
+
+end
+
+variable (M:OpticalMoment.Model) {n:ℕ} (u:SpinFrame n)
+
+variable (r:ℝ) (w:Waves)
+
+theorem column (hr:r∈interval) (v i:Mode n):
+    ⟪modeVec M u i,operator M.meshLaw (kernel0 M r w) (modeVec M u v)⟫=
+      if i.2=v.2 then M.originalHop (channel M u) r (M.momentum v.2) i.1 v.1 else 0:=by
+  rw [bare_column M u r w ⟨hr.1,hr.2.le⟩ v i,compressed]
 
 theorem same_hop (h:unitFrame u) (hr:r∈interval) (l:ℤ)
     (i j:Fin n) (k m:OpticalMoment.Site):

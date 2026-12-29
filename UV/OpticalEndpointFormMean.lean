@@ -29,7 +29,7 @@ theorem mean_occupation (x:Test K Γ) (F:Finset I):
   exact ann_injected x F ip
 
 namespace Link
-variable (L:Link Ω I)
+variable {cap:ℝ} (L:Link Ω I cap)
 
 def mean (p h:I→K) (r:ℝ) (x y:Test K Γ):=∫ t,L.kernel P p h x y r t ∂μ
 
