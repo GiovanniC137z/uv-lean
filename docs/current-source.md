@@ -156,7 +156,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:carrier-portal-uv](../paper/current/UV.tex#L24713) | verified |
 | [prop:repair-pair-curvature-uv](../paper/current/UV.tex#L24858) | verified |
 | [prop:repair-pair-sewing-uv](../paper/current/UV.tex#L24941) | verified |
-| [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | pending |
+| [prop:replacement-local-normal-uv](../paper/current/UV.tex#L25100) | verified |
 | [prop:replacement-conversion-cone-uv](../paper/current/UV.tex#L25401) | verified |
 | [prop:monomial-magnetic-speed-uv](../paper/current/UV.tex#L25553) | verified |
 | [prop:carrier-mass-uv](../paper/current/UV.tex#L25738) | verified |
