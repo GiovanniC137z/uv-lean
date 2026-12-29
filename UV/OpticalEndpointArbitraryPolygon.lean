@@ -29,7 +29,7 @@ open SlabOrder
 variable {n:ℕ}
 
 def fullWord (n:ℕ) (v:Idx n→(ℝ × X)) :=
-  ∏ i,(M.fullEdge K (decide (i.val%2=0))).val (v i) (v (i+1))
+  ∏ i,(M.fullEdge K.toEntry (decide (i.val%2=0))).val (v i) (v (i+1))
 def fullTime (v:Idx n→(ℝ × X)) (i:Idx n) :=
   M.directSlot (decide (i.val%2=0)) (v i).1 (v (i+1)).1
 def fullSpace (v:Idx n→(ℝ × X)) (i:Idx n) :=
@@ -64,7 +64,7 @@ theorem full_real (n:ℕ) : M.fullCycle K μ n=conj (M.fullCycle K μ n) := by
   exact integral_congr_ae (ae_of_all _ (M.full_reverse K))
 
 theorem full_position (n:ℕ) :
-    let L:=M.fullEdge K
+    let L:=M.fullEdge K.toEntry
     (∫ x,∫ y,(oddChain (M.spaceTime μ) (L false) (L true) n).val x y*(L true).val y x
       ∂M.spaceTime μ ∂M.spaceTime μ)=M.fullCycle K μ n := by
   intro L

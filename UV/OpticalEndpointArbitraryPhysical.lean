@@ -62,9 +62,9 @@ theorem movingDet_pos [Countable I] (p:M.Path) (A:Flux) (e:ℝ) :
 
 theorem movingDet_initial (p:M.Path) (A:Flux) :
     M.movingDet b p A 0=M.movingDet b p noField 0 := by
-  have h (i:Bool) : M.fullOp (M.movingBackground p A 0) M.meshLaw i=
-      M.fullOp (M.movingBackground p noField 0) M.meshLaw i := by
-    let F:=fun a=>M.fullEdge (M.movingBackground p a 0) i
+  have h (i:Bool) : M.fullOp (M.movingBackground p A 0).toEntry M.meshLaw i=
+      M.fullOp (M.movingBackground p noField 0).toEntry M.meshLaw i := by
+    let F:=fun a=>M.fullEdge (M.movingBackground p a 0).toEntry i
     ext f : 1
     apply Lp.ext
     filter_upwards [SlabKernel.operator_coe _ (F A) f,SlabKernel.operator_coe _ (F noField) f]
@@ -79,7 +79,7 @@ include mp ma me
 
 theorem movingDet_meas [Countable I] :
     Measurable (fun z=>M.movingDet b (p z) (A z) (u z)) := by
-  let K:=fun z i=>M.fullEdge (M.movingBackground (p z) (A z) (u z)) i
+  let K:=fun z i=>M.fullEdge (M.movingBackground (p z) (A z) (u z)).toEntry i
   have k (i:Bool) : Measurable (fun q:(Ω × (ℝ × Mesh)) × (ℝ × Mesh)=>
       (K q.1.1 i).val q.1.2 q.2) := by
     apply (M.timeSlots.bareSlot_m i measurable_fst.snd.fst measurable_snd.fst).mul

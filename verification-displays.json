@@ -3106,12 +3106,20 @@
       "scope": "Two-sided time-kernel estimate on spatial Hilbert–Schmidt fibres by free propagation of norm at most one and left multiplication of norm bounded by the hopping operator norm. Joint measurability and the stated one-time square budgets yield integrability and the product bound."
     },
     "unnumbered-469": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.WilsonCharge.mixed_visit_trace_norm",
-        "UV.WilsonCharge.mixed_visit_trace_paths"
+        "UV.WilsonCharge.mixed_visit_trace_paths",
+        "UV.OpticalMoment.Magnetic.two_squares",
+        "UV.OpticalMoment.Magnetic.SquareEdge.sewAbs_sq",
+        "UV.OpticalMoment.Magnetic.SquareEdge.walk_sq",
+        "UV.OpticalMoment.Magnetic.SquareEdge.cyclic_integral",
+        "UV.OpticalMoment.Model.spacetime_frame",
+        "UV.OpticalMoment.Magnetic.Waves.operator_square",
+        "UV.OpticalMoment.Magnetic.Chain.close_bound",
+        "UV.OpticalMoment.Magnetic.Chain.close_value"
       ],
-      "scope": "The Hilbert–Schmidt word bound and path expansion are proved for discrete index kernels. The arbitrary continuous measure kernel version still needs a transfer."
+      "scope": "The cyclic inequality holds for any list of at least two square-integrable measurable complex kernels over an s-finite measure. Absolute convolution costs at most the product of the two Hilbert–Schmidt norms. Closing the word integrates two last variables, also for the two-edge case. In the graph application Parseval supplies the spatial-basis and continuous-frequency frame, and the signed integral equals the trace."
     },
     "unnumbered-470": {
       "status": "definition_or_hypothesis",

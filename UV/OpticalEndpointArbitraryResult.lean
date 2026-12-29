@@ -39,8 +39,8 @@ def arbitraryClaims (R:M.SlabState) : Prop :=
     let D:=M.slabTerms K M.meshLaw b
     D.live ∧ D.det=(M.movingDet b p A e:ℂ) ∧ 0<M.movingDet b p A e ∧
     (∀ (J:Type) [DecidableEq J] (d:M.CarrierBasis J),
-      let U:=M.fullOp K M.meshLaw false
-      let V:=M.fullOp K M.meshLaw true
+      let U:=M.fullOp K.toEntry M.meshLaw false
+      let V:=M.fullOp K.toEntry M.meshLaw true
       Tendsto (fun s:Finset I × Finset J=>
         (Matrix.fromBlocks 1 (schurBetween d b s.2 s.1 U) (schurBetween b d s.1 s.2 V) 1).det)
         atTop (𝓝 D.det))) ∧
