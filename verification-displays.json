@@ -2456,12 +2456,18 @@
       "scope": "The magnetic insertion lies between zero and one. The material propagator factor also lies in this interval, so including it cannot increase the insertion."
     },
     "unnumbered-382": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.SectorPlane.twoBand_displacement_fourier",
-        "UV.ClosedReturn.harmonic_readout_character"
+        "UV.ClosedReturn.harmonic_readout_character",
+        "UV.PauliFierz.displacement_m",
+        "UV.PauliFierz.endpoint_ac",
+        "UV.PauliFierz.endpoint_density",
+        "UV.PauliFierz.gaussian_wave",
+        "UV.PauliFierz.displacement_product",
+        "UV.PauliFierz.endpoint_fourier"
       ],
-      "scope": "The spatial Gaussian and harmonic laws have the two required Fourier factors separately. The explicit convolution law for the mobile endpoint is not yet linked to their product."
+      "scope": "Independent Gaussian and harmonic displacements in the same spatial slice give a probability with density. The characteristic function of their sum equals the stated product at each spatial momentum with positive depth and positive width squared."
     },
     "unnumbered-383": {
       "status": "definition_or_hypothesis",
@@ -7280,6 +7286,22 @@
         "UV.SlabPhoton.Vacuum.limiting_form"
       ],
       "scope": "For the same unexpanded two-band slab weight and unsampled transverse Maxwell test, the lower covariance comparison holds for every real charge and the upper comparison holds for cq² < 1. The constant is uniform in the slab half-length and R ≥ 1."
+    },
+    "unnumbered-384": {
+      "status": "verified",
+      "lean": [
+        "UV.PauliFierz.gram_vector",
+        "UV.PauliFierz.Charge.H_vac",
+        "UV.PauliFierz.Charge.expectation",
+        "UV.PauliFierz.Charge.centered",
+        "UV.PauliFierz.Charge.variance_strict",
+        "UV.PauliFierz.Charge.rho_first",
+        "UV.PauliFierz.Charge.rho_center",
+        "UV.PauliFierz.Charge.mixed_first",
+        "UV.PauliFierz.Charge.mixed_second",
+        "UV.PauliFierz.Charge.mobile_transfer"
+      ],
+      "scope": "Both equalities are proved for the spectral probability of the actual mobile Hamiltonian. The one-photon term depends on the total spatial momentum. The two-photon term is strictly positive at nonzero charge including at rest. The mixed law adds the variance of the fibre means."
     }
   }
 }
