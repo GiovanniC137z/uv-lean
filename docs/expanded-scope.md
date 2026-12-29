@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 196 proved named results, one partial result and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 197 proved named results and two statements disproved as written. No named mathematical result awaits a verdict. The two counterexamples concern [parallel arrows](#multiplicity-of-arrows-in-the-visit-cycle-proposition) and [measurability in the rough-curvature corollary](../paper/current/UV.tex#L6750). They count separately from proofs. The individual equation and display inventories remain incomplete. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -223,6 +223,40 @@ G(p)\preceq\frac{1-ce^2}{\|p\|^2} I
 $$
 
 Here the last bound is strict relative to free Maxwell on nonzero transverse vectors when $e\ne0$. Its sign comes from the [one-loop Hessian](../UV/HeatBulkWirePhase.lean), [moving nonzero lattice momenta](../UV/HeatBulkGainLimit.lean) and the uniform fourth-order bound. The rotational reduction concerns the continuum Hessian. Translation and inversion of the exact law suffice for the [diagonal expansion](../UV/HeatBulkGramPair.lean). One common sequence of [positive tail averages](../UV/HeatBulkSelectDensity.lean) controls all sixteen entries on one conull set. The [mixed-test identity](../UV/HeatBulkAverageDensity.lean) shows these averages represent the covariance of the specified limit. No rotational invariance of that state is assumed.
+
+### The magnetic obstruction
+
+The [joint theorem](../UV/HeatBulkMagneticTheorem.lean) covers the [bulk photon statement](../paper/current/UV.tex#L17861-L17877). In the exact transverse heat-link determinant law, a two-sided comparison with the free Maxwell covariance and a low-momentum deficit can coexist with failure of a positive transfer representation. This conclusion concerns that particular construction at fixed $a,m>0$ and sufficiently small **nonzero** real charge. It does not extend to every interacting model in the manuscript.
+
+**One magnetic observable across limits.** Fix the charge after choosing the preceding constants. Put $b=r^2/4$ and $\eta=ce^2 b/2$. The [window construction](../UV/HeatBulkMagneticAnnulus.lean) chooses one real even smooth bump $g$ in $b<|\mathbf k|^2<b+\eta$. For the unit spatial axes $\hat e_1,\hat e_2$, the [curl test](../UV/HeatBulkMagneticCurl.lean) has real sine amplitude $v(\mathbf k)=g(\mathbf k)(k_2\hat e_1-k_1\hat e_2)$. Its [physical-space probe](../UV/HeatBulkMagneticMeasured.lean) is the curl of a third-axis potential, with a [separate time factor](../UV/HeatBulkMagneticPulse.lean). It is transverse for every carrier frequency $q$. Its spatial weight $w=\|v\|^2/(2\pi)^3$ has integral one. This fixes $B=\int |\mathbf k|^2 w(\mathbf k)\,d^3\mathbf k\in[b,b+\eta]$.
+
+**From the random field to the scalar reading.** For a real even smooth compactly supported frequency window $u$, [the measured second moment](../UV/HeatBulkMagneticSmeared.lean) equals
+
+$$
+\int_{\mathbb R}\frac{u(q)^2}{2\pi}G_f(q^2)\,dq,\qquad
+G_f(x)=\int_{\mathbb R^3}
+\frac{v(\mathbf k)^\top G(\sqrt{x},\mathbf k)v(\mathbf k)}{(2\pi)^3}\,d^3\mathbf k.
+$$
+
+[Simultaneous bounds](../UV/HeatBulkMagneticInterval.lean) hold for almost every $x>0$. In particular, the [tail estimate](../UV/HeatBulkMagneticTail.lean) and [soft estimate](../UV/HeatBulkMagneticUpper.lean) give
+
+$$
+\left|x^2 G_f(x)-x+B\right|\le
+\frac{(b+\eta)^2}{x}+2\delta x e^{-a\sqrt{x}},
+\qquad
+G_f(x)\le\frac{1-ce^2}{x+b}<\frac1{x+B}\quad(0<x<b).
+$$
+
+**Why positivity fails.** Suppose a positive measure $\rho$ on $s\ge0$ produced the readings through the unsubtracted transform $H(x)=\int (x+s)^{-1}\,d\rho(s)$. The [extended-integral proof](../UV/HeatBulkMagneticRaw.lean) starts with no assumption of finite mass or moments. A single finite nonzero-window test yields integrability at some positive frequency. [Local continuity](../UV/HeatBulkMagneticPositive.lean) and [localization](../UV/HeatBulkMagneticBarrier.lean) force the same continuous envelopes on $H$ at every positive frequency. The [two tail coefficients](../UV/HeatBulkMagneticCoefficients.lean) then give
+
+$$
+xH(x)\longrightarrow 1,\qquad
+x(1-xH(x))\longrightarrow B .
+$$
+
+[Monotone convergence](../UV/HeatBulkMagneticSumRules.lean), applied first to $x/(x+s)$ and then to $sx/(x+s)$, gives $\rho([0,\infty))=1$ and $\int s\,d\rho=B$. The [tangent inequality](../UV/HeatBulkMagneticJensen.lean) forces $H(x)\ge1/(x+B)$, contradicting the soft estimate already at $x=b/2$ for this continuous candidate. No prescribed value of the original measurable covariance on an exceptional slice is used.
+
+The proof excludes both [almost-everywhere equality and equality on all such time windows](../UV/HeatBulkMagneticObstruction.lean). A [positive transfer measure](../UV/HeatBulkMagneticTransfer.lean) with parameter $E\ge0$ would give $\rho$ by pushing $2E\,d\mu(E)$ through $E\mapsto E^2$. The tests vanish in a neighborhood of zero frequency, so an additional static term cannot change the contradiction. The argument requires neither uniqueness nor rotational invariance of the limiting law.
 
 ### Massless susceptibility at real charge
 
@@ -1349,7 +1383,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 544 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 49 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 566 verified displays, 178 partial proofs, 263 definitions or hypotheses, two external dependencies and 108 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 544 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 49 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 569 verified displays, 176 partial proofs, 263 definitions or hypotheses, two external dependencies and 107 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

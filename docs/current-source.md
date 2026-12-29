@@ -109,7 +109,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:closure-native-perimeter-uv](../paper/current/UV.tex#L17600) | verified |
 | [prop:spex-photon-uv](../paper/current/UV.tex#L17711) | verified |
 | [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | verified |
-| [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | partial |
+| [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | verified |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
 | [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | verified |
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | verified |
