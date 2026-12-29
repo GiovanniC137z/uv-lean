@@ -7523,6 +7523,23 @@
         "UV.PauliFierz.Charge.mobile_transfer"
       ],
       "scope": "Both equalities are proved for the spectral probability of the actual mobile Hamiltonian. The one-photon term depends on the total spatial momentum. The two-photon term is strictly positive at nonzero charge including at rest. The mixed law adds the variance of the fibre means."
+    },
+    "unnumbered-1024": {
+      "status": "verified",
+      "lean": [
+        "UV.PhotonLimit.reverse_weight",
+        "UV.PhotonLimit.projected_center",
+        "UV.PhotonLimit.center",
+        "UV.PhotonLimit.sources",
+        "UV.PhotonLimit.finite_sources",
+        "UV.PhotonLimit.projected_exp",
+        "UV.PhotonLimit.uncap",
+        "UV.PhotonLimit.cap_limit",
+        "UV.PhotonLimit.slab_mgf",
+        "UV.PhotonLimit.estimates",
+        "UV.PhotonLimit.long_slab"
+      ],
+      "scope": "For the complete, normalized neutral slab at weak charge, every real t and every source of finite free norm, the exponential moment exists and is bounded by exp(t²‖u‖²/(2(1−δ))). The source norm squared is the free variance. Opposite tilts give a product bound, exact joint reversal gives its square root and a capped-integral limit removes the finite projections."
     }
   }
 }

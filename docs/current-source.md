@@ -188,7 +188,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:reference-test-uv](../paper/current/UV.tex#L44006) | verified |
 | [cor:reference-spin-uv](../paper/current/UV.tex#L44131) | verified |
 | [thm:closing-uv-positive-susceptibility](../paper/current/UV.tex#L44205) | verified |
-| [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | partial |
+| [cor:closing-uv-pair-bulk](../paper/current/UV.tex#L44350) | verified |
 | [prop:uv-rigid-spectral-atom](../paper/current/UV.tex#L44513) | verified |
 | [prop:entire-bubble-remainder](../paper/current/UV.tex#L45163) | verified |
 | [cor:Gaussian-growth-obstruction](../paper/current/UV.tex#L45250) | verified |

@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 195 proved named results, two partial results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 196 proved named results, one partial result and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -318,10 +318,31 @@ The [logarithms converge in mean](../UV/ZeroKuboVacRemove.lean) at fixed
 volume. A [common subsequence of actual determinants](../UV/ZeroKuboVacPreparation.lean)
 then converges almost surely to the positive weight used to take
 [normalized centered moments](../UV/ZeroKuboVacSusceptibility.lean).
-The comparison passes to every limit in which the two tested forms
-converge. The [bulk corollary](../paper/current/UV.tex#L44350) also asks
-for stationary limits, time-reflection positivity and a positive spectral
-representation. Those claims remain separate.
+The comparison passes to every limit in which the two tested forms converge.
+
+### Stationary photons from neutral slabs
+
+The [bulk corollary](../paper/current/UV.tex#L44350-L44360) has a [joint Lean theorem](../UV/PhotonLimitPairBulk.lean). Its input is the same two-band system with $a,\sigma>0$ and $2|g|<m$. A [uniform price bound](../UV/PhotonLimitPacket.lean) $C$ fixes the sufficient weak-charge range $\delta=52192\,Cq^2<1$. The conclusion holds for any such bound. The [slab exponential estimate](../UV/PhotonLimitSlabMGF.lean) holds for every real tilt $t$ and every source $u$ of finite free norm. The source variance in the free vacuum is $\|u\|^2$. Reversing **both** Gaussian fields makes the opposite source integrals equal and the product estimate gives
+
+$$
+\mathbb E\exp(t A(u))\ \le\ \exp\!\left(\frac{t^2\|u\|^2}{2(1-\delta)}\right).
+$$
+
+**One law and two ordered limits.** The [first extraction](../UV/PhotonLimitFirstLimit.lean) lets the half-duration $L$ diverge at fixed $R$. The [second extraction](../UV/PhotonLimitSecondLimit.lean) lets $R$ diverge. The selected sequences work simultaneously for all the test fields. Lean constructs [samplewise continuous functionals](../UV/PhotonLimitTemperedVector.lean) on spatial-vector Schwartz tests of spacetime, annihilating all spatial gradients off a single null event. [Both weak limits](../UV/PhotonLimitOrder.lean) hold for every bounded continuous observation in the topology of pointwise convergence on the tests. The finite characteristic functionals are those of the original normalized neutral preparations. The [stationary law](../UV/PhotonLimitStationaryLaw.lean) is invariant under spacetime translations. No ground eigenvector assumption enters the limit.
+
+**Which field is measured?** In the extraction the smoothed coordinates have multiplier $(1+|k|^2)^{-3}$. The [inverse differential operation](../UV/PhotonLimitUndo.lean) on the tests cancels this multiplier on each leg. The [torus sum](../UV/PhotonLimitBoxTest.lean) and [continuum Maxwell comparison](../UV/PhotonLimitExactForms.lean) concern the original field. The limiting law has zero mean. Its variance on $f$ lies between $\langle f,C_T f\rangle/(1+\delta)$ and $\langle f,C_T f\rangle/(1-\delta)$ with $C_T$ the free transverse covariance. The [reflected slab inequality](../UV/PhotonLimitSewLimit.lean) passes to magnetic readings by spatial curl. [Density of characters and countable dependence](../UV/PhotonLimitAllPositive.lean) give $\mathbb E[F(B_{-})\overline{F(B_{+})}]\ge0$ for every measurable function of the positive-time test readings that is square-integrable on both histories. Here $B_-$ denotes the readings after time reflection.
+
+**Where the spectral weight sits.** The [spatial Fourier identity](../UV/PhotonLimitSpectralForm.lean) identifies the kernel of this same tested covariance. [One exceptional null set](../UV/PhotonLimitPolarized.lean) works for every real unit polarization perpendicular to $k\ne0$. The time kernel for each such mode is the Laplace transform on $t\ge0$ of a finite positive measure $\mu$ on $E>0$. Pushing $2E\,d\mu$ forward by $E\mapsto E^2$ gives $\rho$. Its Stieltjes transform at every $x>0$ obeys the Maxwell bounds with free value $1/(x+|k|^2)$. The [unnormalized estimate](../UV/PhotonLimitBand.lean) is
+
+$$
+\frac{1}{1+\delta}\le \rho([0,\infty))\le\frac{1}{1-\delta},
+\qquad
+\rho\!\left\{z:\left|z/|k|^2-1\right|\ge\eta\right\}
+\le \frac{(2+\eta)(3+\eta)}{\eta^2}\frac{6\delta}{1-\delta^2}
+\quad(\eta>0).
+$$
+
+At $\delta<1/73$ the measure has strictly positive weight below $2|k|^2$, down to arbitrarily soft modes. This excludes a uniform positive gap in this regime. Subsequence uniqueness, a photon atom and a relativistic chiral completion do not follow from the estimate.
 
 ### Fixed-width Dirac graphs
 
@@ -744,7 +765,7 @@ The [positive scalar example](../UV/ShellVariation.lean) shows why pointwise reg
 
 At fixed positive width, [the chord integral](../UV/RelativePairTail.lean) satisfies $x I(x) \to 2$. For $m>0$, [the Stieltjes calculation](../UV/PairStieltjes.lean) gives the same leading coefficient for $S\rho(S)$ and the transform multiplied by $X/\log(X/m^2)$. The proof controls the integrated error on both a finite interval and the tail. This calculation concerns one specified two-particle channel. It leaves the interacting reconstruction, the sharper second-order remainder for the chord and uniformity as depth vanishes separate.
 
-**[Finite subtractions](../paper/current/UV.tex#L33635).** [Lagrange interpolation](../UV/DispersionNodes.lean) cancels the contact polynomial and the subtraction terms at every finite order. Only the subtracted kernels need to be integrable. Positive mass on a finite band excludes simultaneous zeros at the requisite distinct nodes and also excludes $X F(X) \to 0$. Independently, [the photon-band estimate](../UV/PhotonBand.lean) needs a normalized positive squared-energy law and two response inequalities. For a general positive law, the [bulk calculation](../UV/PhotonMass.lean) starts with the comparisons at every positive squared frequency and derives both total-mass bounds. It gives the unnormalized factor $6\delta/(1-\delta^2)$. Taking $\eta=1$ gives positive weight below $2k^2$ when $\delta<1/73$, a sufficient condition for excluding a uniform gap along soft modes. The construction of the stationary state, reflection positivity and the comparison estimates remain open.
+**[Finite subtractions](../paper/current/UV.tex#L33635).** [Lagrange interpolation](../UV/DispersionNodes.lean) cancels the contact polynomial and the subtraction terms at every finite order. Only the subtracted kernels need to be integrable. Positive mass on a finite band excludes simultaneous zeros at the requisite distinct nodes and also excludes $X F(X) \to 0$. Independently, [the photon-band estimate](../UV/PhotonBand.lean) needs a normalized positive squared-energy law and two response inequalities. For a general positive law, the [bulk calculation](../UV/PhotonMass.lean) starts with the comparisons at every positive squared frequency and derives both total-mass bounds. It gives the unnormalized factor $6\delta/(1-\delta^2)$. Taking $\eta=1$ gives positive weight below $2k^2$ when $\delta<1/73$, a sufficient condition for excluding a uniform gap along soft modes. The [stationary two-band construction](#stationary-photons-from-neutral-slabs) supplies these hypotheses for the bulk law.
 
 **[Joint openings and recoil](../paper/current/UV.tex#L39162).** The [finite Schmidt estimate](../UV/SchmidtLoss.lean) bounds coherent loss from the individual product-packet losses. The [normal-section calculation](../UV/RecoilSection.lean) computes the Fisher coefficient for $d>5$, including 248. The operator-domain argument identifying the spectral variance is still open. Given that variance, the [spectral bounds](../UV/RecoilLaw.lean) exclude the large-momentum single-phase fixed point and bound each outgoing projection. For a measurable spectral probability kernel, the [direct transverse graph](../UV/RecoilGraph.lean) is jointly integrable for a gapped positive mass law of finite first moment. A [separate transit estimate](../UV/TransitRecoil.lean) starts from the instantaneous-rate flow and the entry second moment. Neither estimate supplies a physical current or a unitary transfer construction.
 
@@ -1282,7 +1303,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 565 verified displays, 178 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 566 verified displays, 178 partial proofs, 263 definitions or hypotheses, two external dependencies and 108 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
