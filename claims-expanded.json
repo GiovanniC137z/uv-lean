@@ -4514,10 +4514,34 @@
         "UV.HeatBulk.Volume.Magnetic.lift",
         "UV.HeatBulk.Volume.Magnetic.Annulus.no_transfer",
         "UV.HeatBulk.Volume.Magnetic.obstruction",
-        "UV.HeatBulk.Volume.Magnetic.bulk_magnetic_uv"
+        "UV.HeatBulk.Volume.Magnetic.bulk_magnetic_uv",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.density_int",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.equal_time",
+        "UV.HeatBulk.Volume.Magnetic.line_swap",
+        "UV.HeatBulk.Volume.Magnetic.Window.cosine_inverse",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.lag_measurement",
+        "UV.HeatBulk.Volume.Magnetic.one_rate",
+        "UV.HeatBulk.Volume.Magnetic.rate_mixture",
+        "UV.HeatBulk.Volume.Magnetic.mixed_probe",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.no_laplace",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.fails",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.witness",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.pair_bound",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.product_read",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.mode_limit",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.probe_phase",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.reflected",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.reading_limit",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.flip_field",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.Future.curl_zero",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.combination_future",
+        "UV.HeatBulk.Volume.Magnetic.TimeTest.form_identity",
+        "UV.HeatBulk.Volume.Magnetic.Annulus.negative",
+        "UV.HeatBulk.Volume.Magnetic.Obstruction.reflection",
+        "UV.HeatBulk.Volume.Magnetic.bulk_reflection_obstruction_uv"
       ],
       "lean_projects": {},
-      "scope": "For each a,m > 0, Lean gives a common positive radius, deficit coefficient and charge interval. For real charge in the interval, any sequence R → ∞ has a subsequence of the exact transverse heat-link laws converging on the space of tempered distributions. All such limits are stationary, centered and transverse with the two anisotropic covariance bounds and common soft estimate on one conull set. At nonzero charge a normalized real spatial curl test chosen before the limit excludes unsubtracted positive spectral representations both almost everywhere and on smooth time windows away from zero. The proof derives the transfer weight and first moment, permits a static component and requires no rotational symmetry of the limit. No uniqueness or universal obstruction for other models is asserted.",
+      "scope": "For each a,m > 0, Lean gives a common positive radius, deficit coefficient and charge interval. For real charge in the interval, any sequence R → ∞ has a subsequence of the exact transverse heat-link laws converging on the space of tempered distributions. All such limits are stationary, centered and transverse with the two anisotropic covariance bounds and common soft estimate on one conull set. At nonzero charge a normalized real spatial curl test chosen before the limit excludes unsubtracted positive spectral representations both almost everywhere and on smooth time windows away from zero. The proof derives the transfer weight and first moment, permits a static component and requires no rotational symmetry of the limit. No uniqueness or universal obstruction for other models is asserted. Lean additionally proves a negative reflected second moment on an actual real Schwartz magnetic test supported a positive distance from the reflection plane. The time weights can depend on the limit. This is a consequence for the same heat-link model, counted once.",
       "statement_change": "new"
     },
     {
@@ -7579,7 +7603,7 @@
       "title_tex": "All electric orders for the dispersive charged action",
       "source_line": 23200,
       "statement_tex": "Under the finite-slab, torus and preparation hypotheses of\nProposition~\\ref{prop:carrier-flight-uv}, the same action has\nabsolutely UV-finite dressed graph coefficients at every finite\nelectric order and every finite real pair-hopping strength.\nThe bound includes charged carrier space and time modes, independent\nphoton four-momenta and the moving normal path. The real-coupling\ndiagonal vacuum transfer is finite and strictly positive.",
-      "status": "verified",
+      "status": "partial",
       "lean": [
         "UV.Flight.normalized_current",
         "UV.Flight.current_exhaustion",
@@ -7657,7 +7681,7 @@
         "UV.OpticalMoment.AllStrength.Terms.Expr.iterate"
       ],
       "lean_projects": {},
-      "scope": "At arbitrary finite real hopping on the finite calibrated slab and torus, with zero harmonic photon, the dispersive charged graph coefficients have absolute joint integrals at each finite electric order. The unmarked heat matrix and its adjoint use the exact one-sided rate √(m²+|k|²). The full Schur inverses and product over all charged sites are controlled on the common path. Reflected gluing and the shrinking-prefix limit imply a finite strictly positive real vacuum for every nonzero allowed preparation. Marked flight and heat contacts, the two-cut one-contact split, identity gaps, charged endpoints, real carrier frequencies, spin labels, lattice routings, Wick modes, determinant weight and the normal trace are retained. Includes triangular normalization and finite connected subtractions. This is a coefficient theorem with the diagonal empty reference. It asserts neither a local-sea identification nor summability in electric charge.",
+      "scope": "At arbitrary finite real hopping on the finite calibrated slab and torus, with zero harmonic photon, the dispersive charged graph coefficients have absolute joint integrals at each finite electric order. The unmarked heat matrix and its adjoint use the exact one-sided rate √(m²+|k|²). The full Schur inverses and product over all charged sites are controlled on the common path. At zero electric charge, reflected gluing and the shrinking-prefix limit give a finite strictly positive real vacuum for every nonzero allowed preparation. Strict positivity and finiteness of the full diagonal vacuum transfer at arbitrary nonzero real electric charge remain open. Marked flight and heat contacts, the two-cut one-contact split, identity gaps, charged endpoints, real carrier frequencies, spin labels, lattice routings, Wick modes, determinant weight and the normal trace are retained. Includes triangular normalization and finite connected subtractions. This is a coefficient theorem with the diagonal empty reference. It asserts neither a local-sea identification nor summability in electric charge.",
       "statement_change": "new"
     },
     {
