@@ -3896,12 +3896,22 @@
       "scope": "The total Hamiltonian is prescribed as the free form plus the nonnegative integrated row square."
     },
     "unnumbered-551": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
         "UV.MagneticFiber.Preparation.magnetic_series",
-        "UV.MagneticFiber.Preparation.pair_series"
+        "UV.MagneticFiber.Preparation.pair_series",
+        "UV.Conversion.Local.overlap_value",
+        "UV.Conversion.Local.overlap_int",
+        "UV.Conversion.Local.overlap_strict",
+        "UV.Conversion.Local.actual_projection",
+        "UV.Conversion.Local.projected_strict",
+        "UV.Conversion.Local.conversion_weights",
+        "UV.Conversion.Local.signal",
+        "UV.Conversion.Model.isolated",
+        "UV.Conversion.Model.positive_current",
+        "UV.Conversion.Model.current_exists"
       ],
-      "scope": "The magnetic and pair factors have exact pointwise series at the same width sample. The current projection and strict positivity of the shared-width expectation remain open."
+      "scope": "With total spatial momentum k and relative integration variable l, the two separate heat factors and the magnetic Poisson factor at one normal sample multiply to exp(−a|k|−a²(|k−l|²+|l|²)). The projected pair matrix element equals its strictly positive standard Gaussian expectation. This yields a nonzero triplet projection for any nonzero compact curl packet at positive coupling."
     },
     "unnumbered-552": {
       "status": "partial",
