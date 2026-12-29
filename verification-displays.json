@@ -3565,12 +3565,16 @@
       "scope": "Defines the volume-averaged harmonic readout for the represented connector."
     },
     "unnumbered-506": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.MassTower.readout_tail",
-        "UV.MassTower.readout_laplace"
+        "UV.OpticalMoment.Model.Tower.Visits.jump_only",
+        "UV.OpticalMoment.Model.Tower.Visits.at_height",
+        "UV.OpticalMoment.Model.Tower.Visits.integrated_jump",
+        "UV.OpticalMoment.Model.Tower.Visits.expected",
+        "UV.OpticalMoment.Model.Tower.Visits.decay",
+        "UV.Flight.radial_moment"
       ],
-      "scope": "The independent visit gives the inverse fifteenth-power damping. The other factor in the claimed integrated jump moment still requires control of the flight measure."
+      "scope": "For every massive channel, nonzero torus momentum and polarization of norm at most one, integrate the actual chord against the massive jump intensity and the independent 15a¹⁴ da visit. For every integer l≥2 and real ε the bound is C_l (1+k)^(1+lε) (1+k)^(-15), uniformly in the mass. This includes odd l."
     },
     "unnumbered-507": {
       "status": "verified",
@@ -3581,12 +3585,25 @@
       "scope": "The marked visit integral is finite precisely for bε below 49/4, hence under the stated stronger marking condition. Both reciprocal power contributions are evaluated."
     },
     "unnumbered-508": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.OpticalPairVolume.frozen_log_bounds",
-        "UV.OpticalPairVolume.PairEvolution.pathwise_upper"
+        "UV.OpticalMoment.Model.Tower.Hop.exit_nuclear",
+        "UV.OpticalMoment.Model.Tower.Hop.doubled",
+        "UV.OpticalMoment.Model.Tower.Hop.twice",
+        "UV.OpticalMoment.Model.Tower.Hop.improve",
+        "UV.OpticalMoment.Model.Tower.Hop.lower",
+        "UV.OpticalMoment.Model.Tower.Hop.logarithm",
+        "UV.OpticalMoment.Model.Tower.Hop.zcontinuous",
+        "UV.OpticalMoment.Model.Tower.Hop.product",
+        "UV.OpticalMoment.Model.Tower.Hop.bulk_log",
+        "UV.OpticalMoment.Model.Tower.Hop.pressure",
+        "UV.OpticalMoment.Model.Tower.Factor.cut_det",
+        "UV.OpticalMoment.Model.Tower.Factor.gluing",
+        "UV.OpticalMoment.Model.Tower.Rates.relay_adjoint",
+        "UV.OpticalMoment.Model.Tower.mixed_one",
+        "UV.OpticalMoment.Model.Tower.Hop.slab_cost"
       ],
-      "scope": "Two-slot logarithmic and evolution estimates are proved. The bound in terms of the full normal-tower Hilbert–Schmidt norm needs the many-channel extension."
+      "scope": "The fixed-momentum slab determinant has log between zero and T² times the squared Hilbert–Schmidt norm of the complete physical pair matrix. Splitting at T/2, summable exit rows permit determinant reduction without an inverse boundary inclusion. The diagonal Gram factor is at least one. Iterating the doubling inequality against a quadratic small-time estimate proves the lower bound."
     },
     "unnumbered-509": {
       "status": "verified",
