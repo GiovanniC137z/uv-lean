@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-707 of 758 labels have an individual mapping, including 542 verified, 38 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+709 of 758 labels have an individual mapping, including 544 verified, 38 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -318,7 +318,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:softward-torus-uv](../paper/current/UV.tex#L8244) | verified |
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | No separate equation mapping |
 | [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | No separate equation mapping |
-| [eq:softward-anisotropic-uv](../paper/current/UV.tex#L8571) | No separate equation mapping |
+| [eq:softward-anisotropic-uv](../paper/current/UV.tex#L8571) | verified |
 | [eq:s6-square-response](../paper/current/UV.tex#L8604) | No separate equation mapping |
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |
 | [eq:s6-freepole](../paper/current/UV.tex#L8774) | verified |
@@ -583,7 +583,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:physical-relative-pair-uv](../paper/current/UV.tex#L17337) | verified |
 | [eq:physical-relative-pair-density-uv](../paper/current/UV.tex#L17356) | verified |
 | [eq:closure-native-flux-uv](../paper/current/UV.tex#L17512) | verified |
-| [eq:bulk-uniform-four-uv](../paper/current/UV.tex#L17985) | No separate equation mapping |
+| [eq:bulk-uniform-four-uv](../paper/current/UV.tex#L17985) | verified |
 | [eq:sp-uv-mobile-transfer](../paper/current/UV.tex#L18239) | definition_or_hypothesis |
 | [eq:closure-uv-radial-light](../paper/current/UV.tex#L18368) | definition_or_hypothesis |
 | [eq:closure-uv-radial-sandwich](../paper/current/UV.tex#L18393) | verified |

@@ -7107,5 +7107,44 @@
       "UV.HeatRotation.first_axis",
       "UV.HeatRotation.first_block"
     ]
+  },
+  "eq:softward-anisotropic-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.HeatBulk.Volume.sampled_price",
+      "UV.HeatBulk.Source.cutoff",
+      "UV.HeatBulk.Volume.all_lower",
+      "UV.HeatBulk.Volume.screen_read",
+      "UV.HeatBulk.Volume.anisotropic",
+      "UV.HeatBulk.Volume.exact_form"
+    ],
+    "scope": "At fixed positive a and m and every R ≥ 1, the full finite-volume transverse covariance lies above the inverse Maxwell form with denominator 1 + δ exp(−2a‖p‖), for all real charges. It lies below the corresponding form with 1 − δ exp(−2a‖p‖) for δ = C(a,m)e² < 1. The estimates hold on the unsampled field for every test of finite free variance. The proof optimizes the shifted Gaussian integral separately on each mode."
+  },
+  "eq:bulk-uniform-four-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.HeatBulk.Source.correction",
+      "UV.HeatBulk.Source.finite",
+      "UV.HeatBulk.Charge.slash",
+      "UV.HeatBulk.Charge.even",
+      "UV.HeatBulk.Fluctuation.lifted",
+      "UV.HeatBulk.Fluctuation.wound",
+      "UV.HeatBulk.Fluctuation.Packet.radial",
+      "UV.HeatBulk.Fluctuation.mixed_exact",
+      "UV.HeatBulk.Volume.Lattice.mass",
+      "UV.HeatBulk.Volume.clocks",
+      "UV.HeatBulk.Volume.mark",
+      "UV.HeatBulk.Volume.finite_fourth",
+      "UV.HeatBulk.Volume.uniform_four",
+      "UV.HeatBulk.Volume.zero_mean",
+      "UV.HeatBulk.Volume.measured",
+      "UV.HeatBulk.Volume.uniform_moment",
+      "UV.HeatBulk.Volume.cov_inner",
+      "UV.HeatBulk.Volume.op_identity",
+      "UV.HeatBulk.Volume.unique_operator",
+      "UV.HeatBulk.Volume.bulk_uniform_four",
+      "UV.HeatBulk.Volume.operator_expansion"
+    ],
+    "scope": "For a,m > 0, R ≥ 1 and δ = C(a,m)e² ≤ 1/8, the exact covariance in unit free-variance coordinates differs from identity plus e² times the whitened deterministic Hessian by at most K(a,m)e⁴ in operator norm. The coefficient is the unique continuous symmetric extension of the field Hessian on every finite Fourier direction, computed by the ordinary log determinant at unit charge. The actual normalized photon tilt gives the covariance, including the zero-charge case. The proof uses finite differences, with no assumption on independence under that tilt."
   }
 }

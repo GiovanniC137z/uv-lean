@@ -2436,9 +2436,22 @@
       "status": "partial",
       "lean": [
         "UV.HeatMaxwell.heat_native_determinant_hessian",
-        "UV.HeatMaxwell.heat_native_response_trace"
+        "UV.HeatMaxwell.heat_native_response_trace",
+        "UV.HeatBulk.Source.correction",
+        "UV.HeatBulk.Source.finite",
+        "UV.HeatBulk.Charge.slash",
+        "UV.HeatBulk.Charge.even",
+        "UV.HeatBulk.Fluctuation.lifted",
+        "UV.HeatBulk.Fluctuation.wound",
+        "UV.HeatBulk.Fluctuation.Packet.radial",
+        "UV.HeatBulk.Fluctuation.mixed_exact",
+        "UV.HeatBulk.Volume.Lattice.mass",
+        "UV.HeatBulk.Volume.clocks",
+        "UV.HeatBulk.Volume.mark",
+        "UV.HeatBulk.Volume.finite_fourth",
+        "UV.HeatBulk.Volume.uniform_four"
       ],
-      "scope": "The heat-link determinant supplies the zero-field two-mark coefficient with both bubble and contact. Its finite-box comparison with the interacting mean Hessian, including a uniform fourth-order remainder, is still open."
+      "scope": "For every finite Fourier projection the expected central difference differs from the zero-field central difference by at most a volume-independent constant times e⁴ times the squared free direction norm and squared step. Lean proves the limit of the deterministic difference and the full covariance expansion. This route does not yet identify the expected classical second derivative at a random background with the differentiated integral in the display."
     },
     "unnumbered-374": {
       "status": "partial",

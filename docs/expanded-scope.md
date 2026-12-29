@@ -178,6 +178,25 @@ $c_j(I-vv^{\mathsf T})$ on the transverse space. The
 each coordinate axis. That coefficientwise argument leaves summability in the electric charge open.
 The next result compares the exact weights directly.
 
+### The fourth-order heat-link estimate
+
+The [operator estimate](../UV/HeatBulkUniformOperator.lean) concerns the heat-link source at $a,m>0$ and period $2\pi R$, $R\ge1$. Write $Q_R$ for the zero-mean transverse Maxwell operator. In coordinates of unit free variance the [exact covariance](../UV/HeatBulkCoefficient.lean) is $Q_R^{1/2}G_RQ_R^{1/2}$. For $\delta=C(a,m)e^2\le1/8$, Lean proves the [display at line 17985](../paper/current/UV.tex#L17981-L17986),
+
+$$
+\left\|Q_R^{1/2}G_RQ_R^{1/2}-I-e^2 Q_R^{-1/2}B_RQ_R^{-1/2}\right\|
+\le K(a,m)e^4 .
+$$
+
+The norm is taken on the full real space of square-summable Fourier coordinates. Both constants are fixed before choosing $R$ or the probe. The [anisotropic comparison](../UV/HeatBulkForms.lean) on the original unsampled field keeps $e^{-2a|p|}$ inside each of the two denominators $1\pm\delta e^{-2a|p|}$. The [lower bound](../UV/HeatBulkLower.lean) holds at every real charge. The upper bound needs $\delta<1$.
+
+**Why the error is fourth order.** The [Gaussian midpoint argument](../UV/HeatBulkCorrection.lean) controls the connected response by an averaged central difference of the log determinant, up to a term quadratic in $\delta$. [Charge reversal](../UV/HeatBulkReversal.lean) follows from the signed permutation of the four spin indices under conjugation. To compare with zero background, one can therefore take a second difference in the background as well as one in the test.
+
+* [Line moments](../UV/HeatBulkLineMoment.lean) follow from the earlier all-mass bound and [four-dimensional mode counting](../UV/HeatBulkMass.lean). The tilted law need not factor over modes.
+* At every root, [all winding images](../UV/HeatBulkWinding.lean) use the same gauge. Two marked insertions and the contact term are bounded together with the [variations of the radial inverses](../UV/HeatBulkGap.lean). The widened kernel is used only for bounds. [One common translation](../UV/HeatBulkChoose.lean) per quadrature suffices to [pass to the true determinant](../UV/HeatBulkExact.lean).
+* The [finite-direction estimate](../UV/HeatBulkUniform.lean) survives removal of the projection. Comparing the scaled covariances at two weak charges cancels the deterministic Hessian. Polarization gives [convergence in operator norm](../UV/HeatBulkNormLimit.lean). The limit is the [unique symmetric extension](../UV/HeatBulkIdentity.lean) from all finite directions of the ordinary log determinant's [unit-charge Hessian](../UV/HeatBulkHessian.lean).
+
+This proves the expansion by finite differences. The separate score identities and the classical expected Hessian in the manuscript's intermediate argument have their own entries in the [display ledger](displays-expanded.md). The operator estimate alone does not determine the sign at soft momentum.
+
 ### Massless susceptibility at real charge
 
 For the [two susceptibility theorems](../paper/current/UV.tex#L8338-L8445)
@@ -1303,7 +1322,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 566 verified displays, 178 partial proofs, 263 definitions or hypotheses, two external dependencies and 108 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 544 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 49 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 566 verified displays, 178 partial proofs, 263 definitions or hypotheses, two external dependencies and 108 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

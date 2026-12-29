@@ -4402,10 +4402,37 @@
         "UV.MagneticObstruction.three_frequencies",
         "UV.MagneticObstruction.lower",
         "UV.MagneticObstruction.gap",
-        "UV.MagneticObstruction.no_positive_representation"
+        "UV.MagneticObstruction.no_positive_representation",
+        "UV.HeatBulk.Volume.sampled_price",
+        "UV.HeatBulk.Source.cutoff",
+        "UV.HeatBulk.Volume.all_lower",
+        "UV.HeatBulk.Volume.screen_read",
+        "UV.HeatBulk.Volume.anisotropic",
+        "UV.HeatBulk.Volume.exact_form",
+        "UV.HeatBulk.Source.correction",
+        "UV.HeatBulk.Source.finite",
+        "UV.HeatBulk.Charge.slash",
+        "UV.HeatBulk.Charge.even",
+        "UV.HeatBulk.Fluctuation.lifted",
+        "UV.HeatBulk.Fluctuation.wound",
+        "UV.HeatBulk.Fluctuation.Packet.radial",
+        "UV.HeatBulk.Fluctuation.mixed_exact",
+        "UV.HeatBulk.Volume.Lattice.mass",
+        "UV.HeatBulk.Volume.clocks",
+        "UV.HeatBulk.Volume.mark",
+        "UV.HeatBulk.Volume.finite_fourth",
+        "UV.HeatBulk.Volume.uniform_four",
+        "UV.HeatBulk.Volume.zero_mean",
+        "UV.HeatBulk.Volume.measured",
+        "UV.HeatBulk.Volume.uniform_moment",
+        "UV.HeatBulk.Volume.cov_inner",
+        "UV.HeatBulk.Volume.op_identity",
+        "UV.HeatBulk.Volume.unique_operator",
+        "UV.HeatBulk.Volume.bulk_uniform_four",
+        "UV.HeatBulk.Volume.operator_expansion"
       ],
       "lean_projects": {},
-      "scope": "For a positive squared-energy representation, a three-frequency kernel inequality proves the Jensen lower envelope from the two high-frequency coefficients. It needs no separate finite mass or first moment assumption. This contradicts the strict annular upper estimate even if that estimate holds only almost everywhere on a positive open interval. Construction and stationarity of the limiting laws, their uniform estimates and the production of this smeared magnetic mode with these asymptotics remain open.",
+      "scope": "At fixed depth and mass, Lean proves the exact finite-box covariance comparisons with both momentum-dependent weights, charge reversal, mean zero, fourth moment control and the volume-uniform fourth-order operator norm expansion. The separate three-frequency inequality contradicts a positive spectral representation once the high-frequency asymptotics and strict annular upper bound hold. The stationary bulk laws, negative soft Hessian bound for the appropriate transverse modes and construction of a magnetic observable satisfying the obstruction in each limit remain to be joined and proved.",
       "statement_change": "new"
     },
     {
@@ -17123,6 +17150,20 @@
       ]
     },
     {
+      "label": "eq:softward-anisotropic-uv",
+      "source_line": 8441,
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Volume.sampled_price",
+        "UV.HeatBulk.Source.cutoff",
+        "UV.HeatBulk.Volume.all_lower",
+        "UV.HeatBulk.Volume.screen_read",
+        "UV.HeatBulk.Volume.anisotropic",
+        "UV.HeatBulk.Volume.exact_form"
+      ],
+      "scope": "At fixed positive a and m and every R ≥ 1, the full finite-volume transverse covariance lies above the inverse Maxwell form with denominator 1 + δ exp(−2a‖p‖), for all real charges. It lies below the corresponding form with 1 − δ exp(−2a‖p‖) for δ = C(a,m)e² < 1. The estimates hold on the unsampled field for every test of finite free variance. The proof optimizes the shifted Gaussian integral separately on each mode."
+    },
+    {
       "label": "eq:closure-heat-maxwell-sign-uv",
       "source_line": 8603,
       "status": "verified",
@@ -20531,6 +20572,35 @@
         "UV.TemporalRay.normal_minimizer_unique",
         "UV.TemporalRay.normal_curvature_response"
       ]
+    },
+    {
+      "label": "eq:bulk-uniform-four-uv",
+      "source_line": 17791,
+      "status": "verified",
+      "lean": [
+        "UV.HeatBulk.Source.correction",
+        "UV.HeatBulk.Source.finite",
+        "UV.HeatBulk.Charge.slash",
+        "UV.HeatBulk.Charge.even",
+        "UV.HeatBulk.Fluctuation.lifted",
+        "UV.HeatBulk.Fluctuation.wound",
+        "UV.HeatBulk.Fluctuation.Packet.radial",
+        "UV.HeatBulk.Fluctuation.mixed_exact",
+        "UV.HeatBulk.Volume.Lattice.mass",
+        "UV.HeatBulk.Volume.clocks",
+        "UV.HeatBulk.Volume.mark",
+        "UV.HeatBulk.Volume.finite_fourth",
+        "UV.HeatBulk.Volume.uniform_four",
+        "UV.HeatBulk.Volume.zero_mean",
+        "UV.HeatBulk.Volume.measured",
+        "UV.HeatBulk.Volume.uniform_moment",
+        "UV.HeatBulk.Volume.cov_inner",
+        "UV.HeatBulk.Volume.op_identity",
+        "UV.HeatBulk.Volume.unique_operator",
+        "UV.HeatBulk.Volume.bulk_uniform_four",
+        "UV.HeatBulk.Volume.operator_expansion"
+      ],
+      "scope": "For a,m > 0, R ≥ 1 and δ = C(a,m)e² ≤ 1/8, the exact covariance in unit free-variance coordinates differs from identity plus e² times the whitened deterministic Hessian by at most K(a,m)e⁴ in operator norm. The coefficient is the unique continuous symmetric extension of the field Hessian on every finite Fourier direction, computed by the ordinary log determinant at unit charge. The actual normalized photon tilt gives the covariance, including the zero-charge case. The proof uses finite differences, with no assumption on independence under that tilt."
     },
     {
       "label": "eq:sp-uv-mobile-transfer",
