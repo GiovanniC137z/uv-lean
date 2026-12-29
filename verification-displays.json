@@ -2963,12 +2963,15 @@
       "scope": "For τ=κr^α and a=r^γ with γ≥α/2 and 0<r≤1, the ratio is bounded above and below by explicit positive multiples of r^(α/2−γ)."
     },
     "unnumbered-447": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.OpticalPairVolume.radius_hop_sum",
-        "UV.SectorPlane.ordered_torus_periodized_hop_depth"
+        "UV.WilsonForm.Band.op_one",
+        "UV.WilsonForm.Band.uniform_spatial",
+        "UV.WilsonForm.Band.square_bill",
+        "UV.WilsonForm.Band.matrix_cost",
+        "UV.WilsonForm.Band.spatial_exact"
       ],
-      "scope": "The Gaussian spatial sum and lifted kernel controls are present. A joint Schur and Hilbert–Schmidt bound uniform in arbitrary real gauge backgrounds is open."
+      "scope": "For every real Wilson background and every 0 < r < 1, the Schur estimate controls the spatial operator by D r^(−bα/2) and the sum of squared column norms in any countable Hilbert basis by C r^(−(3+2b)α/2). The bounds use the actual periodized scalar and spinor kernels at the sampled depth."
     },
     "unnumbered-448": {
       "status": "definition_or_hypothesis",

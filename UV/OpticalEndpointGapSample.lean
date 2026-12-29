@@ -22,7 +22,7 @@ open Gap
 open UV.FixedShell (Term Coeff)
 local instance path_prob : IsProbabilityMeasure M.law := neutral_continuous_radial_probability M.ht
 
-structure Unscaled where
+structure Unscaled {cal:Bool} (M:Model cal) where
   n : ℕ
   aux : Type
   [ma : MeasurableSpace aux]

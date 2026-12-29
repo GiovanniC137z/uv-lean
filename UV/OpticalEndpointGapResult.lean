@@ -22,7 +22,7 @@ open Gap
 open UV.FixedShell (Coeff)
 open UV.FixedShell.Coeff
 variable (N:ℕ) (d:Gap.Trace)
-abbrev MovingOrders:=ℕ→List M.Unscaled
+abbrev MovingOrders {cal:Bool} (M:Model cal):=ℕ→List M.Unscaled
 
 def movingGraphs (w:M.MovingOrders) (n:ℕ) : Coeff :=
   (w n).map fun q=>M.sectorTerm d N q (M.constantPhase _)

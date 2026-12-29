@@ -2,7 +2,7 @@
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 
-263 definition_or_hypothesis · 2 external_dependency · 195 partial · 109 unreviewed · 548 verified
+263 definition_or_hypothesis · 2 external_dependency · 194 partial · 109 unreviewed · 549 verified
 
 The source links include the full display. An archived link uses a reviewed identical formula with its original proof scope. A named link identifies a reviewed conclusion inside that statement. Unreviewed entries have no individual verdict. A display may already occur in a proof.
 
@@ -454,7 +454,7 @@ The source links include the full display. An archived link uses a reviewed iden
 | [20928–20931](../paper/current/UV.tex#L20928-L20931) · unnumbered-444 | verified | The product of square-root heat widths times the inverse-square pair kernel is uniformly bounded under the common positive lower ratio and bounded widths. `UV.ClosedReturn.optical_pair_sewing` |
 | [20952–20955](../paper/current/UV.tex#L20952-L20955) · unnumbered-445 | definition_or_hypothesis | Introduces the path clock with the two indicated powers for counting marks. |
 | [20998–21000](../paper/current/UV.tex#L20998-L21000) · unnumbered-446 | verified | For τ=κr^α and a=r^γ with γ≥α/2 and 0<r≤1, the ratio is bounded above and below by explicit positive multiples of r^(α/2−γ). `UV.ClosedReturn.optical_rate` |
-| [21097–21103](../paper/current/UV.tex#L21097-L21103) · unnumbered-447 | partial | The Gaussian spatial sum and lifted kernel controls are present. A joint Schur and Hilbert–Schmidt bound uniform in arbitrary real gauge backgrounds is open. `UV.OpticalPairVolume.radius_hop_sum`, `UV.SectorPlane.ordered_torus_periodized_hop_depth` |
+| [21097–21103](../paper/current/UV.tex#L21097-L21103) · unnumbered-447 | verified | For every real Wilson background and every 0 < r < 1, the Schur estimate controls the spatial operator by D r^(−bα/2) and the sum of squared column norms in any countable Hilbert basis by C r^(−(3+2b)α/2). The bounds use the actual periodized scalar and spinor kernels at the sampled depth. `UV.WilsonForm.Band.op_one`, `UV.WilsonForm.Band.uniform_spatial`, `UV.WilsonForm.Band.square_bill`, `UV.WilsonForm.Band.matrix_cost`, `UV.WilsonForm.Band.spatial_exact` |
 | [21122–21125](../paper/current/UV.tex#L21122-L21125) · unnumbered-448 | definition_or_hypothesis | Defines the temporal gauge phase by integrating the harmonically measured scalar potential. |
 | [21148–21150](../paper/current/UV.tex#L21148-L21150) · unnumbered-449 | verified | Integrated free time-kernel estimate on spatial Hilbert–Schmidt fibres. The one-sided exponential bound gives a finite constant depending only on mass by a measure-preserving shear, for arbitrary input-time measure including the slab restriction. `UV.ClosedReturn.free_slot_ideal` |
 | [21177–21179](../paper/current/UV.tex#L21177-L21179) · unnumbered-450 | verified | The two-sided inverse identities yield the ordered expansion retaining the full dressed middle factor. `UV.ClosedReturn.twice_resolvent` |
