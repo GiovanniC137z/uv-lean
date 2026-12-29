@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 178 proved named results, 10 partial results, 9 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 181 proved named results, 9 partial results, 7 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -1001,9 +1001,77 @@ The [ordered character calculation](../UV/OpticalEndpointShiftCharacter.lean) ho
 
 **Strict positivity.** Reflection reverses the lifted displacement. A vanishing diagonal of the twisted pairing would force every pairing against that boundary vector to vanish on all the shorter half slabs. Its [short-time limit](../UV/OpticalEndpointShiftStrict.lean) is the original inner product. A nonzero positive preparation therefore has a [strictly positive trace](../UV/OpticalEndpointShiftPositive.lean). The [normalized and connected estimates](../UV/OpticalEndpointShiftResult.lean) use this single denominator at every fixed electric order. The gap hypothesis is essential to this proof. The separately calibrated optical theorem uses a different relation between the heat and readout exponents when a word crosses zero.
 
+### Ordered electromagnetic graphs at moving depth
+
+The [ordered charged proposition](../paper/current/UV.tex#L19831-L19955) uses a fixed rectangular three-torus, slab length $T>0$, scalar coupling $2|g|<m$, and an integer $j\ne0$. The [specialization](../UV/OpticalEndpointOrderedPhysical.lean) constructs the free radial mode and uses its stationary path law, with the free ground factor removed. In the unitary radial coordinate the marginal is $u_j(r)^2\,dr$. The heat lapse is $\kappa X_t$, the electromagnetic readout is $X_t$, and all visits use the same $X$. The [result for the ordered transfer](../UV/OpticalEndpointOrderedResult.lean) applies to arbitrary finite electric orders.
+
+**Which vacuum?** The [one-sided kernels](../UV/OpticalEndpointOrderedSections.lean) solve opposite endpoint problems on the slab. For each path and each real background the two slot operators $U,V$ use exactly these kernels and the sum over **all** lifted heat steps. Independent finite sections of the matrix with identity diagonal and off-diagonal entries $U,V$ tend to the [Fredholm determinant](../UV/OpticalEndpointOrderedFredholm.lean). Write $r=2|g|/m$. Both Schur norms are bounded by $r<1$. With $W_n$ the alternating word of length $2n+2$ and $C_n$ its integral over all vertices, Lean proves
+
+$$
+ \log Z=-\sum_{n\ge0}\frac{C_n}{n+1},\qquad
+ \int |W_n|\le C B(X) r^{2n},\qquad 0<Z\le e^{C'B(X)}.
+$$
+
+Here $B$ is the integrated radial majorant. [Reversal](../UV/OpticalEndpointOrderedPolygon.lean) permutes times and positions separately so each heat width stays at its actual hop. The conjugate identity makes every $C_n$ real. [Radial integration](../UV/OpticalEndpointOrderedGround.lean) pays the exponential together with every required polynomial in occupation and inverse minimum depth. [Stopping at the tip](../UV/OpticalEndpointOrderedLocalization.lean) can be removed from both the vacuum average and the graph integrals.
+
+**Which field?** For reciprocal momentum $p$ the [transverse projection](../UV/OpticalEndpointOrderedWave.lean) acts on unit coordinate vectors. The Wilson current integrates over the entire lifted chord $y-x+Ln$. The [shared Gaussian process](../UV/OpticalEndpointOrderedGauge.lean) uses both real quadratures. Reversing a chord negates the phase, and [the characteristic function](../UV/OpticalEndpointOrderedModes.lean) for any finite configuration is $\exp(-e^2\|\sum_i c_i J_i\|^2/2)$. Its [temporal primitives](../UV/OpticalEndpointOrderedPrimitive.lean) telescope to the directed intervals on closed words and retain both canonical charges on open words. The spatial Gauss mode $p=0$ vanishes. For all other modes the [Parseval identity](../UV/OpticalEndpointOrderedParseval.lean) applies to the sum of the densities before squaring. The factor $2\pi$ cancels the frequency normalization, leaving the reciprocal spatial volume. This includes diagonal self-contractions, overlapping intervals and both orientations.
+
+**The momentum bound.** [Cell unfolding](../UV/OpticalEndpointOrderedMarks.lean) gives the original directional derivatives of the Gaussian with a separate Wilson fraction for every spatial insertion. At zero electric charge the [rectangular heat identity](../UV/OpticalEndpointOrderedDual.lean) and [transport through the chain](../UV/OpticalEndpointOrderedSew.lean) resolve each closed word into a sum over one independent charged spatial momentum $k$. The spatial volume cancels in the [closing integral](../UV/OpticalEndpointOrderedClose.lean). The sign at fixed length is independent of $k$ and of the durations, giving the stronger [absolute identity](../UV/OpticalEndpointOrderedAbsolute.lean)
+
+$$
+ \sum_k\int |W_{n,k}(t)|\,dt=|C_n(X,0)|.
+$$
+
+Consequently the sum with a factor $1/a!$ for $a$ unmarked cycles is finite even with absolute values inside every duration integral. For a marked [graph](../UV/OpticalEndpointOrderedSample.lean) each photon has its own momentum variables and both ends must occur exactly once. Each unmarked stretch includes its entire length sum. The [joint estimate](../UV/OpticalEndpointOrderedExponential.lean) integrates this product against the same radial law. [Vacuum division and connected subtractions](../UV/OpticalEndpointOrderedConnected.lean) take place after the average with the [same zero-charge reference](../UV/OpticalEndpointOrderedVacuum.lean).
+
+This proof works directly with the ordered onsite transfer and its ordinary relative determinant. The separately listed assertions about self-adjointness and the spectrum of the interacting Hamiltonian require their own proofs. The finite-order statement gives no convergence radius for the electric series.
+
+### Neutral endpoints at positive time
+
+The [neutral scalar proposition](../paper/current/UV.tex#L20867-L20987) uses $\tau(r)=\kappa r^\alpha$ and $a(r)=a_*r^\gamma$ on the same path, with $0<\alpha<4/3$, $0<\gamma\le\alpha/2$, $2|g|<m$, and positive reference constants. The [specialization](../UV/OpticalEndpointInteriorConventions.lean) sets the derivative count to zero. Thus $3\alpha/2<2$ pays the spatial trace and $\sqrt{\tau}/a$ stays bounded all the way down to the tip. The angular index is exactly zero.
+
+**Why the denominator is positive.** Nonnegativity of a transition kernel would still permit two disjoint endpoint supports to have zero pairing. Lean proves [strict positivity](../UV/OpticalEndpointInteriorPositive.lean) for every $t>0$ and every $0<r,s<1$. A ground-normalized row has mass one. Symmetry and composition through an open neighborhood give a positive diagonal. The points reachable in some positive time and their complement are both relatively open, so [connectedness](../UV/OpticalEndpointInteriorReach.lean) gives reachability. A zero at $T$ would persist back to every shorter positive time by composition with the positive diagonal.
+
+To extend such a zero forward, put $X=P_{T/(4n)}$ for the Friedrichs heat and take the two [end columns](../UV/OpticalEndpointInteriorColumn.lean) at $T/8$. Then $\langle u,X^k v\rangle=0$ through $k=3n$. By spectral calculus $\|2X-I\|\le1$. In the binomial expansion of $(I+(2X-I))^{4n}$ only terms above $3n$ survive. Bounding their sum by $2^{-3n}3^{4n}$ and dividing by $2^{4n}$ gives
+
+$$
+|\langle u,P_T v\rangle| \le (81/128)^n\,\|u\|\,\|v\|.
+$$
+
+The [estimate](../UV/OpticalEndpointInteriorBinomial.lean) holds for every positive $n$. Passing to the limit gives a zero at $5T/4$. Iterating contradicts reachability. No positive lower bound uniform up to the two boundaries is used.
+
+**Which preparation?** The [map](../UV/OpticalEndpointInteriorQuartic.lean) $v\mapsto r^2v$ preserves the entire $L^2(r^4\,dr)$ norm in $L^2(dr)$. With normalized radial profile $\psi$ and ground energy $E_0$, the physical weight on the stationary path is
+
+$$
+e^{-E_0 T}\,\overline{v(X_0)/\psi(X_0)}\,w(X_T)/\psi(X_T).
+$$
+
+Lean [identifies the factors](../UV/OpticalEndpointInteriorPhysicalEnds.lean) almost everywhere. For nonnegative, nonzero $v,w$ this gives a finite measure of [strictly positive mass](../UV/OpticalEndpointInteriorSupport.lean), even for disjoint supports. Integrating the positive real-charge determinant gives the physical bare denominator. For complex tests the [absolute bound](../UV/OpticalEndpointInteriorUniform.lean) for each fully expanded graph is $D\|v\|\|w\|$. Cancellation can make a complex pairing zero, so normalization then uses a separate nonzero vacuum.
+
+The [ordered result](../UV/OpticalEndpointInteriorConclusion.lean) includes the unmarked cycle sum, both photon components and the common radial integral. For open strings [Parseval](../UV/OpticalEndpointInteriorPackets.lean) allows a pair of spatial $L^2$ tests with independent momentum translations, including smooth tests. The [temporal telescoping identity](../UV/OpticalEndpointOrderedPrimitive.lean) leaves the two canonical charges with opposite signs. All estimates are at fixed electric order.
+
+### Continuous spatial graph densities at moving depth
+
+The [continuum proposition](../paper/current/UV.tex#L22432-L22522) fixes both the hopping order and the electric order. Each connected component has one overall spatial translation delta. Remove it by grounding one vertex, choosing a marked vertex when sources are present. The [conservation equations](../UV/OpticalEndpointInfiniteConservation.lean) then determine the spatial tree momenta uniquely from the chord momenta. The temporal photon frequencies on the slab remain independent. Each closed charged trace also has its own real Fourier carrier and three-dimensional spatial carrier.
+
+**Why a closed end is better behaved at zero momentum.** For a constant spatial test, the oriented displacements sum to zero on a closed spatial polygon. [Root subtraction](../UV/OpticalEndpointInfiniteRootedVisits.lean) holds simultaneously for the full product of the selected Wilson line integrals. The subtracted value at the root has no optical multiplier. Write $k=\lVert p\rVert$ and $w=e^{-a(r_t)k+i\nu t}$. At $0<k\le1$ the two terms in
+
+$$
+w e^{ip\cdot x}-e^{ip\cdot X}
+=(w-1)e^{ip\cdot X}+w(e^{ip\cdot x}-e^{ip\cdot X})
+$$
+
+give a transverse gain $g=\min(1,\sqrt{\nu^2+k^2})$. The [remaining coefficients](../UV/OpticalEndpointInfiniteCorrections.lean) obey $|(w-1)/(wg)|\le (2+a_*+T)e^{a_*}$ and $k/g\le 1$. The [spatial difference](../UV/OpticalEndpointInfiniteSpatialWave.lean) is an integral along a unit segment with a displacement in direction $p/k$. The instantaneous primitive has just the endpoint difference and gains $k$. Open ends keep the original phase. The zero harmonic is omitted, including any bridge forced to zero by a source-free cut.
+
+**How the estimate reaches the physical hop.** The [Fourier identities](../UV/OpticalEndpointInfiniteFourier.lean) turn displacement factors into spatial derivatives of the heat symbol, also for every unit projection of its vector part. The [scalar and Clifford visits](../UV/OpticalEndpointInfinitePhysical.lean) allow additional derivatives from rooting. Each derivative supplies $r^{\alpha/2}$, with the fixed heat coefficient in the seed. The [signs and powers](../UV/OpticalEndpointInfiniteWilson.lean) and [split factors](../UV/OpticalEndpointInfiniteRestored.lean) are restored at their actual times. The opposite orientation uses complex conjugation at the same paired frequency. The angular factors $e^{\pm i\ell\theta}$ multiply on the same path.
+
+**Two high-momentum estimates.** For $k>1$, [display 478](../UV/OpticalEndpointInfiniteDisplay.lean) follows with explicit constants. The absolute transverse frequency integral contributes at most $4\pi k^{-3}e^{-a_{\min}k}/a_*^2$. Two possibly overlapping Coulomb intervals cost at most $2\pi k^{-2}\int_0^T e^{-2a(r_t)k}\,dt$. For the full product proof Lean also uses the strict margin in $P=(3+2b)\alpha/2<2$, with $b=0,1$ and $0<\gamma\le\alpha/2$. At $n$ photon lines put $\eta=(2-P)/2$ and $h=\eta/(4(n+1))$. The [visit bound](../UV/OpticalEndpointInfiniteToll.lean) absorbs up to $4n$ factors $r^{-h}$ into the radial majorant with exponent $P+\eta<2$. This leaves an integrable $k^{-3-h}$ spatial tail. The wider exponent enters only the estimate. The kinetic heat length, measured Maxwell field and path law are unchanged.
+
+**The joint conclusion.** Below unit momentum, the spatial prices for zero, one and two open ends are respectively $1,k^{-1},k^{-2}$. The [two-tree integration](../UV/OpticalEndpointInfiniteFixed.lean) uses nonexceptional transfers. [Joint Schwartz packets](../UV/OpticalEndpointInfiniteSchwartz.lean) integrate the independent external transfers through exceptional sets. An auxiliary coordinate in that integration proof is removed by Fubini and positivity. It is independent of the physical temporal frequencies. The [trace](../UV/OpticalEndpointInfiniteClosed.lean) uses the translated Gaussian, the diagonal Fourier representation and an exact list of paired marks on each side. The [final theorem](../UV/OpticalEndpointInfiniteConclusion.lean) gives an absolute integral at most $C_\Gamma\lVert v\rVert_2\lVert w\rVert_2$ for the full radial and angular endpoint space. Products use independent loop variables and a single common history. This proves a density estimate at finite joint order. Summing all hopping orders after taking the spatial continuum, a thermodynamic limit and a scattering construction are separate questions.
+
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 544 verified displays, 198 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 545 verified displays, 197 partial proofs, 263 definitions or hypotheses, two external dependencies and 111 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

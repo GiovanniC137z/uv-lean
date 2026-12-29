@@ -121,14 +121,14 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | verified |
 | [prop:seam-selection-uv](../paper/current/UV.tex#L19589) | verified |
 | [prop:seam-uv-resummed](../paper/current/UV.tex#L19755) | verified |
-| [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | partial |
+| [prop:physical-moving-ordered-uv](../paper/current/UV.tex#L19852) | verified |
 | [prop:seam-moving-frequencies-uv](../paper/current/UV.tex#L19972) | verified |
 | [thm:seam-moving-allg-uv](../paper/current/UV.tex#L20116) | pending |
 | [cor:seam-moving-bfv-uv](../paper/current/UV.tex#L20263) | verified |
 | [prop:seam-moving-shifts-uv](../paper/current/UV.tex#L20368) | verified |
 | [prop:seam-switched-pair-uv](../paper/current/UV.tex#L20468) | verified |
 | [prop:seam-uv-two-pair](../paper/current/UV.tex#L20632) | verified |
-| [prop:optical-neutral-uv](../paper/current/UV.tex#L20903) | pending |
+| [prop:optical-neutral-uv](../paper/current/UV.tex#L20903) | verified |
 | [thm:optical-moving-dressed-uv](../paper/current/UV.tex#L21074) | pending |
 | [thm:seam-calibrated-joint-uv](../paper/current/UV.tex#L21237) | verified |
 | [cor:seam-optical-shifts-uv](../paper/current/UV.tex#L21387) | verified |
@@ -140,7 +140,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:constitutive-magnetic-uv](../paper/current/UV.tex#L22073) | pending |
 | [thm:omega-singlet-uv](../paper/current/UV.tex#L22233) | verified |
 | [cor:constitutive-bulk-uv](../paper/current/UV.tex#L22359) | verified |
-| [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | pending |
+| [prop:omega-continuum-uv](../paper/current/UV.tex#L22438) | verified |
 | [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | verified |
 | [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | verified |
 | [prop:omega-locality-uv](../paper/current/UV.tex#L23090) | verified |
