@@ -111,7 +111,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [cor:spex-magnetic-uv](../paper/current/UV.tex#L17801) | verified |
 | [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | partial |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
-| [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | partial |
+| [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | verified |
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | verified |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | verified |
