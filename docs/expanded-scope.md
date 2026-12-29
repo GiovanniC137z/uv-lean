@@ -6,6 +6,20 @@ The [expanded inventory](claims-expanded.md) covers 203 labeled environments, in
 
 The [current source index](current-source.md) records 197 proved named results and two statements disproved as written. All 199 named results have a verdict. The two counterexamples concern [parallel arrows](#multiplicity-of-arrows-in-the-visit-cycle-proposition) and [measurability in the rough-curvature corollary](../paper/current/UV.tex#L6750). They count separately from proofs. The individual equation and display inventories remain incomplete. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
+The [proof guide to the 39 previously open statements](named-review.md) links the source statements to selected Lean declarations. The [companion file](../FocusedComparison.lean) prints the theorem types and checks the declarations.
+
+### Wilson phases at nonzero winding
+
+In the [polygon estimate](../paper/current/UV.tex#L8362-L8381), the steps $z_i$ add to a lattice period $w$, which need not vanish on the cover. Write $\ell=\sum_i\|z_i\|$ and let $J_b(x)$ be the sum of the oriented line integrals at base point $x$. Subtracting $b(x)$ [splits the current](../UV/HeatLinkPolygonCurrent.lean) into a residual and $w\cdot b(x)$. [Parseval on the physical cell](../UV/HeatLinkPolygonParseval.lean) gives the translation estimate with constant one. Each translated point of the polygon lies at distance at most $\ell$ from its start. The residual therefore costs at most $\ell^2\|\nabla b\|_2$.
+
+For a zero-mean direction, [the first nonzero frequency](../UV/HeatLinkPolygonPoincare.lean) gives $\|b\|_2\le R\|\nabla b\|_2$. The constant term vanishes for $w=0$. Otherwise $2\pi R\le\|w\|\le\ell$, so $R\|w\|\le \ell^2/(2\pi)$. Adding the two contributions gives the [uniform bound](../UV/HeatLinkPolygonWinding.lean)
+
+$$
+\|J_b\|_2\le \left(1+\frac{1}{2\pi}\right)\ell^2\|\nabla b\|_2 .
+$$
+
+The [second derivative](../UV/HeatLinkPolygonPhase.lean) of the product of all the phases for $B+t b$ is the product times $-e^2J_b(x)^2$. Squaring the sum retains marks on distinct sides and marks on the same side. The [integral of its absolute value](../UV/HeatLinkPolygonVariation.lean) is at most $e^2(1+1/(2\pi))^2\,\ell^4\|\nabla b\|_2^2$ at every real charge and background.
+
 ### Flat normal holonomy and the magnetic trace
 
 The [relative heat-trace proposition](../paper/current/UV.tex#L6960-L6973) is verified for the periodic scalar Friedrichs realization. An integer shift just relabels the angular modes. For a fixed noninteger shift $a$, write $D_t(a)=T_t(0)-T_t(a)$. Lean proves
@@ -1530,7 +1544,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 545 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 48 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 577 verified displays, 172 partial proofs, 263 definitions or hypotheses, two external dependencies and 103 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 545 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 48 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 578 verified displays, 172 partial proofs, 263 definitions or hypotheses, two external dependencies and 102 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

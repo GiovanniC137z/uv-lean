@@ -3479,6 +3479,16 @@ import UV.HeatBulkWire
 import UV.HeatBulkWireBound
 import UV.HeatBulkWirePhase
 import UV.HeatBulkWrap
+import UV.HeatLinkPolygonCurrent
+import UV.HeatLinkPolygonGradient
+import UV.HeatLinkPolygonLength
+import UV.HeatLinkPolygonNorm
+import UV.HeatLinkPolygonParseval
+import UV.HeatLinkPolygonPhase
+import UV.HeatLinkPolygonPoincare
+import UV.HeatLinkPolygonSobolev
+import UV.HeatLinkPolygonVariation
+import UV.HeatLinkPolygonWinding
 import UV.HeatLinkScoreBalance
 import UV.HeatLinkScoreConverge
 import UV.HeatLinkScoreCoordinates

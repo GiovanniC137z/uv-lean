@@ -7869,6 +7869,49 @@
         "UV.HeatBulk.Score.variance_norm"
       ],
       "scope": "For δ = C(a,m)e² < 1, the centered log-determinant score has variance at most δ²/(1−δ) times the free Maxwell cost. The proof uses an optimized rectangle estimate for finite Gaussian tilts and convergence of the actual score and density. It holds for all square-summable directions and gives the same bound in operator norm."
+    },
+    "unnumbered-178": {
+      "status": "verified",
+      "lean": [
+        "UV.SlabPhoton.Polygon.reverse_phase",
+        "UV.SlabPhoton.Polygon.cell_mem",
+        "UV.SlabPhoton.Polygon.cell_amplitude",
+        "UV.SlabPhoton.Polygon.parseval",
+        "UV.SlabPhoton.Polygon.spectral",
+        "UV.SlabPhoton.Polygon.translated",
+        "UV.SlabPhoton.Polygon.translation",
+        "UV.SlabPhoton.Polygon.dual_coordinate",
+        "UV.SlabPhoton.Polygon.dual_gap",
+        "UV.SlabPhoton.Polygon.winding_gap",
+        "UV.SlabPhoton.Polygon.poincare",
+        "UV.SlabPhoton.Polygon.nonneg",
+        "UV.SlabPhoton.Polygon.components",
+        "UV.SlabPhoton.Polygon.controlled",
+        "UV.SlabPhoton.Polygon.scalar_square",
+        "UV.SlabPhoton.Polygon.size_of_square",
+        "UV.SlabPhoton.Polygon.Size.bound",
+        "UV.SlabPhoton.Polygon.Size.add",
+        "UV.SlabPhoton.Polygon.size_zero",
+        "UV.SlabPhoton.Polygon.sizes",
+        "UV.SlabPhoton.Polygon.length_nn",
+        "UV.SlabPhoton.Polygon.prefix_length",
+        "UV.SlabPhoton.Polygon.line_residual",
+        "UV.SlabPhoton.Polygon.residual_cont",
+        "UV.SlabPhoton.Polygon.split_current",
+        "UV.SlabPhoton.Polygon.step_cost",
+        "UV.SlabPhoton.Polygon.remainder_size",
+        "UV.SlabPhoton.Polygon.base_size",
+        "UV.SlabPhoton.Polygon.winding_cost",
+        "UV.SlabPhoton.Polygon.lifted_bound",
+        "UV.SlabPhoton.Polygon.winding",
+        "UV.SlabPhoton.Polygon.transport_eq",
+        "UV.SlabPhoton.Polygon.current_shift",
+        "UV.SlabPhoton.Polygon.first",
+        "UV.SlabPhoton.Polygon.second",
+        "UV.SlabPhoton.Polygon.second_size",
+        "UV.SlabPhoton.Polygon.phase_bound"
+      ],
+      "scope": "For a smooth real periodic direction of zero mean in each component, every sequence of lifted steps summing to any lattice period has current of L² norm at most (1+(2π)⁻¹)ℓ² times the gradient norm. Lean proves the cell translation and Poincaré constants by Parseval, separates the winding term and differentiates the full product of Wilson phases twice. The resulting integrated absolute cost includes pairs on one side as well as on distinct sides."
     }
   }
 }

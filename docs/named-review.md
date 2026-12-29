@@ -1,0 +1,268 @@
+# A proof guide to the 39 previously open statements
+
+[At the starting revision](https://github.com/GiovanniC137z/uv-lean/tree/0794bf039cd2761d451d09f28612d2c67ceb8f23), 27 statements had partial proofs and 12 were pending. These are the same 39 statements, in current manuscript order. Each now has a proof under the recorded hypotheses. No manuscript statement was edited to obtain a positive verdict.
+
+Each entry links to the complete statement and selected Lean theorems. The [full ledger](../verification-expanded.json) records the wider proof chain. The numbering on this page is local. Throughout, “each finite order” allows the bound to depend on the order. It gives no convergence theorem for the infinite perturbation series. In particular, the [switched two-pair divergence](#16-the-switched-two-pair-obstruction) is a verified **obstruction**. The [magnetic obstruction](#7-bulk-magnetic-obstruction) and [neutral magnetic positivity](#39-stationary-neutral-limits-and-magnetic-positivity) concern different actions.
+
+The [current inventory](current-source.md) has 197 named results proved and two disproved as written. Neither disproved statement was among these 39. One allows [unbounded multiplicity of parallel arrows](../paper/current/UV.tex#L1686). The other lacks [measurability across a collar](../paper/current/UV.tex#L6750). Intermediate [labeled equations](equations-expanded.md) and [unnumbered displays](displays-expanded.md) have their own verdicts.
+
+## How to check a statement
+
+From the root of the verification branch, build both default targets and open the [Lean index](../FocusedComparison.lean) in an editor with Lean support. The second command below prints the types of the selected theorems, including their hypotheses, without changing any source.
+
+```sh
+lake build
+lake env lean FocusedComparison.lean
+```
+
+Compare the indicated TeX statements with the theorem types and the definitions they use. Lean checks the proofs of the formal statements. The correspondence to the text is a separate mathematical review. The default audit covers every project theorem and checks transitive axiom dependencies.
+
+- [Heat traces, Wilson determinants and the magnetic limit](#heat-traces-wilson-determinants-and-the-magnetic-limit)
+- [Ground states and moving charged sectors](#ground-states-and-moving-charged-sectors)
+- [Optical and constitutive actions](#optical-and-constitutive-actions)
+- [Dispersive carriers and local interactions](#dispersive-carriers-and-local-interactions)
+- [Ward identities, optical inclusion and spatial limits](#ward-identities-optical-inclusion-and-spatial-limits)
+
+## Heat traces, Wilson determinants and the magnetic limit
+
+### 1. Horizontal magnetic heat trace
+
+For the stated uniformly bounded, strictly positive radial diffusivity, the coefficient of $b^2$ is $e^{-tH}/[6(4\pi)^2]$ on the full normal space. Every fixed nonzero positive trace-class preparation gives a logarithmic divergence against $dt/t$. In the unweighted trace the leading term is $b^2/[60(4\pi)^2t]$. Higher fixed powers are integrable at zero.
+
+[`prop:horizontal-magnetic-word-uv`](../paper/current/UV.tex#L7077-L7092) · [Lean types](../FocusedComparison.lean#L8-L11) · [`physical_quadratic`](../UV/MagneticRatePhysical.lean#L71) · [`state_logarithm`](../UV/MagneticRateResponse.lean#L28) · [`physical_trace`](../UV/MagneticRatePhysical.lean#L89) · [`physical_coefficients`](../UV/MagneticRatePhysical.lean#L95)
+
+### 2. Susceptibility above the spin-kernel threshold
+
+The integral of the spin-kernel norm is $3\sqrt{\pi}/(4a)$. Above that mass, for $\delta=C(a,m)e^2<1$, the two comparison factors for the unsampled transverse covariance are $(1+\delta)^{-1}$ and $(1-\delta)^{-1}$. A unit polarization at the first nonzero mode grows on the scale $R^2$. The source retains its real charge throughout.
+
+[`thm:softward-real-charge-uv`](../paper/current/UV.tex#L8337-L8357) · [Lean types](../FocusedComparison.lean#L14-L16) · [`fixed_real_charge`](../UV/ZeroKuboSusceptibility.lean#L50) · [`first_mode`](../UV/ZeroKuboMonochromatic.lean#L66) · [`finite_identities`](../UV/HeatLinkScoreResponse.lean#L25)
+
+### 3. Susceptibility at every positive mass
+
+Localization and gauge cancellation give a bound on the second difference of the actual log determinant. It yields the lower comparison at every real charge and the upper one for $\delta<1$, uniformly in $R\ge1$. The classical Hessian also retains $e^{-2a|p|}$ inside its mode sum.
+
+[`thm:softward-allmass-uv`](../paper/current/UV.tex#L8437-L8444) · [Lean types](../FocusedComparison.lean#L19-L22) · [`exact_second_difference`](../UV/ZeroKuboLogBound.lean#L24) · [`all_positive_mass`](../UV/ZeroKuboSusceptibility.lean#L39) · [`classical`](../UV/HeatLinkScoreDirection.lean#L43) · [`full_identities`](../UV/HeatLinkScoreResponse.lean#L38)
+
+### 4. Real Wilson determinant at fluctuating depth
+
+With one radial draw and one Maxwell field, the partition function is continuous, finite and at least one if $p>3\alpha$ or if $p=3\alpha$ and $B_V\le A_j$. Strict inequalities give smooth charge dependence. Fixed Fourier variations agree with the bare coefficients at the covered orders, including the single vacuum division.
+
+[`thm:dualrev-uvheat-real`](../paper/current/UV.tex#L9183-L9206) · [Lean types](../FocusedComparison.lean#L25-L27) · [`real_charge`](../UV/CriticalWilsonResults.lean#L74) · [`absolute_patterns`](../UV/CriticalWilsonGraphAbsolute.lean#L56) · [`fixed_mixed`](../UV/CriticalWilsonAtZero.lean#L30)
+
+### 5. Charge derivatives at exact matching
+
+At $p=d-1=3\alpha$ and $V/(32\pi^2m^2)=2|j|/p$, the charged source is twice continuously differentiable for every $\alpha>0$ and smooth for $\alpha>6/7$. This includes open tests and mixed variations of the pre-readout shifts and photon probes. The latter threshold is sufficient.
+
+[`prop:uvheat-critical-charge`](../paper/current/UV.tex#L9315-L9327) · [Lean types](../FocusedComparison.lean#L30-L32) · [`matched_critical_charge`](../UV/CriticalWilsonResults.lean#L67) · [`mixed_quotient`](../UV/CriticalWilsonInterchange.lean#L60) · [`fixed_coefficients`](../UV/CriticalWilsonOriginal.lean#L44)
+
+### 6. Weak-charge expansion at the origin
+
+At matching, $\alpha=6/7$ permits an asymptotic expansion at zero through each finite order. For $0<\alpha<6/7$, the proved range is $N<4(d+1)/(6-7\alpha)$ with $d=1+3\alpha$. The bare coefficients survive normalization. For $\alpha>6/11$ the ordinary third derivative exists at zero.
+
+[`cor:uv-geom-charge-origin`](../paper/current/UV.tex#L9502-L9518) · [Lean types](../FocusedComparison.lean#L35-L37) · [`weak_charge_origin`](../UV/CriticalWilsonAtZero.lean#L60) · [`charge_jet`](../UV/CriticalWilsonAtZero.lean#L49) · [`quotient_three`](../UV/CriticalWilsonOrdinary.lean#L57)
+
+### 7. Bulk magnetic obstruction
+
+For fixed $a,m>0$ and sufficiently small charge, every sequence of box sizes tending to infinity has a subsequence with a stationary transverse limit. For small nonzero charge, all such limits obey the soft deficit $(1-ce^2)|p|^{-2}$ as an upper bound almost everywhere in a common punctured ball. A spatial curl probe excludes an unsubtracted positive spectral representation for this model. A smooth reflected test also has negative second moment.
+
+[`thm:bulk-magnetic-uv`](../paper/current/UV.tex#L17861-L17878) · [Lean types](../FocusedComparison.lean#L40-L43) · [`bulk_magnetic_uv`](../UV/HeatBulkMagneticTheorem.lean#L50) · [`bulk_reflection_obstruction_uv`](../UV/HeatBulkMagneticConsequence.lean#L49) · [`mixed_covariance`](../UV/HeatLinkScorePair.lean#L63) · [`charge_sensitive`](../UV/HeatLinkScoreDecomposition.lean#L57)
+
+## Ground states and moving charged sectors
+
+### 8. Mobile charged transfer
+
+At fixed momentum and real charge, the vacuum transfer has a probability on $[M,\infty)$. The two-photon term $3e^4\gamma_r^2/(2m^2)$ makes the variance positive even at rest when $e\ne0$. Mixing over conserved depth with all inverse moments preserves nontrivial support and gives absolute bounds at every finite order, including contacts. The measurable transverse frame keeps both unit vectors at zero momentum.
+
+[`prop:sp-uv-mobile-transfer`](../paper/current/UV.tex#L18247-L18268) · [Lean types](../FocusedComparison.lean#L46-L49) · [`mobile_pair`](../UV/TransverseBasisMobile.lean#L27) · [`mobile_transfer`](../UV/PauliFierzResult.lean#L44) · [`borel_pair`](../UV/TransverseBasisChoice.lean#L63) · [`keeps_pair`](../UV/TransverseBasisComplete.lean#L75)
+
+### 9. Unit limiting speed at fluctuating depth
+
+For the product-selected ground state at any finite real charge, the normalized transverse mode has a unit-mass law in squared spectral value. The two-sided bound at nonzero frequency gives concentration at unit speed as nonzero momentum tends to zero, uniformly in volume. At nonzero charge and fixed $k>0$, absolute continuity in radial position forces at least two distinct atoms.
+
+[`prop:closure-uv-radial-light`](../paper/current/UV.tex#L18383-L18407) · [Lean types](../FocusedComparison.lean#L52-L54) · [`unit_speed_radial_light`](../UV/OpticalEndpointLightResult.lean#L20) · [`unit_speed`](../UV/OpticalEndpointLightSpeed.lean#L38) · [`two_atoms`](../UV/OpticalEndpointLightSpread.lean#L58)
+
+### 10. Neutral ground state and charged endpoints
+
+At finite volume and positive $m,\kappa$ the charged Hamiltonian is semibounded and self-adjoint for all real couplings. Small hopping yields an isolated neutral ground and positive endpoint measures. Small nonzero hopping also gives strict binding and a pair component. For $j\ne0$ every eigenvector has all inverse radial moments, without a small-hopping restriction.
+
+[`prop:cl-gauss-charge-uv`](../paper/current/UV.tex#L18872-L18883) · [Lean types](../FocusedComparison.lean#L57-L60) · [`charged_transfer`](../UV/OpticalEndpointFormTransfer.lean#L37) · [`strict_drop`](../UV/OpticalEndpointFormStrictDrop.lean#L26) · [`endpoints`](../UV/OpticalEndpointFormCorrelation.lean#L26) · [`charged_localization`](../UV/RadialLipschitzTransfer.lean#L29)
+
+### 11. Ordered charged transfer on the slab
+
+With the Gauss zero mode fixed and $2|g|<m$, the bare vacuum normalization is positive and finite at any real electric charge. At each finite electric order the same ordered source controls durations, charged spatial momenta, photon four-momenta and the radial law jointly, including Coulomb self-contractions.
+
+[`prop:physical-moving-ordered-uv`](../paper/current/UV.tex#L19851-L19861) · [Lean types](../FocusedComparison.lean#L63-L65) · [`physical_moving_ordered`](../UV/OpticalEndpointOrderedPhysical.lean#L25) · [`time_connected`](../UV/OpticalEndpointOrderedConnected.lean#L54) · [`full_absolute`](../UV/OpticalEndpointOrderedExponential.lean#L56)
+
+### 12. Carrier-frequency traces of moving lines
+
+For the nonzero angular ground preparation, scalar hopping with $2|g|<m$, and the stated neutral endpoint tests, an absolute bound retains one spatial and one carrier-frequency trace per closure. It integrates the remaining hop times and the test packets. Individual factors need no frequency conservation along a varying radial trajectory.
+
+[`prop:seam-moving-frequencies-uv`](../paper/current/UV.tex#L19971-L19987) · [Lean types](../FocusedComparison.lean#L68-L70) · [`seam_moving_frequencies`](../UV/OpticalEndpointHopResult.lean#L70) · [`graph_rule`](../UV/OpticalEndpointGraphs.lean#L79) · [`finite_subtraction`](../UV/OpticalEndpointConnected.lean#L50)
+
+### 13. Arbitrary finite scalar or derivative hopping
+
+With the nonzero angular ground preparation and the same slab tests, the bare electric graph bounds extend to any real hopping strength in the two-band scalar or four-slot derivative model. The vacuum transfer stays finite and positive at real charge. The argument controls the full ordered determinant at fixed hopping.
+
+[`thm:seam-moving-allg-uv`](../paper/current/UV.tex#L20115-L20126) · [Lean types](../FocusedComparison.lean#L73-L75) · [`physical_moving_allg`](../UV/OpticalEndpointArbitraryResult.lean#L70) · [`arbitrary_complete`](../UV/OpticalEndpointArbitraryResult.lean#L58) · [`reference_bound`](../UV/MovingVacuumPowerTransfer.lean#L30)
+
+### 14. Uniformity over conserved angular sectors
+
+For the exact quartic metric and Dirichlet outer endpoint, the cost of graph $\Gamma$ between radial endpoints is at most $C_{T,\Gamma}\|v\|_2\|w\|_2$ uniformly over $|j|\ge1$. Nonzero positive trace-class preparations on the sum of these sectors have a single positive vacuum normalization.
+
+[`cor:seam-moving-bfv-uv`](../paper/current/UV.tex#L20262-L20275) · [Lean types](../FocusedComparison.lean#L78-L80) · [`uniform_graph`](../UV/OpticalEndpointGapSample.lean#L47) · [`seam_moving_bfv`](../UV/OpticalEndpointGapResult.lean#L50) · [`moving_bfv`](../UV/OpticalAngularVacuumJoint.lean#L38)
+
+### 15. Closed scalar returns with angular shifts
+
+Angular labels can change inside a return on the stated orbits with a common gap from zero. At $2|g|<m$ the scalar estimates cover arbitrary square-integrable endpoints. After averaging over a nonzero positive preparation, the normalized connected coefficients retain the joint absolute bounds.
+
+[`prop:seam-moving-shifts-uv`](../paper/current/UV.tex#L20367-L20377) · [Lean types](../FocusedComparison.lean#L83-L85) · [`seam_moving_shifts`](../UV/OpticalEndpointShiftResult.lean#L70) · [`orbit_connected`](../UV/OpticalEndpointShiftResult.lean#L53) · [`moving_orbit`](../UV/OpticalAngularVacuumJoint.lean#L45)
+
+### 16. The switched two-pair obstruction
+
+A contractible quadrilateral gives at least logarithmic divergence of the bare vacuum logarithm at $g^4e^{110}$ and of a normalized connected response to two smooth transverse insertions at $g^4e^{120}$. The proof tracks signs and subtractions. This concerns joint coefficients at fourth hopping order. A fixed nonzero hopping strength is a separate question.
+
+[`prop:seam-uv-two-pair`](../paper/current/UV.tex#L20631-L20640) · [Lean types](../FocusedComparison.lean#L88-L91) · [`seam_uv_two_pair`](../UV/ExchangeDepthConclusion.lean#L61) · [`signed_vacuum`](../UV/ExchangeDepthPowersOfCharge.lean#L40) · [`signed_response`](../UV/ExchangeDepthPowersOfCharge.lean#L46) · [`logarithmic`](../UV/ExchangeDepthLogFloor.lean#L51)
+
+## Optical and constitutive actions
+
+### 17. Neutral scalar optical hopping
+
+On the finite slab, the scalar range $0<\alpha<4/3$, $0<\gamma\le\alpha/2$ with $2|g|<m$ includes $j=0$. Strict positivity holds for nonzero nonnegative radial endpoints even if their supports are disjoint. The joint bounds include open chains with canonical endpoint charges, and the real-charge vacuum normalization is finite and positive.
+
+[`prop:optical-neutral-uv`](../paper/current/UV.tex#L20902-L20916) · [Lean types](../FocusedComparison.lean#L94-L96) · [`optical_neutral`](../UV/OpticalEndpointInteriorConclusion.lean#L27) · [`physical_positive`](../UV/OpticalEndpointInteriorPhysicalEnds.lean#L48) · [`neutral_absolute`](../UV/OpticalEndpointInteriorUniform.lean#L30)
+
+### 18. Optical Hamiltonian and ordered graphs
+
+For scalar $\alpha<4/3$ or derivative-spinor $\alpha<4/5$, with $\alpha>0$ and $0<\gamma\le\alpha/2$, the Hamiltonian is semibounded and self-adjoint in every angular sector at all finite real couplings. Nonzero nonnegative radial endpoints give finite positive normalization. Marked contacts and endpoint phases enter the fixed-order estimates.
+
+[`thm:optical-moving-dressed-uv`](../paper/current/UV.tex#L21073-L21090) · [Lean types](../FocusedComparison.lean#L99-L101) · [`dressed_all`](../UV/OpticalEndpointFormResult.lean#L34) · [`dressed_optical`](../UV/OpticalEndpointDressedOptical.lean#L39) · [`fixed_realized`](../UV/OpticalAngularVacuumConserved.lean#L70)
+
+### 19. Uniform joint bound for conserved angular labels
+
+For $b=0,1$, $(3+2b)\alpha/2<2$ and $0<\gamma\le\alpha/2$, the graph bound retains independent charged carrier frequencies as well as the spatial and photon sums. The numerator bound is uniform in all conserved integers, including zero. For square-summable packets the vacuum divisor must be nonzero and its reciprocal may depend on the preparation.
+
+[`thm:seam-calibrated-joint-uv`](../paper/current/UV.tex#L21236-L21258) · [Lean types](../FocusedComparison.lean#L104-L106) · [`seam_calibrated_joint`](../UV/OpticalEndpointConnected.lean#L59) · [`graph_rule`](../UV/OpticalEndpointGraphs.lean#L79) · [`connected_recursion`](../UV/OpticalEndpointConnected.lean#L28)
+
+### 20. Calibrated angular transitions through zero
+
+Under the same exponent conditions, a common geometric path handles overlapping loops with conjugate angular shifts, including visits to zero. The unnormalized graph bound is bilinear in the endpoint norms. A positive nonzero trace-class preparation gives one finite positive vacuum normalization, even though individual angular integrands may be complex.
+
+[`cor:seam-optical-shifts-uv`](../paper/current/UV.tex#L21386-L21400) · [Lean types](../FocusedComparison.lean#L109-L111) · [`seam_optical_shifts`](../UV/OpticalEndpointCircleConnected.lean#L43) · [`optical_shifts`](../UV/OpticalAngularVacuumJoint.lean#L66) · [`vacuum_positive`](../UV/OpticalEndpointCircleNormalize.lean#L48)
+
+### 21. Two constitutive boundary sources
+
+The prescribed volume and displacement laws, constrained normal measure and four-arrow pairing recover the optical spinor hopping and its adjoint. The ordinary boundary weight and the weight with the additional positive magnetic contribution both obey the joint electric-order bound on this slab and torus, at arbitrary fixed finite hopping.
+
+[`prop:constitutive-source-uv`](../paper/current/UV.tex#L21595-L21611) · [Lean types](../FocusedComparison.lean#L114-L117) · [`displacement_spin`](../UV/OpticalEndpointSourceDisplacement.lean#L43) · [`constitutive_source`](../UV/OpticalEndpointSourceApplication.lean#L41) · [`source_graph`](../UV/OpticalEndpointSourceApplication.lean#L34) · [`constitutive_vectorial_pole`](../UV/ContinueConstitutiveMagnetic.lean#L161)
+
+### 22. Transport of the retained chiral block
+
+On the paired charge space with the specified onsite mass and filled negative eigenspace, a unitary map transports the physical block, adjoints, source insertions and reference vacuum to the optical spinor. It preserves the signed graph coefficients in both conserved and shifting angular sectors. Source-limit identities apply on their stated domains.
+
+[`prop:omega-chiral-uv`](../paper/current/UV.tex#L21835-L21851) · [Lean types](../FocusedComparison.lean#L120-L123) · [`omega_weyl_charge_identification`](../UV/ContinueOmegaResultChiral.lean#L125) · [`physical_coefficient_identity`](../UV/OpticalEndpointWeylResult.lean#L51) · [`physical_conserving`](../UV/OpticalEndpointWeylResult.lean#L26) · [`physical_shifting`](../UV/OpticalEndpointWeylResult.lean#L39)
+
+### 23. Bare coefficients on the Abelian quotient
+
+For the amended $\Omega_\alpha$ action, massive paired matter, prescribed harmonic mode and positive nonzero trace-class preparation, the connected electromagnetic and elementary dressed charged coefficients have absolute bounds at each finite electric order without momentum cutoffs or UV counterterms. These include exchange, contact terms and simultaneous short durations on the finite slab and torus.
+
+[`thm:omega-quotient-uv`](../paper/current/UV.tex#L21930-L21946) · [Lean types](../FocusedComparison.lean#L126-L128) · [`omega_quotient`](../UV/OpticalEndpointQuotientResult.lean#L26) · [`physical_gauss_hamiltonian_reduction`](../UV/MovingGaussReductionTheorem.lean#L41) · [`dressed_value`](../UV/OpticalEndpointQuotientEdges.lean#L38)
+
+### 24. Dynamical flat connection
+
+For the trivial bundle, constant normalized holonomy endpoints and zero total charge, the bound includes the dynamical spatial Maxwell zero modes. The three rotor coordinates have the required heat and Wick moments. One common holonomy cell and normal history give the vacuum logarithm and connected nonzero-mode transverse responses.
+
+[`cor:constitutive-holonomy-uv`](../paper/current/UV.tex#L21984-L21994) · [Lean types](../FocusedComparison.lean#L131-L133) · [`constitutive_holonomy`](../UV/OpticalEndpointRotorResult.lean#L27) · [`neutral_projection`](../UV/OpticalEndpointRotorOrders.lean#L71) · [`rotor_positive`](../UV/OpticalEndpointRotorVacuum.lean#L43)
+
+### 25. Magnetic line bundles
+
+For each flux sector the marked numerator bound, with the classical factor removed, is uniform in the flux at fixed graph, matrix and test bounds. It permits bounded source-independent intertwiners with the adjoint lower block and equivariant endpoint sections. The inverse vacuum used in normalization can depend on the sector.
+
+[`prop:constitutive-magnetic-uv`](../paper/current/UV.tex#L22072-L22089) · [Lean types](../FocusedComparison.lean#L136-L139) · [`constitutive_magnetic_uv`](../UV/OpticalEndpointBundleResult.lean#L51) · [`magnetic_sectors`](../UV/OpticalEndpointBundleSector.lean#L37) · [`sector_strict`](../UV/OpticalEndpointBundleTraceVacuum.lean#L82) · [`sector_ratio`](../UV/OpticalEndpointBundleClassical.lean#L38)
+
+### 26. Massive singlet and mixed contacts
+
+For the selected optical source, each joint electric, scalar-character and quartic order at zero coupling has an absolute bound at arbitrary fixed finite hopping. The graph measure retains quartic self-contractions, mixed Wilson contacts and smooth singlet insertions with the common diagonal preparation.
+
+[`thm:omega-singlet-uv`](../paper/current/UV.tex#L22232-L22242) · [Lean types](../FocusedComparison.lean#L142-L144) · [`omega_singlet`](../UV/OpticalEndpointSingletOrders.lean#L57) · [`optical_quartic`](../UV/OpticalEndpointSingletOptical.lean#L33) · [`optical_contact`](../UV/OpticalEndpointSingletOptical.lean#L23)
+
+### 27. Independent transverse bulk photons
+
+For either constitutive boundary choice, the sine transform adds a normal momentum for each bulk line. The estimate is joint in those variables, carrier frequencies and spatial momenta. It covers open and closed charged graphs under the stated finite-slab preparations and includes both conserved and moving angular data.
+
+[`cor:constitutive-bulk-uv`](../paper/current/UV.tex#L22358-L22367) · [Lean types](../FocusedComparison.lean#L147-L149) · [`constitutive_bulk`](../UV/OpticalEndpointBulkResult.lean#L28) · [`paired_physical`](../UV/OpticalEndpointBulkVacuum.lean#L34) · [`bulk_graph`](../UV/OpticalEndpointBulkOrders.lean#L38)
+
+### 28. Continuous spatial graph densities
+
+At finite joint hopping and electric order, remove one spatial translation delta per connected component. Densities and finite products on one normal history are then absolutely integrable against square-integrable endpoints. Charged endpoints require nonexceptional transfers or joint Schwartz packets. A forced zero spatial photon bridge follows the stated omission convention.
+
+[`prop:omega-continuum-uv`](../paper/current/UV.tex#L22437-L22451) · [Lean types](../FocusedComparison.lean#L152-L154) · [`omega_continuum`](../UV/OpticalEndpointInfiniteConclusion.lean#L51) · [`continuous_normal_graph`](../UV/OpticalEndpointInfiniteEndpoints.lean#L56) · [`graph_joint`](../UV/OpticalEndpointInfiniteJoint.lean#L46)
+
+## Dispersive carriers and local interactions
+
+### 29. Massive flights at finite joint order
+
+With the harmonic photon fixed to zero, compensation of the lifted magnetic current gives absolute bounds on the ordered transfer at finite joint hopping and electric order. Each nonempty closed word retains a spatial trace momentum. This result uses flight histories and hop times. The next theorem addresses the charged time-frequency trace.
+
+[`prop:carrier-flight-uv`](../paper/current/UV.tex#L23205-L23218) · [Lean types](../FocusedComparison.lean#L157-L159) · [`carrier_flight_uv`](../UV/RelativisticFlightGraph.lean#L67) · [`moving_depth_flights`](../UV/RelativisticFlightFinish.lean#L52) · [`raised_transport`](../UV/RelativisticFlightFinish.lean#L32)
+
+### 30. Dressed flights and the real-charge diagonal
+
+At any finite real pair hopping, the graph proof retains charged space and time modes and independent photon four-momenta at each finite electric order. The physical Hamiltonian with lifted magnetic jumps has strictly positive finite diagonal transfer for the nonzero positive preparation at every real charge. Order-by-order division uses the zero-charge vacuum. Equality with a resummed electric series is a separate question.
+
+[`thm:carrier-flight-dressed-uv`](../paper/current/UV.tex#L23394-L23403) · [Lean types](../FocusedComparison.lean#L162-L165) · [`carrier_flight_real_and_orders`](../UV/RelativisticFlightVacuumDressed.lean#L64) · [`carrier_flight_dressed_uv`](../UV/RelativisticFlightSeaResult.lean#L71) · [`vacuum_positive`](../UV/RelativisticFlightVacuumTrace.lean#L29) · [`flight_independent`](../UV/OpticalAngularVacuumIdentified.lean#L71)
+
+### 31. Independent mass visits and neutral thresholds
+
+The normalized graph bound includes the infinite internal tower at each electric order, and at zero charge the slab vacuum logarithm per spatial volume has a finite limit. At zero hopping the continuum threshold is $\sqrt{|P|^2+(m_i+m_j)^2}$. At arbitrary fixed hopping and zero charge, the nonzero-momentum neutral response lies at least $\sqrt{|P|^2+4m^2}$ above the ground energy.
+
+[`prop:carrier-mass-visits-uv`](../paper/current/UV.tex#L23701-L23714) · [Lean types](../FocusedComparison.lean#L168-L171) · [`carrier_mass_visits_uv`](../UV/RelativisticFlightTowerResult.lean#L31) · [`all_modes`](../UV/RelativisticFlightTowerIntegrable.lean#L40) · [`bulk_log`](../UV/RelativisticFlightTowerPressure.lean#L48) · [`neutral_response`](../UV/RelativisticFlightTowerResponse.lean#L58)
+
+### 32. The fixed-width Dirac action
+
+For the prescribed harmonic mode and onsite vacuum endpoints, the bound retains independent carrier and photon integrations with kinetic, hopping and Coulomb contacts, including the endpoint Gauss phases. Any finite real hopping multiplier is allowed in the graph estimate. The free mass-shell identity uses multiplier one.
+
+[`prop:repair-dirac-uv`](../paper/current/UV.tex#L24016-L24028) · [Lean types](../FocusedComparison.lean#L174-L177) · [`fixed_width`](../UV/PairDiracRepairAllOrders.lean#L56) · [`graph_bound`](../UV/PairDiracRepairWiring.lean#L50) · [`quotient_value`](../UV/PairDiracRepairRecursion.lean#L53) · [`repair_hamiltonian_shell`](../UV/ContinueRepairResultDirac.lean#L42)
+
+### 33. Local normal measurements and spatial volume
+
+For $0<\delta<3/5$, finite slab duration and nonnegative scalar quartic coupling, both finite-region Hamiltonians are semibounded and $|\log Z_D(T)|\le C_T V$ for cubes of volume $V\ge1$. Integrability in relative centers gives volume limits at each fixed order, in hopping at zero electric charge for the first model and jointly in $(g,y,\lambda)$ for the second.
+
+[`prop:replacement-local-normal-uv`](../paper/current/UV.tex#L25099-L25112) · [Lean types](../FocusedComparison.lean#L180-L182) · [`replacement_local_normal_uv`](../UV/LocalNormalResult.lean#L27) · [`joint_extensive`](../UV/LocalNormalJointLimit.lean#L44) · [`rooted`](../UV/LocalNormalRooted.lean#L28)
+
+### 34. The conversion Hamiltonian and the forward cone
+
+At every nonnegative conversion strength, the full-space Hamiltonian is nonnegative and self-adjoint with invariant vacuum and joint spectral support $E\ge|\mathbf P|$. At positive strength a nonzero transverse curl test has positive current weight. Connected source coefficients are absolutely integrable at fixed order with the local normal measurements.
+
+[`prop:replacement-conversion-cone-uv`](../paper/current/UV.tex#L25400-L25412) · [Lean types](../FocusedComparison.lean#L185-L188) · [`replacement_conversion_cone_uv`](../UV/MagneticConversionResult.lean#L28) · [`joint_cone`](../UV/MagneticConversionSpectrum.lean#L32) · [`positive_current`](../UV/MagneticConversionMatrixElement.lean#L50) · [`magnetic_sum`](../UV/TransverseBasisMagnetic.lean#L30)
+
+## Ward identities, optical inclusion and spatial limits
+
+### 35. Complete rooted heat vertices and the perturbative pole
+
+On the specified four-dimensional sector plane, complete vertices have a rooted absolute bound, even at simultaneous short durations. Closed vertices absorb both ends of each massless photon denominator. Tested charged chains retain the [infrared prescription](../paper/current/UV.tex#L27714-L27720). The transverse two-point function has a formal massless pole. No absolute bound on individual unrooted pieces is claimed.
+
+[`prop:ward-normal-graphs-uv`](../paper/current/UV.tex#L27595-L27603) · [Lean types](../FocusedComparison.lean#L191-L193) · [`maxwell_graphs`](../UV/PairDiracFullGraph.lean#L40) · [`mixed_graphs`](../UV/PairDiracFullGraph.lean#L32) · [`photon_pole`](../UV/PairDiracMaxwell.lean#L24)
+
+### 36. The inclusive optical obstruction
+
+For a common parity-even determinant, a charged mass atom of rank $r\ge1$, a shared nonzero transverse readout and the stated positive inclusive cut, the bare quadratic coefficient at nonzero transfer diverges logarithmically. The lower bound has coefficient $r/(12\pi^2)$. Positivity and inclusion of the pair channel are physical hypotheses.
+
+[`prop:parity-optical-log-uv`](../paper/current/UV.tex#L28354-L28367) · [Lean types](../FocusedComparison.lean#L196-L198) · [`determinant_obstruction`](../UV/ParityAnalyticObstruction.lean#L19) · [`physical_jump`](../UV/ParityAnalyticJump.lean#L27) · [`optical_of_physical`](../UV/ParityAnalyticOptical.lean#L47)
+
+### 37. Euclidean coefficients in the spatial box limit
+
+After the overall translation delta is removed, completed closed components converge at moving nonexceptional transfers, with continuous external polarizations near nonzero momenta. The elementary charged two-point result allows all real momenta. Joint Schwartz packets converge with the same volume normalization at each finite electric order.
+
+[`cor:seam-uv-open-boxlimit`](../paper/current/UV.tex#L43905-L43918) · [Lean types](../FocusedComparison.lean#L201-L203) · [`source_fixed`](../UV/ZeroBoxDerivedEndpoints.lean#L46) · [`source_two_point`](../UV/ZeroBoxDerivedEndpoints.lean#L70) · [`source_packets`](../UV/ZeroBoxDerivedEndpoints.lean#L58)
+
+### 38. Unexpanded neutral slab covariance
+
+At positive widths with $2|g|<m$, the exact connected transverse covariance is at least $C_T/(1+cq^2)$ for all real $q$ and at most $C_T/(1-cq^2)$ when $cq^2<1$. A single $c$ works for all admitted radii and slab lengths. The inequalities pass to limiting smeared covariances.
+
+[`thm:closing-uv-positive-susceptibility`](../paper/current/UV.tex#L44204-L44216) · [Lean types](../FocusedComparison.lean#L206-L208) · [`neutral_susceptibility`](../UV/ZeroKuboVacUniformForm.lean#L43) · [`physical_form`](../UV/ZeroKuboVacUniformForm.lean#L27) · [`limiting_form`](../UV/ZeroKuboVacUniformForm.lean#L33)
+
+### 39. Stationary neutral limits and magnetic positivity
+
+In the weak-charge range of the preceding theorem, send slab length to infinity before spatial radius. Subsequences give stationary limits with both Maxwell comparisons and magnetic reflection positivity. Outside a common null set at nonzero spatial momentum, every transverse unit polarization has a positive squared-energy measure and the stated unnormalized band estimate. This neutral preparation differs from the heat-link determinant in entry 7.
+
+[`cor:closing-uv-pair-bulk`](../paper/current/UV.tex#L44349-L44360) · [Lean types](../FocusedComparison.lean#L211-L213) · [`closing_uv_pair_bulk`](../UV/PhotonLimitPairBulk.lean#L46) · [`pair_bulk_at`](../UV/PhotonLimitPairBulk.lean#L39) · [`magnetic_positive`](../UV/PhotonLimitMagneticHistory.lean#L38)
