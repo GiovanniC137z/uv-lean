@@ -144,7 +144,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:upgrade-common-volume-uv](../paper/current/UV.tex#L22579) | verified |
 | [prop:omega-current-cone-uv](../paper/current/UV.tex#L22917) | verified |
 | [prop:omega-locality-uv](../paper/current/UV.tex#L23090) | verified |
-| [prop:carrier-flight-uv](../paper/current/UV.tex#L23206) | pending |
+| [prop:carrier-flight-uv](../paper/current/UV.tex#L23206) | verified |
 | [prop:carrier-blocked-uv](../paper/current/UV.tex#L23326) | verified |
 | [thm:carrier-flight-dressed-uv](../paper/current/UV.tex#L23395) | pending |
 | [prop:carrier-mass-visits-uv](../paper/current/UV.tex#L23702) | partial |

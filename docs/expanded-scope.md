@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 190 proved named results, 3 partial results, 4 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 191 proved named results, 3 partial results, 3 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -772,6 +772,25 @@ The [relative Wilson chord proposition](../paper/current/UV.tex#L9758) has two c
 
 **Using the general statements in Lean.** For a position basis `b`, use `D := UV.RelativeSoft.ChordFrame.ofBasis b`. The Fourier proofs take `D` where the earlier versions took a proof `hd : 0 < d`. The original spacing is recovered by passing `UV.RelativeSoft.cube hd`. The [periodicity equivalence](../UV/ChordFlatLattice.lean) identifies `D.reciprocal` as the momentum basis for the graph patterns. The [cubic Maxwell theorem](../UV/ChordFinishMaxwell.lean) remains available with its earlier arguments.
 
+### Relativistic flights at finite joint order
+
+[Moving-depth bounds](../paper/current/UV.tex#L23206) use the finite slab, the spatial torus, the calibrated depth law and the harmonic photon held at zero. Let $E(p)=\sqrt{m^2+|p|^2}$ with $m>0$. This is the Euclidean transfer rate in oriented carrier time. A reciprocal vector $p$ tests the lifted position on the cover. The jump $z$ ranges over the cover even though the waves are periodic.
+
+**Construction.** In the [heat mixture](../UV/RelativisticFlightJump.lean) put $v=h^{-1/2}$ and $z=v^{-1}Z$, with $Z$ a centered three-dimensional Gaussian of covariance $2I$. The intensity in $v$ is $e^{-(m/v)^2}dv/\sqrt{\pi}$. The [kinetic identity](../UV/RelativisticFlightKinetic.lean) and [characteristic function](../UV/RelativisticFlightLaw.lean) give
+
+$$
+\tfrac12\int |1-e^{ip\cdot z}|^2j_m(z)\,dz=E(p)-m,\qquad
+e^{-mt}\,\mathbb E e^{ip\cdot X_t}=e^{-tE(p)}.
+$$
+
+Independent Poisson samples on successive ranges of $v$ define the [position and the position before a jump](../UV/RelativisticFlightHistory.lean). The two vertical legs of the Wilson line and its straight chord at $a+|z|$ [telescope](../UV/RelativisticFlightFinish.lean) on a pure gauge to the endpoint difference at $a$. The temporal readout stays at $a$.
+
+**Why the small jumps work.** For a transverse component, reflect one Gaussian displacement in the plane orthogonal to the polarization. Its own contribution changes sign and the other phases retain their longitudinal projections. This gives [second moments](../UV/RelativisticFlightSign.lean) and [higher moments](../UV/RelativisticFlightCurrent.lean) by sign averaging. The [mean-square limit](../UV/RelativisticFlightExhaustion.lean) includes the change in the positions of subsequent jumps. The [full covariance norm](../UV/RelativisticFlightFeatureMoments.lean) also satisfies $\int\|F\|^{2n}j_m\le C_n(1+a^{-1})$ for every $n\ge1$. Absolute convergence concerns the completed current. Summing absolute values of the individual small jumps would lose the compensation.
+
+**Two different frequency estimates.** For any finite $h\ge2$, the [magnetic mark](../UV/RelativisticFlightSharp.lean) costs a polynomial in the radial additive bound times $e^{-a_{\min}|p|/2}/(1+|p|)$. For the [temporal mark](../UV/RelativisticFlightMaximal.lean), discrete integration by parts and the conditional increments give $C_{h,T}(1+|p|)M_p(\nu)$, where $M_p$ is the maximal deterministic interval primitive. No derivative of the depth path appears. The [Coulomb sum](../UV/RelativisticFlightCoulombSum.lean) with both factors of $1+|p|$ costs at most $C_V\int_0^T(1+a_t^{-3})\,dt$. In the calibrated model $a_t^{-3}=r_t^{-1}$.
+
+**Scope of the absolute integral.** [The ordered graph construction](../UV/RelativisticFlightGraph.lean) starts a nonempty closed word at a heat vertex and retains its translated spatial sum. The diagonal reference vacuum contributes one. A tested open word starts with a pair of square-summable probes. Any number of marks can share a flight, including repeated occurrences of a jump. [Pairing the ends](../UV/RelativisticFlightJoint.lean) integrates independent photon modes against the common history. [The preparation estimate](../UV/RelativisticFlightPrepared.lean) bounds the absolute integral by a constant times the squared normal preparation norm. Finite signs, products and vacuum subtractions preserve this conclusion. This result at finite joint order requires neither absolute convergence of the infinite hopping series nor an estimate in Fourier variables for the charged times.
+
 ### Real charge at fluctuating depth
 
 The [angular bound](../UV/ChordAngular.lean) controls the entire three-sphere by $64\pi^4/(1+s\lVert k\rVert)$. The proof rotates one coordinate to the direction of the momentum and integrates a product of four Cauchy kernels. It includes zero momentum and zero radius.
@@ -1188,7 +1207,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 557 verified displays, 186 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 542 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 562 verified displays, 181 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
