@@ -27,7 +27,8 @@ open AllStrength SlabKernel UV.SlabPhoton Hopping
 open UV.FixedShell.Coeff
 variable {I:Type} [DecidableEq I] [Countable I] (b:M.CarrierBasis I)
 
-def arbitraryClaims (R:M.SlabState) : Prop :=
+def arbitraryClaims {cal:Bool} (M:Model cal) {I:Type} [DecidableEq I] [Countable I]
+    (b:M.CarrierBasis I) (R:M.SlabState) : Prop :=
   (∀ (J:Type) [Countable J] (d:HilbertBasis J ℝ NoiseSpace) (e:ℝ),
     let Z:=fun x:M.Path × (J→ℝ)=>M.movingDet b x.1 (M.gauge d x) e
     Integrable Z (R.ρ.prod (white J)) ∧ 0<∫ x,Z x ∂R.ρ.prod (white J)) ∧
