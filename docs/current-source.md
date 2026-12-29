@@ -115,7 +115,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | verified |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | verified |
-| [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | partial |
+| [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | verified |
 | [prop:physical-neutral-tip-uv](../paper/current/UV.tex#L18985) | verified |
 | [prop:seam-uv-tip-log](../paper/current/UV.tex#L19198) | verified |
 | [prop:seam-closed-uv](../paper/current/UV.tex#L19290) | verified |

@@ -2601,39 +2601,55 @@
       "scope": "Mode-by-mode Gauss reduction gives the positive nonzero-mode Coulomb sum with the full squared charge amplitude, including self terms. The series is summable at each positive depth on every finite configuration."
     },
     "unnumbered-400": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.NeutralTipPair.squared_hop_kernel_budget",
-        "UV.NeutralTipPair.periodized_heat_bound",
-        "UV.ThermalPair.cubic_car_heat_sum"
+        "UV.WilsonForm.Lowest.product_term",
+        "UV.WilsonForm.Lowest.gauss_parseval",
+        "UV.WilsonForm.Lowest.gauss_cost",
+        "UV.WilsonForm.Lowest.chord_squared",
+        "UV.WilsonForm.Lowest.chord_inner",
+        "UV.WilsonForm.Lowest.chord_hs",
+        "UV.WilsonForm.Lowest.scalar_heat_bound"
       ],
-      "scope": "The periodized heat majorant proves the required r to the power −3/2 Hilbert–Schmidt estimate uniformly in measurable phases of modulus at most one. The exact intermediate Parseval comparison with the reciprocal heat sum is not identified."
+      "scope": "In the scalar finite box the unit-amplitude Wilson kernel at heat time κr has squared spatial Hilbert–Schmidt norm bounded by the full sum of exp(−2κr|p|²). Termwise integration uses the absolutely summable reciprocal series for the periodized envelope. The cell volume cancels, and the sum is bounded by C(1 + r^(−3/2)), uniformly in the field."
     },
     "unnumbered-401": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.ThermalPair.Smeared.occupation_adjoint",
-        "UV.ThermalPair.Smeared.occupation_mixed",
-        "UV.ThermalPair.Smeared.field_inner",
-        "UV.ThermalPair.car_field_norm",
-        "UV.NeutralTipPair.finite_hop_vacuum"
+        "UV.WilsonForm.Lowest.matrix_row",
+        "UV.WilsonForm.Lowest.finite_matrix",
+        "UV.WilsonForm.Lowest.infinite_pair"
       ],
-      "scope": "The CAR creation norm estimate and the occupation-space vacuum column are checked. The infinite row sum of a general Hilbert–Schmidt pair kernel on a non-vacuum form vector still requires the stated Cauchy–Schwarz estimate."
+      "scope": "For the exact CAR with arbitrary spectator multiplicity the double sum of particle–hole matrix elements with an ℓ² kernel is absolutely convergent on the particle number form domain. Its modulus is at most the row occupation square root times the Hilbert–Schmidt norm times the second vector norm. Taking both vectors equal gives the display."
     },
     "unnumbered-402": {
       "status": "partial",
       "lean": [
-        "UV.WeightedRadialSource.weighted_ground_multiplier_identity"
+        "UV.WeightedRadialSource.weighted_ground_multiplier_identity",
+        "UV.WilsonForm.Decay.Weight.kinetic_identity",
+        "UV.WilsonForm.Decay.Weight.commute",
+        "UV.WilsonForm.Decay.Weight.residue_integral",
+        "UV.WilsonForm.Decay.err_zero",
+        "UV.WilsonForm.Decay.eigen_bill",
+        "UV.WilsonForm.Decay.mass_of_bill",
+        "UV.WilsonForm.Decay.interacting_decay",
+        "UV.WilsonForm.Decay.interacting_moments"
       ],
-      "scope": "The multiplier identity holds for a scalar radial ground state and a bounded continuously differentiable weight. Extension to bounded Lipschitz weights on the full interacting Fock-valued form domain remains open."
+      "scope": "For the interacting form Lean checks the weighted commutator identity on the vector-valued core, commutation of the nonradial forms, and the vanishing eigenvector residual for smooth weights with bounded value and derivative. This suffices for the regularized exponentials. The identity for arbitrary bounded Lipschitz weights on the completed domain is still open."
     },
     "unnumbered-403": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.MovingChargedDepth.charged_mode_agmon",
-        "UV.MovingChargedDepth.charged_heat_agmon"
+        "UV.WilsonForm.Decay.Weight.kinetic_identity",
+        "UV.WilsonForm.Decay.Weight.commute",
+        "UV.WilsonForm.Decay.Weight.residue_integral",
+        "UV.WilsonForm.Decay.err_zero",
+        "UV.WilsonForm.Decay.eigen_bill",
+        "UV.WilsonForm.Decay.mass_of_bill",
+        "UV.WilsonForm.Decay.interacting_decay",
+        "UV.WilsonForm.Decay.interacting_moments"
       ],
-      "scope": "Lean proves exponential suppression for each charged mode on the quartic chart and for the charged heat expansion. The weighted inverse-eighth moment of the full interacting eigenvector for an asymptotically quartic profile remains open."
+      "scope": "For every finite-eigenvalue vector of the interacting scalar transfer with nonzero j, the r^(−8) exp(2c/r³) norm integral against f(r) dr is finite for every positive c with 3c < |j|/f*. The proof takes the regularization to zero by Fatou and retains the limiting coefficient f*."
     },
     "unnumbered-404": {
       "status": "verified",

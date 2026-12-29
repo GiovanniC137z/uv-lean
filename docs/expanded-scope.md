@@ -4,7 +4,7 @@ The expanded upload is [paper/expanded/UV.tex](../paper/expanded/UV.tex). Its ti
 
 The [expanded inventory](claims-expanded.md) covers 203 labeled environments, including 199 mathematical results, three assumptions, and one definition. Of the mathematical results, 154 have new labels. The 48 retained environments include revisions to both statements and referenced definitions. Each checked result in this edition has a separate scope note. Source provenance is checked against both upload hashes.
 
-The [current source index](current-source.md) records 185 proved named results, 8 partial results, 4 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
+The [current source index](current-source.md) records 186 proved named results, 7 partial results, 4 pending results and two disproved statements. The 45 named results from the archived edition overlap this inventory. In the expanded edition the closed scalar normal word, averaged normal-spin vacuum, Maxwell–Dirac graph theorem and both represented-curvature Dirac corollaries have full proofs under their source hypotheses. The bare magnetic gauge-root response also has a full proof, including its logarithmic divergence. The [named ledger](../verification-expanded.json) gives the hypotheses and proof declarations for each verdict.
 
 ### Flat normal holonomy and the magnetic trace
 
@@ -1065,6 +1065,37 @@ Lean [identifies the factors](../UV/OpticalEndpointInteriorPhysicalEnds.lean) al
 
 The [ordered result](../UV/OpticalEndpointInteriorConclusion.lean) includes the unmarked cycle sum, both photon components and the common radial integral. For open strings [Parseval](../UV/OpticalEndpointInteriorPackets.lean) allows a pair of spatial $L^2$ tests with independent momentum translations, including smooth tests. The [temporal telescoping identity](../UV/OpticalEndpointOrderedPrimitive.lean) leaves the two canonical charges with opposite signs. All estimates are at fixed electric order.
 
+### The isolated neutral ground state
+
+The [charged-transfer proposition](../paper/current/UV.tex#L18872-L18883) has three distinct coupling ranges in the [Lean statement](../UV/OpticalEndpointFormTransfer.lean). The box is finite, $m,\kappa>0$, the heat time is $\kappa r$ and the readout depth is $r$. The smooth radial profile is positive on $(0,1]$ and satisfies $f(r)/r^4\to f_*>0$. The angular integer $j$ is independent of the electric charge $e$.
+
+**All real couplings.** The scalar Hamiltonian is semibounded and self-adjoint with the full Coulomb square. The [periodized heat calculation](../UV/OpticalEndpointFormHeatTrace.lean) bounds the squared spatial Hilbert–Schmidt norm of the unit hop by $\sum_p\exp(-2\kappa r|p|^2)$. The [CAR estimate](../UV/OpticalEndpointFormInfiniteRow.lean) controls the infinite matrix element on the particle number form domain.
+
+**Small hopping, arbitrary fixed charge.** Write $\beta$ for the infimum of the bare radial and angular Rayleigh quotient, $m_0$ for the smaller of the particle mass and a positive lower bound on nonzero box photon frequencies, and $t\ge1$ for a form shift controlling unit hopping. A [sufficient window](../UV/OpticalEndpointFormWindow.lean) is
+
+$$
+ |g| < \min\left(1,\frac{m_0/2}{(\beta+m_0)/2+t}\right).
+$$
+
+With $P$ the joint photon and fermion vacuum projection, $Q$ the shifted form and $\mu$ its bottom, [Lean proves](../UV/OpticalEndpointFormIsolate.lean)
+
+$$
+(\mu+m_0/2)\|u\|^2\le Q[u]+m_0\|Pu\|^2 .
+$$
+
+Only the projected radial component needs compactness. Control of $r^2 u$ gives [compactness on that component](../UV/OpticalEndpointFormAscoli.lean), so a minimizing sequence gives a normalized eigenvector and a strictly positive gap on the orthogonal complement of the minimizing space. The [charge projection](../UV/OpticalEndpointFormChargeState.lean) forces neutrality. No simplicity hypothesis is imposed on the interacting ground space.
+
+For $g\ne0$, the [mean of the constant spatial transition](../UV/OpticalEndpointFormMeanColumn.lean) is strictly positive at each depth. The Gaussian average of each lifted phase is positive and the heat weights are summable. If the bottom equaled the bare one, its vacuum minimizer would have zero transition against every radial pair test. [Separation by those tests](../UV/OpticalEndpointFormDetection.lean) contradicts normalization. The [strict drop](../UV/OpticalEndpointFormStrictDrop.lean) forces a [nonzero pair component](../UV/OpticalEndpointFormLowered.lean). The [endpoint measure](../UV/OpticalEndpointFormCorrelation.lean) of a bounded insertion $B$ has mass $\|B\Psi\|^2$ and support in nonnegative excitation energies. Its Laplace transform is the ground-state two-point function.
+
+**All eigenvectors for nonzero angular index.** At any real $e,g$, [the interacting estimate](../UV/OpticalEndpointFormEigenstates.lean) gives
+
+$$
+ \int_0^1 r^{-8} e^{2c/r^3}\|\Psi(r)\|^2 f(r)\,dr <\infty
+ \qquad (0<3c<|j|/f_*).
+$$
+
+This implies every inverse radial moment. The proof controls smooth regularized weights and passes to the limit. The intermediate display for all bounded Lipschitz multipliers remains separately marked partial.
+
 ### Dressed optical graphs in every angular sector
 
 The [dressed theorem](../paper/current/UV.tex#L21073-L21090) joins two calculations with [the same parameters](../UV/OpticalEndpointFormResult.lean). At each integer $j$, the result gives a semibounded self-adjoint moving-depth Hamiltonian and a finite, strictly positive onsite vacuum normalization on a finite slab. It also gives absolute joint bounds at each finite electric order. The spatial box remains finite and the hopping strength and electric charge may be any real numbers.
@@ -1126,7 +1157,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 549 verified displays, 194 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 541 verified entries, 39 partial checks and 127 definitions or hypotheses among 758 labels. Another 51 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 552 verified displays, 191 partial proofs, 263 definitions or hypotheses, two external dependencies and 109 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
