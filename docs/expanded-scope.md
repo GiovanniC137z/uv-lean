@@ -721,6 +721,8 @@ The [mobile-charge proposition](../paper/current/UV.tex#L18248-L18313) concerns 
 
 **Spatial source and photons.** At conserved depth $r>0$ the [source](../UV/PauliFierzDisplacement.lean) is the sum of independent harmonic and Gaussian displacements in the same spatial plane. Its [characteristic function](../UV/PauliFierzCharacter.lean) is $F_r(k)=\exp(-\sigma(r)^2|k|^2-r|k|)$. The two [unit polarization vectors](../UV/PauliFierzPolarization.lean) are orthogonal to $k$. Lean uses the one-photon measure $d^3k/(2(2\pi)^3|k|)$ summed over both polarizations, absorbing the squared normalization of $g_i$ into the measure. On $n$ ordered modes the [symmetric space](../UV/PauliFierzSymmetric.lean) uses weight $1/n!$. Summing over each choice of the created slot gives the [adjoint relation](../UV/PauliFierzAdjoint.lean). The [commutator](../UV/PauliFierzContractions.lean) retains the coincident contraction. Two creation operations evaluate two separate form factors.
 
+**The choice of polarization.** The [explicit frame](../UV/TransverseBasisChoice.lean) reflects the first coordinate vector onto the unit momentum direction for $k\ne0$. It leaves the standard frame in place at $k=0$. This is a Borel choice. Conversely, given **any** two orthonormal transverse directions, the [completion](../UV/TransverseBasisComplete.lean) uses their cross product as its auxiliary axis at zero. Both supplied vectors are retained pointwise. The [mobile transfer](../UV/TransverseBasisMobile.lean) therefore applies directly to the measurable pair in the manuscript.
+
 **The operator.** The [annihilation estimate and creation identity](../UV/PauliFierzEnergyBound.lean) control the field on the field-energy form domain. Lean proves [both norm comparisons](../UV/PauliFierzCompare.lean) and identifies the [closed form domain](../UV/PauliFierzIntersection.lean) with $D(H_f^{1/2})\cap\bigcap_i D(P_{f,i})$. Simultaneous cutoffs in particle number, field energy and wave-function magnitude approximate vectors in these four graph norms. For the form embedding $J$, the bounded [inverse](../UV/PauliFierzResolvent.lean) $R=JJ^*$ is positive, injective and has dense range. Its norm is at most $1/M$. Its inverse graph is self-adjoint and agrees on the invariant core with the full kinetic square including $e^2c_r$.
 
 **The law and its fluctuations.** The continuous functional calculus gives a positive spectral measure of $R$ in the vector $Hv$. There is [no atom at zero](../UV/PauliFierzNoAtom.lean). Weighting by the square of the spectral parameter and inverting it yields the [vacuum probability](../UV/PauliFierzLaw.lean) on $[M,\infty)$. Its Laplace transform equals the full complex matrix element. The [three-component square](../UV/ZeroPhotonTransfer.lean), [transversality](../UV/PauliFierzRest.lean) and [isotropic Gram matrix](../UV/PauliFierzGram.lean) give
@@ -915,6 +917,15 @@ The resulting [rooted bound](../UV/LocalNormalRooted.lean) is absolutely integra
 ### Magnetic conversion in continuous space
 
 The [conversion proposition](../paper/current/UV.tex#L25363-L25479) has two distinct quantifiers. At **every nonnegative coupling**, the Hamiltonian has an invariant vacuum and its joint spectrum satisfies $E\geq|\mathbf P|$. At **each finite order**, the spatially tested connected coefficients are absolutely integrable. The [combined theorem](../UV/MagneticConversionResult.lean) makes both statements for the width $a=L_*(1+X^2)^{-\delta/3}$, with the same transverse polarization data.
+
+**A polarization check.** For a contraction of two magnetic rows with the same momentum $k$ and length $L_*$ the [sum over the two transverse directions](../UV/TransverseBasisMagnetic.lean) gives, apart from the spatial phase and the normal readouts,
+
+$$
+ \sum_\lambda Y_{i\lambda}(k)\overline{Y_{j\lambda}(k)}
+ = \frac{|k|^2\delta_{ij}-k_i k_j}{2 L_*^2 |k|}\qquad(k\ne 0).
+$$
+
+Here $Y_{i\lambda}$ denotes just the coefficient $i(k\times\epsilon_\lambda)_i/(L_*\sqrt{2|k|})$ of the annihilation leg. The trace is $|k|/L_*^2$. At the origin the tensor is extended by zero. Both polarizations still have unit norm. This calculation checks the polarization sum for the actual photon factors at two spatial centers.
 
 **Free data and construction.** The [free coordinates](../UV/MagneticConversionFock.lean) use the usual occupation projections, a dense translation-stable packet core and the one-particle removal identities. Pair removal counts $n_b n_d$ and photon removal counts $n_\gamma$. The [model](../UV/MagneticConversionModel.lean) specifies the compact momentum packets in those slots and the equal-time Gaussian readout. These are representation hypotheses. The proof does not assume an interacting Hamiltonian, its spectral support, a nonzero response, or any cluster estimate. Every free spectral value is a sum of ordinary relativistic particle contributions, including zero rest mass.
 
@@ -1408,7 +1419,16 @@ $$
  \qquad (0<3c<|j|/f_*).
 $$
 
-This implies every inverse radial moment. The proof controls smooth regularized weights and passes to the limit. The intermediate display for all bounded Lipschitz multipliers remains separately marked partial.
+This implies every inverse radial moment. The proof controls smooth regularized weights and passes to the limit.
+
+**The localization identity.** The [intermediate display](../paper/current/UV.tex#L18938-L18944) also holds for every real bounded Lipschitz weight $W$ on $(0,1)$. If $H\Psi=E\Psi$, [the same transfer](../UV/RadialLipschitzTransfer.lean) satisfies
+
+$$
+ \langle W\Psi,(H-E) W\Psi\rangle_{\mathrm{form}}
+    =\int_0^1 f(r)|W'(r)|^2\|\Psi(r)\|^2\,dr .
+$$
+
+The [smooth proof](../UV/RadialLipschitzSmooth.lean) passes to the completed energy space using the core residual. For a Lipschitz extension of $W$, choose a smooth function within $h^2$ uniformly and [average it on $[r,r+h]$](../UV/RadialLipschitzAverage.lean). Its derivative differs from the forward difference quotient of $W$ by at most $2h$. Thus the derivatives are uniformly bounded and converge almost everywhere. Applying the identity to [differences of these weights](../UV/RadialLipschitzDifference.lean) yields convergence in the form norm. [Undoing the square-root chart](../UV/RadialLipschitzDensity.lean) restores the single factor of $f$. No assumption that $W\Psi$ lies in the operator domain is needed.
 
 ### Dressed optical graphs in every angular sector
 
@@ -1458,6 +1478,14 @@ The [all-strength theorem](../paper/current/UV.tex#L20115-L20126) retains the fi
 
 **One average.** Widening the derivative Gaussian gives an [integrable majorant](../UV/OpticalEndpointArbitraryEnvelope.lean) $\exp(CB)$ with the same radial powers $r^{-3/2}$ and $r^{-5/2}$ as in the graph estimate. This controls the [real Maxwell average](../UV/OpticalEndpointArbitraryAverage.lean) at arbitrary charge. At zero charge the [same determinant](../UV/OpticalEndpointArbitraryReference.lean) weights the [dressed graph](../UV/OpticalEndpointArbitraryJointCost.lean) and the vacuum. The graph rules retain every active closed line's own Fourier trace, the split single-contact term, both orientations of every photon, fixed-mode open ends and time tests. [Division and connected subtraction](../UV/OpticalEndpointArbitraryConnect.lean) follow the joint integration. The proof uses the slab transfer directly. Self-adjointness of a full interacting Hamiltonian in all angular sectors and convergence of the electric series are separate questions.
 
+**The pathwise estimate at zero charge.** In the [moving vacuum calculation](../paper/current/UV.tex#L20213-L20230), the [incoming two-slot solution](../UV/OpticalEndpointIncoming.lean) starts in the occupied slot and is divided by its onsite vacuum factor. Each finite spatial product, its limit with the specified spin multiplicity, and the reference determinant are bounded in modulus by
+
+$$
+ \exp\!\left(C\int_0^T (1+X_t^{-5/2})\,dt\right).
+$$
+
+The [same constant](../UV/MovingVacuumPowerTransfer.lean) works along every admissible path for the given parameters. The [determinant bound](../UV/MovingVacuumPowerProducts.lean) even allows real charge. The [integrability proof](../UV/MovingVacuumPowerMoments.lean) uses the charged ground preparation with $j\ne0$ for every fixed power of this majorant. It makes no assumption of independence between visits to the same radial coordinate.
+
 ### Charged graphs in a magnetic bundle
 
 The [magnetic proposition](../paper/current/UV.tex#L22072-L22091) asks for a bound with no spatial translation symmetry. The two [graph theorems](../UV/OpticalEndpointBundleResult.lean) quantify the constant **before** choosing the unitary transport or an orthonormal basis. They apply to the finite torus, finite slab, positive mass and optical powers of the charged action. Fix the electric order, the graph costs, the multiplier and probe bounds and the positive trace-class preparation. Each unnormalized coefficient has a common bound after taking out the classical action. Division by the vacuum is sector by sector.
@@ -1471,7 +1499,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 544 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 49 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 569 verified displays, 176 partial proofs, 263 definitions or hypotheses, two external dependencies and 107 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) records 545 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 48 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 571 verified displays, 174 partial proofs, 263 definitions or hypotheses, two external dependencies and 107 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 

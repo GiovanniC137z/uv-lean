@@ -7146,5 +7146,25 @@
       "UV.HeatBulk.Volume.operator_expansion"
     ],
     "scope": "For a,m > 0, R ≥ 1 and δ = C(a,m)e² ≤ 1/8, the exact covariance in unit free-variance coordinates differs from identity plus e² times the whitened deterministic Hessian by at most K(a,m)e⁴ in operator norm. The coefficient is the unique continuous symmetric extension of the field Hessian on every finite Fourier direction, computed by the ordinary log determinant at unit charge. The actual normalized photon tilt gives the covariance, including the zero-charge case. The proof uses finite differences, with no assumption on independence under that tilt."
+  },
+  "eq:softward-real-charge-uv": {
+    "status": "verified",
+    "lean": [
+      "UV.SlabPhoton.Periodic.mass_identity",
+      "UV.SlabPhoton.Harmonics.mode_normalized",
+      "UV.SlabPhoton.Harmonics.momentum_norm",
+      "UV.SlabPhoton.Harmonics.eigenvalue",
+      "UV.SlabPhoton.Harmonics.boundary_transverse",
+      "UV.SlabPhoton.Harmonics.sampled_mode",
+      "UV.SlabPhoton.Harmonics.exact_free_norm",
+      "UV.SlabPhoton.Harmonics.physical_observable",
+      "UV.SlabPhoton.Harmonics.full_readout",
+      "UV.SlabPhoton.Harmonics.uniform_form",
+      "UV.SlabPhoton.Harmonics.mode_bound",
+      "UV.SlabPhoton.Harmonics.first_mode",
+      "UV.SlabPhoton.Harmonics.fixed_real_charge",
+      "UV.SlabPhoton.Harmonics.all_positive_mass"
+    ],
+    "scope": "For the unexpanded spin heat link, the quadratic-form comparison holds on every square-summable real transverse test of zero four-dimensional mean on the four-torus, with the constant chosen before R ≥ 1 and the charge. The exact lower comparison with the inverse Maxwell form holds at all real charges, and the upper comparison holds for Ce² < 1. The theorem for m > 3√π/(4a) follows from the proof for all m > 0."
   }
 }
