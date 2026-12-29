@@ -112,7 +112,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 | [thm:bulk-magnetic-uv](../paper/current/UV.tex#L17862) | partial |
 | [prop:spex-polarization-uv](../paper/current/UV.tex#L18135) | verified |
 | [prop:sp-uv-mobile-transfer](../paper/current/UV.tex#L18248) | verified |
-| [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | partial |
+| [prop:closure-uv-radial-light](../paper/current/UV.tex#L18384) | verified |
 | [prop:pairferm-uv](../paper/current/UV.tex#L18541) | verified |
 | [cor:pairferm-cusp-uv](../paper/current/UV.tex#L18697) | verified |
 | [prop:cl-gauss-charge-uv](../paper/current/UV.tex#L18873) | verified |
@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-707 of 758 labels have an individual mapping, including 541 verified, 39 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+707 of 758 labels have an individual mapping, including 542 verified, 38 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -586,7 +586,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:bulk-uniform-four-uv](../paper/current/UV.tex#L17985) | No separate equation mapping |
 | [eq:sp-uv-mobile-transfer](../paper/current/UV.tex#L18239) | definition_or_hypothesis |
 | [eq:closure-uv-radial-light](../paper/current/UV.tex#L18368) | definition_or_hypothesis |
-| [eq:closure-uv-radial-sandwich](../paper/current/UV.tex#L18393) | partial |
+| [eq:closure-uv-radial-sandwich](../paper/current/UV.tex#L18393) | verified |
 | [eq:pairferm-H-uv](../paper/current/UV.tex#L18532) | verified |
 | [eq:pairferm-weight-uv](../paper/current/UV.tex#L18555) | verified |
 | [eq:pairferm-dyson-uv](../paper/current/UV.tex#L18592) | verified |

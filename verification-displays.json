@@ -2480,12 +2480,31 @@
       "scope": "Definition of the depth difference as the spatial harmonic multiplier at half depth minus the multiplier at full depth."
     },
     "unnumbered-386": {
-      "status": "partial",
-      "scope": "The stated probability inequality follows under the positive frequency representation and scalar sandwich. Their derivation from the interacting ground state remains open.",
+      "status": "verified",
       "lean": [
-        "UV.RadialPhoton.photon_sandwich_moments",
-        "UV.RadialPhoton.radial_photon_unit_speed"
-      ]
+        "UV.RadialLight.Mode.regular",
+        "UV.RadialLight.Mode.position",
+        "UV.RadialLight.Mode.velocity",
+        "UV.RadialLight.Mode.unit_mass",
+        "UV.RadialLight.Mode.mean",
+        "UV.RadialLight.Mode.threshold",
+        "UV.RadialLight.Atoms.sandwich",
+        "UV.RadialLight.Mode.sandwich",
+        "UV.RadialLight.Mode.unit_speed",
+        "UV.RadialLight.Mode.spectral_weight",
+        "UV.RadialLight.Mode.features",
+        "UV.RadialLight.Mode.stieltjes",
+        "UV.RadialLight.Mode.gap2_entry",
+        "UV.RadialLight.Mode.one_level",
+        "UV.RadialLight.Mode.two_atoms",
+        "UV.RadialLight.Free.stiffness",
+        "UV.RadialLight.Free.unit_bound",
+        "UV.RadialLight.radial_light",
+        "UV.RadialLight.unit_speed_radial_light",
+        "UV.RadialPhoton.radial_photon_unit_speed",
+        "UV.RadialPhoton.radial_photon_concentration_limit"
+      ],
+      "scope": "The full interacting law has mass one and satisfies the stated bound for every positive ε. The right side tends to zero along nonzero momenta tending to zero for fixed e and depth ceiling, without any dependence on the box."
     },
     "unnumbered-387": {
       "status": "verified",
@@ -2496,20 +2515,32 @@
       "scope": "Under the scalar transform bounds the concentration proof establishes the pointwise decomposition, integrability and expectation estimate at the sample frequency k."
     },
     "unnumbered-388": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.RadialPhoton.slab_precision_transverse_mode",
-        "UV.RadialPhoton.radial_stiffness_level_finite"
+        "UV.RadialLight.Free.force_at",
+        "UV.RadialLight.Mode.force_eq",
+        "UV.RadialLight.Mode.separate",
+        "UV.RadialLight.spring_at",
+        "UV.RadialLight.Mode.commutator",
+        "UV.RadialLight.Mode.q_eq",
+        "UV.RadialLight.Mode.square"
       ],
-      "scope": "The transverse magnetic form has the stated stiffness at the selected depth. Separating the oscillator kinetic operator from the other interacting variables remains open."
+      "scope": "At the level of closed forms the number representation separates the oscillator into p²/2 and b(r)y²/2, plus the form on the other degrees of freedom with the fixed vacuum reference −k/2. The force multiplier is exactly k²(1 + e² dᵣ(k)²)."
     },
     "unnumbered-389": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.MovingGauss.damped_torus_moments",
-        "UV.RadialPhoton.depth_difference_bounds"
+        "UV.RadialLight.Slab.green_same",
+        "UV.RadialLight.Slab.green_cross",
+        "UV.RadialLight.Slab.exact_cost",
+        "UV.RadialLight.Coil.quadratic",
+        "UV.RadialLight.Coil.trace_class",
+        "UV.RadialLight.Torus.budget",
+        "UV.RadialLight.Slab.diag_ae",
+        "UV.RadialLight.Slab.diag_sum",
+        "UV.RadialLight.Slab.trace"
       ],
-      "scope": "Torus exponential momentum moments are summable at each positive depth and the readout difference is controlled. The uniform fourth inverse power and relative perturbation trace bound remain to be linked."
+      "scope": "The relative perturbation on the full real white coordinates is A* A with measured-field Gram kernel k dᵣ₍ₜ₎ dᵣ₍ᵤ₎ exp(−k|t−u|)/2. Bessel bounds the trace over any orthonormal family. Tonelli and a reciprocal-lattice estimate give the displayed fourth inverse-depth integral on every finite slab with that moment finite."
     },
     "unnumbered-390": {
       "status": "verified",
