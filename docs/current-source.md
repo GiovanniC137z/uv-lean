@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-724 of 758 labels have an individual mapping, including 563 verified, 32 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+728 of 758 labels have an individual mapping, including 568 verified, 31 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -383,7 +383,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:internal-damping-cancellation](../paper/current/UV.tex#L12230) | verified · [Archive, same display](equation-coverage.md#eq-internal-damping-cancellation) |
 | [eq:uvpeB-covariant-lift](../paper/current/UV.tex#L12258) | verified |
 | [eq:update-forward-transfer](../paper/current/UV.tex#L12295) | definition_or_hypothesis |
-| [eq:update-normal-equation](../paper/current/UV.tex#L12306) | No separate equation mapping |
+| [eq:update-normal-equation](../paper/current/UV.tex#L12306) | verified |
 | [eq:update-normal-constraint](../paper/current/UV.tex#L12344) | verified |
 | [eq:update-mixed-functional](../paper/current/UV.tex#L12373) | verified |
 | [eq:update-three-source-blocks](../paper/current/UV.tex#L12410) | verified |
@@ -594,9 +594,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:pairferm-dyson-uv](../paper/current/UV.tex#L18592) | verified |
 | [eq:cl-gauss-charge-uv](../paper/current/UV.tex#L18852) | definition_or_hypothesis |
 | [eq:seam-uv-instant](../paper/current/UV.tex#L19185) | partial |
-| [eq:seam-regular-optical-uv](../paper/current/UV.tex#L19508) | No separate equation mapping |
+| [eq:seam-regular-optical-uv](../paper/current/UV.tex#L19508) | verified |
 | [eq:seam-selection-uv](../paper/current/UV.tex#L19578) | verified |
-| [eq:seam-cycle-uv](../paper/current/UV.tex#L19685) | No separate equation mapping |
+| [eq:seam-cycle-uv](../paper/current/UV.tex#L19685) | verified |
 | [eq:physical-moving-radial-cost-uv](../paper/current/UV.tex#L19847) | verified |
 | [eq:seam-moving-mark-uv](../paper/current/UV.tex#L19997) | verified |
 | [eq:constitutive-volume-uv](../paper/current/UV.tex#L21514) | verified |
@@ -655,7 +655,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:fix-fock-current-uv](../paper/current/UV.tex#L30298) | definition_or_hypothesis |
 | [eq:fix-fock-HS-uv](../paper/current/UV.tex#L30335) | No separate equation mapping |
 | [eq:fix-fock-square-uv](../paper/current/UV.tex#L30396) | definition_or_hypothesis |
-| [eq:vector-link-threshold-uv](../paper/current/UV.tex#L30572) | No separate equation mapping |
+| [eq:vector-link-threshold-uv](../paper/current/UV.tex#L30572) | verified |
 | [eq:paired-perimeter-closed-uv](../paper/current/UV.tex#L30631) | verified |
 | [eq:paired-perimeter-asymptotic-uv](../paper/current/UV.tex#L30661) | No separate equation mapping |
 | [eq:paired-coherent-Wilson-uv](../paper/current/UV.tex#L30762) | verified |
@@ -710,7 +710,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:joint2-complement-uv](../paper/current/UV.tex#L34439) | verified |
 | [eq:joint2-inverse-square-uv](../paper/current/UV.tex#L34546) | definition_or_hypothesis |
 | [eq:joint2-inverse-spectrum-uv](../paper/current/UV.tex#L34580) | verified |
-| [eq:joint2-inverse-gradient-uv](../paper/current/UV.tex#L34653) | partial |
+| [eq:joint2-inverse-gradient-uv](../paper/current/UV.tex#L34653) | verified |
 | [eq:joint2-native-mark-uv](../paper/current/UV.tex#L34736) | definition_or_hypothesis |
 | [eq:next3-moving-mass-uv](../paper/current/UV.tex#L34864) | partial |
 | [eq:joint2-fixed-null-uv](../paper/current/UV.tex#L34922) | definition_or_hypothesis |

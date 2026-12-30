@@ -6677,11 +6677,18 @@
     "scope": "The spin-resolved Sachs bound verifies the pointwise boundary input. The analytic disk logarithmic mean inequality with both boundary lips and its application to this weight remain open."
   },
   "eq:joint2-inverse-gradient-uv": {
-    "status": "partial",
+    "status": "verified",
+    "scope": "For the specified scalar source and spectral mass slots, the diagonal contact and two ordered off-diagonal insertions in the half-log trace give the signed difference at the common massless routing. Absolute momentum convergence, joint heat parameters, Gaussian normalization and the outer positive spectral integration give the stated logarithm with coefficient 1/(32π²).",
     "lean": [
-      "UV.frullani_integral"
-    ],
-    "scope": "The convergent parameter logarithm follows from the difference of two exponential proper times for each fixed x and s. The momentum routing, Gaussian reduction and normalization for the full gradient coefficient remain open."
+      "UV.ScalarRouting.tail",
+      "UV.ScalarRouting.joint",
+      "UV.ScalarRouting.bubble",
+      "UV.ScalarRouting.gradient",
+      "UV.ScalarRouting.half_log",
+      "UV.ScalarRouting.second_trace",
+      "UV.ScalarRouting.traced",
+      "UV.ScalarRouting.response"
+    ]
   },
   "eq:join-maxwell-cost-uv": {
     "status": "verified",
@@ -6717,10 +6724,14 @@
   },
   "eq:next3-null-k-uv": {
     "status": "partial",
+    "scope": "The two commutators, rank-three projector trace and symmetrized momentum integral are proved at fixed positive masses. The two outer mass integrations and identification of the normalized trace with the Taylor coefficient of the rotating determinant remain open.",
     "lean": [
-      "UV.MeasuredFinish.normalized_kernel"
-    ],
-    "scope": "The commutator mass factor is evaluated for the antisymmetric two-packet generator. The symmetrized determinant trace, projector contraction, and full quadratic identity are still needed."
+      "UV.ScalarRouting.second_trace",
+      "UV.ScalarRouting.one_trace",
+      "UV.ScalarRouting.rotation",
+      "UV.ScalarRouting.density_integrable",
+      "UV.ScalarRouting.rotation_integral"
+    ]
   },
   "eq:fourspin-mixed-zero-uv": {
     "status": "verified",
@@ -7696,6 +7707,67 @@
       "UV.OpenRadial.Tip.lower",
       "UV.OpenRadial.open_vector_rate",
       "UV.OpenRadial.Tip.rapid"
+    ]
+  },
+  "eq:seam-cycle-uv": {
+    "status": "verified",
+    "scope": "In tree-first coordinates the grounded tree minor has determinant squared one. The chord-normalized cycle matrix is the unique solution of BC=0 with chord block I. For every invertible edge metric the determinant of CᵀM⁻¹C is det(BMBᵀ)/det M. This formula alone gives no directional coercivity.",
+    "lean": [
+      "UV.Circulation.stack",
+      "UV.Circulation.minor",
+      "UV.Circulation.tree_minor",
+      "UV.Circulation.fundamental"
+    ]
+  },
+  "eq:seam-regular-optical-uv": {
+    "status": "verified",
+    "scope": "For positive bounded collar coefficients with bounded P′ choose two explicit slopes using the bounds. With the finite-energy flux written in integrated form, positivity and the endpoint bounds give the two exponential barriers uniformly at large k. There is no pointwise derivative requirement on Q or on the solution flux.",
+    "lean": [
+      "UV.OpticalCollar.compare",
+      "UV.OpticalCollar.exp_slope",
+      "UV.OpticalCollar.exp_flux",
+      "UV.OpticalCollar.lower_exp",
+      "UV.OpticalCollar.upper_exp",
+      "UV.OpticalCollar.add",
+      "UV.OpticalCollar.optical",
+      "UV.OpticalCollar.slopes",
+      "UV.OpticalCollar.integrated_min",
+      "UV.OpticalCollar.integrated_compare",
+      "UV.OpticalCollar.flux_bounds",
+      "UV.OpticalCollar.optical_flux"
+    ]
+  },
+  "eq:vector-link-threshold-uv": {
+    "status": "verified",
+    "scope": "For the actual normalized 248-dimensional ball cut and any positive probability law supported almost everywhere in the open mass interval, the all-energy bound is equivalent to integrability of the threshold ratio and its integral being at most one. Fatou on positive ratios also rules out infinite threshold moments. The low and high ray bounds and normalization are proved independently. The mean squared mass is at most half the threshold, with equality forcing a single mass almost surely.",
+    "lean": [
+      "UV.MarkThreshold.criterion",
+      "UV.MarkThreshold.abs_form",
+      "UV.MarkThreshold.ratio_floor",
+      "UV.MarkThreshold.ratio_le",
+      "UV.MarkThreshold.ratio_low",
+      "UV.MarkThreshold.ratio_high",
+      "UV.MarkThreshold.normed_ratio",
+      "UV.MarkThreshold.denominator",
+      "UV.NonnegativeFatou.integrable_limit_of_bounded_integrals",
+      "UV.MarkThreshold.pair_ratio",
+      "UV.MarkThreshold.rigid"
+    ]
+  },
+  "eq:update-normal-equation": {
+    "status": "verified",
+    "scope": "On a fixed sector plane take the cyclic spectral resolution at the boundary datum for the nonnegative operator, with its shifted graph rule. Bounded multipliers and dominated convergence give strong boundary continuity and both interior derivatives. Convexity of the squared norm of the difference gives uniqueness on the half-line among bounded strong solutions even at zero mass. The scalar shift gives the displayed transfer. Selection of the ambient operator remains an input.",
+    "lean": [
+      "UV.NormalRay.der",
+      "UV.NormalRay.envelope",
+      "UV.NormalRay.jet_apply",
+      "UV.NormalRay.unique",
+      "UV.NormalRay.strong",
+      "UV.NormalRay.strong_jet",
+      "UV.NormalRay.exp_jet",
+      "UV.NormalRay.bounded",
+      "UV.NormalRay.extend",
+      "UV.NormalRay.normal_equation"
     ]
   }
 }
