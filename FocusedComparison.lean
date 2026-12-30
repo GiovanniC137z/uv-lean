@@ -212,6 +212,46 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.PhotonLimit.Cell.pair_bulk_at
 #check UV.PhotonLimit.Cell.Family.Process.magnetic_positive
 
+/- Additional proof steps in the same statements. -/
+
+-- Step 3. Resolvent and winding on the cover
+#check UV.SlabPhoton.Cover.winding
+#check UV.SlabPhoton.Cover.magnetic
+
+-- Step 4. Probe contacts on the original Wilson source
+#check UV.SlabPhoton.Contact.contacts
+#check UV.SlabPhoton.Contact.Book.mixed_along
+
+-- Step 5. Logarithmic deficit and its derivatives
+#check UV.CriticalWilson.LogDeficit.physical_spectrum
+#check UV.CriticalWilson.LogDeficit.Skew.size
+#check UV.CriticalWilson.LogDeficit.real_charge
+
+-- Step 5–6. Uniform estimate on the charge window
+#check UV.CriticalWilson.Exponential.supremum
+#check UV.CriticalWilson.Exponential.quartic_chart
+
+-- Step 4–6. Limits over the original finite mode sets
+#check UV.CriticalWilson.Chords.finite_price
+#check UV.CriticalWilson.Chords.radialCost_int
+#check UV.CriticalWilson.Chords.sample_L1
+#check UV.CriticalWilson.Chords.finiteFree_positive
+#check UV.CriticalWilson.Chords.simultaneous_quotient
+#check UV.CriticalWilson.Chords.finite_mixed
+#check UV.CriticalWilson.Chords.mixed_origin
+
+-- Step 12. Interval maximum and decay in both frequencies
+#check UV.MovingChargedDepth.Maximal.weighted_intervals
+#check UV.MovingChargedDepth.Maximal.interval_maximal_slab
+#check UV.MovingChargedDepth.Maximal.fourier_intervals
+#check UV.MovingChargedDepth.Maximal.moving_mark_slab
+#check UV.MovingChargedDepth.Maximal.inverse_supremum_slab
+
+-- Step 35. Heat coefficient from the coupled square
+#check UV.PairPlane.Rooted.root_coefficient
+#check UV.PairPlane.Rooted.paired_root_bound
+#check UV.PairPlane.Rooted.joint_integrable
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -228,13 +268,25 @@ run_cmd do
     `UV.Conversion.Model.replacement_conversion_cone_uv,
     `UV.CriticalWilson.Chords.absolute_patterns,
     `UV.CriticalWilson.Chords.charge_jet,
+    `UV.CriticalWilson.Chords.finiteFree_positive,
+    `UV.CriticalWilson.Chords.finite_mixed,
+    `UV.CriticalWilson.Chords.finite_price,
     `UV.CriticalWilson.Chords.fixed_coefficients,
     `UV.CriticalWilson.Chords.fixed_mixed,
     `UV.CriticalWilson.Chords.matched_critical_charge,
+    `UV.CriticalWilson.Chords.mixed_origin,
     `UV.CriticalWilson.Chords.mixed_quotient,
     `UV.CriticalWilson.Chords.quotient_three,
+    `UV.CriticalWilson.Chords.radialCost_int,
     `UV.CriticalWilson.Chords.real_charge,
+    `UV.CriticalWilson.Chords.sample_L1,
+    `UV.CriticalWilson.Chords.simultaneous_quotient,
     `UV.CriticalWilson.Chords.weak_charge_origin,
+    `UV.CriticalWilson.Exponential.quartic_chart,
+    `UV.CriticalWilson.Exponential.supremum,
+    `UV.CriticalWilson.LogDeficit.Skew.size,
+    `UV.CriticalWilson.LogDeficit.physical_spectrum,
+    `UV.CriticalWilson.LogDeficit.real_charge,
     `UV.FixedShell.Coeff.quotient_value,
     `UV.FixedShell.fixed_width,
     `UV.FixedShell.graph_bound,
@@ -252,6 +304,11 @@ run_cmd do
     `UV.LocalNormal.Network.joint_extensive,
     `UV.LocalNormal.Network.rooted,
     `UV.LocalNormal.replacement_local_normal_uv,
+    `UV.MovingChargedDepth.Maximal.fourier_intervals,
+    `UV.MovingChargedDepth.Maximal.interval_maximal_slab,
+    `UV.MovingChargedDepth.Maximal.inverse_supremum_slab,
+    `UV.MovingChargedDepth.Maximal.moving_mark_slab,
+    `UV.MovingChargedDepth.Maximal.weighted_intervals,
     `UV.MovingGauss.physical_gauss_hamiltonian_reduction,
     `UV.OpticalMoment.ContinuousLoop.Plan.graph_joint,
     `UV.OpticalMoment.Model.Contraction.dressed_value,
@@ -309,6 +366,9 @@ run_cmd do
     `UV.PairPlane.Diagonal.maxwell_graphs,
     `UV.PairPlane.Diagonal.mixed_graphs,
     `UV.PairPlane.Diagonal.photon_pole,
+    `UV.PairPlane.Rooted.joint_integrable,
+    `UV.PairPlane.Rooted.paired_root_bound,
+    `UV.PairPlane.Rooted.root_coefficient,
     `UV.ParityFinish.determinant_obstruction,
     `UV.ParityFinish.optical_of_physical,
     `UV.ParityFinish.physical_jump,
@@ -320,6 +380,10 @@ run_cmd do
     `UV.RadialLight.Mode.unit_speed,
     `UV.RadialLight.unit_speed_radial_light,
     `UV.SectorPlane.Plane.constitutive_vectorial_pole,
+    `UV.SlabPhoton.Contact.Book.mixed_along,
+    `UV.SlabPhoton.Contact.contacts,
+    `UV.SlabPhoton.Cover.magnetic,
+    `UV.SlabPhoton.Cover.winding,
     `UV.SlabPhoton.Harmonics.all_positive_mass,
     `UV.SlabPhoton.Harmonics.first_mode,
     `UV.SlabPhoton.Harmonics.fixed_real_charge,

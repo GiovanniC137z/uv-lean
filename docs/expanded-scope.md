@@ -1231,7 +1231,7 @@ $$
 
 [Changing variables](../UV/CriticalWilsonTranslation.lean) also subtracts $h$ in the linear probe. [Mixed derivatives](../UV/CriticalWilsonInterchange.lean) commute in either order with the indicated charge derivatives at arbitrary real amplitudes. The unshifted vacuum is [continuous and at least one](../UV/CriticalWilsonPartition.lean). Division takes place once, after both integrations.
 
-**Why the equality case works.** At $B_V=A_j$ the leading determinant bound cancels the exponential suppression of the ground density. The resulting $O(r^d)$ bound by itself says too little about derivatives. A [chiral estimate](../UV/CriticalWilsonBounded.lean) and the [inverse minor estimates](../UV/CriticalWilsonSource.lean) control the first two derivatives. The [integrated bounds](../UV/CriticalWilsonRadialPower.lean) hold with each exponent $z<\alpha-1$, so one may choose $z>-1$. Higher orders use a [Fourier tail estimate](../UV/CriticalWilsonRank.lean) obtained by translating the input endpoint. A [column determinant bound](../UV/CriticalWilsonColumns.lean) detects the trace lost to the logarithm. [Uniform estimates on a mesh](../UV/CriticalWilsonUniformNet.lean) and [compression](../UV/CriticalWilsonGradientRoom.lean) give arbitrarily large polynomial savings on $|e|\le K r^\lambda$ if $\lambda\ge0$ and $7\alpha-6+4\lambda>0$. In particular $\lambda=0$ is available above $6/7$. The proof of the named results needs these polynomial estimates. It leaves the sharper exponential estimate in display 221 separate.
+**Why the equality case works.** At $B_V=A_j$ the leading determinant bound cancels the exponential suppression of the ground density. The resulting $O(r^d)$ bound by itself says too little about derivatives. A [chiral estimate](../UV/CriticalWilsonBounded.lean) and the [inverse minor estimates](../UV/CriticalWilsonSource.lean) control the first two derivatives. The [integrated bounds](../UV/CriticalWilsonRadialPower.lean) hold with each exponent $z<\alpha-1$, so one may choose $z>-1$. Higher orders use a [Fourier tail estimate](../UV/CriticalWilsonRank.lean) obtained by translating the input endpoint. A [column determinant bound](../UV/CriticalWilsonColumns.lean) detects the trace lost to the logarithm. [Uniform estimates on a mesh](../UV/CriticalWilsonUniformNet.lean) and [compression](../UV/CriticalWilsonGradientRoom.lean) give arbitrarily large polynomial savings on $|e|\le K r^\lambda$ if $\lambda\ge0$ and $7\alpha-6+4\lambda>0$. In particular $\lambda=0$ is available above $6/7$. The polynomial estimates suffice for these named conclusions. The [sharper exponential estimate](../UV/CriticalWilsonExponentialWindow.lean) in display 221 is also checked. For $\alpha\le2$ the exponent is $\min(3\alpha,7\alpha-6+4\lambda)/3$, including $1/3$ at $\alpha=1,\lambda=0$.
 
 **At the origin.** For $\lambda>0$ satisfying the strict inequality, [split the integral](../UV/CriticalWilsonOrigin.lean) at $r=|e|^{1/\lambda}$. With $F$ the unnormalized averaged radial density, the result for either sign of $e$ is
 
@@ -1244,6 +1244,35 @@ $$
 The [choice of split](../UV/CriticalWilsonThird.lean) gives the strict order range in the table. Applying the argument to the second derivative itself gives the third derivative when $\alpha>6/11$. The two thresholds are sufficient. The argument gives no failure theorem below them and asserts no convergence of the infinite series.
 
 **Which coefficients.** [Finite spin sections](../UV/CriticalWilsonGraphPacket.lean) retain the signed paths, contacts and open endpoints. The [Wick contractions](../UV/CriticalWilsonGraphSeries.lean) first exhaust the transverse modes, then the charged modes and then integrate the common radial density. [Absolute convergence](../UV/CriticalWilsonGraphAbsolute.lean) controls each original labelled pattern with the free determinant included exactly once. For fixed external Fourier legs, [the coefficient identity](../UV/CriticalWilsonAtZero.lean) holds with the Taylor factorial. For smooth tests the [external Fourier limit](../UV/CriticalWilsonSmeared.lean) gives the coefficients. At nonzero amplitudes the [probe exponential](../UV/CriticalWilsonOriginal.lean) is expanded separately at each electric order. [Triangular division](../UV/CriticalWilsonQuotient.lean) gives the normalized coefficients.
+
+#### A joint limit for the Wilson coefficients
+
+Fix an electric order $n$. Let $q$ index charged modes with their spin components and let $S$ index the symmetric transverse projection. In the [finite Wick polynomial](../UV/CriticalWilsonGraphPacket.lean), keep the free determinant, the open minor and all contacts. For a finite Fourier insertion $J$, write $C_{q,S,n}(J)$ for the integral of this polynomial against the original radial density. The [joint limit](../UV/CriticalWilsonJointIntegrated.lean) gives
+
+$$
+\lim_{(q,S)}C_{q,S,n}(J)
+ = \frac{1}{n!}\int_0^1\int
+    |u(r)|^2\partial_e^n D_{v,w}(r,X,0)\,J(X)\,d\mu(X)\,dr.
+$$
+
+Here $D_{v,w}$ is the determinant with the tested open minor, evaluated on the *same* Maxwell sample $X$ as the insertion. The limit is directed by inclusion in each coordinate. It agrees with the iterated limit above. The [stronger sample statement](../UV/CriticalWilsonJointLimit.lean) gives convergence in $L^1(dr\,d\mu)$ before taking the Maxwell mean for any fixed square-integrable insertion.
+
+**Why the limits commute.** A crude exponential bound at small $r$ can lose the very margin needed at matching. The [finite determinant comparison](../UV/CriticalWilsonJointPerturb.lean) and [Cauchy estimate](../UV/CriticalWilsonJointCircle.lean) retain the true free determinant $D_0(r)$. For a fixed order the [uniform absolute bound](../UV/CriticalWilsonJointEnvelope.lean) has the form
+
+$$
+C_{n,v,w}|u(r)|^2D_0(r)\,r^{-3\alpha n-12n^2}
+    H(X)^{n^2}|J(X)|.
+$$
+
+The [radial factor](../UV/CriticalWilsonJointWeight.lean) is integrable for $p=d-1>2\alpha$ under the radial ground-state hypotheses above. Here $H$ is one plus the weighted sum of absolute Gaussian coordinates. [Finite Jensen estimates](../UV/CriticalWilsonJointSignal.lean) give every exponential moment of $H$. These two bounds justify the limit by domination. The weaker inequality $p>2\alpha$ concerns coefficient integrals at zero. The partition, ordinary differentiability and asymptotic remainder claims use their own hypotheses in the table.
+
+**Normalizing finite calculations.** Write $V_{q,S}$ for the vacuum series in the very same sections. Its [constant term](../UV/CriticalWilsonJointVacuum.lean) is real and at least one. Both series are integrated before division. For $R=C/V$, the recursion
+
+$$
+R_n=\frac{C_n-\sum_{j=0}^{n-1}R_jV_{n-j}}{V_0}
+$$
+
+involves finitely many products, so the [normalized coefficients](../UV/CriticalWilsonJointDivision.lean) converge with both numerator and denominator varying. A smooth shift or linear probe at nonzero amplitude also permits independent finite sets of external modes and powers of the probe exponential. The [mixed-source theorem](../UV/CriticalWilsonJointIdentification.lean) gives a single joint limit in all four finite sets. Those powers expand the external source. The electric order $n$ stays fixed throughout.
 
 #### Optical logarithm
 

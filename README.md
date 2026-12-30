@@ -4,7 +4,7 @@
 
 A Lean 4 verification project for Giovanni Joseph Chiappone's *Conditional All-Orders UV Finiteness: Non-Abelian BRST Closure, Analyticity, and Crossing in Omniverse Quantum Field Theory*.
 
-The [guide to the 39 previously open results](docs/named-review.md) pairs each statement with selected Lean theorems and explains what the hypotheses allow. All 39 now have proofs. To inspect the exact types, build the project and run `lake env lean FocusedComparison.lean`. The expanded manuscript has 197 proved named results and two counterexamples to statements as written.
+The [guide to the 39 previously open results](docs/named-review.md) pairs each statement with selected Lean theorems and explains what the hypotheses allow. All 39 now have proofs. The [intermediate checks](docs/named-review.md#checking-the-intermediate-steps) cover 89 displayed results in these statements and their immediate arguments. Another 13 displays specify definitions or hypotheses. To inspect the exact types, build the project and run `lake env lean FocusedComparison.lean`. The expanded manuscript has 197 proved named results and two counterexamples to statements as written.
 
 **Archived edition:** all 45 named mathematical results are verified under their documented hypotheses. The unchanged source inventory contains 48 environments: 45 results, two explicit physical assumptions and one definition. The checked results include convergence, exact kernel/scalar certificates, continuum ST, unbounded source normalization, finite-matrix poles and universal rectifiable Jordan-contour residue errors. This verifies the stated conditional mathematics; it does not construct the source's assumed interacting physical completion.
 

@@ -23,6 +23,19 @@ Compare the indicated TeX statements with the theorem types and the definitions 
 - [Dispersive carriers and local interactions](#dispersive-carriers-and-local-interactions)
 - [Ward identities, optical inclusion and spatial limits](#ward-identities-optical-inclusion-and-spatial-limits)
 
+## Checking the intermediate steps
+
+The [additional Lean types](../FocusedComparison.lean#L215) include intermediate estimates that distinguish several of the claims below. Across these 39 statements and their immediate arguments the equation ledger has seven labeled results. The display ledger adds 82 proved displays and 13 definitions or hypotheses. These 89 proof mappings overlap the named proofs. They do not add to the 197 named results or close the ledgers away from these passages.
+
+| Entries | Question to check | Proof |
+| --- | --- | --- |
+| 3 | What happens to a constant shift around a nonzero winding? | The [winding phase](../UV/HeatLinkCoverWinding.lean#L41) multiplies the residual field. The [magnetic estimate](../UV/HeatLinkCoverResolvent.lean#L36) controls the actual inverse. |
+| 4 | Do marks on one chord count? | The [mixed contact bound](../UV/HeatLinkContactBounds.lean#L33) includes all marks on one chord. |
+| 5–6 | Does differentiating along the charge curve retain its curvature term? | The [second derivative](../UV/CriticalWilsonLogSource.lean#L20) includes the first differential applied to the second marked kernel. The [exponential bound](../UV/CriticalWilsonExponentialWindow.lean#L28) covers the whole charge window. |
+| 4–6 | Must one mode sum be taken first? | The [joint coefficient limit](expanded-scope.md#a-joint-limit-for-the-wilson-coefficients) permits independent finite sets. At each electric order the [vacuum section](../UV/CriticalWilsonJointVacuum.lean#L37) has a positive constant term. |
+| 12 | Does the time bound cover all subintervals? | The [weights](../UV/MovingSeamMaxIntervals.lean#L37) act on the common trajectory. The [maximal and frequency estimates](../UV/MovingSeamMaxSlab.lean#L54) are uniform over the intervals. |
+| 35 | Where is the soft momentum factor for each label obtained? | Starting with the [rooted coupled square](../UV/PairPlaneMixedRoot.lean#L20), the [bound](../UV/PairPlaneMixedTotal.lean#L39) retains both labels at a contact. |
+
 ## Heat traces, Wilson determinants and the magnetic limit
 
 ### 1. Horizontal magnetic heat trace
@@ -45,7 +58,7 @@ Localization and gauge cancellation give a bound on the second difference of the
 
 ### 4. Real Wilson determinant at fluctuating depth
 
-With one radial draw and one Maxwell field, the partition function is continuous, finite and at least one if $p>3\alpha$ or if $p=3\alpha$ and $B_V\le A_j$. Strict inequalities give smooth charge dependence. Fixed Fourier variations agree with the bare coefficients at the covered orders, including the single vacuum division.
+With one radial draw and one Maxwell field, the partition function is continuous, finite and at least one if $p>3\alpha$ or if $p=3\alpha$ and $B_V\le A_j$. Strict inequalities give smooth charge dependence. For fixed Fourier variations, both internal mode sets may approach their limits together at every covered order. One divides by the common vacuum after integration over the original depth. See [the mixed coefficients](../UV/CriticalWilsonJointIdentification.lean#L57).
 
 [`thm:dualrev-uvheat-real`](../paper/current/UV.tex#L9183-L9206) · [Lean types](../FocusedComparison.lean#L25-L27) · [`real_charge`](../UV/CriticalWilsonResults.lean#L74) · [`absolute_patterns`](../UV/CriticalWilsonGraphAbsolute.lean#L56) · [`fixed_mixed`](../UV/CriticalWilsonAtZero.lean#L30)
 
@@ -57,7 +70,7 @@ At $p=d-1=3\alpha$ and $V/(32\pi^2m^2)=2|j|/p$, the charged source is twice cont
 
 ### 6. Weak-charge expansion at the origin
 
-At matching, $\alpha=6/7$ permits an asymptotic expansion at zero through each finite order. For $0<\alpha<6/7$, the proved range is $N<4(d+1)/(6-7\alpha)$ with $d=1+3\alpha$. The bare coefficients survive normalization. For $\alpha>6/11$ the ordinary third derivative exists at zero.
+At matching, $\alpha=6/7$ permits an asymptotic expansion at zero through each finite order. For $0<\alpha<6/7$, the proved range is $N<4(d+1)/(6-7\alpha)$ with $d=1+3\alpha$. The normalized coefficients are obtained by dividing the two integrated series, with lower orders included in the recursion. For $\alpha>6/11$ the ordinary third derivative exists at zero. At arbitrary real probe amplitudes the [original mixed source](../UV/CriticalWilsonJointIdentification.lean#L48) also admits independent truncations of external modes and external powers. No assertion about summing all electric orders is needed.
 
 [`cor:uv-geom-charge-origin`](../paper/current/UV.tex#L9502-L9518) · [Lean types](../FocusedComparison.lean#L35-L37) · [`weak_charge_origin`](../UV/CriticalWilsonAtZero.lean#L60) · [`charge_jet`](../UV/CriticalWilsonAtZero.lean#L49) · [`quotient_three`](../UV/CriticalWilsonOrdinary.lean#L57)
 
