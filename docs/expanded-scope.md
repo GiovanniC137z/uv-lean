@@ -626,7 +626,42 @@ $$
 \quad(\eta>0).
 $$
 
-At $\delta<1/73$ the measure has strictly positive weight below $2|k|^2$, down to arbitrarily soft modes. This excludes a uniform positive gap in this regime. Subsequence uniqueness, a photon atom and a relativistic chiral completion do not follow from the estimate.
+At $\delta<1/73$ the measure has strictly positive weight below $2|k|^2$, down to arbitrarily soft modes. The narrower band and the next estimate have different uses. The exceptional-weight bound tends to zero at fixed relative width when the charge goes to zero. The lower bound below remains positive throughout the comparison regime.
+
+#### Where the photon band must carry weight
+
+This additional consequence of the same hypotheses applies at every $0\le\delta<1$. Write $k>0$ for the spatial momentum norm, $u=k^2$, and set
+
+$$
+a_\delta=\frac{1-\delta}{12(1+\delta)},\qquad
+m_\delta=\frac{1}{4(1+\delta)}.
+$$
+
+These are dimensionless comparison constants. For $a=a_\delta$ and $s\ge0$ the [pointwise estimate](../UV/PhotonLimitWindowPoint.lean#L18) is
+
+$$
+\frac{u}{u+s}\le
+\mathbf{1}_{(au,u/a)}(s)+a+\frac{2au}{au+s}.
+$$
+
+On the low side the last fraction is at least one. On the high side the left side is at most $a$. Integrate against $\rho$. The lower Maxwell comparison at $u$ gives $1/[2(1+\delta)]$ on the left. The total-mass upper bound and the comparison at $au$ bound the last two terms together by $3a/(1-\delta)$. Subtraction gives the first inequality below. Pulling it back through $s=E^2$ and using $2E\le 2k/\sqrt a$ in the interval gives the second.
+
+$$
+\rho((ak^2,k^2/a))\ge m_\delta,
+\qquad
+\mu((\sqrt a\,k,k/\sqrt a))\ge\frac{\sqrt a\,m_\delta}{2k}.
+$$
+
+The [Laplace bound](../UV/PhotonLimitWindowMode.lean#L33) holds for any finite positive representing measure supported on nonnegative spectral values. For each threshold $B>0$, the upper endpoint is below $B$ whenever $0<k<B\sqrt a$. In [every ball about zero](../UV/PhotonLimitWindowRegion.lean#L24), a set of spatial momenta of positive volume has positive weight in $(0,B)$ for all transverse unit polarizations. This [excludes a uniform gap](../UV/PhotonLimitWindowRegion.lean#L42) even if the polarization and the representing measure may vary with momentum.
+
+There is also a direct test in Euclidean time. For the limiting mode covariance $F$ in any such polarization, retain the same interval in the Laplace integral for the lower bound and use $F(0)$ for the upper bound. [For all $\tau\ge0$](../UV/PhotonLimitWindowCovariance.lean#L52),
+
+$$
+\frac{\sqrt a\,m_\delta}{2}\exp(-\tau/\sqrt a)
+\ \le\ k F(\tau/k)\ \le\ \frac{1}{2(1-\delta)} .
+$$
+
+The [stationary theorem](../UV/PhotonLimitWindowStationary.lean#L46) uses the same ordered extraction and the same law as the manuscript corollary. A single exceptional null set suffices for all directions and all scaled durations. A [common exponential decay rate](../UV/PhotonLimitWindowStationary.lean#L31) is impossible even with a different finite prefactor and onset time at each mode. These estimates allow continuous spectral weight. They supply neither an isolated photon pole nor uniqueness of the stationary limit.
 
 ### Fixed-width Dirac graphs
 

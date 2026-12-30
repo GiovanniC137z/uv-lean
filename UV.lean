@@ -5616,6 +5616,17 @@ import UV.PhotonLimitUndo
 import UV.PhotonLimitVersion
 import UV.PhotonLimitWeight
 import UV.PhotonLimitWeyl
+import UV.PhotonLimitWindowCovariance
+import UV.PhotonLimitWindowDecay
+import UV.PhotonLimitWindowField
+import UV.PhotonLimitWindowIntegral
+import UV.PhotonLimitWindowLaplace
+import UV.PhotonLimitWindowMass
+import UV.PhotonLimitWindowMode
+import UV.PhotonLimitWindowNoGap
+import UV.PhotonLimitWindowPoint
+import UV.PhotonLimitWindowRegion
+import UV.PhotonLimitWindowStationary
 import UV.RadialLipschitzApproximation
 import UV.RadialLipschitzAverage
 import UV.RadialLipschitzClosed

@@ -308,6 +308,23 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.HorizontalField.Cartesian.joint_limit
 #check UV.HorizontalField.Cartesian.fixed_divergence
 
+-- Step 39. Weight on the scale of the spatial momentum
+#check UV.PhotonBand.Window.point
+#check UV.PhotonBand.Window.integrated
+#check UV.PhotonBand.Window.central
+#check UV.PhotonBand.Window.gapless
+#check UV.PhotonBand.Window.original_mass
+#check UV.PhotonBand.Window.mode_weight
+#check UV.PhotonBand.Window.scaled
+
+-- Step 39. Consequences in the same stationary limit
+#check UV.PhotonLimit.Cell.Family.Average.soft_modes
+#check UV.PhotonLimit.Cell.Family.Average.low_region
+#check UV.PhotonLimit.Cell.Family.Average.no_gap
+#check UV.PhotonLimit.Cell.Family.Average.uniform_directions
+#check UV.PhotonLimit.Cell.Family.Average.no_rate
+#check UV.PhotonLimit.Cell.Family.Average.stationary
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -471,6 +488,19 @@ run_cmd do
     `UV.ParityFinish.optical_of_physical,
     `UV.ParityFinish.physical_jump,
     `UV.PauliFierz.Charge.mobile_transfer,
+    `UV.PhotonBand.Window.central,
+    `UV.PhotonBand.Window.gapless,
+    `UV.PhotonBand.Window.integrated,
+    `UV.PhotonBand.Window.mode_weight,
+    `UV.PhotonBand.Window.original_mass,
+    `UV.PhotonBand.Window.point,
+    `UV.PhotonBand.Window.scaled,
+    `UV.PhotonLimit.Cell.Family.Average.low_region,
+    `UV.PhotonLimit.Cell.Family.Average.no_gap,
+    `UV.PhotonLimit.Cell.Family.Average.no_rate,
+    `UV.PhotonLimit.Cell.Family.Average.soft_modes,
+    `UV.PhotonLimit.Cell.Family.Average.stationary,
+    `UV.PhotonLimit.Cell.Family.Average.uniform_directions,
     `UV.PhotonLimit.Cell.Family.Process.magnetic_positive,
     `UV.PhotonLimit.Cell.closing_uv_pair_bulk,
     `UV.PhotonLimit.Cell.pair_bulk_at,

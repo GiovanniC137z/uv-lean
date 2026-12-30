@@ -45,6 +45,7 @@ The [additional Lean types](../FocusedComparison.lean#L215) include intermediate
 | 35 | Where is the soft momentum factor for each label obtained? | Starting with the [rooted coupled square](../UV/PairPlaneMixedRoot.lean#L20), the [bound](../UV/PairPlaneMixedTotal.lean#L39) retains both labels at a contact. |
 | 35 | Does the pole depend on holding the direction fixed? | The [limit](../UV/PairPlaneFrameResult.lean#L24) is uniform over the three unit directions in the test. The [change of basis](../UV/PairPlaneFrameOrigin.lean#L51) preserves the residue for two descriptions of the same transverse response. |
 | 37 | Can an exceptional polarization axis meet a grid point? | Yes. The [packet comparison](../UV/ZeroBoxUniformIndependence.lean#L35) keeps every sampled value and shows the difference between two admissible choices vanishes in the limit. |
+| 39 | Is a uniform spectral gap possible when the comparison parameter exceeds $1/73$? | The [wider interval](../UV/PhotonLimitWindowMass.lean#L50) and [stationary limit](../UV/PhotonLimitWindowStationary.lean#L46) rule out a positive gap for every $0\le\delta<1$. |
 
 ## Heat traces, Wilson determinants and the magnetic limit
 
@@ -288,6 +289,6 @@ At positive widths with $2|g|<m$, the exact connected transverse covariance is a
 
 ### 39. Stationary neutral limits and magnetic positivity
 
-In the weak-charge range of the preceding theorem, send slab length to infinity before spatial radius. Subsequences give stationary limits with both Maxwell comparisons and magnetic reflection positivity. Outside a common null set at nonzero spatial momentum, every transverse unit polarization has a positive squared-energy measure and the stated unnormalized band estimate. This neutral preparation differs from the heat-link determinant in entry 7.
+In the weak-charge range of the preceding theorem, send slab length to infinity before spatial radius. Subsequences give stationary limits with both Maxwell comparisons and magnetic reflection positivity. Outside a common null set at nonzero spatial momentum, every transverse unit polarization has a positive squared-energy measure and the stated unnormalized band estimate. The [additional lower bound](expanded-scope.md#where-the-photon-band-must-carry-weight) rules out a common positive spectral gap and a common positive exponential decay rate throughout $0\le\delta<1$. It does not require a photon atom. This neutral preparation differs from the heat-link determinant in entry 7.
 
 [`cor:closing-uv-pair-bulk`](../paper/current/UV.tex#L44349-L44360) · [Lean types](../FocusedComparison.lean#L211-L213) · [`closing_uv_pair_bulk`](../UV/PhotonLimitPairBulk.lean#L46) · [`pair_bulk_at`](../UV/PhotonLimitPairBulk.lean#L39) · [`magnetic_positive`](../UV/PhotonLimitMagneticHistory.lean#L38)
