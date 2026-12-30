@@ -17,6 +17,19 @@ Lean 4 proofs for Giovanni Joseph Chiappone’s research on ultraviolet converge
 
 The 199 include obstruction theorems. This count establishes neither convergence of the infinite series nor the physical assumptions, empirical accuracy, or UV finiteness of every proposed interaction. [Labeled equations](docs/equations-expanded.md) and [unnumbered displays](docs/displays-expanded.md) are tracked separately and overlap the named results.
 
+### How the probe changes the answer
+
+The [scalar response](UV/SewnScalarTransverse.lean) is one example of what the convergence hypotheses decide. In four Euclidean dimensions the ordered pair of currents and the direct quadratic contact give
+
+$$
+S_z(q)=3e^2\int_0^\infty t\,k_0(t)R_z(t)g(t|q|^2)\,dt,\quad
+g(x)=\int_0^1 (1-2u)^2 e^{-xu(1-u)}\,du .
+$$
+
+The factor of three comes from the transverse polarization sum. For a nonzero normal displacement and charge, [the large-momentum limit](UV/SewnScalarLimit.lean) of $|q|^2 S_z(q)$ is strictly positive. Even a finite response at each fixed momentum can cost an infinite amount when the photon momentum is integrated. With harmonic extension at **both** endpoints at distance $r$, [the exact cost](UV/SewnScalarHarmonic.lean) is $C r^{-5} I(mr)$. The dimensionless integral is continuous with $0<I(a)\le I(0)<\infty$. A [finite displacement law](UV/SewnScalarCriterion.lean) therefore needs exactly a finite inverse fifth moment with the zero atom excluded. These statements concern the specified scalar model with a free transverse Maxwell contraction.
+
+The geometry also matters. [Horizontal differentiation](UV/CircleHorizontalAction.lean) gives the minimal coupling and the angular potential. [Opposite insertions](UV/CircleChargePlacement.lean) select different heat operators when adjacent and when separated. On the quartic end [the uniform bound](UV/ChargedUniformSeam.lean) uses one set of constants for all $|j|\ge 1$. The [neutral Hom channel](UV/SpinHomFrame.lean) has an inverse-square term $(2+16w^2)/r^2$ after the common charge cancels. Individual charged legs can therefore have stronger short-time suppression than their neutral combination.
+
 ## Editions and reproducibility
 
 | Text being checked | Named results | Record |
@@ -29,7 +42,7 @@ After [building](#build-and-audit), use `python3 scripts/corrected.py --check-co
 
 The [guide to the 39 previously open results](docs/named-review.md) pairs each statement with selected Lean theorems and explains what the hypotheses allow. All 39 now have proofs. The [intermediate checks](docs/named-review.md#checking-the-intermediate-steps) cover 89 displayed results in these statements and their immediate arguments. Another 13 displays specify definitions or hypotheses. The two corrections concern different statements.
 
-To inspect the exact types, build the project and run `lake env lean FocusedComparison.lean`. Run `python3 scripts/focused.py --ranges --check-compiled` to check the passage boundaries, guide links, input classifications and compiled references.
+To inspect the exact types, build the project and run `lake env lean FocusedComparison.lean`. Run `python3 scripts/focused.py --ranges --check-compiled` to check the passage boundaries, guide links, input classifications and compiled references. Add `--check-jordan` to cover the independently pinned companion. The check resolves cited proofs in the named, labeled and unnumbered inventories, including partial evidence. Supporting definitions are checked for existence separately and cannot serve as proof witnesses.
 
 **Archived edition:** all 45 named mathematical results are verified under their documented hypotheses. The unchanged source inventory contains 48 environments: 45 results, two explicit physical assumptions and one definition. The checked results include convergence, exact kernel/scalar certificates, continuum ST, unbounded source normalization, finite-matrix poles and universal rectifiable Jordan-contour residue errors. This verifies the stated conditional mathematics; it does not construct the source's assumed interacting physical completion.
 

@@ -17430,6 +17430,20 @@
       "section_sha256": "990c985e867d28e08abb50cc0f1fef88fe4a5e01c525f00b6b8d05b2322a28c2"
     },
     {
+      "label": "eq:uvpeP-groupoid",
+      "source_line": 964,
+      "status": "verified",
+      "scope": "On every finite real mode space the two positive precisions may fail to commute. The normal Green covariance includes the Dirichlet and harmonic terms. Spectral square roots cancel the internal factors. The endpoint is R⁻¹ and entrywise integration over the uniform square gives the displayed triangle multiplier between the R factors.",
+      "lean": [
+        "UV.wilson_visit_green",
+        "UV.wilson_interval_distance",
+        "UV.wilson_visit_triangle",
+        "UV.GroupoidVisit.double_root",
+        "UV.GroupoidVisit.observed_eq",
+        "UV.GroupoidVisit.covariance"
+      ]
+    },
+    {
       "label": "eq:uvpeP-word",
       "source_line": 990,
       "status": "definition_or_hypothesis",
@@ -17491,6 +17505,25 @@
         "UV.RawDirac.local_log_error",
         "UV.RawDirac.local_log_diverges"
       ]
+    },
+    {
+      "label": "eq:uvpeA-relative",
+      "source_line": 1164,
+      "status": "verified",
+      "scope": "For complex finite matrices on real source slices, factor (det(D+W))/det D exactly. Jacobi differentiates an arbitrary differentiable local log branch. A second derivative of the inverse and the inserted Xj retains Xij and gives the displayed order by cyclicity.",
+      "lean": [
+        "UV.ThermalTrace.relative_factor",
+        "UV.ThermalTrace.relative_log_chart",
+        "UV.ThermalTrace.relative_log_hessian"
+      ]
+    },
+    {
+      "label": "eq:physical-scalar-magnetic-uv",
+      "source_line": 1219,
+      "status": "definition_or_hypothesis",
+      "scope": "The source explicitly defines this relative trace by exhausted positive magnetic heat integrals, allowing infinite value. This records the prescription only. The short-time limit and finiteness test are separate implications.",
+      "lean": [],
+      "section_sha256": "ce3df16bf4f5c63cdf0580e87c816219110089cd0ee39fe5e7bb730f9650068f"
     },
     {
       "label": "eq:physical-spinor-magnetic-uv",
@@ -17590,6 +17623,30 @@
         "UV.BoundaryPhase.nodal_cutoff_limit",
         "UV.BoundaryPhase.phase_cutoff_iff",
         "UV.BoundaryPhase.isospectral_phase_test"
+      ]
+    },
+    {
+      "label": "eq:phys-uv-angular-selection",
+      "source_line": 2342,
+      "status": "verified",
+      "scope": "The actual coframe and its inverse give volume f. Differentiating exp(ijθ) along the horizontal, radial and unit angular directions gives the displayed minimal coupling, radial term and j²/f² potential. Unit character norm removes θ and the equality integrates over an arbitrary measurable carrier and radial domain.",
+      "lean": [
+        "UV.CircleAction.dual_frame",
+        "UV.CircleAction.frame_derivative",
+        "UV.CircleAction.angular_selection",
+        "UV.CircleAction.dirichlet_form"
+      ]
+    },
+    {
+      "label": "eq:physical-seam-uv",
+      "source_line": 2816,
+      "status": "verified",
+      "scope": "For the actual torus weight, construct the Friedrichs scalar heat for every real |j|≥1 and prove uniqueness. Comparison with the common j=1 operator, the retained diagonal estimate and absorption of t^(−7/2) give the stated t^(−1/2) exp(−c t^(−3/5)) bound with constants and time interval independent of the angular mode. The HS square is an actual sum over a complexified radial Hilbert basis.",
+      "lean": [
+        "UV.SpinGap.charged_seam",
+        "UV.SpinGap.heat_vector_bound",
+        "UV.SpinGap.weighted_columns",
+        "UV.ExpandedRadialOperator.actual_retained_diagonal_bound"
       ]
     },
     {
@@ -21523,6 +21580,14 @@
         "UV.RevisionSpectrum.bulk_layer_large_momentum",
         "UV.RevisionSpectrum.bulk_stiff_limit"
       ]
+    },
+    {
+      "label": "eq:update-positive-spectrum-data",
+      "source_line": 16022,
+      "status": "definition_or_hypothesis",
+      "scope": "Definitions of the bound-state root, mass, residue, layer factors and continuum density on the positive normal chart. The following spectral representation and Stieltjes equalities are separate proved claims.",
+      "lean": [],
+      "section_sha256": "cf3902a126cee2cf13908b64fb8d833d9376cd2bc69b35a0429b38cbeffa3b08"
     },
     {
       "label": "eq:update-positive-spectrum",

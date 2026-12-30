@@ -486,5 +486,13 @@
   "eq:OQED-completed-skeleton": {
     "scope": "The source explicitly specifies this skeleton from supplied state measure, full vertices, lines, contact terms and transition kernels. It is a definition of the completed-model object, not an existence or convergence assertion for unspecified physical data. Its separately stated measure/moment ultraviolet criteria are verified at their own labels.",
     "section_sha256": "36affc78314aac6393802c75f410fabd17840cbaaa7159609b34537d23d8f158"
+  },
+  "eq:physical-scalar-magnetic-uv": {
+    "scope": "The source explicitly defines this relative trace by exhausted positive magnetic heat integrals, allowing infinite value. This records the prescription only. The short-time limit and finiteness test are separate implications.",
+    "section_sha256": "ce3df16bf4f5c63cdf0580e87c816219110089cd0ee39fe5e7bb730f9650068f"
+  },
+  "eq:update-positive-spectrum-data": {
+    "scope": "Definitions of the bound-state root, mass, residue, layer factors and continuum density on the positive normal chart. The following spectral representation and Stieltjes equalities are separate proved claims.",
+    "section_sha256": "cf3902a126cee2cf13908b64fb8d833d9376cd2bc69b35a0429b38cbeffa3b08"
   }
 }

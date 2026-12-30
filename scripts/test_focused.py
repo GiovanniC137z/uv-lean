@@ -142,6 +142,24 @@ class FocusedReviewTests(unittest.TestCase):
         self.assertIn("some .thm", program)
 
 
+class FormulaReferenceTests(unittest.TestCase):
+    def test_resolution_and_provenance(self):
+        eq = {"label": "eq:x", "status": "verified", "lean": ["UV.F"], "proof_project": "jordan"}
+        display = {"id": "unnumbered-005", "status": "partial", "lean": ["UV.G"]}
+        extra = {"id": "unnumbered-006", "status": "verified", "lean": ["UV.F"], "project": "jordan"}
+        catalogue = {"root": {"UV.G"}, "jordan": {"UV.F"}}
+        mixed = {**display, "lean": ["UV.G", "UV.Definition"]}
+        r, support = focused.formula_references([eq], [mixed, extra], catalogue)
+        self.assertEqual(support, {"root": {"UV.Definition"}, "jordan": set()})
+        self.assertEqual(r, {"root": {"UV.G"}, "jordan": {"UV.F"}})
+        self.assertEqual(display["status"], "partial")
+        for change in [{"lean": []}, {"lean": ["UV.Definition"]}, {"lean": ["UV.F", "UV.F"]}, {"project": "nonexistent"}]:
+            with self.subTest(change=change), self.assertRaises(SystemExit):
+                focused.formula_references([eq], [{**display, **change}], catalogue)
+        with self.assertRaises(SystemExit):
+            focused.formula_references([eq, eq], [], catalogue)
+
+
 class CorrectedReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

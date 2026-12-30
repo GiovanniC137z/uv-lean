@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-712 of 758 labels have an individual mapping, including 548 verified, 37 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+718 of 758 labels have an individual mapping, including 552 verified, 37 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -232,7 +232,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvfinal-normal-delta](../paper/current/UV.tex#L278) | verified |
 | [eq:bernstein](../paper/current/UV.tex#L340) | definition_or_hypothesis · [Archive, revised display](equation-coverage.md#eq-bernstein) |
 | [eq:covariance-intro](../paper/current/UV.tex#L682) | definition_or_hypothesis · [Archive, same display](equation-coverage.md#eq-covariance-intro) |
-| [eq:uvpeP-groupoid](../paper/current/UV.tex#L1000) | No separate equation mapping |
+| [eq:uvpeP-groupoid](../paper/current/UV.tex#L1000) | verified |
 | [eq:uvpeP-word](../paper/current/UV.tex#L1026) | definition_or_hypothesis |
 | [eq:uvpeA-raw](../paper/current/UV.tex#L1091) | definition_or_hypothesis |
 | [eq:uvpeP-raw-euclidean](../paper/current/UV.tex#L1110) | definition_or_hypothesis |
@@ -240,9 +240,9 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeA-dirac-heat](../paper/current/UV.tex#L1143) | verified |
 | [eq:uvpeA-raw-log](../paper/current/UV.tex#L1160) | verified |
 | [eq:uvpeA-probe](../paper/current/UV.tex#L1179) | No separate equation mapping |
-| [eq:uvpeA-relative](../paper/current/UV.tex#L1200) | No separate equation mapping |
+| [eq:uvpeA-relative](../paper/current/UV.tex#L1200) | verified |
 | [eq:physical-scalar-bernstein-uv](../paper/current/UV.tex#L1244) | No separate equation mapping |
-| [eq:physical-scalar-magnetic-uv](../paper/current/UV.tex#L1255) | No separate equation mapping |
+| [eq:physical-scalar-magnetic-uv](../paper/current/UV.tex#L1255) | definition_or_hypothesis |
 | [eq:physical-spinor-magnetic-uv](../paper/current/UV.tex#L1394) | verified |
 | [eq:uvpeA-induced](../paper/current/UV.tex#L1452) | verified |
 | [eq:uvpeA-schur](../paper/current/UV.tex#L1483) | verified |
@@ -252,8 +252,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:g5I-cost](../paper/current/UV.tex#L1998) | verified |
 | [eq:g5I-rate](../paper/current/UV.tex#L2080) | verified |
 | [eq:phys-uv-coherent-visit](../paper/current/UV.tex#L2328) | No separate equation mapping |
-| [eq:phys-uv-angular-selection](../paper/current/UV.tex#L2378) | No separate equation mapping |
-| [eq:physical-seam-uv](../paper/current/UV.tex#L2852) | No separate equation mapping |
+| [eq:phys-uv-angular-selection](../paper/current/UV.tex#L2378) | verified |
+| [eq:physical-seam-uv](../paper/current/UV.tex#L2852) | verified |
 | [eq:g5I-codim](../paper/current/UV.tex#L2891) | verified |
 | [eq:g5I-cyclic-mark](../paper/current/UV.tex#L2926) | verified |
 | [eq:g5I-two-loop](../paper/current/UV.tex#L2959) | verified |
@@ -539,7 +539,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-completed-bubble](../paper/current/UV.tex#L16134) | verified |
 | [eq:update-positive-bulk](../paper/current/UV.tex#L16163) | definition_or_hypothesis |
 | [eq:update-positive-bulk-blocks](../paper/current/UV.tex#L16180) | verified |
-| [eq:update-positive-spectrum-data](../paper/current/UV.tex#L16216) | No separate equation mapping |
+| [eq:update-positive-spectrum-data](../paper/current/UV.tex#L16216) | definition_or_hypothesis |
 | [eq:update-positive-spectrum](../paper/current/UV.tex#L16226) | verified |
 | [eq:update-positive-spectral-orderers](../paper/current/UV.tex#L16260) | verified |
 | [eq:update-positive-retarded](../paper/current/UV.tex#L16279) | verified |

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check the 39 results open at 0794bf0, their displays and direct TeX references.
 
-Also verify the theorem kind of all root citations for decided named statements
-with --check-compiled. Use --check-jordan for the separate companion citations.
+Also verify the theorem kind of every cited proof in the expanded named,
+equation and display ledgers. Use --check-compiled and --check-jordan.
 
 The full audit and completeness tests remain separate. This checks the review
 ledger against fixed source passages. It cannot prove that an informal argument
@@ -159,7 +159,28 @@ def verdict_references(rows):
     return projects
 
 
-def proof_check(names):
+def formula_references(equations, displays, catalogue):
+    """Include partial evidence without promoting it to a proof of the whole display."""
+    projects = {"root": set(), **{p: set() for p in claims.PROJECT_DIRS}}
+    support = {project: set() for project in projects}
+    for rows, key, tag in ((equations, "label", "proof_project"), (displays, "id", "project")):
+        seen = set()
+        for row in rows:
+            label = row[key]
+            require(label not in seen, f"duplicate formula occurrence {label}")
+            seen.add(label)
+            project = row.get(tag, "root")
+            require(project in projects, f"unknown project at {label}")
+            refs = claims.theorem_references(row["lean"], label)
+            proofs = refs & catalogue[project]
+            if row["status"] in ("verified", "partial"):
+                require(proofs, f"missing theorem at {label}")
+                projects[project].update(proofs)
+            support[project].update(refs - projects[project])
+    return projects, {p: names - projects[p] for p, names in support.items()}
+
+
+def proof_check(names, support=()):
     """Use strings rather than interpreting any review text as Lean code."""
     pieces = ["import UV"]
     ordered = sorted(names)
@@ -172,14 +193,25 @@ run_cmd do
     unless Lean.getOriginalConstKind? env label.toName == some .thm do
       throwError "Expected a theorem at {{label}}"
 """)
+    # Archived entries include support definitions alongside theorems. A
+    # definition must exist but cannot supply a verified row's proof witness.
+    for i in range(0, len(support), 256):
+        strings = ", ".join(json.dumps(n, ensure_ascii=False) for n in sorted(support)[i:i+256])
+        pieces.append(f"""
+run_cmd do
+  let env ← Lean.getEnv
+  for label in #[{strings}] do
+    unless env.contains label.toName do
+      throwError "Missing supporting declaration at {{label}}"
+""")
     return "\n".join(pieces) + "\n"
 
 
-def check_compiled(names, project):
+def check_compiled(names, project, support=()):
     """Use each project's own pinned Lake environment and compiled UV import."""
     require(names, f"no theorem names to check in {project}")
     root = ROOT if project == "root" else claims.PROJECT_DIRS[project]
-    program = proof_check(names)
+    program = proof_check(names, support)
     if project != "root":
         program = "import Lean\n" + program
     subprocess.run(["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true",
@@ -190,9 +222,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ranges", action="store_true", help="print each passage and its identifiers")
     parser.add_argument("--check-compiled", action="store_true",
-                        help="check theorem kinds for the 39 passages and all named root verdicts")
+                        help="check all expanded root theorem references and 39 proof passages")
     parser.add_argument("--check-jordan", action="store_true",
-                        help="check named Jordan citations in the compiled companion")
+                        help="check all expanded Jordan citations in the compiled companion")
     args = parser.parse_args()
     index = (ROOT / "FocusedComparison.lean").read_text()
     groups, selected = entry_points(index)
@@ -203,9 +235,13 @@ def main():
     claims.current_index(data)
     named = {r["label"]: r for r in data["claims"]}
     check_guide(index, (ROOT / "docs/named-review.md").read_text(), current, groups, named)
+    displays = current_displays.check(data)
+    catalogue = {"root": set(current_displays.theorem_names()),
+                 **{p: claims.companion_project(p)[0] for p in claims.PROJECT_DIRS}}
+    formulas_by_project, support = formula_references(data["equation_checks"], displays, catalogue)
     details, names = compare(current, groups, selected, named,
                              {r["label"]: r for r in data["equation_checks"]},
-                             {r["id"]: r for r in current_displays.check(data)})
+                             {r["id"]: r for r in displays})
     if args.ranges:
         for label, first, last, formulas, targets in details:
             print(f"{first}–{last}  {label}")
@@ -225,15 +261,18 @@ def main():
         # Send one batch per 256 names in one process. Repeated dependencies
         # across named verdicts and the focused proof passages count once.
         corrected.contracts()
-        combined = names | projects["root"] | corrected.proof_names()
-        check_compiled(combined, "root")
+        combined = names | projects["root"] | corrected.proof_names() | formulas_by_project["root"]
+        check_compiled(combined, "root", support["root"])
+        print(f"Resolved {len(support['root'])} other root formula references separately")
         print(f"Checked {len(combined)} distinct root theorem references, including "
-              f"{len(projects['root'])} cited by named verdicts and {len(names)} "
+              f"{len(projects['root'])} cited by named verdicts, "
+              f"{len(formulas_by_project['root'])} by formula reviews and {len(names)} "
               "in the focused comparison, with overlaps")
     if args.check_jordan:
-        companions = projects.get("jordan", set())
-        check_compiled(companions, "jordan")
-        print(f"Checked {len(companions)} named theorem citations in the Jordan companion")
+        companions = projects.get("jordan", set()) | formulas_by_project["jordan"]
+        check_compiled(companions, "jordan", support["jordan"])
+        print(f"Resolved {len(support['jordan'])} other Jordan formula references separately")
+        print(f"Checked {len(companions)} theorem citations in the Jordan companion")
     print(f"39 reviewed proof mappings from {BASE[:7]} with {len(selected)} selected theorem types")
     print("89 displayed results (7 labeled, 82 unnumbered) and 13 displayed inputs")
     print("52 distinct direct reference targets (48 proved, 4 inputs), with overlaps")

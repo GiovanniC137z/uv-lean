@@ -7413,5 +7413,46 @@
       "UV.OpticalMoment.Model.stationary_marginal"
     ],
     "scope": "For each fixed nonzero angular ground preparation, T > 0, real s ≥ 2 and N ∈ ℕ, one finite constant independent of b ≥ 0 and ν ∈ ℝ gives both bounds. The Lˢ norm of the maximum of the modulus of the integral of exp(iνt) exp(−bX_t) over every subinterval is at most C/((1+|ν|)(1+b)^N). The instantaneous exponential maximum costs at most C/(1+b)^N. The endpoint formulas attain the maxima, include ν = 0 and retain arbitrary interval endpoints. Inverse ground moments and the deterministic integration-by-parts formula give the two decay factors. All positive moments of sup_t X_t^(−d) follow for each d > 0."
+  },
+  "eq:uvpeA-relative": {
+    "status": "verified",
+    "scope": "For complex finite matrices on real source slices, factor (det(D+W))/det D exactly. Jacobi differentiates an arbitrary differentiable local log branch. A second derivative of the inverse and the inserted Xj retains Xij and gives the displayed order by cyclicity.",
+    "lean": [
+      "UV.ThermalTrace.relative_factor",
+      "UV.ThermalTrace.relative_log_chart",
+      "UV.ThermalTrace.relative_log_hessian"
+    ]
+  },
+  "eq:uvpeP-groupoid": {
+    "status": "verified",
+    "scope": "On every finite real mode space the two positive precisions may fail to commute. The normal Green covariance includes the Dirichlet and harmonic terms. Spectral square roots cancel the internal factors. The endpoint is R⁻¹ and entrywise integration over the uniform square gives the displayed triangle multiplier between the R factors.",
+    "lean": [
+      "UV.wilson_visit_green",
+      "UV.wilson_interval_distance",
+      "UV.wilson_visit_triangle",
+      "UV.GroupoidVisit.double_root",
+      "UV.GroupoidVisit.observed_eq",
+      "UV.GroupoidVisit.covariance"
+    ]
+  },
+  "eq:phys-uv-angular-selection": {
+    "status": "verified",
+    "scope": "The actual coframe and its inverse give volume f. Differentiating exp(ijθ) along the horizontal, radial and unit angular directions gives the displayed minimal coupling, radial term and j²/f² potential. Unit character norm removes θ and the equality integrates over an arbitrary measurable carrier and radial domain.",
+    "lean": [
+      "UV.CircleAction.dual_frame",
+      "UV.CircleAction.frame_derivative",
+      "UV.CircleAction.angular_selection",
+      "UV.CircleAction.dirichlet_form"
+    ]
+  },
+  "eq:physical-seam-uv": {
+    "status": "verified",
+    "scope": "For the actual torus weight, construct the Friedrichs scalar heat for every real |j|≥1 and prove uniqueness. Comparison with the common j=1 operator, the retained diagonal estimate and absorption of t^(−7/2) give the stated t^(−1/2) exp(−c t^(−3/5)) bound with constants and time interval independent of the angular mode. The HS square is an actual sum over a complexified radial Hilbert basis.",
+    "lean": [
+      "UV.SpinGap.charged_seam",
+      "UV.SpinGap.heat_vector_bound",
+      "UV.SpinGap.weighted_columns",
+      "UV.ExpandedRadialOperator.actual_retained_diagonal_bound"
+    ]
   }
 }

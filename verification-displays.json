@@ -150,43 +150,50 @@
       "lean": []
     },
     "unnumbered-020": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "On arbitrary complex Hilbert slots, solve the pivot equation on the left and on the right. Substitution is an equivalence of the original and reduced systems, including the transformed inhomogeneous term. The contraction bound supplies each inverse.",
       "lean": [
-        "UV.RevisionBoundary.finite_charged_elimination",
-        "UV.RevisionBoundary.two_pivot_elimination_order"
-      ],
-      "scope": "The finite Schur update follows on substituting the diagonal pivot and the two negative off-diagonal blocks of I−U. The general bounded-operator update on the stated full slot space is not derived by these finite matrix identities."
+        "UV.VisitCycle.schur_row_equivalence",
+        "UV.VisitCycle.Rows.step",
+        "UV.VisitCycle.finite_arrow_determinant"
+      ]
     },
     "unnumbered-021": {
-      "status": "partial",
-      "scope": "The finite quadratic coefficient equals minus the squared Hilbert–Schmidt norm. The direct integral and any limiting identification require separate control.",
+      "status": "verified",
+      "scope": "In the coordinate exhaustion of the reciprocal test, the integrated normalized determinant has zero linear coefficient, so every formal logarithm truncation has the same quadratic term. Tonelli for the common measurable matrix elements on countable bases gives exactly the increasing supremum of rectangular costs, including infinity. When finite, the signed logarithmic coefficient tends to the negative of that integral. This is a coefficientwise limit.",
       "lean": [
-        "UV.RevisionBoundary.reciprocal_determinant_quadratic_hilbert_schmidt"
+        "UV.RevisionBoundary.reciprocal_determinant_quadratic_hilbert_schmidt",
+        "UV.RevisionBoundary.reciprocal_mean_log",
+        "UV.RevisionBoundary.reciprocal_tonelli",
+        "UV.RevisionBoundary.reciprocal_vacuum_criterion",
+        "UV.RevisionBoundary.reciprocal_log_limit"
       ]
     },
     "unnumbered-022": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every reciprocal four-lattice and any finite nonnegative real weights of sum above four, cell comparison proves uniform summability. Weighted AM–GM gives the precise supremum bound for the product with arbitrary correlated shifts and zero weights.",
       "lean": [
-        "UV.normal_lattice_packet_weight_shifts",
-        "UV.normal_lattice_scaled_packet_shifts"
-      ],
-      "scope": "A uniform four-dimensional translated lattice bound is proved for the sixth-power envelope. The displayed discrete Hölder estimate with arbitrary positive real total order above four and the precise supremum constant remain open."
+        "UV.HiddenRing.translated_uniform",
+        "UV.HiddenRing.shifted_product"
+      ]
     },
     "unnumbered-023": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Trace the actual two shifted propagators with complex conjugate transfer amplitudes. The minus from the determinant expansion is external to this spin trace.",
       "lean": [
-        "UV.freeDiracSymbol_mul_propagator",
-        "UV.FurtherOptical.slash_trace_zero",
-        "UV.wilson_slash_anticommutator"
-      ],
-      "scope": "The massive inverse, the vanishing single slash trace and the two-slash anticommutator are checked. The finite-section hidden-ring insertion still has to be traced with the actual two shifted propagators and the common squared Fourier amplitude."
+        "UV.HiddenRing.double_slash_trace",
+        "UV.HiddenRing.shifted_trace",
+        "UV.HiddenRing.insertion"
+      ]
     },
     "unnumbered-024": {
-      "status": "partial",
-      "scope": "The integrated midpoint return has this measure and mass factor. The general magnetic root response still requires the source-specific identification.",
+      "status": "verified",
+      "scope": "For the stated Dirac magnetic response the cutoff second-order limit of the relative heat trace has exactly the positive factor e²/(24π²) multiplying the mass-weighted return plus the zero-visit term. The full nonnegative proper-time cost is finite exactly at zero identity weight, no atom at zero and the local inverse-square moment. The gauge-root response has its own sign and normalization.",
       "lean": [
         "UV.RevisionBoundary.midpoint_return_value",
-        "UV.RevisionBoundary.mass_weighted_return_comparison"
+        "UV.RevisionBoundary.midpoint_dirac_response",
+        "UV.RevisionBoundary.midpoint_magnetic_criterion",
+        "UV.RevisionBoundary.midpoint_gauge_root_response"
       ]
     },
     "unnumbered-025": {
@@ -197,13 +204,14 @@
       ]
     },
     "unnumbered-026": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every even Schwartz preparation a global second derivative bound and parity give a quadratic increment. The rescaled two-leg Gaussian integral has error bounded by C√t after its exact singular term. At an even node the density vanishes to fourth order and the return is bounded by C t^(3/2), for all t>0. The constructed equal-spectrum pair has precisely these two cases.",
       "lean": [
         "UV.RevisionBoundary.normal_phase_bands",
-        "UV.BoundaryPhase.born_cutoff_leading",
-        "UV.BoundaryPhase.nodal_cutoff_limit"
-      ],
-      "scope": "The two real even preparations have the required differing values at the node, with the leading scaled integrated cutoff limit and the nodal cutoff limit checked. The two pointwise short-time expansions with these specific remainder powers are still open."
+        "UV.RevisionBoundary.even_schwartz_quadratic",
+        "UV.RevisionBoundary.even_midpoint_asymptotic",
+        "UV.RevisionBoundary.even_midpoint_node"
+      ]
     },
     "unnumbered-027": {
       "status": "verified",
@@ -232,12 +240,13 @@
       "scope": "Finiteness of the Fourier moment is one side of the proved density criterion."
     },
     "unnumbered-032": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "In arbitrary finite Euclidean dimension d and for any finite displacement law, the norm square of the characteristic function is the paired phase integral. Gaussian Fourier transformation at fixed positive t and Tonelli with the Gamma weight give the literal extended-integral equality for every s>0, including the (4π)^(−d/2)/Γ(s) constant and infinite moments.",
       "lean": [
-        "UV.networkDiagonalWave_integral",
-        "UV.networkDiagonalWave_integrable"
-      ],
-      "scope": "The Gaussian Fourier factor at fixed time is evaluated for any finite coordinate dimension. The paired displacement measure, Gamma integral and full equality of the weighted momentum and time integrals have not been combined here."
+        "UV.SewnOverlap.pair",
+        "UV.SewnOverlap.paired_integral",
+        "UV.SewnOverlap.residual_moment"
+      ]
     },
     "unnumbered-033": {
       "status": "definition_or_hypothesis",
@@ -300,19 +309,25 @@
       "scope": "Gapped spin estimate with the additional common Gaussian factor."
     },
     "unnumbered-047": {
-      "status": "partial",
-      "scope": "The radial first-order spinor and its square in the fixed angular mode. The passage from the geometric connection is separate.",
+      "status": "verified",
+      "scope": "Act on the twisted mode with the stated polar-frame spin connection, differentiate the mode, and perform the r² half-density conjugation in each chirality. This gives −iσ₁∂ᵣ+σ₂W with W=(n+η−qa)/r⁴, then the Pauli square with the two opposite W′ signs, pointwise on the test core.",
       "lean": [
+        "UV.SpinNormalFrame.angular_mode",
+        "UV.SpinNormalFrame.spin_component",
+        "UV.SpinNormalFrame.radial_dirac",
         "UV.ContinueCollarDirac.normal_mode_dirac_square",
         "UV.ContinueCollarDirac.quartic_normal_mode_dirac_square"
       ]
     },
     "unnumbered-048": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "A common unit phase cancels on the Hom fiber. The Leibniz rule subtracts the two actual normal connections, cancels equal Abelian charges and leaves w=(a−b)/2. Applying that connection twice on the zero mode and conjugating the r⁴ radial divergence by r² gives exactly (2+16w²)/r² on the smooth core.",
       "lean": [
-        "UV.ChargedBridge.quartic_metric_core"
-      ],
-      "scope": "At zero scalar angular number the conjugation u=r²ψ gives the universal term 2/r². The induced spin connection on the Hom bundle and its additional 16w²/r² contribution are not derived by this scalar identity."
+        "UV.SpinNormalFrame.same_transition",
+        "UV.SpinNormalFrame.hom_connection",
+        "UV.SpinNormalFrame.flux_derivative",
+        "UV.SpinNormalFrame.neutral_zero_generator"
+      ]
     },
     "unnumbered-049": {
       "status": "verified",
@@ -357,11 +372,18 @@
       "lean": []
     },
     "unnumbered-055": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The unmarked Gaussian and the two actual transverse orbital currents are integrated with the same shifted momentum. The A² contact and the interval integration by parts give the transverse coefficient for each unit vector. An orthonormal frame aligned with any nonzero Q exists. Summing the other three directions and integrating against R_z gives S_z, with the response absolutely integrable for z≠0.",
       "lean": [
-        "UV.portal_gaussian_orbital"
-      ],
-      "scope": "For a transverse unit polarization Lean evaluates the Gaussian orbital numerator as 2/t times the unmarked Gaussian. The direct scalar contact, the three-polarization sum and the integration with the normal heat return still need to be combined in the specified scalar model."
+        "UV.SewnScalar.current_pair",
+        "UV.SewnScalar.direct_contact",
+        "UV.SewnScalar.contact",
+        "UV.SewnScalar.frame_exists",
+        "UV.SewnScalar.transverse",
+        "UV.SewnScalar.sewn_slice",
+        "UV.SewnScalar.sewn_response",
+        "UV.SewnScalar.integrable_response"
+      ]
     },
     "unnumbered-059": {
       "status": "definition_or_hypothesis",
@@ -8354,6 +8376,78 @@
         "UV.CriticalWilson.Exponential.quartic_chart"
       ],
       "scope": "The literal supremum over the full closed charge interval is bounded by C exp(−c r^(−γ)) at each radial coordinate in (0,1]. Here γ = min(3α, 7α−6+4λ)/3 for α ≤ 2. The constants cover every fixed charge order and finite open minor, uniformly for insertions bounded in L² of the Maxwell law. A single exceptional set at each depth suffices for the entire interval. The estimate is proved also for the average of the norm before cancellation."
+    },
+    "unnumbered-029": {
+      "status": "verified",
+      "scope": "In angular-frequency variables, start with any L² Fourier datum g. The inverse transform of the heat multiplier has a derivative under the integral by a Gaussian L² majorant. Splitting into two half-lines gives the even sum for the trace and the odd difference, including i k, for the derivative with the same 1/√(2π) normalization.",
+      "lean": [
+        "UV.NormalSew.envelope",
+        "UV.NormalSew.heat_deriv",
+        "UV.NormalSew.two_boundary_integrals"
+      ]
+    },
+    "unnumbered-038": {
+      "status": "verified",
+      "scope": "With normalized Haar Fourier projection on the 2π circle and literal character multiplication, the shift sends sector j to j+q. On every radial vector, a heat operator acting on sector j by its restriction A j gives A q between separated opposite insertions and A 0 when adjacent. The identities respect changes on null sets.",
+      "lean": [
+        "UV.CircleAction.character_coe",
+        "UV.CircleAction.exact_mode",
+        "UV.CircleAction.shift_project",
+        "UV.CircleAction.neutral_words",
+        "UV.CircleAction.neutral_blocks"
+      ]
+    },
+    "unnumbered-044": {
+      "status": "verified",
+      "scope": "A complete charged eigenbasis realizes the positive-time weighted maps even for singular F_N. The full ground projection and the spectral gap give the two displayed exponential factors, the operator norm bound on the complement and its limit zero.",
+      "lean": [
+        "UV.ChargedBridge.decaying_complement",
+        "UV.ChargedBridge.charged_long_collar"
+      ]
+    },
+    "unnumbered-041": {
+      "status": "verified",
+      "scope": "For all 0<l≤h≤1, the capped weight replaces r by max(l,min(r,h)). It is exactly the bounded exponential truncation. The charged tip estimate extends the gradient, and three integrations by parts cancel the interface fluxes and both endpoint terms. This proves the weighted identity for normalized real modes and arbitrary complex Dirichlet modes.",
+      "lean": [
+        "UV.ChargedBridge.Agmon.cap",
+        "UV.ChargedBridge.Agmon.charged_agmon",
+        "UV.ChargedBridge.Agmon.charged_agmon_complex",
+        "UV.ExpandedRadialTipBarrier.exists_lipschitz_gradient_extension"
+      ]
+    },
+    "unnumbered-056": {
+      "status": "verified",
+      "scope": "The exact xg identity, the bound 0≤xg≤2 for x≥0 and dominated convergence on both the unit interval and the full positive time axis give the stated positive 6e² coefficient at X=|q|²→∞. The proof includes integrability at both endpoints for κ>0 and z≠0.",
+      "lean": [
+        "UV.SewnScalar.positive",
+        "UV.SewnScalar.bounded",
+        "UV.SewnScalar.mark_limit",
+        "UV.SewnScalar.photon_coefficient"
+      ]
+    },
+    "unnumbered-057": {
+      "status": "verified",
+      "scope": "Both photon ends use the same r. The t=r²v and q=u/r changes of variables with their Jacobians, justified exchange of integrals and the (2π)⁻⁴ Fourier measure give C=3e²√(κ/(2π))/((4π)²(2π)⁴) and the exact r⁻⁵ cost. Its leading coefficient is positive for e≠0.",
+      "lean": [
+        "UV.SewnScalar.time_change",
+        "UV.SewnScalar.joint_integrable",
+        "UV.SewnScalar.harmonic_cost",
+        "UV.SewnScalar.short_limit"
+      ]
+    },
+    "unnumbered-058": {
+      "status": "verified",
+      "scope": "The inner four-momentum integral and the positive-time integral are absolutely integrable. I is continuous, strictly positive and bounded above by I(0). The limit and exact rescaling give the finite-law criterion with a separate zero-atom condition, since real inversion at zero is totalized in Lean.",
+      "lean": [
+        "UV.SewnScalar.inner_positive",
+        "UV.SewnScalar.joint_integrable",
+        "UV.SewnScalar.integrable_profile",
+        "UV.SewnScalar.positive_cost",
+        "UV.SewnScalar.bounded_cost",
+        "UV.SewnScalar.continuous_cost",
+        "UV.SewnScalar.short_limit",
+        "UV.SewnScalar.weighted_criterion"
+      ]
     }
   }
 }
