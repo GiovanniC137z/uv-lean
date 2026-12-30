@@ -274,6 +274,16 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.LocalNormal.Spectrum.Process.conversion_block
 #check UV.LocalNormal.Spectrum.Process.conversion_order
 
+-- Step 35. Vary the incident direction and both probes
+#check UV.PairPlane.Diagonal.Screen.unit_polarizations
+#check UV.PairPlane.Diagonal.Screen.projector
+#check UV.PairPlane.Diagonal.Screen.matrix_joint
+#check UV.PairPlane.Diagonal.Screen.resolvent_slice
+#check UV.PairPlane.Diagonal.Screen.Axes.lift_left
+#check UV.PairPlane.Diagonal.Screen.Axes.lift_right
+#check UV.PairPlane.Diagonal.Screen.uniform_photon_pole
+#check UV.PairPlane.Diagonal.Screen.Axes.same_residue
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -401,6 +411,14 @@ run_cmd do
     `UV.OpticalMoment.Model.vacuum_positive,
     `UV.OpticalMoment.MovingVacuum.reference_bound,
     `UV.OpticalMoment.Rotor.neutral_projection,
+    `UV.PairPlane.Diagonal.Screen.Axes.lift_left,
+    `UV.PairPlane.Diagonal.Screen.Axes.lift_right,
+    `UV.PairPlane.Diagonal.Screen.Axes.same_residue,
+    `UV.PairPlane.Diagonal.Screen.matrix_joint,
+    `UV.PairPlane.Diagonal.Screen.projector,
+    `UV.PairPlane.Diagonal.Screen.resolvent_slice,
+    `UV.PairPlane.Diagonal.Screen.uniform_photon_pole,
+    `UV.PairPlane.Diagonal.Screen.unit_polarizations,
     `UV.PairPlane.Diagonal.maxwell_graphs,
     `UV.PairPlane.Diagonal.mixed_graphs,
     `UV.PairPlane.Diagonal.photon_pole,

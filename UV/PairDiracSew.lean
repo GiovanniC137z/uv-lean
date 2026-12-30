@@ -40,13 +40,14 @@ theorem sew_value (h : Bound ν F) {g : Q → X} (hg : Measurable g)
   rw [integral_prod _ (sew_int h hg hp hi)]
   simp only [sew,integral_const_mul]
 
-theorem sew_soft [TopologicalSpace X] (h : Bound ν F) (hc : Limit ν F)
-    {g : ℝ → Q → X} (hg : ∀ r,Measurable (g r))
-    {P : ℝ → Q → ℂ} (hp : ∀ r,Measurable (P r))
+theorem sew_continuousAt {Z : Type} [TopologicalSpace Z] [FirstCountableTopology Z] {y : Z}
+    [TopologicalSpace X] (h : Bound ν F) (hc : Limit ν F)
+    {g : Z → Q → X} (hg : ∀ r,Measurable (g r))
+    {P : Z → Q → ℂ} (hp : ∀ r,Measurable (P r))
     {B : Q → ℝ} (hb : Integrable B μ) (hd : ∀ r q,‖P r q‖≤B q)
-    (hg' : ∀ᵐ q ∂μ,ContinuousAt (fun r => g r q) 0)
-    (hp' : ∀ᵐ q ∂μ,ContinuousAt (fun r => P r q) 0) :
-    ContinuousAt (fun r => ∫ z,sew F (g r) (P r) z ∂μ.prod ν) 0 := by
+    (hg' : ∀ᵐ q ∂μ,ContinuousAt (fun r => g r q) y)
+    (hp' : ∀ᵐ q ∂μ,ContinuousAt (fun r => P r q) y) :
+    ContinuousAt (fun r => ∫ z,sew F (g r) (P r) z ∂μ.prod ν) y := by
   have hi (r) : Integrable (P r) μ :=
     hb.mono' (hp r).aestronglyMeasurable (ae_of_all _ (hd r))
   have he (r) := sew_value h (hg r) (hp r) (hi r)
@@ -62,5 +63,14 @@ theorem sew_soft [TopologicalSpace X] (h : Bound ν F) (hc : Limit ν F)
   filter_upwards [hg',hp'] with q hq hq'
   exact hq'.mul ((show Continuous (fun x => ∫ y,F x y ∂ν) from hc).continuousAt.comp
     (f:=fun r => g r q) hq)
+
+theorem sew_soft [TopologicalSpace X] (h : Bound ν F) (hc : Limit ν F)
+    {g : ℝ → Q → X} (hg : ∀ r,Measurable (g r))
+    {P : ℝ → Q → ℂ} (hp : ∀ r,Measurable (P r))
+    {B : Q → ℝ} (hb : Integrable B μ) (hd : ∀ r q,‖P r q‖≤B q)
+    (hg' : ∀ᵐ q ∂μ,ContinuousAt (fun r => g r q) 0)
+    (hp' : ∀ᵐ q ∂μ,ContinuousAt (fun r => P r q) 0) :
+    ContinuousAt (fun r => ∫ z,sew F (g r) (P r) z ∂μ.prod ν) 0 :=
+  sew_continuousAt (y:=0) h hc hg hp hb hd hg' hp'
 
 end UV.PairPlane.Diagonal

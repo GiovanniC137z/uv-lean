@@ -1010,6 +1010,28 @@ The [joint density](../UV/PairDiracClosed.lean) includes $W(t)/(2t)$ and is inte
 
 For a proper two-point graph, deleting any edge leaves a connected graph. Thus internal projectors have well-defined [limits almost everywhere](../UV/PairDiracRoute.lean) in chord momentum at zero external momentum. On a fixed unit ray $Q=r e$, both external factors survive. Each [proper contraction](../UV/PairDiracTwoPoint.lean) is $r^2$ times a function continuous at zero. After any finite sum at each order, the [three-component transverse matrix](../UV/PairDiracMaxwell.lean) divided by $r^2$ has tree coefficient $I$. Its two-sided formal inverse has finite directional coefficients and unit tree residue. This establishes the massless pole coefficient by coefficient. It makes no claim of convergence of the coupling series, positivity of all cuts or absolute integrability of the unrooted Hessian.
 
+#### A uniform limit on the unit sphere
+
+The [soft limit in the proof](../paper/current/UV.tex#L27694-L27712) can be strengthened. Write $Q=r e$ in the four-dimensional Euclidean sector chart, with $\|e\|=1$ and $r>0$. Let $p_1(e),p_2(e),p_3(e)$ be the three unit vectors obtained by right multiplication of the unit quaternion $e$ by the three imaginary basis elements. Lean checks the [orthonormality](../UV/PairPlaneFrameResult.lean#L50) and [continuity](../UV/PairPlaneFrameQuaternion.lean#L85) of this real frame. For any orthonormal completion of $e$ and real probes $x,y$,
+
+$$
+\sum_{i=1}^{3}\langle x,p_i\rangle\langle y,p_i\rangle
+=\langle x,y\rangle-\langle x,e\rangle\langle y,e\rangle.
+$$
+
+This [identity](../UV/PairPlaneFrameProjector.lean#L55) recovers the projector on nonzero transfers. The separate convention at $Q=0$ keeps the omitted mode zero. The frame stays on the unit sphere. The limit tracks the direction $e$ even at $r=0$.
+
+For a proper diagram and a fixed external parameter, the set on which an internal routed transfer vanishes has measure zero. Its location can depend on the parameter. [Dominated convergence](../UV/PairDiracGraph.lean#L49) uses the same integrable chord bound at every parameter and needs no common exceptional set. Thus the [actual finite diagram sums](../UV/PairPlaneFrameProper.lean#L38) have the form $\Pi_n(r,e)=r^2 F_n(r,e)$ with $F_n$ jointly continuous in radius and angle. Write
+
+$$
+B(g)=I+\sum_{n\ge 1} g^n F_n,\qquad
+R_n=[g^n]B(g)^{-1}.
+$$
+
+Here $g$ is a formal variable. The [inverse](../UV/PairPlaneFrameAlgebra.lean#L60) is taken over matrices of continuous functions and restricts on each ray to the earlier inverse. Testing a block $A$ means contracting it with $\langle x,p_i\rangle$ on the left and $\langle y,p_j\rangle$ on the right. This kills the longitudinal vector on [both sides](../UV/PairPlaneFrameTensor.lean#L23). For each fixed $n$, the [tested coefficient](../UV/PairPlaneFrameResult.lean#L24) of the pole multiplied by $r^2$ approaches the tested $R_n(0,e)$ **uniformly** over $e,x,y$ on the product of three unit spheres. The tree term $R_0=I$ therefore gives exactly the projector above. The angular dependence survives. There is no assertion of a direction-independent tensor value at the origin.
+
+The [basis comparison](../UV/PairPlaneFrameOrigin.lean#L51) assumes the two sets of components agree as undivided transverse tensors at positive radii on a basis of test pairs. Cancellation and continuity give agreement of the quotient at zero. Conjugation commutes with formal inversion, so every residue agrees on arbitrary probes. Arbitrary arrays of graph weights in two frames need not describe the same response. These results concern Euclidean coefficients. They leave the physical vectorial pole prescription unchanged.
+
 The adjacent tests include the [integrable optical tail](../UV/PairPlaneTail.lean), [Pauli spin trace](../UV/PairPlanePauli.lean), [shared-record Hilbert–Schmidt inequality](../UV/PairPlanePort.lean) and [Maxwell probe tensor](../UV/PairPlaneMaxwell.lean). The Pauli trace is a matrix identity. The full local heat expansion for a background field remains open.
 
 For the [two-record contact](../paper/current/UV.tex#L30081-L30238), the [normalized 248-ball calculation](../UV/PairPlaneVirial.lean) gives the moving-scale term $-1/9$. The [radial bubble integral](../UV/PairPlaneContact.lean) gives $13/18$. The same file evaluates the constant of the replacement radial expression by dominated convergence. Establishing the full polarization expansion still requires the derivation from the shifted vertices and estimates on the Taylor remainders.

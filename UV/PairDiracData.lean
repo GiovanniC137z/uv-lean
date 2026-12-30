@@ -50,9 +50,10 @@ theorem sockets_meas (a b : E → Direction) (x : Data X) :
     · exact measurable_const
     · exact (measurable_pi_apply e).norm
 
-theorem sockets_soft (a b : E → Direction) {x : ℝ → Data X} (hx : ContinuousAt x 0)
-    {q : ℝ → E → OSFourSpace} (hq : ContinuousAt q 0) (hn : ∀ e,q 0 e ≠0) :
-    ContinuousAt (fun r => sockets a b (x r) (q r)) 0 := by
+theorem sockets_continuousAt {Z : Type} [TopologicalSpace Z] {y : Z}
+    (a b : E → Direction) {x : Z → Data X} (hx : ContinuousAt x y)
+    {q : Z → E → OSFourSpace} (hq : ContinuousAt q y) (hn : ∀ e,q y e ≠0) :
+    ContinuousAt (fun r => sockets a b (x r) (q r)) y := by
   refine ContinuousAt.prodMk (continuousAt_pi.mpr ?_)
     ((continuousAt_pi.mpr ?_).prodMk (continuousAt_pi.mpr ?_))
   · rintro (l|⟨e,s⟩)
@@ -60,12 +61,17 @@ theorem sockets_soft (a b : E → Direction) {x : ℝ → Data X} (hx : Continuo
     · exact continuousAt_const
   · rintro (l|⟨e,s⟩)
     · exact continuousAt_pi.mp hx.snd.fst l
-    · have h : orient (q 0 e) s ≠ 0 := by
+    · have h : orient (q y e) s ≠ 0 := by
         cases s <;> simp [orient,hn e]
       exact (normal_cont h).comp (f:=fun r => orient (q r e) s)
         ((orient_cont s).continuousAt.comp (f:=fun r => q r e) (continuousAt_pi.mp hq e))
   rintro (l|⟨e,s⟩)
   · exact continuousAt_pi.mp hx.snd.snd l
   · exact (continuousAt_pi.mp hq e).norm
+
+theorem sockets_soft (a b : E → Direction) {x : ℝ → Data X} (hx : ContinuousAt x 0)
+    {q : ℝ → E → OSFourSpace} (hq : ContinuousAt q 0) (hn : ∀ e,q 0 e ≠0) :
+    ContinuousAt (fun r => sockets a b (x r) (q r)) 0 :=
+  sockets_continuousAt (y:=0) a b hx hq hn
 
 end UV.PairPlane.Diagonal

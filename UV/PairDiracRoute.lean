@@ -31,7 +31,8 @@ theorem routes_meas (b : Fin n → OSFourSpace) :
   · simp only [WilsonIncidenceBasis.flow,dif_neg h]
     exact measurable_pi_apply _
 
-theorem routes_cont {b : ℝ → Fin n → OSFourSpace} (hb : Continuous b) (z : Chords R) :
+theorem routes_continuous {Z : Type} [TopologicalSpace Z]
+    {b : Z → Fin n → OSFourSpace} (hb : Continuous b) (z : Chords R) :
     Continuous (fun r => R.flow (b r) z) := by
   apply continuous_pi
   intro e
@@ -49,6 +50,10 @@ theorem routes_cont {b : ℝ → Fin n → OSFourSpace} (hb : Continuous b) (z :
     exact hc.add continuous_const
   · simp only [WilsonIncidenceBasis.flow,dif_neg h]
     exact continuous_const
+
+theorem routes_cont {b : ℝ → Fin n → OSFourSpace} (hb : Continuous b) (z : Chords R) :
+    Continuous (fun r => R.flow (b r) z) :=
+  routes_continuous R hb z
 
 theorem nonzero_route (h : ProperGraph A) (b : Fin n → OSFourSpace) :
     ∀ᵐ z ∂freeMeasure R,∀ e,R.flow b z e≠0 := by

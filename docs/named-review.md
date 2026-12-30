@@ -42,6 +42,7 @@ The [additional Lean types](../FocusedComparison.lean#L215) include intermediate
 | 12 | Does the time bound cover all subintervals? | The [weights](../UV/MovingSeamMaxIntervals.lean#L37) act on the common trajectory. The [maximal and frequency estimates](../UV/MovingSeamMaxSlab.lean#L54) are uniform over the intervals. |
 | 33–34 | Do samples at different times come from a common field? | The [common process](../UV/LocalNormalSpectrumResult.lean#L21) has the [required joint laws](../UV/LocalNormalSpectrumLaw.lean#L40). The [time-slice bound](../UV/LocalNormalSpectrumUniform.lean#L46) holds uniformly in time and region. |
 | 35 | Where is the soft momentum factor for each label obtained? | Starting with the [rooted coupled square](../UV/PairPlaneMixedRoot.lean#L20), the [bound](../UV/PairPlaneMixedTotal.lean#L39) retains both labels at a contact. |
+| 35 | Does the pole depend on holding the direction fixed? | The [limit](../UV/PairPlaneFrameResult.lean#L24) is uniform over the three unit directions in the test. The [change of basis](../UV/PairPlaneFrameOrigin.lean#L51) preserves the residue for two descriptions of the same transverse response. |
 
 ## Heat traces, Wilson determinants and the magnetic limit
 
@@ -261,7 +262,7 @@ At every nonnegative conversion strength, the full-space Hamiltonian is nonnegat
 
 ### 35. Complete rooted heat vertices and the perturbative pole
 
-On the specified four-dimensional sector plane, complete vertices have a rooted absolute bound, even at simultaneous short durations. Closed vertices absorb both ends of each massless photon denominator. Tested charged chains retain the [infrared prescription](../paper/current/UV.tex#L27714-L27720). The transverse two-point function has a formal massless pole. No absolute bound on individual unrooted pieces is claimed.
+On the specified four-dimensional sector plane, complete vertices have a rooted absolute bound, even at simultaneous short durations. Closed vertices absorb both ends of each massless photon denominator. Tested charged chains retain the [infrared prescription](../paper/current/UV.tex#L27714-L27720). The transverse two-point function has a formal massless pole. At each order the [uniform limit](expanded-scope.md#a-uniform-limit-on-the-unit-sphere) allows the transfer direction and both unit probes to vary. Its tree residue is the transverse projector. No absolute bound on individual unrooted pieces is claimed.
 
 [`prop:ward-normal-graphs-uv`](../paper/current/UV.tex#L27595-L27603) · [Lean types](../FocusedComparison.lean#L191-L193) · [`maxwell_graphs`](../UV/PairDiracFullGraph.lean#L40) · [`mixed_graphs`](../UV/PairDiracFullGraph.lean#L32) · [`photon_pole`](../UV/PairDiracMaxwell.lean#L24)
 
