@@ -3202,12 +3202,36 @@
       "scope": "The absolute product of two oppositely signed frequency endpoints is integrable and bounded by π times the sum of their un-oriented exponential clocks."
     },
     "unnumbered-424": {
-      "status": "partial",
+      "status": "verified",
       "lean": [
-        "UV.MovingChargedDepth.moving_cost",
-        "UV.MovingChargedDepth.quartic_ground_costs"
+        "UV.MovingChargedDepth.Maximal.interval_maximal_slab",
+        "UV.MovingChargedDepth.Maximal.interval_maximal_extended",
+        "UV.MovingChargedDepth.Maximal.weighted_intervals",
+        "UV.MovingChargedDepth.Maximal.markov",
+        "UV.MovingChargedDepth.Maximal.Probe.bracket",
+        "UV.MovingChargedDepth.Maximal.Probe.rates",
+        "UV.MovingChargedDepth.Maximal.drift_decay",
+        "UV.MovingChargedDepth.Maximal.reversal",
+        "UV.MovingChargedDepth.Maximal.Weight.stable",
+        "UV.MovingChargedDepth.Maximal.Weight.approximates",
+        "UV.MovingChargedDepth.Maximal.Grid.discrete",
+        "UV.MovingChargedDepth.Maximal.prefix_maximal",
+        "UV.MovingChargedDepth.Maximal.wall_avoidance",
+        "UV.MovingChargedDepth.Maximal.inside",
+        "UV.MovingChargedDepth.Maximal.CWeight.maximal_interior",
+        "UV.MovingChargedDepth.Maximal.CWeight.maximal_inequality",
+        "UV.OpticalMoment.Hopping.free_exists",
+        "UV.OpticalMoment.Hopping.profile_exists",
+        "UV.OpticalMoment.Model.stationary_marginal",
+        "UV.MovingChargedDepth.Maximal.predicts_left",
+        "UV.MovingChargedDepth.Maximal.predicts_right",
+        "UV.MovingChargedDepth.Maximal.Probe.green",
+        "UV.MovingChargedDepth.Maximal.Probe.neutral_fourth",
+        "UV.MovingChargedDepth.Maximal.charged_fourth",
+        "UV.MovingChargedDepth.Maximal.CWeight.maximal",
+        "UV.MovingChargedDepth.Maximal.CWeight.attained"
       ],
-      "scope": "Stationary occupation and fixed-depth integrability bounds are available. The maximal reversible-process stochastic integral inequality still needs a martingale argument."
+      "scope": "On the reversible charged ground path law for j ≠ 0, the Lˢ norm of the maximum over all subintervals of |∫ h dφ(X)| is bounded by C_s √T ‖φ′‖_{Lˢ(π)} for every real s ≥ 2. The deterministic complex C¹ weight has modulus at most one on the slab. The path integral is the integration-by-parts limit. The derivative is C¹ on the open radial interval and can be unbounded at either wall. The extended inequality requires no separate finiteness assumption. Finite right side gives MemLp. The proof derives both conditional estimates on dyadic paths, stops the centered sums and passes to the actual continuous maximum. Almost sure wall avoidance permits localization."
     },
     "unnumbered-425": {
       "status": "verified",

@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-711 of 758 labels have an individual mapping, including 547 verified, 37 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+712 of 758 labels have an individual mapping, including 548 verified, 37 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -596,7 +596,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:seam-selection-uv](../paper/current/UV.tex#L19578) | verified |
 | [eq:seam-cycle-uv](../paper/current/UV.tex#L19685) | No separate equation mapping |
 | [eq:physical-moving-radial-cost-uv](../paper/current/UV.tex#L19847) | verified |
-| [eq:seam-moving-mark-uv](../paper/current/UV.tex#L19997) | No separate equation mapping |
+| [eq:seam-moving-mark-uv](../paper/current/UV.tex#L19997) | verified |
 | [eq:constitutive-volume-uv](../paper/current/UV.tex#L21514) | verified |
 | [eq:constitutive-boundary-symbol-uv](../paper/current/UV.tex#L21588) | verified |
 | [eq:constitutive-bulk-test-uv](../paper/current/UV.tex#L22349) | definition_or_hypothesis |
