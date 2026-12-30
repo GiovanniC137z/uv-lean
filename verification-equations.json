@@ -7454,5 +7454,31 @@
       "UV.SpinGap.weighted_columns",
       "UV.ExpandedRadialOperator.actual_retained_diagonal_bound"
     ]
+  },
+  "eq:uvpeN-many-mark-budget": {
+    "status": "verified",
+    "scope": "For an arbitrary nonempty list of signed nonzero coefficients and real m≥0 the iterated positive integral uses one final mark of the shared score. Integrating each three-dimensional transverse fiber and pushing forward its signed projected coordinate gives the convolution density. For n=L−1 the two-sided estimates on 0<τ≤1 give ℓ_τ^(n+1) for m=0 and τ^(−m/2)ℓ_τ^n for m>0. The test includes all positive fixed depths and the exact criterion on integrating the law.",
+    "lean": [
+      "UV.DetectedMark.transverse_integral",
+      "UV.Marginal.leg_fits",
+      "UV.Marginal.leg_density",
+      "UV.Marginal.convolution",
+      "UV.Marginal.density_fits",
+      "UV.Marginal.mix_lintegral",
+      "UV.Marginal.push_score",
+      "UV.Marginal.radial_integral",
+      "UV.Marginal.positive_upper",
+      "UV.Marginal.positive_lower",
+      "UV.Marginal.no_mark_lower",
+      "UV.Marginal.no_mark_center",
+      "UV.Marginal.no_mark_tail",
+      "UV.Marginal.profile_full_integral",
+      "UV.Marginal.scale_compare",
+      "UV.Marginal.many_marks",
+      "UV.Marginal.value_eq",
+      "UV.Marginal.value_measurable",
+      "UV.Marginal.fixed_depth",
+      "UV.Marginal.depth_criterion"
+    ]
   }
 }

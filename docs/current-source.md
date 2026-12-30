@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-718 of 758 labels have an individual mapping, including 552 verified, 37 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+719 of 758 labels have an individual mapping, including 553 verified, 37 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -268,7 +268,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:physical-uv-retained-delta](../paper/current/UV.tex#L3546) | verified |
 | [eq:physical-uv-retained-faces](../paper/current/UV.tex#L3564) | verified |
 | [eq:physical-uv-moving-seam](../paper/current/UV.tex#L3659) | verified |
-| [eq:uvpeN-many-mark-budget](../paper/current/UV.tex#L3809) | No separate equation mapping |
+| [eq:uvpeN-many-mark-budget](../paper/current/UV.tex#L3809) | verified |
 | [eq:uvpeC-phase](../paper/current/UV.tex#L3926) | verified |
 | [eq:uvpeC-sector-action](../paper/current/UV.tex#L3946) | verified |
 | [eq:uvpeC-determinant](../paper/current/UV.tex#L3989) | verified |

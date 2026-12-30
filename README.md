@@ -55,6 +55,20 @@ Write $Z$ for the ratio of the integrals with and without the determinant. For $
 
 These conclusions apply to the specified finite-volume model. They explain why both the choice of boundary law and the integration over a shared length need to enter a proposed physical action.
 
+### What happens when loops share one normal variable?
+
+Take $L\ge 1$ four-dimensional loop momenta with factors $(1+|k_j|^2)^{-2}$ and a single score $s=\sum_j c_j(k_j)_1$ with every $c_j\ne0$. Multiply by $|s|^m e^{-\tau s^2}$ for real $m\ge0$. Lean proves the [two-sided estimates](UV/MarginalMarkedLaw.lean) for the resulting positive integral. For $0<\tau\le1$, put $\ell_\tau=1+\log(1/\tau)$. The cost is comparable to $\ell_\tau^L$ when $m=0$ and to $\tau^{-m/2}\ell_\tau^{L-1}$ when $m>0$. The integral is finite at every fixed $\tau>0$. An average over depths has to pass [the corresponding moment test](UV/MarginalDepth.lean).
+
+The shared variable also matters in the [two magnetic blocks](UV/MagneticSharedBlocks.lean). After averaging both determinants together and subtracting the separate logarithms, the second derivative in the common probe tends to $-8/153$ along $l=-k$ as $|k|\to\infty$. The [uniform limit](UV/MagneticCompact.lean) controls a whole strip. Its [absolute integral diverges](UV/MagneticStrip.lean) with unit remaining momentum weight. A graph with extra factors on that strip needs its own estimate.
+
+One can also ask how far a returning path must travel to affect a short-time coefficient. For a two-leg return in $n>0$ normal dimensions, the [midpoint law](UV/RootGaussianEvent.lean) gives
+
+$$
+\Pr(|Y|\ge h)=\frac{\Gamma(n/2,h^2/t)}{\Gamma(n/2)}.
+$$
+
+Test the event $h^2=t\beta\log(T/t)$ with $\beta>0$. For the absolute cost with density $t^{-1-n/2}\Pr(|Y|\ge h)$ on $(0,T/e]$, [the sharp threshold](UV/RootMovingTest.lean) is $\beta>n/2$. At $\beta=n/2$, add $t\gamma\log\log(T/t)$ to the squared threshold. The cost is finite exactly when $\gamma>n/2$. This calculation quantifies the effect of selecting excursions. The ordinary trace still integrates the full midpoint law.
+
 ## Editions and reproducibility
 
 | Text being checked | Named results | Record |

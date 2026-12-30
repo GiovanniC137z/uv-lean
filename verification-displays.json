@@ -508,12 +508,18 @@
       ]
     },
     "unnumbered-084": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The unit-determinant shear and the dual pairing give the signed normal shift ξ_i+v_i k₃. The product Lebesgue integral in arbitrary finite dimension with normalization (2π)⁻ⁿ yields the exact (4πs)^(−n/2) Gaussian and the phase exp(−i k₃ v·z). Its absolute integrability and cancellation on any closed polygon are proved.",
       "lean": [
+        "UV.RootVisits.coframe_det",
+        "UV.RootVisits.dual_shift",
         "UV.RootVisits.shifted_heat_kernel",
-        "UV.networkDiagonalWave_integral"
-      ],
-      "scope": "The one-dimensional shifted kernel gives the exact phase and normalization, and the unshifted Gaussian transform is known in arbitrary finite dimension. Combining the shifts on all n axes with the specified mixed coframe remains open."
+        "UV.RootVisits.split_wave",
+        "UV.RootVisits.phase_prod",
+        "UV.RootVisits.mixed_heat_kernel",
+        "UV.RootVisits.mixed_integrable",
+        "UV.RootVisits.phase_closes"
+      ]
     },
     "unnumbered-085": {
       "status": "verified",
@@ -524,12 +530,22 @@
       ]
     },
     "unnumbered-086": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "In any positive normal dimension n, the normalized product of the two half-links has mass one. The closed radial event has the exact incomplete-Gamma tail. Its translated remainder tends to 1. Uniform comparison on (0,T/e] gives the displayed power/log integrand for γ=0 and the shifted log power n/2−1−γ for γ≥0. Integrability of the actual weighted excursion requires exactly β>n/2 at γ=0. At β=n/2 it requires exactly γ>n/2 for arbitrary real γ, including negative shifts by event inclusion.",
       "lean": [
-        "UV.VerifyVisitCodimension.two_normal_half_links",
-        "UV.VerifyVisitCodimension.normal_gaussian_midpoint_eq"
-      ],
-      "scope": "The two half-links give the radial Gaussian midpoint integrand at fixed time. The moving tail restriction and the uniform large-argument Gamma asymptotic needed for the displayed logarithmic power are not derived."
+        "UV.RootVisits.normalized_links",
+        "UV.RootVisits.full_probability",
+        "UV.RootVisits.radial_probability",
+        "UV.RootVisits.midpoint_tail",
+        "UV.RootVisits.gamma_uniform",
+        "UV.RootVisits.gamma_limit",
+        "UV.RootVisits.log_power_test",
+        "UV.RootVisits.cost_exact",
+        "UV.RootVisits.moving_cost",
+        "UV.RootVisits.moving_test",
+        "UV.RootVisits.first_test",
+        "UV.RootVisits.critical_test"
+      ]
     },
     "unnumbered-087": {
       "status": "verified",
@@ -539,13 +555,18 @@
       "scope": "The product for arbitrary positive fractions and closed increments has trivial phase. Its amplitude has the exact reciprocal square-root product of fractions and the stated displacement cost."
     },
     "unnumbered-088": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Uniform for every D>0 at fixed T>0. At positive order the incomplete Gamma representation gives C D^(−2ν). At zero order, splitting at D² bounds the integral by (4+|log T|)(1+|log D|). Negative order permits the integrable undamped power. All three estimates include actual integrability on (0,T].",
       "lean": [
         "UV.RootVisits.inverse_time_moment",
         "UV.upperIncompleteGamma_exponential_bound",
-        "UV.exponentialIntegral_error_bound"
-      ],
-      "scope": "For positive ν the exact incomplete Gamma representation and its exponential upper bound yield the indicated inverse power. A logarithmic remainder estimate is available for the exponential integral. The full three-case bound including the nonpositive exponents is not assembled."
+        "UV.RootVisits.rate_zero",
+        "UV.RootVisits.small_zero",
+        "UV.RootVisits.log_budget",
+        "UV.RootVisits.power_budget",
+        "UV.RootVisits.constant_budget",
+        "UV.RootVisits.three_budgets"
+      ]
     },
     "unnumbered-089": {
       "status": "definition_or_hypothesis",
@@ -561,13 +582,20 @@
       ]
     },
     "unnumbered-091": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Arbitrary finite normalized nonnegative time fractions, including zeros, give a convex center within P. Half the exponent preserves the gap. Sampling a translated packet at min(1,√t) on the full reciprocal four-lattice yields the exact bound with the factors (1+t⁻²)(1+t^(−u/2)) for every natural u. The constant depends only on the lattice, the fixed holonomy and u. The shift and gap bounds are the stated hypotheses.",
       "lean": [
         "UV.MarkedRoot.holonomy_gap",
-        "UV.MarkedRoot.charged_word_bound",
-        "UV.MarkedRoot.charged_word_integral"
-      ],
-      "scope": "The charged word retains the exponential gap factor, with a summable momentum packet after incorporating the displacement damping. This proof uses a different polynomial majorant. The particular t-exponents of the displayed translated Gaussian lattice moment are still open."
+        "UV.MarkedRoot.center_le",
+        "UV.MarkedRoot.center_sq",
+        "UV.MarkedRoot.word_gap",
+        "UV.MarkedRoot.packet_polynomial",
+        "UV.MarkedRoot.one_center",
+        "UV.normal_lattice_scaled_packet_shifts",
+        "UV.MarkedRoot.lattice_statistics",
+        "UV.MarkedRoot.sizes",
+        "UV.MarkedRoot.charged_gaussian_sum"
+      ]
     },
     "unnumbered-092": {
       "status": "verified",
@@ -8551,6 +8579,65 @@
         "UV.Length.half_slope",
         "UV.Length.massless_cusp",
         "UV.Length.critical_inverse_moments"
+      ]
+    },
+    "unnumbered-079": {
+      "status": "verified",
+      "scope": "The off-diagonal product determines the actual two-by-two determinant. Conditioning on each unit-uniform duration with the specified magnetic-area characteristic and using independence between the two returns gives χ=F². Integrating both determinants against the same total area gives the χ(k+l+2a) term and the one-block expression, with positive lower bounds on both Z's.",
+      "lean": [
+        "UV.MagneticReturn.card_closed",
+        "UV.MagneticReturn.factor_origin",
+        "UV.MagneticReturn.ratio",
+        "UV.MagneticReturn.phase_int",
+        "UV.MagneticReturn.one_history",
+        "UV.MagneticReturn.two_histories",
+        "UV.MagneticReturn.block_value",
+        "UV.MagneticReturn.same_area",
+        "UV.MagneticReturn.block_average",
+        "UV.MagneticReturn.joint_average",
+        "UV.MagneticReturn.Z_lower"
+      ]
+    },
+    "unnumbered-080": {
+      "status": "verified",
+      "scope": "The normalized return ratio is regularized at zero by an exact integral of cosh. Its first two derivatives, the two full duration integrals, and the logarithmic Hessians give compact-uniform convergence in y as |k|→∞. At y=0 the limit is −8/153. A fixed-width strip gives continuum divergence with unit remaining weight, and the opposite lattice line already fails summability.",
+      "lean": [
+        "UV.MagneticReturn.avg_deriv",
+        "UV.MagneticReturn.card_jet",
+        "UV.MagneticReturn.card_growth",
+        "UV.MagneticReturn.factor_jet",
+        "UV.MagneticReturn.factor_bounds",
+        "UV.MagneticReturn.F_jet",
+        "UV.MagneticReturn.F_decay",
+        "UV.MagneticReturn.χ_jet",
+        "UV.MagneticReturn.χ_zero",
+        "UV.MagneticReturn.χ_bound",
+        "UV.MagneticReturn.χ_decay",
+        "UV.MagneticReturn.connected_response",
+        "UV.MagneticReturn.ridge_hessian",
+        "UV.MagneticReturn.limit_opposite",
+        "UV.MagneticReturn.opposite_uniform",
+        "UV.MagneticReturn.ridge_value_zero",
+        "UV.MagneticReturn.opposite_strip",
+        "UV.MagneticReturn.strip_diverges",
+        "UV.MagneticReturn.opposite_line_diverges"
+      ]
+    },
+    "unnumbered-078": {
+      "status": "verified",
+      "scope": "For n=L−1≥0 the recursive (n+1)-fold convolution of f(x)=1/(1+|x|) exists absolutely at every step and is bounded above and below by positive constants times log(2+|s|)^n/(1+|s|) on the entire line. A common majorant has an exactly integrated center and tail.",
+      "lean": [
+        "UV.Marginal.K_mass",
+        "UV.Marginal.K_shift_mass",
+        "UV.Marginal.K_integrable",
+        "UV.Marginal.scale_bound",
+        "UV.Marginal.step_upper",
+        "UV.Marginal.step_lower",
+        "UV.Marginal.integral_step_upper",
+        "UV.Marginal.integral_step_lower",
+        "UV.Marginal.convolution",
+        "UV.Marginal.fold_bounds",
+        "UV.Marginal.fold_absolute"
       ]
     }
   }
