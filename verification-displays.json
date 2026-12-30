@@ -9217,6 +9217,60 @@
         "UV.MovingCollar.example_switch",
         "UV.MovingCollar.fixed_slope_example"
       ]
+    },
+    "unnumbered-268": {
+      "status": "verified",
+      "scope": "The actual shifted contact-minus-bubble trace has the stated simple-pole residue with the overall bubble minus sign, summing all distinct levels and their full projected charge blocks. For every nonzero charge and real nonzero external frequency some residue survives by its signed imaginary part. Analytic continuation on the complement of both finite pole sets gives a strictly positive absolute integral on every unit band above the absolute external frequency on either locked character.",
+      "lean": [
+        "UV.TemporalResidues.residue",
+        "UV.TemporalResidues.imaginary_sum",
+        "UV.TemporalResidues.locked_residue",
+        "UV.TemporalResidues.analytic",
+        "UV.TemporalResidues.active",
+        "UV.TemporalResidues.character_shift",
+        "UV.TemporalResidues.absolute_band"
+      ]
+    },
+    "unnumbered-269": {
+      "status": "verified",
+      "scope": "On any finite configuration of signed particle and hole slots the diagonal of the charge square counts the occupied slots, including coincident positions. Summation of the absolutely convergent nonzero torus modes gives the normally ordered quartic and the stated one-body term with the original half factor. The continuum coefficient evaluates to q²/(8π²a).",
+      "lean": [
+        "UV.MovingGauss.charge_pairs",
+        "UV.MovingGauss.numbered",
+        "UV.MovingGauss.normal_ordering",
+        "UV.MovingGauss.continuum_self"
+      ]
+    },
+    "unnumbered-292": {
+      "status": "verified",
+      "scope": "At each depth a contraction into the second real Hilbert space pulls the source back by its actual adjoint. The Gaussian cylinder integral with nonnegative measurable interaction is strictly positive, integrable and bounded by the displayed exponential, with the norm of the given bounded covariance. The separate joint-law estimate uses its own measurability hypotheses.",
+      "lean": [
+        "UV.JointGaussian.exponential",
+        "UV.JointGaussian.fixed_bound",
+        "UV.JointGaussian.joint_bound",
+        "UV.JointGaussian.normalizer"
+      ]
+    },
+    "unnumbered-314": {
+      "status": "verified",
+      "scope": "On normalized surface measure on the unit three-sphere the first absolute coordinate has strictly positive mean c₄. Rotation invariance and the common scalar projection give the exact averaged identity with signed weights. Taking the norm of the mean vector of absolute projections proves the sharp Frobenius estimate. Rank-(L−1) subfamilies give exactly the finite nonempty ray set for full column rank and L positive. An induction reducing the number of active rows proves the scalar inequality, and a collinear tuple attains the minimum whenever the latter is nonnegative. Thus the true four-vector minimum is positive exactly when the ray test is positive. The two-loop example has exact margin 1/4.",
+      "lean": [
+        "UV.RayMargin.rotation",
+        "UV.RayMargin.c4_pos",
+        "UV.RayMargin.cosine_norm",
+        "UV.RayMargin.projected",
+        "UV.RayMargin.mean_lift",
+        "UV.RayMargin.lift",
+        "UV.RayMargin.rank_iff",
+        "UV.RayMargin.directions_finite",
+        "UV.RayMargin.split_exists",
+        "UV.RayMargin.test",
+        "UV.RayMargin.along_score",
+        "UV.RayMargin.exact_test",
+        "UV.RayMargin.margin",
+        "UV.RayMargin.example_margin",
+        "UV.RayMargin.on_lines"
+      ]
     }
   }
 }

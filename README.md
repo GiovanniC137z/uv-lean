@@ -19,6 +19,12 @@ Lean 4 proofs for Giovanni Joseph Chiappone’s research on ultraviolet converge
 
 The 199 include obstruction theorems. This count establishes neither convergence of the infinite series nor the physical assumptions, empirical accuracy, or UV finiteness of every proposed interaction. [Labeled equations](docs/equations-expanded.md) and [unnumbered displays](docs/displays-expanded.md) are tracked separately and overlap the named results.
 
+### How can one decide whether signed damping is sufficient?
+
+At full column rank, take both unit directions along the common null lines of rank-$(L-1)$ subfamilies of routing rows. Minimize $\sum_i h_i |C_i x|$ on this [finite set](UV/RayRank.lean). The [four-vector minimum](UV/RayMinimum.lean) is positive exactly when this test is positive, and agrees with the test for a nonnegative minimum. The proof [averages projections on the unit three-sphere](UV/RayLift.lean). In the [two-loop example](UV/RayExample.lean) the rows $(1,0),(0,1),(1,1)$ with weights $1,1,-3/4$ give a true margin of $1/4$ although the selected-basis lower bound is negative.
+
+The [nonzero-frequency calculation](UV/TemporalShiftIntegral.lean) gives a complementary obstruction. In the bounded-band model, any nonzero charge leaves a shifted pole and a positive absolute frequency integral on both characters. For the instantaneous Gauss vertex the [charge square](UV/GaussNormalOrdering.lean) instead fixes the ordered pairs and the one-body contraction, with [continuum coefficient](UV/GaussContinuum.lean) $q^2/(8\pi^2 a)$ at width $a>0$. The [Gaussian source estimate](UV/JointSourceBound.lean) controls a separate fixed-depth functional with a bounded covariance, a contraction and a nonnegative interaction.
+
 ### When is a finite result stable under a change of geometry?
 
 For the free heat-link spin product on a fixed four-torus, take mass $m>0$, volume $V$, lapse $\sigma^2=\kappa r$ with $\kappa>0$, $D=V/(192\pi^2\kappa^2)$ and $L=\log(1/(2m^2\kappa r))$. The [two-term estimate](UV/LogTwoTerm.lean) gives
