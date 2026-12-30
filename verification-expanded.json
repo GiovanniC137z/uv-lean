@@ -7420,9 +7420,17 @@
       "UV.HeatLinkMarks.ElectricOrders.Pattern.original_contact",
       "UV.HeatLinkMarks.ElectricOrders.Pattern.original_photons",
       "UV.HeatLinkMarks.ElectricOrders.Pattern.full_sum",
-      "UV.FreeSlopeTip.minimizing_graphs"
+      "UV.FreeSlopeTip.minimizing_graphs",
+      "UV.FreeSlope.normalization",
+      "UV.FreeSlope.w_quadrature",
+      "UV.FreeSlope.free_action",
+      "UV.FreeSlope.least_exists",
+      "UV.FreeSlope.selected",
+      "UV.FreeSlope.sixth_order",
+      "UV.FreeSlope.density_sharp",
+      "UV.FreeSlope.bare_graphs"
     ],
-    "scope": "For the positive finite-curvature profile selected by the free-outer-slope quadrature, the normalized lowest vector of the actual charged radial Friedrichs operator has a positive density in the interior. Its tip suppression absorbs the determinant and every fixed inverse power of proper radius. On a fixed full-rank flat four-torus, for any nonzero integer angular charge, positive mass and κ, with σ²=κr and the Maxwell zero mode fixed, the determinant-weighted free partition is finite and strictly positive. Division by this same partition gives a probability. Every fixed electromagnetic graph with fixed Fourier probes and unit polarizations has a finite integrated absolute sum over all its original charged and photon momenta. The radial draw is shared across that graph."
+    "scope": "In the stated positive finite-action class, the free-outer-slope minimum is attained and unique on the closed interval. Lean derives the normalizing quadrature, both relative sixth-order errors and the sharp density ratio at the tip. For this minimizing profile, the normalized lowest vector of the actual charged radial Friedrichs operator has a positive density in the interior. Its tip suppression absorbs the determinant and every fixed inverse power of proper radius. On a fixed full-rank flat four-torus, for any nonzero integer angular charge, positive mass and κ, with σ²=κr and the Maxwell zero mode fixed, the determinant-weighted free partition is finite and strictly positive. Division by this same partition gives a probability. Every fixed electromagnetic graph with fixed Fourier probes and unit polarizations has a finite integrated absolute sum over all its original charged and photon momenta. The radial draw is shared across that graph."
   },
   "prop:seam-uv-resummed": {
     "status": "verified",

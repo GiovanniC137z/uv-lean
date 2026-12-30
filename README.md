@@ -95,6 +95,20 @@ $$
 
 The constant is independent of time and angular Fourier number. At fixed $j$, the exponent $p/8$ is sharp by a localized test vector. The [heat diagonal](UV/ChargedDiagonalSharp.lean) has the uniform prefactor $8/\sqrt t$ multiplying $\exp(-tj^2/(512r^8))+\exp(-|j|/(16r^3))$. These estimates quantify what a shrinking charged interval can pay for. A physical application still has to identify the angular shifts, the joining operators and the joint law of the durations.
 
+### Which part of the suppression follows from minimization?
+
+Free the outer slope while keeping the length, circumference and finite-action class fixed. Lean [constructs the unique normalization](UV/FreeNormalization.lean) $C>0$ from $\int_0^\infty (z^3/3+C)^{-1/2}\,dz=1$. The [exact action identity](UV/FreeAction.lean) is
+
+$$
+\mathcal E[f]=2\sqrt C+\int_0^1 \frac{|f''-wf|^2}{f}\,dr.
+$$
+
+Here $r=\int_{w(r)}^\infty (z^3/3+C)^{-1/2}\,dz$. The tip contribution vanishes even for a locally absolutely continuous slope. The [unique minimizer](UV/FreeUnique.lean) is $f_*=3\sqrt C\,g\int_0^r g^{-2}\,ds$, with $g=-w'$. It has [sixth-order relative error](UV/FreeExpansion.lean) about $c_0r^4$ at the tip, $c_0=\sqrt C/56$. The quartic power survives freeing the outer slope. The full profile changes.
+
+For $q=|j|>0$ the [ground-state density](UV/FreeGround.lean) divided by $r^4\exp[-2q/(3c_0r^3)]$ tends to a finite strictly positive constant. This gives upper and lower bounds with the same exponential rate. The [bare graph theorem](UV/FreeSelected.lean) now starts with the variational minimum itself. With the stated charged ground preparation, harmonic photon readout, charged lapse $\kappa r$, fixed full-rank flat four-torus, positive mass and fixed Maxwell zero mode, the same positive finite free normalization works at every finite electric order. Every fixed graph retains its full momentum sum and one shared radial draw.
+
+Even without minimization, for each admitted profile of action $A$ and $0<\delta<1$, the [ground-law estimate](UV/MarginCost.lean) gives $\int e^{\delta q/(Ar^2)}\,d\mu_f\le 2e^{C_{q,\delta} A^{1/3}}$. This estimate precedes the charged determinant. That determinant must still be included when deciding whether a chosen lapse can be averaged.
+
 ### What summing the angular sectors costs
 
 For a loop of $n\ge 1$ intervals with durations $u_i>0$, put $U=\sum_i u_i$. At junction $i$ insert the scalar radial power $r_i^{-p_i}$ with $p_i\ge0$, and write $P=\sum_i p_i$. The cumulative angular shifts $s_i$ are fixed integers. Let $W_*$ sum the cyclic heat integrals over the starting Fourier numbers $j$ for which every $j+s_i$ is nonzero. The [two-sided estimate](UV/AngularEquivalence.lean) gives
@@ -163,6 +177,11 @@ The [fluctuating-depth photon](docs/expanded-scope.md#unit-speed-photon-with-flu
 The [charged-transfer proof](docs/expanded-scope.md#the-isolated-neutral-ground-state) gives an isolated neutral ground state for sufficiently small hopping. Nonzero hopping in that range gives strict binding and a nonzero particle–hole component. The inverse-moment result for nonzero angular index applies to every eigenvector at all real couplings.
 
 The [dressed optical theorem](docs/expanded-scope.md#dressed-optical-graphs-in-every-angular-sector) now covers the semibounded self-adjoint Hamiltonian, strict slab normalization and absolute graph bounds at each finite electric order. The result includes the neutral sector and arbitrary finite real hopping.
+
+### Two tests on a photon covariance
+
+* The [local curvature contact](UV/BareWick.lean) extracts the coefficient with two internal fields and $2N-2$ external fields for every $N\ge2$. The actual real probe may vary and vanish. The [pointwise estimate](UV/BareBudget.lean) bounds this coefficient by fixed multiples of $\|f\|^{2N-2}$ times the variance. An external contact can therefore detect a failure that division by a vacuum partition cannot remove.
+* If a positive unsubtracted Stieltjes measure gives a transverse coefficient $G(z)=1/z+O(e^{-2a\sqrt z}/z)$ with $a>0$, the [first-moment argument](UV/FirstMomentDecay.lean) forces the measure to equal the unit atom at zero. This tests whether a nonfree coefficient can simultaneously have that asymptotic and that representation. The existence of such a continuum limit is a separate question.
 
 ### What changes at an integer holonomy?
 

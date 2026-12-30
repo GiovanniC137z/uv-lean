@@ -1213,23 +1213,58 @@
       "lean": []
     },
     "unnumbered-154": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "On the manuscript's whole finite-action profile class, including locally absolutely continuous slope, the boundary charge is zero at the tip. Integration on closed positive subintervals and bounded nonnegative exhaustion prove that the full remainder is integrable and that the action equals it plus twice the positive square root of C. The improper first quadrature has a unique normalized solution. The inverse and its derivative, including the outer value, are derived.",
       "lean": [
-        "UV.WeightedRadialCurvatureSource.source_tip_quotients",
-        "UV.FreeSlopeTip.speed_in_quadrature",
-        "UV.FreeSlopeTip.quadrature_change"
-      ],
-      "scope": "The endpoint quotients from the assumed finite action and the free-slope quadrature are checked. The square completion for general admissible f with the exact endpoint constant is still open."
+        "UV.FreeSlope.free_action",
+        "UV.FreeSlope.free_bound",
+        "UV.FreeSlope.normalization",
+        "UV.FreeSlope.normal_of_fixed",
+        "UV.FreeSlope.fixed_of_normal",
+        "UV.FreeSlope.w_quadrature",
+        "UV.FreeSlope.fixed_unique",
+        "UV.FreeSlope.normalized",
+        "UV.FreeSlope.length_scale",
+        "UV.FreeSlope.length_limit",
+        "UV.FreeSlope.radius_depth",
+        "UV.FreeSlope.radius_range",
+        "UV.FreeSlope.dw",
+        "UV.FreeSlope.dg",
+        "UV.FreeSlope.endpoints",
+        "UV.FreeSlope.w_tip",
+        "UV.FreeSlope.g_tip",
+        "UV.FreeSlope.charge_zero",
+        "UV.FreeSlope.calibrated",
+        "UV.FreeSlope.local_square",
+        "UV.FreeSlope.excess_limit",
+        "UV.FreeSlope.excess_int",
+        "UV.WeightedRadialCurvatureSource.source_tip_quotients"
+      ]
     },
     "unnumbered-155": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "With the uniquely normalized quadrature the primitive is the integral of the reciprocal squared speed, the coefficient is 3√C and the outer value is one. The profile has the claimed two derivatives in proper radius, has finite action, and attains 2√C. An absolutely continuous Wronskian yields uniqueness of both profile and slope on the closed interval. The graph theorem now accepts the minimizing property directly.",
       "lean": [
-        "UV.FreeSlopeTip.speed_in_quadrature",
-        "UV.FreeSlopeTip.quadrature_change",
-        "UV.FreeSlopeTip.outer_normalization",
-        "UV.FreeSlopeTip.proper_radius_quartic_tip"
-      ],
-      "scope": "The two quadratures and outer normalization give the explicit proposed profile in the regular tip parameter. A proof of the differential equation f″ = wf and the minimizer assertion is separate."
+        "UV.FreeSlope.best_display",
+        "UV.FreeSlope.primitive",
+        "UV.FreeSlope.best_outer",
+        "UV.FreeSlope.best_pos",
+        "UV.FreeSlope.dBest",
+        "UV.FreeSlope.dTangent",
+        "UV.FreeSlope.dQ",
+        "UV.FreeSlope.best_param",
+        "UV.FreeSlope.best_tip",
+        "UV.FreeSlope.tangent_tip",
+        "UV.FreeSlope.cost_int",
+        "UV.FreeSlope.best_admissible",
+        "UV.FreeSlope.attains",
+        "UV.FreeSlope.solves",
+        "UV.FreeSlope.wronskian",
+        "UV.FreeSlope.best_unique",
+        "UV.FreeSlope.least_exists",
+        "UV.FreeSlope.selected",
+        "UV.FreeSlope.bare_graphs"
+      ]
     },
     "unnumbered-156": {
       "status": "definition_or_hypothesis",
@@ -1284,12 +1319,24 @@
       "scope": "The free logarithm has the stated leading term at physical cell covolume. The positive subleading logarithmic correction needed to decide equality is still open."
     },
     "unnumbered-164": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every admitted finite-action geometry and normalized weighted ground state at q>0, smooth multipliers with exponent δB/(2(r²+ε)) have a uniform weighted integral estimate. The proof uses the actual kinetic form, then Fatou, and derives 0<r_*<1. It gives both exponential inequalities with the stated turning radius, for every 0<δ<1, with explicit profile-independent constant (2δ³q(48π²+4q²)/(1−δ²))^(1/3).",
       "lean": [
+        "UV.RadialMargin.exponential",
+        "UV.RadialMargin.lower_energy",
+        "UV.RadialMargin.energy_cost",
+        "UV.RadialMargin.action_ge",
+        "UV.RadialMargin.cost",
+        "UV.RadialMargin.root",
+        "UV.RadialMargin.margin",
+        "UV.RadialMargin.smoothed",
+        "UV.RadialMargin.point",
+        "UV.RadialMargin.dW",
+        "UV.RadialMargin.Wsquared",
+        "UV.RadialMargin.derivative_cost",
         "UV.WeightedRadialSource.weighted_ground_multiplier_identity",
         "UV.WeightedRadialSource.source_ground_energy_uniform"
-      ],
-      "scope": "The multiplier identity is proved for differentiable multipliers with continuous derivative and the ground energy has a profile-uniform estimate. The truncated exponential test, its limiting argument and the A^(1/3) bound remain open."
+      ]
     },
     "unnumbered-165": {
       "status": "verified",
@@ -1301,13 +1348,21 @@
       "scope": "The uniform determinant envelope holds at arbitrary positive width at most one. Substitution of σ² = κ r^α scales the diagonal σ⁻⁶ by κ⁻³ and replaces c by c/κ in the exponentially small remainder."
     },
     "unnumbered-167": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every integer N ≥ 2 the literal coefficient of t^(2N−2) in the polynomial for ‖tf+G‖^(2N) has the two displayed terms after expectation. The proof works in real inner product spaces with any measurable random vector of finite second moment and any probe, including zeros. The bound by N(2N−1) times the variance and the stated probe power gives integrability for a bounded probe and uniformly bounded on-site variance in finite volume.",
       "lean": [
-        "UV.contact_polynomial_two_internal",
-        "UV.contact_probe_wick",
+        "UV.BareContact.evaluation",
+        "UV.BareContact.reflected",
+        "UV.BareContact.internal",
+        "UV.BareContact.displayed",
+        "UV.BareContact.external",
+        "UV.BareContact.two_legs",
+        "UV.BareContact.integrated",
+        "UV.BareContact.directional",
+        "UV.BareContact.budget",
+        "UV.BareContact.integrable_contact",
         "UV.contact_physical_probe_coefficient"
-      ],
-      "scope": "The two-internal-leg coefficient and its Wick expectation are exact for the unit-normalized probe polynomial. The physical probe theorem treats a rotating unit polarization. Restoring all powers of a general nonunit Fourier probe, including its zeros, remains separate."
+      ]
     },
     "unnumbered-168": {
       "status": "verified",
@@ -1426,12 +1481,19 @@
       "scope": "For a smooth real periodic connection and direction, Lean proves the exact change of the pointwise inverse remainder at each winding by the phase exp(i e λ w·b(x)) upon freezing the subtracted constant at the base. The proof uses the full cover inverse in the nonconstant background. At zero winding the continuous remainders agree, and the identity term is unchanged."
     },
     "unnumbered-184": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For any positive measure on the nonnegative half-line giving the unsubtracted covariance, exponential agreement with the free coefficient first forces unit mass. The scaled measure with weight s gives the next limit even for an initially infinite first moment. The exact positive-z integral equals the printed residual. The decay makes its limit zero, so the measure is precisely the unit atom at zero and the coefficient is free at all positive momenta.",
       "lean": [
-        "UV.positive_spectral_mass_limit_finite",
-        "UV.positive_spectral_mass_limit_infinite"
-      ],
-      "scope": "The positive Stieltjes mass limit is established for both finite and infinite mass, which fixes the unit coefficient in the preceding line. The next weighted-moment identity and its vanishing for the stated covariance require a further step."
+        "UV.SpectralMoment.first_moment",
+        "UV.SpectralMoment.forces_free",
+        "UV.SpectralMoment.unit_mass",
+        "UV.SpectralMoment.unit",
+        "UV.SpectralMoment.sharp",
+        "UV.SpectralMoment.moment_limit",
+        "UV.SpectralMoment.ratio",
+        "UV.scaledPositiveSpectralCovariance_limit",
+        "UV.scaledPositiveSpectralCovariance_real"
+      ]
     },
     "unnumbered-185": {
       "status": "definition_or_hypothesis",
@@ -1494,11 +1556,16 @@
       ]
     },
     "unnumbered-195": {
-      "status": "partial",
-      "scope": "Exact limiting quartic coefficient in proper radius. The printed sixth-order remainders require a stronger expansion.",
+      "status": "verified",
+      "scope": "Both relative remainders are O(r⁶) at the positive tip in proper radius. Pinching the depth integral by its endpoint integrands gives the bound 72 C r⁶ on the absolute error of the scaled speed r³g. Its reciprocal square has error O(r¹²), hence the primitive has error O(r¹³). The leading coefficient is exactly √C/56.",
       "lean": [
-        "UV.FreeSlopeTip.quartic_profile_tip",
-        "UV.FreeSlopeTip.proper_radius_quartic_tip"
+        "UV.FreeSlope.sixth_order",
+        "UV.FreeSlope.best_order",
+        "UV.FreeSlope.q_order",
+        "UV.FreeSlope.inverse_order",
+        "UV.FreeSlope.g_order",
+        "UV.FreeSlope.pinch",
+        "UV.FreeSlope.depth_bounds"
       ]
     },
     "unnumbered-196": {
@@ -1507,11 +1574,17 @@
       "lean": []
     },
     "unnumbered-197": {
-      "status": "partial",
-      "scope": "The ground-density bounds used for inverse moments are established. A sharp two-sided coefficient needs the indicated integrated tip remainder.",
+      "status": "verified",
+      "scope": "For the actual selected radial operator and each nonzero integer angular charge there is a normalized lowest eigenstate whose density divided by the displayed function tends to a strictly positive finite constant. The sixth-order remainder gives a reciprocal error O(r²), so integration of the clock leaves a finite offset. Combining this with the optical ground ratio proves both bounds with the printed exponent.",
       "lean": [
-        "UV.FreeSlopeTip.optical_mode_limit",
-        "UV.FreeSlopeTip.ground_density"
+        "UV.FreeSlope.density_sharp",
+        "UV.FreeSlope.sharp_ratio",
+        "UV.FreeSlope.comparison",
+        "UV.FreeSlope.clock_offset",
+        "UV.FreeSlope.leading_integral",
+        "UV.FreeSlope.shift_zero",
+        "UV.FreeSlope.shift_bound",
+        "UV.FreeSlopeTip.conformal_ground_density"
       ]
     },
     "unnumbered-198": {
