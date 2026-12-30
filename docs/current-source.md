@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-722 of 758 labels have an individual mapping, including 561 verified, 32 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+724 of 758 labels have an individual mapping, including 563 verified, 32 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -342,8 +342,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:final-uv-gauss-window](../paper/current/UV.tex#L10860) | verified |
 | [eq:ct-uv-complete-density](../paper/current/UV.tex#L10890) | verified |
 | [eq:ct-uv-simple-residues](../paper/current/UV.tex#L10949) | verified |
-| [eq:geom-uv-open-vector](../paper/current/UV.tex#L11123) | No separate equation mapping |
-| [eq:geom-uv-open-vector-rate](../paper/current/UV.tex#L11138) | No separate equation mapping |
+| [eq:geom-uv-open-vector](../paper/current/UV.tex#L11123) | verified |
+| [eq:geom-uv-open-vector-rate](../paper/current/UV.tex#L11138) | verified |
 | [eq:uvfinal-offset-labels](../paper/current/UV.tex#L11316) | definition_or_hypothesis |
 | [eq:locking](../paper/current/UV.tex#L11330) | verified · [Archive, revised display](equation-coverage.md#eq-locking) |
 | [eq:pullback-metric](../paper/current/UV.tex#L11348) | verified · [Archive, revised display](equation-coverage.md#eq-pullback-metric) |

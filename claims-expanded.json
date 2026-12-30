@@ -19451,6 +19451,40 @@
       ]
     },
     {
+      "label": "eq:geom-uv-open-vector",
+      "source_line": 10936,
+      "status": "verified",
+      "scope": "Inverts the actual four-by-four free heat-link symbol on each Fourier mode, then takes its Bochner integral against the normalized square of the charged half-density times the full spin determinant. For any real lapse power α>0, m>0, angular magnitude q>0 and d−1>2α, the radial equation yields that normalized law. Checks opposite-chirality extraction, strict positivity, arbitrary positive inverse moments and explicit uniform vector bounds. The scalar component tends to 1/m under the same law.",
+      "lean": [
+        "UV.HeatLinkDeterminant.full_spin_product",
+        "UV.OpenRadial.ground_tip",
+        "UV.OpenRadial.splitting",
+        "UV.OpenRadial.Tip.open_vector",
+        "UV.OpenRadial.Tip.opposite_chirality",
+        "UV.OpenRadial.Tip.vector_pos",
+        "UV.OpenRadial.Tip.moments",
+        "UV.OpenRadial.Tip.envelope",
+        "UV.OpenRadial.Tip.scalar_limit"
+      ]
+    },
+    {
+      "label": "eq:geom-uv-open-vector-rate",
+      "source_line": 10951,
+      "status": "verified",
+      "scope": "Derives r^p log n₀→−2q/p, including normalization and the actual lattice determinant. Establishes a global saddle inequality and a matching one-sided annulus lower estimate, keeping both denominator bounds. Proves the full constant in the logarithmic limit for all real z→∞ and hence along every escaping torus sequence. Also proves decay after every real polynomial multiplier.",
+      "lean": [
+        "UV.HeatLinkGround.angular_ground_density",
+        "UV.HeatLinkDeterminant.power_log_subcritical",
+        "UV.OpenRadial.ground_tip",
+        "UV.OpenRadial.stationary",
+        "UV.OpenRadial.saddle",
+        "UV.OpenRadial.Tip.upper",
+        "UV.OpenRadial.Tip.lower",
+        "UV.OpenRadial.open_vector_rate",
+        "UV.OpenRadial.Tip.rapid"
+      ]
+    },
+    {
       "label": "eq:uvfinal-offset-labels",
       "source_line": 11129,
       "status": "definition_or_hypothesis",
@@ -22112,7 +22146,7 @@
       "label": "eq:physical-cut-map",
       "source_line": 16697,
       "status": "verified",
-      "scope": "Checks the full Lorentzian covector routing, branch selector, normalized running unit on the regular ray, and invariance of the four-dimensional volume and shell mollifier at each positive height. The exact finite-height scalar pairing transports the entire test by the arrow. Its limit for compact continuous tests is the positive scalar completeness measure pushed forward by that arrow, including the massless regular sheet. A line keeps its plane, branch, depth, profile and mass until the prescribed cut. The operational replacement retains the whole real routing, mass and sector selector and removes the complete virtual coefficient. The positive routed shell measure is locally finite even at the massless tip. The four-dimensional mollifier tends to it on complex compact continuous tests. For a normalized locked embedding J, the Riesz-dual spin and adjoint resolution sums to the positive self-adjoint projector JJ† onto its range. Proves the integrated sum for measurable countable bases and L² endpoint data and the tested limit with both attachments transported. The physical interface, its mass and normalization are inputs. No equality of this rule to the virtual jump is asserted.",
+      "scope": "Checks the full Lorentzian covector routing, branch selector, normalized running unit on the regular ray, and invariance of the four-dimensional volume and shell mollifier at each positive height. The exact finite-height scalar pairing transports the entire test by the arrow. Its limit for compact continuous tests is the positive scalar completeness measure pushed forward by that arrow, including the massless regular sheet. A line keeps its plane, branch, depth, profile and mass until the prescribed cut. The operational replacement retains the whole real routing, mass and sector selector and removes the complete virtual coefficient. The positive routed shell measure is locally finite even at the massless tip. The four-dimensional mollifier tends to it on complex compact continuous tests. For a normalized locked embedding J, the Riesz-dual spin and adjoint resolution sums to the positive self-adjoint projector JJ† onto its range. Proves the integrated sum for measurable countable bases and L² endpoint data and the tested limit with both attachments transported. The physical interface, its mass and normalization are inputs. No equality of this rule to the virtual jump is asserted. In a single routed chart the native virtual unit is evaluated at the inverse arrow. Proves its two characters and the full tested pullback, keeping the same quadratic invariant and pole. Evaluating a fresh unit at the output instead changes the pre-cut tag for negative evolution.",
       "lean": [
         "UV.SectorPlane.Plane.routed_shell_invariants",
         "UV.SectorPlane.Plane.routed_shell_running_unit",
@@ -22143,7 +22177,11 @@
         "UV.SectorPlane.OrientedLine.replace_all",
         "UV.SectorPlane.OrientedLine.selected_limit",
         "UV.SectorPlane.OrientedLine.positive_resolution",
-        "UV.SectorPlane.OrientedLine.complete"
+        "UV.SectorPlane.OrientedLine.complete",
+        "UV.SectorPlane.Plane.running_pullback",
+        "UV.SectorPlane.Plane.pulled_line",
+        "UV.SectorPlane.Plane.native_tags",
+        "UV.SectorPlane.Plane.native_integral"
       ]
     },
     {

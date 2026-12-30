@@ -1987,19 +1987,34 @@
       "scope": "For the actual integrated charged determinant and open tests, including arbitrary mixed probe variations, proves the displayed factorial coefficients and the two remainder powers for either sign of charge. The estimate uses arbitrary polynomial savings on the shrinking charge interval, which suffice independently of the sharper exponential bound in display 221."
     },
     "unnumbered-223": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Checks the free spin product on every full reciprocal four-lattice. For an arbitrary fixed basis dilated by δ→0, identifies the lattice bijection and the physical four-volume, bounds the actual mode logarithm by an integrable exponential over |k|² and proves convergence of the integral of its cell samples. The limit keeps the 2/(2π)^4 factor. Both finite and continuum functions are strictly decreasing in positive radius.",
       "lean": [
         "UV.HeatLinkDeterminant.full_spin_product",
-        "UV.RelativeSoft.moving_riemann_packet"
-      ],
-      "scope": "The lattice modes and the Riemann convergence theorem for moving packet-dominated integrands are checked. Application to this absolute free logarithm for all fixed torus shapes remains open."
+        "UV.FixedShape.volume_relation",
+        "UV.FixedShape.normalized_sum",
+        "UV.FixedShape.singular_majorant",
+        "UV.FixedShape.expanding",
+        "UV.FixedShape.log_photon",
+        "UV.FixedShape.pressure_limit",
+        "UV.FixedShape.strictly_decreasing"
+      ]
     },
     "unnumbered-224": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Proves the eventual lower bound for each real number below F(η) on the full family of fixed shapes. The fixed normalized charged preparation with d−1>2α supplies positive interval mass and integrability in each box. F(η)≥η^(−2α) F(1)>0 for η≤1 gives divergence of log normalization per volume. Every exponentially rescaled upper tail tends to zero and each positive inverse moment diverges. No interchange of the radius and volume limits.",
       "lean": [
-        "UV.HeatLinkDeterminant.common_lower"
-      ],
-      "scope": "For a common probability law with positive interval mass and integrable finite-volume weights, the actual free log determinant is monotone and implies the liminf lower bound given the preceding fixed-depth limit. The proof uses eventual lower bounds and allows an infinite liminf. The fixed-shape Riemann limit remains open."
+        "UV.HeatLinkDeterminant.common_lower",
+        "UV.FixedShape.normalization_lower",
+        "UV.FixedShape.bulk_lower",
+        "UV.FixedShape.bulk_diverges",
+        "UV.FixedShape.Charged.probability",
+        "UV.FixedShape.Charged.tilt",
+        "UV.FixedShape.Charged.common",
+        "UV.FixedShape.Common.infinite",
+        "UV.FixedShape.Common.tail_zero",
+        "UV.FixedShape.Common.inverse"
+      ]
     },
     "unnumbered-225": {
       "status": "verified",
@@ -9130,6 +9145,34 @@
         "UV.ClosedSquare.gram_int",
         "UV.ClosedSquare.plane_share",
         "UV.ClosedSquare.square_moment"
+      ]
+    },
+    "unnumbered-240": {
+      "status": "verified",
+      "scope": "For any finite positive spectral measure above the stated gap, Fourier transformation of the connected two-sided exponential is absolutely justified and gives χ. In the specified bridge with no spatial transfer, two orthogonal unit directions and the unit transverse polarization give the exact projected integrand including both readouts. Proves absolute integrability, the Q-rescaling and the positive inverse-gap residue χ(0)/2 when the measure is nonzero. The placement of the marks is prescribed.",
+      "lean": [
+        "UV.CarrierResponse.Above.transform",
+        "UV.CarrierResponse.Above.placement",
+        "UV.CarrierResponse.rescale",
+        "UV.CarrierResponse.Above.bridge_integrable",
+        "UV.CarrierResponse.Above.bridge_soft",
+        "UV.CarrierResponse.chi_zero",
+        "UV.CarrierResponse.Above.residue_pos"
+      ]
+    },
+    "unnumbered-241": {
+      "status": "verified",
+      "scope": "For the two specified spectral sums with s_l=S(l)/V on fixed-shape expanding tori, proves the soft limit at a moving transfer tending to zero. The removed Fourier cell and the reciprocal singularity are controlled on every full lattice. Orthogonal invariance and the transverse trace give 3/4 in the first term and the second retains 3/2. Applies to every bounded continuous nonnegative isotropic spectrum, including the stated integrable class. Proves finiteness and strict positivity for nonzero S.",
+      "lean": [
+        "UV.FixedShape.singular_majorant",
+        "UV.FixedShape.volume_relation",
+        "UV.FixedShape.expanding",
+        "UV.FixedShape.screen_trace",
+        "UV.FixedShape.isotropic_screen",
+        "UV.FixedShape.Isotropic.angle",
+        "UV.FixedShape.soft_limit",
+        "UV.FixedShape.Isotropic.finite",
+        "UV.FixedShape.Isotropic.strict"
       ]
     }
   }
