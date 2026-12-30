@@ -8,6 +8,38 @@ The [current source index](current-source.md) records 197 proved named results a
 
 The [proof guide to the 39 previously open statements](named-review.md) links the source statements to selected Lean declarations. The [companion file](../FocusedComparison.lean) prints the theorem types and checks the declarations.
 
+### Sharp Maxwell and Fourier estimates
+
+The [charge derivatives](../paper/current/UV.tex#L9342) and the [input gradient](../paper/current/UV.tex#L9409) give different moment problems. All lifted chords see one Maxwell sample. The [Gaussian estimate](../UV/CriticalWilsonMixedNormGauss.lean) treats every real exponent $h\ge1$, including zero variance. [Minkowski's integral inequality](../UV/CriticalWilsonMixedNormMinkowski.lean) carries the moment bounds through the unit chord, all windings and the spin cell. At $h=2$ the final integral uses Tonelli.
+
+Every differentiation in charge inserts the same uncharged chord integral. For $M=T/m$, [strong measurability and differentiation in Hilbert–Schmidt norm](../UV/CriticalWilsonMixedNormFamily.lean) and the [common charge envelope](../UV/CriticalWilsonMixedNormCharge.lean) give
+
+$$
+\big\|\|\partial_e^k M\|_2\big\|_{L^h}\le C_{k,h}\sigma^{k-3}r^{-k}
+\qquad(k\ge1,\ h\ge2).
+$$
+
+The constant is uniform in charge and in $0<r,\sigma\le1$ at fixed cell, mass and Maxwell normalization. Taking the moment of order $kh$ of the line readout suffices. This proves both orders used in the manuscript and all higher finite orders.
+
+For an input derivative, the first Wilson term samples the field on the segment. The second contains the derivative of the field weighted by the segment parameter. Its [normalized readout](../UV/CriticalWilsonMixedNormBends.lean) retains the displacement factor at zero. The [charge factor](../UV/CriticalWilsonMixedNormLift.lean) multiplies the differentiated phase. The Gaussian kernel derivative has a charge-independent term.
+
+Write $K$ for the charge radius and set $S^2=\sigma^{-2}+K^2(r^{-2}+\sigma r^{-3})$. The [common random majorant](../UV/CriticalWilsonMixedNormSobolev.lean) satisfies
+
+$$
+\|\nabla_y T\|_2\le Y,\qquad
+\|Y\|_{L^h}\le C\sqrt h\,\sigma^{-3}S\quad(h\ge2).
+$$
+
+The same $Y$ covers all $|e|\le K$ and all smooth deterministic shifts with a common bound on values and first derivatives. [Compact families](../UV/CriticalWilsonMixedNormCompact.lean) have such a bound when the shifts and their first derivatives depend jointly continuously on the parameters and position. The [fixed-range estimate](../UV/CriticalWilsonMixedNormStationary.lean) absorbs a fixed $K$ into the constant. Setting $K=r^\lambda$ retains the small-charge gain. Applying [Markov at moment order $R^2$](../UV/CriticalWilsonMixedNormException.lean) gives probability at most $\exp(-R^2)$ of exceeding $C'R\sigma^{-3}S$, for $R\ge2$.
+
+The [difference quotients](../UV/CriticalWilsonMixedNormIntegrate.lean) converge in the squared kernel integrals. [Parseval for each physical coordinate](../UV/CriticalWilsonMixedNormParseval.lean) then bounds finite weighted column sums by the actual integrated gradient. The [exact Fourier ball](../UV/CriticalWilsonMixedNormProjection.lean) $P_L$ includes spin and every mode of norm at most $L\ge1$. It has rank at most $C_D L^4$. For $X=M^*M$ the [sum over excluded columns](../UV/CriticalWilsonMixedNormTail.lean) obeys
+
+$$
+\operatorname{Tr}((1-P_L)X)\le m^{-2}L^{-2}Y^2 .
+$$
+
+The projection appears only in this comparison. The operator, its determinant and its marked derivatives retain the complete mode space.
+
 ### Mixed contacts and the relative determinant
 
 In the [strict-case estimate](../paper/current/UV.tex#L9269), a mark differentiates the real connection along a smooth periodic direction $a_i$. A list of marks retains repeated labels and permits all of them on one chord. With $n$ marks write $L_J=\prod_i |e|\sup_x\|a_i(x)\|$. The [line factors](../UV/HeatLinkContactList.lean) arise by differentiating the Wilson exponential. They multiply before periodization. A [quadratic remainder](../UV/HeatLinkContactRemainder.lean) justifies the [derivatives in both norms](../UV/HeatLinkContactVariations.lean). For $0<\sigma\le1$ the [two estimates](../UV/HeatLinkContactBounds.lean) are
@@ -1592,7 +1624,7 @@ For $e\ne0$ and $L>0$ the [classical factor](../UV/OpticalEndpointBundleClassica
 
 ### Ward contractions and directed continuation
 
-The [equation ledger](equations-expanded.md) records 546 verified entries, 38 partial checks and 127 definitions or hypotheses among 758 labels. Another 47 labels have no individual mapping. The [unnumbered display index](displays-expanded.md) records 1,117 occurrences in the current source, including intermediate steps and conventions. It distinguishes 579 verified displays, 171 partial proofs, 263 definitions or hypotheses, two external dependencies and 102 unreviewed occurrences. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
+The [equation ledger](equations-expanded.md) maps individual labels among the 758 equations. The [unnumbered display index](displays-expanded.md) lists all 1,117 occurrences and gives the current totals for verified, partial, unreviewed and external entries, as well as definitions and hypotheses. These counts overlap the named results. They do not measure the number of independent theorems. A proof mapping may reuse an existing Lean proof. The strict audit also reports the unresolved identifiers separately for each inventory.
 
 **O-QED on a fixed support.** The [matter calculation](../UV/TrialMatter.lean) keeps the two spinor slots independent until imposing componentwise conjugation. Positive normalization preserves the source pairing and scales the doubled density by the specified factor. The [linear gauge](../UV/TrialGaugeFermion.lean) yields the ordered ghost term with a plus sign. The [two line formulas](../UV/TrialLines.lean) keep a common positive displacement, the running unit and the Maxwell sign. Their pointwise boundary statement excludes poles.
 
