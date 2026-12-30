@@ -17,7 +17,7 @@ python3 scripts/test_focused.py
 python3 scripts/focused.py --ranges --check-compiled
 ```
 
-The last command verifies the selection against the ordered labels open at the starting revision. It checks the links from this guide to the pinned TeX statements and selected Lean types. It also checks every displayed result and direct reference in the 39 proof passages. The printed ranges include the immediate proof. In entry 35 the argument follows the proposition in prose up to the next paragraph heading.
+The existing GitHub verification job also runs these checks on pushes and pull requests. The last command verifies the selection against the ordered labels open at the starting revision. It checks the links from this guide to the pinned TeX statements and selected Lean types. It also checks every displayed result and direct reference in the 39 proof passages. The printed ranges include the immediate proof. In entry 35 the argument follows the proposition in prose up to the next paragraph heading.
 
 The 52 distinct direct references resolve to 48 proved results and four explicit inputs. Some targets also occur among the 39 statements or the displayed results. The script checks that **every** theorem name in these records has theorem kind in the compiled Lean environment. It does not recursively classify every reference in the rest of the manuscript. Run the full audit separately as described in the [repository instructions](../README.md).
 
@@ -43,6 +43,7 @@ The [additional Lean types](../FocusedComparison.lean#L215) include intermediate
 | 33–34 | Do samples at different times come from a common field? | The [common process](../UV/LocalNormalSpectrumResult.lean#L21) has the [required joint laws](../UV/LocalNormalSpectrumLaw.lean#L40). The [time-slice bound](../UV/LocalNormalSpectrumUniform.lean#L46) holds uniformly in time and region. |
 | 35 | Where is the soft momentum factor for each label obtained? | Starting with the [rooted coupled square](../UV/PairPlaneMixedRoot.lean#L20), the [bound](../UV/PairPlaneMixedTotal.lean#L39) retains both labels at a contact. |
 | 35 | Does the pole depend on holding the direction fixed? | The [limit](../UV/PairPlaneFrameResult.lean#L24) is uniform over the three unit directions in the test. The [change of basis](../UV/PairPlaneFrameOrigin.lean#L51) preserves the residue for two descriptions of the same transverse response. |
+| 37 | Can an exceptional polarization axis meet a grid point? | Yes. The [packet comparison](../UV/ZeroBoxUniformIndependence.lean#L35) keeps every sampled value and shows the difference between two admissible choices vanishes in the limit. |
 
 ## Heat traces, Wilson determinants and the magnetic limit
 
@@ -274,7 +275,7 @@ For a common parity-even determinant, a charged mass atom of rank $r\ge1$, a sha
 
 ### 37. Euclidean coefficients in the spatial box limit
 
-After the overall translation delta is removed, completed closed components converge at moving nonexceptional transfers, with continuous external polarizations near nonzero momenta. The elementary charged two-point result allows all real momenta. Joint Schwartz packets converge with the same volume normalization at each finite electric order.
+After the overall translation delta is removed, completed closed components converge at moving nonexceptional transfers, with continuous external polarizations near nonzero momenta. The elementary charged two-point result allows all real momenta. Joint Schwartz packets converge with the same volume normalization at each finite electric order. The [polarization calculation](expanded-scope.md#external-polarizations-in-the-box-limit) also treats compact nonexceptional families and the exceptional axes of a measurable frame.
 
 [`cor:seam-uv-open-boxlimit`](../paper/current/UV.tex#L43905-L43918) · [Lean types](../FocusedComparison.lean#L201-L203) · [`source_fixed`](../UV/ZeroBoxDerivedEndpoints.lean#L46) · [`source_two_point`](../UV/ZeroBoxDerivedEndpoints.lean#L70) · [`source_packets`](../UV/ZeroBoxDerivedEndpoints.lean#L58)
 

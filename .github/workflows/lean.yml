@@ -23,6 +23,7 @@ jobs:
           python3 scripts/equations.py
           python3 scripts/displays.py
           python3 scripts/test_coverage_guards.py
+          python3 scripts/test_focused.py
       - name: Compile pinned Lean project
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
@@ -37,6 +38,10 @@ jobs:
         run: |
           python3 scripts/equations.py --check-compiled --project root
           python3 scripts/displays.py --check-compiled --project root
+      - name: Check the 39 previously open statements and their direct references
+        run: |
+          lake env lean FocusedComparison.lean
+          python3 scripts/focused.py --ranges --check-compiled
 
   jordan:
     name: Universal Jordan-contour companion

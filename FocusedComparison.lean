@@ -284,6 +284,17 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.PairPlane.Diagonal.Screen.uniform_photon_pole
 #check UV.PairPlane.Diagonal.Screen.Axes.same_residue
 
+-- Step 37. Polarized data and the same reciprocal grid
+#check UV.BoxLimit.Uniform.local_chart
+#check UV.BoxLimit.Uniform.source_local
+#check UV.BoxLimit.Uniform.full_routing
+#check UV.BoxLimit.Uniform.single_grid
+
+-- Step 37. External packets meeting a singular polarization axis
+#check UV.BoxLimit.Uniform.weight_ae
+#check UV.BoxLimit.Uniform.polarized_packets
+#check UV.BoxLimit.Uniform.choice_independent
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -295,6 +306,13 @@ run_cmd do
     `UV.BoxLimit.Source.source_fixed,
     `UV.BoxLimit.Source.source_packets,
     `UV.BoxLimit.Source.source_two_point,
+    `UV.BoxLimit.Uniform.choice_independent,
+    `UV.BoxLimit.Uniform.full_routing,
+    `UV.BoxLimit.Uniform.local_chart,
+    `UV.BoxLimit.Uniform.polarized_packets,
+    `UV.BoxLimit.Uniform.single_grid,
+    `UV.BoxLimit.Uniform.source_local,
+    `UV.BoxLimit.Uniform.weight_ae,
     `UV.Conversion.Interaction.joint_cone,
     `UV.Conversion.Model.positive_current,
     `UV.Conversion.Model.replacement_conversion_cone_uv,

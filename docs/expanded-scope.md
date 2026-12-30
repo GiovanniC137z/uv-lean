@@ -181,6 +181,22 @@ Integrating over one [product of uniform fractions](../UV/ZeroBoxDerivedAverage.
 
 Finally the [image estimate](../UV/ZeroBoxWinding.lean) gives a uniform $C_N R^{-N}$ correction for each chosen power. The [graph limit](../UV/ZeroBoxThermodynamic.lean) controls the remaining soft photon regions and tails. The new source theorems take the marked graph data and the stated external tests as inputs. No integrated Ward bound or convergence of a closed component is assumed. This is a result about Euclidean coefficients. Construction of a limiting interacting state and continuation to a physical mass shell are separate questions.
 
+#### External polarizations in the box limit
+
+The [corollary](../paper/current/UV.tex#L43905-L43918) requires only local continuity near a fixed nonzero spatial momentum. Given a prescribed real transverse unit vector $b$ at $\mathbf p_0$, put
+
+$$
+v_b(\mathbf p)=b-\frac{\langle\mathbf p,b\rangle}{\|\mathbf p\|^2}\mathbf p,
+\qquad
+e_b(\mathbf p)=\frac{v_b(\mathbf p)}{\|v_b(\mathbf p)\|}.
+$$
+
+The displayed formula is used where both denominators are nonzero. There $e_b$ is transverse and unit. At $\mathbf p_0$ it equals $b$. Lean constructs a [local choice](../UV/ZeroBoxUniformAxes.lean#L89) through every prescribed polarization and proves the [moving limit](../UV/ZeroBoxUniformResult.lean#L42) for any such local choice. The direction is an independent parameter of the coefficient, evaluated at the actual external momentum. This avoids imposing a global continuous polarization on the spatial two-sphere.
+
+For box parameter $R$ the spatial mesh is $d=1/R$. Only independent coordinates are rounded. In the four-component Euclidean chart, $\|\operatorname{sample}_d Q-Q\|\le 4d$ and the [geometric-time component](../UV/ZeroBoxUniformMesh.lean#L32) is exact. The return transfer is the negative sum of the rounded inputs. The [internal routing](../UV/ZeroBoxUniformRoute.lean#L55) preserves the spatial grid and balance in all four coordinates. On a compact family of nonexceptional data, [all marked cuts](../UV/ZeroBoxUniformCuts.lean#L36) stay away from zero once $R$ is sufficiently large. The [completed coefficient](../UV/ZeroBoxUniformMarked.lean#L30) converges uniformly on that family. This follows by allowing both the parameter and the box to move in the convergence theorem. The rounded functions themselves can be discontinuous.
+
+For a joint Schwartz packet, the grid can meet a singular axis even though that axis has zero continuum measure. The [weighted packet estimate](../UV/ZeroBoxTested.lean) allows a measurable multiplier bounded by one and continuous almost everywhere in the continuum variables. The [polarized version](../UV/ZeroBoxUniformPacket.lean#L35) permits a product of components of transverse unit vectors at surjective linear spatial readings, including repeated readings. Each exceptional set lies in a proper linear subspace. The proof keeps the chosen values at every grid point and applies the integrable bound before taking the limit. If two measurable choices agree off the singular axes, the [difference of their grid integrals](../UV/ZeroBoxUniformIndependence.lean#L35) tends to zero. This does not identify choices differing on a set of positive measure or remove a physical zero-mode condition.
+
 ### Covariant scattering on the full channel space
 
 The [invariant mass proposition](../paper/current/UV.tex#L25737-L25809) puts
