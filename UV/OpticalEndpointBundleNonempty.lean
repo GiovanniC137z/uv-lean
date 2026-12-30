@@ -17,7 +17,7 @@ namespace Magnetic
 
 open UV.ExpandedFredholm SlabKernel
 variable {H:Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-  {J:Type} [DecidableEq J] (d:HilbertBasis J ℂ H) (A B:H→L[ℂ]H) 
+  {J:Type} [DecidableEq J] (d:HilbertBasis J ℂ H) (A B:H→L[ℂ]H)
 
 def gramPrice := exp (∑' j,‖A (d j)‖^2)
 

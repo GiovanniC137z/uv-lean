@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check the 39 named results open at 0794bf0, their displays and direct TeX references.
+"""Check the 39 results open at 0794bf0, their displays and direct TeX references.
+
+Also verify the theorem kind of all root citations for decided named statements
+with --check-compiled. Use --check-jordan for the separate companion citations.
 
 The full audit and completeness tests remain separate. This checks the review
 ledger against fixed source passages. It cannot prove that an informal argument
@@ -13,6 +16,7 @@ import subprocess
 
 import claims
 import current_displays
+from completeness import named_verdicts
 
 # SHA-256 of newline-joined labels (no trailing LF), in source order, selecting
 # partial and pending entries from claims-expanded.json at this revision.
@@ -131,6 +135,29 @@ def compare(source, groups, selected, named, equations, displays):
     return details, names
 
 
+def verdict_references(rows):
+    """Collect citations for proofs and counterexamples in their own environments."""
+    projects = {"root": set()}
+    for row in rows:
+        if row["kind"] in {"assumption", "definition"}:
+            continue
+        if row["status"] not in {"verified", "disproved"}:
+            continue
+        label = row["label"]
+        root = claims.theorem_references(row["lean"], label)
+        companion = {p: claims.theorem_references(names, f"{label} / {p}")
+                     for p, names in row.get("lean_projects", {}).items()}
+        require("root" not in companion, f"reserved project name at {label}")
+        cited = root.union(*companion.values())
+        require(cited, f"no evidence for verdict at {label}")
+        if row["status"] == "disproved":
+            require(row.get("counterexample") in cited, f"missing counterexample at {label}")
+        projects["root"].update(root)
+        for project, names in companion.items():
+            projects.setdefault(project, set()).update(names)
+    return projects
+
+
 def proof_check(names):
     """Use strings rather than interpreting any review text as Lean code."""
     pieces = ["import UV"]
@@ -147,11 +174,24 @@ run_cmd do
     return "\n".join(pieces) + "\n"
 
 
+def check_compiled(names, project):
+    """Use each project's own pinned Lake environment and compiled UV import."""
+    require(names, f"no theorem names to check in {project}")
+    root = ROOT if project == "root" else claims.PROJECT_DIRS[project]
+    program = proof_check(names)
+    if project != "root":
+        program = "import Lean\n" + program
+    subprocess.run(["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true",
+                    "--stdin"], cwd=root, text=True, input=program, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ranges", action="store_true", help="print each passage and its identifiers")
     parser.add_argument("--check-compiled", action="store_true",
-                        help="require every referenced name to be a theorem in the compiled project")
+                        help="check theorem kinds for the 39 passages and all named root verdicts")
+    parser.add_argument("--check-jordan", action="store_true",
+                        help="check named Jordan citations in the compiled companion")
     args = parser.parse_args()
     index = (ROOT / "FocusedComparison.lean").read_text()
     groups, selected = entry_points(index)
@@ -170,10 +210,26 @@ def main():
             print(f"{first}–{last}  {label}")
             print("  displays ", " ".join(formulas) or "—")
             print("  targets  ", " ".join(targets) or "—")
+    verdicts = named_verdicts(data["claims"])
+    projects = verdict_references(data["claims"])
+    print(f"{verdicts['total']} named statements, {verdicts['verified']} proved, "
+          f"{len(verdicts['disproved'])} disproved, "
+          f"{len(verdicts['awaiting_verdict'])} awaiting a verdict")
+    for project, citations in sorted(projects.items()):
+        if project != "root":
+            print(f"{len(citations)} named citations in the separately audited {project} project")
     if args.check_compiled:
-        subprocess.run(["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true",
-                        "--stdin"], cwd=ROOT, text=True, input=proof_check(names), check=True)
-        print(f"Checked {len(names)} compiled theorem references")
+        # Send one batch per 256 names in one process. Repeated dependencies
+        # across named verdicts and the focused proof passages count once.
+        combined = names | projects["root"]
+        check_compiled(combined, "root")
+        print(f"Checked {len(combined)} distinct root theorem references, including "
+              f"{len(projects['root'])} cited by named verdicts and {len(names)} "
+              "in the focused comparison, with overlaps")
+    if args.check_jordan:
+        companions = projects.get("jordan", set())
+        check_compiled(companions, "jordan")
+        print(f"Checked {len(companions)} named theorem citations in the Jordan companion")
     print(f"39 reviewed proof mappings from {BASE[:7]} with {len(selected)} selected theorem types")
     print("89 displayed results (7 labeled, 82 unnumbered) and 13 displayed inputs")
     print("52 distinct direct reference targets (48 proved, 4 inputs), with overlaps")

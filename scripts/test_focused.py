@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from unittest.mock import patch
 
 import displays
 
@@ -83,6 +84,56 @@ class FocusedReviewTests(unittest.TestCase):
         for key in focused.INPUTS:
             with self.subTest(key=key), self.assertRaisesRegex(SystemExit, "input classification"):
                 focused.evidence(key, {key: {"status": "verified", "lean": ["UV.x"], "scope": "s"}})
+
+    def test_verdict_evidence_stays_in_its_lean_project(self):
+        rows = [
+            {"kind": "definition", "status": "definition"},
+            {"kind": "assumption", "status": "assumption"},
+            {"kind": "lemma", "label": "open", "status": "partial", "lean": ["UV.step"]},
+            {"kind": "lemma", "label": "proved", "status": "verified", "lean": ["UV.main"],
+             "lean_projects": {"jordan": ["UV.other"]}},
+            {"kind": "proposition", "label": "refuted", "status": "disproved",
+             "lean": ["UV.main", "UV.witness"], "counterexample": "UV.witness"},
+        ]
+        self.assertEqual(focused.verdict_references(rows),
+                         {"root": {"UV.main", "UV.witness"}, "jordan": {"UV.other"}})
+        totals = focused.named_verdicts(rows)
+        self.assertEqual((totals["total"], totals["verified"]), (3, 1))
+        self.assertEqual(totals["disproved"], ["refuted"])
+        self.assertEqual(totals["awaiting_verdict"], ["open"])
+
+    def test_verdict_requires_a_witness_in_the_same_record(self):
+        row = {"kind": "theorem", "status": "disproved", "label": "bad",
+               "lean": ["UV.step"], "counterexample": "UV.witness"}
+        other = {"kind": "theorem", "status": "verified", "label": "other",
+                 "lean": ["UV.witness"]}
+        with self.assertRaisesRegex(SystemExit, "missing counterexample"):
+            focused.verdict_references([other, row])
+
+    def test_reserved_root_cannot_be_a_companion(self):
+        row = {"kind": "theorem", "status": "verified", "label": "bad",
+               "lean": [], "lean_projects": {"root": ["UV.witness"]}}
+        with self.assertRaisesRegex(SystemExit, "reserved project name"):
+            focused.verdict_references([row])
+
+    def test_no_proved_verdict_without_references(self):
+        row = {"kind": "theorem", "status": "verified", "label": "bad", "lean": []}
+        with self.assertRaisesRegex(SystemExit, "no evidence"):
+            focused.verdict_references([row])
+
+    @patch("focused.subprocess.run")
+    def test_distinct_toolchains_do_not_share_imports(self, run):
+        for project, root in [("root", focused.ROOT), ("jordan", focused.claims.PROJECT_DIRS["jordan"])]:
+            with self.subTest(project=project):
+                focused.check_compiled({"UV.onlyHere"}, project)
+                call = run.call_args
+                self.assertEqual(call.kwargs["cwd"], root)
+                self.assertEqual(call.args[0][:3], ["lake", "env", "lean"])
+                self.assertIn("UV.onlyHere", call.kwargs["input"])
+                self.assertIn("some .thm", call.kwargs["input"])
+                self.assertTrue(call.kwargs["check"])
+        with self.assertRaisesRegex(SystemExit, "no theorem names"):
+            focused.check_compiled(set(), "jordan")
 
     def test_references_are_lean_strings(self):
         program = focused.proof_check({'UV.x"\n#check False'})

@@ -39,7 +39,7 @@ theorem above [Nontrivial X] {b:ℝ} (hb:0<b) (p:A.IsPositive) (h:‖A‖≤b⁻
     ∀ᵐ E ∂energyLaw a u,b≤E:=by
   rw [energyLaw,ae_map_iff back_m.aemeasurable measurableSet_Ici,
     ae_withDensity_iff weight_m.coe_nnreal_ennreal]
-  refine .of_forall fun t n=>?_ 
+  refine .of_forall fun t n=>?_
   have z:t.val≠0:=by
     intro e
     exact n (by rw [ENNReal.coe_eq_zero];ext;simp [weight,e])

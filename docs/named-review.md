@@ -6,6 +6,13 @@ Each entry links to the complete statement and selected Lean theorems. The [full
 
 The [current inventory](current-source.md) has 197 named results proved and two disproved as written. Neither disproved statement was among these 39. One allows [unbounded multiplicity of parallel arrows](../paper/current/UV.tex#L1686). The other lacks [measurability across a collar](../paper/current/UV.tex#L6750). Intermediate [labeled equations](equations-expanded.md) and [unnumbered displays](displays-expanded.md) have their own verdicts.
 
+### Why the count stops at 197
+
+The two exceptions were already identified when this review began. Neither statement has been rewritten to make its verdict positive.
+
+- **Visit cycles.** In the [one-slot counterexample](../UV/ManuscriptReviewNovInfiniteArrows.lean#L164), the arrows have summable operator norms and the pivot is invertible. Each arrow acts on a different block and contributes trace $1/4$. The sum therefore fails to be trace class. The determinants of the finite sections tend to zero. The [qualified results](expanded-scope.md#multiplicity-of-arrows-in-the-visit-cycle-proposition) cover several additional hypotheses. General successive pivots with arbitrary fractional Schatten weights still need a proof.
+- **Rough curvature.** The [two-vertex example](../UV/RoughCurvatureTwoVertexObstruction.lean#L169) has zero angular mean and squared norm two at every radius. Those pointwise tests cannot detect a nonmeasurable change of angular frequency with radius. The full positive heat sum fails joint almost-everywhere measurability. The [qualified trace estimate](../UV/CompletionRoughCurvatureAEMeasurable.lean#L180) uses radial almost-everywhere measurability of each angular Fourier coefficient.
+
 ## How to check a statement
 
 From the root of the verification branch, build both default targets and open the [Lean index](../FocusedComparison.lean) in an editor with Lean support. The second command below prints the types of the selected theorems, including their hypotheses, without changing any source.
@@ -19,7 +26,15 @@ python3 scripts/focused.py --ranges --check-compiled
 
 The existing GitHub verification job also runs these checks on pushes and pull requests. The last command verifies the selection against the ordered labels open at the starting revision. It checks the links from this guide to the pinned TeX statements and selected Lean types. It also checks every displayed result and direct reference in the 39 proof passages. The printed ranges include the immediate proof. In entry 35 the argument follows the proposition in prose up to the next paragraph heading.
 
-The 52 distinct direct references resolve to 48 proved results and four explicit inputs. Some targets also occur among the 39 statements or the displayed results. The script checks that **every** theorem name in these records has theorem kind in the compiled Lean environment. It does not recursively classify every reference in the rest of the manuscript. Run the full audit separately as described in the [repository instructions](../README.md).
+The 52 distinct direct references resolve to 48 proved results and four explicit inputs. Some targets also occur among the 39 statements or the displayed results. The compiled check covers these references and all root-project citations for the 199 named verdicts, including both counterexample witnesses. It checks that each name refers to a theorem in Lean. Shared citations count once in the combined total. The root log reports the 8,398 distinct theorem citations for named verdicts. Three named records also use 40 distinct theorems from the separately audited Jordan companion. The two projects have different Lean versions. A citation count measures neither the number of distinct findings nor the completeness of the surrounding prose. Run the full audit separately as described in the [repository instructions](../README.md).
+
+To check the companion references as well, follow the [companion build instructions](../jordan/README.md) and then run the following from the repository root.
+
+~~~sh
+python3 scripts/focused.py --check-jordan
+~~~
+
+The companion check uses its own pinned Lake environment. No compiled proof is transferred between toolchains.
 
 Compare the indicated TeX statements with the theorem types and the definitions they use. Lean checks the proofs of the formal statements. The correspondence to the text is a separate mathematical review. The default audit covers every project theorem and checks transitive axiom dependencies.
 

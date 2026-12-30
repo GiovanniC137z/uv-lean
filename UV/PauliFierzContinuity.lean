@@ -26,7 +26,7 @@ theorem heat_continuous (hd:DenseRange A): ContinuousOn (fun s=>heat A s u) (Ici
     unfold F heat;rw [cfc_sub _ _ _ (ht_cont s).continuousOn (ht_cont t).continuousOn,sub_apply]
   simp_rw [←q]
   apply multiplier_lim a u c hd (C:=2)
-  · refine .of_forall fun s y hy _=>?_ 
+  · refine .of_forall fun s y hy _=>?_
     exact (norm_sub_le ..).trans (by linarith [ht_one s (sp_nn p hy),ht_one t (sp_nn p hy)])
   intro y hy hn
   have k:0<y:=(sp_nn p hy).lt_of_ne hn.symm

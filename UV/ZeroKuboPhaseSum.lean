@@ -13,7 +13,7 @@ open UV.SectorPlane UV.HeatLinkMarks
 open scoped ENNReal RealInnerProductSpace
 
 
-variable {W : Type} {k : W → ℝ} {f : W → ℂ} {J : W → ℝ} 
+variable {W : Type} {k : W → ℝ} {f : W → ℂ} {J : W → ℝ}
     (hn : ∀ w,0≤k w) (hb : ∀ w,‖f w‖≤k w)
 
 include hn hb
