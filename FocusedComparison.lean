@@ -295,6 +295,19 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.BoxLimit.Uniform.polarized_packets
 #check UV.BoxLimit.Uniform.choice_independent
 
+-- Step 1. Free Cartesian momenta, translated Landau modes and the uniform error
+#check UV.HorizontalField.Cartesian.pushforward
+#check UV.HorizontalField.Cartesian.free_readout
+#check UV.HorizontalField.Cartesian.field_readout
+#check UV.HorizontalField.Cartesian.joint_factor
+#check UV.HorizontalField.Cartesian.diagonal_integral
+#check UV.HorizontalField.Cartesian.root_quadratic
+#check UV.HorizontalField.Cartesian.all_fields
+#check UV.HorizontalField.Cartesian.preparations
+#check UV.HorizontalField.Cartesian.unweighted
+#check UV.HorizontalField.Cartesian.joint_limit
+#check UV.HorizontalField.Cartesian.fixed_divergence
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -347,6 +360,17 @@ run_cmd do
     `UV.HeatBulk.Score.mixed_covariance,
     `UV.HeatBulk.Volume.Magnetic.bulk_magnetic_uv,
     `UV.HeatBulk.Volume.Magnetic.bulk_reflection_obstruction_uv,
+    `UV.HorizontalField.Cartesian.all_fields,
+    `UV.HorizontalField.Cartesian.diagonal_integral,
+    `UV.HorizontalField.Cartesian.field_readout,
+    `UV.HorizontalField.Cartesian.fixed_divergence,
+    `UV.HorizontalField.Cartesian.free_readout,
+    `UV.HorizontalField.Cartesian.joint_factor,
+    `UV.HorizontalField.Cartesian.joint_limit,
+    `UV.HorizontalField.Cartesian.preparations,
+    `UV.HorizontalField.Cartesian.pushforward,
+    `UV.HorizontalField.Cartesian.root_quadratic,
+    `UV.HorizontalField.Cartesian.unweighted,
     `UV.HorizontalField.physical_coefficients,
     `UV.HorizontalField.physical_quadratic,
     `UV.HorizontalField.physical_trace,

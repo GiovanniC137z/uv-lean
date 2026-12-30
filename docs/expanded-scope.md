@@ -2357,6 +2357,31 @@ $$
 
 The [generator proof](../UV/MagneticRateGenerator.lean) identifies the right derivative at zero on its full domain. The [uniqueness proof](../UV/MagneticRateIdentification.lean) compares two strongly continuous contraction semigroups on each normal eigenvector and then on their dense span. Thus $U_x(t)$ is the heat evolution for $H+x\kappa$. The [Landau and free-plane integrations](../UV/MagneticRateLandau.lean) use the same per-unit-volume normalization as the scalar comparison. The [operator series](../UV/MagneticRateBands.lean) gives $qE(t)$ as the coefficient of $b^2$ before tracing either normal endpoint. For a [positive trace-class operator](../UV/MagneticRateState.lean) $\rho\ne0$ with any nuclear decomposition, the proof first pairs the loss with $\rho$ and takes the field limit in the complex trace. Only then does the diagonal action of $E(t)$ reduce the result to nonnegative weights in the normal eigenbasis. The [proper-time logarithm](../UV/MagneticRateResponse.lean) has coefficient $q\,\mathrm{Tr}(\rho)>0$. The preparation may have off-diagonal entries in that basis.
 
+**Cartesian momenta and a uniform magnetic error.** Write $u=\|p\|^2$ in one free horizontal plane. The disk of squared radius $u\ge0$ has area $\pi u$, so the [pushforward](../UV/MagneticRatePlaneMeasure.lean#L47) of $d^2p/(2\pi)^2$ is $du/(4\pi)$ on the positive ray. With $b\ne0$, fix the position $x$ in the field plane and let $\psi_{n,|b|}$ denote its normalized oscillator modes. The [joint integral](../UV/MagneticRatePlaneRoot.lean#L29) for the magnetic diagonal is
+
+$$
+\sum_{n\ge0}\int_{\mathbb R^2}\frac{d^2p}{(2\pi)^2}
+\int_{\mathbb R}\frac{dk}{2\pi}\,
+|\psi_{n,|b|}(x+k/b)|^2\,
+U_{(2n+1)|b|+\|p\|^2}(t).
+$$
+
+It converges absolutely in normal operator norm for every $t>0$. Integrating in $k$ gives $|b|/(2\pi)$ at every root and for either sign. The free diagonal uses two independent Cartesian planes. Denote the free diagonal minus the magnetic one by $D_b(t)$, with $D_0(t)=0$, and put $q=1/[6(4\pi)^2]$. For one constant $C$ depending on the admissible medium, [Lean proves](../UV/MagneticRatePlaneResult.lean#L19)
+
+$$
+\|D_b(t)-b^2 q E(t)\|\le C b^4 t^2
+\qquad (b\in\mathbb R,\ t>0).
+$$
+
+Inside a fixed strip $|b|t\le r$ the even magnetic series has an [absolutely summable tail](../UV/MagneticRatePlaneMajorant.lean). Outside it the [free heat bound](../UV/MagneticRatePlaneGlobal.lean) controls both terms. This is an operator estimate before the normal trace. To use it with a fixed positive trace-class $\rho$, divide by $b^2$ at $b\ne0$ and pair with $\rho$. The error then tends to zero whenever $bt\to0$. Strong convergence of $E(t)$ at zero gives the [simultaneous limit](../UV/MagneticRatePlaneJointLimit.lean#L44)
+
+$$
+\lim_{\substack{t\downarrow0,\ bt\to0\\ b\ne0}}
+\frac{\operatorname{Tr}(\rho D_b(t))}{b^2}=q\operatorname{Tr}(\rho).
+$$
+
+For fixed $b\ne0$ and $\rho\ne0$ the unexpanded loss has a strictly positive limit, giving [nonintegrability](../UV/MagneticRatePlaneFixed.lean#L17) against $dt/t$. The identity on the infinite normal space is outside the trace-class hypothesis. The full trace needs its own estimate.
+
 For the unweighted trace one heat interval in every ordered product has length at least $t/(n+1)$. The [absolute trace estimate](../UV/MagneticRateTrace.lean) costs at most $T_{t/(n+1)}(0)\lVert W\rVert^n$. Since $\lVert W\rVert\le M-\kappa_-<M$, the linear factor $n+1$ fits within a geometric bound with ratio strictly below $M$. This justifies exchanging the [normal and insertion sums](../UV/MagneticRateSum.lean) in every countable orthonormal basis. The [short-time limit and higher-order integrals](../UV/MagneticRateTail.lean) follow for the actual variable-rate evolution. The proof of the named result uses no identification of a conditional bridge law.
 
 For a rough angular curvature profile, the full sum of absolute cyclic Green terms satisfies the stated bound with constant `(2/3)√(1+π²/12)` per vertex. The critical angular cancellation is the zero Fourier coefficient between two consecutive neutral intervals. The radial substitution derives the exact weighted measure. The independent-duration form follows when the positive heat kernels have the displayed Green integrals. Identifying those kernels for the singular Friedrichs generator remains open. [Angular Parseval bound](../UV/ContinueRoughCurvatureAngular.lean) · [Joint Green estimate](../UV/ContinueRoughCurvatureBound.lean) · [Independent-duration identity](../UV/ContinueRoughCurvatureDuration.lean)

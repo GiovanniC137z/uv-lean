@@ -35,6 +35,7 @@ The [additional Lean types](../FocusedComparison.lean#L215) include intermediate
 
 | Entries | Question to check | Proof |
 | --- | --- | --- |
+| 1 | Where do the two horizontal densities come from? | [Squaring the free momentum](../UV/MagneticRatePlaneMeasure.lean#L47) gives $du/(4\pi)$. [Integrating the translated modes](../UV/MagneticRatePlaneRoot.lean#L29) gives $\lvert b\rvert/(2\pi)$ per Landau level. The [error bound](../UV/MagneticRatePlaneResult.lean#L19) is uniform in field and duration. |
 | 3 | What happens to a constant shift around a nonzero winding? | The [winding phase](../UV/HeatLinkCoverWinding.lean#L41) multiplies the residual field. The [magnetic estimate](../UV/HeatLinkCoverResolvent.lean#L36) controls the actual inverse. |
 | 4 | Do marks on one chord count? | The [mixed contact bound](../UV/HeatLinkContactBounds.lean#L33) includes all marks on one chord. |
 | 5–6 | Does differentiating along the charge curve retain its curvature term? | The [second derivative](../UV/CriticalWilsonLogSource.lean#L20) includes the first differential applied to the second marked kernel. The [exponential bound](../UV/CriticalWilsonExponentialWindow.lean#L28) covers the whole charge window. |
@@ -49,7 +50,7 @@ The [additional Lean types](../FocusedComparison.lean#L215) include intermediate
 
 ### 1. Horizontal magnetic heat trace
 
-For the stated uniformly bounded, strictly positive radial diffusivity, the coefficient of $b^2$ is $e^{-tH}/[6(4\pi)^2]$ on the full normal space. Every fixed nonzero positive trace-class preparation gives a logarithmic divergence against $dt/t$. In the unweighted trace the leading term is $b^2/[60(4\pi)^2t]$. Higher fixed powers are integrable at zero.
+For the stated uniformly bounded, strictly positive radial diffusivity, the coefficient of $b^2$ is $e^{-tH}/[6(4\pi)^2]$ on the full normal space. Every fixed nonzero positive trace-class preparation gives a logarithmic divergence against $dt/t$. In the unweighted trace the leading term is $b^2/[60(4\pi)^2t]$. Higher fixed powers are integrable at zero. The [joint limit](../UV/MagneticRatePlaneJointLimit.lean#L44) also allows a varying nonzero field with $bt\to0$ as $t\downarrow0$. For fixed $b\ne0$ the [unexpanded prepared loss](../UV/MagneticRatePlaneFixed.lean#L17) tends to $b^2\operatorname{Tr}(\rho)/[6(4\pi)^2]$.
 
 [`prop:horizontal-magnetic-word-uv`](../paper/current/UV.tex#L7077-L7092) · [Lean types](../FocusedComparison.lean#L8-L11) · [`physical_quadratic`](../UV/MagneticRatePhysical.lean#L71) · [`state_logarithm`](../UV/MagneticRateResponse.lean#L28) · [`physical_trace`](../UV/MagneticRatePhysical.lean#L89) · [`physical_coefficients`](../UV/MagneticRatePhysical.lean#L95)
 
