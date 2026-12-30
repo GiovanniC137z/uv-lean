@@ -1564,6 +1564,57 @@ The [two constitutive sources](../paper/current/UV.tex#L21595-L21610), [chiral i
 
 The [connected bound](../UV/OpticalEndpointQuotientResult.lean) uses the positive vacuum proved above. The input specifies the Wick contractions of the stated action and their photon incidence. No majorant on a completed graph, uniform time separation, or lower bound on the denominator is an input. This is a **bare, graph-by-graph assertion** on the finite slab and spatial torus with the prescribed harmonic convention. The [dynamical harmonic connection](#the-dynamical-flat-maxwell-connection) is included below in the neutral vacuum on the trivial bundle. Nontrivial magnetic bundles, the box limit, the spectrum of a Lorentzian current and convergence of the perturbative series each require additional analysis.
 
+### Which normal state enters an optical graph?
+
+A mixed state can have many decompositions into vectors. In the shifting angular sectors the preparation is a **single** nonzero positive trace-class operator $\rho$ on the normal Hilbert space. The question is whether formulas written as a sum over vectors give a well-defined answer for this operator. The vacuum is positive, but insertions can be complex, so a calculation for the vacuum alone would leave this question open.
+
+**From the density to its columns and back.** With the first slot of the inner product conjugate-linear, the column condition reads
+
+$$
+  \sum_i |\langle v_i,z\rangle|^2=\operatorname{Re}\langle\rho z,z\rangle
+  \quad\text{for every }z,\qquad \sum_i \|v_i\|^2<\infty .
+$$
+
+The [forward construction](../UV/OpticalStateTraceRoot.lean#L19) applies $\sqrt{\rho}$ to a Hilbert basis and enumerates the nonzero columns. Even when the basis index is arbitrary the squared norms have summable support. In the other direction, the [operator series](../UV/OpticalStateTraceRebuild.lean#L19)
+
+$$
+  \rho=\sum_i v_i\langle v_i,\,\cdot\,\rangle
+$$
+
+converges in operator norm. Polarization recovers the off-diagonal entries. The [equivalence with a bound](../UV/OpticalStateTraceCost.lean#L28) uses the nuclear cost of a decomposition $T=\sum_j b_j\langle a_j,\,\cdot\,\rangle$, namely $\sum_j\|a_j\|\,\|b_j\|$. For $\rho\ge0$ the [least cost](../UV/OpticalStateTraceCost.lean#L36) is $\sum_i\|v_i\|^2=\operatorname{Tr}\rho$ for every representing family. The trace need not be one.
+
+**What is unchanged before integration?** Write $z$ for the remaining variables of a graph. These include the normal history and any internal labels or momenta. Its open endpoint form has the structure
+
+$$
+ F(v,w;z)=\overline{v(x_0(z))}\,m(z)\,w(x_T(z)),
+ \qquad \int |F(v,w;z)|\,d\mu(z)\le D\|v\|\,\|w\|.
+$$
+
+The [endpoint laws](../UV/OpticalStateTraceOptical.lean#L23) preserve null sets, so the result is well defined on the Hilbert classes. Riesz representation gives a bounded operator $B$ with $\langle Bv,w\rangle=\int F(v,w;z)\,d\mu(z)$. [Complex polarization](../UV/OpticalStateTracePolar.lean#L42) and the [trace formula](../UV/OpticalStateTraceObserve.lean) give
+
+$$
+ K_\rho(z)=\sum_i F(v_i,v_i;z),\qquad
+ \int K_\rho\,d\mu=\operatorname{Tr}(B^\ast\rho).
+$$
+
+For any two decompositions, both series [converge absolutely and agree](../UV/OpticalStateTracePath.lean#L32) for almost every $z$. One can compare their integrals on [every measurable event](../UV/OpticalStateTraceMarginal.lean#L44) and then use uniqueness of the integrable density. The exceptional set can depend on the chosen pair. Taking absolute values *before* summing can give different majorants.
+
+**Stability under approximation.** If $\rho-\sigma$ has a nuclear decomposition of cost at most $C$, multiplying the integrand by a measurable complex phase of modulus at most one leaves $D$ unchanged. Using the phase that yields the absolute difference after the column sum gives the [estimate](../UV/OpticalStateTraceStability.lean#L30)
+
+$$
+ \left|\int K_\rho\,d\mu-\int K_\sigma\,d\mu\right|
+ \le \int |K_\rho-K_\sigma|\,d\mu\le DC .
+$$
+
+For example, retain a finite set $S$ of columns containing one fixed nonzero column. The [exact least cost](../UV/OpticalStateTraceTail.lean#L24) of the difference is $\sum_{i\notin S}\|v_i\|^2$. It tends to zero under finite-set exhaustion. The [quotient and logarithm](../UV/OpticalStateTraceFinite.lean#L34) converge at each fixed electric order to the result for **any** decomposition of $\rho$. The [recursion](../UV/OpticalStateTraceRecurrence.lean) uses the strictly positive limiting vacuum. The bound $DC$ concerns the unnormalized graph. Normalization introduces the inverse vacuum. No momentum cutoff or convergence of the infinite series is used.
+
+**Scope of the comparison**
+
+- In [both constitutive choices](../UV/OpticalStateTraceBulk.lean#L45), [chiral transport](../UV/OpticalStateTraceChiral.lean#L29) and the [physical quotient](../UV/OpticalStateTraceResult.lean#L43), the signed response and connected logarithm depend on the state. Changing the unitary presentation and the columns together is allowed for the corresponding physical graphs.
+- The [dynamical rotor](../UV/OpticalStateTraceRotorConnected.lean#L46) retains the common holonomy cell. In a [magnetic bundle](../UV/OpticalStateTraceSector.lean#L33) the numerator and vacuum agree separately before division within that flux sector.
+- The [three-coupling recursion](../UV/OpticalStateTraceSinglet.lean#L43) keeps all proper componentwise subindices. The [bulk case](../UV/OpticalStateTraceBulkConnected.lean#L46) keeps each photon's line type. In [continuous space](../UV/OpticalStateTraceSpatial.lean#L56) the statement about the integrable density applies also to finite products on the same normal history.
+- For [dispersive flights](../UV/OpticalStateTraceDressed.lean#L34), a shared expression retains the insertions and mode data used in the original electric coefficients. The [order-zero denominator](../UV/OpticalStateTraceSeaVacuum.lean#L41) and each finite normalized order agree across decompositions. The real-coupling diagonal transfer has its [own comparison](../UV/OpticalAngularVacuumIdentified.lean#L71). Equality of a resummed series with that transfer remains a separate question.
+
 ### A separate normal momentum on every bulk photon
 
 The [bulk corollary](../paper/current/UV.tex#L22333-L22367) adds a free transverse field with vanishing boundary value. The boundary Gauss constraint does not fix this field. The proof keeps its normal momentum $\eta$ positive and integrates it with Lebesgue measure.

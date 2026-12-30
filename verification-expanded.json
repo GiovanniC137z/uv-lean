@@ -2751,9 +2751,10 @@
       "UV.OpticalMoment.Model.seam_optical_shifts",
       "UV.OpticalMoment.Model.source_graph",
       "UV.OpticalMoment.Model.constitutive_source",
-      "UV.SectorPlane.Plane.constitutive_vectorial_pole"
+      "UV.SectorPlane.Plane.constitutive_vectorial_pole",
+      "UV.OpticalMoment.StateTrace.both_sources"
     ],
-    "scope": "The two boundary choices give the same joint bare estimates at every electric order. Lean derives the spinor heat multiplier from the calibrated volume and independent Gaussian displacements. The deterministic harmonic extension has one joint graph law and the additional magnetic energy changes only the transverse oscillator. Each transverse end carries a bounded frequency ratio, also on the actual shifted Wilson contacts. The selected four-arrow product gives the spin bilinear, the reversed link its adjoint, and the summed copies one Berezin determinant. The common quartic transfer, positive prepared vacuum and all-order bounds then apply at arbitrary finite hopping. The independent fluctuating Dirichlet comparison remains distinct."
+    "scope": "The two boundary choices give the same joint bare estimates at every electric order. Lean derives the spinor heat multiplier from the calibrated volume and independent Gaussian displacements. The deterministic harmonic extension has one joint graph law and the additional magnetic energy changes only the transverse oscillator. Each transverse end carries a bounded frequency ratio, also on the actual shifted Wilson contacts. The selected four-arrow product gives the spin bilinear, the reversed link its adjoint, and the summed copies one Berezin determinant. The common quartic transfer, positive prepared vacuum and all-order bounds then apply at arbitrary finite hopping. The independent fluctuating Dirichlet comparison remains distinct. For both boundary choices, the signed quotient and logarithm depend only on the normal density, independently of its columns."
   },
   "prop:upgrade-charged-poles-uv": {
     "status": "verified",
@@ -3169,9 +3170,10 @@
       "UV.OpticalMoment.Model.physical_shifting",
       "UV.OpticalMoment.Model.physical_coefficient_identity",
       "UV.OpticalMoment.Model.seam_calibrated_joint",
-      "UV.OpticalMoment.Model.seam_optical_shifts"
+      "UV.OpticalMoment.Model.seam_optical_shifts",
+      "UV.OpticalMoment.StateTrace.chiral_eq"
     ],
-    "scope": "The fixed charge-equivariant pairing identifies the physical Weyl block, its graded adjoints, heat symbol, charge and filled mass projections. The particle and contragredient-hole maps transport creation, contraction, the vacuum and both angular orientations. The Fock unitary gives equal ordered insertions and matrix elements. Reference source limits and their defined derivatives agree after transport on the same normal measure. Lean applies both optical graph theorems to the transported signed Wick contractions. Each full coefficient list, including its contacts, is preserved before integration. The conserved-sector estimate and the dynamical-angle estimate therefore hold on the retained paired block, with the exact same normalization. This proves a unitary identification and graph bounds on the specified domains. It does not assert a new nonperturbative existence theorem for the reference source limit."
+    "scope": "The fixed charge-equivariant pairing identifies the physical Weyl block, its graded adjoints, heat symbol, charge and filled mass projections. The particle and contragredient-hole maps transport creation, contraction, the vacuum and both angular orientations. The Fock unitary gives equal ordered insertions and matrix elements. Reference source limits and their defined derivatives agree after transport on the same normal measure. Lean applies both optical graph theorems to the transported signed Wick contractions. Each full coefficient list, including its contacts, is preserved before integration. The conserved-sector estimate and the dynamical-angle estimate therefore hold on the retained paired block, with the exact same normalization. This proves a unitary identification and graph bounds on the specified domains. It does not assert a new nonperturbative existence theorem for the reference source limit. In shifting sectors one can change both the unitary presentation and the decomposition of the same normal density without changing the signed coefficients."
   },
   "thm:omega-quotient-uv": {
     "status": "verified",
@@ -3205,9 +3207,13 @@
       "UV.OpticalMoment.Model.vacuum_positive",
       "UV.OpticalMoment.Model.angular_graph",
       "UV.OpticalMoment.Model.normal_norm",
-      "UV.OpticalMoment.Model.finite_subtraction"
+      "UV.OpticalMoment.Model.finite_subtraction",
+      "UV.OpticalMoment.StateTrace.quotient_density",
+      "UV.OpticalMoment.StateTrace.preparation_iff",
+      "UV.OpticalMoment.StateTrace.finite_graph_error",
+      "UV.OpticalMoment.StateTrace.finite_connected"
     ],
-    "scope": "For the specified paired electromagnetic block with the harmonic convention held fixed, Lean derives the absolute bare bound at each finite electric order on the Abelian quotient. The calibrated moving chart realizes the two Gauss derivatives and the full signed Coulomb energy. Dressed charged endpoint phases and the physical chiral map cancel edge by edge in the signed contractions, before integrating any shared variables. The complete optical graph measure keeps every closure frequency and each internal photon four-momentum. The same nonzero positive trace-class preparation gives a strictly positive vacuum and the common finite divisions and connected subtractions. This is a finite-slab, finite-torus result. It neither sums the electric series nor establishes a Lorentzian theory, an unrestricted support measure or a continuum limit."
+    "scope": "For the specified paired electromagnetic block with the harmonic convention held fixed, Lean derives the absolute bare bound at each finite electric order on the Abelian quotient. The calibrated moving chart realizes the two Gauss derivatives and the full signed Coulomb energy. Dressed charged endpoint phases and the physical chiral map cancel edge by edge in the signed contractions, before integrating any shared variables. The complete optical graph measure keeps every closure frequency and each internal photon four-momentum. The same nonzero positive trace-class preparation gives a strictly positive vacuum and the common finite divisions and connected subtractions. This is a finite-slab, finite-torus result. It neither sums the electric series nor establishes a Lorentzian theory, an unrestricted support measure or a continuum limit. The quotient comparison holds for any nonzero positive nuclear density, including when the columns and unitary presentation change together. After descent one can use the finite column approximation at each fixed order."
   },
   "cor:constitutive-holonomy-uv": {
     "status": "verified",
@@ -3271,9 +3277,14 @@
       "UV.OpticalMoment.Rotor.action_add",
       "UV.OpticalMoment.Rotor.pair_link",
       "UV.OpticalMoment.Rotor.total_selection",
-      "UV.OpticalMoment.Rotor.vacuum_cell"
+      "UV.OpticalMoment.Rotor.vacuum_cell",
+      "UV.OpticalMoment.StateTrace.rotor_shared",
+      "UV.OpticalMoment.StateTrace.rotor_vacuum",
+      "UV.OpticalMoment.StateTrace.rotor_prepared_eq",
+      "UV.OpticalMoment.StateTrace.rotor_denominator_eq",
+      "UV.OpticalMoment.StateTrace.rotor_connected_eq"
     ],
-    "scope": "For the neutral vacuum on the trivial magnetic bundle Lean checks the finite-order joint graph bound including the three spatial Maxwell zero modes. The lifted Brownian path gives the rotor heat multiplier and all finite Wick moments. Holding the Haar holonomy fixed in the electric expansion translates the charged spin inverse and determinant uniformly. Large-gauge changes reindex that lattice. The physical harmonic ends carry Cartesian unit directions, zero spatial kick and the exact free-end covariance including equal times. The constant scalar mode projects to total charge zero. One common cell and one normal history are integrated for each graph before division by the strictly positive prepared vacuum, the logarithm and connected subtractions. The claim concerns bare finite coefficients on the finite slab and cubic torus."
+    "scope": "For the neutral vacuum on the trivial magnetic bundle Lean checks the finite-order joint graph bound including the three spatial Maxwell zero modes. The lifted Brownian path gives the rotor heat multiplier and all finite Wick moments. Holding the Haar holonomy fixed in the electric expansion translates the charged spin inverse and determinant uniformly. Large-gauge changes reindex that lattice. The physical harmonic ends carry Cartesian unit directions, zero spatial kick and the exact free-end covariance including equal times. The constant scalar mode projects to total charge zero. One common cell and one normal history are integrated for each graph before division by the strictly positive prepared vacuum, the logarithm and connected subtractions. The claim concerns bare finite coefficients on the finite slab and cubic torus. The selected rotor graph retains a common signed density after the column sum. Its vacuum, normalized coefficients and connected logarithm are independent of the column decomposition."
   },
   "prop:reference-test-uv": {
     "status": "verified",
@@ -6600,7 +6611,7 @@
   },
   "cor:constitutive-bulk-uv": {
     "status": "verified",
-    "scope": "Both constitutive boundary sources preserve the bare all-orders estimates with the independent transverse bulk photon. Lean derives the unitary sine readout and its exact half-line squared mass from the position-space packet. For each nonzero lattice site the change of denominator is contractive on each end. The two ends give the bulk covariance at separately evaluated depths, with zero mixed boundary contraction. Each label takes its own counting, carrier and normal measure. The bound includes split traces, charged probes, the sum over conserved sectors and the dynamical angular preparation. The strict unmarked denominator and the finite coefficient recursion give the connected and logarithmic bounds. This concerns the specified fixed-harmonic, finite-slab and finite-torus action at finite order.",
+    "scope": "Both constitutive boundary sources preserve the bare all-orders estimates with the independent transverse bulk photon. Lean derives the unitary sine readout and its exact half-line squared mass from the position-space packet. For each nonzero lattice site the change of denominator is contractive on each end. The two ends give the bulk covariance at separately evaluated depths, with zero mixed boundary contraction. Each label takes its own counting, carrier and normal measure. The bound includes split traces, charged probes, the sum over conserved sectors and the dynamical angular preparation. The strict unmarked denominator and the finite coefficient recursion give the connected and logarithmic bounds. This concerns the specified fixed-harmonic, finite-slab and finite-torus action at finite order. The proof retains the bulk or boundary choice at each label. The signed density after the column sum, the vacuum series, quotient and connected logarithm are invariant under changes of columns for the same normal density.",
     "lean": [
       "UV.OpticalBulk.sineReadout_scaling",
       "UV.OpticalBulk.sineIntegral_decay",
@@ -6646,7 +6657,11 @@
       "UV.OpticalMoment.Model.Shifting.actual_absolute",
       "UV.OpticalMoment.Model.Measured.bulk_graph",
       "UV.OpticalMoment.Model.ground_good",
-      "UV.OpticalMoment.Model.constitutive_bulk"
+      "UV.OpticalMoment.Model.constitutive_bulk",
+      "UV.OpticalMoment.StateTrace.bulk_shared",
+      "UV.OpticalMoment.StateTrace.bulk_prepared_eq",
+      "UV.OpticalMoment.StateTrace.bulk_denominator_eq",
+      "UV.OpticalMoment.StateTrace.bulk_connected_eq"
     ]
   },
   "cor:spex-magnetic-uv": {
@@ -9617,9 +9632,78 @@
       "UV.WilsonForm.AngularVacuum.transported_diagonal",
       "UV.WilsonForm.AngularVacuum.same_entry",
       "UV.WilsonForm.AngularVacuum.same_value",
-      "UV.WilsonForm.AngularVacuum.intrinsic"
+      "UV.WilsonForm.AngularVacuum.intrinsic",
+      "UV.OpticalMoment.StateTrace.square_sum",
+      "UV.OpticalMoment.StateTrace.read_sum",
+      "UV.OpticalMoment.StateTrace.same_read",
+      "UV.OpticalMoment.StateTrace.compress",
+      "UV.OpticalMoment.StateTrace.columns",
+      "UV.OpticalMoment.StateTrace.preparation",
+      "UV.OpticalMoment.StateTrace.Ends.right_add",
+      "UV.OpticalMoment.StateTrace.Ends.left_add",
+      "UV.OpticalMoment.StateTrace.Ends.right_scale",
+      "UV.OpticalMoment.StateTrace.Ends.left_scale",
+      "UV.OpticalMoment.StateTrace.Ends.operator",
+      "UV.OpticalMoment.StateTrace.Ends.fold_eq",
+      "UV.OpticalMoment.StateTrace.Ends.independent",
+      "UV.OpticalMoment.StateTrace.solve_eq",
+      "UV.OpticalMoment.StateTrace.division_eq",
+      "UV.OpticalMoment.StateTrace.log_eq",
+      "UV.OpticalMoment.StateTrace.at_end",
+      "UV.OpticalMoment.StateTrace.endpoint_eq",
+      "UV.OpticalMoment.StateTrace.vacuum_eq",
+      "UV.OpticalMoment.StateTrace.graph_eq",
+      "UV.OpticalMoment.StateTrace.prepared_eq",
+      "UV.OpticalMoment.StateTrace.denominator_eq",
+      "UV.OpticalMoment.StateTrace.connected_eq",
+      "UV.OpticalMoment.StateTrace.Ends.on_event_integrable",
+      "UV.OpticalMoment.StateTrace.Ends.same_kernel",
+      "UV.OpticalMoment.StateTrace.Ends.sums",
+      "UV.OpticalMoment.StateTrace.Ends.common",
+      "UV.OpticalMoment.StateTrace.common_vacuum",
+      "UV.OpticalMoment.StateTrace.common_graph",
+      "UV.OpticalMoment.StateTrace.reconstruct",
+      "UV.OpticalMoment.StateTrace.column_cost",
+      "UV.OpticalMoment.StateTrace.preparation_iff",
+      "UV.OpticalMoment.StateTrace.least_cost",
+      "UV.OpticalMoment.StateTrace.budget_iff",
+      "UV.OpticalMoment.StateTrace.state_sum",
+      "UV.OpticalMoment.StateTrace.state_diag",
+      "UV.OpticalMoment.StateTrace.state_represents",
+      "UV.OpticalMoment.StateTrace.state_positive",
+      "UV.OpticalMoment.StateTrace.weight_eq",
+      "UV.OpticalMoment.StateTrace.all_states",
+      "UV.OpticalMoment.StateTrace.Ends.bounded",
+      "UV.OpticalMoment.StateTrace.Ends.observe",
+      "UV.OpticalMoment.StateTrace.Ends.trace_diff",
+      "UV.OpticalMoment.StateTrace.Ends.variation",
+      "UV.OpticalMoment.StateTrace.Ends.mask_bound",
+      "UV.OpticalMoment.StateTrace.Ends.mask_trace",
+      "UV.OpticalMoment.StateTrace.Ends.mask_kernel",
+      "UV.OpticalMoment.StateTrace.Ends.masked_variation",
+      "UV.OpticalMoment.StateTrace.phase_read",
+      "UV.OpticalMoment.StateTrace.Ends.stability",
+      "UV.OpticalMoment.StateTrace.graph_stability",
+      "UV.OpticalMoment.StateTrace.vacuum_stability",
+      "UV.OpticalMoment.StateTrace.solve_limit",
+      "UV.OpticalMoment.StateTrace.division_limit",
+      "UV.OpticalMoment.StateTrace.log_limit",
+      "UV.OpticalMoment.StateTrace.Approaches.value",
+      "UV.OpticalMoment.StateTrace.term_limit",
+      "UV.OpticalMoment.StateTrace.prepared_limit",
+      "UV.OpticalMoment.StateTrace.vacuum_limit",
+      "UV.OpticalMoment.StateTrace.connected_limit",
+      "UV.OpticalMoment.StateTrace.finite_columns",
+      "UV.OpticalMoment.StateTrace.lost_sum",
+      "UV.OpticalMoment.StateTrace.residual_sum",
+      "UV.OpticalMoment.StateTrace.lost_cost",
+      "UV.OpticalMoment.StateTrace.exact_tail",
+      "UV.OpticalMoment.StateTrace.lost_zero",
+      "UV.OpticalMoment.StateTrace.finite_approximation",
+      "UV.OpticalMoment.StateTrace.finite_graph_error",
+      "UV.OpticalMoment.StateTrace.finite_connected"
     ],
-    "scope": "At any finite hopping the optical graph bound extends to a common dynamical Haar angle on the quartic radial trajectory, with conjugate integer shifts on the hop and adjoint. Lean derives the exact multi-interval heat factors, including zero, and retains the angle at each visited or split time. The full determinant and every marked integral use one geometric path. The absolute joint bound holds in the physical weighted radial and Haar L² norm. The diagonal is strictly positive by conditional reflection, a finite-slot expansion, the infinite spatial product limit and injectivity from dyadic short-time convergence. Every nonzero positive trace-class preparation, expressed through square-summable columns, gives a strictly positive finite zeroth vacuum. Normalization and connected coefficients are proved at every finite electric order. No pointwise positivity of the complex angular determinant or convergence of the infinite electric series is assumed. For every real electric charge the scalar and spinor Hamiltonian diagonals are finite, strictly positive and independent of the column factorization. The physical index k+ℓN₊ may vanish. At zero charge a fixed unitary change of hole basis recovers exactly the drive and adjoint of the corresponding one- or two-copy graph preparation. This is a single angular character and its adjoint."
+    "scope": "At any finite hopping the optical graph bound extends to a common dynamical Haar angle on the quartic radial trajectory, with conjugate integer shifts on the hop and adjoint. Lean derives the exact multi-interval heat factors, including zero, and retains the angle at each visited or split time. The full determinant and every marked integral use one geometric path. The absolute joint bound holds in the physical weighted radial and Haar L² norm. The diagonal is strictly positive by conditional reflection, a finite-slot expansion, the infinite spatial product limit and injectivity from dyadic short-time convergence. Every nonzero positive trace-class preparation, expressed through square-summable columns, gives a strictly positive finite zeroth vacuum. Normalization and connected coefficients are proved at every finite electric order. No pointwise positivity of the complex angular determinant or convergence of the infinite electric series is assumed. For every real electric charge the scalar and spinor Hamiltonian diagonals are finite, strictly positive and independent of the column factorization. The physical index k+ℓN₊ may vanish. At zero charge a fixed unitary change of hole basis recovers exactly the drive and adjoint of the corresponding one- or two-copy graph preparation. This is a single angular character and its adjoint. The nonzero positive trace-class condition is equivalent to existence of the normal preparation columns at the same cost. Complex graph densities agree almost everywhere after summing the column index for any two decompositions. Finite selections retaining a fixed live column converge to the same quotient and logarithm at every fixed order. The omitted squared norm gives the exact nuclear cost of the discarded state."
   },
   "thm:omega-singlet-uv": {
     "status": "verified",
@@ -9666,9 +9750,15 @@
       "UV.OpticalMoment.Triple.connected_value",
       "UV.OpticalMoment.Triple.constant_vanishes",
       "UV.OpticalMoment.Triple.subtractions",
-      "UV.OpticalMoment.Model.omega_singlet"
+      "UV.OpticalMoment.Model.omega_singlet",
+      "UV.OpticalMoment.StateTrace.mixed_division_eq",
+      "UV.OpticalMoment.StateTrace.mixed_log_eq",
+      "UV.OpticalMoment.StateTrace.mixed_prepared_eq",
+      "UV.OpticalMoment.StateTrace.mixed_ground_eq",
+      "UV.OpticalMoment.StateTrace.mixed_connected_eq",
+      "UV.OpticalMoment.StateTrace.bulk_shared"
     ],
-    "scope": "On the finite optical slab and torus Lean proves absolute bare graph bounds at each separate electric, scalar-character and quartic order. The massive singlet has its spatial zero mode and uses the same normal trajectory. The symmetric two-end character, its adjoint and arbitrary marks give actual momentum translations with all unit Wilson directions retained. A joint one-time quartic rule restores the four original unscaled factors, including repeated self-contractions, and an explicit double return is integrated. External elementary or measured singlet tests may be continuous paths in spatial L². Componentwise division, the Euler recursion for the connected logarithm and finite products use the strictly positive common optical vacuum. This is a coefficient statement at zero couplings for arbitrary fixed finite real hopping. It does not assert convergence of a series or construction of a nonperturbative scalar theory."
+    "scope": "On the finite optical slab and torus Lean proves absolute bare graph bounds at each separate electric, scalar-character and quartic order. The massive singlet has its spatial zero mode and uses the same normal trajectory. The symmetric two-end character, its adjoint and arbitrary marks give actual momentum translations with all unit Wilson directions retained. A joint one-time quartic rule restores the four original unscaled factors, including repeated self-contractions, and an explicit double return is integrated. External elementary or measured singlet tests may be continuous paths in spatial L². Componentwise division, the Euler recursion for the connected logarithm and finite products use the strictly positive common optical vacuum. This is a coefficient statement at zero couplings for arbitrary fixed finite real hopping. It does not assert convergence of a series or construction of a nonperturbative scalar theory. Every triple of degrees gives the same signed coefficients for any two decompositions of the same density, before and after formal division and the Euler logarithm."
   },
   "prop:optical-neutral-uv": {
     "status": "verified",
@@ -9823,9 +9913,11 @@
       "UV.OpticalMoment.Model.transverse_display",
       "UV.OpticalMoment.Model.window_bound",
       "UV.OpticalMoment.Model.scalar_display",
-      "UV.OpticalMoment.Model.high_envelopes"
+      "UV.OpticalMoment.Model.high_envelopes",
+      "UV.OpticalMoment.StateTrace.continuum_bound",
+      "UV.OpticalMoment.StateTrace.spatial_shared"
     ],
-    "scope": "At finite joint hopping and electric order on the slab, each grounded continuous spatial graph has an absolute integral over all real charged trace frequencies and spatial loop carriers, independent photon frequencies and spatial chords, times and the common radial and angular law. Lean proves the bound CΓ ‖v‖₂ ‖w‖₂ for arbitrary normal L² states and finite products on one history. The physical scalar and Clifford symbols use (3+2b)α/2 < 2 and 0 < γ ≤ α/2. Root subtraction and unit-direction insertions give the soft gains on closed traces. Elementary charged endpoints allow nonexceptional spatial transfers or joint Schwartz packets. The zero photon harmonic, including a forced source-free bridge, is omitted. This is a graph-density statement after removing one spatial translation delta per connected component. It makes no exchange of the hopping sum with the spatial continuum."
+    "scope": "At finite joint hopping and electric order on the slab, each grounded continuous spatial graph has an absolute integral over all real charged trace frequencies and spatial loop carriers, independent photon frequencies and spatial chords, times and the common radial and angular law. Lean proves the bound CΓ ‖v‖₂ ‖w‖₂ for arbitrary normal L² states and finite products on one history. The physical scalar and Clifford symbols use (3+2b)α/2 < 2 and 0 < γ ≤ α/2. Root subtraction and unit-direction insertions give the soft gains on closed traces. Elementary charged endpoints allow nonexceptional spatial transfers or joint Schwartz packets. The zero photon harmonic, including a forced source-free bridge, is omitted. This is a graph-density statement after removing one spatial translation delta per connected component. It makes no exchange of the hopping sum with the spatial continuum. The normal endpoint estimate extends to a trace-class preparation. Finite products on the same history give the same integrable density almost everywhere after the column sum for any two factorizations."
   },
   "thm:seam-moving-allg-uv": {
     "status": "verified",
@@ -10011,9 +10103,12 @@
       "UV.OpticalMoment.Model.sector_ratio",
       "UV.OpticalMoment.Model.sector_log",
       "UV.OpticalMoment.Model.magnetic_graph_bound",
-      "UV.OpticalMoment.Model.constitutive_magnetic_uv"
+      "UV.OpticalMoment.Model.constitutive_magnetic_uv",
+      "UV.OpticalMoment.StateTrace.neutral_shared",
+      "UV.OpticalMoment.StateTrace.bundle_shared",
+      "UV.OpticalMoment.StateTrace.magnetic_connected"
     ],
-    "scope": "On the finite slab and cubic torus, unitary transport includes the transition map of each winding and couples to the full flat displacement. For each finite electric order, Lean derives a common absolute bound from the magnetic graph constructors for any spatial basis, all carrier frequencies, both ends of every photon including the dynamical harmonic modes, and the common radial, angular and initial holonomy measures. The bound is independent of flux at fixed graph, test and matrix bounds and excludes the classical weight. Bounded matrix intertwiners use the adjoint lower block. Smooth equivariant charged sections and holonomy derivatives are included. Reflection and short-time injectivity give a strictly positive zero-fluctuation vacuum for the stated positive diagonal preparation with stationary background. Each normalized bound uses its own sector. There is no claim of a uniform inverse vacuum or of analyticity of a flux sum at zero charge."
+    "scope": "On the finite slab and cubic torus, unitary transport includes the transition map of each winding and couples to the full flat displacement. For each finite electric order, Lean derives a common absolute bound from the magnetic graph constructors for any spatial basis, all carrier frequencies, both ends of every photon including the dynamical harmonic modes, and the common radial, angular and initial holonomy measures. The bound is independent of flux at fixed graph, test and matrix bounds and excludes the classical weight. Bounded matrix intertwiners use the adjoint lower block. Smooth equivariant charged sections and holonomy derivatives are included. Reflection and short-time injectivity give a strictly positive zero-fluctuation vacuum for the stated positive diagonal preparation with stationary background. Each normalized bound uses its own sector. There is no claim of a uniform inverse vacuum or of analyticity of a flux sum at zero charge. At fixed bundle data the numerator and the sector vacuum are separately independent of the normal column decomposition. The same equality holds after division by this sector vacuum."
   },
   "thm:optical-moving-dressed-uv": {
     "status": "verified",
@@ -10310,9 +10405,17 @@
       "UV.WilsonForm.AngularVacuum.transported_diagonal",
       "UV.WilsonForm.AngularVacuum.same_entry",
       "UV.WilsonForm.AngularVacuum.same_value",
-      "UV.WilsonForm.AngularVacuum.intrinsic"
+      "UV.WilsonForm.AngularVacuum.intrinsic",
+      "UV.OpticalMoment.StateTrace.sea_shared",
+      "UV.OpticalMoment.StateTrace.flight_shared",
+      "UV.OpticalMoment.StateTrace.evaluated",
+      "UV.OpticalMoment.StateTrace.recover",
+      "UV.OpticalMoment.StateTrace.electric_eq",
+      "UV.OpticalMoment.StateTrace.sea_series_eq",
+      "UV.OpticalMoment.StateTrace.sea_connected_eq",
+      "UV.OpticalMoment.StateTrace.dressed_same"
     ],
-    "scope": "At arbitrary finite real hopping on the finite calibrated slab and torus, with zero harmonic photon, the dispersive charged graph coefficients have absolute joint integrals at each finite electric order. The unmarked heat matrix and its adjoint use the exact one-sided rate √(m²+|k|²). The full Schur inverses and product over all charged sites are controlled on the common path. At zero electric charge, reflected gluing and the shrinking-prefix limit give a finite strictly positive real vacuum for every nonzero allowed preparation. For arbitrary real electric charge, the physical Hamiltonian gives a finite strictly positive diagonal transfer. Its closed form includes the full lifted magnetic jump in each occupied slot, the Maxwell and Gauss terms, the normal kinetic term and the Wilson pair hop. The angular reindexing allows any integer creation character, the transfer preserves net charge, and its negative generator is exactly the unshifted Hamiltonian. The scalar and spinor specializations have a=r^(1/3), τ=a². Their zero-charge hop matrices coincide with the heat channels used for the graphs. Marked flight and heat contacts, the two-cut one-contact split, identity gaps, charged endpoints, real carrier frequencies, spin labels, lattice routings, Wick modes, determinant weight and the normal trace are retained. Includes triangular normalization and finite connected subtractions. These are finite-order estimates with the diagonal empty reference and a separate real-charge transfer theorem. No equality between an infinite electric series and that transfer, nor a local-sea identification, is asserted. The real-charge diagonal depends only on the incoming positive trace-class density. Lean constructs its Hilbert–Schmidt square root and proves equality for arbitrary square-summable column factorizations of that density."
+    "scope": "At arbitrary finite real hopping on the finite calibrated slab and torus, with zero harmonic photon, the dispersive charged graph coefficients have absolute joint integrals at each finite electric order. The unmarked heat matrix and its adjoint use the exact one-sided rate √(m²+|k|²). The full Schur inverses and product over all charged sites are controlled on the common path. At zero electric charge, reflected gluing and the shrinking-prefix limit give a finite strictly positive real vacuum for every nonzero allowed preparation. For arbitrary real electric charge, the physical Hamiltonian gives a finite strictly positive diagonal transfer. Its closed form includes the full lifted magnetic jump in each occupied slot, the Maxwell and Gauss terms, the normal kinetic term and the Wilson pair hop. The angular reindexing allows any integer creation character, the transfer preserves net charge, and its negative generator is exactly the unshifted Hamiltonian. The scalar and spinor specializations have a=r^(1/3), τ=a². Their zero-charge hop matrices coincide with the heat channels used for the graphs. Marked flight and heat contacts, the two-cut one-contact split, identity gaps, charged endpoints, real carrier frequencies, spin labels, lattice routings, Wick modes, determinant weight and the normal trace are retained. Includes triangular normalization and finite connected subtractions. These are finite-order estimates with the diagonal empty reference and a separate real-charge transfer theorem. No equality between an infinite electric series and that transfer, nor a local-sea identification, is asserted. The real-charge diagonal depends only on the incoming positive trace-class density. Lean constructs its Hilbert–Schmidt square root and proves equality for arbitrary square-summable column factorizations of that density. For every admitted electric coefficient a common expression recovers the original graph data and permits evaluation with another decomposition of the same normal state. Its signed vacuum, numerator, quotient and logarithm agree at each order."
   },
   "prop:replacement-conversion-cone-uv": {
     "status": "verified",

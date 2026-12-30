@@ -325,6 +325,51 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.PhotonLimit.Cell.Family.Average.no_rate
 #check UV.PhotonLimit.Cell.Family.Average.stationary
 
+-- Step 20. From positive trace-class states to complex graph densities
+#check UV.OpticalMoment.StateTrace.columns
+#check UV.OpticalMoment.StateTrace.reconstruct
+#check UV.OpticalMoment.StateTrace.preparation_iff
+#check UV.OpticalMoment.StateTrace.least_cost
+#check UV.OpticalMoment.StateTrace.same_read
+#check UV.OpticalMoment.StateTrace.Ends.independent
+#check UV.OpticalMoment.StateTrace.Ends.same_kernel
+#check UV.OpticalMoment.StateTrace.Ends.common
+#check UV.OpticalMoment.StateTrace.common_graph
+#check UV.OpticalMoment.StateTrace.all_states
+
+-- Step 20. Sharp state cost and finite preparations at fixed electric order
+#check UV.OpticalMoment.StateTrace.Ends.observe
+#check UV.OpticalMoment.StateTrace.Ends.stability
+#check UV.OpticalMoment.StateTrace.graph_stability
+#check UV.OpticalMoment.StateTrace.connected_limit
+#check UV.OpticalMoment.StateTrace.exact_tail
+#check UV.OpticalMoment.StateTrace.lost_zero
+#check UV.OpticalMoment.StateTrace.finite_graph_error
+#check UV.OpticalMoment.StateTrace.finite_connected
+
+-- Step 21–25. Optical sources, the physical quotient and finite magnetic sectors
+#check UV.OpticalMoment.StateTrace.both_sources
+#check UV.OpticalMoment.StateTrace.chiral_eq
+#check UV.OpticalMoment.StateTrace.quotient_density
+#check UV.OpticalMoment.StateTrace.rotor_shared
+#check UV.OpticalMoment.StateTrace.rotor_connected_eq
+#check UV.OpticalMoment.StateTrace.neutral_shared
+#check UV.OpticalMoment.StateTrace.magnetic_connected
+
+-- Step 26–28. Mixed degrees and bulk and continuous graphs
+#check UV.OpticalMoment.StateTrace.mixed_connected_eq
+#check UV.OpticalMoment.StateTrace.bulk_shared
+#check UV.OpticalMoment.StateTrace.bulk_connected_eq
+#check UV.OpticalMoment.StateTrace.spatial_shared
+
+-- Step 30. One dispersive graph expression evaluated on two preparations
+#check UV.OpticalMoment.StateTrace.sea_shared
+#check UV.OpticalMoment.StateTrace.flight_shared
+#check UV.OpticalMoment.StateTrace.recover
+#check UV.OpticalMoment.StateTrace.evaluated
+#check UV.OpticalMoment.StateTrace.sea_connected_eq
+#check UV.OpticalMoment.StateTrace.dressed_same
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -470,6 +515,41 @@ run_cmd do
     `UV.OpticalMoment.Model.vacuum_positive,
     `UV.OpticalMoment.MovingVacuum.reference_bound,
     `UV.OpticalMoment.Rotor.neutral_projection,
+    `UV.OpticalMoment.StateTrace.Ends.common,
+    `UV.OpticalMoment.StateTrace.Ends.independent,
+    `UV.OpticalMoment.StateTrace.Ends.observe,
+    `UV.OpticalMoment.StateTrace.Ends.same_kernel,
+    `UV.OpticalMoment.StateTrace.Ends.stability,
+    `UV.OpticalMoment.StateTrace.all_states,
+    `UV.OpticalMoment.StateTrace.both_sources,
+    `UV.OpticalMoment.StateTrace.bulk_connected_eq,
+    `UV.OpticalMoment.StateTrace.bulk_shared,
+    `UV.OpticalMoment.StateTrace.chiral_eq,
+    `UV.OpticalMoment.StateTrace.columns,
+    `UV.OpticalMoment.StateTrace.common_graph,
+    `UV.OpticalMoment.StateTrace.connected_limit,
+    `UV.OpticalMoment.StateTrace.dressed_same,
+    `UV.OpticalMoment.StateTrace.evaluated,
+    `UV.OpticalMoment.StateTrace.exact_tail,
+    `UV.OpticalMoment.StateTrace.finite_connected,
+    `UV.OpticalMoment.StateTrace.finite_graph_error,
+    `UV.OpticalMoment.StateTrace.flight_shared,
+    `UV.OpticalMoment.StateTrace.graph_stability,
+    `UV.OpticalMoment.StateTrace.least_cost,
+    `UV.OpticalMoment.StateTrace.lost_zero,
+    `UV.OpticalMoment.StateTrace.magnetic_connected,
+    `UV.OpticalMoment.StateTrace.mixed_connected_eq,
+    `UV.OpticalMoment.StateTrace.neutral_shared,
+    `UV.OpticalMoment.StateTrace.preparation_iff,
+    `UV.OpticalMoment.StateTrace.quotient_density,
+    `UV.OpticalMoment.StateTrace.reconstruct,
+    `UV.OpticalMoment.StateTrace.recover,
+    `UV.OpticalMoment.StateTrace.rotor_connected_eq,
+    `UV.OpticalMoment.StateTrace.rotor_shared,
+    `UV.OpticalMoment.StateTrace.same_read,
+    `UV.OpticalMoment.StateTrace.sea_connected_eq,
+    `UV.OpticalMoment.StateTrace.sea_shared,
+    `UV.OpticalMoment.StateTrace.spatial_shared,
     `UV.PairPlane.Diagonal.Screen.Axes.lift_left,
     `UV.PairPlane.Diagonal.Screen.Axes.lift_right,
     `UV.PairPlane.Diagonal.Screen.Axes.same_residue,
