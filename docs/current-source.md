@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-719 of 758 labels have an individual mapping, including 553 verified, 37 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+720 of 758 labels have an individual mapping, including 555 verified, 36 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -295,11 +295,11 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:s6Wilson-soft](../paper/current/UV.tex#L5207) | verified |
 | [eq:g5-arrow-product](../paper/current/UV.tex#L5317) | verified |
 | [eq:g5M-parent](../paper/current/UV.tex#L5554) | definition_or_hypothesis |
-| [eq:g5M-induced](../paper/current/UV.tex#L5580) | partial |
+| [eq:g5M-induced](../paper/current/UV.tex#L5580) | verified |
 | [eq:g5M-HSmarks](../paper/current/UV.tex#L5709) | definition_or_hypothesis |
 | [eq:g5M-sewing](../paper/current/UV.tex#L5718) | definition_or_hypothesis |
 | [eq:s6A-photon-ring](../paper/current/UV.tex#L5795) | verified |
-| [eq:g5R-Ward-vertex](../paper/current/UV.tex#L5947) | No separate equation mapping |
+| [eq:g5R-Ward-vertex](../paper/current/UV.tex#L5947) | verified |
 | [eq:g5M-soft-mass](../paper/current/UV.tex#L5990) | verified |
 | [eq:g5N-bridge](../paper/current/UV.tex#L6124) | verified |
 | [eq:g5N-moment](../paper/current/UV.tex#L6137) | verified |

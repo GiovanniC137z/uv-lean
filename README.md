@@ -69,6 +69,32 @@ $$
 
 Test the event $h^2=t\beta\log(T/t)$ with $\beta>0$. For the absolute cost with density $t^{-1-n/2}\Pr(|Y|\ge h)$ on $(0,T/e]$, [the sharp threshold](UV/RootMovingTest.lean) is $\beta>n/2$. At $\beta=n/2$, add $t\gamma\log\log(T/t)$ to the squared threshold. The cost is finite exactly when $\gamma>n/2$. This calculation quantifies the effect of selecting excursions. The ordinary trace still integrates the full midpoint law.
 
+### A sharp test for a family of connected graphs
+
+Consider $n\ge 1$ transverse bubbles on the four-torus, joined by $n-1$ photons at fixed nonzero axial momentum. The fermion mass is positive and the coupling is nonzero. The external transverse axis is the same at both ends. Use a single finite positive law $\mu$ on $[0,\infty)$ for the depth $L$ of the whole chain. The [absolute routing cost](UV/TorBubbleIff.lean) is finite **if and only if**
+
+$$
+\mu(\{0\})=0,\qquad \int_{(0,1]} L^{-2n}\,\mu(dL)<\infty.
+$$
+
+The [Ward contraction](UV/InducedGaugeWard.lean) retains the longitudinal part of the vertex. The [determinant calculation](UV/TorBubbleCutoff.lean) takes the derivatives on one joint Fourier and spin section. On the fixed lattice, [the transverse coefficient](UV/TorBubbleLimit.lean) satisfies $L^2 c_L\to-e^2/(64\pi^2)$. Internal transverse indices are summed before the absolute value. The nonzero coefficient forces the moment above. A separate estimate of the absolute sum proves sufficiency. Thus the chains of *all* finite lengths test every positive real inverse order. This necessity result is specific to these graphs and their shared depth.
+
+There is also a limit on how the mechanism can be extended. The [translated Wilson segment](UV/WilsonMixedCurvature.lean) samples integrated curvature. For the stated positive contact, the [perpendicular Fourier slice](UV/WilsonCurvatureCost.lean) alone grows linearly with the momentum radius at **fixed positive** depth. Gauge covariance alone cannot give a convergence criterion.
+
+### What the radial geometry supplies
+
+In the specified rotational class with fixed length, finite action and endpoint data $f(0)=f'(0)=0$, $f(1)=1$, $f'(1)=4$, the least value of $\int_0^1 |f''|^2/f$ is 144. The [equality proof](UV/RadialActionRigidity.lean) uses a locally absolutely continuous slope and gives only $f(r)=r^4$. The curvature is singular at the excluded tip.
+
+On that chart, the charged radial kinetic operator is $H_j=-\partial_r^2+2/r^2+j^2/r^8$ in its Friedrichs realization. For any real $p>0$ the [full complex operator bound](UV/ChargedShortOptimal.lean) is
+
+$$
+\|r^{-p}e^{-tH_j}\|_{2\to2}
+\le C_p\left[(t j^2)^{-p/8}+|j|^{-p/3}\right],
+\qquad t>0,\quad j\in\mathbb Z\setminus\{0\}.
+$$
+
+The constant is independent of time and angular Fourier number. At fixed $j$, the exponent $p/8$ is sharp by a localized test vector. The [heat diagonal](UV/ChargedDiagonalSharp.lean) has the uniform prefactor $8/\sqrt t$ multiplying $\exp(-tj^2/(512r^8))+\exp(-|j|/(16r^3))$. These estimates quantify what a shrinking charged interval can pay for. A physical application still has to identify the angular shifts, the joining operators and the joint law of the durations.
+
 ## Editions and reproducibility
 
 | Text being checked | Named results | Record |

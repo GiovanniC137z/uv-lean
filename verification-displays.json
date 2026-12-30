@@ -708,17 +708,20 @@
       ]
     },
     "unnumbered-108": {
-      "status": "partial",
-      "scope": "Differentiating the normalized negative log determinant for each oriented Fourier pair gives the spin trace, sign and exponential factors, with an integrable continuum density. A derivation from the full determinant with the probe coupling all momentum blocks remains open.",
+      "status": "verified",
+      "scope": "For the full finite Fourier-spin pencil containing all positive and negative transfers at once, differentiating the normalized negative complex log determinant gives the sum over pairs surviving in the same carrier section. The joint cutoff net exhausts all lattice pairs. Taking the mesh to zero with the probe on that lattice gives the displayed integral with its minus sign, both end factors, spin trace and per-volume normalization. The argument assumes m,L>0 and gives the axial soft limit separately.",
       "lean": [
-        "UV.ChargedDirichlet.vector_vertex",
-        "UV.ChargedDirichlet.visited_dirac_norm",
-        "UV.SoftMass.block_mixed",
+        "UV.SoftMass.Torus.affine_mixed",
+        "UV.SoftMass.Torus.all_modes",
+        "UV.SoftMass.Torus.section_formula",
+        "UV.SoftMass.Torus.cutoff_eq",
+        "UV.SoftMass.Torus.cutoff_limit",
+        "UV.SoftMass.Torus.determinant_limit",
+        "UV.SoftMass.Torus.term_eq",
+        "UV.SoftMass.Torus.term_integrable",
         "UV.SoftMass.mixed_density",
-        "UV.SoftMass.ratio_mixed",
-        "UV.SoftMass.density_integrable",
-        "UV.SoftMass.response_eq",
-        "UV.SoftMass.axial_limit"
+        "UV.SoftMass.axial_limit",
+        "UV.SoftMass.Torus.volume_limit"
       ]
     },
     "unnumbered-111": {
@@ -727,29 +730,53 @@
       "lean": []
     },
     "unnumbered-112": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For a C¹ Abelian connection, differentiating a simultaneous translation of both ends of a segment gives the directional derivative of its actual Wilson exponential. The endpoint terms subtract the longitudinal derivative by the fundamental theorem of calculus, leaving −ie times the unit phase times the integrated mixed curvature. Squaring gives the positive contact cost.",
       "lean": [
+        "UV.LinkCurvature.translated",
+        "UV.LinkCurvature.component",
+        "UV.LinkCurvature.flux_eq",
+        "UV.LinkCurvature.mixed",
+        "UV.LinkCurvature.unit_modulus",
+        "UV.LinkCurvature.positive_vertex",
         "UV.wilson_line_gauge_shift",
         "UV.wilson_link_gauge_covariant"
-      ],
-      "scope": "The line integral of an exact one-form reduces to the endpoint difference, and the transporter has the corresponding covariance. The mixed derivative along a translated link and its curvature insertion remain to be identified."
+      ]
     },
     "unnumbered-113": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For any unit coordinate axis the perpendicular Fourier slice is a three-lattice. At pⱼ=0 the segment multiplier is h and the transverse diagonal projector is one away from zero. For L>0, 1≤h≤2 and cutoff R≥4, an inscribed cube gives a positive lower bound R exp(−2)/(8(1+3L)) and lattice shells give 156R/L as upper bound. The positive contact cost diverges even at fixed depth.",
       "lean": [
-        "UV.wilson_visit_perpendicular",
+        "UV.LinkCurvature.parameterization",
+        "UV.LinkCurvature.perpendicular_flux",
+        "UV.LinkCurvature.contact_item",
+        "UV.LinkCurvature.item_eq",
+        "UV.LinkCurvature.cutoff_upper",
+        "UV.LinkCurvature.cutoff_lower",
+        "UV.LinkCurvature.linear_growth",
+        "UV.LinkCurvature.cutoff_diverges",
         "UV.wilson_contact_line_perpendicular",
         "UV.wilson_visit_reciprocal_bounds"
-      ],
-      "scope": "The perpendicular slice has the exact projector and squared-length factor. The triangular multiplier has two-sided reciprocal bounds. The additional curvature momentum square and the linear cutoff growth on that three-dimensional slice remain to be established."
+      ]
     },
     "unnumbered-114": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For C¹ profiles with locally absolutely continuous slope, finite curvature action and the stated tip data, the boundary primitive and completed square hold on every positive truncation. Both tip quotients vanish. With f(1)=1 and f′(1)=4 this proves the lower bound 144. At equality f″=12f/r² almost everywhere. The absolutely continuous invariant r⁴f′−4r³f then vanishes, giving f=r⁴ uniquely, and that profile attains 144.",
       "lean": [
         "UV.WeightedRadialCurvatureSource.source_local_acceleration_primitive",
-        "UV.WeightedRadialCurvatureSource.source_tip_quotients"
-      ],
-      "scope": "The finite-action estimates imply that both lower-end boundary quotients tend to zero. The square-completion identity on the truncated interval still needs the integration by parts."
+        "UV.WeightedRadialCurvatureSource.source_tip_quotients",
+        "UV.WeightedRadialCurvatureSource.action_ac",
+        "UV.WeightedRadialCurvatureSource.boundary_primitive",
+        "UV.WeightedRadialCurvatureSource.square_completion",
+        "UV.WeightedRadialCurvatureSource.boundary_limit",
+        "UV.WeightedRadialCurvatureSource.remainder_bound",
+        "UV.WeightedRadialCurvatureSource.minimum_bound",
+        "UV.WeightedRadialCurvatureSource.equation_at_minimum",
+        "UV.WeightedRadialCurvatureSource.invariant_zero",
+        "UV.WeightedRadialCurvatureSource.quartic_unique",
+        "UV.WeightedRadialCurvatureSource.quartic_profile",
+        "UV.WeightedRadialCurvatureSource.quartic_attains"
+      ]
     },
     "unnumbered-115": {
       "status": "definition_or_hypothesis",
@@ -781,20 +808,39 @@
       "scope": "The positive lowest mode at d = 4 has two-sided bounds on its square with the exact exponent 2|j|/3. Taking square roots gives the stronger common-rate comparison, hence either of the strict rates in the display."
     },
     "unnumbered-119": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "At every t>0, one constant 24 (t/2)⁻⁴ exp(2/t) controls the actual diagonal for every nonzero signed integer charge. The angular Agmon correction is at most √E and the inverse-square trace absorbs the remaining energy dependence.",
       "lean": [
-        "UV.MovingChargedDepth.charged_heat_agmon",
-        "UV.ExpandedRadialOperator.charged_heatKernel_diagonal"
-      ],
-      "scope": "For each fixed charge and positive heat time the absolute spectral series decays exponentially at both endpoints for every rate below |j|/3. The constant in this proof depends on j. The bound with one constant uniform over all charges remains open."
+        "UV.ChargedSurvival.integer_floor",
+        "UV.ChargedSurvival.eigenfunction",
+        "UV.ChargedSurvival.charged_diagonal",
+        "UV.ChargedSurvival.agmon_charge",
+        "UV.ChargedSurvival.energy_cost",
+        "UV.ChargedSurvival.diagonal_uniform",
+        "UV.MovingChargedDepth.charged_mode_agmon",
+        "UV.ChargedBridge.basis_square_trace",
+        "UV.ChargedBridge.full_radial_heat_cost"
+      ]
     },
     "unnumbered-120": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "On the whole complex radial Hilbert space the two-scale estimate holds simultaneously for every real p>0, positive interval and nonzero signed charge. The bound comes from the actual heat row mass, a weighted Schur estimate and optimization of the two exponentials. The same operator exists with summable squared column norms. For each fixed charge a normalized compact annular bump, the form identity and spectral Jensen give the matching lower power whenever t j² ≤ 1/256.",
       "lean": [
-        "UV.ChargedBridge.charged_weighted_heat",
-        "UV.ChargedBridge.heat_mode_cost"
-      ],
-      "scope": "The weighted operator is realized as multiplication after the spectral heat flow, with summable squared column norms at fixed positive time. A uniform operator estimate with the proposed powers of time and angular charge remains open."
+        "UV.ChargedSurvival.flow_kernel",
+        "UV.ChargedSurvival.mass_schur",
+        "UV.ChargedSurvival.flow_bound",
+        "UV.ChargedSurvival.optimize",
+        "UV.ChargedSurvival.scales_bound",
+        "UV.ChargedSurvival.short_integrable",
+        "UV.ChargedSurvival.short_exists",
+        "UV.ChargedSurvival.short_bound",
+        "UV.ChargedSurvival.bump_floor",
+        "UV.ChargedSurvival.short_sharp",
+        "UV.ChargedSurvival.weighted_heat",
+        "UV.ExpandedRadialOperator.actual_radialBump_spectral_energy",
+        "UV.CollarEigenmode.mode_heat_jensen",
+        "UV.CollarEigenmode.dirichlet_bump_energy"
+      ]
     },
     "unnumbered-122": {
       "status": "partial",
@@ -815,12 +861,20 @@
       "scope": "Ordered charged potentials give ordered positive heat operators. The charged kernels compose and the weighted spectral sum is finite at fixed positive time. The complete reduction via the minimum absolute charge, including the multiplicity count and the cyclic insertion bound, remains open."
     },
     "unnumbered-124": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The continuous Green representative and energy identity give a one-dimensional point evaluation estimate. Testing on the actual half-time column gives Kₜ(r,r)≤4/√t, uniformly in the signed charge. Split the kernel at t/2, apply this smoothing to one side and the proved survival bound to the other. This gives 8/√t multiplying the two exponentials, with rates 1/512 and 1/16.",
       "lean": [
-        "UV.ExpandedRadialOperator.charged_heatKernel_diagonal",
-        "UV.ExpandedRadialOperator.actual_heat_diagonal_global_two_scale_bound"
-      ],
-      "scope": "The spectral diagonal satisfies a bound with both stated exponential scales and is the diagonal of the heat kernel. Its prefactor is proportional to t⁻⁴ for each fixed sector. The sharp U⁻¹ᐟ² prefactor and uniform charge constant remain open."
+        "UV.ChargedSurvival.trace_inequality",
+        "UV.ChargedSurvival.point_evaluation",
+        "UV.ChargedSurvival.heat_forcing",
+        "UV.ChargedSurvival.smoothing",
+        "UV.ChargedSurvival.smoothing_diagonal",
+        "UV.ChargedSurvival.uniform_kernel",
+        "UV.ChargedSurvival.diagonal_survival",
+        "UV.ChargedSurvival.two_scale_diagonal",
+        "UV.ChargedSurvival.compose",
+        "UV.ChargedSurvival.both"
+      ]
     },
     "unnumbered-126": {
       "status": "partial",
@@ -833,12 +887,18 @@
       "scope": "For unit duration powers, the all-charged finiteness condition for at least two intervals reduces to P < 8n − 3, and the one-interval charged sum diverges. The general beta-weighted simplex criterion is open."
     },
     "unnumbered-127": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every positive-time radial kernel given by a spectral Green basis, the two half-time columns have exactly the kernel as their inner product, including on the diagonal. Cauchy–Schwarz gives the displayed estimate with an absolute value and no multiplicative constant. This includes both charged and neutral implementations.",
       "lean": [
-        "UV.MovingChargedDepth.charged_kernel_symmetric",
-        "UV.MovingChargedDepth.charged_kernel_compose"
-      ],
-      "scope": "The charged spectral kernels are symmetric and compose exactly, supplying the two half-time rows. The final pointwise Cauchy–Schwarz estimate for all charges, including the neutral kernel, remains to be recorded."
+        "UV.ChargedSurvival.split",
+        "UV.ChargedSurvival.gram",
+        "UV.ChargedSurvival.symmetry",
+        "UV.ChargedSurvival.heatColumn_coe",
+        "UV.ChargedSurvival.compose",
+        "UV.ChargedSurvival.heat_cauchy",
+        "UV.ExpandedPositiveHeatGreen.exists_neutralRadialHeatData",
+        "UV.ExpandedPositiveHeatGreen.exists_chargedRadialHeatData"
+      ]
     },
     "unnumbered-128": {
       "status": "definition_or_hypothesis",
@@ -8638,6 +8698,59 @@
         "UV.Marginal.convolution",
         "UV.Marginal.fold_bounds",
         "UV.Marginal.fold_absolute"
+      ]
+    },
+    "unnumbered-109": {
+      "status": "verified",
+      "scope": "On the unshifted four-lattice with m>0, all positive-depth series converge absolutely. Multiplying by L² and using u=Lk gives a full-lattice step integral with masses Lm and transfer LQ. A common integrable majorant controls the cells at both poles. Dominated convergence and the massless continuum integral give −e²/(64π²) for any fixed Q, in particular axial Q. Reflections kill off-diagonal transverse entries and permutations equate the transverse diagonal entries.",
+      "lean": [
+        "UV.SoftMass.Torus.bubble_sum",
+        "UV.SoftMass.Torus.pair_eq",
+        "UV.SoftMass.Torus.term_zero",
+        "UV.SoftMass.Torus.sample_bound",
+        "UV.SoftMass.Torus.sample_sum",
+        "UV.SoftMass.Torus.sample_point",
+        "UV.SoftMass.Torus.bubble_limit",
+        "UV.SoftMass.Torus.tensor_summable",
+        "UV.SoftMass.Torus.off_sum",
+        "UV.SoftMass.Torus.transverse_scalar"
+      ]
+    },
+    "unnumbered-110": {
+      "status": "verified",
+      "scope": "For a finite nonnegative depth law, positive mass and fixed nonzero axial transfer, the spin entries are contracted over every internal transverse index before the absolute value. At fixed routing the sole dependence on depth is a shared positive exponential, giving the exact Tonelli exchange. The triangle inequality at fixed L gives the stated lower bound with n−1 photon factors. For e≠0 each n≥1 actually requires and suffices to have no atom at zero and a finite inverse 2n moment on (0,1]. The family tests every real inverse order. The result is for these connected chains, and does not require independent length draws.",
+      "lean": [
+        "UV.SoftMass.Torus.full_spin",
+        "UV.SoftMass.Torus.tensor_sum",
+        "UV.SoftMass.Torus.contract_sum",
+        "UV.SoftMass.Torus.contract_rate",
+        "UV.SoftMass.Torus.signed_average",
+        "UV.SoftMass.Torus.graph_cost_eq",
+        "UV.SoftMass.Torus.graph_lower_bound",
+        "UV.SoftMass.Torus.order_atom",
+        "UV.SoftMass.Torus.forced_moment",
+        "UV.SoftMass.Torus.route_upper",
+        "UV.SoftMass.Torus.common_depth_iff",
+        "UV.SoftMass.Torus.all_chains_iff",
+        "UV.SoftMass.Torus.chain_sum",
+        "UV.SoftMass.Torus.env_bound"
+      ]
+    },
+    "unnumbered-121": {
+      "status": "verified",
+      "scope": "For the actual charged Dirichlet heat flow, compare each implicit resolvent with the constant one and a decaying scalar plus the stationary wall exp(k(x−2r)), k=|j|/(16r⁴). Negative minima can occur only for x<2r. Closedness of the order cone and continuity give the pointwise bound exp(−t j²/(256r⁸))+exp(−|j|/(16r³)) on (0,1] and survival at most one.",
+      "lean": [
+        "UV.ChargedSurvival.Step.unit",
+        "UV.ChargedSurvival.wall_gradient",
+        "UV.ChargedSurvival.step_estimate",
+        "UV.ChargedSurvival.Step.local",
+        "UV.ChargedSurvival.local_potential",
+        "UV.ChargedSurvival.iteration",
+        "UV.ChargedSurvival.two_limits",
+        "UV.ChargedSurvival.survival_eq",
+        "UV.ChargedSurvival.survival_continuous",
+        "UV.ChargedSurvival.survival_coe",
+        "UV.ChargedSurvival.both"
       ]
     }
   }

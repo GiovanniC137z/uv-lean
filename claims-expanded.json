@@ -18328,15 +18328,23 @@
     {
       "label": "eq:g5M-induced",
       "source_line": 5450,
-      "status": "partial",
-      "scope": "At finite carrier and normal cutoff, the hidden matrix has zero upper-left inverse block and determinant (−1)^dim H |det H|² for every visited background. Its Schur complement is D₀+P†VP with P=CH⁻¹J, and the full determinant factors even when the reduced determinant vanishes. Convergence of the prescribed readout implies convergence of this reduced operator at fixed carrier cutoff. For the diagonal Poisson readout the exact matrix entry has both exponential end factors. The regulated normal elliptic problem and removal of the carrier cutoff in the interacting source are separate steps.",
+      "status": "verified",
+      "scope": "The hidden inverse has a zero upper-left block. Taking its Schur complement and retaining the full determinant gives the induced Dirac operator at the specified readout, including singular source matrices. The normal limit only assumes convergence to the prescribed readout on each carrier section. The Poisson matrix is self-adjoint and contributes both momentum factors. The free normalization, bordered identification, and separate graphwise carrier removal apply to the same parent.",
       "lean": [
+        "UV.SoftMass.Vertex.P_star",
+        "UV.SoftMass.Vertex.P_lattice",
+        "UV.SoftMass.Vertex.P_pack",
+        "UV.SoftMass.Vertex.induced_at_readout",
+        "UV.SoftMass.Vertex.induced_limit",
         "UV.ChargedDirichlet.hidden_inverse",
         "UV.ChargedDirichlet.hidden_determinant",
         "UV.ChargedDirichlet.induced_boundary",
         "UV.ChargedDirichlet.parent_determinant",
-        "UV.ChargedDirichlet.regulator_limit",
-        "UV.ChargedDirichlet.vector_vertex"
+        "UV.ChargedDirichlet.vector_vertex",
+        "UV.ChargedDirichlet.normal_parent_relative_pencil",
+        "UV.ChargedDirichlet.normal_bordered_parent_endpoints",
+        "UV.ExpandedFredholm.maxwell_normal_parent_pushforward",
+        "UV.ExpandedFredholm.dirac_parent_fixed_order_uv"
       ]
     },
     {
@@ -18363,6 +18371,29 @@
       "lean": [
         "UV.PhotonRings.covariance_ring_criterion",
         "UV.PhotonRings.all_rings_iff"
+      ]
+    },
+    {
+      "label": "eq:g5R-Ward-vertex",
+      "source_line": 5817,
+      "status": "verified",
+      "scope": "On the small Abelian chart differentiate the actual exponential conjugation of the sampled matrix. In each Fourier block i q ξ is the longitudinal projection and the charged commutator restores its bare coefficient. Only the transverse insertion has the product of two Poisson factors. The column formula gives the exact Ward contraction. Similarity preserves the determinant and the transported source contraction. The joint soft limit and the photon-only limit along each unit ray are proved separately.",
+      "lean": [
+        "UV.SoftMass.Vertex.restore_deriv",
+        "UV.SoftMass.Vertex.restore_det",
+        "UV.SoftMass.Vertex.transported_sources",
+        "UV.SoftMass.Vertex.potential",
+        "UV.SoftMass.Vertex.projected",
+        "UV.SoftMass.Vertex.longitudinal",
+        "UV.SoftMass.Vertex.first_variation",
+        "UV.SoftMass.Vertex.bare_det",
+        "UV.SoftMass.Vertex.symbol_column",
+        "UV.SoftMass.Vertex.sum_columns",
+        "UV.SoftMass.Vertex.ward",
+        "UV.SoftMass.Vertex.orthogonal",
+        "UV.SoftMass.Vertex.joint_soft",
+        "UV.SoftMass.Vertex.fixed_charge",
+        "UV.SoftMass.Vertex.soft_ray"
       ]
     },
     {
