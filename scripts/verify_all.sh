@@ -14,6 +14,7 @@ python3 scripts/supplemental.py
 python3 scripts/equations.py
 python3 scripts/displays.py
 python3 scripts/test_coverage_guards.py
+python3 scripts/test_focused.py
 lake build
 python3 scripts/audit.py
 (
@@ -26,6 +27,8 @@ python3 scripts/claims.py
 python3 scripts/supplemental.py --require-complete
 python3 scripts/equations.py --check-compiled
 python3 scripts/displays.py --check-compiled
+lake env lean FocusedComparison.lean
+python3 scripts/focused.py --ranges --check-compiled --check-jordan
 if "$REQUIRE_COMPLETE"; then
   python3 scripts/completeness.py
 fi

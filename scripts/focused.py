@@ -15,6 +15,7 @@ import re
 import subprocess
 
 import claims
+import corrected
 import current_displays
 from completeness import named_verdicts
 
@@ -210,6 +211,8 @@ def main():
             print(f"{first}–{last}  {label}")
             print("  displays ", " ".join(formulas) or "—")
             print("  targets  ", " ".join(targets) or "—")
+    revised, _ = corrected.check(data)
+    print(f"{len(revised)} corrected named results, including {len(corrected.SPECS)} proved replacements")
     verdicts = named_verdicts(data["claims"])
     projects = verdict_references(data["claims"])
     print(f"{verdicts['total']} named statements, {verdicts['verified']} proved, "
@@ -221,7 +224,8 @@ def main():
     if args.check_compiled:
         # Send one batch per 256 names in one process. Repeated dependencies
         # across named verdicts and the focused proof passages count once.
-        combined = names | projects["root"]
+        corrected.contracts()
+        combined = names | projects["root"] | corrected.proof_names()
         check_compiled(combined, "root")
         print(f"Checked {len(combined)} distinct root theorem references, including "
               f"{len(projects['root'])} cited by named verdicts and {len(names)} "

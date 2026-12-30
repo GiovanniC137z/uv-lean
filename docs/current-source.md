@@ -1,5 +1,7 @@
 # Current manuscript source index
 
+The [corrected index](corrected-named.md) lists the 197 unchanged results and the two proved replacements. The original statements and counterexamples remain below.
+
 The uploaded [UV.tex](../paper/current/UV.tex) has SHA-256 `cc9e923a68c5a8cd497f50ff6942dde43711d7027e760402bb4c3934003c1e18`.
 
 All 203 named environments and all 758 equation labels match their complete TeX environments in the pinned expanded edition byte for byte. The links below locate the statements in the current upload. The proof inventories describe the precise Lean scope and hypotheses. The source comparison checks neither the surrounding prose nor changes in the meaning of external definitions.

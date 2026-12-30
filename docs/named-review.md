@@ -6,12 +6,12 @@ Each entry links to the complete statement and selected Lean theorems. The [full
 
 The [current inventory](current-source.md) has 197 named results proved and two disproved as written. Neither disproved statement was among these 39. One allows [unbounded multiplicity of parallel arrows](../paper/current/UV.tex#L1686). The other lacks [measurability across a collar](../paper/current/UV.tex#L6750). Intermediate [labeled equations](equations-expanded.md) and [unnumbered displays](displays-expanded.md) have their own verdicts.
 
-### Why the count stops at 197
+### Why the original has 197 and the corrected edition has 199
 
-The two exceptions were already identified when this review began. Neither statement has been rewritten to make its verdict positive.
+The two exceptions were already identified when this review began. Both were corrected separately. The [revised index](corrected-named.md) and [proofs](corrections.md) keep the original verdicts visible.
 
-- **Visit cycles.** In the [one-slot counterexample](../UV/ManuscriptReviewNovInfiniteArrows.lean#L164), the arrows have summable operator norms and the pivot is invertible. Each arrow acts on a different block and contributes trace $1/4$. The sum therefore fails to be trace class. The determinants of the finite sections tend to zero. The [qualified results](expanded-scope.md#multiplicity-of-arrows-in-the-visit-cycle-proposition) cover several additional hypotheses. General successive pivots with arbitrary fractional Schatten weights still need a proof.
-- **Rough curvature.** The [two-vertex example](../UV/RoughCurvatureTwoVertexObstruction.lean#L169) has zero angular mean and squared norm two at every radius. Those pointwise tests cannot detect a nonmeasurable change of angular frequency with radius. The full positive heat sum fails joint almost-everywhere measurability. The [qualified trace estimate](../UV/CompletionRoughCurvatureAEMeasurable.lean#L180) uses radial almost-everywhere measurability of each angular Fourier coefficient.
+- **Visit cycles.** In the [one-slot counterexample](../UV/ManuscriptReviewNovInfiniteArrows.lean#L164), the arrows have summable operator norms and the pivot is invertible. Each arrow acts on a different block and contributes trace $1/4$. The sum therefore fails to be trace class. The determinants of the finite sections tend to zero. The [qualified results](expanded-scope.md#multiplicity-of-arrows-in-the-visit-cycle-proposition) cover several additional hypotheses. The [full corrected theorem](../UV/VisitDeterminant.lean) handles all successive pivots with arbitrary real weights, provided the total number of arrows is finite.
+- **Rough curvature.** The [two-vertex example](../UV/RoughCurvatureTwoVertexObstruction.lean#L169) has zero angular mean and squared norm two at every radius. Those pointwise tests cannot detect a nonmeasurable change of angular frequency with radius. The full positive heat sum fails joint almost-everywhere measurability. The [qualified trace estimate](../UV/CompletionRoughCurvatureAEMeasurable.lean#L180) uses radial almost-everywhere measurability of each angular Fourier coefficient. The [complete correction](../UV/RoughCurvatureCorrected.lean) includes the one-mark cancellation and the divergence of bare curvature on the original radial and duration space.
 
 ## How to check a statement
 

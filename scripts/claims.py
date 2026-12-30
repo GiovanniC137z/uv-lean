@@ -289,6 +289,8 @@ def markdown(data):
     ]
     if expanded:
         lines[4:4] = [
+            "**[Corrected edition](corrected-named.md)** · All 199 named results have proofs after "
+            "two explicit changes of hypothesis. The table here preserves the original wording and verdicts.", "",
             "This inventory covers labeled theorem-like environments in the expanded upload. "
             "Matching labels or statement text alone do not establish correspondence with the archived proof. "
             "See [checked equations](equations-expanded.md) for equation-level proofs and "
@@ -379,6 +381,8 @@ def current_index(expanded):
     checks = expanded["equation_checks"]
     lines = [
         "# Current manuscript source index", "",
+        "The [corrected index](corrected-named.md) lists the 197 unchanged results and the two "
+        "proved replacements. The original statements and counterexamples remain below.", "",
         f"The uploaded [UV.tex](../{filename}) has SHA-256 `{CURRENT_SHA}`.", "",
         f"All {len(claims)} named environments and all {len(equations)} equation labels "
         "match their complete TeX environments in the pinned expanded edition byte for byte. "
@@ -429,8 +433,11 @@ def main():
     expanded = extract("paper/expanded/UV.tex", EXPANDED_SHA, "verification-expanded.json",
                        baseline={c["label"]: c for c in data["claims"]})
     import current_displays
+    import corrected
+    corrected_index = corrected.markdown(*corrected.check(expanded))
     display_index = current_displays.check(expanded)
     files = {
+        ROOT / "docs" / "corrected-named.md": corrected_index,
         ROOT / "docs" / "displays-expanded.md": current_displays.markdown(display_index),
         ROOT / "docs" / "current-source.md": current_index(expanded),
         ROOT / "claims.json": json.dumps(data, indent=2, ensure_ascii=False) + "\n",
@@ -444,6 +451,7 @@ def main():
             path.write_text(expected)
         elif not path.exists() or path.read_text() != expected:
             raise SystemExit(f"Stale {path.name}; run python3 scripts/claims.py --write")
+    print("PASS: corrected named inventory, 197 inherited proofs plus two proved replacements")
     print("PASS: current upload SHA-256 and named/display correspondence")
     print(f"PASS: {len(data['claims'])} source environments; upload SHA-256 matches")
     print(f"PASS: {len(expanded['claims'])} expanded source environments; upload SHA-256 matches")

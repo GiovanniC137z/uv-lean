@@ -26,6 +26,17 @@ ROOT = Path(__file__).resolve().parents[1]
 class NamespaceAuditGuards(unittest.TestCase):
     """Consolidated proof files must retain every public proof root."""
 
+    def test_cached_parsing_observes_content_and_kind(self):
+        text = "namespace UV.A\ntheorem ok : True := by trivial\ndef n : Nat := 0\nend UV.A\n"
+        names = audit.source_theorem_names(text, "A.lean")
+        names.clear()
+        self.assertEqual(audit.source_theorem_names(text, "A.lean"), ["UV.A.ok"])
+        self.assertEqual(
+            audit.source_declaration_names(text, "A.lean", ("theorem", "lemma", "def")),
+            ["UV.A.ok", "UV.A.n"])
+        with self.assertRaisesRegex(SystemExit, "placeholder"):
+            audit.source_theorem_names(text.replace("by trivial", "by sorry"), "A.lean")
+
     def test_reopened_and_nested_namespaces(self):
         source = """
 noncomputable section First

@@ -7,6 +7,7 @@ from unittest.mock import patch
 import displays
 
 import focused
+import corrected
 
 
 class FocusedReviewTests(unittest.TestCase):
@@ -139,6 +140,48 @@ class FocusedReviewTests(unittest.TestCase):
         program = focused.proof_check({'UV.x"\n#check False'})
         self.assertNotIn("\n#check False", program)
         self.assertIn("some .thm", program)
+
+
+class CorrectedReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((focused.ROOT / "claims-expanded.json").read_text())
+        cls.rows, cls.anchors = corrected.check(cls.data)
+        cls.replacements = {k: (focused.ROOT / "paper/corrected" /
+                               (spec["file"] + ".tex")).read_text().rstrip()
+                            for k, spec in corrected.SPECS.items()}
+        cls.new = {**cls.anchors, **{k: (1, v) for k, v in cls.replacements.items()}}
+
+    def test_two_corrections_only(self):
+        self.assertEqual(len(self.rows), 199)
+        self.assertEqual(sum(r["status"] == "verified" for r in self.rows), 197)
+        corrected.compare(self.anchors, self.replacements, self.new)
+        with self.assertRaisesRegex(SystemExit, "two replacements"):
+            corrected.compare(self.anchors, self.replacements, self.anchors)
+        missing = dict(self.new)
+        del missing[next(iter(missing))]
+        with self.assertRaisesRegex(SystemExit, "label set"):
+            corrected.compare(self.anchors, self.replacements, missing)
+        for k in [next(k for k in self.new if k.startswith("eq:")), *self.replacements]:
+            with self.subTest(label=k), self.assertRaises(SystemExit):
+                corrected.compare(self.anchors, self.replacements, {**self.new, k: (1, "changed")})
+
+    def test_digest_and_counterexample(self):
+        for k in corrected.SPECS:
+            with self.subTest(label=k), self.assertRaisesRegex(SystemExit, "changed correction"):
+                corrected.check_text(k, (self.replacements[k] + " \n").encode())
+            for changes in ({"status": "verified"}, {"counterexample": "UV.anyOtherProof"}):
+                rows = [r if r["label"] != k else {**r, **changes} for r in self.data["claims"]]
+                with self.subTest(key=k), self.assertRaisesRegex(SystemExit, "counterexample"):
+                    corrected.verified_rows({"claims": rows}, self.anchors)
+
+    def test_no_credit_for_open_or_unsupported_results(self):
+        row = next(r for r in self.rows if r["status"] == "verified")
+        for changes in ({"status": "partial"}, {"lean": [], "lean_projects": {}},
+                        {"status": "assumption", "kind": "assumption"}):
+            rows = [r if r is not row else {**r, **changes} for r in self.data["claims"]]
+            with self.subTest(changed=list(changes)), self.assertRaises(SystemExit):
+                corrected.verified_rows({"claims": rows}, self.anchors)
 
 
 if __name__ == "__main__":

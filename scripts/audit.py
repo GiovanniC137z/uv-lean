@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate and check a transitive Lean axiom audit for every UV theorem."""
 import argparse
+from functools import lru_cache
 from pathlib import Path
 import re
 import subprocess
@@ -9,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
+# A coverage check visits the same 6,000+ modules for each ledger. Cache by
+# exact content within this process. Every pass still reads every file, and
+# edits, even in the same clock tick, force a fresh parse.
+@lru_cache(maxsize=8192)
 def code_only(text):
     """Remove Lean's nested comments and strings, preserving newlines."""
     result, i, depth = [], 0, 0
@@ -45,6 +50,11 @@ def code_only(text):
 
 
 def source_declaration_names(text, location="Lean source", kinds=("theorem", "lemma")):
+    return list(_declarations(text, location, tuple(kinds)))
+
+
+@lru_cache(maxsize=16384)
+def _declarations(text, location, kinds):
     """Track lexical namespaces and sections; compilation remains authoritative.
 
     A single-prefix regex misidentifies declarations in nested namespaces and
@@ -109,7 +119,7 @@ def source_declaration_names(text, location="Lean source", kinds=("theorem", "le
         raise SystemExit(f"Missing explicit namespace in {location}")
     if len(set(names)) != len(names):
         raise SystemExit(f"Duplicate source theorem names in {location}")
-    return names
+    return tuple(names)
 
 
 def source_theorem_names(text, location="Lean source"):
