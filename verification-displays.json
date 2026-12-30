@@ -427,13 +427,20 @@
       ]
     },
     "unnumbered-070": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Using the radial evaluation, the E₁ error estimate at zero and an explicit tail comparison, both extended costs are measurable and bound each other up to fixed affine factors. The integral iff holds for any finite joint law with nonnegative variance almost everywhere, without independence or absolute continuity. A zero atom gives two infinite expectations.",
       "lean": [
         "UV.jointBridgeBubble_exact",
+        "UV.jointBridgeBubble_at_separation",
         "UV.exponentialIntegral_error_bound",
-        "UV.exponentialIntegral_logarithmic_ratio"
-      ],
-      "scope": "The fixed-parameter bubble evaluation and the logarithmic growth of the exponential integral at zero are established. The two-sided global comparison for arbitrary joint laws, including atoms at b=0, remains open."
+        "UV.Joint.F_nonneg",
+        "UV.Joint.E_tail",
+        "UV.Joint.joint_cost_bounds",
+        "UV.Joint.extended_comparison",
+        "UV.Joint.variance_costs",
+        "UV.Joint.joint_law_iff",
+        "UV.Joint.zero_atom"
+      ]
     },
     "unnumbered-071": {
       "status": "definition_or_hypothesis",
@@ -8447,6 +8454,103 @@
         "UV.SewnScalar.continuous_cost",
         "UV.SewnScalar.short_limit",
         "UV.SewnScalar.weighted_criterion"
+      ]
+    },
+    "unnumbered-061": {
+      "status": "verified",
+      "scope": "Direct expansion of log(1+exp(−x)) and absolute summability of all integrated terms give ∫₀^∞ x^p log(1+exp(−x)) dx = p! η(p+2). For a≥0 the difference after the two displayed terms lies in [0,a⁴ log(2)/4].",
+      "lean": [
+        "UV.Length.log_integrable",
+        "UV.Length.fermi_moment",
+        "UV.Length.eta_positive",
+        "UV.Length.radial_difference",
+        "UV.Length.radial_error"
+      ]
+    },
+    "unnumbered-062": {
+      "status": "verified",
+      "scope": "The signed cyclic heat sum has positive partial-sum bounds and absolute convergence at each positive time. The Laplace identity for the Fermi logarithm and four-dimensional Poisson formula give the actual nonzero winding. Its integrated absolute cost is at most ℓ h⁴/((4π)² 2√π) times the stated integral for each w≠0, including zero mass.",
+      "lean": [
+        "UV.Length.transfer",
+        "UV.Length.density_bound",
+        "UV.Length.heat_log",
+        "UV.Length.poisson",
+        "UV.Length.wind_modes",
+        "UV.Length.weight_int",
+        "UV.Length.sequence_bound",
+        "UV.Length.winding_integral"
+      ]
+    },
+    "unnumbered-060": {
+      "status": "verified",
+      "scope": "The full shifted lattice sum of log(1+exp(−ℓ√λ)) is summable. Subordination, four-dimensional Poisson summation and radial Fubini give its coefficients 3h⁴η(5)/(4π²) and h⁴m²η(3)/(8π²). The absolute remainder is bounded by h⁴m⁴ log(2)/(32π²) plus ℓ times an angle-independent integrable winding constant. At zero mass only the ℓ term remains.",
+      "lean": [
+        "UV.Length.heat_modes",
+        "UV.Length.poisson",
+        "UV.Length.spectral_trace",
+        "UV.Length.zero_winding",
+        "UV.Length.error_int",
+        "UV.Length.remainder_bound",
+        "UV.Length.leading_pos",
+        "UV.Length.mass_pos",
+        "UV.Length.log_decomposition",
+        "UV.Length.uniform_expansion",
+        "UV.Length.zero_mass_expansion"
+      ]
+    },
+    "unnumbered-063": {
+      "status": "verified",
+      "scope": "For h, λ, m positive and b(θ)=c₄(2−cos θ), the lattice sum itself admits two angle derivatives bounded by ℓ times a uniform constant. The critical densities admit every real power. Differentiating both uncut integrals and the boundary normalization gives the stated Hessian of log Z at zero, with the actual second derivative of the mode logarithm and both finite inverse fourth moments. The exponent limits also give the full normalizability test for arbitrary positive b with arbitrary real boundary power s and polynomial weight.",
+      "lean": [
+        "UV.Length.waves",
+        "UV.Length.slope_cap",
+        "UV.Length.heat_derivs",
+        "UV.Length.log_derivatives",
+        "UV.Length.integrable_envelope",
+        "UV.Length.law_bound",
+        "UV.Length.law_derivatives",
+        "UV.Length.law_int_power",
+        "UV.Length.allowance_int",
+        "UV.Length.part_derivatives",
+        "UV.Length.inverse_fourth",
+        "UV.Length.log_hessian",
+        "UV.Length.hessian_integrable",
+        "UV.Length.boundary_weight",
+        "UV.Length.log_partition",
+        "UV.Length.wilson_response",
+        "UV.Length.next_limit",
+        "UV.Length.positive_limit",
+        "UV.Length.negative_limit",
+        "UV.Length.preparation_iff"
+      ]
+    },
+    "unnumbered-064": {
+      "status": "verified",
+      "scope": "For m=0 and b=c₄ independent of θ, the full length integral is finite and positive at every Wilson angle. Removing just the zero Fourier mode leaves an O(ℓ) derivative with zero value at the origin. Separate differentiable extensions, each dominated before length integration, give the two stated one-sided derivatives of the normalized log partition. The first positive length moment is finite and strictly positive, so the log is not differentiable there. The inverse moment of order u exists exactly for u<1/2.",
+      "lean": [
+        "UV.Length.trace_error",
+        "UV.Length.zero_mass_expansion",
+        "UV.Length.gap_shift",
+        "UV.Length.regular_bound",
+        "UV.Length.regular_deriv",
+        "UV.Length.residual_long",
+        "UV.Length.cushion_int",
+        "UV.Length.residual_bound",
+        "UV.Length.stripped_integral",
+        "UV.Length.stripped_deriv",
+        "UV.Length.residualD_zero",
+        "UV.Length.extension_agrees",
+        "UV.Length.extension_derivative",
+        "UV.Length.extension_bound",
+        "UV.Length.extension_int",
+        "UV.Length.fixed_int",
+        "UV.Length.massless_Z_pos",
+        "UV.Length.first_int",
+        "UV.Length.mean_pos",
+        "UV.Length.modified_deriv",
+        "UV.Length.half_slope",
+        "UV.Length.massless_cusp",
+        "UV.Length.critical_inverse_moments"
       ]
     }
   }

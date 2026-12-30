@@ -30,6 +30,31 @@ The factor of three comes from the transverse polarization sum. For a nonzero no
 
 The geometry also matters. [Horizontal differentiation](UV/CircleHorizontalAction.lean) gives the minimal coupling and the angular potential. [Opposite insertions](UV/CircleChargePlacement.lean) select different heat operators when adjacent and when separated. On the quartic end [the uniform bound](UV/ChargedUniformSeam.lean) uses one set of constants for all $|j|\ge 1$. The [neutral Hom channel](UV/SpinHomFrame.lean) has an inverse-square term $(2+16w^2)/r^2$ after the common charge cancels. Individual charged legs can therefore have stronger short-time suppression than their neutral combination.
 
+### How the charged vacuum changes a length average
+
+On a square four-torus of side $h$ consider the one-species determinant with a Wilson angle $\theta$ on the first cycle. Let $g_\ell$ be the logarithm of the determinant of $I+\exp(-\ell\sqrt{L_\theta})$, with $L_\theta$ the covariant Laplacian plus $m^2$. Lean derives the [uniform expansion](UV/FermiLengthExpansion.lean) from the shifted four-dimensional mode sum. With $\eta$ the alternating zeta function, the bound is
+
+$$
+\left|g_\ell(\theta) - \frac{c_4}{\ell^4}+\frac{c_2}{\ell^2}\right|
+\le \frac{h^4 m^4\log 2}{32\pi^2}+\ell C(h),\qquad
+c_4=\frac{3h^4\eta(5)}{4\pi^2},\quad c_2=\frac{h^4m^2\eta(3)}{8\pi^2}.
+$$
+
+For positive $b,\lambda,s$ and nonnegative $m$, [the exact test](UV/FermiThreshold.lean) is for the integral of $\ell^p\exp(-\lambda\ell-b/\ell^s+g_\ell(\theta))$ on the whole positive half-line.
+
+| Preparation | Powers with finite integral |
+| --- | --- |
+| $s>4$, or $s=4$ and $b>c_4$ | All real $p$ |
+| $s=4,\ b=c_4,\ m>0$ | All real $p$ |
+| $s=4,\ b=c_4,\ m=0$ | Exactly $p>-1$ |
+| $s<4$, or $s=4$ and $b<c_4$ | None |
+
+The probability density before including the determinant uses $p=-1/2$. At criticality, an inverse length moment of order $u$ therefore requires $u<1/2$ in the massless case. At positive mass the negative $\ell^{-2}$ term controls every inverse moment.
+
+Write $Z$ for the ratio of the integrals with and without the determinant. For $m>0$ and $b(\theta)=c_4(2-\cos\theta)$, [differentiation of the ratio](UV/FermiAngleResponse.lean) gives an expectation of $g_\ell''(0)$ **plus** $c_4$ times the change in the mean inverse fourth power from the weighted to the original law. At zero mass with $b=c_4$ held fixed, the [one-sided derivatives](UV/FermiCusp.lean) of $\log Z$ are $+\mathbb E_{P_0}\ell/(2h)$ on the left and $-\mathbb E_{P_0}\ell/(2h)$ on the right. Here $P_0$ includes the determinant at zero angle. The cusp comes from one Fourier mode. All other modes together give zero first derivative at the origin.
+
+These conclusions apply to the specified finite-volume model. They explain why both the choice of boundary law and the integration over a shared length need to enter a proposed physical action.
+
 ## Editions and reproducibility
 
 | Text being checked | Named results | Record |
