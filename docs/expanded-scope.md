@@ -8,6 +8,20 @@ The [current source index](current-source.md) records 197 proved named results a
 
 The [proof guide to the 39 previously open statements](named-review.md) links the source statements to selected Lean declarations. The [companion file](../FocusedComparison.lean) prints the theorem types and checks the declarations.
 
+### The exponential estimate on the charge interval
+
+The [weak-charge proof](../paper/current/UV.tex#L9558) bounds an entire interval of charges at each depth $r$. Let $F$ include the radial probability density and Maxwell average of the unnormalized action with its determinant, any fixed finite open minor and a charge-independent probe insertion $J$. For the matched radial coefficients with $0<\alpha\le 2$, $K\ge 0$, $\lambda\ge 0$ and $7\alpha-6+4\lambda>0$, [the supremum](../UV/CriticalWilsonExponentialWindow.lean) satisfies
+
+$$
+\sup_{|e|\le K r^\lambda}|\partial_e^n F(r,e)|
+\le C_n\exp(-c r^{-\gamma}),\qquad
+\gamma=\tfrac13\min(3\alpha,7\alpha-6+4\lambda).
+$$
+
+Here $0<r\le1$. The [rate calculation](../UV/CriticalWilsonExponentialPowers.lean) gives this exponent directly. The constant $c>0$ works simultaneously for every finite order. The prefactor may depend on the order. Both can be chosen uniformly for $J$ in a bounded subset of $L^2$ of the Maxwell law. This includes the source polynomials and exponentials after translation to the Gaussian density. With $\lambda=0$ this covers each fixed compact interval if $\alpha>6/7$. The quartic chart $\alpha=1$ then has $\gamma=1/3$. At $\alpha=6/7$ the argument uses a shrinking interval. It gives no positive rate at $\lambda=0$ there.
+
+To see why the bound is uniform, take $R=2r^{-\gamma/2}$. The [projection estimate](../UV/CriticalWilsonExponentialSpend.lean) costs at most a constant times $R^4 r^{3\gamma}$ in the reciprocal of the determinant saving. Meanwhile the bad set has probability at most $\exp(-R^2)$. Both exponents therefore grow like $r^{-\gamma}$. The [same measurable set](../UV/CriticalWilsonExponentialRoom.lean) works for all charges in the interval. [Weighted products](../UV/CriticalWilsonExponentialYoung.lean) control its contribution using a fourth moment of the polynomial sample bound and only the second moment of $J$. The [averaged bound](../UV/CriticalWilsonExponentialFinal.lean) applies even with the norm inside the Maxwell integral. It concerns each finite derivative order and supplies no convergence radius for the infinite Taylor series.
+
 ### Sharp Maxwell and Fourier estimates
 
 The [charge derivatives](../paper/current/UV.tex#L9342) and the [input gradient](../paper/current/UV.tex#L9409) give different moment problems. All lifted chords see one Maxwell sample. The [Gaussian estimate](../UV/CriticalWilsonMixedNormGauss.lean) treats every real exponent $h\ge1$, including zero variance. [Minkowski's integral inequality](../UV/CriticalWilsonMixedNormMinkowski.lean) carries the moment bounds through the unit chord, all windings and the spin cell. At $h=2$ the final integral uses Tonelli.

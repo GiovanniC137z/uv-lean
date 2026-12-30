@@ -8191,6 +8191,43 @@
         "UV.CriticalWilson.MixedNorm.exception"
       ],
       "scope": "The derivative of the physical kernel with respect to each input coordinate is the sum of differentiated lifts. Its L² norm over endpoints, spin and four axes is dominated by one measurable real Y per depth and width for all charges |e| ≤ K and all deterministic shifts with a common value and first derivative bound. For every real h ≥ 2 the Lʰ norm of Y is at most C √h σ⁻³ (σ⁻² + K²(r⁻² + σ r⁻³))^(1/2), with the fixed-range version and its shrinking-window dependence. The proof establishes the exponential tail and treats compact smooth shift families."
+    },
+    "unnumbered-221": {
+      "status": "verified",
+      "lean": [
+        "UV.CriticalWilson.Exponential.rate_pos",
+        "UV.CriticalWilson.Exponential.quartic",
+        "UV.CriticalWilson.Exponential.lift_two",
+        "UV.CriticalWilson.Exponential.lift_sq",
+        "UV.CriticalWilson.Exponential.lift_cost",
+        "UV.CriticalWilson.Exponential.scale_ramp",
+        "UV.CriticalWilson.Exponential.scale_radius",
+        "UV.CriticalWilson.Exponential.small_power",
+        "UV.CriticalWilson.Exponential.small_rate",
+        "UV.CriticalWilson.Exponential.fourth",
+        "UV.CriticalWilson.Exponential.shrinking",
+        "UV.CriticalWilson.Exponential.above",
+        "UV.CriticalWilson.Exponential.spend_radius",
+        "UV.CriticalWilson.Exponential.gain_radius",
+        "UV.CriticalWilson.Exponential.event_meas",
+        "UV.CriticalWilson.Exponential.shifts",
+        "UV.CriticalWilson.Exponential.room",
+        "UV.CriticalWilson.Exponential.weighted_young",
+        "UV.CriticalWilson.Exponential.rare_young",
+        "UV.CriticalWilson.Exponential.average_young",
+        "UV.CriticalWilson.Exponential.price_pos",
+        "UV.CriticalWilson.Exponential.expected",
+        "UV.CriticalWilson.Exponential.marked",
+        "UV.CriticalWilson.Exponential.maxwell",
+        "UV.CriticalWilson.Exponential.polynomial",
+        "UV.CriticalWilson.Exponential.absorb",
+        "UV.CriticalWilson.Exponential.integrated",
+        "UV.CriticalWilson.Exponential.window_bound",
+        "UV.CriticalWilson.Exponential.supremum",
+        "UV.CriticalWilson.Exponential.weak_charge",
+        "UV.CriticalWilson.Exponential.quartic_chart"
+      ],
+      "scope": "The literal supremum over the full closed charge interval is bounded by C exp(−c r^(−γ)) at each radial coordinate in (0,1]. Here γ = min(3α, 7α−6+4λ)/3 for α ≤ 2. The constants cover every fixed charge order and finite open minor, uniformly for insertions bounded in L² of the Maxwell law. A single exceptional set at each depth suffices for the entire interval. The estimate is proved also for the average of the norm before cancellation."
     }
   }
 }
