@@ -7,7 +7,7 @@ noncomputable section
 open Filter MeasureTheory Real Set UV.WeightedRadial
 open scoped Topology
 namespace UV.FreeSlopeTip
-private theorem flux_interval {a b : ℝ} (hab : a<b) (p u v : ℝ→ℝ)
+theorem flux_interval {a b : ℝ} (hab : a<b) (p u v : ℝ→ℝ)
     (hp : ∀ r∈Ioo a b, 0<p r) (hu : ContinuousOn u (Icc a b)) (ha : 0≤u a) (hb : 0≤u b)
     (du : ∀ r∈Ioo a b, HasDerivAt u (p r*v r) r)
     (dv : ∀ r∈Ioo a b, u r<0 → ∃ z : ℝ, z<0 ∧ HasDerivAt v z r) :
@@ -38,7 +38,7 @@ private theorem flux_interval {a b : ℝ} (hab : a<b) (p u v : ℝ→ℝ)
 
 /-- Compare fluxes on a positive interval whose singular endpoint is only
 attained as a limit. A negative interior difference forces decreasing flux. -/
-private theorem tip_comparison {R : ℝ} {p u v : ℝ→ℝ}
+theorem tip_comparison {R : ℝ} {p u v : ℝ→ℝ}
     (hp : ∀ r∈Ioo 0 R, 0<p r) (hc : ContinuousOn u (Ioc 0 R))
     (hu : Tendsto u (𝓝[>] (0:ℝ)) (𝓝 0)) (edge : 0≤u R)
     (du : ∀ r∈Ioo 0 R, HasDerivAt u (p r*v r) r)

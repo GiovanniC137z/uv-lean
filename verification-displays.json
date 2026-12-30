@@ -1308,27 +1308,41 @@
       "scope": "Specifies the auxiliary Volterra equation for h on a tail in the optical coordinate. Contraction, the limiting normalization and the differential equation are separate assertions."
     },
     "unnumbered-161": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For an admitted profile agreeing near zero with c r^3 log(1/r)^(-β), β>1, c>0, the actual normalized lowest mode and the full spin product at lapse κr on any fixed reciprocal lattice give finite mass exactly for β>3 or β=3 with q/c above D. Every positive inverse moment then exists. At equality the positive logarithmic correction forces divergence. The two-sided clock and its limit follow from integration, without a ground-density or determinant asymptotic as an input.",
       "lean": [
-        "UV.FreeSlopeTip.conformal_ground_density",
-        "UV.HeatLinkDeterminant.radialVacuumLog_asymptotic"
-      ],
-      "scope": "The charged density and leading determinant asymptotic are established for the comparison. The logarithmically corrected profile clock, the matched subleading divergence and the full case distinction remain open."
+        "UV.LogProfile.verdict",
+        "UV.LogProfile.strict_accept",
+        "UV.LogProfile.strict_reject",
+        "UV.LogProfile.duration_bounds",
+        "UV.LogProfile.cost_ratio",
+        "UV.LogProfile.density_log",
+        "UV.LogProfile.rest",
+        "UV.FreeSlopeTip.conformal_ground_density"
+      ]
     },
     "unnumbered-162": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every fixed reciprocal basis with cell covolume (2π)^4/V, comparison of fundamental cells with inner and outer balls gives the physical volume coefficient and a uniform boundary error bounded by C(1+(y/(κr))^(3/2)) for all κ,r>0 and y≥0, including the zero mode.",
       "lean": [
-        "UV.EuclideanLattice.translated_ball_count"
-      ],
-      "scope": "An upper bound on the translated grid count holds for cubic grids. The volume coefficient and the boundary remainder for a general reciprocal lattice remain open."
+        "UV.LogProfile.count_estimate",
+        "UV.LogProfile.boundary",
+        "UV.LogProfile.cells"
+      ]
     },
     "unnumbered-163": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The actual free determinant has the sharper two-sided expansion r² log Z = D L³ + 3D L² log L + O(L²), L=log(1/(2m²κr)), D=V/(192π²κ²). In ℓ=log(1/r) the normalized surplus tends to 3D. The stated lower bound holds with any fixed 0<c₂<3D. Both estimates include sampling in every cell and integrate the central-cell error.",
       "lean": [
-        "UV.HeatLinkDeterminant.free_log_physical_volume",
-        "UV.HeatLinkDeterminant.radialVacuumLog_asymptotic"
-      ],
-      "scope": "The free logarithm has the stated leading term at physical cell covolume. The positive subleading logarithmic correction needed to decide equality is still open."
+        "UV.LogProfile.physical_lower",
+        "UV.LogProfile.physical_two_term",
+        "UV.LogProfile.radial_gain",
+        "UV.LogProfile.lower_integral",
+        "UV.LogProfile.lift_sample",
+        "UV.LogProfile.upper_integral",
+        "UV.LogProfile.cap_uniform",
+        "UV.LogProfile.cap_integral"
+      ]
     },
     "unnumbered-164": {
       "status": "verified",
@@ -9173,6 +9187,35 @@
         "UV.FixedShape.soft_limit",
         "UV.FixedShape.Isotropic.finite",
         "UV.FixedShape.Isotropic.strict"
+      ]
+    },
+    "unnumbered-166": {
+      "status": "verified",
+      "scope": "For any fixed C² switch and common C² outer extension as in the text, at every sufficiently small real h the constructed profile has curvature action ≤C/h. A fixed outer test bounds the lowest energy. Flux comparison from a maximum of the normalized positive Friedrichs mode gives mass ≥h³ exp(-C/h)/C on [h,2h]. The same finite dyadic reference law with explicit outer slope four has infinite free mass for every α≥1/2 while each individual free mass exists with all inverse moments for 0<α<3/2.",
+      "lean": [
+        "UV.MovingCollar.uniform_family",
+        "UV.MovingCollar.admitted",
+        "UV.MovingCollar.action_le",
+        "UV.MovingCollar.from_metric",
+        "UV.MovingCollar.shell_mass",
+        "UV.MovingCollar.lower_barrier",
+        "UV.MovingCollar.normalized_peak",
+        "UV.MovingCollar.ground_window",
+        "UV.MovingCollar.lower",
+        "UV.MovingCollar.uniform",
+        "UV.MovingCollar.zoom_acceleration",
+        "UV.MovingCollar.core_cost",
+        "UV.MovingCollar.clock_le",
+        "UV.MovingCollar.individual",
+        "UV.MovingCollar.core_clock",
+        "UV.MovingCollar.radial_rates",
+        "UV.MovingCollar.threshold",
+        "UV.MovingCollar.fails",
+        "UV.MovingCollar.beats",
+        "UV.MovingCollar.contribution_lower",
+        "UV.MovingCollar.sharpness",
+        "UV.MovingCollar.example_switch",
+        "UV.MovingCollar.fixed_slope_example"
       ]
     }
   }

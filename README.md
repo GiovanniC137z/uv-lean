@@ -19,6 +19,18 @@ Lean 4 proofs for Giovanni Joseph Chiappone’s research on ultraviolet converge
 
 The 199 include obstruction theorems. This count establishes neither convergence of the infinite series nor the physical assumptions, empirical accuracy, or UV finiteness of every proposed interaction. [Labeled equations](docs/equations-expanded.md) and [unnumbered displays](docs/displays-expanded.md) are tracked separately and overlap the named results.
 
+### When is a finite result stable under a change of geometry?
+
+For the free heat-link spin product on a fixed four-torus, take mass $m>0$, volume $V$, lapse $\sigma^2=\kappa r$ with $\kappa>0$, $D=V/(192\pi^2\kappa^2)$ and $L=\log(1/(2m^2\kappa r))$. The [two-term estimate](UV/LogTwoTerm.lean) gives
+
+$$
+r^2\log Z_0(r)=D L^3+3D L^2\log L+O(L^2).
+$$
+
+For a charged lowest mode with $q=|j|>0$ and an admitted profile equal near the tip to $c r^3\log(1/r)^{-\beta}$, $c>0$ and $\beta>1$, the [normalization](UV/LogVerdict.lean) is finite exactly when $\beta>3$ or $\beta=3$ and $q/c>D$. All inverse moments then exist. At equality of the two leading terms the positive second term forces divergence.
+
+A [single dyadic family](UV/MovingJoint.lean) with outer slope four shows what can happen even at fixed volume. Give the radius $h=2^{-n}$ weight $h$ for all sufficiently large $n$. With lapse $\kappa r^\alpha$, for $1/2\le\alpha<3/2$ each profile separately has finite normalization and every inverse moment. Their positive mixture has infinite free mass. The [shell estimates](UV/MovingVerdict.lean) control the curvature action and the actual lowest mode on the same profiles. To justify an average over geometries one must control the approach to the tip uniformly or supply an integrable bound for the chosen reference measure.
+
 ### What survives at a zero eigenvalue?
 
 Even at finite resolution, differentiating a nonnegative matrix $L$ does not automatically differentiate its positive root $A=\sqrt{L+M^2 I}$. With $L(u)=u^2$ and $M=0$ the root is $|u|$. The [sharp criterion](UV/GaplessDecision.lean) at a point $u$ on a differentiable two-sided path uses the fixed orthogonal projection $E_0$ onto $\ker A(u)$. At fixed depth $r>0$,
