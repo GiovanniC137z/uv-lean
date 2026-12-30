@@ -1084,7 +1084,38 @@ The [relative Wilson chord proposition](../paper/current/UV.tex#L9758) has two c
 
 In the [local replacement](../paper/current/UV.tex#L25049-L25234), two distant matter loops read a spatially correlated field. They no longer read one common random radius. The [joint theorem](../UV/LocalNormalResult.lean) applies to the onsite hopping model at zero electric charge and to the smeared Dirac bilinear coupled to a sine and a positive scalar quartic. Both use $a=L_*(1+X^2)^{-\delta/3}$ and $\tau=a^2$, with $0<\delta<3/5$ and positive masses. The width has no positive uniform lower bound.
 
-**Finite regions at fixed coupling.** The [free representation data](../UV/LocalNormalVacuum.lean) include a dense bounded cylindrical core in Gaussian coordinates, the canonical field and number identities, and the massive packet covariance. On the matter side the construction uses the [onsite particle and hole slots](../UV/LocalNormalPair.lean) or the [smeared spinor anticommutator](../UV/LocalNormalDirac.lean) and the [scalar vacuum law](../UV/LocalNormalPhi.lean). The proof derives the interacting form bound directly. If $C_h$ is the spatial integral of the absolute equal-time normal covariance and $q_0$ is the free form, [Schur and Parseval estimates](../UV/LocalNormalNumber.lean) with the canonical commutator give
+#### One Gaussian field for all the local measurements
+
+The [common process theorem](../UV/LocalNormalSpectrumResult.lean#L21) chooses a single probability space before choosing the slab, region, perturbative order or graph. It supplies a jointly measurable real field $X_t(x)$. For $M>0$ and a real smooth compactly supported packet $h$, put $\Omega(k)=\sqrt{M^2+|k|^2}$ and $\rho(k)=|\widehat h(k)|^2/(2\Omega(k))$. The Fourier transform in $\widehat h$ uses $e^{-i k\cdot x}$. The [proper-time integral](../UV/LocalNormalSpectrumSchwinger.lean) and [Fourier identity](../UV/LocalNormalSpectrumRepresentation.lean#L50) give
+
+$$
+ C(t,x)=\int_{\mathbb R^3} e^{i k\cdot x}\rho(k)e^{-\Omega(k)|t|}
+                     \frac{d^3k}{(2\pi)^3}.
+$$
+
+This includes $t=0$. Plancherel gives $C(0,0)>0$ for every nonzero packet, even if it changes sign. The [positive rescaling](../UV/LocalNormalSpectrumResult.lean#L45) to $C(0,0)=1$ preserves radial symmetry. The time profile $\mathbf 1_{s\le t}\sqrt{2\Omega}\,e^{\Omega(s-t)}$ has norm one and overlap $e^{-\Omega|t-u|}$ with the profile at $u$. Thus all finite space-time covariance matrices are Gram matrices. The [time-reflected matrix](../UV/LocalNormalSpectrumReflection.lean#L43) with entries $C(t_i+t_j,x_i-x_j)$ is also positive semidefinite for $t_i\ge0$. This last statement concerns the free normal two-point function alone. It leaves the counterexamples for general Laplace weights intact.
+
+The [finite laws](../UV/LocalNormalSpectrumLaw.lean#L40) agree with the Gaussian law in the graph calculation, even when readings coincide and the covariance is singular. All products of components used in the connected recursion are integrable. The [onsite and mixed terms](../UV/LocalNormalSpectrumComponents.lean#L58) and [conversion contacts](../UV/LocalNormalSpectrumConversion.lean) can therefore be evaluated on this one field. Both legs of a contact use the same reading. The [rooted volume limit](../UV/LocalNormalSpectrumComponents.lean#L77) and [joint conversion integral](../UV/LocalNormalSpectrumConversion.lean#L64) hold with these actual random variables.
+
+For a bounded cube $D$ with volume $V$, let $C_D$ have [kernel](../UV/LocalNormalSpectrumOperator.lean#L46) $C(0,x-y)$ on real $L^2(D)$. The spectral supremum $L=\sup_k\rho(k)$ is finite since $L\le\|h\|_1^2/(2M)$. Restricting the Fourier analysis operator to the region gives [the norm bound](../UV/LocalNormalSpectrumOperator.lean#L25) $\|C_D\|\le L$. Real Parseval and unit variance give [the trace](../UV/LocalNormalSpectrumCompact.lean#L26) $\operatorname{Tr}C_D=V$. Compactness and a real eigenbasis follow. For $0\le4\epsilon L\le1$ and $\epsilon\ge0$, the [continuum formula](../UV/LocalNormalSpectrumMoment.lean#L48) is
+
+$$
+ \log\mathbb E\exp\!\left(\epsilon\int_D X_t(x)^2\,d^3x\right)
+ =-\frac12\sum_j\log(1-2\epsilon\lambda_j)\le2\epsilon V .
+$$
+
+The eigenvalues $\lambda_j$ can include zeros. The proof identifies projections of the original field, evaluates finite products and justifies the infinite sum by monotone convergence. There is no momentum cutoff. For every $b>0$ and $0<\delta<3/5$, absorb $b(1+u^2)^{5\delta/3}$ into a constant plus $\epsilon u^2$. The [resulting estimate](../UV/LocalNormalSpectrumUniform.lean#L46) is
+
+$$
+ 0\le\log\mathbb E \exp\!\left(b\int_D (1+X_t(x)^2)^{5\delta/3}\,d^3x\right)
+ \le C_b V .
+$$
+
+The constant is independent of the time and the region. This controls each time slice in expectation. It gives no estimate of the expectation of a supremum over time.
+
+#### From the free representation to finite regions
+
+**Finite regions at fixed coupling.** The [free representation data](../UV/LocalNormalVacuum.lean) include a dense bounded cylindrical core in Gaussian coordinates, the canonical field and number identities, and a frame for the massive packet covariance. The [packet frame](../UV/LocalNormalSpectrumFrame.lean) and Gaussian law above supply the normal two-point data. The operator identities on the common free core remain hypotheses. On the matter side the construction uses the [onsite particle and hole slots](../UV/LocalNormalPair.lean) or the [smeared spinor anticommutator](../UV/LocalNormalDirac.lean) and the [scalar vacuum law](../UV/LocalNormalPhi.lean). The proof derives the interacting form bound directly. If $C_h$ is the spatial integral of the absolute equal-time normal covariance and $q_0$ is the free form, [Schur and Parseval estimates](../UV/LocalNormalNumber.lean) with the canonical commutator give
 
 $$
 \int_D \|X(c)v\|^2\,d^3c

@@ -13,7 +13,13 @@ From the root of the verification branch, build both default targets and open th
 ```sh
 lake build
 lake env lean FocusedComparison.lean
+python3 scripts/test_focused.py
+python3 scripts/focused.py --ranges --check-compiled
 ```
+
+The last command verifies the selection against the ordered labels open at the starting revision. It checks the links from this guide to the pinned TeX statements and selected Lean types. It also checks every displayed result and direct reference in the 39 proof passages. The printed ranges include the immediate proof. In entry 35 the argument follows the proposition in prose up to the next paragraph heading.
+
+The 52 distinct direct references resolve to 48 proved results and four explicit inputs. Some targets also occur among the 39 statements or the displayed results. The script checks that **every** theorem name in these records has theorem kind in the compiled Lean environment. It does not recursively classify every reference in the rest of the manuscript. Run the full audit separately as described in the [repository instructions](../README.md).
 
 Compare the indicated TeX statements with the theorem types and the definitions they use. Lean checks the proofs of the formal statements. The correspondence to the text is a separate mathematical review. The default audit covers every project theorem and checks transitive axiom dependencies.
 
@@ -34,6 +40,7 @@ The [additional Lean types](../FocusedComparison.lean#L215) include intermediate
 | 5–6 | Does differentiating along the charge curve retain its curvature term? | The [second derivative](../UV/CriticalWilsonLogSource.lean#L20) includes the first differential applied to the second marked kernel. The [exponential bound](../UV/CriticalWilsonExponentialWindow.lean#L28) covers the whole charge window. |
 | 4–6 | Must one mode sum be taken first? | The [joint coefficient limit](expanded-scope.md#a-joint-limit-for-the-wilson-coefficients) permits independent finite sets. At each electric order the [vacuum section](../UV/CriticalWilsonJointVacuum.lean#L37) has a positive constant term. |
 | 12 | Does the time bound cover all subintervals? | The [weights](../UV/MovingSeamMaxIntervals.lean#L37) act on the common trajectory. The [maximal and frequency estimates](../UV/MovingSeamMaxSlab.lean#L54) are uniform over the intervals. |
+| 33–34 | Do samples at different times come from a common field? | The [common process](../UV/LocalNormalSpectrumResult.lean#L21) has the [required joint laws](../UV/LocalNormalSpectrumLaw.lean#L40). The [time-slice bound](../UV/LocalNormalSpectrumUniform.lean#L46) holds uniformly in time and region. |
 | 35 | Where is the soft momentum factor for each label obtained? | Starting with the [rooted coupled square](../UV/PairPlaneMixedRoot.lean#L20), the [bound](../UV/PairPlaneMixedTotal.lean#L39) retains both labels at a contact. |
 
 ## Heat traces, Wilson determinants and the magnetic limit
@@ -240,11 +247,13 @@ For the prescribed harmonic mode and onsite vacuum endpoints, the bound retains 
 
 For $0<\delta<3/5$, finite slab duration and nonnegative scalar quartic coupling, both finite-region Hamiltonians are semibounded and $|\log Z_D(T)|\le C_T V$ for cubes of volume $V\ge1$. Integrability in relative centers gives volume limits at each fixed order, in hopping at zero electric charge for the first model and jointly in $(g,y,\lambda)$ for the second.
 
+For the [spatially smeared normal field](expanded-scope.md#one-gaussian-field-for-all-the-local-measurements), Lean now derives the covariance from the proper-time integral. On real $L^2(D)$ it has trace $V$ and norm at most $L=\sup_k|\widehat h(k)|^2/(2\sqrt{|k|^2+M^2})$. For $0\le4\epsilon L\le1$ and $\epsilon\ge0$ the [exact logarithmic formula](../UV/LocalNormalSpectrumMoment.lean#L48) gives $\log \mathbb E \exp(\epsilon\int_D X_t(x)^2\,d^3 x)\le 2\epsilon V$. The [connected coefficients](../UV/LocalNormalSpectrumComponents.lean#L77) use this same process. The Hamiltonian proof also needs the canonical identities on the free core.
+
 [`prop:replacement-local-normal-uv`](../paper/current/UV.tex#L25099-L25112) · [Lean types](../FocusedComparison.lean#L180-L182) · [`replacement_local_normal_uv`](../UV/LocalNormalResult.lean#L27) · [`joint_extensive`](../UV/LocalNormalJointLimit.lean#L44) · [`rooted`](../UV/LocalNormalRooted.lean#L28)
 
 ### 34. The conversion Hamiltonian and the forward cone
 
-At every nonnegative conversion strength, the full-space Hamiltonian is nonnegative and self-adjoint with invariant vacuum and joint spectral support $E\ge|\mathbf P|$. At positive strength a nonzero transverse curl test has positive current weight. Connected source coefficients are absolutely integrable at fixed order with the local normal measurements.
+At every nonnegative conversion strength, the full-space Hamiltonian is nonnegative and self-adjoint with invariant vacuum and joint spectral support $E\ge|\mathbf P|$. At positive strength a nonzero transverse curl test has positive current weight. Connected source coefficients are absolutely integrable at fixed order with the local normal measurements. In a contact both incidences read the same normal variable. The [conversion calculation](../UV/LocalNormalSpectrumConversion.lean#L64) retains the full moment table and gives the joint slab integral before integrating out relative centers.
 
 [`prop:replacement-conversion-cone-uv`](../paper/current/UV.tex#L25400-L25412) · [Lean types](../FocusedComparison.lean#L185-L188) · [`replacement_conversion_cone_uv`](../UV/MagneticConversionResult.lean#L28) · [`joint_cone`](../UV/MagneticConversionSpectrum.lean#L32) · [`positive_current`](../UV/MagneticConversionMatrixElement.lean#L50) · [`magnetic_sum`](../UV/TransverseBasisMagnetic.lean#L30)
 

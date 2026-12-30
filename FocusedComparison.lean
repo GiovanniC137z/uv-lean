@@ -252,6 +252,28 @@ The full transitive axiom audit is in UVAudit.lean. -/
 #check UV.PairPlane.Rooted.paired_root_bound
 #check UV.PairPlane.Rooted.joint_integrable
 
+-- Step 33. From the physical Fourier kernel to a Gaussian field
+#check UV.LocalNormal.Spectrum.radial_normalization
+#check UV.LocalNormal.Spectrum.mass_shell
+#check UV.LocalNormal.Spectrum.reflected_psd
+#check UV.LocalNormal.Spectrum.kernel
+#check UV.LocalNormal.Spectrum.covariance_norm
+#check UV.LocalNormal.Spectrum.covariance_trace
+#check UV.LocalNormal.Spectrum.diagonal
+#check UV.LocalNormal.Spectrum.Wave.log_moment
+#check UV.LocalNormal.Spectrum.Process.uniform_cost
+#check UV.LocalNormal.Spectrum.Process.coefficient_eq
+#check UV.LocalNormal.Spectrum.Process.connected_order
+
+-- Step 33–34. One space-time process for all normal measurements
+#check UV.LocalNormal.Spectrum.Process.finite_law
+#check UV.LocalNormal.Spectrum.Process.marginal
+#check UV.LocalNormal.Spectrum.common_process
+
+-- Step 34. Conversion contacts on the common process
+#check UV.LocalNormal.Spectrum.Process.conversion_block
+#check UV.LocalNormal.Spectrum.Process.conversion_order
+
 -- Every linked entry point must be a theorem in the compiled environment.
 run_cmd do
   let env ← Lean.getEnv
@@ -303,6 +325,22 @@ run_cmd do
     `UV.HorizontalField.state_logarithm,
     `UV.LocalNormal.Network.joint_extensive,
     `UV.LocalNormal.Network.rooted,
+    `UV.LocalNormal.Spectrum.Process.coefficient_eq,
+    `UV.LocalNormal.Spectrum.Process.connected_order,
+    `UV.LocalNormal.Spectrum.Process.conversion_block,
+    `UV.LocalNormal.Spectrum.Process.conversion_order,
+    `UV.LocalNormal.Spectrum.Process.finite_law,
+    `UV.LocalNormal.Spectrum.Process.marginal,
+    `UV.LocalNormal.Spectrum.Process.uniform_cost,
+    `UV.LocalNormal.Spectrum.Wave.log_moment,
+    `UV.LocalNormal.Spectrum.common_process,
+    `UV.LocalNormal.Spectrum.covariance_norm,
+    `UV.LocalNormal.Spectrum.covariance_trace,
+    `UV.LocalNormal.Spectrum.diagonal,
+    `UV.LocalNormal.Spectrum.kernel,
+    `UV.LocalNormal.Spectrum.mass_shell,
+    `UV.LocalNormal.Spectrum.radial_normalization,
+    `UV.LocalNormal.Spectrum.reflected_psd,
     `UV.LocalNormal.replacement_local_normal_uv,
     `UV.MovingChargedDepth.Maximal.fourier_intervals,
     `UV.MovingChargedDepth.Maximal.interval_maximal_slab,

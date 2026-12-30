@@ -1,0 +1,94 @@
+"""Regression tests for the selection, proof boundaries and input classifications."""
+import json
+import re
+import unittest
+
+import displays
+
+import focused
+
+
+class FocusedReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = (focused.ROOT / "FocusedComparison.lean").read_text()
+        cls.source = (focused.ROOT / "paper/current/UV.tex").read_bytes().decode()
+        cls.groups, cls.selected = focused.entry_points(cls.index)
+        cls.anchors = focused.claims.current_anchors(cls.source)
+        cls.guide = (focused.ROOT / "docs/named-review.md").read_text()
+        cls.named = json.loads((focused.ROOT / "verification-expanded.json").read_text())
+        data = json.loads((focused.ROOT / "claims-expanded.json").read_text())
+        cls.equations = {r["label"]: r for r in data["equation_checks"]}
+        rows = json.loads((focused.ROOT / "verification-displays.json").read_text())["reviews"]
+        cls.displays = {r["id"]: {**r, **rows.get(r["id"], {})} for r in displays.extract(cls.source)}
+
+    def test_real_current_review(self):
+        focused.check_guide(self.index, self.guide, self.source, self.groups, self.named)
+        details, names = focused.compare(self.source, self.groups, self.selected,
+                                         self.named, self.equations, self.displays)
+        self.assertEqual(len(details), 39)
+        self.assertLess(self.selected, names)
+
+    def test_direct_reference_missing(self):
+        equations = self.equations.copy()
+        del equations["eq:dualrev-uvheat-ground"]
+        with self.assertRaisesRegex(SystemExit, "missing mapping"):
+            focused.compare(self.source, self.groups, self.selected, self.named,
+                            equations, self.displays)
+
+    def test_guide_links_must_match_the_index(self):
+        for target, reason in [("paper/current/UV.tex", "statement link"),
+                               ("FocusedComparison.lean", "type link")]:
+            damaged = re.sub(re.escape(target) + r"#L\d+-L\d+", target + "#L1-L1", self.guide, 1)
+            with self.subTest(target=target), self.assertRaisesRegex(SystemExit, reason):
+                focused.check_guide(self.index, damaged, self.source, self.groups, self.named)
+
+    def test_additional_checks_must_belong_to_the_right_result(self):
+        damaged = self.index.replace("-- Step 3.", "-- Step 39.", 1)
+        with self.assertRaisesRegex(SystemExit, "supplementary mapping"):
+            focused.check_guide(damaged, self.guide, self.source, self.groups, self.named)
+
+    def test_selection_cannot_move_to_an_easier_statement(self):
+        alt = self.index.replace("prop:horizontal-magnetic-word-uv", "prop:visit-cycle-uv")
+        with self.assertRaisesRegex(SystemExit, "changed selection"):
+            focused.entry_points(alt)
+
+    def test_type_checks_match_printed_names(self):
+        with self.assertRaisesRegex(SystemExit, "printed types"):
+            focused.entry_points(self.index.replace("#check ", "#check Other.", 1))
+
+    def test_passages_end_with_their_own_proof(self):
+        for k in self.groups:
+            first, last, text = focused.passage(self.source, k, self.anchors[k][1])
+            self.assertIn(self.anchors[k][1], text)
+            self.assertTrue(first <= self.anchors[k][0] <= last)
+            if k == "prop:ward-normal-graphs-uv":
+                self.assertIn("eq:upgrade-paired-root-bound-uv", text)
+                self.assertNotIn(r"\paragraph{Summing the charged circle", text)
+            else:
+                self.assertEqual(text.count(r"\begin{proof}"), 1)
+                self.assertTrue(text.endswith(r"\end{proof}"))
+
+    def test_source_edit_cannot_change_ranges(self):
+        with self.assertRaisesRegex(SystemExit, "changed UV.tex"):
+            focused.compare(self.source + "\n", {}, set(), {}, {}, {})
+
+    def test_verified_requires_a_proof(self):
+        for status, refs in [("partial", ["UV.x"]), ("verified", []),
+                             ("disproved", ["UV.x"]), ("definition_or_hypothesis", [])]:
+            with self.subTest(status=status), self.assertRaisesRegex(SystemExit, "missing proof"):
+                focused.evidence("result", {"result": {"status": status, "lean": refs, "scope": "s"}})
+
+    def test_input_cannot_be_counted_as_a_theorem(self):
+        for key in focused.INPUTS:
+            with self.subTest(key=key), self.assertRaisesRegex(SystemExit, "input classification"):
+                focused.evidence(key, {key: {"status": "verified", "lean": ["UV.x"], "scope": "s"}})
+
+    def test_references_are_lean_strings(self):
+        program = focused.proof_check({'UV.x"\n#check False'})
+        self.assertNotIn("\n#check False", program)
+        self.assertIn("some .thm", program)
+
+
+if __name__ == "__main__":
+    unittest.main()
