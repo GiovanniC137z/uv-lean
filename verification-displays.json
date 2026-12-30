@@ -843,22 +843,41 @@
       ]
     },
     "unnumbered-122": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For any nonempty finite word with nonnegative real exponents, arbitrary fixed integer shifts and every choice of the radial spectral bases, the actual sum over j avoiding all zero visits lies between two strictly positive multiples of the stated F_P. The constants precede the durations. The lower bound selects at least r⁴/(256√U) positive initial sectors, compares to a larger charge and controls excursions of the intermediate radii by their marked second moments. This includes singleton words and arbitrarily small duration fractions.",
       "lean": [
-        "UV.ExpandedNormalWord.radialGreenWord_allCharged_finite_iff",
-        "UV.ExpandedNormalWord.allChargedRadialSum_finite",
-        "UV.ExpandedNormalWord.radialHeatWordCost_le_green"
-      ],
-      "scope": "For ordinary duration measure the power threshold is proved by contraction to radial Green kernels and summation over all charged sectors. This does not yield the three pointwise short-time equivalents or their uniformity in the duration fractions."
+        "UV.AngularWord.small_time_equivalence",
+        "UV.AngularWord.small_time_upper",
+        "UV.AngularWord.shell_floor",
+        "UV.AngularWord.bottom_integral",
+        "UV.AngularWord.by_radius",
+        "UV.AngularWord.many_slices",
+        "UV.AngularWord.wedge",
+        "UV.AngularWord.return_lower",
+        "UV.AngularWord.charge_all",
+        "UV.AngularWord.path_spread",
+        "UV.ChargedSurvival.diagonal_lower",
+        "UV.ChargedSurvival.second_moment",
+        "UV.ChargedSurvival.row_lower",
+        "UV.ChargedSurvival.drift"
+      ]
     },
     "unnumbered-123": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The sum of the mixed charged cyclic integrals is bounded by 2n² times the stated marked heat series for n intervals. A minimizing absolute charge dominates each edge. The minimum has at most 2n possible initial sectors. Concentrating the total inverse power at a smallest radial coordinate and summing its possible positions costs a further factor n. Each mark reduces exactly to a diagonal at the total time.",
       "lean": [
-        "UV.RadialHeatOrder.charged_heat_order",
-        "UV.MovingChargedDepth.charged_kernel_compose",
-        "UV.ChargedBridge.full_radial_heat_cost"
-      ],
-      "scope": "Ordered charged potentials give ordered positive heat operators. The charged kernels compose and the weighted spectral sum is finite at fixed positive time. The complete reduction via the minimum absolute charge, including the multiplicity count and the cyclic insertion bound, remains open."
+        "UV.AngularWord.reduce",
+        "UV.AngularWord.minimum_count",
+        "UV.AngularWord.count_shifts",
+        "UV.AngularWord.mixed_to_single",
+        "UV.AngularWord.weight_le_marks",
+        "UV.AngularWord.cycle_integral",
+        "UV.AngularWord.interior_cut",
+        "UV.AngularWord.path_integral",
+        "UV.AngularWord.prepend_integral",
+        "UV.AngularWord.antitone",
+        "UV.AngularWord.from_spectra"
+      ]
     },
     "unnumbered-124": {
       "status": "verified",
@@ -877,14 +896,18 @@
       ]
     },
     "unnumbered-126": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "On every sufficiently small positive cube with βᵢ>0 and a joint duration density comparable almost everywhere to ∏uᵢ^(βᵢ−1), finiteness of the integrated all-charged scalar word is equivalent to ∑βᵢ>max(1,(P+3)/8). An upper envelope alone gives sufficiency. A lower envelope yields divergence even at equality by nonvanishing mass on shrinking cubes. The angular trace retains the additional logarithm at P=5.",
       "lean": [
-        "UV.ExpandedNormalWord.radialGreenWord_allCharged_finite_iff",
-        "UV.ExpandedNormalWord.allChargedRadialSum_finite",
-        "UV.ExpandedNormalWord.annulus_actual_heat_trace_diverges",
-        "UV.ExpandedNormalWord.radialHeatWordCost_finite_iff"
-      ],
-      "scope": "For unit duration powers, the all-charged finiteness condition for at least two intervals reduces to P < 8n − 3, and the one-interval charged sum diverges. The general beta-weighted simplex criterion is open."
+        "UV.DurationCorner.angular_duration_iff",
+        "UV.DurationCorner.duration_tests",
+        "UV.DurationCorner.all_meas",
+        "UV.DurationCorner.F_sandwich",
+        "UV.DurationCorner.model_sufficient",
+        "UV.DurationCorner.model_necessary",
+        "UV.DurationCorner.power_mass",
+        "UV.AngularWord.small_time_equivalence"
+      ]
     },
     "unnumbered-127": {
       "status": "verified",
@@ -8751,6 +8774,21 @@
         "UV.ChargedSurvival.survival_continuous",
         "UV.ChargedSurvival.survival_coe",
         "UV.ChargedSurvival.both"
+      ]
+    },
+    "unnumbered-125": {
+      "status": "verified",
+      "scope": "For all U>0 the sum of marked diagonal integrals is bounded by (256/U) times the integral of r^(4−P) exp(−U/(1024r⁸)) plus a finite P-dependent constant over √U. Tonelli, a Gaussian estimate with the zero mode removed and an integrated geometric tail give both terms. Splitting at U^(1/8) gives the three upper bounds for the full word.",
+      "lean": [
+        "UV.AngularWord.upper_integral",
+        "UV.AngularWord.charged_series",
+        "UV.AngularWord.mark_le_major",
+        "UV.AngularWord.major_bound",
+        "UV.AngularWord.gaussian_bound",
+        "UV.AngularWord.geom_split",
+        "UV.AngularWord.profile_upper",
+        "UV.AngularWord.shell_top",
+        "UV.ChargedSurvival.two_scale_diagonal"
       ]
     }
   }

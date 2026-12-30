@@ -95,6 +95,29 @@ $$
 
 The constant is independent of time and angular Fourier number. At fixed $j$, the exponent $p/8$ is sharp by a localized test vector. The [heat diagonal](UV/ChargedDiagonalSharp.lean) has the uniform prefactor $8/\sqrt t$ multiplying $\exp(-tj^2/(512r^8))+\exp(-|j|/(16r^3))$. These estimates quantify what a shrinking charged interval can pay for. A physical application still has to identify the angular shifts, the joining operators and the joint law of the durations.
 
+### What summing the angular sectors costs
+
+For a loop of $n\ge 1$ intervals with durations $u_i>0$, put $U=\sum_i u_i$. At junction $i$ insert the scalar radial power $r_i^{-p_i}$ with $p_i\ge0$, and write $P=\sum_i p_i$. The cumulative angular shifts $s_i$ are fixed integers. Let $W_*$ sum the cyclic heat integrals over the starting Fourier numbers $j$ for which every $j+s_i$ is nonzero. The [two-sided estimate](UV/AngularEquivalence.lean) gives
+
+$$
+W_*(\boldsymbol u)\asymp
+\begin{cases}
+U^{-1} & P<5,\\
+U^{-1}(1+|\log U|) & P=5,\\
+U^{-(P+3)/8} & P>5 .
+\end{cases}
+$$
+
+The bounds hold as $U\downarrow0$ with the **same constants for every division of the duration**. The [upper bound](UV/AngularUpperIntegral.lean) counts modes in a Gaussian tail. The [lower bound](UV/AngularBottomIntegral.lean) retains at least $r^4/(256\sqrt U)$ starting modes on a radial annulus where [second moments](UV/AngularBridgeSpread.lean) control the cost of excursions. Counting the modes brings in $r^4$, so the integrand $r^{4-P}$ first acquires a logarithmic integral at $P=5$.
+
+With a joint density comparable almost everywhere on a small positive cube to $\prod_i u_i^{\beta_i-1}$, every $\beta_i>0$, the [integrated cost](UV/AngularDurations.lean) is finite exactly when
+
+$$
+\sum_i\beta_i>\max\{1,(P+3)/8\}.
+$$
+
+Equality diverges. For instance, two intervals with ordinary duration measure require $P<13$, even if their ratio is unbounded. A single interval already fails at $P=0$ because the full charged trace costs $U^{-1}$. For sources known only through an upper envelope, the strict inequality gives a sufficient test. A word visiting the angular zero mode calls for a separate estimate.
+
 ## Editions and reproducibility
 
 | Text being checked | Named results | Record |
