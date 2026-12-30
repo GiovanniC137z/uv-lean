@@ -1082,20 +1082,40 @@
       "scope": "For measurable angular data the first insertion vanishes and the higher cyclic kernels have the required geometric bound before the cyclic factor 1/n. The expansion of the perturbed heat trace, cyclic factor and absolute analytic proper-time integral remain open."
     },
     "unnumbered-141": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every real holonomy and integer Fourier label the depth diffeomorphism takes the quartic radial kinetic and angular terms to the unweighted half-line mode action. The theorem includes both real components of the complex amplitude and the actual outer trace at r = 1. The integral identity is in the extended nonnegative reals. On the local absolutely continuous finite-energy domain the price also equals the usual integral.",
       "lean": [
-        "UV.HeatLinkGround.power_clock",
-        "UV.ExpandedNormalWord.radial_change_arbitrary_power"
-      ],
-      "scope": "The coordinate z is obtained by the quartic clock, and the radial change of variables for arbitrary powers has been checked. The identity of the transformed kinetic energy and its boundary data for general real holonomy are still required."
+        "UV.HolonomyBoundary.mode_in_depth",
+        "UV.HolonomyBoundary.coordinate",
+        "UV.HolonomyBoundary.depth_chain",
+        "UV.HolonomyBoundary.outer_data",
+        "UV.HolonomyBoundary.action_eq"
+      ]
     },
     "unnumbered-144": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The unnormalised bridge is built from the continuous radial history of the neutral Friedrichs ground process. A complementary heat link weights a half-history, its two ends are disintegrated, and two conditionally independent copies are sewn oppositely. They have matching endpoints almost surely. Cyclic composition gives the unnormalised diagonal marginal on each dyadic grid and then at every time. The total mass equals the neutral heat trace. Tonelli gives the identity for all nonnegative Borel marks, and the genuine ground contribution forces the inverse eighth moment to be infinite. This calculation uses the unshifted law only.",
       "lean": [
-        "UV.OpticalPairVolume.neutral_ground_tip",
-        "UV.OpticalPairVolume.neutral_eigenmode_energy"
-      ],
-      "scope": "The neutral eigenfunction at the first frequency has a quadratic lower bound near zero and a finite positive normalization, providing the divergent contribution of the ground-state square against r⁻⁸. The passage to the heat diagonal and the bridge occupation identity are open."
+        "UV.AxialBridge.infinite_occupation",
+        "UV.AxialBridge.cyclic",
+        "UV.AxialBridge.infinite_contact",
+        "UV.AxialBridge.ground_floor",
+        "UV.AxialBridge.loop_mass",
+        "UV.AxialBridge.spectral_mass",
+        "UV.AxialBridge.same_evolution",
+        "UV.AxialBridge.loop_support",
+        "UV.AxialBridge.sewn",
+        "UV.AxialBridge.loop_marginal",
+        "UV.AxialBridge.disintegrate",
+        "UV.AxialBridge.left_half",
+        "UV.AxialBridge.right_half",
+        "UV.AxialBridge.half_time",
+        "UV.AxialBridge.grid_law",
+        "UV.AxialBridge.marked_grid",
+        "UV.AxialBridge.advance_grid",
+        "UV.AxialBridge.cycle_step",
+        "UV.AxialBridge.diagonal_density"
+      ]
     },
     "unnumbered-145": {
       "status": "verified",
@@ -1122,13 +1142,27 @@
       ]
     },
     "unnumbered-147": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "The real shifted Green operator is the Gram integral of explicit Volterra columns. Parseval in an arbitrary complete basis and positive integration over depth identify its trace with the stated Laplace integral for every b ≥ 0, including zero. The proof gives F(0) = 1/10 and b F(b) → 1/10. The unshifted angular series of absolute inverse traces diverges.",
       "lean": [
-        "UV.RoughCurvature.neutral_collar_green_exact",
-        "UV.RoughCurvature.collar_green_is_actual_charged",
-        "UV.ExpandedNormalWord.radial_change_arbitrary_power"
-      ],
-      "scope": "The neutral and charged Green kernels in the depth variable and the radial Jacobian are checked. Identifying the trace for arbitrary real b and integrating the diagonal to obtain the stated one-dimensional formula remain open."
+        "UV.AxialGreen.inverse_trace",
+        "UV.AxialGreen.spectrum",
+        "UV.AxialGreen.trace",
+        "UV.AxialGreen.green_pair",
+        "UV.AxialGreen.gram",
+        "UV.AxialGreen.shifted_apply",
+        "UV.AxialGreen.strip_int",
+        "UV.AxialGreen.phi_mem",
+        "UV.AxialGreen.triple_int",
+        "UV.AxialGreen.K_zero",
+        "UV.AxialGreen.diagonal_price",
+        "UV.AxialGreen.bill_basis",
+        "UV.AxialGreen.depth_test",
+        "UV.AxialGreen.quartic_slice",
+        "UV.AxialGreen.F_zero",
+        "UV.AxialGreen.large_limit",
+        "UV.AxialGreen.absolute_infinite"
+      ]
     },
     "unnumbered-149": {
       "status": "definition_or_hypothesis",
@@ -8862,6 +8896,81 @@
         "UV.MixedReturn.charged_point",
         "UV.MixedReturn.neutral_point",
         "UV.MixedReturn.join_integral"
+      ]
+    },
+    "unnumbered-142": {
+      "status": "verified",
+      "scope": "For arbitrary complex Fourier data with summable (1 + |j|) times the coefficient norm squared, the minimum over all locally absolutely continuous finite-energy modes with fixed boundary data and finite metric norm is the stated full sum. The exponential (constant at resonance) attains the minimum. The neutral cutoff has exact gradient cost g²/R per real component and converges in the metric norm. The two one-sided slopes differ by twice the resonant coefficient norm squared. If it vanishes, the function is locally affine, and otherwise even differentiability fails.",
+      "lean": [
+        "UV.HolonomyBoundary.energy_minimum",
+        "UV.HolonomyBoundary.finite_metric",
+        "UV.HolonomyBoundary.minimum_all",
+        "UV.HolonomyBoundary.cost_summable",
+        "UV.HolonomyBoundary.solve",
+        "UV.HolonomyBoundary.mode_lower",
+        "UV.HolonomyBoundary.lower",
+        "UV.HolonomyBoundary.minimum",
+        "UV.HolonomyBoundary.harmonic_attains",
+        "UV.HolonomyBoundary.tent_deriv",
+        "UV.HolonomyBoundary.truncation",
+        "UV.HolonomyBoundary.metric_limit",
+        "UV.HolonomyBoundary.boundary_cusp",
+        "UV.HolonomyBoundary.one_sided",
+        "UV.HolonomyBoundary.differentiable_iff",
+        "UV.HolonomyBoundary.twice_iff"
+      ]
+    },
+    "unnumbered-143": {
+      "status": "verified",
+      "scope": "At every fixed positive duration, for the complete periodic radial heat trace in arbitrary real shifted Green eigenbases, the two-sided symmetric second quotient tends to negative infinity. An independent spectral argument controls a noncommuting heat variation by the squared inverse trace norm. A nonzero boundary functional yields a strictly linear loss in absolute shift in the neutral channel. Every nonzero pair contributes at most C(t) a²/j², so the full angular sum cannot cancel the loss. This statement needs no differentiability assumption on the eigenvectors or path-integral representation of shifted heat.",
+      "lean": [
+        "UV.AxialGreen.heat_cusp",
+        "UV.AxialGreen.all_pairs",
+        "UV.AxialGreen.neutral_drop",
+        "UV.AxialGreen.neutral_upper",
+        "UV.AxialGreen.nonzero_pair",
+        "UV.AxialGreen.pair_change",
+        "UV.AxialGreen.paired_kernel",
+        "UV.AxialGreen.shift_pair",
+        "UV.AxialGreen.heat_pair_upper",
+        "UV.AxialGreen.heat_column_bound",
+        "UV.AxialGreen.column_sum",
+        "UV.AxialGreen.rows",
+        "UV.AxialGreen.heat_taylor",
+        "UV.AxialGreen.bend_le",
+        "UV.AxialGreen.surface_deriv",
+        "UV.AxialGreen.active_index",
+        "UV.AxialGreen.witness_active",
+        "UV.AxialGreen.surface_limit",
+        "UV.AxialGreen.loss_sq_small",
+        "UV.AxialGreen.order_boundary"
+      ]
+    },
+    "unnumbered-148": {
+      "status": "verified",
+      "scope": "For the actual complex operators on the common Hilbert direct sum over the integers, every shift with |a| ≤ 1/2 gives a nuclear difference. Each radial block is ordered by absolute frequency. A complete eigenbasis of the difference has absolute spectral sum |F(j) − F(j−a)|. The nonzero-sector trace norm sum is O(|a|), sufficient after division by |a|^(2/3). Integration by parts and dominated convergence give the exact Gamma coefficient at zero. In every complete complex basis the ratio of the trace to the displayed leading term tends to one through either sign. No two infinite absolute traces are subtracted.",
+      "lean": [
+        "UV.AxialGreen.inverse_cusp",
+        "UV.AxialGreen.relative_limit",
+        "UV.AxialGreen.full_relative",
+        "UV.AxialGreen.relative_mode",
+        "UV.AxialGreen.circleBasis_apply",
+        "UV.AxialGreen.signed_cost",
+        "UV.AxialGreen.signed_trace",
+        "UV.AxialGreen.inverse_apply",
+        "UV.AxialGreen.G_cost",
+        "UV.AxialGreen.delta_sum",
+        "UV.AxialGreen.ordered",
+        "UV.AxialGreen.kernel_order_id",
+        "UV.AxialGreen.gap_integral",
+        "UV.AxialGreen.mixed_int",
+        "UV.AxialGreen.tail_estimate",
+        "UV.AxialGreen.F_lip",
+        "UV.AxialGreen.scaled_tail",
+        "UV.AxialGreen.scaled_gamma",
+        "UV.AxialGreen.scaled_loss",
+        "UV.AxialGreen.sweep_price",
+        "UV.AxialGreen.shift_lip"
       ]
     }
   }
