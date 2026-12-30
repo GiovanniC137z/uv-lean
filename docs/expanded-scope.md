@@ -8,6 +8,33 @@ The [current source index](current-source.md) records 197 proved named results a
 
 The [proof guide to the 39 previously open statements](named-review.md) links the source statements to selected Lean declarations. The [companion file](../FocusedComparison.lean) prints the theorem types and checks the declarations.
 
+### Differentiating the full trace deficit
+
+Write $M=T/m$ on the physical plane, $X=M^*M$ and $f(x)=x-\log(1+x)$. For every skew-adjoint Hilbert–Schmidt matrix, the [two-block determinant comparison](../UV/CriticalWilsonLogPairing.lean) and [spectral theorem](../UV/CriticalWilsonLogSpectrum.lean) give
+
+$$
+Q(M)=\operatorname{Tr} f(X)
+=\|M\|_2^2-2\log|\det_2(1+M)|.
+$$
+
+The proof constructs a complete singular basis and sums over it. Zero singular values are allowed. For the [physical Wilson matrix](../UV/CriticalWilsonLogPhysical.lean) the modulus equals the original positive real determinant, so this recovers the [display in the critical-charge proof](../paper/current/UV.tex#L9334).
+
+The right side gives a real differentiable extension near each skew matrix in the ambient Hilbert–Schmidt space. A [product formula with its trace correction](../UV/CriticalWilsonLogProduct.lean) identifies the derivative without differentiating a choice of eigenvectors. For skew variations $B$ the [trace formula](../UV/CriticalWilsonLogIdentity.lean) is
+
+$$
+\mathrm dQ[M](B)=2\operatorname{Re}\operatorname{Tr}(G^*B),
+\qquad G=MX(1+X)^{-1}.
+$$
+
+All diagonal sums are absolutely convergent. With $R=(1+M)^{-1}$, the [second derivative](../UV/CriticalWilsonLogHessian.lean) along $M+tB$ equals $2\|B\|_2^2+2\operatorname{Re}\operatorname{Tr}(RBRB)$ at $t=0$. It lies between zero and $4\|B\|_2^2$ at every skew base point because $\|R\|\le1$. Since $Q$ is nonnegative on the whole line, its quadratic upper bound must also be nonnegative. [Minimizing that quadratic](../UV/CriticalWilsonLogBound.lean) gives
+
+$$
+|\mathrm dQ[M](B)|\le 2\sqrt{2}\,\sqrt{Q(M)}\,\|B\|_2,
+\qquad \|G\|_2^2\le 2Q(M).
+$$
+
+The second inequality follows by [taking the gradient itself as the direction](../UV/CriticalWilsonLogSize.lean). The [charge curve](../UV/CriticalWilsonLogSource.lean) uses the two actual marked kernels. Its second derivative includes the additional term $\mathrm dQ[M](M'')$ and obeys the [printed bound](../paper/current/UV.tex#L9372) before any Maxwell averaging.
+
 ### The exponential estimate on the charge interval
 
 The [weak-charge proof](../paper/current/UV.tex#L9558) bounds an entire interval of charges at each depth $r$. Let $F$ include the radial probability density and Maxwell average of the unnormalized action with its determinant, any fixed finite open minor and a charge-independent probe insertion $J$. For the matched radial coefficients with $0<\alpha\le 2$, $K\ge 0$, $\lambda\ge 0$ and $7\alpha-6+4\lambda>0$, [the supremum](../UV/CriticalWilsonExponentialWindow.lean) satisfies
@@ -952,7 +979,24 @@ Write $D=-i d_B$, so $H_B=m^2+D^2$. On each Hermitian Fourier section the [deter
 
 For each labelled derivative it suffices to include the starting row and all its translates by subset sums of the column increments. The [entry is then exact](../UV/PairDiracSector.lean) on every larger Fourier section. An incoming plane with exponent $+iQ\cdot y$ has column increment $q=-Q$. The [diagonal identity](../UV/PairDiracBasepoint.lean) takes out the character at the root and replaces each relative plane factor by its difference from one. It follows by [integrating a constant insertion](../UV/PairDiracWard.lean) at fixed positive time. The Fourier transfer at the root is unchanged. A one-leg closed vertex has zero transfer and vanishes.
 
-#### Why the absolute integral is finite
+#### Direct calculation on the heat simplices
+
+The [rooted heat bound](../paper/current/UV.tex#L27669) has a second proof using the variables of the manuscript. Fix the sector plane and unit polarizations. A column increment $q_i$ corresponds to a plane with exponent $-iq_i\cdot y$. The [source operator](../UV/PairPlaneMixedCharacter.lean) acts on a Fourier row $F$ by
+
+$$
+c_L(q_i)e^{-iq_i\cdot x}\,\not\!\epsilon_i
+\big(F(k+q_i)-F(k)\big).
+$$
+
+Only the relative translation is subtracted. The outside phase has modulus one and its product is one if $\sum_i q_i=0$. The coefficient [extracted from the squared coupled slash](../UV/PairPlaneMixedRoot.lean) is the cube integral of the marked density times this product of phases. Lean derives the [coefficient recurrence](../UV/PairPlaneMixedRepresent.lean) from polynomial evaluation at arbitrary complex source amplitudes. It proves [linearity in each distinct label](../UV/PairPlaneMixedLinear.lean) and [sums all independent switches](../UV/PairPlaneMixedModes.lean). This keeps the original conservation condition outside the differentiated factors.
+
+At a one-source slot the [Clifford identity](../UV/PairPlaneMixedSpin.lean) splits the symbol into $2\langle\epsilon_i,p\rangle I$ and $\not\!\epsilon_i\not\!q_i$. The second term is half the commutator for transverse polarization. A contact has the ordered product $\not\!\epsilon_i\not\!\epsilon_l$ with both label orders retained. There are $o$ orbital slots, $f$ spin slots and $c$ contacts, hence $j=o+f+c$ intervals with insertions and one last free interval. A [bijection of labels](../UV/PairPlaneMixedOrdering.lean) leaves exactly $d=o+2c$ potential translations after the spin factors are taken out. Even coincident momenta have separate labels.
+
+The [cube identity](../UV/PairPlaneMixedDifference.lean) integrates the full mixed derivative. It allows each mark to hit the orbital numerator as well as every later Gaussian. The [multinomial bound](../UV/PairPlaneMixedLeibniz.lean) gives $t^{d/2}$ times the product of the orbital inverse square roots. The [shifted momentum integral and simplex mass](../UV/PairPlaneMixedVolume.lean) contribute at most $(2\pi)^2 t^{-2}$ and a finite constant times $t^{j-o/2}$ respectively. Thus $j+(d-o)/2=j+c=N$. The [trace and translation norms](../UV/PairPlaneMixedPieceBound.lean) give one momentum per external label.
+
+The [summed estimate](../UV/PairPlaneMixedTotal.lean) integrates the absolute density over the product of the cube, the positive simplex and the charged momentum space for each $0\le j\le N$. Higher lengths have no square-free term. Its constant depends only on $N$. The [joint proper-time proof](../UV/PairPlaneMixedProper.lean) includes the moving simplex indicator, the Duhamel sign, the mass exponential and the weight $W(t)/(2t)$. It requires $N\ge2$ and $L,m>0$. This is an estimate on the complete rooted density. It gives no absolute estimate for separately unrooted summands.
+
+#### The independent contour proof and graph bounds
 
 For the dimensionless matrix $\sqrt t\,D$ the [strip formula](../UV/PairDiracContourHeat.lean) uses the weight $(i-z)^5 e^{-z^2}$, one resolvent on $z=w\pm i$ and five resolvents at $i$. All six vary with the background. These auxiliary Euclidean spectral lines leave the physical vectorial pole prescription unchanged. Telescoping the [subtracted walks](../UV/PairDiracNormalized.lean) extracts one signed transfer length per label. The five fixed factors give a [uniform absolute integral](../UV/PairDiracUniform.lean) in four dimensions even when their translates separate.
 

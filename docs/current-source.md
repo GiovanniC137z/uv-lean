@@ -218,7 +218,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-711 of 758 labels have an individual mapping, including 546 verified, 38 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+711 of 758 labels have an individual mapping, including 547 verified, 37 partial, and 127 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -618,7 +618,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:upgrade-shell-pair-log-uv](../paper/current/UV.tex#L27436) | verified |
 | [eq:upgrade-shell-pair-dirac-uv](../paper/current/UV.tex#L27463) | definition_or_hypothesis |
 | [eq:upgrade-shell-pair-cut-uv](../paper/current/UV.tex#L27546) | verified |
-| [eq:upgrade-paired-root-bound-uv](../paper/current/UV.tex#L27669) | partial |
+| [eq:upgrade-paired-root-bound-uv](../paper/current/UV.tex#L27669) | verified |
 | [eq:ward-bw-angular-uv](../paper/current/UV.tex#L27919) | No separate equation mapping |
 | [eq:ward-bw-deriv-uv](../paper/current/UV.tex#L27932) | verified |
 | [eq:ward-bw-signed-uv](../paper/current/UV.tex#L27942) | verified |
