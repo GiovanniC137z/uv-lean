@@ -17634,6 +17634,19 @@
       ]
     },
     {
+      "label": "eq:phys-uv-coherent-visit",
+      "source_line": 2292,
+      "status": "verified",
+      "scope": "For arbitrary positive ω, finite displacement dimension and any nonempty finite strictly ordered set of marks, the complete uncut norm square is integrable in the physical product measure. Exact elimination by a translation of the remaining momenta at each step supplies the factor for every positive gap, including all powers of 2π and the ground energy. No independence of the visit positions or determinant formula is assumed.",
+      "lean": [
+        "UV.CoherentVisit.amplitude_exact",
+        "UV.CoherentVisit.gaussian_factor",
+        "UV.CoherentVisit.separate",
+        "UV.CoherentVisit.uncut_mass",
+        "UV.CoherentVisit.coherent_square"
+      ]
+    },
+    {
       "label": "eq:phys-uv-angular-selection",
       "source_line": 2342,
       "status": "verified",
@@ -18919,6 +18932,27 @@
         "UV.HeatBulk.Volume.exact_form"
       ],
       "scope": "At fixed positive a and m and every R ≥ 1, the full finite-volume transverse covariance lies above the inverse Maxwell form with denominator 1 + δ exp(−2a‖p‖), for all real charges. It lies below the corresponding form with 1 − δ exp(−2a‖p‖) for δ = C(a,m)e² < 1. The estimates hold on the unsampled field for every test of finite free variance. The proof optimizes the shifted Gaussian integral separately on each mode."
+    },
+    {
+      "label": "eq:s6-square-response",
+      "source_line": 8474,
+      "status": "verified",
+      "scope": "The signed four-hop moment on the continuous Gaussian closure fiber, the total-hop density and the determinant factor give exactly 3g₄(0)/(4m⁴). Independently, the actual two-sided soft limit of the full bubble plus direct contact reduces to a signed radial integral. The residual coefficient before e² is bounded by 17/(1024π²(ma)⁶) for all positive width and mass, hence the required fixed-width order. External readouts may be any functions tending to one.",
+      "lean": [
+        "UV.ClosedSquare.total_law",
+        "UV.ClosedSquare.density_eq",
+        "UV.ClosedSquare.closure_density",
+        "UV.ClosedSquare.four_exact",
+        "UV.ClosedSquare.closed_soft",
+        "UV.SquareMaxwell.poly_integral",
+        "UV.SquareMaxwell.pointwise",
+        "UV.SquareMaxwell.mass_error",
+        "UV.SquareMaxwell.sharp_error",
+        "UV.SquareMaxwell.error_order",
+        "UV.SquareMaxwell.square_response",
+        "UV.HeatMaxwell.heat_width_divided_limit",
+        "UV.HeatMaxwell.heatTransverseSoftCoefficient_eq_radial"
+      ]
     },
     {
       "label": "eq:closure-heat-maxwell-sign-uv",

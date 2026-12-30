@@ -17,6 +17,22 @@ Lean 4 proofs for Giovanni Joseph Chiappone’s research on ultraviolet converge
 
 The 199 include obstruction theorems. This count establishes neither convergence of the infinite series nor the physical assumptions, empirical accuracy, or UV finiteness of every proposed interaction. [Labeled equations](docs/equations-expanded.md) and [unnumbered displays](docs/displays-expanded.md) are tracked separately and overlap the named results.
 
+### A finite, nonzero electromagnetic response
+
+For a fixed heat-link width $a>0$ and mass $m>0$, the coefficient $c_2$ of $e^2$ in the divided transverse soft response obeys
+
+$$
+\left| c_2-\frac{3}{1024\pi^2(ma)^4}\right|
+\le \frac{17}{1024\pi^2(ma)^6}.
+$$
+
+Two calculations [agree on the leading term](UV/SquareReturn.lean). A [continuous Gaussian bridge](UV/SquareDisintegrate.lean) closes four hops. Its signed [spin trace times squared area](UV/SquareLoop.lean), in units of the eighth power of the step scale, averages to $-3$. The two Wilson derivatives supply a second minus sign. Independently, the actual bubble and direct contact have a [two-sided soft limit](UV/ContinueHeatMaxwellQuotient.lean). Exact integration of the [leading signed polynomial](UV/SquareSoftPolynomial.lean) and a [uniform remainder bound](UV/SquareSoftError.lean) give the inequality. The separate [sign proof](UV/ContinueHeatMaxwellSignIntegral.lean) gives $c_2>0$ even where that bound is too large to determine the sign. This is a loop correction in the specified action. Comparison with a measured quantity needs a calibrated observable.
+
+### Which fluctuations survive averaging?
+
+* For coherent oscillator visits, the [unique decaying heat solution](UV/CoherentSolution.lean) for each kicked ground state yields the [Gaussian transition](UV/CoherentTransition.lean). A second evaluation on [independent innovations](UV/CoherentPath.lean) gives the same ordered amplitude. In the [full momentum integral](UV/CoherentSquare.lean) of its squared modulus each positive gap contributes $(1-\exp(-2\omega\beta_j))^{-n/2}$.
+* In the [transverse normal field](UV/NormalModeField.lean) the product precision has an absolutely integrable inverse at each nonzero four-momentum. The [covariance of the cube average](UV/NormalModeInverse.lean) pairs two points in the same field, yielding exactly one triangular multiplier per normal coordinate. Both the Maxwell residue and the dependence on the number of normal coordinates follow from this computation.
+
 ### How the probe changes the answer
 
 The [scalar response](UV/SewnScalarTransverse.lean) is one example of what the convergence hypotheses decide. In four Euclidean dimensions the ordered pair of currents and the direct quadratic contact give

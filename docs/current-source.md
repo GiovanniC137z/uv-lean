@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-720 of 758 labels have an individual mapping, including 555 verified, 36 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+722 of 758 labels have an individual mapping, including 557 verified, 36 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -251,7 +251,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:uvpeP-Dirac-mark](../paper/current/UV.tex#L1917) | verified |
 | [eq:g5I-cost](../paper/current/UV.tex#L1998) | verified |
 | [eq:g5I-rate](../paper/current/UV.tex#L2080) | verified |
-| [eq:phys-uv-coherent-visit](../paper/current/UV.tex#L2328) | No separate equation mapping |
+| [eq:phys-uv-coherent-visit](../paper/current/UV.tex#L2328) | verified |
 | [eq:phys-uv-angular-selection](../paper/current/UV.tex#L2378) | verified |
 | [eq:physical-seam-uv](../paper/current/UV.tex#L2852) | verified |
 | [eq:g5I-codim](../paper/current/UV.tex#L2891) | verified |
@@ -321,7 +321,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:softward-real-charge-uv](../paper/current/UV.tex#L8349) | verified |
 | [eq:softward-magnetic-resolvent-uv](../paper/current/UV.tex#L8471) | verified |
 | [eq:softward-anisotropic-uv](../paper/current/UV.tex#L8571) | verified |
-| [eq:s6-square-response](../paper/current/UV.tex#L8604) | No separate equation mapping |
+| [eq:s6-square-response](../paper/current/UV.tex#L8604) | verified |
 | [eq:closure-heat-maxwell-sign-uv](../paper/current/UV.tex#L8733) | verified |
 | [eq:s6-freepole](../paper/current/UV.tex#L8774) | verified |
 | [eq:s6-tilted-depth-law](../paper/current/UV.tex#L9025) | verified |

@@ -259,11 +259,20 @@
       "lean": []
     },
     "unnumbered-036": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Apply the first kick to the normalized ground state, alternate the computed oscillator evolution and successive kicks, then take the final ground-state inner product. The resulting matrix element equals exp(−E₀T) times the actual joint characteristic on the innovation space by Gaussian reversibility. Its exponent contains the complete double sum with Rᵢⱼ=exp(−ω|tᵢ−tⱼ|), for any finite ordered sequence including a single mark.",
       "lean": [
-        "UV.MarkedPhoton.projectionLaw_characteristic"
-      ],
-      "scope": "The finite-dimensional centered Gaussian characteristic gives the exponential quadratic form for the prescribed covariance R⊗I/(2ω). The ordered oscillator transfer still needs to be identified with that joint Gaussian law including the ground-energy prefactor."
+        "UV.CoherentVisit.base_pair",
+        "UV.CoherentVisit.q_merge",
+        "UV.CoherentVisit.duration_split",
+        "UV.CoherentVisit.ordered_exact",
+        "UV.CoherentVisit.amplitude_exact",
+        "UV.CoherentVisit.flip_law",
+        "UV.CoherentVisit.path_int",
+        "UV.CoherentVisit.path_gaussian",
+        "UV.CoherentVisit.ordered_characteristic",
+        "UV.CoherentVisit.assemble_law"
+      ]
     },
     "unnumbered-037": {
       "status": "definition_or_hypothesis",
@@ -1374,20 +1383,37 @@
       "scope": "The projected trace gives 3/2 per Laplace mode. The inverse-moment proof interchanges the nonnegative lattice sum and the depth integral by Tonelli, retaining infinite budgets and a possible atom at zero."
     },
     "unnumbered-169": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every finite normal dimension, nonzero four-momentum and pair of unit probes, invert the full product precision with physical Fourier normalization. A countable-basis isonormal realization gives the jointly Gaussian transverse field. Multiplication by (2z)^((d−1)/2) gives the exact Maxwell prefactor. The complex adjoint form holds for any realization of the inverse symbol.",
       "lean": [
-        "UV.NormalPrecision.normal_mode_quadratic_action",
-        "UV.wilson_visit_green"
-      ],
-      "scope": "The normal kinetic symbol factors in every dimension and the one-coordinate Green kernel is exponential. Inversion of the product precision for the rescaled d-dimensional random field and its exact normalization remain open."
+        "UV.NormalCovariance.wave_int",
+        "UV.NormalCovariance.inverses",
+        "UV.NormalCovariance.rescale",
+        "UV.NormalCovariance.basis",
+        "UV.NormalCovariance.gaussian",
+        "UV.NormalCovariance.unscaled",
+        "UV.NormalCovariance.full",
+        "UV.NormalCovariance.expectation",
+        "UV.NormalCovariance.inverse_covariance",
+        "UV.NormalCovariance.sampled",
+        "UV.NormalCovariance.joint"
+      ]
     },
     "unnumbered-170": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "Each insertion is the normalized Bochner integral of the same field over a full cube. Integrating the off-diagonal covariance over two independent positions gives Φ_L(z)^d and retains the Maxwell prefactor for every d and L>0. The Gaussian characteristic and complex adjoint polarization are both recorded.",
       "lean": [
-        "UV.wilson_visit_triangle",
-        "UV.wilson_visit_covariance"
-      ],
-      "scope": "The interval covariance has the exact triangular factor for unit polarizations in dimension one. Extending this calculation to the full d-fold cube and retaining the stated prefactor is still required."
+        "UV.NormalCovariance.box_mass",
+        "UV.NormalCovariance.cube",
+        "UV.NormalCovariance.cube_closed",
+        "UV.NormalCovariance.feature_int",
+        "UV.NormalCovariance.averaged",
+        "UV.NormalCovariance.readout_eq",
+        "UV.NormalCovariance.readout_law",
+        "UV.NormalCovariance.readout_gram",
+        "UV.NormalCovariance.readout_covariance",
+        "UV.NormalCovariance.inverse_average"
+      ]
     },
     "unnumbered-171": {
       "status": "definition_or_hypothesis",
@@ -9044,6 +9070,63 @@
         "UV.AxialGreen.scaled_loss",
         "UV.AxialGreen.sweep_price",
         "UV.AxialGreen.shift_lip"
+      ]
+    },
+    "unnumbered-035": {
+      "status": "verified",
+      "scope": "In all finite dimensions the normalized Gaussian ground state and its kicked states solve the literal oscillator heat equation after propagation. The decaying solution is unique by the parabolic maximum principle. Conjugating this transfer on the states reached by arbitrary kicks gives the stated Gaussian transition. Every coordinate of the product innovation law is independent with the same probability law as the initial position. The chronological recursion realizes these transitions and preserves each marginal.",
+      "lean": [
+        "UV.CoherentVisit.Solution.maximum",
+        "UV.CoherentVisit.Solution.unique",
+        "UV.CoherentVisit.heated",
+        "UV.CoherentVisit.unique_evolution",
+        "UV.CoherentVisit.stationary_probability",
+        "UV.CoherentVisit.characteristic",
+        "UV.CoherentVisit.ground_sq",
+        "UV.CoherentVisit.transfer_state",
+        "UV.CoherentVisit.transfer_unique",
+        "UV.CoherentVisit.independent",
+        "UV.CoherentVisit.first",
+        "UV.CoherentVisit.recurrence",
+        "UV.CoherentVisit.same_law",
+        "UV.CoherentVisit.spatial_test",
+        "UV.CoherentVisit.time_test",
+        "UV.CoherentVisit.state_dd",
+        "UV.CoherentVisit.time_spatial"
+      ]
+    },
+    "unnumbered-186": {
+      "status": "verified",
+      "scope": "Four independent isotropic Gaussian hops disintegrate into the scaled total and three independent standard four-vectors. The continuous conditional version gives the stated zero fiber. Derive the signed four-gamma trace with the native Dirac matrices and average its polynomial over W by the Gaussian Stein identity. The pointwise conditional integral and the conditional expectation on the actual U,V sigma-algebra both yield the displayed F.",
+      "lean": [
+        "UV.ClosedSquare.physical",
+        "UV.ClosedSquare.disintegrate",
+        "UV.ClosedSquare.continuous_fiber",
+        "UV.ClosedSquare.support",
+        "UV.ClosedSquare.close",
+        "UV.ClosedSquare.recover",
+        "UV.ClosedSquare.clifford",
+        "UV.ClosedSquare.spin_chart",
+        "UV.ClosedSquare.trace_average",
+        "UV.ClosedSquare.conditional_spin",
+        "UV.ClosedSquare.conditioned",
+        "UV.ClosedSquare.stein",
+        "UV.ClosedSquare.iid_char",
+        "UV.ClosedSquare.joint"
+      ]
+    },
+    "unnumbered-187": {
+      "status": "verified",
+      "scope": "The oriented polygon area is the stated minor on the zero fiber. Compute the total Gram and one-plane averages independently by radial and directional Gaussian integration by parts. Their values −288 and −48 account for the six planes. The absolutely integrable signed physical trace times area squared gives exactly −3 after division by σ⁸.",
+      "lean": [
+        "UV.ClosedSquare.area_chart",
+        "UV.ClosedSquare.cross",
+        "UV.ClosedSquare.gram_average",
+        "UV.ClosedSquare.area_average",
+        "UV.ClosedSquare.statistic_int",
+        "UV.ClosedSquare.gram_int",
+        "UV.ClosedSquare.plane_share",
+        "UV.ClosedSquare.square_moment"
       ]
     }
   }
