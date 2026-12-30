@@ -1050,7 +1050,7 @@
     },
     "unnumbered-138": {
       "status": "partial",
-      "scope": "The numerical majorant and measurable repair are separate from the refuted claim of automatic measurability. See the counterexample to cor:rough-curvature-uv.",
+      "scope": "The numerical majorant and measurable repair are separate from the refuted claim of automatic measurability. See the counterexample to cor:rough-curvature-uv. In the corrected corollary the identical numerical bound is proved for radially measurable Fourier representatives modulo null sets. The original statement remains disproved.",
       "lean": [
         "UV.RoughCurvature.angularWeight_square_sum",
         "UV.RoughCurvature.angularMatrix_parseval",
@@ -1074,7 +1074,10 @@
         "UV.RoughCurvature.rough_duration_marginal_eq_green_ae",
         "UV.RoughCurvature.rough_two_vertex_green_nonmeasurable",
         "UV.RoughCurvature.rough_two_vertex_signed_heat_not_integrable",
-        "UV.RoughCurvature.rough_two_vertex_absolute_heat_nonmeasurable"
+        "UV.RoughCurvature.rough_two_vertex_absolute_heat_nonmeasurable",
+        "UV.RoughCurvatureAE.rough_curvature_corrected",
+        "UV.RoughCurvatureAE.zero_mean_one_insertion",
+        "UV.RoughCurvatureAE.bare_curvature_actual_diverges"
       ]
     },
     "unnumbered-139": {

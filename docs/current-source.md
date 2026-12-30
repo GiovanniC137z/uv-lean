@@ -220,7 +220,7 @@ All 203 named environments and all 758 equation labels match their complete TeX 
 
 ## Labeled equations
 
-722 of 758 labels have an individual mapping, including 557 verified, 36 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
+722 of 758 labels have an individual mapping, including 561 verified, 32 partial, and 129 definitions or hypotheses. Unmapped labels may denote definitions, hypotheses or consequences that also appear in a named result. Each row links to the original display.
 
 The archived equation ledger shares 326 labels with this edition. Of these, 226 complete display environments match byte for byte and 100 have revised TeX. The archive links locate earlier proofs and hypotheses. The individual status in this table comes from the expanded-edition review.
 
@@ -401,8 +401,8 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:signs](../paper/current/UV.tex#L12672) | verified · [Archive, same display](equation-coverage.md#eq-signs) |
 | [eq:directed-inverse](../paper/current/UV.tex#L12688) | verified · [Archive, same display](equation-coverage.md#eq-directed-inverse) |
 | [eq:running-carrier](../paper/current/UV.tex#L12722) | verified · [Archive, same display](equation-coverage.md#eq-running-carrier) |
-| [eq:directed-propagator](../paper/current/UV.tex#L12751) | partial · [Archive, same display](equation-coverage.md#eq-directed-propagator) |
-| [eq:scalar-line-coefficient](../paper/current/UV.tex#L12767) | partial · [Archive, same display](equation-coverage.md#eq-scalar-line-coefficient) |
+| [eq:directed-propagator](../paper/current/UV.tex#L12751) | verified · [Archive, same display](equation-coverage.md#eq-directed-propagator) |
+| [eq:scalar-line-coefficient](../paper/current/UV.tex#L12767) | verified · [Archive, same display](equation-coverage.md#eq-scalar-line-coefficient) |
 | [eq:fixed-carrier-line](../paper/current/UV.tex#L12784) | verified · [Archive, same display](equation-coverage.md#eq-fixed-carrier-line) |
 | [eq:carrier-pv-delta](../paper/current/UV.tex#L12795) | verified · [Archive, revised display](equation-coverage.md#eq-carrier-pv-delta) |
 | [eq:line-character-values](../paper/current/UV.tex#L12814) | verified · [Archive, same display](equation-coverage.md#eq-line-character-values) |
@@ -569,7 +569,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:update-GT-contour-defect](../paper/current/UV.tex#L16788) | verified |
 | [eq:update-vectorial-inverse-variation](../paper/current/UV.tex#L16809) | verified |
 | [eq:update-vectorial-boundary-response](../paper/current/UV.tex#L16820) | verified |
-| [eq:physical-cut-map](../paper/current/UV.tex#L16891) | partial · [Archive, revised display](equation-coverage.md#eq-physical-cut-map) |
+| [eq:physical-cut-map](../paper/current/UV.tex#L16891) | verified · [Archive, revised display](equation-coverage.md#eq-physical-cut-map) |
 | [eq:cut-directed-coefficient-extraction](../paper/current/UV.tex#L16918) | verified · [Archive, same display](equation-coverage.md#eq-cut-directed-coefficient-extraction) |
 | [eq:directed-discontinuity-reconstruction](../paper/current/UV.tex#L16933) | verified · [Archive, same display](equation-coverage.md#eq-directed-discontinuity-reconstruction) |
 | [eq:numerator-disc](../paper/current/UV.tex#L16955) | verified · [Archive, revised display](equation-coverage.md#eq-numerator-disc) |
@@ -580,7 +580,7 @@ The archived equation ledger shares 326 labels with this edition. Of these, 226 
 | [eq:stable-disc](../paper/current/UV.tex#L17039) | verified · [Archive, revised display](equation-coverage.md#eq-stable-disc) |
 | [eq:massless-branch](../paper/current/UV.tex#L17054) | verified · [Archive, same display](equation-coverage.md#eq-massless-branch) |
 | [eq:physical-unitarity-identity](../paper/current/UV.tex#L17138) | verified · [Archive, same display](equation-coverage.md#eq-physical-unitarity-identity) |
-| [eq:optical](../paper/current/UV.tex#L17154) | partial · [Archive, same display](equation-coverage.md#eq-optical) |
+| [eq:optical](../paper/current/UV.tex#L17154) | verified · [Archive, same display](equation-coverage.md#eq-optical) |
 | [eq:physical-inclusive-pair-uv](../paper/current/UV.tex#L17229) | verified |
 | [eq:physical-relative-pair-uv](../paper/current/UV.tex#L17337) | verified |
 | [eq:physical-relative-pair-density-uv](../paper/current/UV.tex#L17356) | verified |

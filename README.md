@@ -17,6 +17,26 @@ Lean 4 proofs for Giovanni Joseph Chiappone’s research on ultraviolet converge
 
 The 199 include obstruction theorems. This count establishes neither convergence of the infinite series nor the physical assumptions, empirical accuracy, or UV finiteness of every proposed interaction. [Labeled equations](docs/equations-expanded.md) and [unnumbered displays](docs/displays-expanded.md) are tracked separately and overlap the named results.
 
+### What survives at a zero eigenvalue?
+
+Even at finite resolution, differentiating a nonnegative matrix $L$ does not automatically differentiate its positive root $A=\sqrt{L+M^2 I}$. With $L(u)=u^2$ and $M=0$ the root is $|u|$. The [sharp criterion](UV/GaplessDecision.lean) at a point $u$ on a differentiable two-sided path uses the fixed orthogonal projection $E_0$ onto $\ker A(u)$. At fixed depth $r>0$,
+
+$$
+ A\text{ differentiable}\quad\Longleftrightarrow\quad
+ \|E_0 A(u+h) E_0\|=o(|h|)\quad\Longleftrightarrow\quad
+ e^{-r(A-MI)}\text{ differentiable}.
+$$
+
+The [augmented square map](UV/GaplessInverse.lean) has derivative $V\mapsto AV+VA+E_0VE_0$, which is invertible on every such finite block. The [exponential derivative](UV/GaplessExponential.lean) has a nonzero multiplier at each pair of levels. When the test holds the [Sylvester integral and Duhamel derivative](UV/GaplessTransfer.lean) are valid even with a kernel. The common zero block has zero derivative. This does not assign a finite right derivative to the scalar function at the branch point.
+
+The [qualified transfer passage](paper/corrected/transfer.tex) and [radially measurable angular bound](paper/corrected/rough-curvature.tex) supply the missing conditions for two labeled formulas and display 138. Their original contexts remain marked partial. They add no named results. To compare the revised contexts as well as all 961 labeled bodies, run `python3 scripts/corrected.py --tex /path/to/UV.tex --qualifications --check-compiled` after building.
+
+### From an oriented virtual line to a physical test
+
+* **Boundary.** The [criterion](UV/ScalarWeakCriterion.lean) characterizes the genuine weak value on any probe by extracting the coefficient on the sign-multiplied probe. The carrier and both displaced arguments keep one height. The [common domain](UV/ScalarWeakJoint.lean) contains every compact Cartesian $C^2$ test for the [principal square-root profile](UV/ScalarWeakDistribution.lean), including at the massless cone tip. There is no normalized running unit on the axial hyperplane.
+* **Cut.** The [operational replacement](UV/OperationalComplete.lean) consumes the entire tagged virtual line and transports both endpoints under the same four-dimensional arrow. A normalized channel embedding $J$ yields the positive projector $JJ^\dagger$. The proof includes the physical adjoint, the signed shell measure and the spin sum. Equality with an interacting analytic jump requires the extra matching assumptions.
+* **Optical identity.** Commutation with the projections of total momentum gives a [unique measurable row](UV/ConservationOptical.lean) for each incoming vector up to null sets. On positive physical packets the isometry of $1+iT$ then gives the resolved identity, also for [momentum-dependent open channels](UV/ConservationMoving.lean). At a given order in real couplings the [coefficient formula](UV/ConservationPerturbative.lean) includes every pair of orders adding up to that order. This interference sum need not be termwise positive. Constructing the physical isometry for a proposed action remains a separate task.
+
 ### A finite, nonzero electromagnetic response
 
 For a fixed heat-link width $a>0$ and mass $m>0$, the coefficient $c_2$ of $e^2$ in the divided transverse soft response obeys

@@ -6,13 +6,16 @@ a candidate manuscript with the two replacements and the pinned source.
 """
 
 import argparse
+import json
 from collections import Counter
 from hashlib import sha256
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 
 import audit
 import claims
+import displays
 
 ROOT = claims.ROOT
 SPECS = {
@@ -43,6 +46,64 @@ def require(ok, message):
 
 def proof_names():
     return {name for spec in SPECS.values() for name in spec["proofs"]}
+
+
+TRANSFER_SHA = "3c3b7184580a0d0263fca39a9d6038785eaaab28b3cc098e4e934e86375e7634"
+QUALIFICATIONS = {
+    "eq:update-transfer-variation": {
+        "UV.VariationFinish." + k for k in (
+            "finite_variation", "root_iff_corner", "transfer_iff_corner", "corner_suffices",
+            "weak_sylvester", "weak_duhamel", "gapless_path")
+    },
+    "eq:update-transfer-divided-difference": {
+        "UV.VariationFinish." + k for k in (
+            "discrete_entry", "divided_difference", "transfer_derivative", "zero_mode",
+            "transfer_iff_corner", "corner_suffices", "zero_depth")
+    },
+    "unnumbered-138": {"UV.RoughCurvatureAE.rough_curvature_corrected"},
+}
+
+
+@lru_cache(maxsize=1)
+def original_displays(source):
+    # Cache by the complete immutable source, never by path or mtime.
+    return displays.extract(source)
+
+
+def check_qualifications(anchors, raw, rough, equations, other, candidate=None):
+    """Three formula contexts are separate from the two named replacements."""
+    require(sha256(raw).hexdigest() == TRANSFER_SHA, "changed transfer qualification")
+    body = raw.decode()
+    fragment = claims.current_anchors(body)
+    require(set(fragment) == {k for k in QUALIFICATIONS if k.startswith("eq:")},
+            "unexpected transfer formulas")
+    for label, (_, equation) in fragment.items():
+        require(equation == anchors[label][1], f"changed transfer formula {label}")
+    key = "unnumbered-138"
+    index = int(key.split("-")[1]) - 1
+    prior = original_displays((ROOT / "paper/current/UV.tex").read_text())[index]
+    require(prior["id"] == key and prior["source_anchor"] == "cor:rough-curvature-uv",
+            "unexpected rough-curvature occurrence")
+    replaced = displays.extract(rough)
+    require(sum(x["tex"] == prior["tex"] and x["source_anchor"] == prior["source_anchor"]
+                for x in replaced) == 1, "missing bound in corrected corollary")
+    for label, proofs in QUALIFICATIONS.items():
+        record = (equations if label.startswith("eq:") else other)[label]
+        require(record["status"] == "partial", f"lost original verdict for {label}")
+        require(proofs <= set(record["lean"]), f"missing qualified proof for {label}")
+    if candidate is not None:
+        require(candidate.count(body) == 1, "missing, changed or ambiguous transfer hypotheses")
+        require(candidate.count(rough) == 1, "missing or ambiguous radial measurability clause")
+    return set().union(*QUALIFICATIONS.values())
+
+
+def formula_comparison(anchors, candidate=None):
+    folder = ROOT / "paper/corrected"
+    rough = check_text("cor:rough-curvature-uv", (folder / "rough-curvature.tex").read_bytes())
+    equations = json.loads((ROOT / "verification-equations.json").read_text())
+    other = json.loads((ROOT / "verification-displays.json").read_text())["reviews"]
+    return check_qualifications(anchors, (folder / "transfer.tex").read_bytes(), rough,
+                                equations, other, candidate)
 
 
 def check_text(label, raw):
@@ -119,6 +180,7 @@ def check(expanded, candidate=None):
     compare(anchors, replacements, claims.current_anchors(text))
     if candidate is not None:
         compare(anchors, replacements, claims.current_anchors(candidate.read_text()))
+    formula_comparison(anchors)
     return rows, anchors
 
 
@@ -161,6 +223,8 @@ def contracts():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tex", type=Path, help="compare another UV manuscript after applying corrections")
+    parser.add_argument("--qualifications", action="store_true",
+                        help="also match the revised transfer and curvature formula contexts")
     parser.add_argument("--check-compiled", action="store_true")
     args = parser.parse_args()
     baseline = {r["label"]: r for r in claims.extract()["claims"]}
@@ -170,14 +234,19 @@ def main():
     rows, anchors = check(expanded, args.tex)
     require(markdown(rows, anchors) == (ROOT / "docs/corrected-named.md").read_text(),
             "stale proof index, run python3 scripts/claims.py --write")
+    if args.qualifications and not args.tex:
+        parser.error("--qualifications requires --tex")
+    qualified = formula_comparison(anchors, args.tex.read_text() if args.qualifications else None)
     if args.check_compiled:
         contracts()
         import focused
-        focused.check_compiled(proof_names(), "root")
+        focused.check_compiled(proof_names() | qualified, "root")
     print("PASS: 197 inherited proofs and two proved replacements, 199 named results")
     print("Both original counterexamples retained. Three assumptions and one definition excluded.")
     if args.tex:
         print(f"PASS: {args.tex} agrees on all 961 labeled environments")
+    if args.qualifications:
+        print("PASS: qualified contexts for both transfer formulas and the angular bound")
 
 
 if __name__ == "__main__":

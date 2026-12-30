@@ -170,6 +170,30 @@ class CorrectedReviewTests(unittest.TestCase):
                             for k, spec in corrected.SPECS.items()}
         cls.new = {**cls.anchors, **{k: (1, v) for k, v in cls.replacements.items()}}
 
+    def test_formula_qualifications(self):
+        folder = focused.ROOT / "paper/corrected"
+        raw = (folder / "transfer.tex").read_bytes()
+        rough = self.replacements["cor:rough-curvature-uv"]
+        equations = json.loads((focused.ROOT / "verification-equations.json").read_text())
+        other = json.loads((focused.ROOT / "verification-displays.json").read_text())["reviews"]
+        args = [self.anchors, raw, rough, equations, other]
+        good = raw.decode() + rough
+        self.assertIn("UV.VariationFinish.transfer_iff_corner",
+                      corrected.check_qualifications(*args, good))
+        for text in (rough, raw.decode(), good + good, good.replace("two-sided", "one-sided")):
+            with self.subTest(text=text[:40]), self.assertRaises(SystemExit):
+                corrected.check_qualifications(*args, text)
+        with self.assertRaises(SystemExit):
+            corrected.check_qualifications(self.anchors, raw + b" ", rough, equations, other)
+        for key in corrected.QUALIFICATIONS:
+            record = (equations if key.startswith("eq:") else other)[key]
+            before = record.copy()
+            for edit in ({"status": "verified"}, {"lean": []}):
+                record.update(edit)
+                with self.subTest(label=key, field=list(edit)), self.assertRaises(SystemExit):
+                    corrected.check_qualifications(*args, good)
+                record.update(before)
+
     def test_two_corrections_only(self):
         self.assertEqual(len(self.rows), 199)
         self.assertEqual(sum(r["status"] == "verified" for r in self.rows), 197)

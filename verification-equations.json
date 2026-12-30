@@ -84,8 +84,8 @@
     ]
   },
   "eq:directed-propagator": {
-    "status": "partial",
-    "scope": "The literal finite-height scalar line uses the normalized running unit off the null axial hyperplane, the fixed pole unit, and a common positive height. At positive mass each stable-half side now converges on compact Lipschitz complex tests. The same-height shell subtraction leaves an absolutely integrable remainder. Its residue has phase exp(iηam) and weights the difference of the two shells with the exact Jacobian 1/(2ω). At zero mass the stable-half line converges on compact Cartesian C² tests through the cone tip. The separate scalar sides extend to all nonnegative masses for every real-C¹ profile, and more generally for profiles satisfying the documented compact shell estimates. The limiting coefficient acts continuously on every fixed compact C² test space. For two scalar lines carrying the same four-momentum, the positive-height calculation uses both actual running units. For real-C² profiles at distinct nonnegative masses, or at equal positive mass on the same side, the product is a continuous functional on every compact Cartesian C² test space. For the principal stable-half profile at arbitrary nonnegative depths and masses the common-height boundary exists exactly when the squared masses differ or the common mass is positive and both sides agree. At equal mass opposite sides give a shell pinch. Equal zero masses on the same side give a logarithm on a smooth test through the cone tip. For two momenta routed by separate translations on the same locked plane, compact supports without a shared shell point give a continuous boundary for a jointly C² moving numerator. The literal scalar lines satisfy this conclusion for real-C² profiles when the axial shifts are equal or the support avoids both axial-zero slices. The principal stable-half profile also satisfies it for nonnegative depths when the support additionally avoids the zero sets of both routed invariants. The proof retains the two distinct normalized running signs. In the symmetric rest routing with nonzero transfer, the shells meet exactly when the absolute energy is at least the sum of the masses or at most their absolute difference. The coordinates of the intersection and the two running signs on the positive-energy equal-mass common shell are explicit. A nonzero real null shift never creates a common shell at equal positive mass. At the transverse intersection of two equal positive mass shells in symmetric rest routing above twice the mass, the boundary of the original stable-half pair is verified for compact Cartesian C² tests near the common shell, for every pair of prescribed sides and nonnegative depths. The two real normals have determinant −4tr in the unit axial and radial directions. After the exact spatial polar disintegration the chart has factor r/(4|t|) with the sphere area retained. The limiting pairing contains the tensor principal value, the two signed single-shell terms, and the exact double-shell term with the original running-unit and depth phases. Localized pairings act continuously on each fixed compact C² Cartesian test space. The contour matching of the source graphs, degenerate thresholds and the completed-source Hessian identification remain open. For every positive mass and n≥0, at one shared positive height the pole of order n+1 is exactly reduced by n Cartesian Euler integrations by parts to the simple pole on the iterated test. The mass shift m²−iηh is retained before the limit, and the exact boundary divides by m^(2n). Compact C^(n+1) complex tests may cross both axial sheets and the axial hyperplane. The same result is checked for powers of the literal directed inverse, and for jointly C^(n+2) common compact moving tests at height zero. For n+1 literal stable-half scalar lines with individual nonnegative depths, the same positive mass, one prescribed evolution and the same routed four-momentum, the exact common-height product retains each normalized axial running unit and has a directed boundary on compact Cartesian C^(n+2) complex tests. Its character has the summed depth, the factors (iη)^(n+1) and sgn(k∥)^(n+1), and the original pole raised to n+1. A smooth timelike shell collar supplies the iterated Euler term, and the complementary original stable branch and running sign give an absolutely integrable off-shell limit.",
+    "status": "verified",
+    "scope": "Single-line prescription under its stated boundary-existence condition. At any height the literal carrier integrand is the directed image of the common displaced resolvent times iη and the axial sign on the probe, almost everywhere. At arbitrary profile and mass the full tested limit exists with genuine eventual integrability if and only if the unsigned coefficient has a weak value on that sign-multiplied probe. An arbitrary candidate carrier limit necessarily has both prescribed characters. For locally integrable height slices, convergence on every compact C² test of the two pairings yields simultaneous continuous linear functionals. Verified for the local shell bounds, every real-C¹ profile and the principal stable-half profile through the massless tip. The prescription is conditional for other profiles. Equality to a completed inverse Hessian and multi-line contour matching are independent claims. The literal finite-height scalar line uses the normalized running unit off the null axial hyperplane, the fixed pole unit, and a common positive height. At positive mass each stable-half side now converges on compact Lipschitz complex tests. The same-height shell subtraction leaves an absolutely integrable remainder. Its residue has phase exp(iηam) and weights the difference of the two shells with the exact Jacobian 1/(2ω). At zero mass the stable-half line converges on compact Cartesian C² tests through the cone tip. The separate scalar sides extend to all nonnegative masses for every real-C¹ profile, and more generally for profiles satisfying the documented compact shell estimates. The limiting coefficient acts continuously on every fixed compact C² test space. For two scalar lines carrying the same four-momentum, the positive-height calculation uses both actual running units. For real-C² profiles at distinct nonnegative masses, or at equal positive mass on the same side, the product is a continuous functional on every compact Cartesian C² test space. For the principal stable-half profile at arbitrary nonnegative depths and masses the common-height boundary exists exactly when the squared masses differ or the common mass is positive and both sides agree. At equal mass opposite sides give a shell pinch. Equal zero masses on the same side give a logarithm on a smooth test through the cone tip. For two momenta routed by separate translations on the same locked plane, compact supports without a shared shell point give a continuous boundary for a jointly C² moving numerator. The literal scalar lines satisfy this conclusion for real-C² profiles when the axial shifts are equal or the support avoids both axial-zero slices. The principal stable-half profile also satisfies it for nonnegative depths when the support additionally avoids the zero sets of both routed invariants. The proof retains the two distinct normalized running signs. In the symmetric rest routing with nonzero transfer, the shells meet exactly when the absolute energy is at least the sum of the masses or at most their absolute difference. The coordinates of the intersection and the two running signs on the positive-energy equal-mass common shell are explicit. A nonzero real null shift never creates a common shell at equal positive mass. At the transverse intersection of two equal positive mass shells in symmetric rest routing above twice the mass, the boundary of the original stable-half pair is verified for compact Cartesian C² tests near the common shell, for every pair of prescribed sides and nonnegative depths. The two real normals have determinant −4tr in the unit axial and radial directions. After the exact spatial polar disintegration the chart has factor r/(4|t|) with the sphere area retained. The limiting pairing contains the tensor principal value, the two signed single-shell terms, and the exact double-shell term with the original running-unit and depth phases. Localized pairings act continuously on each fixed compact C² Cartesian test space. The contour matching of the source graphs, degenerate thresholds and the completed-source Hessian identification remain open. For every positive mass and n≥0, at one shared positive height the pole of order n+1 is exactly reduced by n Cartesian Euler integrations by parts to the simple pole on the iterated test. The mass shift m²−iηh is retained before the limit, and the exact boundary divides by m^(2n). Compact C^(n+1) complex tests may cross both axial sheets and the axial hyperplane. The same result is checked for powers of the literal directed inverse, and for jointly C^(n+2) common compact moving tests at height zero. For n+1 literal stable-half scalar lines with individual nonnegative depths, the same positive mass, one prescribed evolution and the same routed four-momentum, the exact common-height product retains each normalized axial running unit and has a directed boundary on compact Cartesian C^(n+2) complex tests. Its character has the summed depth, the factors (iη)^(n+1) and sgn(k∥)^(n+1), and the original pole raised to n+1. A smooth timelike shell collar supplies the iterated Euler term, and the complementary original stable branch and running sign give an absolutely integrable off-shell limit.",
     "lean": [
       "UV.SectorPlane.Plane.scalar_line_plus",
       "UV.SectorPlane.Plane.scalar_line_minus",
@@ -195,7 +195,36 @@
       "UV.SectorPlane.Plane.rest_stable_transverse_boundary",
       "UV.SectorPlane.Plane.rest_stable_transverse_distribution",
       "UV.SectorPlane.Plane.rest_stable_double_delta_term",
-      "UV.SectorPlane.Plane.rest_stable_transverse_local_limit"
+      "UV.SectorPlane.Plane.rest_stable_transverse_local_limit",
+      "UV.SectorPlane.WeakValue.unique",
+      "UV.SectorPlane.WeakValue.congr",
+      "UV.SectorPlane.WeakValue.add",
+      "UV.SectorPlane.WeakValue.smul",
+      "UV.SectorPlane.axis_twice",
+      "UV.SectorPlane.jointDomain_preserved",
+      "UV.SectorPlane.jointDomain_greatest",
+      "UV.SectorPlane.coefficientAction_value",
+      "UV.SectorPlane.unsignedOn_value",
+      "UV.SectorPlane.signOn_involution",
+      "UV.SectorPlane.Plane.testLine_value",
+      "UV.SectorPlane.directed_integrable_iff",
+      "UV.SectorPlane.Plane.testLine_integrable",
+      "UV.SectorPlane.Plane.testLine_integral",
+      "UV.SectorPlane.Plane.assemble_line",
+      "UV.SectorPlane.Plane.recover_line",
+      "UV.SectorPlane.Plane.line_criterion",
+      "UV.SectorPlane.Plane.common_domain_iff",
+      "UV.SectorPlane.Plane.joint_distribution_iff",
+      "UV.SectorPlane.Plane.scalar_coefficient_signed",
+      "UV.SectorPlane.Plane.signed_unsigned_agree",
+      "UV.SectorPlane.Plane.JointBoundary.overlap",
+      "UV.SectorPlane.Plane.unsigned_remainder",
+      "UV.SectorPlane.Plane.unsigned_limit",
+      "UV.SectorPlane.Plane.central_stable_limit",
+      "UV.SectorPlane.Plane.join_extractions",
+      "UV.SectorPlane.Plane.shell_joint_boundary",
+      "UV.SectorPlane.Plane.smooth_joint_boundary",
+      "UV.SectorPlane.Plane.stable_joint_boundary"
     ]
   },
   "eq:fixed-carrier-line": {
@@ -284,8 +313,8 @@
     ]
   },
   "eq:physical-cut-map": {
-    "status": "partial",
-    "scope": "Checks the full Lorentzian covector routing, branch selector, normalized running unit on the regular ray, and invariance of the four-dimensional volume and shell mollifier at each positive height. The exact finite-height scalar pairing transports the entire test by the arrow. Its limit for compact continuous tests is the positive scalar completeness measure pushed forward by that arrow, including the massless regular sheet. The replacement of a full damped virtual line, spin and adjoint sum, endpoint dualization, and cut-discontinuity matching for complete graphs remain open.",
+    "status": "verified",
+    "scope": "Checks the full Lorentzian covector routing, branch selector, normalized running unit on the regular ray, and invariance of the four-dimensional volume and shell mollifier at each positive height. The exact finite-height scalar pairing transports the entire test by the arrow. Its limit for compact continuous tests is the positive scalar completeness measure pushed forward by that arrow, including the massless regular sheet. A line keeps its plane, branch, depth, profile and mass until the prescribed cut. The operational replacement retains the whole real routing, mass and sector selector and removes the complete virtual coefficient. The positive routed shell measure is locally finite even at the massless tip. The four-dimensional mollifier tends to it on complex compact continuous tests. For a normalized locked embedding J, the Riesz-dual spin and adjoint resolution sums to the positive self-adjoint projector JJ† onto its range. Proves the integrated sum for measurable countable bases and L² endpoint data and the tested limit with both attachments transported. The physical interface, its mass and normalization are inputs. No equality of this rule to the virtual jump is asserted.",
     "lean": [
       "UV.SectorPlane.Plane.routed_shell_invariants",
       "UV.SectorPlane.Plane.routed_shell_running_unit",
@@ -295,7 +324,28 @@
       "UV.SectorPlane.Plane.cut_arrow_selector",
       "UV.SectorPlane.cut_arrow_shell_mollifier",
       "UV.SectorPlane.Plane.selected_shell_test_cut_arrow",
-      "UV.SectorPlane.Plane.routed_shell_test_limit"
+      "UV.SectorPlane.Plane.routed_shell_test_limit",
+      "UV.SectorPlane.Plane.shell_state_normalization_resolves",
+      "UV.SectorPlane.Plane.positive_locally_finite",
+      "UV.SectorPlane.Plane.cut_locally_finite",
+      "UV.SectorPlane.complex_selector_parts",
+      "UV.SectorPlane.Plane.complex_selector_limit",
+      "UV.SectorPlane.modePair_value",
+      "UV.SectorPlane.modePair_reversal",
+      "UV.SectorPlane.modePair_sum",
+      "UV.SectorPlane.shell_parseval",
+      "UV.SectorPlane.physical_mode_sum",
+      "UV.SectorPlane.locked_selfadjoint",
+      "UV.SectorPlane.locked_resolution",
+      "UV.SectorPlane.locked_matrix_sum",
+      "UV.SectorPlane.locked_positive",
+      "UV.SectorPlane.locked_adjoint_sum",
+      "UV.SectorPlane.locked_flip",
+      "UV.SectorPlane.OrientedLine.explicit_virtual",
+      "UV.SectorPlane.OrientedLine.replace_all",
+      "UV.SectorPlane.OrientedLine.selected_limit",
+      "UV.SectorPlane.OrientedLine.positive_resolution",
+      "UV.SectorPlane.OrientedLine.complete"
     ]
   },
   "eq:update-vectorial-canonical-split": {
@@ -542,8 +592,8 @@
     ]
   },
   "eq:optical": {
-    "status": "partial",
-    "scope": "Derives the forward optical identity for arbitrary normalizable wave packets with the actual physical adjoint. Resolves the positive intermediate-state norm in an arbitrary complete orthonormal basis or an actual isometric L² resolution over the disjoint union of the supplied channel measures. Proves absolute integrability in each channel, summability of their squared amplitudes, and the literal positive one-particle shell factor (2π)⁻³(2κ)⁻¹. Independently derives the numerical coefficient equality under the source’s Hermitian-analytic and normalized matched-jump hypotheses, and checks the imaginary entire shift obstruction to recovering an imaginary part from a jump alone. For a measurable conserved-momentum row of the physical transition on L² packets, localization on finite-measure momentum sets gives the coefficient identity almost everywhere, with absolute channel integrals. For continuous rows and a full-support measure the identity holds at each momentum. Establishing these momentum rows and physical cut matching for the interacting action remains open.",
+    "status": "verified",
+    "scope": "Derives the forward optical identity for arbitrary normalizable wave packets with the actual physical adjoint. Resolves the positive intermediate-state norm in an arbitrary complete orthonormal basis or an actual isometric L² resolution over the disjoint union of the supplied channel measures. Proves absolute integrability in each channel, summability of their squared amplitudes, and the literal positive one-particle shell factor (2π)⁻³(2κ)⁻¹. Independently derives the numerical coefficient equality under the source’s Hermitian-analytic and normalized matched-jump hypotheses, and checks the imaginary entire shift obstruction to recovering an imaginary part from a jump alone. The conserved-momentum density is derived from commutation with measurable momentum projections. For each incoming vector, glue the finite-measure packets to obtain a unique measurable row modulo null sets on a σ-finite base, bounded by twice the input norm, and prove the absolutely summed channel relation almost everywhere. Continuity on a full-support base gives the pointwise norm identity. Arbitrary incoming packets with momentum-dependent open-channel subspaces also satisfy the resolved identity. At every multidegree of the real couplings, expand packet isometry, localize the cross terms and resolve the full antidiagonal convolution. Individual interference terms may have either sign. Physical isometry, the matched state resolution and conservation are the stated inputs. The analytic identification of a cut of the interacting action requires the separate matching hypotheses.",
     "lean": [
       "UV.SectorPlane.Plane.physical_optical_packet",
       "UV.SectorPlane.Plane.physical_optical_basis",
@@ -556,7 +606,23 @@
       "UV.SectorPlane.optical_imaginary_entire_shift",
       "UV.SectorPlane.Plane.physical_optical_fibre",
       "UV.SectorPlane.Plane.physical_optical_fibre_channels",
-      "UV.SectorPlane.Plane.physical_optical_continuous_fibre"
+      "UV.SectorPlane.Plane.physical_optical_continuous_fibre",
+      "UV.SectorPlane.Plane.Conserves.glue",
+      "UV.SectorPlane.Plane.Conserves.row",
+      "UV.SectorPlane.Plane.HasConservedPacketRow.unique",
+      "UV.SectorPlane.Plane.HasConservedPacketRow.measurable",
+      "UV.SectorPlane.Plane.Conserves.bounded",
+      "UV.SectorPlane.Plane.Conserves.optical",
+      "UV.SectorPlane.Plane.Conserves.packet",
+      "UV.SectorPlane.Plane.Conserves.variable_channels",
+      "UV.SectorPlane.coefficient_forward",
+      "UV.SectorPlane.local_interference",
+      "UV.SectorPlane.local_forward",
+      "UV.SectorPlane.Plane.coefficient_row",
+      "UV.SectorPlane.Plane.channel_integral",
+      "UV.SectorPlane.interference_resolution",
+      "UV.SectorPlane.Plane.perturbative_optical",
+      "UV.SectorPlane.Plane.coupling_convolution"
     ]
   },
   "eq:update-positive-spectrum": {
@@ -749,8 +815,8 @@
     "scope": "Constructs the ordinary real signed cross measure by mutually singular positive and negative spectral measures on nonnegative mass squared. Their explicit Dirac weights and Lebesgue densities give the stated atom-plus-continuum equation, with the correct removable embedded value. Their weighted total variation is finite at every positive reference point and the signed Stieltjes transform equals the exact shifted square-root covariance. The existence criterion is necessary and sufficient; the atom is forced for any ordinary weighted signed representation. Every admissible ordinary signed representation has exactly these two unweighted Jordan parts."
   },
   "eq:scalar-line-coefficient": {
-    "status": "partial",
-    "scope": "At finite height, integration of the literal carrier-valued test times the original scalar line equals the directed embedding of the signed coefficient pairing. Convergence of the extracted resolvent on the sign-multiplied test is equivalent to convergence of that directed line with the prescribed η. Compact C² tests vanishing in a strip about the axial hyperplane admit this multiplier, and the smooth-kernel extracted boundary exists there. Common-height integration also gives stable-half and shell-bounded scalar lines on tests crossing the axis. Independent multiplication of a singular boundary by the discontinuous sign on an unrestricted test domain remains open. For a co-routed pair, the two normalized running signs multiply to one off the null axial hyperplane, giving the actual directed coefficient −η₁η₂ in the finite-height product. On opposite sides at the same mass the scaled pairing tends to π times the two-sheet shell functional times the on-shell numerator. The stable-half on-shell phase is exp(iη₁(a₁−a₂)m). For equal sides and equal mass the running-unit coefficient is −1 and the two stable-half weights combine at the sum of the depths. At zero mass a smooth compact test equal to one near the cone tip has extracted imaginary part −ηπ² log(1/h) up to a bounded error, at every pair of nonnegative depths.",
+    "status": "verified",
+    "scope": "Constructs a single complex-linear resolvent action on the maximal domain of genuine weak probe pairings. The intersection with the inverse image by σ = sgn(k∥) is the greatest σ-stable subspace there. On that intersection the directed value is exactly the directed embedding of iη times the same action on σf. This includes every compact C² test for the shell-bounded profiles and for the actual stable-half numerator, at all nonnegative masses. Overlaps agree modulo the null axis. The sign acts on tests, with no independent product of arbitrary distributions at the axis. At finite height, integration of the literal carrier-valued test times the original scalar line equals the directed embedding of the signed coefficient pairing. Convergence of the extracted resolvent on the sign-multiplied test is equivalent to convergence of that directed line with the prescribed η. Compact C² tests vanishing in a strip about the axial hyperplane admit this multiplier, and the smooth-kernel extracted boundary exists there. Common-height integration also gives stable-half and shell-bounded scalar lines on tests crossing the axis. For a co-routed pair, the two normalized running signs multiply to one off the null axial hyperplane, giving the actual directed coefficient −η₁η₂ in the finite-height product. On opposite sides at the same mass the scaled pairing tends to π times the two-sheet shell functional times the on-shell numerator. The stable-half on-shell phase is exp(iη₁(a₁−a₂)m). For equal sides and equal mass the running-unit coefficient is −1 and the two stable-half weights combine at the sum of the depths. At zero mass a smooth compact test equal to one near the cone tip has extracted imaginary part −ηπ² log(1/h) up to a bounded error, at every pair of nonnegative depths.",
     "lean": [
       "UV.SectorPlane.Plane.massless_running_stable_scalar_line",
       "UV.SectorPlane.Plane.massless_running_stable_single_limit",
@@ -770,7 +836,36 @@
       "UV.SectorPlane.Plane.stable_same_pair_weight_add",
       "UV.SectorPlane.Plane.same_stable_pairing_readout",
       "UV.SectorPlane.Plane.radial_fractional_uniform",
-      "UV.SectorPlane.Plane.massless_stable_square_log_witness"
+      "UV.SectorPlane.Plane.massless_stable_square_log_witness",
+      "UV.SectorPlane.WeakValue.unique",
+      "UV.SectorPlane.WeakValue.congr",
+      "UV.SectorPlane.WeakValue.add",
+      "UV.SectorPlane.WeakValue.smul",
+      "UV.SectorPlane.axis_twice",
+      "UV.SectorPlane.jointDomain_preserved",
+      "UV.SectorPlane.jointDomain_greatest",
+      "UV.SectorPlane.coefficientAction_value",
+      "UV.SectorPlane.unsignedOn_value",
+      "UV.SectorPlane.signOn_involution",
+      "UV.SectorPlane.Plane.testLine_value",
+      "UV.SectorPlane.directed_integrable_iff",
+      "UV.SectorPlane.Plane.testLine_integrable",
+      "UV.SectorPlane.Plane.testLine_integral",
+      "UV.SectorPlane.Plane.assemble_line",
+      "UV.SectorPlane.Plane.recover_line",
+      "UV.SectorPlane.Plane.line_criterion",
+      "UV.SectorPlane.Plane.common_domain_iff",
+      "UV.SectorPlane.Plane.joint_distribution_iff",
+      "UV.SectorPlane.Plane.scalar_coefficient_signed",
+      "UV.SectorPlane.Plane.signed_unsigned_agree",
+      "UV.SectorPlane.Plane.JointBoundary.overlap",
+      "UV.SectorPlane.Plane.unsigned_remainder",
+      "UV.SectorPlane.Plane.unsigned_limit",
+      "UV.SectorPlane.Plane.central_stable_limit",
+      "UV.SectorPlane.Plane.join_extractions",
+      "UV.SectorPlane.Plane.shell_joint_boundary",
+      "UV.SectorPlane.Plane.smooth_joint_boundary",
+      "UV.SectorPlane.Plane.stable_joint_boundary"
     ]
   },
   "eq:physical-directed-gauge-ghost-lines": {
@@ -6031,25 +6126,54 @@
   },
   "eq:update-transfer-variation": {
     "status": "partial",
+    "scope": "All three formulas and the 1/(2a₀) estimate hold in the positive-gap finite spectral setting. Lean derives differentiability of A from L using the unequal-generator Sylvester integral and dominated convergence. On the continuum common domain it proves the weak integrals from the time equations, tested Sylvester relation, integrability and endpoint limits. The unrestricted finite-matrix wording needs a qualification. With M = 0 the smooth nonnegative scalar path L(u) = u² gives A(u) = |u|, which has no derivative at zero. Require a gap at the evaluation point or explicitly impose the gapless differentiability and endpoint conditions. In the corrected finite formulation the exact two-sided condition is ‖E₀A(t+h)E₀‖=o(|h|) with the zero-mode projection frozen at t. This is equivalent to differentiability of the positive root and, for r>0, to differentiability of the transfer. It suffices for all three formulas, including convergence of the Sylvester integral. The original wording is preserved here.",
     "lean": [
       "UV.VariationFinish.finite_variation",
       "UV.VariationFinish.root_derivative",
       "UV.VariationFinish.variation",
       "UV.VariationFinish.weak_sylvester",
       "UV.VariationFinish.weak_duhamel",
-      "UV.VariationFinish.gapless_path"
-    ],
-    "scope": "All three formulas and the 1/(2a₀) estimate hold in the positive-gap finite spectral setting. Lean derives differentiability of A from L using the unequal-generator Sylvester integral and dominated convergence. On the continuum common domain it proves the weak integrals from the time equations, tested Sylvester relation, integrability and endpoint limits. The unrestricted finite-matrix wording needs a qualification. With M = 0 the smooth nonnegative scalar path L(u) = u² gives A(u) = |u|, which has no derivative at zero. Require a gap at the evaluation point or explicitly impose the gapless differentiability and endpoint conditions."
+      "UV.VariationFinish.gapless_path",
+      "UV.VariationFinish.square_continuity",
+      "UV.VariationFinish.compression_zero",
+      "UV.VariationFinish.corner_zero",
+      "UV.VariationFinish.augmented_zero",
+      "UV.VariationFinish.inverse_path",
+      "UV.VariationFinish.root_iff_corner",
+      "UV.VariationFinish.heat_strict",
+      "UV.VariationFinish.transfer_iff_root",
+      "UV.VariationFinish.transfer_iff_corner",
+      "UV.VariationFinish.finite_gapless_sylvester",
+      "UV.VariationFinish.gapless_transfer",
+      "UV.VariationFinish.corner_suffices",
+      "UV.VariationFinish.zero_depth",
+      "UV.VariationFinish.zero_form",
+      "UV.VariationFinish.component_expansion",
+      "UV.VariationFinish.component_integral"
+    ]
   },
   "eq:update-transfer-divided-difference": {
     "status": "partial",
+    "scope": "The finite matrix derivative and the common-domain spectral entry both give the exact quotient for distinct eigenvalues and the scalar derivative for coincident eigenvalues with x + M² > 0. Eigenvectors need only diagonalize the unperturbed operator. The nonnegative mass convention allows M = x = 0, where Lean proves that the transfer has no finite right derivative for r > 0. The coincident-eigenvalue clause needs to exclude that point. In the corrected setting the exact compression criterion yields zero derivatives of all three common-zero blocks. No scalar derivative at zero is invoked. At r=0 the transfer is constant.",
     "lean": [
       "UV.VariationFinish.divided_difference",
       "UV.VariationFinish.discrete_entry",
       "UV.VariationFinish.transfer_derivative",
-      "UV.VariationFinish.zero_mode"
-    ],
-    "scope": "The finite matrix derivative and the common-domain spectral entry both give the exact quotient for distinct eigenvalues and the scalar derivative for coincident eigenvalues with x + M² > 0. Eigenvectors need only diagonalize the unperturbed operator. The nonnegative mass convention allows M = x = 0, where Lean proves that the transfer has no finite right derivative for r > 0. The coincident-eigenvalue clause needs to exclude that point."
+      "UV.VariationFinish.zero_mode",
+      "UV.VariationFinish.square_continuity",
+      "UV.VariationFinish.compression_zero",
+      "UV.VariationFinish.corner_zero",
+      "UV.VariationFinish.augmented_zero",
+      "UV.VariationFinish.inverse_path",
+      "UV.VariationFinish.root_iff_corner",
+      "UV.VariationFinish.heat_strict",
+      "UV.VariationFinish.transfer_iff_root",
+      "UV.VariationFinish.transfer_iff_corner",
+      "UV.VariationFinish.finite_gapless_sylvester",
+      "UV.VariationFinish.gapless_transfer",
+      "UV.VariationFinish.corner_suffices",
+      "UV.VariationFinish.zero_depth"
+    ]
   },
   "eq:update-full-field-brst-transfer": {
     "status": "verified",

@@ -1,0 +1,79 @@
+The inert multiplier in \eqref{eq:kernel-inert} is a function of the
+\emph{fixed background} operator. When a normal transfer depends
+on the full $L[\mathcal A]$, its operator variation contributes
+interaction vertices. At fixed $M\ge0$ and $r\ge0$, write
+$A=\sqrt{L[\mathcal A]+M^2\one}$ and $P_r=e^{-r(A-M\one)}$.
+For the finite matrix assertion let $L$ be differentiable along
+a two-sided path of self-adjoint matrices with $L+M^2\one\ge0$
+near the base point. First assume a gap $A\ge a_0\one$, $a_0>0$,
+there. This suffices without differentiating eigenvectors or assuming
+a gap between distinct positive eigenvalues. For a continuum operator
+use a common differentiable domain. Require the weak time equations,
+integrability and endpoint limits used below. In the norm estimate
+assume the same positive lower bound and bounded $\delta L$.
+Then
+\begin{equation}
+\begin{aligned}
+ A\,\delta A+\delta A\,A&=\delta L,\\
+ \delta A&=\int_0^\infty e^{-tA}(\delta L)e^{-tA}\dd t,\\
+ \delta P_r&=-\int_0^r
+       P_{r-v}(\delta A)P_v\dd v.
+\end{aligned}
+\label{eq:update-transfer-variation}
+\end{equation}
+Here $t$ and $v$ are semigroup parameters. Differentiating
+$A^2=L+M^2\one$ gives the first equation. To recover $\delta A$,
+differentiate $e^{-tA}(\delta A)e^{-tA}$ in $t$ between domain
+vectors. Its derivative is $-e^{-tA}(\delta L)e^{-tA}$.
+Integrate from zero to infinity using the limits $\delta A$
+and zero for the original sandwich. With the gap, the norm of
+the integrand is at most $e^{-2ta_0}\|\delta L\|$, hence
+$\|\delta A\|\le\|\delta L\|/(2a_0)$. The final line follows
+from Duhamel's formula at fixed $r$ and $M$.
+
+There is a sharp finite-dimensional test when the gap closes.
+Write $u$ for the path parameter and freeze the orthogonal
+projection $E_0$ onto $\ker A(u)$ at the evaluation point. Then
+\[
+ \begin{aligned}
+ A\ \text{is differentiable at }u
+ &\ \Longleftrightarrow\
+ \|E_0 A(u+h) E_0\|=o(|h|),\\
+ &\ \Longleftrightarrow\
+ P_r\ \text{is differentiable at }u\quad(r>0).
+ \end{aligned}
+\]
+To see necessity, the nonnegative quadratic form of $A$
+on each vector in $\ker A(u)$ has a minimum at $u$.
+Polarization gives $E_0(\delta A)E_0=0$. For sufficiency,
+the nonnegative root varies continuously, by uniqueness and
+compactness on bounded matrix sets. In an eigenbasis of $A(u)$
+with eigenvalues $y_i$, the derivative of
+$X\mapsto X^2+E_0 X E_0$ multiplies entry $ij$ by
+$y_i+y_j+\mathbf1_{\{y_i=y_j=0\}}$. Each multiplier is positive,
+so local inversion proves differentiability. The transfer has
+the same test for $r>0$ because its derivative as a function
+of $A$ multiplies each entry by the negative integral of a
+strictly positive exponential over $0<v<r$. At $r=0$ it is
+constant. When the test holds, \eqref{eq:update-transfer-variation}
+still holds on the finite block. The common zero block of
+$\delta A$, $\delta L$ and $\delta P_r$ vanishes. All other
+terms of the improper integral decay exponentially. The estimate
+with $1/(2a_0)$ remains a positive-gap statement. For example,
+$M=0$ and $L(u)=u^2$ give $A(u)=|u|$, which fails the test at zero.
+
+In a discrete spectral representation $L|a\rangle=x_a|a\rangle$,
+for $x_a\ne x_b$ these identities give the vertex coefficient
+\begin{equation}
+ (\delta P_r)_{ab}
+  =\frac{e^{-rh_M(x_a)}-e^{-rh_M(x_b)}}{x_a-x_b}
+                  (\delta L)_{ab},
+\label{eq:update-transfer-divided-difference}
+\end{equation}
+with the following convention for coincident levels. A repeated
+eigenvalue $x$ with $x+M^2>0$ uses the
+continuous divided difference $-r e^{-rh_M(x)}/(2\sqrt{x+M^2})$.
+At $x=M=0$ and $r>0$ the scalar right derivative is not finite.
+Use the zero-block conclusion above on admitted finite paths.
+A gapless continuum still needs its own domain and endpoint
+analysis.
