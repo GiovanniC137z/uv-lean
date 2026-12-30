@@ -929,28 +929,83 @@
       "lean": []
     },
     "unnumbered-129": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every fixed nonzero signed integer charge and all p,q ≥ 0, the literal two-kernel trace on (0,1]² is finite and comparable for all sufficiently small u+v to (u+v)⁻¹ᐟ² times the integral of x^(−p−q) min(1,x⁴/(u+v)²) over (u^(1/8),1/4]. Both constants and the duration window precede the spectral data and the durations. The proof controls the full tip, and uses a neighboring shell to recover the stated lower endpoint from a charge-dependent annulus.",
       "lean": [
-        "UV.ExpandedNormalWord.radialHeatWordCost_eq_initial",
-        "UV.ExpandedNormalWord.two_opposite_shifts_block_integral_iff"
-      ],
-      "scope": "The charged-neutral word has an exact duration-integrated representation and the opposite-shift block has the threshold p + q < 10. The pointwise two-scale comparison uniform in u/v remains open."
+        "UV.MixedReturn.mixed_equivalence",
+        "UV.MixedReturn.term_W",
+        "UV.MixedReturn.term_eq",
+        "UV.MixedReturn.term_swap",
+        "UV.MixedReturn.W_upper",
+        "UV.MixedReturn.W_lower",
+        "UV.MixedReturn.two_marks",
+        "UV.MixedReturn.window_return",
+        "UV.MixedReturn.short_charged",
+        "UV.MixedReturn.long_charged",
+        "UV.MixedReturn.near_point",
+        "UV.MixedReturn.zone",
+        "UV.MixedReturn.all_cost",
+        "UV.MixedReturn.head_cost",
+        "UV.MixedReturn.move_endpoint",
+        "UV.MixedReturn.ann_piece",
+        "UV.MixedReturn.ann_finite",
+        "UV.MixedReturn.price_fin",
+        "UV.NeutralGaussian.neutral_dominates"
+      ]
     },
     "unnumbered-130": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every neutral Friedrichs heat kernel in the normal-word spectra, positive time and 0<x,y≤1, the Gaussian with exponent −(x−y)²/(4t) and factor t⁻¹ᐟ² min(1,(xy/t)²) is a uniform upper bound up to a fixed constant. The reverse comparison holds at small times for x,y≤1/2. The proof constructs the regular half-line solution, verifies its initial mass, and estimates the loss at the outer boundary by resolvent comparison.",
       "lean": [
-        "UV.ExpandedNeutralRadial.neutralEigenmode_quadratic_bound",
-        "UV.ExpandedNeutralRadial.neutralHeatTailKernel_quadratic_bound"
-      ],
-      "scope": "The neutral eigenfunctions have a quadratic endpoint bound. The time-integrated kernel tail has the two endpoint powers. The Gaussian off-diagonal estimate on the heat kernel at the specified time is open."
+        "UV.NeutralGaussian.neutral_gaussian_upper",
+        "UV.NeutralGaussian.neutral_gaussian_lower",
+        "UV.NeutralGaussian.neutral_eq",
+        "UV.NeutralGaussian.upper_closed",
+        "UV.NeutralGaussian.inner_half",
+        "UV.NeutralGaussian.B_bounds",
+        "UV.NeutralGaussian.B_der",
+        "UV.NeutralGaussian.P_equation",
+        "UV.NeutralGaussian.Pt_cont",
+        "UV.NeutralGaussian.G_t",
+        "UV.NeutralGaussian.B_scaled",
+        "UV.NeutralGaussian.approximate",
+        "UV.NeutralGaussian.kernel_test_limit",
+        "UV.NeutralGaussian.below_free",
+        "UV.NeutralGaussian.loss_to_wall",
+        "UV.NeutralGaussian.boundary",
+        "UV.NeutralGaussian.wall_small",
+        "UV.NeutralGaussian.compare_linear",
+        "UV.NeutralGaussian.Strip.compare",
+        "UV.NeutralGaussian.compare_strip",
+        "UV.NeutralGaussian.euler"
+      ]
     },
     "unnumbered-132": {
-      "status": "partial",
+      "status": "verified",
+      "scope": "For every pair of opposite nonzero integer shifts and p,q≥0, the integral of the full positive scalar trace on every sufficiently small duration square, with a joint density comparable almost everywhere to u^(α−1)v^(β−1), is finite exactly under all three strict tests. The proof sums the two exceptional sectors and the all-charged sectors. Thin strips and moving shells force strictness even at equality. No inference is made about a source whose powers or duration law have not been derived.",
       "lean": [
-        "UV.ExpandedNormalWord.two_opposite_shifts_block_integral_iff",
-        "UV.ExpandedNormalWord.normal_word_finite_duration_iff"
-      ],
-      "scope": "For α = β = 1 the opposite-shift block criterion is p + q < 10. The ordinary-duration theorem handles the remaining starting sectors. The three inequalities for arbitrary positive α and β remain open."
+        "UV.OppositeShifts.opposite_shifts_iff",
+        "UV.OppositeShifts.split_full",
+        "UV.OppositeShifts.costs",
+        "UV.OppositeShifts.exact_margins",
+        "UV.OppositeShifts.edge_price",
+        "UV.OppositeShifts.reverse_mass",
+        "UV.OppositeShifts.density_iff",
+        "UV.OppositeShifts.swap_mass",
+        "UV.OppositeShifts.weighted_endpoint",
+        "UV.OppositeShifts.crossover",
+        "UV.OppositeShifts.mass_floor",
+        "UV.OppositeShifts.thin_strip",
+        "UV.OppositeShifts.shell_price",
+        "UV.OppositeShifts.integral_dominant",
+        "UV.OppositeShifts.price_dominant",
+        "UV.OppositeShifts.distribute",
+        "UV.OppositeShifts.margins",
+        "UV.OppositeShifts.test_iff",
+        "UV.OppositeShifts.charged_threshold",
+        "UV.MixedReturn.mixed_equivalence",
+        "UV.DurationCorner.angular_duration_iff"
+      ]
     },
     "unnumbered-133": {
       "status": "definition_or_hypothesis",
@@ -8789,6 +8844,24 @@
         "UV.AngularWord.profile_upper",
         "UV.AngularWord.shell_top",
         "UV.ChargedSurvival.two_scale_diagonal"
+      ]
+    },
+    "unnumbered-131": {
+      "status": "verified",
+      "scope": "The integrated return density for a charged and neutral edge is bounded at every 0<x≤1 and all positive u,v with U=u+v≤1, by C U⁻¹ᐟ² min(1,x⁴/U²) times exp(−u/(1024 x⁸))+exp(−1/(32 x³)). The constant is independent of the ratio and of the nonzero integer charge. The endpoint power is retained in both duration orders.",
+      "lean": [
+        "UV.MixedReturn.integrated_return",
+        "UV.MixedReturn.u_long",
+        "UV.MixedReturn.v_long",
+        "UV.MixedReturn.row_u",
+        "UV.MixedReturn.row_v",
+        "UV.MixedReturn.row_v_power",
+        "UV.MixedReturn.norm_row_env",
+        "UV.MixedReturn.survival_env",
+        "UV.MixedReturn.tiny_survival",
+        "UV.MixedReturn.charged_point",
+        "UV.MixedReturn.neutral_point",
+        "UV.MixedReturn.join_integral"
       ]
     }
   }
