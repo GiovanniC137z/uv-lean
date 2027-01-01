@@ -6,11 +6,11 @@ Each inventory counts occurrences. A display can also be part of a named theorem
 
 **Named environments** · 199 verified · 3 assumptions · 1 definition
 
-**Labeled equations** · 577 verified · 129 definitions or hypotheses · 28 partial · 24 unmapped
+**Labeled equations** · 579 verified · 129 definitions or hypotheses · 27 partial · 23 unmapped
 
-**Unnumbered displays** · 786 verified · 270 definitions or hypotheses · 72 partial · 35 unreviewed · 2 external dependencies
+**Unnumbered displays** · 807 verified · 270 definitions or hypotheses · 60 partial · 26 unreviewed · 2 external dependencies
 
-The edition review cites 314 distinct root theorems, including previously proved results. The earlier proof catalogs remain required.
+The edition review cites 457 distinct root theorems, including previously proved results. The earlier proof catalogs remain required.
 
 ## Named environments
 

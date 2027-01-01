@@ -23,14 +23,14 @@ The 199 include obstruction theorems. This count establishes neither convergence
 
 | December 30 inventory | Proof mapping | Definition or hypothesis | Remaining |
 | --- | ---: | ---: | --- |
-| [758 labeled equations](docs/edition-equations.md) | 577 | 129 | 28 partial, 24 unmapped |
-| [1,165 unnumbered displays](docs/edition-displays.md) | 786 | 270 | 72 partial, 35 unreviewed, 2 external |
+| [758 labeled equations](docs/edition-equations.md) | 579 | 129 | 27 partial, 23 unmapped |
+| [1,165 unnumbered displays](docs/edition-displays.md) | 807 | 270 | 60 partial, 26 unreviewed, 2 external |
 
-The [latest review](docs/edition.md#ordered-transport-and-angular-response) adds two labeled equations and seventeen unnumbered displays. It proves the ordered determinant trace identity from the specified transport and the angular response limit from the stated bridge and return estimates. Convergence of the step products and the short-time return estimate remain open.
+The [latest review](docs/edition.md#thresholds-and-pinned-currents) adds two labeled equations and 21 displays. [Equation (11.241)](UV/EditionExcResponse.lean) derives the transverse response from the pinned Gaussian bridge and duration law. [Equation (11.233)](UV/EditionJoined.lean) gives a negative cubic threshold coefficient for nonzero angular coefficient $b$ under the preceding angular matrix-element expansion. Deriving that expansion and proving strict positivity of $b$ in display 899 remain open.
 
-In the [preceding review](docs/edition.md#twenty-additional-formulas), [equation (11.258)](UV/EditionRanks.lean) proves both directions of the integrability criterion for simultaneous linear coincidences. Even equality for a single subfamily forces divergence. The criterion applies once the geometric maps and exponents have been identified.
+Earlier reviews cover [ordered transport and angular response](docs/edition.md#ordered-transport-and-angular-response) and the [integrability criterion for simultaneous linear coincidences](docs/edition.md#twenty-additional-formulas).
 
-These inventories overlap the named results. Run `python3 scripts/edition.py --list-open` for the 161 outstanding occurrences. The [earlier review queue](docs/formula-queue.md) retains the comparison source’s numbering.
+These inventories overlap the named results. Run `python3 scripts/edition.py --list-open` for the 138 outstanding occurrences. The [earlier review queue](docs/formula-queue.md) retains the comparison source’s numbering.
 
 * **Where does the square root enter?** For the specified nonnegative operator on a fixed sector plane, the [half-line solution](UV/NormalRaySolution.lean) is unique among bounded strong solutions continuous at the boundary. A zero mode stays constant. For a regular collar, [comparison of the integrated flux](UV/OpticalSolution.lean) gives two exponential barriers without differentiating the tangential coefficient.
 * **What survives a change of graph coordinates?** The [fundamental cycle determinant](UV/CirculationForest.lean) follows from the grounded tree minor. Taking the reciprocal diagonal metric gives the [tree polynomial](UV/CirculationPolynomial.lean), with every self-loop and parallel edge counted by its own label. A determinant controls volume. Uniform suppression in every direction requires a lower eigenvalue bound.

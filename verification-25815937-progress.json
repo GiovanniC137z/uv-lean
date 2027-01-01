@@ -335,7 +335,7 @@
         "UV.EditionMass.abel_derivative",
         "UV.EditionMass.volterra_measure"
       ],
-      "scope": "Given the preceding zero Volterra equation on a compact triangle, the stated continuous d and first U derivative yield the actual Abel kernel and its derivative by integrable beta domination. For the difference of two arbitrary finite positive measures, triangular Fubini proves the printed measure identity on every initial closed interval, including all endpoint atoms. Deriving the preceding zero equation from the original current cut remains a separate open step."
+      "scope": "Given the preceding zero Volterra equation on a compact triangle, the stated continuous d and first U derivative yield the actual Abel kernel and its derivative by integrable beta domination. For the difference of two arbitrary finite positive measures, triangular Fubini proves the printed measure identity on every initial closed interval, including all endpoint atoms. Display 791 now derives that zero equation from equality of the square-root cut integrals. Identifying the original determinant cut with that representation is separate."
     },
     "unnumbered-796": {
       "was": "unreviewed",
@@ -456,6 +456,351 @@
         "UV.CurvatureSmear.radial_flux"
       ],
       "scope": "For the fixed-radius centered free Gaussian specified immediately before the display with A=‖a‖₂² and variance A/[2(Lr)⁴], Lean derives the complex characteristic at eL², then pushes 248r²⁴⁷ dr through t=r⁻⁴ to get 62 times the stated convergent t⁻⁶³ integral with g=e²A/4. The angular half and inverse-fourth scaling are proved directly for every integrable radial Fourier weight. This checks the characteristic identity given that Gaussian law, independently of constructing the field or deriving the projected density."
+    },
+    "eq:fourcone-signed-uv": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.Joined.bilinear",
+        "UV.Joined.error",
+        "UV.Joined.signed"
+      ],
+      "scope": "Starting at display 899 with Lᵢ purely imaginary and its uniform cubic remainder, use the stated two-pole phase space, Z* = 2M/a and the spatial direction second moment 1/3. Lean squares the bilinear matrix element, bounds the integrated cross term and squared remainder, and proves the negative β³ coefficient with O(β⁵) error at the threshold. The expansion and strict positivity of b in display 899 remain open, as does a derivation of that residue from the angular propagator."
+    },
+    "eq:four-excursion-response-uv": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.ExcPinned.current_width",
+        "UV.ExcChord.phase_integral",
+        "UV.ExcResponse.conditional",
+        "UV.ExcResponse.gamma_probability",
+        "UV.ExcResponse.kernel_int",
+        "UV.ExcResponse.raised_int",
+        "UV.LateFinish.excursion_chords",
+        "UV.LateFinish.excursion_response",
+        "UV.ExcResponse.response"
+      ],
+      "scope": "On the Euclidean sector plane at Q = ω e₄, X = ω² and s = 4/θ > 0, use the independent transverse Wiener integral of the pinned bridge and the stated Gaussian increment law along the fourth axis. Lean derives the width from these path laws, normalizes the shape-1/2 duration density, proves integrability for the duration/chord exchange and evaluates the resulting shape-3/2 integral to obtain (4/s)X/(X+s), including X = 0. Rotating a physical readout and reconstruction are separate questions."
+    },
+    "unnumbered-608": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.NormalLoop.wick",
+        "UV.NormalLoop.reverse",
+        "UV.NormalLoop.adjoint_cost",
+        "UV.NormalLoop.cost_entries",
+        "UV.NormalLoop.cost_finite",
+        "UV.ExpandedHilbertSchmidt.positive_square_root"
+      ],
+      "scope": "For the two-insertion Wick contraction, write the second covariance as two positive square roots and take its diagonal trace. Self-adjointness of T makes this exactly the Hilbert–Schmidt square for arbitrary positive bounded covariances, in either orientation. The nonnegative extended sum is infinite for nonsummable columns. The overall Wick multiplicity is factored out as in the text."
+    },
+    "unnumbered-609": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.NormalLoop.contraction",
+        "UV.NormalLoop.strong",
+        "UV.NormalLoop.root_bound",
+        "UV.NormalLoop.root_strong",
+        "UV.NormalLoop.both",
+        "UV.NormalLoop.cols",
+        "UV.NormalLoop.columns_limit",
+        "UV.NormalLoop.shift",
+        "UV.NormalLoop.tail"
+      ],
+      "scope": "For G = M² + H⊥ on its dense domain use positivity, the defining left and right resolvent equations, and positivity of the inverse at nonzero momentum. Strong convergence of the scaled square roots and both Hilbert–Schmidt ideal bounds yield the exact positive fourth-power limit for any fixed q and nonzero Hilbert–Schmidt insertion T. Neither a discrete spectrum nor boundedness of G is required."
+    },
+    "unnumbered-662": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.ScalarRim.rim_chart",
+        "UV.ScalarRim.mean",
+        "UV.ScalarRim.density",
+        "UV.ScalarRim.probability",
+        "UV.ScalarRim.strict_mean",
+        "UV.ScalarRim.bound",
+        "UV.ParityFinish.cauchy_mass",
+        "UV.ParityFinish.circle_stereo",
+        "UV.ParityFinish.cay_circle"
+      ],
+      "scope": "In the manuscript’s disk chart with threshold a > 0, bounded analyticity and almost-everywhere boundary values on both lips with squared modulus bounded by the measurable cut ratio R give the displayed estimate. Lean parameterizes S = a(1+t²), proves the mean and the change of variables, passes to the rim by dominated convergence, normalizes the weight and uses R < 1 on the open cut for strictness. The inclusive rim bound is a premise."
+    },
+    "unnumbered-666": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.StaticHeat.traceless",
+        "UV.StaticHeat.quadratic",
+        "UV.StaticHeat.contracted",
+        "UV.StaticHeat.coefficient",
+        "UV.StaticHeat.average"
+      ],
+      "scope": "Evaluate the flat local coefficient cited in the text with the spatial Pauli matrices and a unit axis. The curvature contraction is −2‖B‖², the derivative has trace zero and the spin-normalized coefficient is (a·B)²/2 − ‖B‖²/6. Its average vanishes under the stated isotropic second moments. The cited general heat expansion is an input. The vacuum energy representation and the heat remainder are separate."
+    },
+    "unnumbered-703": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.LocalLaws.dispersion_difference",
+        "UV.LocalLaws.reciprocal_band",
+        "UV.LocalLaws.weighted_difference",
+        "UV.LocalLaws.weighted_ring"
+      ],
+      "scope": "For the stated subtracted dispersion law with a finite positive spectral subband, a nonnegative nonincreasing residue on a positive tail and finite radial lower cost ∫ X z(X)² |Π(X)|² dX, the proof transports the weight through every dilation of the finite difference and proves integrability of z(X)²/X. This is a necessary condition given the port lower bound."
+    },
+    "unnumbered-721": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCut.invariance",
+        "UV.EditionCut.cross_A",
+        "UV.EditionCut.cross_C",
+        "UV.EditionCut.sine",
+        "UV.EditionCut.contracted",
+        "UV.EditionCut.mark_cont",
+        "UV.EditionCut.mark_rest",
+        "UV.EditionCut.spin",
+        "UV.EditionCut.normalized",
+        "UV.EditionCut.at_rest",
+        "UV.EditionCut.rest_pos",
+        "UV.EditionCut.uniform",
+        "UV.EditionCut.rest_zero",
+        "UV.PauliCut.spectral_normalization",
+        "UV.PauliCut.mass_rotation",
+        "UV.EditionMass.spinMark_pos"
+      ],
+      "scope": "At a=0 the exact coefficient is (1+h)²/(8π²m)>0. In coordinates adapted to the spatial direction and the fixed GT carrier, ball reflections and explicit contraction of both commutator terms reduce the finite rectangular links. Rotating the shifted mass and evaluating the three spin intensities, including the longitudinal singlet, gives a continuous prefactor times √(U−v). An ε bound is uniform on a≤v≤U<a+δ, including v=U. This is the angular spin trace with the specified two-body phase space. Identifying that cut with an analytic discontinuity is separate."
+    },
+    "unnumbered-722": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCut.uniform",
+        "UV.EditionCut.rest_pos",
+        "UV.EditionCut.sqrt_area",
+        "UV.EditionCut.correction_limit",
+        "UV.EditionCut.ratio_limit",
+        "UV.EditionCut.radial",
+        "UV.EditionCut.moment",
+        "UV.EditionCut.chi_deriv",
+        "UV.EditionCut.shell_deriv",
+        "UV.EditionCut.shell_origin",
+        "UV.EditionCut.shell_limit",
+        "UV.LocalLaws.threshold"
+      ],
+      "scope": "For the integrated rectangular cut in the preceding equation derive the relative slope from the full shifted spin density. Polar integration and coordinate exchange give the exact projected ball second moment, dominated differentiation and the right limit give b′(0)=−L²/(n+2). Derive nonvanishing of the dividing density for small U>0 and convergence of (ρ_cl/ρ₀−1)/U to −2L²/[3(n+2)] at fixed L>0. Identification of this integrated cut with a determinant discontinuity remains separate."
+    },
+    "unnumbered-724": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCut.moment",
+        "UV.EditionCut.shell_origin",
+        "UV.EditionCut.secant",
+        "UV.EditionCut.H_zero",
+        "UV.EditionCut.bp_deriv",
+        "UV.EditionCut.integrated",
+        "UV.EditionCut.dirac_scaled",
+        "UV.EditionCut.delta_integral",
+        "UV.EditionCut.factor_zero",
+        "UV.EditionCut.beta_value",
+        "UV.EditionCut.contact_limit",
+        "UV.HarmonicExit.dirac_on",
+        "UV.LocalLaws.threshold"
+      ],
+      "scope": "All p=k+1, m,L>0. For the specified b_p=(1−(1−χ²)^p)², the actual ball moment and continuous secant give an exact v^(p−1) factor in b′_p. Integrate the weighted Dirac mass derivative by parts and rescale v=Us. The limit of (ρ_cl/ρ₀−1)/(cU)^p is −2p B(p,3/2), with c=L²/(n+2) and the Euler integral identified with mathlib’s betaIntegral. No assumed series remainder or uniform expansion is needed."
+    },
+    "unnumbered-780": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCut.uniform",
+        "UV.EditionCut.at_rest",
+        "UV.EditionCut.normalized",
+        "UV.EditionCut.sqrt_area",
+        "UV.EditionCut.correction_limit",
+        "UV.EditionCut.heavy_limit",
+        "UV.LocalLaws.sphere_cut"
+      ],
+      "scope": "Starting with the integrated harmonic cut in the preceding equation, rescale v=a+εs and use the continuous full-path spin prefactor. The exact area ∫₀¹√(1−s)ds=2/3 gives the displayed coefficient as the limit of the signed correction divided by ε√ε. This proves the expansion of the weighted two-current cut, independently of the determinant-to-cut identification."
+    },
+    "unnumbered-781": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCut.invariance",
+        "UV.EditionCut.cross_A",
+        "UV.EditionCut.cross_C",
+        "UV.EditionCut.sine",
+        "UV.EditionCut.contracted",
+        "UV.EditionCut.mark_cont",
+        "UV.EditionCut.mark_rest",
+        "UV.EditionCut.spin",
+        "UV.EditionCut.normalized",
+        "UV.EditionCut.at_rest",
+        "UV.EditionCut.rest_pos",
+        "UV.EditionCut.uniform",
+        "UV.PauliCut.spectral_normalization",
+        "UV.PauliCut.mass_rotation",
+        "UV.EditionMass.spinMark_pos"
+      ],
+      "scope": "At a>0 the exact coefficient is [1+(m/M*)h_M*]²/(8π²M*) with M*=√(m²+a). In coordinates adapted to the spatial direction and the fixed GT carrier, ball reflections and explicit contraction of both commutator terms reduce the finite rectangular links. Rotating the shifted mass and evaluating the three spin intensities, including the longitudinal singlet, gives a continuous prefactor times √(U−v). An ε bound is uniform on a≤v≤U<a+δ, including v=U. This is the angular spin trace with the specified two-body phase space. Identifying that cut with an analytic discontinuity is separate."
+    },
+    "unnumbered-791": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCut.change_slot",
+        "UV.EditionCut.smooth",
+        "UV.EditionCut.weighted_derivative",
+        "UV.EditionCut.deriv_form",
+        "UV.EditionCut.test_reg",
+        "UV.EditionCut.abel_zero"
+      ],
+      "scope": "From equality of the two square-root cut integrals over [0,U) on each compact mass triangle, derive the displayed Abel equation with d = c/2+(U−v)∂Uc for every x below the upper edge. Triangular Fubini and beta domination justify smoothing before differentiation. The right derivative includes diagonal atoms, even at x = 0, for a difference of arbitrary finite positive measures. Only continuity of c and its first U derivative are needed here. Deriving the input cut representation from determinants is separate."
+    },
+    "unnumbered-810": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionHard.raised",
+        "UV.EditionHard.radial_slope",
+        "UV.EditionHard.loss_heat",
+        "UV.EditionHard.loss_lower",
+        "UV.EditionHard.loss_derivative",
+        "UV.EditionHard.mark_derivative",
+        "UV.EditionHard.uncapped",
+        "UV.EditionHard.removable"
+      ],
+      "scope": "For the stated 248-ball heat-product mark in units m = L = 1, the actual derivative of χ is controlled via the raised section exponent and the radial ODE. The real shell heat loss is identified with Ein(z²)/2 and bounded below by log z + 1/4. Chain differentiation yields the displayed bound with γ = 3 for all x ≥ 1, s ≥ 0 and a zero right limit of the derivative quotient at zero transfer."
+    },
+    "unnumbered-829": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionHard.bubble_second",
+        "UV.EditionHard.sphere_four",
+        "UV.EditionHard.sphere_mixed",
+        "UV.EditionHard.mean",
+        "UV.EditionHard.radial_integral"
+      ],
+      "scope": "For every reference U > 0 and x ≥ 0, extract the order X² coefficient of the rational bubble B_U, X = q², by a difference quotient. Orthogonal axial and transverse coordinates on the Euclidean unit three-sphere give the displayed angular mean via the mixed sixth moment and area 2π². Its x dx integral is −4/(15U)."
+    },
+    "unnumbered-830": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionHard.W_sq",
+        "UV.EditionHard.curvature",
+        "UV.EditionHard.W_deriv",
+        "UV.EditionHard.product_deriv",
+        "UV.EditionHard.rooted_deriv",
+        "UV.EditionHard.bubble_second",
+        "UV.EditionHard.mean",
+        "UV.EditionHard.radial_integral",
+        "UV.EditionHard.exit_integral",
+        "UV.EditionHard.angular_pair",
+        "UV.EditionHard.pair_value",
+        "UV.EditionHard.signed_slope",
+        "UV.EditionHard.strip_slope",
+        "UV.EditionHard.subtracted_slope",
+        "UV.EditionHard.pair_derivative",
+        "UV.EditionHard.integrate_pair",
+        "UV.EditionHard.paired_slope"
+      ],
+      "scope": "In units m = L = 1, n = 248, differentiate the subtracted light and heavy rational bubbles, integrate the derivative over the actual angular, radial and exit variables and use the 248-ball product with either differentiable second argument X²Λ(X). Lean exchanges derivative and integral under the stated strip domination, cancels both chord moments and obtains −16π² F_E′(0) = (8/15)(1 − log 2) + C_pol/250. The rooted representation near zero, vanishing integrated chord by translation and strip integrability are inputs. Derivation of the rooted representation remains open."
+    },
+    "unnumbered-833": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionHard.radial_slope",
+        "UV.EditionHard.loss_lower",
+        "UV.EditionHard.loss_derivative",
+        "UV.EditionHard.cap_bound",
+        "UV.EditionHard.mark_derivative",
+        "UV.EditionHard.joint",
+        "UV.EditionHard.capped",
+        "UV.EditionHard.removable"
+      ],
+      "scope": "In the stated units with n = 248, the exact capped heat mark h₀(s)χ(A(s)√λ_H(Δ)) gives the claimed estimate with γ = 3 uniformly on x ≥ 1 and s ≥ 0. Lean derives 0 ≤ A(s) ≤ s for A(s) = 1 − exp(−s) and proves the zero limit at vanishing transfer. This is the first radial derivative estimate only."
+    },
+    "unnumbered-835": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionHard.sewing",
+        "UV.EditionHard.sewing_loop",
+        "UV.EditionHard.readout_bound",
+        "UV.EditionHard.sewing_bound",
+        "UV.EditionHard.sewing_integrable"
+      ],
+      "scope": "Starting from the preceding component estimate (11.189), combine the two incidence factors at q and −q for distinct components or a self-loop. Both give the twelfth power and two soft factors, and the 248-ball readout at L > 0 yields an integrable, globally bounded envelope on the Euclidean four-plane. The separate derivation of (11.189) for arbitrary components remains open."
+    },
+    "unnumbered-853": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionHard.grad_bound",
+        "UV.EditionHard.one_mark",
+        "UV.EditionHard.two_marks",
+        "UV.EditionHard.readout_bound",
+        "UV.EditionHard.logarithms",
+        "UV.EditionHard.weighted"
+      ],
+      "scope": "For a Maxwell curl on either or both ends, the actual coordinate insertion supplies a momentum and a four-coordinate ball readout at each marked end. For a projector entry of modulus at most one this gives the bound for b = 1, 2 up to finite index sums. With L > 0, μ > 0 and n = 248, each displayed envelope times any nonnegative integer power of 1 + log(1 + |k|) is bounded and integrable. This is the single-line estimate."
+    },
+    "unnumbered-925": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.ExcPinned.isometry",
+        "UV.ExcPinned.current_width",
+        "UV.NormalCovariance.second",
+        "UV.ExcChord.cos_of_bridge",
+        "UV.ExcChord.chord_average",
+        "UV.ExcChord.phase_integral",
+        "UV.ExcResponse.conditional"
+      ],
+      "scope": "At fixed positive heat duration, rescale both times to the unit interval. In the conditional Wiener representation given by independence of the transverse component, centering the white signal implements the pin. Lean evaluates the real and imaginary current on that same isonormal field. The fourth bridge has the specified centered Gaussian increment law with variance 2T |u−v|(1−|u−v|). Integrability, Gaussian averaging and the symmetric time change give the exact conditional width. This uses the independent-component representation, without a general Stratonovich conversion theorem for correlated integrands."
+    },
+    "unnumbered-998": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.ExcPinned.isometry",
+        "UV.ExcPinned.current_width",
+        "UV.ExcMaxwell.single",
+        "UV.normal_rank_three_maxwell_slice",
+        "UV.ExcMaxwell.slice",
+        "UV.ExcMaxwell.mean_square"
+      ],
+      "scope": "For two transverse polarizations use the independent pinned Wiener representation conditional on the longitudinal spatial and clock coordinates. The phase can be any measurable angle. Subtracting the constant projection costs a nonnegative square in each real component, giving ≤ 2T per polarization. Tonelli and the exact axial Maxwell slice yield the full four-momentum squared norm expectation ≤ 4T C_h as a nonnegative integral for any measurable multiplier and spatial measure ignoring the zero singleton. No finite path variation is assumed."
+    },
+    "unnumbered-999": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.ExcPotential.reversal",
+        "UV.ExcPotential.orientation",
+        "UV.ExcPotential.quadratic"
+      ],
+      "scope": "At fixed photon field, use independent excursion averaging and the conditional phase symmetry in law from orientation reversal. Lean proves that the complex Wilson deficit equals the real mean of 1 − cos(eX) and integrates over the full positive duration intensity as a nonnegative integral. This display and the pointwise quadratic bound do not include the subsequent almost-sure finiteness argument."
+    },
+    "unnumbered-1000": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.ExcMaxwell.mean_square",
+        "UV.ExcRank.rank_int",
+        "UV.ExcRank.diagonal",
+        "UV.ExcRank.tr",
+        "UV.ExcRank.short_trace"
+      ],
+      "scope": "On an arbitrary separable real one-photon Hilbert space, take the short-duration restriction of the positive intensity and the joint signal along the fixed central history. Using the preceding second-moment estimate and a finite first duration moment, Lean forms the actual Bochner integral of the rank-one maps, proves positivity and summability of its diagonal in every countable Hilbert basis, and bounds the sum by 4 t C_h times the restricted first moment. This allows infinite short-duration intensity. The Gaussian exponential determinant requires a separate calculation."
     }
   }
 }
