@@ -36,6 +36,27 @@ Of the 758 labeled equations, 756 bodies match exactly. Equation (8.2) restores 
 
 A proof mapping connects a source occurrence to specific Lean declarations. Lean checks those declarations under their hypotheses. The correspondence to prose involves mathematical review. The inventories overlap. The two external entries invoke physical reconstruction (373) and scattering or crossing (1072). No count establishes those results or universal UV finiteness of every interaction.
 
+## Twenty additional formulas
+
+The [edition review records](../verification-25815937-progress.json) extend the comparison inventory at the original TeX hash. The five equations previously had no individual mapping. Of the fifteen displays, five were partial and ten awaited review. None of the changes move an occurrence into the input category. Display numbers here refer to the December 30 inventory.
+
+| Equation and PDF page | What Lean checks |
+| --- | --- |
+| [(3.6), p. 9](../UV/EditionProbe.lean) | On the finite four-spin regulator, the normalized Grassmann coefficients include both $\det D_A/\det D_0$ and the transfer $T_A D_A^{-1} T_A^\dagger$. The [unequal-count coefficients](../UV/EditionBalance.lean) vanish by reciprocal scaling. Removing all probes leaves the determinant ratio even if the readout depends on the field. |
+| [(11.95), p. 190](../UV/EditionCoarea.lean) | In regular orthonormal coordinates the oriented flux cancels the absolute derivative of the axial shell constraint. The unit-ball coordinates are $(\sigma_\epsilon R\sqrt{1-\lVert y\rVert^2},Ry)$ along $e_\Gamma$ and its orthogonal complement. The GT localization uses $(G_{0\Diamond}+b_s)\hat G_\Diamond$ with the same copy measure. It introduces no loop-momentum constraint. |
+| [(11.142), p. 220](../UV/EditionMomentPair.lean) | For $m>0$ the two-body phase measure and the change to squared invariant mass give the pair estimate with $C=\pi/4$. Lean uses nonnegative extended integrals, so the bound does not presuppose the finiteness it is used to prove. The two scalar shell magnitudes are in the natural units of the fixed plane. |
+| [(11.218), p. 262](../UV/EditionGauge.lean) | On a smooth finite gauge test the differentiated conjugation gives $eR_\alpha-ie^2[R_{\chi_A},R_\alpha]/2$ and a [norm remainder](../UV/EditionOrbit.lean) bounded by $C\lvert e\rvert^3$ for $\lvert e\rvert\le1$. This longitudinal calculation leaves the transverse response open. |
+| [(11.258), p. 291](../UV/EditionRanks.lean) | For a finite family of real linear maps and positive exponents, integrability on a positive-radius ball holds exactly when every nonempty subfamily has exponent sum strictly below the rank of its stack. The proof separates the common kernel and sums dilated annuli. Applying it to correlated geometric records requires the corresponding law and routing comparisons. |
+
+The [display inventory](edition-displays.md) links each proof and lists its scope. The groups below explain which parts of the surrounding arguments they supply.
+
+* [581](../UV/EditionSwitch.lean) controls the ordered, switched exchange at every positive decay rate with an explicit inverse-square error bound.
+* [745–747](../UV/EditionMomentCAR.lean) compute the vacuum-subtracted forward commutator and its [collinear limits](../UV/EditionMoment.lean). The strictly negative diagonal limit at $mL=1$ tests locality. [749](../UV/EditionMomentStrip.lean) continues the spectral overlap to imaginary rapidity under the strip hypotheses.
+* [770–771](../UV/EditionRanksVelocity.lean) control the small-area probability at the velocity rim. Integrating over both independent velocities gives a logarithmic factor for $n=3$ and a cubic bound without that factor for $n=4$.
+* [785–786](../UV/EditionRanksHarmonic.lean) give uniform remainders for the two logarithmic mass moments and their marked difference. The integrated double-logarithm remains a separate question. [787](../UV/EditionSlater.lean) derives the vacuum and pair blocks before averaging over boundary records.
+* [920](../UV/EditionAngular.lean) obtains Wilson-mark decay from the bridge marginals and regular paths. [922](../UV/EditionAngularBessel.lean) evaluates the signed Fourier density of $J_2$. [930](../UV/EditionAngularContact.lean) differentiates the open inverse at the same streaming mass, allowing common probe-dependent endpoint maps. [934](../UV/EditionAngularBoost.lean) bounds the longitudinal coefficient after combining the transverse terms.
+* [981](../UV/EditionContraction.lean) derives $V-\operatorname{tr}(DK)=\sum_{ij}N_{ij;ij}+\operatorname{tr}(T^2)$ on finite transverse modes. For the real derivatives, [local existence of the tilted moments](../UV/EditionTilt.lean) of $1,\ell,M$ in the tested directions supplies an integrable bound. The [mixed derivative](../UV/EditionFour.lean) includes both products of the first variations even for coincident source indices. The joint law may correlate the photon and charged records.
+
 ## Reproduction
 
 From a checkout of `verify-expanded-uv`, use the [build procedure](../README.md#build-and-audit). The ordinary provenance check regenerates the inventories in memory and rejects drift. The compiled checks resolve the cited proof constants in their respective toolchains. For individual queries run
@@ -47,7 +68,7 @@ python3 scripts/edition.py --list-open
 python3 scripts/focused.py --check-compiled --check-jordan
 ```
 
-`python3 scripts/edition.py --require-complete` deliberately exits unsuccessfully while any occurrence remains partial, unmapped, unreviewed or external. Currently there are 59 labeled and 141 unnumbered such occurrences. The historical checks and original counterexamples are retained.
+`python3 scripts/edition.py --require-complete` deliberately exits unsuccessfully while any occurrence remains partial, unmapped, unreviewed or external. Currently 54 labeled equations and 126 unnumbered displays remain open, including the two external dependencies. The historical checks and original counterexamples are retained.
 
 For the optional PDF check, use the exact uploaded file and PyMuPDF 1.26.6. A TeX installation with the article packages is needed only for rebuilding. Run from the repository root, with the PDF outside the build directory.
 

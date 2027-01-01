@@ -257,6 +257,34 @@ class DecemberEditionTests(unittest.TestCase):
             with self.subTest(refs=refs), self.assertRaises(SystemExit):
                 self.ed.check_refs(refs, {"UV.OK"}, "example")
 
+    def test_progress_only_extends_open_occurrences(self):
+        def run(key="eq:x", source=self.ed.SHA, **changes):
+            eqs = [dict(label="eq:x", status="unmapped", lean=[]),
+                   dict(label="eq:y", status="definition_or_hypothesis", lean=[])]
+            rows = [dict(id="d", status="partial", lean=["UV.Old"]),
+                    dict(id="ext", status="external_dependency", lean=[]),
+                    dict(id="v", status="verified", lean=["UV.Old"])]
+            note = dict(was="unmapped", status="verified", scope="Finite sections.", lean=["UV.New"])
+            note.update(changes)
+            refs = self.ed.apply_progress(eqs, rows, {"UV.Old", "UV.New"},
+                                          dict(source_sha256=source, reviews={key: note}))
+            return eqs, rows, refs
+
+        eqs, rows, refs = run()
+        self.assertEqual(eqs[0]["prior_status"], "unmapped")
+        self.assertEqual(eqs[0]["status"], "verified")
+        self.assertEqual(rows[0]["status"], "partial")
+        self.assertEqual(refs, {"UV.New"})
+        self.assertEqual(run("d", was="partial")[1][0]["status"], "verified")
+        for kwargs in (dict(source="bad"), dict(key="absent"), dict(key="eq:y"),
+                       dict(key="v"), dict(key="ext"), dict(lean=[]), dict(lean=["UV.Missing"]),
+                       dict(key="d", was="partial", lean=["UV.Old"]), dict(scope=" "),
+                       dict(was="partial"), dict(status="definition_or_hypothesis")):
+            with self.subTest(kwargs=kwargs), self.assertRaises(SystemExit):
+                run(**kwargs)
+        with self.assertRaises(SystemExit):
+            json.loads('{"d": {}, "d": {}}', object_pairs_hook=self.ed.unique_object)
+
     def test_ordered_displays_and_partial_boundary(self):
         expanded = json.loads((self.ed.ROOT / "claims-expanded.json").read_text())
         prior = self.ed.current_displays.check(expanded)

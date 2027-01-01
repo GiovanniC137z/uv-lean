@@ -1,0 +1,230 @@
+{
+  "source_sha256": "a8afc267989a1ffd0bad444222f336ff5b0c4338b36a464e5bb430fd26981c96",
+  "reviews": {
+    "eq:uvpeA-probe": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.EditionProbe.normalized",
+        "UV.EditionProbe.empty",
+        "UV.DiracArrow.euclidean_source_bordered_gaussian",
+        "UV.DiracArrow.ordered_berezin_exp_quadratic",
+        "UV.EditionProbe.unbalanced",
+        "UV.berezin_integral_matrix_substitution"
+      ],
+      "scope": "On the finite four-spin regulator with invertible background and reference matrices, the normalized Berezin integral equals the determinant ratio times the transferred exponential coefficient for every pair of equal-length ordered probe lists. Reciprocal bar and column scaling forces all unequal-count coefficients of either exponential to vanish. The readout may be rectangular and depend on the background. The empty coefficient gives the undressed determinant."
+    },
+    "eq:monomial-owner-uv": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.EditionCoarea.regular",
+        "UV.EditionCoarea.axial_cancel",
+        "UV.EditionCoarea.shell_spec",
+        "UV.EditionCoarea.normalized",
+        "UV.EditionCoarea.monomial",
+        "UV.SectorPlane.equal_component_normal_delta",
+        "UV.SectorPlane.Plane.transverse_embed"
+      ],
+      "scope": "In the regular orthonormal chart the two simple roots have Jacobian 2 times their axial magnitude. The oriented flux selects one and cancels that weight. Transverse Dirac evaluation and normalized ball scaling retain the affine GT embedding, the copy measure and the entire density at one configuration. The axial and transverse entries of v(y) are coordinates along and perpendicular to the fixed unit axis."
+    },
+    "eq:fix-fock-HS-uv": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMoment.pair_hs",
+        "UV.EditionMoment.pair_hs_bound",
+        "UV.twoBodyEnergyMeasure_density",
+        "UV.twoBodyPhaseDensity_bounds"
+      ],
+      "scope": "For every positive mass and spatial transfer, the three-dimensional phase-space pushforward, the arithmetic–geometric mean inequality and the exact Jacobian from the sum of shell magnitudes to squared invariant give the displayed estimate with universal constant π/4. The nonnegative integral form also covers unbounded measurable weights without presuming either integral finite."
+    },
+    "eq:next3-charged-connection-uv": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.EditionOrbit.adjoint",
+        "UV.EditionOrbit.generator_identity",
+        "UV.EditionOrbit.integral_contact",
+        "UV.EditionOrbit.estimate",
+        "UV.EditionOrbit.remainder",
+        "UV.EditionOrbit.connection",
+        "UV.EditionOrbit.expansion"
+      ],
+      "scope": "For the two Hermitian densities on the finite gauge test, conjugate the actual derivative of an arbitrary differentiable test by U and its adjoint. Duhamel differentiation and a norm estimate on the ordered orbit give e Rα − i e² [Rχ,Rα]/2 with a remainder bounded by C times the cube of the absolute charge. The operator bound precedes application to the test. No commutativity of the densities is assumed."
+    },
+    "eq:six-relative-ranks-uv": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.EditionRanks.ball_rank_criterion"
+      ],
+      "scope": "For every finite family of real linear maps, positive exponents and positive ball radius, the extended integral of the product of inverse norms is finite exactly when every nonempty subfamily has exponent sum strictly below the rank of its vertical stack. The proof removes the joint kernel, controls compact annuli by induction and sums their dilates. A zero map or equality for any subset gives divergence."
+    },
+    "unnumbered-581": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionSwitch.change_lag",
+        "UV.EditionSwitch.lag_error",
+        "UV.EditionSwitch.ordered_exchange"
+      ],
+      "scope": "For a compactly supported real C¹ pulse extended to the line, the ordered exchange integral differs from the integrated square divided by b by at most a pulse-dependent constant divided by b² for every b > 0. The change to positive lag, derivative estimate and exponential moments are explicit."
+    },
+    "unnumbered-745": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMoment.density_adjoint",
+        "UV.DiracTransfer.negative_sandwich",
+        "UV.EditionMoment.weighted_return",
+        "UV.EditionMoment.ordered",
+        "UV.EditionMoment.transfer_action",
+        "UV.EditionMoment.forward_commutator",
+        "UV.EditionMoment.stabilized_commutator"
+      ],
+      "scope": "For every incoming momentum, signed collinear transfer and unit spatial direction, the CAR with the normalized positive-band vacuum conditions give the vacuum-subtracted forward matrix coefficient Cₚ(q) times the incoming projector. Both ordered products retain independent elastic and pair values of the same real scalar form factor. The coefficient stabilizes on every finite mode sum containing the three routed momenta, independent of normal-ordering constants. This is the pointwise momentum coefficient, with no claim of convergence of unsmeared currents as operators."
+    },
+    "unnumbered-746": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMoment.native_diagonal",
+        "UV.EditionMoment.diagonal_limit",
+        "UV.EditionMoment.scaled_limit",
+        "UV.RestShell.charged_factor_decay",
+        "UV.MeasuredFinish.mark_lower"
+      ],
+      "scope": "At positive fixed m and mL = 1, the reconstructed two-band commutator coefficient at q = p tends to the negative squared modulus of the charged mark at −m²/2. The argument of the 248-ball mark is exactly 3/4 and the limit is strictly negative. This is the displayed limit, separate from the approximate decimal."
+    },
+    "unnumbered-747": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMoment.collinear_restriction",
+        "UV.EditionMoment.transfer_decay",
+        "UV.EditionMoment.scaled_limit",
+        "UV.complex_polynomial_zero_of_real_ray_decay"
+      ],
+      "scope": "For a continuous complex scalar form factor decaying on both hard rays, the fixed-p polynomial condition in the locality test forces the commutator to vanish. The exact two-band limits at (1−α)p and (1+α)p give the displayed equality for every 0 < α < 1. Polynomiality is the stated consequence of point support used here."
+    },
+    "unnumbered-749": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMoment.symmetric_moments",
+        "UV.EditionMoment.overlap_analytic",
+        "UV.EditionMoment.continued_overlap",
+        "UV.EditionMoment.strict_overlap"
+      ],
+      "scope": "Symmetry and the positive exponential moments below π give analyticity of the spectral cosine integral throughout the rapidity strip. Agreement of the regular elastic continuation on the real boost line forces the displayed equality on the connected continuation to iy. Nonzero spectral weight away from zero gives a uniform strict excess above one for π/2 ≤ y < π."
+    },
+    "unnumbered-770": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionArea.disk_bound",
+        "UV.EditionArea.uniform_bound"
+      ],
+      "scope": "For the rotated velocity coordinates and printed A4 marginal with any nonnegative normalizer and α ≥ 0, the exact area sublevel integral is bounded by the stated disk minimum and then uniformly by C′ δ^{min(3,α+2)} for 0 < δ ≤ 1. At a = 0 the definition takes the second disk bound as prescribed."
+    },
+    "unnumbered-771": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionArea.large_rim",
+        "UV.EditionArea.joint_three",
+        "UV.EditionArea.joint_four"
+      ],
+      "scope": "For the printed independent A4 laws in rotated coordinates, integrate the conditional area probability against the first defect density proportional to a^α √(1−a). For 0 < δ ≤ 1 this gives C δ³(1+log(1/δ)) for n = 3 and C δ³ for n = 4, with the constants explicit in both density normalizers."
+    },
+    "unnumbered-785": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.HarmonicExit.harmonicA_log"
+      ],
+      "scope": "For a = m² > 0, x ≥ a and any positive integer j, expansion of the signed trace into its atom and exit density gives an integrable moment Aⱼ with |xʲ Aⱼ/a² + 2 log(x/a)| ≤ 15 + 4j. This uniform estimate proves both printed logarithmic asymptotics (j = 3, 4)."
+    },
+    "unnumbered-786": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.HarmonicExit.massDifference_log",
+        "UV.HarmonicExit.harmonicA_log"
+      ],
+      "scope": "Subtract the h = 1 values of the two Aⱼ terms in the printed radial coefficient. For a = m² > 0, x ≥ a and |h| ≤ 1, their difference times x³/a² equals 2 log(x/a) [(h²−1) + (2/3)(h−1)] up to an error bounded by 93|h−1|. This is uniform even as h approaches one and concerns those two terms only."
+    },
+    "unnumbered-787": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionSlater.minors",
+        "UV.EditionSlater.projections",
+        "UV.EditionSlater.vacuum_probability",
+        "UV.EditionSlater.probability_sum"
+      ],
+      "scope": "For each finite one-particle transfer, exterior projection of the filled sea gives the vacuum determinant and all exclusive minors. Projection of a transferred occupied basis vector gives the pair block. For unitary transfer the squared vacuum modulus equals the Gram deficit determinant and the sum over all occupations is one. This precedes boundary reweighting."
+    },
+    "unnumbered-920": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.AngularWilson.regular_null",
+        "UV.AngularWilson.axial_map_ac",
+        "UV.AngularWilson.ac_decay",
+        "UV.AngularWilson.mark_decay",
+        "UV.AngularWilson.bridge_mark_decay",
+        "UV.AngularWilson.mark_bound"
+      ],
+      "scope": "For the continuous axial trajectory with continuous interior derivative and integrable transverse velocity, the bridge marginals absolutely continuous relative to a base measure with null equator give almost surely nonzero axial derivative almost everywhere in time. Local monotonicity and change of variables give absolute continuity of the weighted time pushforward, hence decay of the actual Wilson integral in both frequency directions. Unit speed gives the duration bound."
+    },
+    "unnumbered-922": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.AngularWilson.circleDensity_integrable",
+        "UV.AngularWilson.circle_fourier"
+      ],
+      "scope": "For every real z, the order-two Bessel function in the repository's Poisson normalization equals the negative complex Fourier integral of (2u²−1)/(π√(1−u²)). Absolute integrability follows by an arcsine change of variables. Two integrations by parts give the real component, and reflection cancels the imaginary component."
+    },
+    "unnumbered-930": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.AngularWilson.perturbed_derivative",
+        "UV.AngularWilson.mass_derivative",
+        "UV.AngularWilson.open_contact",
+        "UV.AngularWilson.contact_jet",
+        "UV.AngularWilson.excursion_difference"
+      ],
+      "scope": "For a bounded free resolvent and a common differentiable source perturbation at fixed streaming mass, polarization of the opposite-mode excursion into real cosine and sine probes gives zero first variation and mixed contact e² times the expected squared complex mark. Differentiating the resolvent twice gives the stated signed insertion times its mass derivative. Common probe-dependent linear endpoint derivatives cancel. The mark must be square-integrable. The separate evaluation of its expectation for the specific Brownian law remains outside this identity."
+    },
+    "unnumbered-934": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.AngularWilson.ball_cont",
+        "UV.AngularWilson.spatial_ball",
+        "UV.AngularWilson.gauss_integrable",
+        "UV.AngularWilson.pair_mark_integrable",
+        "UV.AngularWilson.gauss_pair"
+      ],
+      "scope": "For every m,L > 0 and real e the longitudinal coefficient with the physical 248-ball Dirac pair weight is absolutely integrable. The spatial dilation cancels the shell density u³, translating the timelike invariant to the elastic argument supplies the mass integral, and the gap controls 1/w. The proof uses the joint spatial and spectral integral after transverse cancellation. No separate absolute convergence of transverse terms is asserted."
+    },
+    "unnumbered-981": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.LateFinish.joint_cross",
+        "UV.EditionTilt.probes",
+        "UV.EditionTilt.insert",
+        "UV.EditionTilt.two",
+        "UV.EditionTilt.connected",
+        "UV.EditionTilt.four",
+        "UV.EditionTilt.contraction"
+      ],
+      "scope": "On one locked plane with finitely many modes, take the stated centered joint law and the indicated real tilted moments of 1, ℓ and M defined locally in the two source directions. Two nearby Laplace integrals justify each insertion. Differentiating the normalized two-probe response yields the covariance minus both mixed products, including repeated indices. Summing gives V − tr(DK) = ∑ Nᵢⱼ;ᵢⱼ + tr(T²) without independence. No infinite-mode limit is used."
+    }
+  }
+}

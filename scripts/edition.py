@@ -18,6 +18,7 @@ TEX = "paper/UV-25815937.tex"
 SHA = "a8afc267989a1ffd0bad444222f336ff5b0c4338b36a464e5bb430fd26981c96"
 INDEX = ROOT / "docs/edition-index.md"
 REVIEWS = ROOT / "verification-25815937.json"
+PROGRESS = ROOT / "verification-25815937-progress.json"
 # Literal, single, label-specific changes. Never rewrite E, signs or units globally.
 CHANGES = {
     "eq:locking": (r"Q_{\bb}X_{\rm GT}=0", r"Q_{\bb}X_{{\rm GT},\bb}=0"),
@@ -144,6 +145,39 @@ def align(previous, new, notes, names):
     return evidence
 
 
+def unique_object(items):
+    result = {}
+    for key, value in items:
+        require(key not in result, f"duplicate progress key {key}")
+        result[key] = value
+    return result
+
+
+def apply_progress(equations, displays, names, data):
+    """Apply reviewed proofs only after checking the unchanged baseline inventories."""
+    require(set(data) == {"source_sha256", "reviews"} and data["source_sha256"] == SHA,
+            "wrong progress source")
+    reviews = data["reviews"]
+    require(isinstance(reviews, dict) and reviews, "expected edition reviews")
+    eligible = {r["label"]: r for r in equations if r["status"] in {"partial", "unmapped"}}
+    eligible.update({r["id"]: r for r in displays if r["status"] in {"partial", "unreviewed"}})
+    evidence = set()
+    for key, note in reviews.items():
+        require(key in eligible, f"unknown or ineligible occurrence {key}")
+        row = eligible[key]
+        require(isinstance(note, dict) and set(note) == {"was", "status", "lean", "scope"}
+                and note["was"] == row["status"] and note["status"] == "verified",
+                f"invalid transition at {key}")
+        require(isinstance(note["scope"], str) and note["scope"].strip(), f"missing scope at {key}")
+        refs = check_refs(note["lean"], names, key)
+        require(refs.difference(row["lean"]), f"no additional proof at {key}")
+        evidence.update(refs)
+    for key, note in reviews.items():
+        eligible[key].update(prior_status=note["was"], status=note["status"],
+                             review=note["scope"], lean=note["lean"])
+    return evidence
+
+
 def edition(expanded, previous):
     raw = (ROOT / TEX).read_bytes()
     require(sha256(raw).hexdigest() == SHA, "unrecognized TeX edition")
@@ -200,6 +234,8 @@ def edition(expanded, previous):
     require(counts(new) == {"verified": 754, "definition_or_hypothesis": 270,
                             "partial": 87, "unreviewed": 52, "external_dependency": 2},
             "display inventory")
+    progress = json.loads(PROGRESS.read_text(), object_pairs_hook=unique_object)
+    evidence.update(apply_progress(equations, new, names, progress))
     return named, equations, new, evidence
 
 
@@ -232,6 +268,9 @@ def outputs(named, equations, new, evidence):
 
     def inherited(row, doc, first):
         label = row["label"]
+        if "prior_status" in row:
+            scope = row["review"].replace("|", "\\|").replace("\n", " ")
+            return scope + " " + proofs(row["lean"])
         if label in corrected.SPECS or label in corrected.QUALIFICATIONS:
             return "[Revised hypotheses](corrections.md) · " + proofs(row["lean"])
         if row["status"] == "unmapped":
@@ -254,7 +293,7 @@ def outputs(named, equations, new, evidence):
         for row in rows:
             remark = " · context changed" if row["changed_context"] else ""
             detail = inherited(row, doc, first)
-            if row["status"] != "unmapped":
+            if row.get("prior_status", row["status"]) != "unmapped":
                 first += 1
             lines.append(f"| {row['number']} | {row['page']} | {source_link(row)} | "
                          f"{row['status']}{remark} | {detail} |")

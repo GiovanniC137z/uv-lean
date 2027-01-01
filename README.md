@@ -23,10 +23,12 @@ The 199 include obstruction theorems. This count establishes neither convergence
 
 | December 30 inventory | Proof mapping | Definition or hypothesis | Remaining |
 | --- | ---: | ---: | --- |
-| [758 labeled equations](docs/edition-equations.md) | 570 | 129 | 29 partial, 30 unmapped |
-| [1,165 unnumbered displays](docs/edition-displays.md) | 754 | 270 | 87 partial, 52 unreviewed, 2 external |
+| [758 labeled equations](docs/edition-equations.md) | 575 | 129 | 29 partial, 25 unmapped |
+| [1,165 unnumbered displays](docs/edition-displays.md) | 769 | 270 | 82 partial, 42 unreviewed, 2 external |
 
-These inventories overlap the named results. Run `python3 scripts/edition.py --list-open` for the 200 outstanding occurrences. The [earlier review queue](docs/formula-queue.md) retains the comparison source’s numbering.
+The [latest proof review](docs/edition.md#twenty-additional-formulas) adds five labeled equations and fifteen unnumbered displays. In particular, [equation (11.258)](UV/EditionRanks.lean) proves both directions of the integrability criterion for simultaneous linear coincidences. Even equality for a single subfamily forces divergence. The criterion applies once the geometric maps and exponents have been identified.
+
+These inventories overlap the named results. Run `python3 scripts/edition.py --list-open` for the 180 outstanding occurrences. The [earlier review queue](docs/formula-queue.md) retains the comparison source’s numbering.
 
 * **Where does the square root enter?** For the specified nonnegative operator on a fixed sector plane, the [half-line solution](UV/NormalRaySolution.lean) is unique among bounded strong solutions continuous at the boundary. A zero mode stays constant. For a regular collar, [comparison of the integrated flux](UV/OpticalSolution.lean) gives two exponential barriers without differentiating the tangential coefficient.
 * **What survives a change of graph coordinates?** The [fundamental cycle determinant](UV/CirculationForest.lean) follows from the grounded tree minor. Taking the reciprocal diagonal metric gives the [tree polynomial](UV/CirculationPolynomial.lean), with every self-loop and parallel edge counted by its own label. A determinant controls volume. Uniform suppression in every direction requires a lower eigenvalue bound.
