@@ -225,6 +225,237 @@
         "UV.EditionTilt.contraction"
       ],
       "scope": "On one locked plane with finitely many modes, take the stated centered joint law and the indicated real tilted moments of 1, ℓ and M defined locally in the two source directions. Two nearby Laplace integrals justify each insertion. Differentiating the normalized two-probe response yields the covariance minus both mixed products, including repeated indices. Summing gives V − tr(DK) = ∑ Nᵢⱼ;ᵢⱼ + tr(T²) without independence. No infinite-mode limit is used."
+    },
+    "eq:nextmatrix-trace-uv": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionOrdered.right_jacobi",
+        "UV.EditionOrdered.det_flow",
+        "UV.EditionOrdered.limit_det",
+        "UV.EditionOrdered.tail_right",
+        "UV.EditionOrdered.rescale",
+        "UV.EditionOrdered.kernel_integral",
+        "UV.EditionOrdered.ordered_trace"
+      ],
+      "scope": "On each positive squared singular slot, use the continuous normalized evolution and terminal limit of the preceding transport, with strict survival and μ = tr E. Jacobi’s formula with right derivatives, the finite trace measure and the single stated log moment give both integral equalities and a positive real determinant of A∞†A∞. No inverse along the path, commutativity of the matrices or absence of exit atoms is assumed. Convergence of the original step products to this evolution remains a separate open claim in (11.172)."
+    },
+    "eq:four-angular-superconvergence-uv": {
+      "was": "unmapped",
+      "status": "verified",
+      "lean": [
+        "UV.AngularWilson.bridge_mark_decay",
+        "UV.AngularWilson.mark_bound",
+        "UV.AngularWilson.bounded_return",
+        "UV.AngularWilson.duration_sq",
+        "UV.AngularWilson.paths",
+        "UV.AngularWilson.two_insertions",
+        "UV.AngularWilson.superconvergence",
+        "UV.AngularWilson.angular_limit"
+      ],
+      "scope": "For the rest-current response on a fixed sector plane, differentiate the Wilson phase twice, divide out e², and use X = ω². The stated diagonal estimates imply the duration-square moment for the mass-weighted dt/t trace. The one-time equator condition on the regular bridges gives almost-sure decay at both signs of axial geo-momentum. Dominated convergence gives X F(X) → 0 with bounded spin holonomy and the stated decaying, duration-bounded circulation contributions. The short-time return estimate and construction of the bridge law are upstream inputs. Point curvature couplings are outside this calculation."
+    },
+    "unnumbered-725": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMass.species_factor",
+        "UV.EditionMass.species_divergence",
+        "UV.MeasuredFinish.reference_maxwell"
+      ],
+      "scope": "For the stated positive minimal Dirac trace, each species has the zero-transfer heat coefficient e(M)² F² exp(−t M²)/(48π² t). Integrating species coefficients as specified gives the displayed nonnegative integral, infinite for every ε > 0 when the measurable charge is nonzero on a set of positive measure. The inner integral at ε already supplies a strictly positive lower bound."
+    },
+    "unnumbered-734": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionParse.axis_positive",
+        "UV.EditionParse.axis_inversion",
+        "UV.EditionParse.axis_parseval",
+        "UV.EditionParse.axis_fourier",
+        "UV.EditionParse.g_mass",
+        "UV.EditionParse.axis_square_bound"
+      ],
+      "scope": "For the actual normalized uniform-ball coordinate density and characteristic in every dimension n ≥ 2, proves integrability, the half-line Fourier inversion and Parseval identities with the π factors, and strict positivity of the displayed difference. This does not assume or establish a limit for the rescaled polarization."
+    },
+    "unnumbered-755": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionParse.averaged_maxwell",
+        "UV.EditionParse.density_integrable",
+        "UV.thinCurrent_transverse",
+        "UV.thinCurrentNormSq_le_length_sq"
+      ],
+      "scope": "For every translation probability law on the Euclidean readout plane, the double integral of the free Maxwell Fourier covariance on the sharp radius-R ball equals the polygonal current density times the squared modulus of the characteristic function, integrated with the (2π)⁻⁴ normalization. The 4D inverse-square singularity is locally integrable and the finite signed unit-tangent current is bounded, justifying Fubini. Transversality applies to closed contours. No UV limit is invoked."
+    },
+    "unnumbered-773": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMass.exit_probability",
+        "UV.EditionMass.cone_probability"
+      ],
+      "scope": "For the uniform S³ direction represented by radial projection of normalized four-ball volume, use orthonormal coordinates in the chosen rank-two plane and its orthogonal complement. Disk slicing and dilation yield the probability p for squared projected length below p, 0 < p ≤ 1. The strict exit event has probability one for 0 ≤ v ≤ a and a²/v² for v > a, including the threshold with its null exceptional set."
+    },
+    "unnumbered-779": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMass.spinMark_pos"
+      ],
+      "scope": "For the two indicated axes of the projected uniform displacement law at scale L > 0 and any M > 0, both averages in the defined rest coefficient are finite and strictly positive. The proof integrates the exponential along the actual chord and uses positive-measure open subsets of the normal ball. Chiral rotation and the threshold limits are separate claims."
+    },
+    "unnumbered-784": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.HarmonicExit.trace_distribution",
+        "UV.HarmonicExit.exit_probability",
+        "UV.EditionMass.exit_probability"
+      ],
+      "scope": "Distributional identity on the full positive mass ray. For every bounded continuous test, differentiable inside with locally integrable derivative up to zero, the weighted mass-derivative integrals converge to its value at zero minus its integral against 2a²/v³ on v > a, with a = m². This proves the signed trace law without requiring the test to decay. The particular polarization expansion and its remainder have their own checks."
+    },
+    "unnumbered-788": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMass.spin_value",
+        "UV.EditionMass.angular_trace",
+        "UV.EditionMass.radial_log",
+        "UV.RevisionSpectrum.positive_diagonal_bubble_nonintegrable"
+      ],
+      "scope": "Compute the Euclidean Dirac trace with σᴱ₁₂ = i[γ₁,γ₂]/2 and its determinant factor 1/2. Coordinate permutations cancel the quadratic terms on every centered ball and hence on concentric shells, leaving exactly the displayed 2(eLB)²m² term. The unnormalized radial integral to radius R is π²[log((m²+R²)/m²) + m²/(m²+R²) − 1], logarithmically divergent for positive mass. Positivity of the prefactor requires nonzero eLB."
+    },
+    "unnumbered-792": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionMass.abel_measure",
+        "UV.EditionMass.abel_derivative",
+        "UV.EditionMass.volterra_measure"
+      ],
+      "scope": "Given the preceding zero Volterra equation on a compact triangle, the stated continuous d and first U derivative yield the actual Abel kernel and its derivative by integrable beta domination. For the difference of two arbitrary finite positive measures, triangular Fubini proves the printed measure identity on every initial closed interval, including all endpoint atoms. Deriving the preceding zero equation from the original current cut remains a separate open step."
+    },
+    "unnumbered-796": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionOrdered.split_pole",
+        "UV.EditionOrdered.pref_real",
+        "UV.EditionOrdered.quotient",
+        "UV.EditionOrdered.regular"
+      ],
+      "scope": "On every positive singular slot with K†K = zI, use the stated scalar factorization of V and invertible K and C(z). Invert the charged bilinear in its given order, with K† on the right of J. For analytic C with C(0) invertible, the explicit difference quotient with R = (√a/m) C(0)⁻¹ has an analytic extension through zero. Constructing C by the ordered series is a separate assertion."
+    },
+    "unnumbered-841": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionPolar.vacuum",
+        "UV.EditionPolar.readout",
+        "UV.EditionPolar.measured",
+        "UV.EditionProbe.unbalanced",
+        "UV.MeasuredFinish.conjugate_open"
+      ],
+      "scope": "For the finite charged Gaussian with invertible GM and reference, use the common endpoint P with P²=M and GP=PG. Top coefficients of the actual Grassmann exponential give the normalized source for every pair of probe lists, including zero probes. Unequal bar and column counts vanish. The orientation signs cancel in the ratio. Both factors P cancel in the open inverse while the determinant ratio and the Maxwell factor remain."
+    },
+    "unnumbered-886": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionParse.closed_photon_bound",
+        "UV.EditionParse.closed_photon_integrable",
+        "UV.EditionParse.closed_soft",
+        "UV.EditionParse.envelope_bounded",
+        "UV.EditionParse.envelope_integrable",
+        "UV.EditionParse.same_clock_form",
+        "UV.EditionParse.rank_three"
+      ],
+      "scope": "For two arbitrary closed velocity polygons with the isometric three-spatial-coordinate ball readout at positive scale, the transverse Maxwell contraction has one soft factor per incidence and obeys the displayed bound with C the product of the two perimeter budgets P(1+P). The spatial projection ignores the axial geo-momentum coordinate, has rank three and gives a globally bounded and integrable envelope on the full Euclidean plane. No additional frequency damping is used. This is the individual line bound, separate from the subsequent spanning-tree argument."
+    },
+    "unnumbered-905": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.EditionWard.zero_slot",
+        "UV.AngularWilson.perturbed_derivative",
+        "UV.EditionWard.numerator"
+      ],
+      "scope": "For one Euclidean probe on the fixed sector plane from p to p′=0, differentiate the bounded block resolvent in the charged insertion and include the variation of the Dirac factor. The zero-slot inverse applied to HJ=hJ gives the factor 1/h. This yields the displayed numerator with both terms and their relative sign, before division by the vanishing momentum. The existence of a nonzero transverse obstruction requires the subsequent argument."
+    },
+    "unnumbered-938": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.MassNode.regF",
+        "UV.MassNode.product",
+        "UV.MassNode.first",
+        "UV.MassNode.quadratic",
+        "UV.MassNode.convolution",
+        "UV.MassNode.equation",
+        "UV.MassNode.majorant",
+        "UV.MassNode.coef_le",
+        "UV.MassNode.divided_bound"
+      ],
+      "scope": "For all m>0, P real, n≥1 and arbitrary nodes ≥4m, including repeated nodes, the iterated Newton divided difference of √(P²+x²) satisfies the stated 2/n times (4/(4m))^(n−1) bound. The proof differentiates at coincident nodes and derives the stronger Catalan majorant Catalan(n−1)/(8m)^(n−1) by the product identity for f². It does not assume a simplex formula or identify an operator perturbation series."
+    },
+    "unnumbered-956": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.SectorPlane.axialBoost_lintegral_shellWeight",
+        "UV.SectorPlane.axialBoost_physicalShellPoint",
+        "UV.MassNode.change",
+        "UV.MassNode.polar",
+        "UV.MassNode.frame",
+        "UV.MassNode.slicing",
+        "UV.MassNode.invariant",
+        "UV.MassNode.recoil",
+        "UV.MassNode.incident_coordinates",
+        "UV.MassNode.realise",
+        "UV.MassNode.projected"
+      ],
+      "scope": "Every incident momentum on the positive massive shell has a rapidity and a unit axis. The boost preserves the full shell measure for arbitrary nonnegative measurable spatial tests. Polar coordinates and the radial Jacobian give m²a dt dΩ. For each unit outgoing direction the projection gives the stated frequency, squared recoil and the equality t=D/(2m²). This is the coordinate identity, independent of the uniform spin and polarization estimate."
+    },
+    "unnumbered-989": {
+      "was": "partial",
+      "status": "verified",
+      "lean": [
+        "UV.EditionParse.dirac_first_moment",
+        "UV.EditionParse.bare_bound",
+        "UV.EditionParse.first_moment",
+        "UV.EditionParse.radial_deriv",
+        "UV.EditionParse.radial_integral",
+        "UV.EditionParse.weighted_integral"
+      ],
+      "scope": "For n = 248, m > 0 and mL = 1, the actual marked charge-one Dirac density gives an integrable first moment. Lean derives the bare ceiling, the exact change of variables and both displayed inequalities, including strict M₁ < 9m⁴. An independent ODE argument bounds ∫₀^∞ yχ² by 125 through the nonnegative primitive ((yχ′+248χ)²+(yχ)²)/494. Splitting at y = 10 bounds ∫₀^∞(2+y)χ² by 170. This verifies the claim without relying on the derivative Parseval or beta-function calculation in the surrounding prose."
+    },
+    "unnumbered-1007": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.CurvatureSmear.entry",
+        "UV.CurvatureSmear.trace",
+        "UV.CurvatureSmear.smear",
+        "UV.CurvatureSmear.integrated",
+        "UV.CurvatureSmear.independent",
+        "UV.CurvatureSmear.complete"
+      ],
+      "scope": "At each fixed radius the formula is proved for any finite displacement law, including the stated probability density. Independent endpoint averaging gives the Fourier modulus squared. The full ordered four-dimensional curl contraction cancels every longitudinal term and gives 3X/2 after normalization. Tonelli then yields the spectral expression, including its (2π)⁻⁴ and the contact, as an extended nonnegative integral for s-finite positive spectral measures. Identification of a particular displacement law from projected Haar measure is separate."
+    },
+    "unnumbered-1008": {
+      "was": "unreviewed",
+      "status": "verified",
+      "lean": [
+        "UV.CurvatureSmear.angular",
+        "UV.CurvatureSmear.variance",
+        "UV.CurvatureSmear.gaussian_flux",
+        "UV.CurvatureSmear.flux_change",
+        "UV.CurvatureSmear.tail_integrable",
+        "UV.CurvatureSmear.radial_flux"
+      ],
+      "scope": "For the fixed-radius centered free Gaussian specified immediately before the display with A=‖a‖₂² and variance A/[2(Lr)⁴], Lean derives the complex characteristic at eL², then pushes 248r²⁴⁷ dr through t=r⁻⁴ to get 62 times the stated convergent t⁻⁶³ integral with g=e²A/4. The angular half and inverse-fourth scaling are proved directly for every integrable radial Fourier weight. This checks the characteristic identity given that Gaussian law, independently of constructing the field or deriving the projected density."
     }
   }
 }

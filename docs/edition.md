@@ -36,9 +36,34 @@ Of the 758 labeled equations, 756 bodies match exactly. Equation (8.2) restores 
 
 A proof mapping connects a source occurrence to specific Lean declarations. Lean checks those declarations under their hypotheses. The correspondence to prose involves mathematical review. The inventories overlap. The two external entries invoke physical reconstruction (373) and scattering or crossing (1072). No count establishes those results or universal UV finiteness of every interaction.
 
+## Ordered transport and angular response
+
+This review adds two labeled equations and seventeen unnumbered displays. Eleven had partial proofs. Eight had no individual proof mapping. The [review records](../verification-25815937-progress.json) retain the prior status, the local hypotheses and the names of the Lean declarations. The equation and display tables link directly to the proofs. No input or external dependency has changed category.
+
+### What survives closing a charged line?
+
+For equation [(11.173), p. 237](../paper/UV-25815937.tex#L33991-L33996), let $z>0$ be the squared singular value and $\mu=\operatorname{tr}E$. This measure has mass $d$, the number of charged copies. Normalizing it to mass one without restoring the factor $d$ would give the wrong closed action. [Jacobi’s formula](../UV/EditionOrdered.lean) applies even at a singular matrix. The strict survival convention $E((v,\infty))$ gives the right-hand value at an exit atom. The proof uses the right derivative there. The [trace proof](../UV/EditionOrderedTrace.lean) integrates the scalar determinant equation, takes the terminal limit and pairs the ends by the adjoint. This gives
+
+$$-\log\det V(z)=\frac12\int_0^\infty\frac{\operatorname{tr}\mathsf b(v)}{z+v}\,dv=\frac12\int\log(1+T/z)\,d\mu(T).$$
+
+The generators can fail to commute. Closing the line removes their order from the determinant. On the open line, [display 796](../UV/EditionOrderedPole.lean) keeps $K_B^\dagger$ on the right of $J(H_B)$ and proves analyticity of the remainder at zero from the specified analytic, invertible factor $C$. **The upstream construction remains separate.** The closed calculation uses the continuous normalized transport and its terminal limit. Equation (11.172) still requires convergence of the averaged step products.
+
+### Why does the angular response decay?
+
+Equation [(11.240), p. 278](../paper/UV-25815937.tex#L39601-L39604) concerns $X=\omega^2$ on one fixed sector plane. The [two Wilson insertions](../UV/EditionAngularWilson.lean) produce the marks at opposite signs of the axial geo-momentum component. The [bridge argument](../UV/EditionAngularTrace.lean) turns the one-time equator condition into an almost-everywhere statement along paths. The same module obtains the integrable duration-square bound from the diagonal return estimates. [Dominated convergence](../UV/EditionAngularLimit.lean) gives $XF(X)\to0$ for bounded spin transport and the stated decaying circulation terms. A point curvature coupling growing with frequency lies outside these bounds. Deriving the short-time diagonal estimate from the diffusion remains open.
+
+### Other results in this review
+
+* [725](../UV/EditionMass.lean) gives a divergence test for positively weighted charged species. [788](../UV/EditionMassPauli.lean) derives the constant-field Pauli trace and the logarithmic radial integral. These are tests of particular interactions.
+* [734](../UV/EditionParseAxis.lean) proves the strict Fourier sign by inversion and Parseval. [755](../UV/EditionParse.lean) identifies the translated Maxwell covariance for arbitrary translation probabilities. [886](../UV/EditionParsePhoton.lean) gives the integrable photon envelope between two closed polygons with a purely spatial preparation.
+* [773](../UV/EditionMassExit.lean) obtains the exit tail from a rank-two projection. [779](../UV/EditionMass.lean) proves positivity of the rest coefficient. [784](../UV/EditionMassTrace.lean) gives the signed trace on bounded smooth tests including the boundary term at zero. [792](../UV/EditionMassAbel.lean) differentiates the preceding Volterra equation with endpoint atoms included. Deriving that equation from the physical cut remains open.
+* [841](../UV/EditionPolar.lean) cancels the measured endpoint factors in the open inverse while retaining the determinant ratio in the Gaussian source. [905](../UV/EditionWardNumerator.lean) derives the one-probe numerator at zero outgoing Euclidean momentum before any singular division.
+* [938](../UV/EditionNodeBound.lean) bounds Newton divided differences, including repeated nodes. [956](../UV/EditionNodeRadial.lean) gives the massive shell measure in recoil coordinates using a [unit boost axis](../UV/EditionNodeBoost.lean). [989](../UV/EditionParseDirac.lean) proves $M_1<9m^4$ for the marked Dirac density at $mL=1$ in dimension 248. The [nonnegative primitive](../UV/EditionParseEnergy.lean) gives an independent proof of the bound.
+* [1007](../UV/EditionNodeSmear.lean) keeps the coincident contact in the smeared curvature trace. [1008](../UV/EditionNodeFlux.lean) evaluates the characteristic function for one shared radius under the fixed-radius Gaussian law. The change of variables $t=r^{-4}$ gives $p=248/4=62$.
+
 ## Twenty additional formulas
 
-The [edition review records](../verification-25815937-progress.json) extend the comparison inventory at the original TeX hash. The five equations previously had no individual mapping. Of the fifteen displays, five were partial and ten awaited review. None of the changes move an occurrence into the input category. Display numbers here refer to the December 30 inventory.
+In the preceding review, all five labeled equations lacked individual mappings. Of the fifteen displays, five were partial and ten awaited review. The [review records](../verification-25815937-progress.json) use the December 30 source hash and numbering throughout.
 
 | Equation and PDF page | What Lean checks |
 | --- | --- |
@@ -68,7 +93,7 @@ python3 scripts/edition.py --list-open
 python3 scripts/focused.py --check-compiled --check-jordan
 ```
 
-`python3 scripts/edition.py --require-complete` deliberately exits unsuccessfully while any occurrence remains partial, unmapped, unreviewed or external. Currently 54 labeled equations and 126 unnumbered displays remain open, including the two external dependencies. The historical checks and original counterexamples are retained.
+`python3 scripts/edition.py --require-complete` deliberately exits unsuccessfully while any occurrence remains partial, unmapped, unreviewed or external. Currently 52 labeled equations and 109 unnumbered displays remain open, including the two external dependencies. The historical checks and original counterexamples are retained.
 
 For the optional PDF check, use the exact uploaded file and PyMuPDF 1.26.6. A TeX installation with the article packages is needed only for rebuilding. Run from the repository root, with the PDF outside the build directory.
 
