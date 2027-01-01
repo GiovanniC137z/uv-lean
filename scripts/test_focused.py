@@ -226,5 +226,50 @@ class CorrectedReviewTests(unittest.TestCase):
                 corrected.verified_rows({"claims": rows}, self.anchors)
 
 
+
+class DecemberEditionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import edition
+        cls.ed = edition
+        cls.base = edition.claims.current_anchors((edition.ROOT / "paper/current/UV.tex").read_text())
+        cls.source = (edition.ROOT / edition.TEX).read_text()
+        cls.anchors = edition.labeled(cls.base, cls.source)
+        cls.notes = json.loads(edition.REVIEWS.read_text())
+
+    def test_edits_are_local_and_exact(self):
+        k = "eq:locking"
+        original = self.anchors[k][1]
+        wrong = original.replace(*reversed(self.ed.CHANGES[k]))
+        self.assertNotEqual(original, wrong)
+        with self.assertRaisesRegex(SystemExit, "unreviewed change at eq:locking"):
+            self.ed.labeled(self.base, self.source.replace(original, wrong, 1))
+
+    def test_missing_transfer_context_fails(self):
+        block = (self.ed.ROOT / "paper/corrected/transfer.tex").read_text()
+        changed = self.source.replace(block, "%\n".join(block.split("\n", 1)), 1)
+        self.assertNotEqual(changed, self.source)
+        with self.assertRaisesRegex(SystemExit, "transfer hypotheses"):
+            self.ed.labeled(self.base, changed)
+
+    def test_edition_proof_names_are_required(self):
+        for refs in ([], ["UV.Missing"], ["UV.OK", "UV.OK"]):
+            with self.subTest(refs=refs), self.assertRaises(SystemExit):
+                self.ed.check_refs(refs, {"UV.OK"}, "example")
+
+    def test_ordered_displays_and_partial_boundary(self):
+        expanded = json.loads((self.ed.ROOT / "claims-expanded.json").read_text())
+        prior = self.ed.current_displays.check(expanded)
+        names = set(self.ed.audit.theorem_names())
+        rows = displays.extract(self.source)
+        self.ed.align(prior, rows, self.notes, names)
+        self.assertEqual((rows[159]["previous"], rows[159]["status"]), (138, "verified"))
+        self.assertEqual((rows[708]["previous"], rows[708]["status"]), (667, "partial"))
+        self.assertEqual(prior[137]["status"], "partial")
+        rows[0]["tex"] += "x"
+        with self.assertRaisesRegex(SystemExit, "no longer matches"):
+            self.ed.align(prior, rows, self.notes, names)
+
+
 if __name__ == "__main__":
     unittest.main()

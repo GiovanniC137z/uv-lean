@@ -1,6 +1,6 @@
-# Current manuscript source index
+# Historical comparison source index
 
-The [corrected index](corrected-named.md) lists the 197 unchanged results and the two proved replacements. The original statements and counterexamples remain below.
+[December 30 edition](edition-index.md) · The [corrected index](corrected-named.md) lists the 197 unchanged results and the two proved replacements. The original statements and counterexamples remain below.
 
 The uploaded [UV.tex](../paper/current/UV.tex) has SHA-256 `cc9e923a68c5a8cd497f50ff6942dde43711d7027e760402bb4c3934003c1e18`.
 

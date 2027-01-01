@@ -179,14 +179,18 @@ def check(expanded, candidate=None):
         text = text.replace(before, body)
     compare(anchors, replacements, claims.current_anchors(text))
     if candidate is not None:
-        compare(anchors, replacements, claims.current_anchors(candidate.read_text()))
+        import edition
+        if sha256(candidate.read_bytes()).hexdigest() == edition.SHA:
+            edition.labeled(anchors, candidate.read_text())
+        else:
+            compare(anchors, replacements, claims.current_anchors(candidate.read_text()))
     formula_comparison(anchors)
     return rows, anchors
 
 
 def markdown(rows, anchors):
     lines = [
-        "# The 199 named results after correction", "",
+        "# The two replacements in the comparison text · [December 30 inventory](edition-index.md)", "",
         f"**{len(rows)} of {len(rows)} named results have Lean proofs under their stated hypotheses.** "
         f"{len(rows) - len(SPECS)} statements are unchanged. Two have corrected hypotheses. "
         "The three assumptions and one definition are separate. "

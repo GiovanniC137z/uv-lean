@@ -1,6 +1,6 @@
 import UV.RevisionSpectrumRigidity
 
-/-! Normalization and the first spectral moment of a positive squared-energy
+/-! Normalization and the first spectral moment of a positive squared-frequency
 law from the two nonzero-frequency resolvent bounds. -/
 
 noncomputable section

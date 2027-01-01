@@ -1,6 +1,6 @@
 import UV.OpticalEndpointLightSpeed
 
-/-! A single positive squared energy would make every nonzero oscillator component a stiffness eigenvector in the remaining coordinates. Completeness eliminates any such transition for a multiplication operator without level atoms. -/
+/-! A single positive squared carrier frequency would make every nonzero oscillator component a stiffness eigenvector in the remaining coordinates. Completeness eliminates any such transition for a multiplication operator without level atoms. -/
 
 noncomputable section
 open MeasureTheory Filter Set Real

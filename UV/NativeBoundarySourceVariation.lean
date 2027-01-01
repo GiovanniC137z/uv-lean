@@ -55,7 +55,7 @@ theorem boundary_mean (b : Bool) (t : ℝ) : (∫ z,boundaryCurrent z ∂boundar
   simp [boundaryCurrent,smul_eq_mul,ENNReal.toReal_ofReal (weight_range b t).1.le]
 
 /-- Two everywhere-positive normalized boundary laws have identical
-squared-energy marginals and the same zero-field law and linear response.
+squared-frequency marginals and the same zero-field law and linear response.
 The same physical unit probe has different quadratic responses. This tests
 identifiability from the stated data; it assigns no native dynamics. -/
 theorem boundary_contact_underdetermined (u : UnitVector Spatial) (s : ℝ) :

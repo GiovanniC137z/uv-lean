@@ -187,7 +187,7 @@ theorem response_partial_fractions {Ω g k x : ℝ} (hΩ : 0 < Ω) (hg : g ≠ 0
   have hgap := normal_frequency_gap hΩ r g k
   nlinarith
 
-/-- The spectral law is a probability law on the two positive squared energies.
+/-- The spectral law is a probability law on the two positive squared frequencies.
 At zero coupling it is the single free photon atom. -/
 def photonSpectrum (Ω r g k : ℝ) : Measure ℝ :=
   if g = 0 then Measure.dirac (k ^ 2) else
@@ -220,7 +220,7 @@ theorem photonSpectrum_response {Ω k x : ℝ} (hΩ : 0 < Ω) (hk : k ≠ 0)
     · exact (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top
     · exact (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top
 
-/-- The spectral measure is carried by strictly positive squared energies at
+/-- The spectral measure is carried by strictly positive squared frequencies at
 nonzero spatial momentum, including the zero-coupling case. -/
 theorem photonSpectrum_positive_support {Ω k : ℝ} (hΩ : 0 < Ω) (hk : k ≠ 0)
     (r g : ℝ) : photonSpectrum Ω r g k (Set.Iic 0) = 0 := by
@@ -240,7 +240,7 @@ theorem highFrequency_tendsto (Ω r g : ℝ) :
   simp [highFrequency, frequencySum, frequencyGap, discriminant, mixing,
     Real.sqrt_sq (sq_nonneg Ω)]
 
-/-- Low squared energy divided by squared momentum tends to one. -/
+/-- Low squared frequency divided by squared momentum tends to one. -/
 theorem lowFrequency_ratio_tendsto {Ω : ℝ} (hΩ : 0 < Ω) (r g : ℝ) :
     Tendsto (fun k => lowFrequency Ω r g k / k ^ 2) (𝓝[≠] 0) (𝓝 1) := by
   have hc : Continuous (fun k => 2 * Ω ^ 2 /

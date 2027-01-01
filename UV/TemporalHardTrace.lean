@@ -3,8 +3,8 @@ import UV.RevisionGaussExchange
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 
-/-! Oriented temporal traces in the fixed sector-plane energy chart.
-The two carrier energies may have different magnitudes. Both characters
+/-! Oriented temporal traces in the fixed sector-plane carrier chart.
+The two Dirac symbol eigenvalues may have different magnitudes. Both characters
 are covered, with no simplicity or commutation assumption on the two
 Hermitian symbols. -/
 noncomputable section

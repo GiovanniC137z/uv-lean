@@ -1,8 +1,8 @@
 import UV.TwoBodySpatialPhaseSpace
 
-/-! Both physical energy orientations of the actual two-particle on-shell
+/-! Both axial orientations of the actual two-particle on-shell
 measure. The selectors arise from the pushforward support and do not alter the
-intrinsic positive one-particle energies. -/
+positive one-particle shell magnitudes. -/
 
 noncomputable section
 open MeasureTheory Set Real Filter

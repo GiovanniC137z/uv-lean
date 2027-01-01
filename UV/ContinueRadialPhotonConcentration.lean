@@ -2,7 +2,7 @@ import UV.ContinueRadialPhotonMoments
 import UV.ContinueTemporalPolarization
 
 /-! The midpoint-minus-endpoint harmonic readout, the normalized
-squared-energy fluctuation, and concentration at unit speed on a
+squared-frequency fluctuation, and concentration at unit speed on a
 fixed carrier. The bounds apply uniformly to volume-dependent laws. -/
 
 noncomputable section

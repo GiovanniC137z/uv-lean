@@ -9,6 +9,7 @@ namespace UV.SectorPlane.Elastic
 open Real
 
 def kallen (s a b : ℝ) := s^2+a^2+b^2-2*s*a-2*s*b-2*a*b
+/-- Natural-unit shell magnitude for spatial radius p. -/
 def energy (m p : ℝ) := sqrt (p^2+m^2)
 def total (m M p : ℝ) := energy m p+energy M p
 

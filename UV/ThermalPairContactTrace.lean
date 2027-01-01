@@ -11,8 +11,8 @@ open scoped ComplexInnerProductSpace ENNReal
 variable {D K ι : Type*} [NormedAddCommGroup D] [InnerProductSpace ℂ D]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K]
 
-/-- The measure on squared energies contains only nonstatic transitions,
-including when several transitions have the same energy. -/
+/-- The measure on squared carrier frequencies contains only nonstatic transitions,
+including when several transitions have the same frequency gap. -/
 theorem gibbs_positive_energy (β Z : ℝ) (E : ι → ℝ) (A : ι → ι → ℂ) :
     ∀ᵐ s ∂gibbsSpectrum β Z E A, 0 < s := by
   apply (ae_sum_iff' measurableSet_Ioi).2

@@ -2,7 +2,7 @@ import UV.TwoBodyAxialPhaseSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.MeasureTheory.Integral.Pi
 
-/-! The standard two-particle on-shell energy pushforward for arbitrary spatial
+/-! The pushforward by the sum of the two positive shell roots for arbitrary spatial
 total momentum. The axial computation is transported by a volume-preserving
 orthogonal map, so no Lorentz covariance is assumed. -/
 
@@ -22,8 +22,8 @@ def twoBodyTotalEnergy (m : ℝ) (P q : TwoBodySpatialMomentum) : ℝ :=
 def twoBodySpatialWeight (m : ℝ) (P q : TwoBodySpatialMomentum) : ℝ :=
   1 / (4 * twoBodyOneParticleEnergy m q * twoBodyOneParticleEnergy m (P - q))
 
-/-- The spatial momentum delta has set q2=P-q1. Both intrinsic one-particle
-energies and all state/Fourier factors remain in this actual pushforward. -/
+/-- The spatial momentum delta has set q2=P-q1. Both on-shell geo-momentum
+magnitudes and all state/Fourier factors remain in this actual pushforward. -/
 def twoBodyEnergyMeasure (m : ℝ) (P : TwoBodySpatialMomentum) : Measure ℝ :=
   ENNReal.ofReal (((2 * Real.pi) ^ 2)⁻¹) •
     ((volume : Measure TwoBodySpatialMomentum).withDensity

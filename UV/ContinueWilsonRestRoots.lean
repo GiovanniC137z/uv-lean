@@ -1,6 +1,6 @@
 import UV.ContinueWilsonTimeSpin
 
-/-! Real rest energies for the two time-spin blocks of the same Wilson
+/-! Real pole parameters at zero spatial momentum for the two time-spin blocks of the same Wilson
 endpoint. The spin signs do not specify a sector or an evolution order. -/
 
 noncomputable section

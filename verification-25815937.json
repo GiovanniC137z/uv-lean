@@ -1,0 +1,438 @@
+{
+  "2": {
+    "status": "verified",
+    "lean": [
+      "UV.Edition.exhaustion_error"
+    ],
+    "scope": "Bochner integrability of the combined integrand gives the norm bound by the absolute tail. That tail tends to zero for increasing measurable exhaustions with countably generated atTop, including real and sequential cutoffs."
+  },
+  "21": {
+    "status": "verified",
+    "lean": [
+      "UV.VisitCycle.solve_left",
+      "UV.VisitCycle.solve_right",
+      "UV.VisitCycle.schur_row_equivalence"
+    ],
+    "scope": "The inverse of the identity minus the diagonal block gives the Schur update in both directions of the source equation.",
+    "previous": 20
+  },
+  "22": {
+    "status": "verified",
+    "lean": [
+      "UV.VisitCycle.Rows.fraction",
+      "UV.VisitCycle.Rows.rest",
+      "UV.VisitCycle.solve_bound",
+      "UV.VisitCycle.Rows.step"
+    ],
+    "scope": "The exact intermediate Schur fraction bounds each new active row and does not exceed the original budget for every pivot with budget below one."
+  },
+  "23": {
+    "status": "verified",
+    "lean": [
+      "UV.VisitCycle.marked_affine",
+      "UV.VisitCycle.gaussian_eq"
+    ],
+    "scope": "On the compressed system the rank-one marked determinant is exactly affine in the marking parameter."
+  },
+  "24": {
+    "status": "verified",
+    "lean": [
+      "UV.CountableVisitArrows.chart_norm_sum",
+      "UV.CountableVisitArrows.block_trace_norm"
+    ],
+    "scope": "The sum of operator norms is 1/2. Each arrow has trace and infimum nuclear cost 1/4 in every Hilbert basis."
+  },
+  "25": {
+    "status": "verified",
+    "lean": [
+      "UV.CountableVisitArrows.section_bounds",
+      "UV.CountableVisitArrows.section_determinants_vanish"
+    ],
+    "scope": "The determinant on the first N blocks is positive and equals the displayed product. It is bounded by exp(−N/4) and tends to zero."
+  },
+  "26": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "The capped infimum over nonempty paths defines the route budget."
+  },
+  "27": {
+    "status": "verified",
+    "lean": [
+      "UV.VisitCycle.Dyadic.comp"
+    ],
+    "scope": "The local identity he in the composition proof factors the residual into the product of the two approximation errors."
+  },
+  "28": {
+    "status": "verified",
+    "lean": [
+      "UV.VisitCycle.nuclear_pivot_sections",
+      "UV.VisitCycle.pivot_det_basis"
+    ],
+    "scope": "The exponential series retains the first trace and equals the basis-independent limit of finite determinants for a nuclear contraction."
+  },
+  "45": {
+    "status": "verified",
+    "lean": [
+      "UV.CoherentVisit.heated",
+      "UV.CoherentVisit.unique_evolution"
+    ],
+    "scope": "The kicked oscillator evolves by the stated attenuation and contraction in the specified decaying classical solution class."
+  },
+  "46": {
+    "status": "verified",
+    "lean": [
+      "UV.CoherentVisit.q_merge"
+    ],
+    "scope": "The first momentum produces the variance term and translates the next vector in the tail quadratic form."
+  },
+  "93": {
+    "status": "verified",
+    "lean": [
+      "UV.EditionQuartic.partition_bounds",
+      "UV.EditionQuartic.gaussian_even",
+      "UV.EditionQuartic.right_derivative",
+      "UV.EditionQuartic.coefficient_formula",
+      "UV.EditionQuartic.ratio",
+      "UV.EditionQuartic.radius_zero"
+    ],
+    "scope": "For the standard Gaussian, the partition function is in (0,1] at nonnegative coupling. The right derivatives give the factorial coefficients and their ratio. The series fails to converge at every nonzero real coupling."
+  },
+  "110": {
+    "status": "verified",
+    "lean": [
+      "UV.CellSpectrum.charge_product",
+      "UV.CellSpectrum.charge_division",
+      "UV.WilsonCharge.Bare.Agreement.taylor"
+    ],
+    "scope": "Triangular division of factorial-normalized Taylor coefficients for a smooth quotient with nonzero denominator at zero uses the complementary summation index."
+  },
+  "123": {
+    "status": "verified",
+    "lean": [
+      "UV.SoftMass.Torus.common_depth_iff"
+    ],
+    "scope": "The exact finite positive law criterion excludes a zero-depth atom and requires the inverse moment of order twice the chain length."
+  },
+  "127": {
+    "status": "verified",
+    "lean": [
+      "UV.LinkCurvature.cutoff_lower",
+      "UV.LinkCurvature.cutoff_upper",
+      "UV.LinkCurvature.linear_growth"
+    ],
+    "scope": "The integer lattice contact cost has the displayed constants at positive depth for lengths from one to two and cutoff at least four."
+  },
+  "136": {
+    "status": "verified",
+    "lean": [
+      "UV.ChargedSurvival.iteration"
+    ],
+    "scope": "For each resolvent iteration the continuous representative is bounded by one and by the geometric term plus the exponential barrier."
+  },
+  "137": {
+    "status": "verified",
+    "lean": [
+      "UV.ChargedSurvival.both"
+    ],
+    "scope": "The charged heat survival bound has both stated exponentials with denominators 256 and 16."
+  },
+  "142": {
+    "status": "verified",
+    "lean": [
+      "UV.AngularWord.split_moment"
+    ],
+    "scope": "The two positive durations give the stated second moment bound with constant eight for the charged bridge."
+  },
+  "148": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "Definitions of the Gaussian kernel factor and the dimensionless Bessel factor."
+  },
+  "149": {
+    "status": "verified",
+    "lean": [
+      "UV.NeutralGaussian.below_free",
+      "UV.NeutralGaussian.loss_to_wall"
+    ],
+    "scope": "The free kernel bounds the neutral kernel from above. The loss is bounded by the quadratic outer-wall profile on the specified interval."
+  },
+  "150": {
+    "status": "verified",
+    "lean": [
+      "UV.MixedReturn.row_minimum",
+      "UV.MixedReturn.norm_row_le",
+      "UV.MixedReturn.norm_row_displacement",
+      "UV.MixedReturn.norm_row_env"
+    ],
+    "scope": "The second moment is bounded by the minimum of the survival and displacement estimates. The minimum itself satisfies the envelope with constant 6144."
+  },
+  "153": {
+    "status": "verified",
+    "lean": [
+      "UV.OppositeShifts.distribute_closed",
+      "UV.OppositeShifts.retain",
+      "UV.OppositeShifts.distribute"
+    ],
+    "scope": "The inequality holds throughout 0 < u ≤ r⁸, including the endpoint u = r⁸."
+  },
+  "159": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "The Fourier coefficient defines the radial function subject to the measurable representative hypothesis."
+  },
+  "167": {
+    "status": "verified",
+    "lean": [
+      "UV.AxialGreen.change_eq",
+      "UV.AxialGreen.neutral_column"
+    ],
+    "scope": "On the real radial Hilbert space the zero-channel Green difference dominates the stated squared boundary functional for nonzero shift."
+  },
+  "171": {
+    "status": "verified",
+    "lean": [
+      "UV.AxialGreen.scaled_loss"
+    ],
+    "scope": "The exact scaled loss identity for a nonzero shift uses two thirds of its absolute value as scale."
+  },
+  "176": {
+    "status": "verified",
+    "lean": [
+      "UV.HorizontalField.Cartesian.normalized_error",
+      "UV.HorizontalField.Cartesian.traceBudgets_lower",
+      "UV.HorizontalField.Cartesian.prepared_normalized_error"
+    ],
+    "scope": "A uniform constant bounds the normalized magnetic trace remainder by the trace norm times the squared field-duration product. The norm uses the infimum over nuclear decompositions. No commutation with the heat operator is required."
+  },
+  "189": {
+    "status": "verified",
+    "lean": [
+      "UV.LogProfile.physical_two_term"
+    ],
+    "scope": "At the specified reciprocal covolume the expansion has second coefficient three times the leading one and an eventual quadratic logarithmic remainder."
+  },
+  "214": {
+    "status": "verified",
+    "lean": [
+      "UV.SquareMaxwell.mass_error",
+      "UV.ClosedSquare.closed_soft"
+    ],
+    "scope": "The positive dimensionless variable gives the stated leading coefficient and error with constants three and seventeen in the soft response."
+  },
+  "250": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "Definition of the weighted divided derivative for the two independent finite mode sets."
+  },
+  "251": {
+    "status": "verified",
+    "lean": [
+      "UV.CriticalWilson.Chords.sample_L1"
+    ],
+    "scope": "For a square-integrable probe under the stated gap, convergence of the joint absolute error uses the product filter of the two finite sections."
+  },
+  "252": {
+    "status": "verified",
+    "lean": [
+      "UV.CriticalWilson.Chords.finite_price",
+      "UV.CriticalWilson.Chords.radialCost_eq",
+      "UV.CriticalWilson.Chords.common_price"
+    ],
+    "scope": "The explicit witness in the common bound combines the free determinant, the stated radial exponent, the Gaussian size to the squared order and the probe norm."
+  },
+  "305": {
+    "previous": 275,
+    "scope": "Restore the missing backslash in the spacing command between definitions of t and P."
+  },
+  "311": {
+    "previous": 281,
+    "scope": "Distinguish the scalar speed c_GT from the calibrated drift vector on this plane.",
+    "additional": [
+      "UV.SectorPlane.Plane.orientedGT_calibrated",
+      "UV.SectorPlane.Plane.drift_norm",
+      "UV.SectorPlane.Plane.clock_measure_pullback"
+    ]
+  },
+  "326": {
+    "status": "verified",
+    "lean": [
+      "UV.SectorPlane.Plane.line_criterion",
+      "UV.SectorPlane.Plane.assemble_line",
+      "UV.SectorPlane.Plane.recover_line"
+    ],
+    "scope": "With eventual integrability and convergence at common positive heights, the oriented line on a test exists exactly when the axial sign times that test belongs to the scalar domain. Its value is the directed embedding of the scalar limit times iη."
+  },
+  "352": {
+    "status": "verified",
+    "lean": [
+      "UV.VariationFinish.root_iff_corner",
+      "UV.VariationFinish.transfer_iff_corner",
+      "UV.VariationFinish.transfer_iff_root"
+    ],
+    "scope": "In an eigenbasis at the evaluation point, for a differentiable finite matrix path with locally nonnegative shifted square, the root and every fixed positive-depth transfer are differentiable exactly when the frozen kernel compression is little-o of the increment."
+  },
+  "356": {
+    "status": "verified",
+    "lean": [
+      "UV.positive_even_mixed_berezin_change",
+      "UV.positive_even_mixed_berezin_integrable"
+    ],
+    "scope": "For positive real Lebesgue measure on the invertible even block and a fixed odd ordering, the mixed integral has the inverse absolute even determinant times the odd determinant. Integrability transports with this substitution."
+  },
+  "381": {
+    "status": "verified",
+    "lean": [
+      "UV.SectorPlane.locked_matrix_sum",
+      "UV.SectorPlane.locked_positive",
+      "UV.SectorPlane.locked_resolution"
+    ],
+    "scope": "Resolving a Hilbert basis gives the matrix coefficients of the channel map times its adjoint. The diagonal is the squared norm of the adjoint image. The isometry condition gives an orthogonal projector."
+  },
+  "384": {
+    "status": "verified",
+    "lean": [
+      "UV.SectorPlane.Plane.Conserves.row",
+      "UV.SectorPlane.Plane.physical_optical_fibre",
+      "UV.SectorPlane.Plane.Conserves.bounded"
+    ],
+    "scope": "Conservation and isometry give the forward optical equality and the factor-two norm bound almost everywhere for each fixed incoming vector."
+  },
+  "385": {
+    "status": "verified",
+    "lean": [
+      "UV.SectorPlane.Plane.coupling_convolution",
+      "UV.SectorPlane.Plane.perturbative_optical",
+      "UV.SectorPlane.interference_resolution"
+    ],
+    "scope": "At the prescribed multidegree, the resolved interference includes the real part of the conjugate product for every ordered pair in the finite antidiagonal under the packet conservation and isometry hypotheses."
+  },
+  "502": {
+    "status": "verified",
+    "lean": [
+      "UV.OpticalMoment.Model.Shifting.uniform"
+    ],
+    "scope": "The shifting angular graph has an integrable endpoint form with a nonnegative bound independent of both endpoints. Its absolute integral is bounded by this constant times their norms."
+  },
+  "503": {
+    "status": "verified",
+    "lean": [
+      "UV.OpticalMoment.StateTrace.sub_nuclear_expansion",
+      "UV.OpticalMoment.StateTrace.difference_costs",
+      "UV.OpticalMoment.StateTrace.Ends.trace_norm_stability",
+      "UV.OpticalMoment.StateTrace.graph_stability"
+    ],
+    "scope": "The L¹ difference is bounded by the graph constant times the trace norm in the nuclear decomposition convention. Lean constructs an expansion of the signed difference, bounds the costs below and takes their infimum. The inequality needs no minimizing basis or singular value decomposition."
+  },
+  "565": {
+    "previous": 527,
+    "scope": "The two independent Dirac bands have signs λ and λ′. Square the signed difference of shell roots before subtracting spatial momentum squared."
+  },
+  "584": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalNormal.Spectrum.mass_shell",
+      "UV.LocalNormal.Spectrum.point_pair",
+      "UV.LocalNormal.Spectrum.Process.finite_law",
+      "UV.LocalNormal.Spectrum.common_process"
+    ],
+    "scope": "For a real smooth compact packet and positive mass the Fourier shell integral equals the heat covariance. With unit variance a common Gaussian field has this finite-dimensional covariance, including repeated readings."
+  },
+  "585": {
+    "status": "verified",
+    "lean": [
+      "UV.LocalNormal.Spectrum.Wave.exact_moment",
+      "UV.LocalNormal.Spectrum.Wave.log_moment"
+    ],
+    "scope": "At fixed time the log of the exponential moment of the integrated squared field equals the convergent eigenvalue sum and is at most twice ε times the volume, assuming unit variance, ε ≥ 0 and the stated spectral ceiling."
+  },
+  "613": {
+    "previous": 573,
+    "scope": "κ_p is the positive decay rate in the normal displacement, including the winding length."
+  },
+  "633": {
+    "previous": 593,
+    "scope": "κ_p is the positive square root for the normal kernel. Preserve the orientation of the sign term."
+  },
+  "634": {
+    "previous": 594,
+    "scope": "Use the decay rate κ at the shifted argument in the long-increment bound."
+  },
+  "638": {
+    "previous": 598,
+    "scope": "Insert the positive root directly into the denominator of the profile bound."
+  },
+  "655": {
+    "status": "verified",
+    "lean": [
+      "UV.PairPlane.Diagonal.Screen.tetrad_orthogonal",
+      "UV.PairPlane.Diagonal.Screen.axis",
+      "UV.PairPlane.Diagonal.Screen.leg_at",
+      "UV.PairPlane.Diagonal.Screen.Axes.resolve",
+      "UV.PairPlane.Diagonal.Screen.projector_ray"
+    ],
+    "scope": "The three transverse coordinates of the orthonormal four-frame resolve the ambient pairing minus the longitudinal product. The moving Euclidean direction remains separate from the fixed pole unit."
+  },
+  "656": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "Definition of the coefficient at degree m of the formal inverse transverse response, implemented by the residue of the series with identity constant term."
+  },
+  "706": {
+    "previous": 664,
+    "scope": "The trace measure uses the positive mass-shell root ω_s(k)."
+  },
+  "708": {
+    "previous": 666,
+    "scope": "The spherical derivative uses the same ω_s in the sine factor, with a separate spatial cosine."
+  },
+  "709": {
+    "previous": 667,
+    "scope": "For a finite measure with no zero spatial mode almost everywhere, the sine sum follows from the weak radial equation on the open exterior. Deriving that equation from spacelike commutativity and the Maxwell curls remains open.",
+    "additional": [
+      "UV.PortLightFront.ExteriorWeak.constant",
+      "UV.PortLightFront.spherical_decay",
+      "UV.PortLightFront.exterior_front"
+    ]
+  },
+  "1067": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "Definitions of the interval ratio and the lower mass constant in the Maxwell comparison range."
+  },
+  "1068": {
+    "status": "verified",
+    "lean": [
+      "UV.PhotonBand.Window.point"
+    ],
+    "scope": "For positive squared momentum and positive interval ratio the resolvent kernel obeys the open-window indicator bound at every nonnegative spectral value, including both endpoints."
+  },
+  "1069": {
+    "status": "verified",
+    "lean": [
+      "UV.PhotonBand.Window.central",
+      "UV.PhotonBand.Window.original_mass"
+    ],
+    "scope": "The two Maxwell comparisons imply the stated mass floor on the squared-frequency window. Pulling the weighted pushforward back to the original finite positive Laplace measure gives the second bound."
+  },
+  "1070": {
+    "status": "verified",
+    "lean": [
+      "UV.PhotonBand.Window.scaled",
+      "UV.PhotonLimit.Cell.Family.Average.uniform_directions"
+    ],
+    "scope": "Retaining the window in the Laplace integral and using the equal-time upper comparison bounds the rescaled covariance for all nonnegative times, simultaneously for transverse unit polarizations off one null set."
+  },
+  "1134": {
+    "status": "definition_or_hypothesis",
+    "lean": [],
+    "scope": "Defines the absolute central residual and additive deterministic error budget for each prediction at the same transfer."
+  },
+  "1135": {
+    "status": "verified",
+    "lean": [
+      "UV.Edition.residual_interval",
+      "UV.Edition.matched_residual"
+    ],
+    "scope": "The strict separation of the two deterministic intervals is sufficient for a smaller residual at every allowed prediction and common observation in this comparison. This gives no empirical ranking without the inputs."
+  }
+}

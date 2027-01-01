@@ -1,7 +1,7 @@
 import UV.RevisionSpectrumRigidity
 import Mathlib.MeasureTheory.Measure.Real
 
-/-! Squared-energy weight of a unit transverse mode. All resolvent
+/-! Squared-frequency weight of a unit transverse mode. All resolvent
 hypotheses are imposed only at the nonzero Matsubara frequencies. -/
 
 noncomputable section
@@ -25,8 +25,8 @@ theorem sampled_dyson_strict {x k c G χ : ℝ} (hx : 0 < x) (hc : c ≠ 0) (hχ
   have hpos := add_pos_of_pos_of_nonneg hx (sq_nonneg k)
   exact lt_add_of_pos_right _ (mul_pos (mul_pos (sq_pos_of_ne_zero hc) (sq_pos_of_pos (inv_pos.mpr hpos))) hχ)
 
-/-- Markov’s inequality for the soft photon energy window. Strictly positive
-squared energy excludes the static sector. -/
+/-- Markov’s inequality for the soft photon frequency window. Strictly positive
+squared frequency excludes the static sector. -/
 theorem low_energy_fraction (ρ : Measure ℝ) {k : ℝ} (hk : k ≠ 0)
     (hm : ρ univ = 1) (hs : ∀ᵐ s ∂ρ, 0 < s) (hI : Integrable (fun s : ℝ => s) ρ)
     (hE : ∫ s, s ∂ρ = k^2) :

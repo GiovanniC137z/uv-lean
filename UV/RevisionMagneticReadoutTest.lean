@@ -48,7 +48,7 @@ theorem weak_charge_inverse {a c : ℝ} (ha : a≠0) (F : ℝ→ℝ)
 
 /-- If unit-normalized transverse data recover the free ultraviolet tail
 through little-o(x⁻³), a change in just one nonzero Matsubara sample
-excludes *any* positive squared-energy measure for the unnormalized
+excludes *any* positive squared-frequency measure for the unnormalized
 magnetic readout. No probability or moment assumption is made on it. -/
 theorem scaled_magnetic_obstruction {β k : ℝ} (hβ : 0<β) (hk : k≠0) (G : ℕ→ℝ) :
     let x := fun n : ℕ => (2*π/β*((n:ℝ)+1))^2

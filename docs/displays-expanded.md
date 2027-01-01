@@ -1,4 +1,4 @@
-# Unnumbered displays in the current upload
+# Historical display comparison · [December 30 edition](edition-displays.md)
 
 The 1117 entries count display occurrences, including notation and steps in proofs. Some also occur inside a named statement. Do not add these counts to the theorem totals.
 

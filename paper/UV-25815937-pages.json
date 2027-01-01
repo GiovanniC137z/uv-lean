@@ -1,0 +1,3846 @@
+{
+  "eq:uvpeA-curvature": [
+    "1.1",
+    2
+  ],
+  "eq:uvfinal-normal-delta": [
+    "1.2",
+    2
+  ],
+  "eq:bernstein": [
+    "1.3",
+    2
+  ],
+  "eq:covariance-intro": [
+    "1.4",
+    4
+  ],
+  "ass:uvpe-source": [
+    "2.1",
+    6
+  ],
+  "eq:uvpeP-groupoid": [
+    "2.1",
+    8
+  ],
+  "eq:uvpeP-word": [
+    "2.2",
+    8
+  ],
+  "eq:uvpeA-raw": [
+    "3.1",
+    8
+  ],
+  "eq:uvpeP-raw-euclidean": [
+    "3.2",
+    8
+  ],
+  "eq:uvpeA-test": [
+    "3.3",
+    9
+  ],
+  "eq:uvpeA-dirac-heat": [
+    "3.4",
+    9
+  ],
+  "eq:uvpeA-raw-log": [
+    "3.5",
+    9
+  ],
+  "eq:uvpeA-probe": [
+    "3.6",
+    9
+  ],
+  "eq:uvpeA-relative": [
+    "3.7",
+    9
+  ],
+  "eq:physical-scalar-bernstein-uv": [
+    "3.8",
+    9
+  ],
+  "eq:physical-scalar-magnetic-uv": [
+    "3.9",
+    9
+  ],
+  "eq:physical-spinor-magnetic-uv": [
+    "3.10",
+    10
+  ],
+  "eq:uvpeA-induced": [
+    "3.11",
+    11
+  ],
+  "eq:uvpeA-schur": [
+    "3.12",
+    11
+  ],
+  "eq:uvpeA-hessian": [
+    "3.13",
+    11
+  ],
+  "eq:uvpeA-fermionic-schur": [
+    "3.14",
+    12
+  ],
+  "prop:visit-cycle-uv": [
+    "3.1",
+    13
+  ],
+  "eq:uvpeP-Dirac-mark": [
+    "3.15",
+    15
+  ],
+  "prop:uvpeP-Dirac-Hardy": [
+    "3.2",
+    15
+  ],
+  "eq:g5I-cost": [
+    "3.16",
+    16
+  ],
+  "prop:g5I-mixed": [
+    "3.3",
+    16
+  ],
+  "prop:g5I-isospectral": [
+    "3.4",
+    16
+  ],
+  "eq:g5I-rate": [
+    "3.17",
+    16
+  ],
+  "prop:phys-uv-boundary-overlap": [
+    "3.5",
+    17
+  ],
+  "eq:phys-uv-coherent-visit": [
+    "3.18",
+    18
+  ],
+  "eq:phys-uv-angular-selection": [
+    "3.19",
+    19
+  ],
+  "prop:final-collar-uv": [
+    "3.6",
+    19
+  ],
+  "cor:final-collar-joint-uv": [
+    "3.7",
+    20
+  ],
+  "prop:normal-spin-gap-uv": [
+    "3.8",
+    21
+  ],
+  "prop:normal-spin-average-uv": [
+    "3.9",
+    22
+  ],
+  "eq:physical-seam-uv": [
+    "3.20",
+    22
+  ],
+  "eq:g5I-codim": [
+    "3.21",
+    22
+  ],
+  "eq:g5I-cyclic-mark": [
+    "3.22",
+    23
+  ],
+  "eq:g5I-two-loop": [
+    "3.23",
+    23
+  ],
+  "eq:uvpeN-seam": [
+    "4.1",
+    25
+  ],
+  "eq:uvpeN-full-Gaussian": [
+    "4.2",
+    25
+  ],
+  "eq:uvpeN-signed": [
+    "4.3",
+    25
+  ],
+  "eq:uvpeN-absolute-model": [
+    "4.4",
+    25
+  ],
+  "thm:uvpeN-directional-power": [
+    "4.1",
+    25
+  ],
+  "eq:uvpeN-directional-count": [
+    "4.5",
+    25
+  ],
+  "eq:uvpeN-mark-cost": [
+    "4.6",
+    26
+  ],
+  "eq:uvpeN-mark-threshold": [
+    "4.7",
+    26
+  ],
+  "eq:uv-joint-bridge-bubble": [
+    "4.8",
+    27
+  ],
+  "prop:physical-uv-retained-minors": [
+    "4.2",
+    27
+  ],
+  "eq:physical-uv-retained-delta": [
+    "4.9",
+    27
+  ],
+  "eq:physical-uv-retained-faces": [
+    "4.10",
+    27
+  ],
+  "eq:physical-uv-moving-seam": [
+    "4.11",
+    28
+  ],
+  "prop:uv-network-phase": [
+    "4.3",
+    28
+  ],
+  "eq:uvpeN-many-mark-budget": [
+    "4.12",
+    29
+  ],
+  "eq:uvpeC-phase": [
+    "5.1",
+    30
+  ],
+  "eq:uvpeC-sector-action": [
+    "5.2",
+    30
+  ],
+  "thm:uvpeC-curvature": [
+    "5.1",
+    30
+  ],
+  "eq:uvpeC-determinant": [
+    "5.3",
+    30
+  ],
+  "eq:uvpeC-line-estimate": [
+    "5.4",
+    30
+  ],
+  "eq:uvpeC-small-depth": [
+    "5.5",
+    31
+  ],
+  "eq:uvpeC-tadpole": [
+    "5.6",
+    31
+  ],
+  "eq:uvpeC-vacuum": [
+    "5.7",
+    31
+  ],
+  "cor:uvpeC-coupling": [
+    "5.2",
+    31
+  ],
+  "prop:uvpeC-root": [
+    "5.3",
+    32
+  ],
+  "eq:uvpeC-root-response": [
+    "5.8",
+    32
+  ],
+  "eq:uvpeC-gauge-heat": [
+    "5.9",
+    32
+  ],
+  "eq:uvpeC-mixed-heat": [
+    "5.10",
+    32
+  ],
+  "eq:uvpeC-offdiagonal": [
+    "5.11",
+    32
+  ],
+  "eq:uvpeC-displacement-cost": [
+    "5.12",
+    32
+  ],
+  "eq:uvpeC-word-cost": [
+    "5.13",
+    33
+  ],
+  "prop:geometry-marked-root-sewing": [
+    "5.4",
+    33
+  ],
+  "eq:uvpeW-hops": [
+    "6.1",
+    34
+  ],
+  "thm:uvpeW-sewing": [
+    "6.1",
+    35
+  ],
+  "eq:uvpeW-budget": [
+    "6.2",
+    35
+  ],
+  "eq:uvpeW-depth": [
+    "6.3",
+    35
+  ],
+  "cor:uvpeW-sharp-depth": [
+    "6.2",
+    36
+  ],
+  "eq:uvpeW-return": [
+    "6.4",
+    36
+  ],
+  "eq:polish3-wilson-first": [
+    "6.5",
+    37
+  ],
+  "eq:finaluv-wilson-HS": [
+    "6.6",
+    37
+  ],
+  "prop:uvpeW-finite-coupling": [
+    "6.3",
+    37
+  ],
+  "eq:uvpeW-relative-det": [
+    "6.7",
+    37
+  ],
+  "eq:g5W-exact-free": [
+    "6.8",
+    37
+  ],
+  "thm:g5W-electromagnetic-orders": [
+    "6.4",
+    37
+  ],
+  "eq:polish3-wilson-factor": [
+    "6.9",
+    37
+  ],
+  "eq:g5W-Wiener": [
+    "6.10",
+    38
+  ],
+  "cor:g5W-smooth": [
+    "6.5",
+    39
+  ],
+  "prop:s6Wilson-soft": [
+    "6.6",
+    39
+  ],
+  "eq:s6Wilson-soft": [
+    "6.11",
+    39
+  ],
+  "eq:g5-arrow-product": [
+    "7.1",
+    40
+  ],
+  "thm:g5-curv-induced": [
+    "7.1",
+    41
+  ],
+  "eq:g5M-parent": [
+    "7.2",
+    41
+  ],
+  "eq:g5M-induced": [
+    "7.3",
+    42
+  ],
+  "thm:g5M-Dirac": [
+    "7.2",
+    42
+  ],
+  "eq:g5M-HSmarks": [
+    "7.4",
+    43
+  ],
+  "eq:g5M-sewing": [
+    "7.5",
+    43
+  ],
+  "eq:s6A-photon-ring": [
+    "7.6",
+    43
+  ],
+  "cor:g5R-induced-Dirac": [
+    "7.3",
+    44
+  ],
+  "eq:g5R-Ward-vertex": [
+    "7.7",
+    44
+  ],
+  "eq:g5M-soft-mass": [
+    "7.8",
+    45
+  ],
+  "eq:g5N-bridge": [
+    "7.9",
+    46
+  ],
+  "eq:g5N-moment": [
+    "7.10",
+    46
+  ],
+  "eq:g5N-normal-geometry": [
+    "7.11",
+    46
+  ],
+  "prop:g5N-fibre": [
+    "7.4",
+    47
+  ],
+  "eq:g5N-rate": [
+    "7.12",
+    47
+  ],
+  "thm:uv-normal-word": [
+    "7.5",
+    51
+  ],
+  "cor:rough-curvature-uv": [
+    "7.6",
+    52
+  ],
+  "prop:quartic-holonomy-uv": [
+    "7.7",
+    54
+  ],
+  "prop:horizontal-magnetic-word-uv": [
+    "7.8",
+    55
+  ],
+  "eq:g5N-boost": [
+    "7.13",
+    56
+  ],
+  "cor:g5R-fluctuating-induced": [
+    "7.9",
+    57
+  ],
+  "eq:geom-new-conformal-uv": [
+    "7.14",
+    57
+  ],
+  "eq:g5F-budget": [
+    "7.15",
+    59
+  ],
+  "prop:g5F-contacts": [
+    "7.10",
+    59
+  ],
+  "eq:g5F-normal-action": [
+    "7.16",
+    60
+  ],
+  "eq:s6-heatK": [
+    "7.17",
+    61
+  ],
+  "eq:s6-D": [
+    "7.18",
+    61
+  ],
+  "eq:s6-d": [
+    "7.19",
+    61
+  ],
+  "eq:s6-heatlink-source": [
+    "7.20",
+    61
+  ],
+  "thm:s6-heatlink-uv": [
+    "7.11",
+    61
+  ],
+  "eq:s6-ordinary-paired-det": [
+    "7.21",
+    61
+  ],
+  "eq:s6-zero": [
+    "7.22",
+    62
+  ],
+  "prop:s6-heatlink-soft": [
+    "7.12",
+    62
+  ],
+  "eq:s6-eachleg": [
+    "7.23",
+    62
+  ],
+  "eq:s6-massres": [
+    "7.24",
+    62
+  ],
+  "cor:geom-uv-commonsink": [
+    "7.13",
+    63
+  ],
+  "prop:softward-torus-uv": [
+    "7.14",
+    64
+  ],
+  "eq:softward-torus-uv": [
+    "7.25",
+    64
+  ],
+  "thm:softward-real-charge-uv": [
+    "7.15",
+    64
+  ],
+  "eq:softward-real-charge-uv": [
+    "7.26",
+    64
+  ],
+  "thm:softward-allmass-uv": [
+    "7.16",
+    65
+  ],
+  "eq:softward-magnetic-resolvent-uv": [
+    "7.27",
+    65
+  ],
+  "eq:softward-anisotropic-uv": [
+    "7.28",
+    66
+  ],
+  "eq:s6-square-response": [
+    "7.29",
+    66
+  ],
+  "prop:closure-heat-maxwell-sign-uv": [
+    "7.17",
+    67
+  ],
+  "eq:closure-heat-maxwell-sign-uv": [
+    "7.30",
+    67
+  ],
+  "eq:s6-freepole": [
+    "7.31",
+    67
+  ],
+  "cor:geo-free-slope-uv": [
+    "7.18",
+    68
+  ],
+  "cor:s6-depth": [
+    "7.19",
+    69
+  ],
+  "eq:s6-tilted-depth-law": [
+    "7.32",
+    69
+  ],
+  "prop:dualrev-uvheat-depth": [
+    "7.20",
+    70
+  ],
+  "eq:dualrev-uvheat-tail": [
+    "7.33",
+    70
+  ],
+  "eq:dualrev-uvheat-ground": [
+    "7.34",
+    70
+  ],
+  "thm:dualrev-uvheat-real": [
+    "7.21",
+    71
+  ],
+  "eq:dualrev-uvheat-real-cond": [
+    "7.35",
+    71
+  ],
+  "prop:uvheat-critical-charge": [
+    "7.22",
+    71
+  ],
+  "cor:uv-geom-charge-origin": [
+    "7.23",
+    73
+  ],
+  "eq:geom-uv-paired-schur": [
+    "7.36",
+    74
+  ],
+  "eq:phys-uv-relative-chord": [
+    "7.37",
+    75
+  ],
+  "prop:phys-uv-relative-chord": [
+    "7.24",
+    75
+  ],
+  "eq:phys-uv-relative-chord-bound": [
+    "7.38",
+    75
+  ],
+  "eq:spec-uv-four-chord": [
+    "7.39",
+    77
+  ],
+  "eq:spec-uv-four-photon": [
+    "7.40",
+    77
+  ],
+  "prop:spec-uv-soft-variance": [
+    "7.25",
+    78
+  ],
+  "eq:spec-uv-soft-variance": [
+    "7.41",
+    78
+  ],
+  "eq:closure-uv-depth-spectrum": [
+    "7.42",
+    78
+  ],
+  "prop:uv-relative-spectrum": [
+    "7.26",
+    79
+  ],
+  "eq:uv-relative-spectral-law": [
+    "7.43",
+    79
+  ],
+  "prop:closing-uv-positive-boundary": [
+    "7.27",
+    80
+  ],
+  "eq:closing-uv-temporal-mark": [
+    "7.44",
+    80
+  ],
+  "eq:closing-uv-optical-ward": [
+    "7.45",
+    81
+  ],
+  "eq:closing-uv-density-hard": [
+    "7.46",
+    81
+  ],
+  "prop:final-uv-charge-rigidity": [
+    "7.28",
+    82
+  ],
+  "prop:final-uv-gauss-frequency": [
+    "7.29",
+    82
+  ],
+  "eq:final-uv-gauss-window": [
+    "7.47",
+    83
+  ],
+  "eq:ct-uv-complete-density": [
+    "7.48",
+    83
+  ],
+  "prop:ct-uv-temporal-residue": [
+    "7.30",
+    83
+  ],
+  "eq:ct-uv-simple-residues": [
+    "7.49",
+    84
+  ],
+  "prop:final-uv-frequency-trees": [
+    "7.31",
+    84
+  ],
+  "eq:geom-uv-open-vector": [
+    "7.50",
+    85
+  ],
+  "eq:geom-uv-open-vector-rate": [
+    "7.51",
+    85
+  ],
+  "prop:phys-uv-pole-pencil": [
+    "7.32",
+    86
+  ],
+  "eq:uvfinal-offset-labels": [
+    "8.1",
+    87
+  ],
+  "eq:locking": [
+    "8.2",
+    87
+  ],
+  "eq:pullback-metric": [
+    "8.3",
+    87
+  ],
+  "eq:polish-representation-map": [
+    "8.4",
+    87
+  ],
+  "eq:polish-geomomentum-generator": [
+    "8.5",
+    87
+  ],
+  "eq:intrinsic-momentum": [
+    "8.6",
+    87
+  ],
+  "eq:fw-physical-endpoints": [
+    "8.7",
+    87
+  ],
+  "eq:fw-signed-orderers": [
+    "8.8",
+    88
+  ],
+  "eq:fw-dyson-direction": [
+    "8.9",
+    88
+  ],
+  "eq:fw-antiverse-adjoint": [
+    "8.10",
+    88
+  ],
+  "eq:fw-mixed-boundary-amplitudes": [
+    "8.11",
+    88
+  ],
+  "eq:fw-creation-slots": [
+    "8.12",
+    88
+  ],
+  "eq:fw-creation-balance": [
+    "8.13",
+    88
+  ],
+  "eq:fw-positive-state-measure": [
+    "8.14",
+    88
+  ],
+  "eq:fw-cut-routing": [
+    "8.15",
+    88
+  ],
+  "eq:fourier-locking": [
+    "8.16",
+    89
+  ],
+  "eq:independent-momentum-binder": [
+    "8.17",
+    89
+  ],
+  "eq:plane-projector": [
+    "8.18",
+    89
+  ],
+  "eq:action-branch-unit": [
+    "8.19",
+    89
+  ],
+  "eq:directed-action": [
+    "8.20",
+    89
+  ],
+  "eq:ccr": [
+    "8.21",
+    89
+  ],
+  "eq:vector-ccr": [
+    "8.22",
+    89
+  ],
+  "eq:source-identity": [
+    "8.23",
+    89
+  ],
+  "eq:update-labelled-coarea": [
+    "8.24",
+    90
+  ],
+  "eq:fw-ambient-directed-action": [
+    "8.25",
+    90
+  ],
+  "eq:update-measure-delta": [
+    "8.26",
+    90
+  ],
+  "eq:final-integration-ledger": [
+    "8.27",
+    90
+  ],
+  "eq:update-measure-response": [
+    "8.28",
+    91
+  ],
+  "eq:physical-source-carrier": [
+    "8.29",
+    91
+  ],
+  "eq:external-binder": [
+    "8.30",
+    91
+  ],
+  "eq:virtual-edge-depths": [
+    "8.31",
+    91
+  ],
+  "eq:depth-isomorphism-covariance": [
+    "8.32",
+    91
+  ],
+  "eq:depth-pairing-covariance": [
+    "8.33",
+    91
+  ],
+  "eq:positive-operator": [
+    "8.34",
+    91
+  ],
+  "prop:free-source-normalization": [
+    "8.1",
+    92
+  ],
+  "eq:undressed-source-covariance": [
+    "8.35",
+    92
+  ],
+  "eq:mixed-source-half-factor": [
+    "8.36",
+    92
+  ],
+  "prop:pure-redefinition-cancellation": [
+    "8.2",
+    92
+  ],
+  "eq:internal-damping-cancellation": [
+    "8.37",
+    92
+  ],
+  "eq:uvpeB-covariant-lift": [
+    "8.38",
+    92
+  ],
+  "eq:update-forward-transfer": [
+    "8.39",
+    93
+  ],
+  "eq:update-normal-equation": [
+    "8.40",
+    93
+  ],
+  "eq:update-normal-constraint": [
+    "8.41",
+    93
+  ],
+  "eq:update-mixed-functional": [
+    "8.42",
+    93
+  ],
+  "eq:update-three-source-blocks": [
+    "8.43",
+    94
+  ],
+  "prop:update-commuting-transfer": [
+    "8.3",
+    94
+  ],
+  "eq:update-commuting-transfer": [
+    "8.44",
+    94
+  ],
+  "eq:update-flat-geometric-covariance": [
+    "8.45",
+    94
+  ],
+  "prop:update-depth-source-law": [
+    "8.4",
+    94
+  ],
+  "eq:update-depth-fourth-cumulant": [
+    "8.46",
+    94
+  ],
+  "eq:update-depth-cluster": [
+    "8.47",
+    94
+  ],
+  "eq:carrier-algebra": [
+    "8.48",
+    94
+  ],
+  "eq:directed-embedding": [
+    "8.49",
+    94
+  ],
+  "eq:carrier-characters": [
+    "8.50",
+    94
+  ],
+  "eq:graded-carrier-source-algebra": [
+    "8.51",
+    95
+  ],
+  "prop:carrier-reality-adjoint": [
+    "8.5",
+    95
+  ],
+  "eq:reality-character-interchange": [
+    "8.52",
+    95
+  ],
+  "eq:coefficient-positive-involution": [
+    "8.53",
+    95
+  ],
+  "eq:carrier-functional-calculus": [
+    "8.54",
+    95
+  ],
+  "eq:signs": [
+    "8.55",
+    95
+  ],
+  "eq:directed-inverse": [
+    "8.56",
+    95
+  ],
+  "eq:running-carrier": [
+    "8.57",
+    95
+  ],
+  "eq:directed-propagator": [
+    "8.58",
+    96
+  ],
+  "eq:scalar-line-coefficient": [
+    "8.59",
+    96
+  ],
+  "eq:fixed-carrier-line": [
+    "8.60",
+    96
+  ],
+  "eq:carrier-pv-delta": [
+    "8.61",
+    96
+  ],
+  "eq:line-character-values": [
+    "8.62",
+    96
+  ],
+  "prop:source-exchange": [
+    "8.6",
+    96
+  ],
+  "eq:source-covariance-reciprocity": [
+    "8.63",
+    96
+  ],
+  "eq:running-line-reversal": [
+    "8.64",
+    96
+  ],
+  "eq:common-character-product": [
+    "8.65",
+    97
+  ],
+  "eq:complete-graph-character-reconstruction": [
+    "8.66",
+    97
+  ],
+  "eq:complete-graph-parity": [
+    "8.67",
+    97
+  ],
+  "prop:character-majorants": [
+    "8.7",
+    97
+  ],
+  "eq:character-norm": [
+    "8.68",
+    97
+  ],
+  "eq:character-integral-majorant": [
+    "8.69",
+    97
+  ],
+  "eq:routing": [
+    "9.1",
+    98
+  ],
+  "eq:numerator-bound": [
+    "9.2",
+    98
+  ],
+  "eq:IR-envelope": [
+    "9.3",
+    98
+  ],
+  "eq:IR-conditions": [
+    "9.4",
+    98
+  ],
+  "eq:graph-majorant": [
+    "9.5",
+    98
+  ],
+  "eq:inverse-moment": [
+    "9.6",
+    98
+  ],
+  "eq:extended-inverse-moment": [
+    "9.7",
+    98
+  ],
+  "thm:global-uv": [
+    "9.1",
+    98
+  ],
+  "eq:conservative-moment": [
+    "9.8",
+    98
+  ],
+  "eq:width-matrix": [
+    "9.9",
+    98
+  ],
+  "eq:complete-square": [
+    "9.10",
+    99
+  ],
+  "eq:shift-mixture": [
+    "9.11",
+    99
+  ],
+  "eq:gaussian-bound": [
+    "9.12",
+    99
+  ],
+  "eq:chord-bounds": [
+    "9.13",
+    99
+  ],
+  "eq:parameter-majorant": [
+    "9.14",
+    99
+  ],
+  "eq:alpha-envelope-bound": [
+    "9.15",
+    99
+  ],
+  "eq:final-tau-majorant": [
+    "9.16",
+    99
+  ],
+  "eq:endpoint-measure-example": [
+    "9.17",
+    99
+  ],
+  "eq:endpoint-measure-moments": [
+    "9.18",
+    99
+  ],
+  "cor:damped-basis": [
+    "9.4",
+    100
+  ],
+  "eq:real-parameter-majorant": [
+    "9.19",
+    100
+  ],
+  "thm:optimized-selected-lines": [
+    "9.5",
+    100
+  ],
+  "eq:optimized-selected-factor": [
+    "9.20",
+    100
+  ],
+  "eq:anisotropic-complete-envelope": [
+    "9.21",
+    100
+  ],
+  "eq:optimized-moment-budget": [
+    "9.22",
+    100
+  ],
+  "eq:optimized-one-line-moment": [
+    "9.23",
+    100
+  ],
+  "eq:anisotropic-integrated-bound": [
+    "9.24",
+    101
+  ],
+  "cor:optimized-selected-tail": [
+    "9.6",
+    101
+  ],
+  "eq:optimized-tail-bound": [
+    "9.25",
+    101
+  ],
+  "eq:two-loop-selected-example": [
+    "9.26",
+    101
+  ],
+  "eq:two-loop-selected-certificate": [
+    "9.27",
+    101
+  ],
+  "prop:two-loop-complex-certificate": [
+    "9.7",
+    101
+  ],
+  "eq:two-loop-complex-bound": [
+    "9.28",
+    101
+  ],
+  "eq:two-loop-complex-derivative": [
+    "9.29",
+    101
+  ],
+  "eq:two-loop-real-Lipschitz": [
+    "9.30",
+    101
+  ],
+  "eq:two-loop-real-second-order": [
+    "9.31",
+    102
+  ],
+  "thm:update-joint-heat": [
+    "9.8",
+    102
+  ],
+  "eq:update-joint-graph-integral": [
+    "9.32",
+    102
+  ],
+  "eq:update-joint-moment-budget": [
+    "9.33",
+    102
+  ],
+  "eq:update-joint-graph-bound": [
+    "9.34",
+    102
+  ],
+  "eq:uvpeB-joint-holder": [
+    "9.35",
+    102
+  ],
+  "eq:update-shared-half-law": [
+    "9.36",
+    103
+  ],
+  "eq:update-joint-lapse-law": [
+    "9.37",
+    103
+  ],
+  "prop:update-joint-inverse-lapse": [
+    "9.9",
+    103
+  ],
+  "eq:update-joint-inverse-lapse": [
+    "9.38",
+    103
+  ],
+  "eq:update-depth-budget": [
+    "9.39",
+    103
+  ],
+  "eq:update-shifted-conditional-law": [
+    "9.40",
+    103
+  ],
+  "eq:update-shifted-conditional-moment": [
+    "9.41",
+    103
+  ],
+  "eq:update-shifted-moment-bound": [
+    "9.42",
+    103
+  ],
+  "eq:update-selector-law": [
+    "9.43",
+    103
+  ],
+  "prop:update-selector-moments": [
+    "9.10",
+    103
+  ],
+  "eq:update-selector-transform": [
+    "9.44",
+    103
+  ],
+  "prop:update-selector-tail": [
+    "9.11",
+    104
+  ],
+  "eq:update-depth-transform-tail": [
+    "9.45",
+    104
+  ],
+  "eq:update-selector-uv-tail": [
+    "9.46",
+    104
+  ],
+  "eq:update-joint-line-transform": [
+    "9.47",
+    104
+  ],
+  "prop:residual-coercivity": [
+    "9.12",
+    104
+  ],
+  "eq:vertex-quadratic-budget": [
+    "9.48",
+    104
+  ],
+  "eq:residual-Gram-matrix": [
+    "9.49",
+    104
+  ],
+  "eq:signed-linear-coercivity": [
+    "9.50",
+    104
+  ],
+  "eq:residual-coercive-bound": [
+    "9.51",
+    104
+  ],
+  "eq:signed-linear-affine-bound": [
+    "9.52",
+    105
+  ],
+  "eq:signed-linear-basis-certificate": [
+    "9.53",
+    105
+  ],
+  "def:sector-envelope": [
+    "9.13",
+    105
+  ],
+  "eq:sector-envelope": [
+    "9.54",
+    105
+  ],
+  "eq:moment-power-bound": [
+    "9.55",
+    105
+  ],
+  "eq:simultaneous-routing": [
+    "9.56",
+    105
+  ],
+  "eq:forest-degree": [
+    "9.57",
+    105
+  ],
+  "eq:gap-coercivity": [
+    "9.58",
+    106
+  ],
+  "thm:forest": [
+    "9.14",
+    106
+  ],
+  "cor:all-orders": [
+    "9.15",
+    106
+  ],
+  "eq:brst-gauge": [
+    "10.1",
+    107
+  ],
+  "eq:brst-doublet": [
+    "10.2",
+    107
+  ],
+  "eq:nilpotence": [
+    "10.3",
+    107
+  ],
+  "eq:kernel-inert": [
+    "10.4",
+    107
+  ],
+  "eq:background-transform": [
+    "10.5",
+    107
+  ],
+  "eq:dressed-WTI": [
+    "10.6",
+    107
+  ],
+  "eq:completed-action": [
+    "10.7",
+    107
+  ],
+  "eq:quadratic-vertex-hierarchy": [
+    "10.8",
+    107
+  ],
+  "eq:covariant-H-action": [
+    "10.9",
+    107
+  ],
+  "eq:hyper-gauge-fermion": [
+    "10.10",
+    107
+  ],
+  "eq:hyper-gauge-expansion": [
+    "10.11",
+    107
+  ],
+  "eq:ghost-ordering": [
+    "10.12",
+    108
+  ],
+  "eq:update-transfer-variation": [
+    "10.13",
+    108
+  ],
+  "eq:update-transfer-divided-difference": [
+    "10.14",
+    108
+  ],
+  "eq:update-full-field-brst-transfer": [
+    "10.15",
+    108
+  ],
+  "eq:update-transfer-second-variation": [
+    "10.16",
+    108
+  ],
+  "eq:final-brst-transfer-contact-bound": [
+    "10.17",
+    108
+  ],
+  "eq:update-schur-data": [
+    "10.18",
+    109
+  ],
+  "eq:update-schur-covariances": [
+    "10.19",
+    109
+  ],
+  "eq:antibracket": [
+    "10.20",
+    109
+  ],
+  "eq:bv-action": [
+    "10.21",
+    109
+  ],
+  "eq:final-labelled-source-map": [
+    "10.22",
+    109
+  ],
+  "eq:physical-L-source-functional": [
+    "10.23",
+    110
+  ],
+  "eq:physical-connected-source-rule": [
+    "10.24",
+    110
+  ],
+  "eq:physical-source-derivative-parity": [
+    "10.25",
+    110
+  ],
+  "eq:physical-L-Legendre": [
+    "10.26",
+    110
+  ],
+  "eq:Z-functional": [
+    "10.27",
+    110
+  ],
+  "eq:Legendre": [
+    "10.28",
+    110
+  ],
+  "eq:effective-character-reconstruction": [
+    "10.29",
+    110
+  ],
+  "thm:ST": [
+    "10.1",
+    111
+  ],
+  "eq:ST-master": [
+    "10.30",
+    111
+  ],
+  "eq:Z-W-identity": [
+    "10.31",
+    111
+  ],
+  "eq:regulated-ST-breaking": [
+    "10.32",
+    111
+  ],
+  "eq:carrier-ST": [
+    "10.33",
+    111
+  ],
+  "eq:reduced-ST": [
+    "10.34",
+    111
+  ],
+  "eq:loop-ST": [
+    "10.35",
+    111
+  ],
+  "eq:background-Ward": [
+    "10.36",
+    112
+  ],
+  "eq:Ward-generator": [
+    "10.37",
+    112
+  ],
+  "eq:extended-ST": [
+    "10.38",
+    112
+  ],
+  "eq:Nielsen": [
+    "10.39",
+    112
+  ],
+  "eq:carrier-Nielsen": [
+    "10.40",
+    112
+  ],
+  "eq:final-brst-gauge-expectation": [
+    "10.41",
+    112
+  ],
+  "eq:exponential-moment": [
+    "11.1",
+    112
+  ],
+  "prop:meromorphic-counterexample": [
+    "11.1",
+    112
+  ],
+  "eq:meromorphic-counterexample": [
+    "11.2",
+    112
+  ],
+  "eq:directed-kinetic-invariant": [
+    "11.3",
+    112
+  ],
+  "eq:heat-continuation": [
+    "11.4",
+    113
+  ],
+  "thm:holomorphy": [
+    "11.2",
+    113
+  ],
+  "eq:complex-majorant": [
+    "11.5",
+    113
+  ],
+  "cor:complex-derivative-budget": [
+    "11.3",
+    113
+  ],
+  "eq:complex-Cauchy-budget": [
+    "11.6",
+    113
+  ],
+  "lem:massive-neighbourhood": [
+    "11.4",
+    113
+  ],
+  "eq:analytic-function-directed-interface": [
+    "11.7",
+    113
+  ],
+  "eq:OS": [
+    "11.8",
+    114
+  ],
+  "prop:OS-counterexample": [
+    "11.5",
+    114
+  ],
+  "eq:heat-time-covariance": [
+    "11.9",
+    114
+  ],
+  "eq:OS-negative-determinant": [
+    "11.10",
+    114
+  ],
+  "eq:physical-spectral": [
+    "11.11",
+    114
+  ],
+  "eq:spectral-obstruction": [
+    "11.12",
+    114
+  ],
+  "ass:OS-completion": [
+    "11.6",
+    115
+  ],
+  "eq:OS-hierarchy-growth": [
+    "11.13",
+    115
+  ],
+  "prop:update-joint-OS": [
+    "11.7",
+    115
+  ],
+  "eq:update-joint-OS-witness": [
+    "11.14",
+    115
+  ],
+  "prop:update-boundary-quartic-OS": [
+    "11.8",
+    115
+  ],
+  "eq:update-bounded-quartic": [
+    "11.15",
+    115
+  ],
+  "eq:update-quartic-OS-slope": [
+    "11.16",
+    115
+  ],
+  "prop:polish-wick-OS": [
+    "11.9",
+    116
+  ],
+  "eq:polish-wick-potential": [
+    "11.17",
+    116
+  ],
+  "eq:polish-wick-measure-bound": [
+    "11.18",
+    116
+  ],
+  "eq:polish-wick-negative-slope": [
+    "11.19",
+    116
+  ],
+  "eq:update-matrix-spectral": [
+    "11.20",
+    116
+  ],
+  "prop:update-spectral-budget": [
+    "11.10",
+    116
+  ],
+  "eq:update-spectral-product-budget": [
+    "11.21",
+    116
+  ],
+  "eq:update-cross-family": [
+    "11.22",
+    117
+  ],
+  "prop:update-cross-classification": [
+    "11.11",
+    117
+  ],
+  "eq:update-cross-measure": [
+    "11.23",
+    117
+  ],
+  "eq:update-cross-cost-tail": [
+    "11.24",
+    117
+  ],
+  "cor:update-completed-bubble": [
+    "11.12",
+    117
+  ],
+  "eq:update-completed-bubble": [
+    "11.25",
+    117
+  ],
+  "eq:update-positive-bulk": [
+    "11.26",
+    117
+  ],
+  "eq:update-positive-bulk-blocks": [
+    "11.27",
+    117
+  ],
+  "prop:update-positive-bulk-spectrum": [
+    "11.13",
+    118
+  ],
+  "eq:update-positive-spectrum-data": [
+    "11.28",
+    118
+  ],
+  "eq:update-positive-spectrum": [
+    "11.29",
+    118
+  ],
+  "eq:update-positive-spectral-orderers": [
+    "11.30",
+    118
+  ],
+  "eq:update-positive-retarded": [
+    "11.31",
+    118
+  ],
+  "eq:update-positive-noise": [
+    "11.32",
+    118
+  ],
+  "eq:fw-lsz-surface": [
+    "11.33",
+    118
+  ],
+  "eq:fw-lsz-limits": [
+    "11.34",
+    118
+  ],
+  "eq:full-pole": [
+    "11.35",
+    119
+  ],
+  "eq:LSZ-explicit-coefficient-extraction": [
+    "11.36",
+    119
+  ],
+  "eq:LSZ-physical-directed-kernel": [
+    "11.37",
+    119
+  ],
+  "eq:LSZ-two-character-reconstruction": [
+    "11.38",
+    119
+  ],
+  "eq:LSZ-character-reflection": [
+    "11.39",
+    119
+  ],
+  "eq:LSZ-general-source-matrix": [
+    "11.40",
+    119
+  ],
+  "eq:local-Laurent-inverse": [
+    "11.41",
+    119
+  ],
+  "eq:Dyson-directed-inverse-function": [
+    "11.42",
+    119
+  ],
+  "eq:tree-versus-loop-inverse": [
+    "11.43",
+    119
+  ],
+  "eq:finite-pole-matching": [
+    "11.44",
+    119
+  ],
+  "eq:general-tree-pole-matching": [
+    "11.45",
+    119
+  ],
+  "prop:positive-residue-matrix": [
+    "11.14",
+    120
+  ],
+  "eq:positive-pole-Gram-matrix": [
+    "11.46",
+    120
+  ],
+  "eq:invertible-residue-normalization": [
+    "11.47",
+    120
+  ],
+  "eq:physical-field-source-duality": [
+    "11.48",
+    120
+  ],
+  "eq:update-GT-contour-identity": [
+    "11.49",
+    120
+  ],
+  "prop:update-GT-ordering-transfer": [
+    "11.15",
+    120
+  ],
+  "eq:update-GT-ordering-correction": [
+    "11.50",
+    121
+  ],
+  "eq:fw-wightman-sheet": [
+    "11.51",
+    121
+  ],
+  "eq:update-vectorial-canonical-split": [
+    "11.52",
+    121
+  ],
+  "eq:update-directed-virtual-orderers": [
+    "11.53",
+    121
+  ],
+  "eq:update-directed-contour-sum": [
+    "11.54",
+    121
+  ],
+  "eq:update-GT-contour-defect": [
+    "11.55",
+    121
+  ],
+  "eq:update-vectorial-inverse-variation": [
+    "11.56",
+    121
+  ],
+  "eq:update-vectorial-boundary-response": [
+    "11.57",
+    121
+  ],
+  "eq:physical-cut-map": [
+    "11.58",
+    122
+  ],
+  "eq:cut-directed-coefficient-extraction": [
+    "11.59",
+    122
+  ],
+  "eq:directed-discontinuity-reconstruction": [
+    "11.60",
+    122
+  ],
+  "eq:numerator-disc": [
+    "11.61",
+    122
+  ],
+  "eq:weighted-pole-disc": [
+    "11.62",
+    122
+  ],
+  "eq:directed-numerator-discontinuity": [
+    "11.63",
+    122
+  ],
+  "eq:stable-full-directed-kernel": [
+    "11.64",
+    122
+  ],
+  "eq:stable-directed-boundary": [
+    "11.65",
+    123
+  ],
+  "eq:stable-disc": [
+    "11.66",
+    123
+  ],
+  "eq:massless-branch": [
+    "11.67",
+    123
+  ],
+  "ass:cut-matching": [
+    "11.16",
+    123
+  ],
+  "eq:physical-unitarity-identity": [
+    "11.68",
+    123
+  ],
+  "eq:optical": [
+    "11.69",
+    123
+  ],
+  "eq:physical-inclusive-pair-uv": [
+    "11.70",
+    124
+  ],
+  "prop:physical-inclusive-opening-uv": [
+    "11.17",
+    124
+  ],
+  "eq:physical-relative-pair-uv": [
+    "11.71",
+    125
+  ],
+  "eq:physical-relative-pair-density-uv": [
+    "11.72",
+    125
+  ],
+  "prop:closure-native-uv": [
+    "11.18",
+    126
+  ],
+  "eq:closure-native-flux-uv": [
+    "11.73",
+    126
+  ],
+  "prop:closure-native-perimeter-uv": [
+    "11.19",
+    127
+  ],
+  "prop:spex-photon-uv": [
+    "11.20",
+    128
+  ],
+  "cor:spex-magnetic-uv": [
+    "11.21",
+    128
+  ],
+  "thm:bulk-magnetic-uv": [
+    "11.22",
+    129
+  ],
+  "eq:bulk-uniform-four-uv": [
+    "11.74",
+    130
+  ],
+  "prop:spex-polarization-uv": [
+    "11.23",
+    131
+  ],
+  "eq:sp-uv-mobile-transfer": [
+    "11.75",
+    132
+  ],
+  "prop:sp-uv-mobile-transfer": [
+    "11.24",
+    132
+  ],
+  "eq:closure-uv-radial-light": [
+    "11.76",
+    132
+  ],
+  "prop:closure-uv-radial-light": [
+    "11.25",
+    133
+  ],
+  "eq:closure-uv-radial-sandwich": [
+    "11.77",
+    133
+  ],
+  "eq:pairferm-H-uv": [
+    "11.78",
+    134
+  ],
+  "prop:pairferm-uv": [
+    "11.26",
+    134
+  ],
+  "eq:pairferm-weight-uv": [
+    "11.79",
+    134
+  ],
+  "eq:pairferm-dyson-uv": [
+    "11.80",
+    134
+  ],
+  "cor:pairferm-cusp-uv": [
+    "11.27",
+    135
+  ],
+  "eq:cl-gauss-charge-uv": [
+    "11.81",
+    136
+  ],
+  "prop:cl-gauss-charge-uv": [
+    "11.28",
+    136
+  ],
+  "prop:physical-neutral-tip-uv": [
+    "11.29",
+    137
+  ],
+  "eq:seam-uv-instant": [
+    "11.82",
+    138
+  ],
+  "prop:seam-uv-tip-log": [
+    "11.30",
+    139
+  ],
+  "prop:seam-closed-uv": [
+    "11.31",
+    139
+  ],
+  "eq:seam-regular-optical-uv": [
+    "11.83",
+    141
+  ],
+  "eq:seam-selection-uv": [
+    "11.84",
+    141
+  ],
+  "prop:seam-selection-uv": [
+    "11.32",
+    141
+  ],
+  "eq:seam-cycle-uv": [
+    "11.85",
+    142
+  ],
+  "prop:seam-uv-resummed": [
+    "11.33",
+    143
+  ],
+  "eq:physical-moving-radial-cost-uv": [
+    "11.86",
+    143
+  ],
+  "prop:physical-moving-ordered-uv": [
+    "11.34",
+    143
+  ],
+  "prop:seam-moving-frequencies-uv": [
+    "11.35",
+    144
+  ],
+  "eq:seam-moving-mark-uv": [
+    "11.87",
+    144
+  ],
+  "thm:seam-moving-allg-uv": [
+    "11.36",
+    145
+  ],
+  "cor:seam-moving-bfv-uv": [
+    "11.37",
+    146
+  ],
+  "prop:seam-moving-shifts-uv": [
+    "11.38",
+    147
+  ],
+  "prop:seam-switched-pair-uv": [
+    "11.39",
+    148
+  ],
+  "prop:seam-uv-two-pair": [
+    "11.40",
+    149
+  ],
+  "prop:optical-neutral-uv": [
+    "11.41",
+    151
+  ],
+  "thm:optical-moving-dressed-uv": [
+    "11.42",
+    152
+  ],
+  "thm:seam-calibrated-joint-uv": [
+    "11.43",
+    154
+  ],
+  "cor:seam-optical-shifts-uv": [
+    "11.44",
+    155
+  ],
+  "eq:constitutive-volume-uv": [
+    "11.88",
+    156
+  ],
+  "eq:constitutive-boundary-symbol-uv": [
+    "11.89",
+    156
+  ],
+  "prop:constitutive-source-uv": [
+    "11.45",
+    156
+  ],
+  "prop:constitutive-gauss-uv": [
+    "11.46",
+    157
+  ],
+  "prop:omega-chiral-uv": [
+    "11.47",
+    158
+  ],
+  "thm:omega-quotient-uv": [
+    "11.48",
+    159
+  ],
+  "cor:constitutive-holonomy-uv": [
+    "11.49",
+    159
+  ],
+  "prop:constitutive-magnetic-uv": [
+    "11.50",
+    160
+  ],
+  "thm:omega-singlet-uv": [
+    "11.51",
+    161
+  ],
+  "eq:constitutive-bulk-test-uv": [
+    "11.90",
+    162
+  ],
+  "cor:constitutive-bulk-uv": [
+    "11.52",
+    162
+  ],
+  "prop:omega-continuum-uv": [
+    "11.53",
+    163
+  ],
+  "prop:upgrade-common-volume-uv": [
+    "11.54",
+    164
+  ],
+  "eq:upgrade-pressure-min-uv": [
+    "11.91",
+    164
+  ],
+  "eq:omega-fiber-trace-uv": [
+    "11.92",
+    166
+  ],
+  "prop:omega-current-cone-uv": [
+    "11.55",
+    166
+  ],
+  "prop:omega-locality-uv": [
+    "11.56",
+    168
+  ],
+  "prop:carrier-flight-uv": [
+    "11.57",
+    168
+  ],
+  "prop:carrier-blocked-uv": [
+    "11.58",
+    169
+  ],
+  "thm:carrier-flight-dressed-uv": [
+    "11.59",
+    170
+  ],
+  "prop:carrier-mass-visits-uv": [
+    "11.60",
+    172
+  ],
+  "prop:repair-dirac-uv": [
+    "11.61",
+    174
+  ],
+  "prop:repair-projector-uv": [
+    "11.62",
+    175
+  ],
+  "prop:repair-boost-tail-uv": [
+    "11.63",
+    176
+  ],
+  "prop:carrier-invariant-current-uv": [
+    "11.64",
+    177
+  ],
+  "prop:carrier-sewn-uv": [
+    "11.65",
+    178
+  ],
+  "prop:carrier-portal-uv": [
+    "11.66",
+    180
+  ],
+  "eq:repair-pair-curvature-uv": [
+    "11.93",
+    180
+  ],
+  "prop:repair-pair-curvature-uv": [
+    "11.67",
+    181
+  ],
+  "prop:repair-pair-sewing-uv": [
+    "11.68",
+    181
+  ],
+  "prop:replacement-local-normal-uv": [
+    "11.69",
+    182
+  ],
+  "prop:replacement-conversion-cone-uv": [
+    "11.70",
+    185
+  ],
+  "prop:monomial-magnetic-speed-uv": [
+    "11.71",
+    186
+  ],
+  "eq:monomial-mass-sew-uv": [
+    "11.94",
+    187
+  ],
+  "prop:carrier-mass-uv": [
+    "11.72",
+    187
+  ],
+  "prop:carrier-reflect-uv": [
+    "11.73",
+    188
+  ],
+  "prop:carrier-bridge-uv": [
+    "11.74",
+    189
+  ],
+  "prop:carrier-holonomy-uv": [
+    "11.75",
+    190
+  ],
+  "eq:monomial-owner-uv": [
+    "11.95",
+    190
+  ],
+  "eq:nativefull-shell-contact-uv": [
+    "11.96",
+    191
+  ],
+  "eq:nativefull-shell-mark-uv": [
+    "11.97",
+    192
+  ],
+  "prop:nativefull-shell-mark-uv": [
+    "11.76",
+    192
+  ],
+  "eq:nativefull-shell-power-uv": [
+    "11.98",
+    192
+  ],
+  "eq:monomial-interval-uv": [
+    "11.99",
+    192
+  ],
+  "eq:monomial-circle-uv": [
+    "11.100",
+    193
+  ],
+  "prop:monomial-charged-winding-uv": [
+    "11.77",
+    193
+  ],
+  "eq:monomial-wound-bubble-uv": [
+    "11.101",
+    194
+  ],
+  "eq:monomial-wound-tail-uv": [
+    "11.102",
+    194
+  ],
+  "eq:nativefull-compressed-operator-uv": [
+    "11.103",
+    195
+  ],
+  "prop:nativefull-compressed-all-uv": [
+    "11.78",
+    195
+  ],
+  "cor:nativefull-open-uv": [
+    "11.79",
+    196
+  ],
+  "eq:nativefull-three-compressions-uv": [
+    "11.104",
+    196
+  ],
+  "prop:nativefull-alllegs-uv": [
+    "11.80",
+    196
+  ],
+  "eq:covhop-source-uv": [
+    "11.105",
+    197
+  ],
+  "prop:covhop-photon-uv": [
+    "11.81",
+    198
+  ],
+  "prop:upgrade-charged-poles-uv": [
+    "11.82",
+    198
+  ],
+  "eq:upgrade-shell-pair-log-uv": [
+    "11.106",
+    199
+  ],
+  "eq:upgrade-shell-pair-dirac-uv": [
+    "11.107",
+    199
+  ],
+  "eq:upgrade-shell-pair-cut-uv": [
+    "11.108",
+    200
+  ],
+  "prop:ward-normal-graphs-uv": [
+    "11.83",
+    200
+  ],
+  "eq:upgrade-paired-root-bound-uv": [
+    "11.109",
+    201
+  ],
+  "eq:ward-bw-angular-uv": [
+    "11.110",
+    203
+  ],
+  "eq:ward-bw-deriv-uv": [
+    "11.111",
+    203
+  ],
+  "eq:ward-bw-signed-uv": [
+    "11.112",
+    203
+  ],
+  "eq:ward-bw-sign-uv": [
+    "11.113",
+    203
+  ],
+  "eq:next-moment-sachs-uv": [
+    "11.114",
+    204
+  ],
+  "eq:next-moment-mean-uv": [
+    "11.115",
+    204
+  ],
+  "eq:next-pauli-heat-uv": [
+    "11.116",
+    205
+  ],
+  "eq:next-pauli-twist-uv": [
+    "11.117",
+    205
+  ],
+  "eq:next-pauli-mass-derivative-uv": [
+    "11.118",
+    205
+  ],
+  "prop:parity-optical-log-uv": [
+    "11.84",
+    206
+  ],
+  "eq:positive-gauss-comparison-uv": [
+    "11.119",
+    207
+  ],
+  "eq:positive-gauss-speed-uv": [
+    "11.120",
+    208
+  ],
+  "eq:normal-physical-ring-uv": [
+    "11.121",
+    210
+  ],
+  "eq:null-positive-port-uv": [
+    "11.122",
+    211
+  ],
+  "eq:rect-pair-mark-uv": [
+    "11.123",
+    212
+  ],
+  "eq:rect-pair-rest-uv": [
+    "11.124",
+    212
+  ],
+  "eq:rect-pair-optical-uv": [
+    "11.125",
+    213
+  ],
+  "eq:rect-polar-uv": [
+    "11.126",
+    213
+  ],
+  "eq:rect-threshold-uv": [
+    "11.127",
+    214
+  ],
+  "eq:fix-threshold-sphere-uv": [
+    "11.128",
+    215
+  ],
+  "eq:fix-threshold-log-uv": [
+    "11.129",
+    215
+  ],
+  "eq:fix-threshold-cuts-uv": [
+    "11.130",
+    215
+  ],
+  "eq:fix-relative-spectrum-uv": [
+    "11.131",
+    215
+  ],
+  "eq:charged-rest-readout-uv": [
+    "11.132",
+    216
+  ],
+  "eq:rest-vertex-symbol-uv": [
+    "11.133",
+    217
+  ],
+  "eq:rest-ward-vertex-uv": [
+    "11.134",
+    217
+  ],
+  "eq:virtmark-smallq-uv": [
+    "11.135",
+    218
+  ],
+  "eq:virial-contact-uv": [
+    "11.136",
+    219
+  ],
+  "eq:virial-maxwell-uv": [
+    "11.137",
+    219
+  ],
+  "eq:virial-soft-cusp-uv": [
+    "11.138",
+    219
+  ],
+  "eq:fix-entire-contact-uv": [
+    "11.139",
+    219
+  ],
+  "eq:rest-five-coordinates-uv": [
+    "11.140",
+    220
+  ],
+  "eq:fix-fock-current-uv": [
+    "11.141",
+    220
+  ],
+  "eq:fix-fock-HS-uv": [
+    "11.142",
+    220
+  ],
+  "eq:fix-fock-square-uv": [
+    "11.143",
+    221
+  ],
+  "eq:vector-link-threshold-uv": [
+    "11.144",
+    222
+  ],
+  "eq:paired-perimeter-closed-uv": [
+    "11.145",
+    222
+  ],
+  "eq:paired-perimeter-asymptotic-uv": [
+    "11.146",
+    223
+  ],
+  "eq:paired-coherent-Wilson-uv": [
+    "11.147",
+    223
+  ],
+  "eq:paired-measured-gas-uv": [
+    "11.148",
+    224
+  ],
+  "eq:fix-inclusive-Markov-uv": [
+    "11.149",
+    224
+  ],
+  "eq:fix-inclusive-Markov-history-uv": [
+    "11.150",
+    225
+  ],
+  "eq:fix-inclusive-ball-uv": [
+    "11.151",
+    225
+  ],
+  "eq:path-g-annealed-uv": [
+    "11.152",
+    225
+  ],
+  "eq:path-g-area-uv": [
+    "11.153",
+    226
+  ],
+  "eq:path-g-joint-uv": [
+    "11.154",
+    226
+  ],
+  "eq:geo-record-subset-uv": [
+    "11.155",
+    226
+  ],
+  "eq:geo-actual-phase-rank-uv": [
+    "11.156",
+    227
+  ],
+  "eq:geo-velocity-forest-uv": [
+    "11.157",
+    228
+  ],
+  "eq:geo-clock-resolvent-uv": [
+    "11.158",
+    228
+  ],
+  "eq:fix-native-derivatives-uv": [
+    "11.159",
+    229
+  ],
+  "eq:gcmone-exit-chain-uv": [
+    "11.160",
+    229
+  ],
+  "eq:gcmone-exit-error-uv": [
+    "11.161",
+    229
+  ],
+  "eq:gcmone-combined-action-uv": [
+    "11.162",
+    230
+  ],
+  "eq:gcmone-combined-cuts-uv": [
+    "11.163",
+    231
+  ],
+  "eq:gcmone-stopping-law-uv": [
+    "11.164",
+    232
+  ],
+  "eq:gcmone-contact-Gram-uv": [
+    "11.165",
+    233
+  ],
+  "eq:combined-harmonic-virtuality-uv": [
+    "11.166",
+    233
+  ],
+  "eq:combined-harmonic-Maxwell-uv": [
+    "11.167",
+    233
+  ],
+  "eq:combined-harmonic-double-log-uv": [
+    "11.168",
+    234
+  ],
+  "eq:gcmone-boundary-optical-uv": [
+    "11.169",
+    234
+  ],
+  "eq:join-congruence-uv": [
+    "11.170",
+    235
+  ],
+  "eq:join-maxwell-cost-uv": [
+    "11.171",
+    236
+  ],
+  "eq:nextmatrix-gluing-uv": [
+    "11.172",
+    236
+  ],
+  "eq:nextmatrix-trace-uv": [
+    "11.173",
+    237
+  ],
+  "eq:nextmatrix-free-test-uv": [
+    "11.174",
+    237
+  ],
+  "eq:nextsoft-mark-uv": [
+    "11.175",
+    238
+  ],
+  "eq:nextsoft-rooted-uv": [
+    "11.176",
+    239
+  ],
+  "eq:nextsoft-cut-uv": [
+    "11.177",
+    239
+  ],
+  "eq:nextsoft-product-uv": [
+    "11.178",
+    239
+  ],
+  "eq:nextsoft-positive-uv": [
+    "11.179",
+    240
+  ],
+  "eq:next-outer-ratio-uv": [
+    "11.180",
+    241
+  ],
+  "eq:next-outer-moment-uv": [
+    "11.181",
+    241
+  ],
+  "eq:next-outer-repair-uv": [
+    "11.182",
+    241
+  ],
+  "eq:sew-dressed-photon-ring-uv": [
+    "11.183",
+    242
+  ],
+  "eq:sew-log-depth-rings-uv": [
+    "11.184",
+    243
+  ],
+  "eq:joint2-zero-disp-uv": [
+    "11.185",
+    244
+  ],
+  "eq:joint2-open-soft-uv": [
+    "11.186",
+    245
+  ],
+  "eq:joint2disp-hard-uv": [
+    "11.187",
+    245
+  ],
+  "eq:joint2-cap-uv": [
+    "11.188",
+    245
+  ],
+  "eq:joint2-component-uv": [
+    "11.189",
+    246
+  ],
+  "eq:joint2-tiny-uv": [
+    "11.190",
+    247
+  ],
+  "eq:joint2-duration-uv": [
+    "11.191",
+    248
+  ],
+  "eq:joint2-normal-uv": [
+    "11.192",
+    248
+  ],
+  "eq:joint2-maxwell-uv": [
+    "11.193",
+    249
+  ],
+  "eq:joint2-moments-uv": [
+    "11.194",
+    249
+  ],
+  "eq:joint2-vac-hard-uv": [
+    "11.195",
+    250
+  ],
+  "eq:joint2-complement-uv": [
+    "11.196",
+    250
+  ],
+  "eq:joint2-inverse-square-uv": [
+    "11.197",
+    251
+  ],
+  "eq:joint2-inverse-spectrum-uv": [
+    "11.198",
+    251
+  ],
+  "eq:joint2-inverse-gradient-uv": [
+    "11.199",
+    252
+  ],
+  "eq:joint2-native-mark-uv": [
+    "11.200",
+    252
+  ],
+  "eq:next3-moving-mass-uv": [
+    "11.201",
+    253
+  ],
+  "eq:joint2-fixed-null-uv": [
+    "11.202",
+    254
+  ],
+  "eq:joint2-radau-moments-uv": [
+    "11.203",
+    255
+  ],
+  "eq:joint2-radau-photon-uv": [
+    "11.204",
+    255
+  ],
+  "eq:joint2-radau-error-uv": [
+    "11.205",
+    255
+  ],
+  "eq:joint2-rotated-ring-uv": [
+    "11.206",
+    256
+  ],
+  "eq:joint2-jacobi-photon-uv": [
+    "11.207",
+    256
+  ],
+  "eq:joint2-jacobi-full-uv": [
+    "11.208",
+    257
+  ],
+  "eq:joint2-jacobi-identity-uv": [
+    "11.209",
+    257
+  ],
+  "eq:joint2-intensity-bound-uv": [
+    "11.210",
+    257
+  ],
+  "eq:next3-car-det-uv": [
+    "11.211",
+    258
+  ],
+  "eq:next3-joint-record-uv": [
+    "11.212",
+    258
+  ],
+  "eq:next3-car-quartet-uv": [
+    "11.213",
+    259
+  ],
+  "eq:next3-dipole-uv": [
+    "11.214",
+    259
+  ],
+  "eq:next3-dipole-ham-uv": [
+    "11.215",
+    259
+  ],
+  "eq:next3-dipole-energy-uv": [
+    "11.216",
+    260
+  ],
+  "eq:next3-charged-algebra-uv": [
+    "11.217",
+    262
+  ],
+  "eq:next3-charged-connection-uv": [
+    "11.218",
+    262
+  ],
+  "eq:next3-projector-pole-uv": [
+    "11.219",
+    262
+  ],
+  "eq:next3-subthreshold-uv": [
+    "11.220",
+    262
+  ],
+  "eq:next3-proca-cost-uv": [
+    "11.221",
+    263
+  ],
+  "eq:next3-null-k-uv": [
+    "11.222",
+    263
+  ],
+  "eq:next3-null-h-uv": [
+    "11.223",
+    263
+  ],
+  "eq:next3-os-marks-uv": [
+    "11.224",
+    264
+  ],
+  "eq:next3-os-tilt-uv": [
+    "11.225",
+    265
+  ],
+  "eq:next3-rest-gram-uv": [
+    "11.226",
+    265
+  ],
+  "eq:next3-gram-soft-uv": [
+    "11.227",
+    266
+  ],
+  "eq:next3-flight-uv": [
+    "11.228",
+    267
+  ],
+  "eq:next3-spin-spectrum-uv": [
+    "11.229",
+    268
+  ],
+  "eq:next3-angular-flight-uv": [
+    "11.230",
+    270
+  ],
+  "eq:next3-angular-return-uv": [
+    "11.231",
+    270
+  ],
+  "eq:next3-angular-spin-uv": [
+    "11.232",
+    270
+  ],
+  "eq:fourcone-signed-uv": [
+    "11.233",
+    272
+  ],
+  "eq:fourspin-berry-action-uv": [
+    "11.234",
+    273
+  ],
+  "eq:four-endpoint-spectral-uv": [
+    "11.235",
+    274
+  ],
+  "eq:four-circulation-uv": [
+    "11.236",
+    275
+  ],
+  "eq:four-berry-circulation-match-uv": [
+    "11.237",
+    276
+  ],
+  "eq:fourspin-soft-uv": [
+    "11.238",
+    277
+  ],
+  "eq:fourspin-mixed-zero-uv": [
+    "11.239",
+    278
+  ],
+  "eq:four-angular-superconvergence-uv": [
+    "11.240",
+    278
+  ],
+  "eq:four-excursion-response-uv": [
+    "11.241",
+    279
+  ],
+  "eq:four-boost-floor-uv": [
+    "11.242",
+    281
+  ],
+  "eq:four-boost-long-uv": [
+    "11.243",
+    281
+  ],
+  "eq:four-excite-angle-uv": [
+    "11.244",
+    282
+  ],
+  "eq:four-excite-optical-uv": [
+    "11.245",
+    282
+  ],
+  "eq:fifth-magnetic-contact-uv": [
+    "11.246",
+    283
+  ],
+  "eq:fifth-mag-mixture-uv": [
+    "11.247",
+    284
+  ],
+  "eq:fifth-half-moment-uv": [
+    "11.248",
+    284
+  ],
+  "eq:fifth-field-harmonic-uv": [
+    "11.249",
+    284
+  ],
+  "eq:fifth-excursion-levy-uv": [
+    "11.250",
+    284
+  ],
+  "eq:fifth-elastic-bound-uv": [
+    "11.251",
+    288
+  ],
+  "eq:fifth-elastic-square-uv": [
+    "11.252",
+    288
+  ],
+  "eq:fifth-elastic-optical-uv": [
+    "11.253",
+    288
+  ],
+  "eq:fifth-elastic-boost-uv": [
+    "11.254",
+    289
+  ],
+  "eq:fifth-elastic-recoil-uv": [
+    "11.255",
+    289
+  ],
+  "eq:fifth-elastic-symmetric-uv": [
+    "11.256",
+    289
+  ],
+  "eq:six-curvature-floor-uv": [
+    "11.257",
+    290
+  ],
+  "eq:six-relative-ranks-uv": [
+    "11.258",
+    291
+  ],
+  "eq:six-mag-transverse-uv": [
+    "11.259",
+    294
+  ],
+  "eq:six-joint-cross-uv": [
+    "11.260",
+    295
+  ],
+  "eq:six-joint-fourth-uv": [
+    "11.261",
+    295
+  ],
+  "eq:six-dirac-block-uv": [
+    "11.262",
+    297
+  ],
+  "eq:six-dirac-crossmark-uv": [
+    "11.263",
+    298
+  ],
+  "eq:six-dirac-block-limit-uv": [
+    "11.264",
+    298
+  ],
+  "eq:six-open-rest-mass-uv": [
+    "11.265",
+    298
+  ],
+  "eq:six-open-radiative-uv": [
+    "11.266",
+    298
+  ],
+  "eq:six-open-radiative-all-uv": [
+    "11.267",
+    299
+  ],
+  "eq:sixth-seam-data-uv": [
+    "11.268",
+    299
+  ],
+  "eq:sixth-excursion-exponential-uv": [
+    "11.269",
+    300
+  ],
+  "eq:seven-deflection-rank-uv": [
+    "11.270",
+    302
+  ],
+  "eq:seven-radial-critical-uv": [
+    "11.271",
+    303
+  ],
+  "eq:seven-radial-cycle-uv": [
+    "11.272",
+    304
+  ],
+  "eq:seven-shadow-density-uv": [
+    "11.273",
+    306
+  ],
+  "eq:nativefull-log-energy-uv": [
+    "11.274",
+    308
+  ],
+  "prop:nativefull-sewn-flags-uv": [
+    "11.85",
+    309
+  ],
+  "prop:monomial-prefix-uv": [
+    "11.86",
+    310
+  ],
+  "eq:monomial-word-inclusive-uv": [
+    "11.275",
+    310
+  ],
+  "eq:monomial-word-atom-uv": [
+    "11.276",
+    310
+  ],
+  "eq:monomial-resolution-uv": [
+    "11.277",
+    310
+  ],
+  "prop:monomial-ergodic-sewing-uv": [
+    "11.87",
+    311
+  ],
+  "prop:monomial-marked-sewing-uv": [
+    "11.88",
+    311
+  ],
+  "eq:monomial-doublet-uv": [
+    "11.278",
+    312
+  ],
+  "prop:closing-uv-ordered-Maxwell": [
+    "11.89",
+    313
+  ],
+  "eq:native-relative-schur-uv": [
+    "11.279",
+    314
+  ],
+  "prop:native-relative-density-uv": [
+    "11.90",
+    314
+  ],
+  "eq:native-relative-word-uv": [
+    "11.280",
+    314
+  ],
+  "eq:native-relative-bubble-uv": [
+    "11.281",
+    314
+  ],
+  "eq:aud-coulomb-sewing-uv": [
+    "11.282",
+    315
+  ],
+  "eq:aud-positive-coulomb-uv": [
+    "11.283",
+    315
+  ],
+  "prop:physical-joint-hopping-uv": [
+    "11.91",
+    315
+  ],
+  "cor:physical-joint-open-uv": [
+    "11.92",
+    316
+  ],
+  "cor:physical-electric-common-depth-uv": [
+    "11.93",
+    317
+  ],
+  "thm:ct-uv-gauged-graphs": [
+    "11.94",
+    317
+  ],
+  "prop:ct-uv-rooted-soft": [
+    "11.95",
+    319
+  ],
+  "thm:seam-uv-open": [
+    "11.96",
+    320
+  ],
+  "eq:seam-uv-open-envelope": [
+    "11.284",
+    320
+  ],
+  "cor:seam-uv-open-boxlimit": [
+    "11.97",
+    321
+  ],
+  "prop:reference-test-uv": [
+    "11.98",
+    322
+  ],
+  "eq:reference-spin-uv": [
+    "11.285",
+    322
+  ],
+  "cor:reference-spin-uv": [
+    "11.99",
+    323
+  ],
+  "thm:closing-uv-positive-susceptibility": [
+    "11.100",
+    323
+  ],
+  "eq:closing-uv-photon-band": [
+    "11.286",
+    324
+  ],
+  "cor:closing-uv-pair-bulk": [
+    "11.101",
+    324
+  ],
+  "eq:uv-rigid-geometric-current": [
+    "11.287",
+    325
+  ],
+  "eq:uv-rigid-sector-H": [
+    "11.288",
+    326
+  ],
+  "prop:uv-rigid-spectral-atom": [
+    "11.102",
+    326
+  ],
+  "eq:uv-rigid-edge-constants": [
+    "11.289",
+    326
+  ],
+  "eq:uv-rigid-exact-laplace": [
+    "11.290",
+    326
+  ],
+  "eq:heat-family": [
+    "12.1",
+    327
+  ],
+  "eq:power-family": [
+    "12.2",
+    327
+  ],
+  "eq:gamma-inverse-moments": [
+    "12.3",
+    327
+  ],
+  "eq:finite-mixture": [
+    "12.4",
+    327
+  ],
+  "eq:stable-family": [
+    "12.5",
+    327
+  ],
+  "eq:stable-inverse-moments": [
+    "12.6",
+    327
+  ],
+  "eq:stable-half-density": [
+    "12.7",
+    327
+  ],
+  "eq:coordinate-covariance": [
+    "12.8",
+    328
+  ],
+  "eq:coordinate-heat-form": [
+    "12.9",
+    328
+  ],
+  "eq:coincidence-bound": [
+    "12.10",
+    328
+  ],
+  "eq:two-line-bubble": [
+    "12.11",
+    328
+  ],
+  "eq:two-line-parameters": [
+    "12.12",
+    328
+  ],
+  "eq:scalar-amplitude": [
+    "12.13",
+    328
+  ],
+  "eq:scalar-benchmark-Dyson-reconstruction": [
+    "12.14",
+    328
+  ],
+  "eq:gaussian-W": [
+    "12.15",
+    329
+  ],
+  "eq:Gaussian-directed-channel": [
+    "12.16",
+    329
+  ],
+  "eq:Gaussian-directed-boundary-and-coefficient": [
+    "12.17",
+    329
+  ],
+  "eq:gaussian-E1": [
+    "12.18",
+    329
+  ],
+  "eq:gaussian-disc": [
+    "12.19",
+    329
+  ],
+  "eq:Gaussian-directed-absorptive-coefficient": [
+    "12.20",
+    329
+  ],
+  "eq:two-body-phase-space": [
+    "12.21",
+    329
+  ],
+  "eq:oriented-one-particle-measure": [
+    "12.22",
+    329
+  ],
+  "eq:normalized-bubble": [
+    "12.23",
+    329
+  ],
+  "eq:subtracted-standard-bubble": [
+    "12.24",
+    330
+  ],
+  "prop:entire-bubble-remainder": [
+    "12.1",
+    330
+  ],
+  "eq:bubble-entire-decomposition": [
+    "12.25",
+    330
+  ],
+  "eq:entire-bubble-remainder": [
+    "12.26",
+    330
+  ],
+  "eq:entire-remainder-bound": [
+    "12.27",
+    330
+  ],
+  "eq:normalized-bubble-directed-transport": [
+    "12.28",
+    330
+  ],
+  "cor:Gaussian-growth-obstruction": [
+    "12.2",
+    330
+  ],
+  "eq:Gaussian-remainder-growth-lower": [
+    "12.29",
+    330
+  ],
+  "eq:gaussian-zero": [
+    "12.30",
+    330
+  ],
+  "eq:numerical-bubble": [
+    "12.31",
+    330
+  ],
+  "prop:stable-bubble-nonanalytic": [
+    "12.3",
+    331
+  ],
+  "eq:stable-covariance-long-tail": [
+    "12.32",
+    331
+  ],
+  "eq:stable-bubble-leading-log": [
+    "12.33",
+    331
+  ],
+  "eq:exact-directed-Feynman-combination": [
+    "12.34",
+    331
+  ],
+  "eq:channel-directed-effective-denominator": [
+    "12.35",
+    331
+  ],
+  "eq:running-signs-after-parameter-shift": [
+    "12.36",
+    331
+  ],
+  "eq:effective-model": [
+    "12.37",
+    331
+  ],
+  "eq:J-radial": [
+    "12.38",
+    331
+  ],
+  "eq:effective-J": [
+    "12.39",
+    331
+  ],
+  "eq:effective-directed-J": [
+    "12.40",
+    331
+  ],
+  "eq:J-closed": [
+    "12.41",
+    332
+  ],
+  "eq:J-limits": [
+    "12.42",
+    332
+  ],
+  "eq:gauge-covariances": [
+    "12.43",
+    332
+  ],
+  "eq:gauge-directed-kinetic-data": [
+    "12.44",
+    332
+  ],
+  "eq:physical-directed-gauge-ghost-lines": [
+    "12.45",
+    332
+  ],
+  "eq:massive-directed-gauge-coefficient": [
+    "12.46",
+    332
+  ],
+  "eq:physical-directed-Dirac-line": [
+    "12.47",
+    332
+  ],
+  "eq:Dirac-finite-boundary-check": [
+    "12.48",
+    332
+  ],
+  "eq:QED-conventions": [
+    "12.49",
+    333
+  ],
+  "eq:bare-QED-loop": [
+    "12.50",
+    333
+  ],
+  "eq:Ward-remainder": [
+    "12.51",
+    333
+  ],
+  "prop:QED-general-obstruction": [
+    "12.5",
+    333
+  ],
+  "eq:QED-Ltwo-condition": [
+    "12.52",
+    333
+  ],
+  "eq:general-Ward-obstruction": [
+    "12.53",
+    333
+  ],
+  "eq:QED-convolution-moment": [
+    "12.54",
+    333
+  ],
+  "eq:general-Ward-obstruction-derivative": [
+    "12.55",
+    334
+  ],
+  "eq:stable-half-Ward-coefficient": [
+    "12.56",
+    334
+  ],
+  "eq:Ward-smallQ": [
+    "12.57",
+    334
+  ],
+  "eq:gaussian-Ward-coefficient": [
+    "12.58",
+    334
+  ],
+  "eq:gaussian-Ward-violation": [
+    "12.59",
+    334
+  ],
+  "eq:longitudinal-vertex": [
+    "12.60",
+    334
+  ],
+  "prop:Ward-vertex-growth": [
+    "12.6",
+    334
+  ],
+  "eq:Ward-vertex-exact-norm": [
+    "12.61",
+    334
+  ],
+  "eq:Ward-vertex-growth-lower": [
+    "12.62",
+    334
+  ],
+  "eq:soft-Ward-vertex": [
+    "12.63",
+    335
+  ],
+  "eq:soft-Ward-norms": [
+    "12.64",
+    335
+  ],
+  "eq:stable-half-vertex-origin-limit": [
+    "12.65",
+    335
+  ],
+  "eq:QED-character-reconstruction": [
+    "12.66",
+    335
+  ],
+  "eq:QED-character-Ward-identities": [
+    "12.67",
+    335
+  ],
+  "eq:Pi-complete": [
+    "12.68",
+    335
+  ],
+  "eq:Pi-transverse": [
+    "12.69",
+    335
+  ],
+  "eq:QED-reference-spectrum": [
+    "12.70",
+    335
+  ],
+  "eq:QED-directed-spectrum-interface": [
+    "12.71",
+    335
+  ],
+  "eq:QED-directed-reference-jump": [
+    "12.72",
+    335
+  ],
+  "eq:OQED-source-matter": [
+    "13.1",
+    336
+  ],
+  "eq:OQED-source-action": [
+    "13.2",
+    336
+  ],
+  "eq:fw-oqed-rescaling": [
+    "13.3",
+    336
+  ],
+  "eq:OQED-Abelian-BRST": [
+    "13.4",
+    336
+  ],
+  "eq:fw-oqed-gaugefermion": [
+    "13.5",
+    336
+  ],
+  "eq:polish-covariant-dirac": [
+    "13.6",
+    337
+  ],
+  "eq:polish-trial-vertex": [
+    "13.7",
+    337
+  ],
+  "eq:polish-trial-second-variation": [
+    "13.8",
+    337
+  ],
+  "eq:polish-trial-contact": [
+    "13.9",
+    337
+  ],
+  "eq:OQED-normalized-kernel": [
+    "13.10",
+    337
+  ],
+  "prop:OQED-moment-certificate": [
+    "13.1",
+    337
+  ],
+  "eq:OQED-dimensionless-measure": [
+    "13.11",
+    337
+  ],
+  "eq:OQED-inverse-moments": [
+    "13.12",
+    337
+  ],
+  "eq:OQED-first-moments": [
+    "13.13",
+    337
+  ],
+  "eq:OQED-exponential-moment": [
+    "13.14",
+    337
+  ],
+  "eq:OQED-dimensional-moment": [
+    "13.15",
+    338
+  ],
+  "eq:OQED-linear-exponential-bounds": [
+    "13.16",
+    338
+  ],
+  "prop:OQED-depth-stability": [
+    "13.2",
+    338
+  ],
+  "eq:OQED-depth-derivatives": [
+    "13.17",
+    338
+  ],
+  "eq:OQED-depth-uniform-envelope": [
+    "13.18",
+    338
+  ],
+  "eq:OQED-one-line-depth": [
+    "13.19",
+    338
+  ],
+  "eq:OQED-zero-depth-one-line": [
+    "13.20",
+    338
+  ],
+  "eq:OQED-strong-depth-one-line": [
+    "13.21",
+    338
+  ],
+  "cor:OQED-exponential-line-tail": [
+    "13.3",
+    338
+  ],
+  "eq:OQED-exponential-line-tail": [
+    "13.22",
+    338
+  ],
+  "eq:OQED-literal-depth-bubble": [
+    "13.23",
+    339
+  ],
+  "prop:OQED-bubble-depth-monotone": [
+    "13.4",
+    339
+  ],
+  "eq:OQED-bubble-depth-derivatives": [
+    "13.24",
+    339
+  ],
+  "eq:OQED-bubble-depth-uniform": [
+    "13.25",
+    339
+  ],
+  "thm:OQED-strong-depth-crossover": [
+    "13.5",
+    339
+  ],
+  "eq:OQED-crossover-H": [
+    "13.26",
+    339
+  ],
+  "eq:OQED-strong-depth-crossover": [
+    "13.27",
+    339
+  ],
+  "eq:OQED-large-mu-crossover": [
+    "13.28",
+    339
+  ],
+  "eq:OQED-Euclidean-lines": [
+    "13.29",
+    339
+  ],
+  "eq:OQED-directed-lines": [
+    "13.30",
+    339
+  ],
+  "thm:OQED-fixed-graph": [
+    "13.6",
+    339
+  ],
+  "eq:OQED-vertex-budget": [
+    "13.31",
+    340
+  ],
+  "eq:OQED-spectral-volume-certificate": [
+    "13.32",
+    340
+  ],
+  "eq:OQED-kernel-Lp": [
+    "13.33",
+    340
+  ],
+  "eq:OQED-explicit-Ward-obstruction": [
+    "13.34",
+    340
+  ],
+  "eq:OQED-inverse-derivative": [
+    "13.35",
+    341
+  ],
+  "prop:OQED-Ward-bubble-obstruction": [
+    "13.7",
+    341
+  ],
+  "eq:OQED-Ward-bubble-trace": [
+    "13.36",
+    341
+  ],
+  "eq:OQED-Ward-line-cancellation": [
+    "13.37",
+    341
+  ],
+  "eq:OQED-Ward-bubble-exhaustion": [
+    "13.38",
+    341
+  ],
+  "cor:OQED-fixed-transfer-obstruction": [
+    "13.8",
+    341
+  ],
+  "eq:OQED-double-Ward-contraction": [
+    "13.39",
+    341
+  ],
+  "eq:OQED-fixed-transfer-obstruction": [
+    "13.40",
+    341
+  ],
+  "eq:OQED-double-Ward-finite-trace": [
+    "13.41",
+    341
+  ],
+  "eq:uvpeB-ward-tangential": [
+    "13.42",
+    342
+  ],
+  "eq:uvpeB-ward-cosine": [
+    "13.43",
+    342
+  ],
+  "lem:OQED-grouped-convergence": [
+    "13.9",
+    342
+  ],
+  "prop:OQED-constant-contact": [
+    "13.10",
+    343
+  ],
+  "eq:OQED-contact-Hessian": [
+    "13.44",
+    343
+  ],
+  "eq:OQED-contact-explicit": [
+    "13.45",
+    343
+  ],
+  "eq:OQED-contact-trace": [
+    "13.46",
+    343
+  ],
+  "eq:OQED-contact-exhaustion": [
+    "13.47",
+    343
+  ],
+  "eq:finaluv-finite-transfer-contact": [
+    "13.48",
+    343
+  ],
+  "cor:OQED-general-contact-obstruction": [
+    "13.11",
+    343
+  ],
+  "eq:OQED-general-contact-difference": [
+    "13.49",
+    343
+  ],
+  "eq:OQED-general-contact-flux": [
+    "13.50",
+    343
+  ],
+  "eq:OQED-contact-norm-test": [
+    "13.51",
+    344
+  ],
+  "prop:OQED-bubble-tube": [
+    "13.12",
+    344
+  ],
+  "eq:OQED-bubble-tube": [
+    "13.52",
+    344
+  ],
+  "eq:OQED-bubble-tube-majorant": [
+    "13.53",
+    344
+  ],
+  "eq:OQED-bubble-Taylor-bound": [
+    "13.54",
+    344
+  ],
+  "eq:OQED-bubble-radial-tail": [
+    "13.55",
+    344
+  ],
+  "eq:OQED-bubble-first-coefficients": [
+    "13.56",
+    345
+  ],
+  "prop:OQED-scalar-CM-enclosure": [
+    "13.13",
+    345
+  ],
+  "eq:OQED-scalar-positive-measure": [
+    "13.57",
+    345
+  ],
+  "eq:OQED-scalar-signed-enclosure": [
+    "13.58",
+    345
+  ],
+  "eq:OQED-scalar-second-coefficient": [
+    "13.59",
+    345
+  ],
+  "eq:OQED-electron-shell-weight": [
+    "13.60",
+    345
+  ],
+  "thm:OQED-subtracted-zero-depth": [
+    "13.14",
+    346
+  ],
+  "eq:OQED-subtracted-bubble-def": [
+    "13.61",
+    346
+  ],
+  "eq:OQED-subtraction-uniform-bound": [
+    "13.62",
+    346
+  ],
+  "eq:OQED-subtraction-limit": [
+    "13.63",
+    346
+  ],
+  "eq:OQED-subtraction-slope-limit": [
+    "13.64",
+    346
+  ],
+  "eq:OQED-unsubtracted-log-depth": [
+    "13.65",
+    346
+  ],
+  "eq:OQED-subtraction-difference-square": [
+    "13.66",
+    346
+  ],
+  "prop:OQED-zero-depth-finite-part": [
+    "13.15",
+    346
+  ],
+  "eq:OQED-unsubtracted-finitepart-error": [
+    "13.67",
+    346
+  ],
+  "eq:OQED-kernel-mass-finitepart-error": [
+    "13.68",
+    346
+  ],
+  "eq:OQED-massless-kernel-log-integrals": [
+    "13.69",
+    346
+  ],
+  "eq:OQED-matched-increment": [
+    "13.70",
+    347
+  ],
+  "eq:OQED-interpolation-atom": [
+    "13.71",
+    347
+  ],
+  "eq:OQED-interpolation-derivatives": [
+    "13.72",
+    347
+  ],
+  "eq:fw-photon-only-action": [
+    "13.73",
+    347
+  ],
+  "eq:fw-photon-hessian": [
+    "13.74",
+    347
+  ],
+  "eq:fw-tagged-canonical-pairing": [
+    "13.75",
+    347
+  ],
+  "eq:fw-elastic-amplitude": [
+    "13.76",
+    348
+  ],
+  "eq:fw-elastic-phase-space": [
+    "13.77",
+    348
+  ],
+  "eq:OQED-medium-line": [
+    "13.78",
+    348
+  ],
+  "eq:OQED-completed-skeleton": [
+    "13.79",
+    348
+  ],
+  "eq:OQED-Schur-increment": [
+    "13.80",
+    348
+  ],
+  "eq:OQED-Schur-error-bound": [
+    "13.81",
+    348
+  ],
+  "eq:OQED-pole-bookkeeping-family": [
+    "13.82",
+    349
+  ],
+  "eq:OQED-pole-error-bound": [
+    "13.83",
+    349
+  ],
+  "cor:OQED-aposteriori-Schur": [
+    "13.16",
+    349
+  ],
+  "eq:OQED-aposteriori-Schur": [
+    "13.84",
+    349
+  ],
+  "prop:OQED-finite-pole-enclosure": [
+    "13.17",
+    349
+  ],
+  "eq:OQED-finite-pole-contour-test": [
+    "13.85",
+    349
+  ],
+  "eq:OQED-finite-pole-rate-enclosure": [
+    "13.86",
+    349
+  ],
+  "eq:OQED-common-baseline-contour": [
+    "13.87",
+    350
+  ],
+  "cor:OQED-pole-Taylor-remainder": [
+    "13.18",
+    350
+  ],
+  "eq:OQED-complex-pole-margin": [
+    "13.88",
+    350
+  ],
+  "eq:OQED-pole-remainder-certificate": [
+    "13.89",
+    350
+  ],
+  "eq:OQED-pole-contour-moment": [
+    "13.90",
+    350
+  ],
+  "eq:OQED-combined-finite-rate-error": [
+    "13.91",
+    350
+  ],
+  "eq:OQED-readout-resolvent": [
+    "13.92",
+    350
+  ],
+  "eq:OQED-observable-pole-residue": [
+    "13.93",
+    350
+  ],
+  "prop:OQED-observable-residue-error": [
+    "13.19",
+    350
+  ],
+  "eq:OQED-observable-residue-error": [
+    "13.94",
+    351
+  ],
+  "eq:OQED-mesh-contour-margin": [
+    "13.95",
+    351
+  ],
+  "eq:OQED-certified-root-count": [
+    "13.96",
+    351
+  ],
+  "eq:OQED-retained-complement-error": [
+    "13.97",
+    351
+  ],
+  "eq:OQED-Schur-source-readout": [
+    "13.98",
+    351
+  ],
+  "eq:CB-appendix": [
+    "A.1",
+    359
+  ],
+  "eq:Cramer-shift": [
+    "A.2",
+    359
+  ],
+  "eq:Gaussian-moment-exact": [
+    "A.3",
+    359
+  ],
+  "eq:one-line-moment": [
+    "A.4",
+    359
+  ],
+  "eq:one-line-moment-bound": [
+    "A.5",
+    359
+  ],
+  "eq:J-endpoint-expansion": [
+    "B.1",
+    360
+  ],
+  "eq:J-truncation-bound": [
+    "B.2",
+    360
+  ],
+  "lem:Ward-common-cutoff": [
+    "B.1",
+    360
+  ],
+  "eq:Ward-radial-tail": [
+    "B.3",
+    360
+  ],
+  "eq:Ward-finite-cutoff": [
+    "B.4",
+    361
+  ],
+  "eq:Ward-boundary-error": [
+    "B.5",
+    361
+  ],
+  "eq:Ward-CM-derivative": [
+    "B.6",
+    361
+  ],
+  "eq:four-dimensional-Poisson-kernel": [
+    "B.7",
+    361
+  ],
+  "eq:stable-bubble-coordinate-square": [
+    "B.8",
+    361
+  ],
+  "eq:stable-sixth-difference": [
+    "B.9",
+    362
+  ]
+}

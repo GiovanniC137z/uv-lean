@@ -103,7 +103,7 @@ theorem pair_boosted_spatial_phase_space (b : PairSpatialFrame) {m : ℝ} (hm : 
   exact longitudinal_pair_measure (pairTransverseEnergySq_pos hm v) p (fun x => F (pairSpatialVector b x v))
 
 /-- The original invariant mass, evaluated on the transformed spatial
-momenta, equals four times the rest energy squared at each point. -/
+momenta, equals four times the squared rest-frame shell root at each point. -/
 theorem pair_boosted_invariant_mass (b : PairSpatialFrame) {m : ℝ} (hm : 0 < m)
     (p y : ℝ) (v : PairTransverseCoordinates) :
     invariantMassSq m (p • b 0) (pairBoostedRelative b m p y v) =

@@ -2,7 +2,8 @@ import UV.PauliCutDensity
 import UV.PauliCutMass
 import UV.PauliCutChiral
 
-/-! Pair production at fixed timelike invariant S=4E². The pseudoscalar
+/-! Pair production at fixed timelike invariant S=4E². Here the scalar E is
+the per-particle geo-momentum magnitude ω⋆ in natural units. The pseudoscalar
 mass shift rotates the magnetic current. Its longitudinal singlet is
 kept in the spin sum. The reference density vanishes past threshold. -/
 noncomputable section

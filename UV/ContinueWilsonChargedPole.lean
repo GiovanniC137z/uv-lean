@@ -1,6 +1,6 @@
 import UV.ContinueWilsonRestRoots
 
-/-! The complex time-spin endpoint, its positive energy poles, and the
+/-! The complex time-spin endpoint, its positive real poles at zero spatial momentum, and the
 coefficient of `1 / (M - z)` in the manuscript's spectral convention. -/
 
 noncomputable section

@@ -95,7 +95,7 @@ theorem oscillator_gibbs_moments
 
 
 /-- For the actual partition function, the core oscillator equations and
-the energy-form hypotheses suffice for mass one, mean squared energy
+the energy-form hypotheses suffice for mass one, mean squared carrier frequency
 `k²`, and every low-energy spectral window. -/
 theorem photon_weight_from_oscillator_energy [Nonempty ι]
     (embed : D →ₗᵢ[ℂ] K) (b : HilbertBasis ι ℂ K) (u : ι → D) (basis : ∀ i, embed (u i)=b i)

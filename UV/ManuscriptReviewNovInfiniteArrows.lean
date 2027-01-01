@@ -170,3 +170,25 @@ theorem visit_cycle_counterexample (ι : Type*) :
     total_not_nuclear ι, section_determinants_vanish⟩
 
 end UV.CountableVisitArrows
+
+namespace UV.CountableVisitArrows
+
+/-- Each finite block realizes its nuclear norm. The estimate in the opposite
+direction holds for every decomposition, in every complete Hilbert basis. -/
+theorem block_trace_norm (n : ℕ) {ι : Type*} (b : HilbertBasis ι ℂ Slot) :
+    diagonalTrace b (arrow n) = 1/4 ∧
+    sInf {C : ℝ | ∃ J : Type, NuclearCost J (arrow n) C} = 1/4 := by
+  have tr : diagonalTrace b (arrow n) = 1/4 := by
+    rw [diagonalTrace_of_rank_series b (fun j : Fin (2 ^ n) => basis ⟨n,j⟩)
+      (fun j => (coefficient n : ℂ) • basis ⟨n,j⟩) ((hasSum_fintype _).summable)
+      ((finite_block_sum n) ▸ hasSum_fintype _)]
+    simp [inner_smul_right, inner_self_eq_norm_sq_to_K, basis.orthonormal.norm_eq_one,
+      coefficient]
+    field_simp
+  refine ⟨tr, IsLeast.csInf_eq ⟨⟨Fin (2 ^ n), arrow_nuclear n⟩, ?_⟩⟩
+  rintro C ⟨J, h⟩
+  have hC := (norm_tsum_le_tsum_norm (h.diagonal b).1).trans (h.diagonal b).2
+  change ‖diagonalTrace b (arrow n)‖ ≤ C at hC
+  simpa [tr] using hC
+
+end UV.CountableVisitArrows

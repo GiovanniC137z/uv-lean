@@ -118,7 +118,7 @@ private def transferMultiplier (E F t : ℝ) : OneParticle →ₗ[ℂ] OnePartic
   map_smul' a v := by ext i; change _*(a*v i)=a*(_*v i); ring
 
 /-- Free number-preserving transfer on the exterior algebra of the two sets
-of spin modes with their independently specified on-shell energies. -/
+of spin modes with their independently specified positive shell roots. -/
 def transfer (E F t : ℝ) : State →ₐ[ℂ] State := ExteriorAlgebra.map (transferMultiplier E F t)
 
 private theorem transfer_generator (E F t : ℝ) (i : Slot) :

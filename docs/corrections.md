@@ -1,6 +1,6 @@
 # The two corrected statements
 
-[Corrected inventory](corrected-named.md) · [Original inventory](claims-expanded.md) · [Contract checks](../CorrectedComparison.lean)
+[December 30 inventory](edition-index.md) · [Two replacements in isolation](corrected-named.md) · [Original inventory](claims-expanded.md) · [Contract checks](../CorrectedComparison.lean)
 
 The corrected count is **199 of 199 named mathematical results**. The two new proofs replace two failed statements. They do not increase the denominator. The original expanded upload retains **197 proved and two disproved as written**. The earlier 45-result edition overlaps the expanded edition. Three assumptions and one definition sit outside the 199.
 

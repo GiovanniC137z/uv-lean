@@ -1,6 +1,6 @@
 import UV.RevisionGaussExchange
 
-/-! Concentration of the squared-energy measure in the Maxwell band.
+/-! Concentration of the measure in squared carrier frequency in the Maxwell band.
 Only the two indicated evaluations of the covariance are needed. -/
 noncomputable section
 open MeasureTheory Set Filter

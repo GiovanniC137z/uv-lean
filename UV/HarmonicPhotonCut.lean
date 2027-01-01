@@ -3,7 +3,7 @@ import UV.HelicityAngularIntegral
 import UV.PauliCutDeficit
 
 /-! Both one-loop channels at the harmonic threshold. The positive
-mass m and pair energy E are physical sector-plane variables, S=4E². -/
+mass m and per-particle shell magnitude E = ω⋆ = √S/2 refer to a fixed sector plane. -/
 noncomputable section
 namespace UV.HarmonicExit
 open Real MeasureTheory Set PauliCut HelicityCut

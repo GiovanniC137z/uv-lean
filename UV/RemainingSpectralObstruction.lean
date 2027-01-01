@@ -73,7 +73,7 @@ theorem scaledPositiveSpectralCovariance_le_mass (ρ : Measure ℝ)
       linarith
     _ = _ := by simp
 
-/-- Monotone convergence on positive integer energies; infinite mass is allowed. -/
+/-- Monotone convergence on positive integer arguments x, where infinite mass is allowed. -/
 theorem scaledPositiveSpectralCovariance_nat_limit (ρ : Measure ℝ)
     (hp : ∀ᵐ s ∂ρ, 0 ≤ s) :
     Tendsto (fun n : ℕ => scaledPositiveSpectralCovariance ρ ((n : ℝ) + 1))
@@ -97,7 +97,7 @@ theorem scaledPositiveSpectralCovariance_nat_limit (ρ : Measure ℝ)
   simpa [scaledPositiveSpectralCovariance] using
     lintegral_tendsto_of_tendsto_of_monotone hm hmono hlim
 
-/-- The full real-energy limit in `eq:spectral-obstruction`, with no finite-mass
+/-- The full real-variable limit x → ∞ in `eq:spectral-obstruction`, with no finite-mass
 hypothesis. The positive spectral mass may equal infinity. -/
 theorem scaledPositiveSpectralCovariance_limit (ρ : Measure ℝ)
     (hp : ∀ᵐ s ∂ρ, 0 ≤ s) :
@@ -167,7 +167,7 @@ theorem positive_spectral_mass_limit_finite (ρ : Measure ℝ) [IsFiniteMeasure 
   filter_upwards [hp] with s hs
   positivity
 
-/-- If the unsubtracted real covariance exists at each positive energy but
+/-- If the unsubtracted real covariance exists at each positive spectral argument x but
 its spectral measure has infinite mass, its scaled real covariance tends to
 positive infinity. -/
 theorem positive_spectral_mass_limit_infinite (ρ : Measure ℝ)

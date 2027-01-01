@@ -1,8 +1,8 @@
 import UV.TwoBodyEnergyGeometry
 import UV.TwoDimensionalRadialMeasure
 
-/-! The actual two-particle on-shell energy measure in an axial frame. Its
-pushforward density is derived from transverse polar coordinates, the energy
+/-! The actual two-particle mass-shell measure in an axial frame. Its
+pushforward density is derived from transverse polar coordinates, the shell-root
 Jacobian and the exact allowed longitudinal interval. -/
 
 noncomputable section

@@ -89,7 +89,7 @@ theorem octave_quadratic_unbounded :
   simp only [octave_second_mass,summable_const_iff]
   norm_num
 
-/-- A fixed squared-energy marginal and first unit-probe response admit
+/-- A fixed squared-frequency marginal and first unit-probe response admit
 both a constant source and one whose quadratic Taylor coefficient diverges. -/
 theorem boundary_quadratic_obstruction (u : UnitVector Spatial) (energySq : ℝ) :
     let F := fun moving (t : ℝ) => octaveSignal moving ⟪t • u.val,u.val⟫_ℝ

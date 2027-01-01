@@ -66,7 +66,7 @@ def check(expanded, archived=None):
 
 def markdown(rows):
     counts = Counter(row["status"] for row in rows)
-    lines = ["# Unnumbered displays in the current upload", "",
+    lines = ["# Historical display comparison · [December 30 edition](edition-displays.md)", "",
              f"The {len(rows)} entries count display occurrences, including notation and steps in proofs. "
              "Some also occur inside a named statement. Do not add these counts to the theorem totals.", "",
              " · ".join(f"{count} {status}" for status, count in sorted(counts.items())), "",

@@ -28,7 +28,7 @@ theorem unit_spin_pair_weight (u : SectorPlane.UnitVector ChargeSpatialMomentum)
     Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im,Complex.mul_re,Complex.mul_im]
   nlinarith only [hu]
 
-/-- Density with respect to squared pair energy above the threshold. -/
+/-- Density with respect to squared pair frequency above the threshold. -/
 def freeCurrentDensity (m σ s : ℝ) :=
   sqrt s*sqrt (s-4*m^2)/(8*π^2)*exp (-(σ^2*(s-4*m^2)))
 

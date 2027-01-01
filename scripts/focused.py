@@ -261,7 +261,10 @@ def main():
         # Send one batch per 256 names in one process. Repeated dependencies
         # across named verdicts and the focused proof passages count once.
         corrected.contracts()
-        combined = names | projects["root"] | corrected.proof_names() | formulas_by_project["root"]
+        import edition
+        extra = edition.edition(data, displays)[3]
+        print(f"Checking {len(extra)} edition theorem references in the root batch")
+        combined = names | projects["root"] | extra | formulas_by_project["root"]
         check_compiled(combined, "root", support["root"])
         print(f"Resolved {len(support['root'])} other root formula references separately")
         print(f"Checked {len(combined)} distinct root theorem references, including "

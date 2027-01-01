@@ -4,8 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import Mathlib.Topology.Order.IntermediateValue
 
-/-! The actual two-particle energy map in axial/transverse coordinates,
-including its Jacobian and the exact ellipsoidal energy-shell interval. -/
+/-! The actual sum of the two on-shell geo-momentum magnitudes in axial/transverse coordinates,
+including its Jacobian and the exact ellipsoidal shell interval. -/
 
 noncomputable section
 open MeasureTheory Set Real Filter

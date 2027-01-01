@@ -14,11 +14,11 @@ license: Apache-2.0
 preferred-citation:
   type: article
   title: >-
-    Conditional All-Orders UV Finiteness: Non-Abelian BRST Closure,
-    Analyticity, and Crossing in Omniverse Quantum Field Theory
+    Geo-Phase Suppression and Ultraviolet Finiteness in PE-CGG-HOUQFT:
+    The Curvature Action, Raw O-QED, and the Induced Electromagnetic Sector
   authors:
     - given-names: Giovanni Joseph
       family-names: Chiappone
       orcid: https://orcid.org/0009-0005-1689-463X
-  doi: 10.5281/zenodo.24069798
-  url: https://doi.org/10.5281/zenodo.24069798
+  doi: 10.5281/zenodo.25815937
+  url: https://doi.org/10.5281/zenodo.25815937

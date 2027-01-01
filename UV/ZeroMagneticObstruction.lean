@@ -7,7 +7,7 @@ import Mathlib.Tactic
 Use the two frequencies y and 2y to test the Stieltjes kernel. The
 argument works even if the total weight and first moment have not yet
 been shown finite. Only the three actual resolvents are integrated.
-The variable s is squared carrier energy, x is positive squared
+The variable s is squared carrier frequency, x is positive squared
 frequency, and the test says nothing about a static zero mode. -/
 
 noncomputable section

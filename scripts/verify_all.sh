@@ -30,5 +30,8 @@ python3 scripts/displays.py --check-compiled
 lake env lean FocusedComparison.lean
 python3 scripts/focused.py --ranges --check-compiled --check-jordan
 if "$REQUIRE_COMPLETE"; then
-  python3 scripts/completeness.py
+  result=0
+  python3 scripts/edition.py --require-complete || result=1
+  python3 scripts/completeness.py || result=1
+  exit "$result"
 fi

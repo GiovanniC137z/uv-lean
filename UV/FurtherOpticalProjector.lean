@@ -13,6 +13,7 @@ open scoped Topology ENNReal Matrix
 
 namespace UV.FurtherOptical
 
+/-- Natural-unit shell magnitude ω(k) = ‖p_𝒢(k)‖ on the fixed support. -/
 def energy (m : ℝ) (k : ChargeSpatialMomentum) : ℝ :=
   Real.sqrt (m^2+‖k‖^2)
 

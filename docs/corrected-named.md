@@ -1,4 +1,4 @@
-# The 199 named results after correction
+# The two replacements in the comparison text · [December 30 inventory](edition-index.md)
 
 **199 of 199 named results have Lean proofs under their stated hypotheses.** 197 statements are unchanged. Two have corrected hypotheses. The three assumptions and one definition are separate. See the [two proofs](corrections.md) and [original verdicts](claims-expanded.md).
 

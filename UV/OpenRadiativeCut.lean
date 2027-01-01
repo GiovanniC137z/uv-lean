@@ -55,7 +55,7 @@ private theorem flipped_compression (J U D : DiracMatrix) (a : ℂ)
     _ = ((1-a)/2) • (U*Q*U) := by rw [inner,mul_smul_comm ((1-a)/2) U Q,smul_mul_assoc ((1-a)/2) (U*Q) U]
     _ = _ := by rw [←pu,mul_assoc,hU,mul_one]
 
-/-- Spin response for one real spatial unit polarization and the outgoing positive-energy
+/-- Spin response for one real spatial unit polarization and the outgoing positive-frequency
 band at momentum minus k. The identity acts on both rest spin states. -/
 theorem rest_polarization_row {m : ℝ} (hm : 0<m) (k : Spatial) (u : UnitVector Spatial) :
     let P := seaEnergyBand true m 0
@@ -102,7 +102,7 @@ theorem transverse_spin_sum {m : ℝ} (hm : 0<m) (k : Spatial) (u : Fin 2 → Un
   field_simp [(Complex.ofReal_ne_zero.mpr (energy_pos hm k).ne')]
   ring
 
-/-- Scalar rest energy at spatial modulus r. -/
+/-- On-shell geo-momentum magnitude at spatial modulus r in natural units. -/
 def E (m r : ℝ) := sqrt (m^2+r^2)
 
 /-- The radial rest-frame weight after the angular integral in the one-photon phase space. -/
@@ -272,8 +272,8 @@ theorem tested_phase_space (e m : ℝ) (w : ℝ → ℝ) :
   ring
 
 /-- Leading positive one-photon measure on the radial cut parameter.
-Finite radial windows correspond to finite energy windows since the two-body
-energy at rest is E₍ᵣ₎+r. -/
+Finite radial windows correspond to finite spectral windows since the rest-frame
+sum of the two shell magnitudes is E₍ᵣ₎+r. -/
 def radialMeasure (e m : ℝ) : Measure ℝ :=
   volume.withDensity (fun r => ENNReal.ofReal (density e m r))
 
@@ -288,7 +288,7 @@ theorem radial_tail_mass {e m R : ℝ} (he : e≠0) (hm : 0<m) (hR : 0<R) :
   exact (infrared_bound e hm (hR.trans hr)).1
 
 /-- A sequence of positive continuum measures with uniformly bounded rescaled
-high-energy mass cannot have this leading cut even as a *lower* limit on each
+high-frequency spectral mass cannot have this leading cut even as a *lower* limit on each
 finite radial window. The measures may also carry atoms. -/
 theorem bounded_spectral_tail_obstruction {m R : ℝ} (hm : 0<m) (hR : 0<R)
     (ν : ℕ → Measure ℝ) {C : ℝ≥0∞} (hC : C≠⊤)

@@ -52,7 +52,7 @@ theorem normalizedMoment_lintegral {ρ : Measure ℝ} {x : ℕ → ℝ}
     exact mul_nonneg (div_nonneg (hx _).le (add_nonneg (hx _).le hsp)) hfp)
 
 /-- A second-order small remainder along nonzero frequencies gives unit
-total mass and the exact first squared-energy moment of the positive law. -/
+total mass and the exact first squared-frequency moment of the positive law. -/
 theorem sampled_photon_first_moment (ρ : Measure ℝ) (a : ℝ)
     (ha : 0 ≤ a) (hs : ∀ᵐ s ∂ρ, 0 ≤ s) (x : ℕ → ℝ)
     (hx : ∀ n, 0 < x n) (hmono : Monotone x) (hxTop : Tendsto x atTop atTop)
@@ -124,7 +124,7 @@ theorem sampled_photon_first_moment (ρ : Measure ℝ) (a : ℝ)
       ENNReal.toReal_ofReal ha]
   exact ⟨hρ, hm₁_int, hm₁_real⟩
 
-/-- A positive spectral measure on nonnegative squared energies is forced to
+/-- A positive spectral measure on nonnegative squared carrier frequencies is forced to
 be a unit atom by agreement with the free Stieltjes covariance through the
 third inverse power. The hypothesis is imposed only along the sampled
 frequencies. No finite-mass or moment assumption is required. -/

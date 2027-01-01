@@ -18,7 +18,7 @@ def axialTransfer (t : ℝ) : MassiveMomentum :=
 theorem axial_transfer_coordinates (t : ℝ) : axialTransfer t = (t, 0) := by
   simp [axialTransfer, coneAxialUnit]
 
-/-- At nonzero rest energy the coincident zeros of the two equal-mass
+/-- At nonzero axial transfer in the rest frame the coincident zeros of the two equal-mass
 denominators lie on the axial-origin slice at the indicated radius. -/
 theorem symmetric_rest_shell_intersection (m t : ℝ) (ht : t ≠ 0) (q : MassiveMomentum) :
     (shiftedD m (axialTransfer (t/2)) q = 0 ∧ shiftedD m (axialTransfer (-(t/2))) q = 0) ↔
